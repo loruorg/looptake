@@ -74,6 +74,8 @@ interface ClipBase {
   brief?: string;
   /** Ids of the original characters in the clip. */
   characters?: string[];
+  /** The clip has no sound: the site offers no "tap for sound" on it. */
+  silent?: boolean;
   /** Rank in its group from the manifest: lower comes first. */
   order?: number;
   /** The slug of the older clip this one takes the place of. */
@@ -776,6 +778,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/energy-can-ice-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/energy-can-ice.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/energy-can-ice-360.jpg",
+    "silent": true,
     "prompt": "Neon-lit macro product shot: a cold unbranded aluminium energy drink can bursts up through a mound of crushed ice, droplets and ice shards frozen mid-air around it, electric blue and magenta rim light, condensation beading on the metal, ultra slow motion, camera dolly in.",
     "moves": [
       "push-in"
@@ -796,6 +799,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/perfume-splash-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/perfume-splash.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/perfume-splash-360.jpg",
+    "silent": true,
     "prompt": "Luxury perfume commercial: a faceted glass perfume bottle on black marble; a wave of amber liquid rises and curls around it in ultra slow motion, golden backlight shining through the liquid, gold dust particles in the air, a slow push in to the bottle, shallow depth of field, elegant and expensive.",
     "moves": [
       "push-in"

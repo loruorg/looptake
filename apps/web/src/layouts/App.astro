@@ -71,7 +71,7 @@ const REELS = [0, 1, 2].map((column) => REEL_POSTERS.filter((_, index) => index 
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
 
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="light" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
@@ -185,7 +185,7 @@ const REELS = [0, 1, 2].map((column) => REEL_POSTERS.filter((_, index) => index 
   /* ── signed out ─────────────────────────────────────────────────────── */
 
   .lt-app-out {
-    background: var(--lt-gradient-mesh);
+    background: var(--lt-bg);
     background-attachment: fixed;
   }
 

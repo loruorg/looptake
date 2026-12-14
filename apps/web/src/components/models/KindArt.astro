@@ -125,8 +125,8 @@ const lines = Array.from({ length: 4 }, () => 50 + Math.round(rand() * 70));
     color: var(--lt-ink);
     background:
       radial-gradient(60% 90% at 78% 12%, color-mix(in oklab, var(--lt-bg) 70%, transparent), transparent 70%),
-      radial-gradient(70% 100% at 10% 100%, var(--tone-strong, var(--lt-pastel-lavender-strong)), transparent 75%),
-      var(--tone, var(--lt-pastel-lavender));
+      radial-gradient(70% 100% at 10% 100%, var(--tone-strong, var(--lt-muted)), transparent 75%),
+      var(--tone, var(--lt-surface));
   }
 
   .lt-kind-art svg {
@@ -156,11 +156,11 @@ const lines = Array.from({ length: 4 }, () => 50 + Math.round(rand() * 70));
   }
 
   .lt-ka-fill {
-    fill: var(--tone-strong, var(--lt-pastel-lavender-strong));
+    fill: var(--tone-strong, var(--lt-muted));
   }
 
   .lt-ka-sun {
-    fill: var(--lt-pastel-butter-strong);
+    fill: var(--lt-muted);
   }
 
   .lt-ka-ink {
@@ -196,7 +196,7 @@ const lines = Array.from({ length: 4 }, () => 50 + Math.round(rand() * 70));
   }
 
   .lt-ka-caption .lt-ka-mark {
-    fill: var(--tone-strong, var(--lt-pastel-lavender-strong));
+    fill: var(--tone-strong, var(--lt-muted));
   }
 
   .lt-ka-px {

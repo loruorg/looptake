@@ -49,7 +49,7 @@ import '../../styles/app-screen.css';
     position: absolute;
     inset: -20%;
     z-index: -1;
-    background: var(--lt-gradient-mesh);
+    background: var(--lt-bg);
     opacity: 0.4;
     filter: blur(28px);
   }
@@ -77,7 +77,7 @@ import '../../styles/app-screen.css';
   }
 
   .lt-dash-screen .lt-dash-done {
-    background: linear-gradient(90deg, var(--lt-pastel-mint-strong), var(--lt-pastel-sky-strong), var(--lt-pastel-lavender-strong));
+    background: linear-gradient(90deg, var(--lt-muted), var(--lt-muted), var(--lt-muted));
   }
 
   .lt-dash-count {
@@ -202,14 +202,14 @@ import '../../styles/app-screen.css';
 
   .lt-dash-screen .lt-dash-step[data-done='true']::after,
   .lt-dash-screen .lt-dash-step[data-done='true'] + .lt-dash-step::before {
-    background: var(--lt-pastel-mint-strong);
+    background: var(--lt-muted);
   }
 
   /* The next step is the one thing raised off the page: a soft lavender ring and a wash. */
   .lt-dash-screen .lt-dash-step[data-next='true'] {
-    border-color: color-mix(in oklab, var(--lt-pastel-lavender-strong) 75%, var(--lt-line));
-    background: linear-gradient(180deg, color-mix(in oklab, var(--lt-pastel-lavender) 40%, var(--lt-bg)), var(--lt-bg) 70%);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--lt-pastel-lavender) 70%, transparent), var(--lt-shadow-sm);
+    border-color: color-mix(in oklab, var(--lt-muted) 75%, var(--lt-line));
+    background: linear-gradient(180deg, color-mix(in oklab, var(--lt-surface) 40%, var(--lt-bg)), var(--lt-bg) 70%);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--lt-surface) 70%, transparent), var(--lt-shadow-sm);
   }
 
   /* Done steps step back: no lift, the raised ground, a smaller line of text. */
@@ -245,7 +245,7 @@ import '../../styles/app-screen.css';
 
   .lt-dash-screen .lt-dash-step[data-done='true'] .lt-dash-step-mark {
     border-color: transparent;
-    background: var(--lt-pastel-mint-strong);
+    background: var(--lt-muted);
     color: var(--lt-ink);
   }
 
@@ -261,7 +261,7 @@ import '../../styles/app-screen.css';
     position: absolute;
     inset: -4px;
     border-radius: inherit;
-    border: 2px solid var(--lt-pastel-lavender-strong);
+    border: 2px solid var(--lt-muted);
     opacity: 0;
   }
 
@@ -472,17 +472,17 @@ import '../../styles/app-screen.css';
   /* Next up, once there is a next: the hero of the board, on a sky wash. Text on it is ink or
      the secondary ink only. */
   .lt-dash-screen .lt-dash-card-next[data-filled='true'] {
-    border-color: color-mix(in oklab, var(--lt-pastel-sky-strong) 45%, var(--lt-line));
+    border-color: color-mix(in oklab, var(--lt-muted) 45%, var(--lt-line));
     background:
-      radial-gradient(60% 120% at 100% 0%, color-mix(in oklab, var(--lt-pastel-lavender) 80%, transparent), transparent 70%),
-      linear-gradient(135deg, var(--lt-pastel-sky), color-mix(in oklab, var(--lt-pastel-sky) 30%, var(--lt-bg)) 70%);
+      radial-gradient(60% 120% at 100% 0%, color-mix(in oklab, var(--lt-surface) 80%, transparent), transparent 70%),
+      linear-gradient(135deg, var(--lt-surface), color-mix(in oklab, var(--lt-surface) 30%, var(--lt-bg)) 70%);
   }
 
   /* The month's usage: a faint mint wash, and the figure held to the foot of the card when its row is
      taller than it. */
   .lt-dash-screen .lt-dash-board .lt-dash-card-credits {
     align-content: space-between;
-    background: linear-gradient(160deg, color-mix(in oklab, var(--lt-pastel-mint) 45%, var(--lt-bg)), var(--lt-bg) 60%);
+    background: linear-gradient(160deg, color-mix(in oklab, var(--lt-surface) 45%, var(--lt-bg)), var(--lt-bg) 60%);
   }
 
   .lt-dash-credit-body {
@@ -567,7 +567,7 @@ import '../../styles/app-screen.css';
     gap: 2px;
     padding: var(--lt-space-2) var(--lt-space-3);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-pastel-lavender);
+    background: var(--lt-surface);
     color: var(--lt-ink);
   }
 
@@ -577,7 +577,7 @@ import '../../styles/app-screen.css';
     align-items: center;
     gap: var(--lt-space-6);
     overflow: hidden;
-    background: linear-gradient(100deg, var(--lt-bg) 45%, color-mix(in oklab, var(--lt-pastel-lavender) 55%, var(--lt-bg)));
+    background: linear-gradient(100deg, var(--lt-bg) 45%, color-mix(in oklab, var(--lt-surface) 55%, var(--lt-bg)));
   }
 
   .lt-dash-lab-text {
@@ -591,7 +591,7 @@ import '../../styles/app-screen.css';
     overflow: hidden;
     border: 3px solid var(--lt-bg);
     border-radius: var(--lt-radius);
-    background: var(--lt-pastel-lavender);
+    background: var(--lt-surface);
     box-shadow: var(--lt-shadow-lift);
     transform: rotate(-2deg);
   }

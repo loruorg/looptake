@@ -115,7 +115,7 @@
   padding: var(--lt-space-2) var(--lt-space-3);
   border: 1px solid color-mix(in oklab, var(--lt-alert) 30%, var(--lt-line));
   border-radius: var(--lt-radius-sm);
-  background: color-mix(in oklab, var(--lt-pastel-rose) 55%, var(--lt-bg));
+  background: color-mix(in oklab, var(--lt-surface) 55%, var(--lt-bg));
   color: var(--lt-ink);
   font-size: var(--lt-step-label);
   line-height: 1.5;
@@ -131,7 +131,7 @@
 }
 
 .lt-auth-submit.lt-btn-primary:hover {
-  background: #27272a;
+  background: #d4d4d4;
 }
 
 .lt-auth-submit:active {

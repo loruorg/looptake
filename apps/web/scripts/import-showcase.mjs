@@ -7,7 +7,7 @@
  *   node scripts/import-showcase.mjs            write the file
  *   node scripts/import-showcase.mjs --check    fail when the file is stale
  *
- * Optional clip fields: `order` (a number; lower comes first in its group, before clips with no
+ * Optional clip fields: `silent` (true when the video has no sound track), `order` (a number; lower comes first in its group, before clips with no
  * order) and `replaces` (the slug of an older clip: the new clip takes its place on every page).
  *
  * A clip needs every field of `ShowcaseClip`, a group from `GROUPS`, a catalog model and media on
@@ -121,6 +121,7 @@ for (const file of files) {
       prompt: entry.prompt,
       ...(entry.brief ? { brief: entry.brief } : {}),
       ...(Array.isArray(entry.characters) && entry.characters.length ? { characters: entry.characters } : {}),
+      ...(entry.silent === true ? { silent: true } : {}),
       ...(entry.order !== undefined ? { order: entry.order } : {}),
       ...(entry.replaces ? { replaces: entry.replaces } : {}),
     });
