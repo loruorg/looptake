@@ -6,6 +6,28 @@ import type { ShowcaseClip, ShowcaseStill } from './showcase';
 
 export const SHOWCASE_V3: readonly ShowcaseClip[] = [
   {
+    "slug": "not-for-sale",
+    "title": "Not for sale",
+    "hook": "The rice is hers. Back off.",
+    "group": "mascots",
+    "model": "bytedance/seedance-2.5",
+    "tier": "720p",
+    "seconds": 10,
+    "usd": 2.3112,
+    "aspect": "9:16",
+    "video": "https://cdn.looptake.com/media/showcase/v3/not-for-sale.mp4",
+    "preview": "https://cdn.looptake.com/media/showcase/v3/not-for-sale-360.mp4",
+    "medium": "https://cdn.looptake.com/media/showcase/v3/not-for-sale-540.mp4",
+    "poster": "https://cdn.looptake.com/media/showcase/v3/not-for-sale.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/not-for-sale-360.jpg",
+    "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles.\nLocation: a real home kitchen at night, warm under-cabinet lights, a white rice cooker on the tiled counter with steam rising from its vent.\n0-2 s: the phone camera holds on the counter. DeepSeek-chan, the chubby whale girl in the navy maid dress with whale-fin ears and a whale tail, stands in front of the rice cooker with her arms spread wide to guard it, cheeks puffed.\n2-4 s: a real adult human hand reaches in from the right side of the frame toward the rice cooker lid. DeepSeek-chan slaps the back of the hand with her tiny hand (a soft pat) and shouts: \"Not for sale!\"\n4-7 s: the hand pulls back, then gently pokes her round tummy with one finger. She squeaks, her face turns red, she stamps her foot and shouts: \"And I'm NOT fat!\"\n7-10 s: she climbs up onto the rice cooker lid, sits on it with her arms crossed and her whale tail swishing, and glares at the camera. The rice cooker clicks and puffs a small cloud of steam around her.\nSound: kitchen room tone, fridge hum, the pat, the rice cooker click and steam hiss, her two lines.",
+    "brief": "DeepSeek-chan guards a rice cooker in a real kitchen: \"Not for sale! And I'm NOT fat!\"",
+    "characters": [
+      "deepseek-chan"
+    ],
+    "order": 1
+  },
+  {
     "slug": "absolutely-right",
     "title": "You're absolutely right!",
     "hook": "The cat was right. Obviously.",
@@ -24,7 +46,30 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "brief": "A real cat pushes a glass off the table and Claude-chan agrees: \"You're absolutely right!\"",
     "characters": [
       "claude-chan"
-    ]
+    ],
+    "order": 2
+  },
+  {
+    "slug": "server-busy",
+    "title": "Server busy",
+    "hook": "She will answer. Eventually.",
+    "group": "mascots",
+    "model": "bytedance/seedance-2.5",
+    "tier": "720p",
+    "seconds": 10,
+    "usd": 2.3112,
+    "aspect": "9:16",
+    "video": "https://cdn.looptake.com/media/showcase/v3/server-busy.mp4",
+    "preview": "https://cdn.looptake.com/media/showcase/v3/server-busy-360.mp4",
+    "medium": "https://cdn.looptake.com/media/showcase/v3/server-busy-540.mp4",
+    "poster": "https://cdn.looptake.com/media/showcase/v3/server-busy.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/server-busy-360.jpg",
+    "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles. The only text in the frame is the little paper sign that reads \"SERVER BUSY\"; keep it sharp, unchanged and still.\nLocation: a real busy dumpling shop at lunchtime, fluorescent lights, customers chatting and eating in the background.\n0-3 s: DeepSeek-chan, the chubby whale girl in the navy maid dress with whale-fin ears and a whale tail, sits on the table next to a bamboo steamer of dumplings, chewing happily with her eyes closed. A real human hand slides a smartphone with a glowing screen across the table toward her.\n3-6 s: without opening her eyes and still chewing, she pushes the phone away with one tiny hand, points at the little \"SERVER BUSY\" sign in front of her, and mumbles with her mouth full: \"Server busy. Try again later.\"\n6-10 s: she picks another dumpling from the steamer with her tiny chopsticks and stuffs it into her mouth, cheeks bulging, blissful. The hand slowly pulls the phone back out of frame.\nSound: restaurant chatter, clinking bowls and chopsticks, her muffled chewing, her one line.",
+    "brief": "DeepSeek-chan eats dumplings in a real dumpling shop and waves off a phone: \"Server busy. Try again later.\"",
+    "characters": [
+      "deepseek-chan"
+    ],
+    "order": 3
   },
   {
     "slug": "be-quiet",
@@ -177,84 +222,6 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     ]
   },
   {
-    "slug": "not-for-sale",
-    "title": "Not for sale",
-    "hook": "The rice is hers. Back off.",
-    "group": "mascots",
-    "model": "bytedance/seedance-2.5",
-    "tier": "720p",
-    "seconds": 10,
-    "usd": 2.3112,
-    "aspect": "9:16",
-    "video": "https://cdn.looptake.com/media/showcase/v3/not-for-sale.mp4",
-    "preview": "https://cdn.looptake.com/media/showcase/v3/not-for-sale-360.mp4",
-    "medium": "https://cdn.looptake.com/media/showcase/v3/not-for-sale-540.mp4",
-    "poster": "https://cdn.looptake.com/media/showcase/v3/not-for-sale.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/not-for-sale-360.jpg",
-    "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles.\nLocation: a real home kitchen at night, warm under-cabinet lights, a white rice cooker on the tiled counter with steam rising from its vent.\n0-2 s: the phone camera holds on the counter. DeepSeek-chan, the chubby whale girl in the navy maid dress with whale-fin ears and a whale tail, stands in front of the rice cooker with her arms spread wide to guard it, cheeks puffed.\n2-4 s: a real adult human hand reaches in from the right side of the frame toward the rice cooker lid. DeepSeek-chan slaps the back of the hand with her tiny hand (a soft pat) and shouts: \"Not for sale!\"\n4-7 s: the hand pulls back, then gently pokes her round tummy with one finger. She squeaks, her face turns red, she stamps her foot and shouts: \"And I'm NOT fat!\"\n7-10 s: she climbs up onto the rice cooker lid, sits on it with her arms crossed and her whale tail swishing, and glares at the camera. The rice cooker clicks and puffs a small cloud of steam around her.\nSound: kitchen room tone, fridge hum, the pat, the rice cooker click and steam hiss, her two lines.",
-    "brief": "DeepSeek-chan guards a rice cooker in a real kitchen: \"Not for sale! And I'm NOT fat!\"",
-    "characters": [
-      "deepseek-chan"
-    ]
-  },
-  {
-    "slug": "server-busy",
-    "title": "Server busy",
-    "hook": "She will answer. Eventually.",
-    "group": "mascots",
-    "model": "bytedance/seedance-2.5",
-    "tier": "720p",
-    "seconds": 10,
-    "usd": 2.3112,
-    "aspect": "9:16",
-    "video": "https://cdn.looptake.com/media/showcase/v3/server-busy.mp4",
-    "preview": "https://cdn.looptake.com/media/showcase/v3/server-busy-360.mp4",
-    "medium": "https://cdn.looptake.com/media/showcase/v3/server-busy-540.mp4",
-    "poster": "https://cdn.looptake.com/media/showcase/v3/server-busy.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/server-busy-360.jpg",
-    "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles. The only text in the frame is the little paper sign that reads \"SERVER BUSY\"; keep it sharp, unchanged and still.\nLocation: a real busy dumpling shop at lunchtime, fluorescent lights, customers chatting and eating in the background.\n0-3 s: DeepSeek-chan, the chubby whale girl in the navy maid dress with whale-fin ears and a whale tail, sits on the table next to a bamboo steamer of dumplings, chewing happily with her eyes closed. A real human hand slides a smartphone with a glowing screen across the table toward her.\n3-6 s: without opening her eyes and still chewing, she pushes the phone away with one tiny hand, points at the little \"SERVER BUSY\" sign in front of her, and mumbles with her mouth full: \"Server busy. Try again later.\"\n6-10 s: she picks another dumpling from the steamer with her tiny chopsticks and stuffs it into her mouth, cheeks bulging, blissful. The hand slowly pulls the phone back out of frame.\nSound: restaurant chatter, clinking bowls and chopsticks, her muffled chewing, her one line.",
-    "brief": "DeepSeek-chan eats dumplings in a real dumpling shop and waves off a phone: \"Server busy. Try again later.\"",
-    "characters": [
-      "deepseek-chan"
-    ]
-  },
-  {
-    "slug": "hero-falls-dive",
-    "title": "Into the falls",
-    "hook": "Dive the falls. Land in neon.",
-    "group": "hero",
-    "model": "bytedance/seedance-2.5",
-    "tier": "720p",
-    "seconds": 5.1,
-    "usd": 2.46,
-    "aspect": "16:9",
-    "video": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive.mp4",
-    "preview": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive-360.mp4",
-    "medium": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive-540.mp4",
-    "poster": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive-360.jpg",
-    "prompt": "FPV drone dive, one continuous shot, photoreal, big-budget film look. Continue exactly from the first frame. From the very first frame the drone plunges straight down the face of the roaring waterfall at high speed, skimming the falling water, droplets smacking the lens. After one second it barrel-rolls and rips through the thin veil of mist in a split second, and the vast neon city at night is instantly sharp and clear below: the drone dives between glowing magenta and cyan towers, past streams of flying traffic, still accelerating, the towers rushing past on both sides for the rest of the shot. The city is always visible after the first second; never a grey frame. Sound: roaring water and a wind rush that drops into a deep synth bass hit and city hum. No on-screen text.",
-    "brief": "An FPV drone dives down a giant jungle waterfall, punches through the mist and bursts out over a neon city at night"
-  },
-  {
-    "slug": "hero-flambe",
-    "title": "Flambé",
-    "hook": "One splash of brandy. Fireball.",
-    "group": "hero",
-    "model": "bytedance/seedance-2.5",
-    "tier": "720p",
-    "seconds": 5.1,
-    "usd": 1.3,
-    "aspect": "16:9",
-    "video": "https://cdn.looptake.com/media/showcase/v3/hero-flambe.mp4",
-    "preview": "https://cdn.looptake.com/media/showcase/v3/hero-flambe-360.mp4",
-    "medium": "https://cdn.looptake.com/media/showcase/v3/hero-flambe-540.mp4",
-    "poster": "https://cdn.looptake.com/media/showcase/v3/hero-flambe.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-flambe-360.jpg",
-    "prompt": "Slow-motion macro food commercial shot, photoreal, dark kitchen. Continue exactly from the first frame. From the very first frame the brandy ignites: a huge orange and blue fireball erupts out of the pan and rolls up toward the camera in super slow motion, flames curling like liquid, glowing droplets of butter flying through the fire, the golden scallops glistening underneath. The chef's hand gives the pan one flick and the scallops jump and flip through the flames. The camera pushes in through the fire. Sound: a deep whump of ignition, a roaring flame, sizzling butter. No on-screen text.",
-    "brief": "Slow-motion macro of a flambé: a fireball erupts from a pan of scallops and rolls toward the lens"
-  },
-  {
     "slug": "hero-flame-dress",
     "title": "Red to flame",
     "hook": "Her dress catches fire mid-spin.",
@@ -270,7 +237,8 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-flame-dress.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-flame-dress-360.jpg",
     "prompt": "Fashion film shot, photoreal, dark stage with haze and one warm spotlight. Continue exactly from the first frame. From the very first frame the dancer spins fast and the camera orbits her in the opposite direction. Mid-spin the hem of her red silk dress catches fire and the whole flaring skirt turns into a swirling ring of real orange flame and glowing embers that follows her spin, lighting her face, sparks spiralling up into the haze. She stops sharply in a strong pose, arms out, and the flames trail off her dress into drifting embers. Her face stays the same and calm throughout. Sound: a big whoosh of fire, crackling embers, one deep drum hit. No on-screen text.",
-    "brief": "A dancer spins on a dark stage and her red silk dress turns into a ring of fire, then she stops in a pose"
+    "brief": "A dancer spins on a dark stage and her red silk dress turns into a ring of fire, then she stops in a pose",
+    "order": 1
   },
   {
     "slug": "hero-kraken-lighthouse",
@@ -288,7 +256,65 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-kraken-lighthouse.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-kraken-lighthouse-360.jpg",
     "prompt": "Epic monster movie shot, photoreal, night storm at sea. Continue exactly from the first frame. From the very first frame lightning flashes and the colossal red tentacle squeezes the lighthouse: stones crack and burst out of the tower, the lamp at the top shatters in a shower of sparks and the beam dies, a second tentacle smashes up out of the boiling sea and a huge wave explodes over the rocks toward the camera. Camera: a fast aerial push-in through the sheets of rain toward the tower, shaking in the wind, another lightning bolt lights everything blue-white. Sound: thunder, roaring sea, cracking stone, a deep creature groan. No on-screen text.",
-    "brief": "A giant kraken tentacle crushes a lighthouse in a lightning storm and a huge wave explodes toward the camera"
+    "brief": "A giant kraken tentacle crushes a lighthouse in a lightning storm and a huge wave explodes toward the camera",
+    "order": 2
+  },
+  {
+    "slug": "hero-sprint-chalk",
+    "title": "Off the blocks",
+    "hook": "One push. A storm of chalk.",
+    "group": "hero",
+    "model": "bytedance/seedance-2.5",
+    "tier": "720p",
+    "seconds": 5.1,
+    "usd": 1.34,
+    "aspect": "16:9",
+    "video": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk.mp4",
+    "preview": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk-360.mp4",
+    "medium": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk-540.mp4",
+    "poster": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk-360.jpg",
+    "prompt": "Bullet-time sports commercial shot, photoreal, anamorphic. Continue exactly from the first frame. From the very first frame the sprinter explodes out of the starting blocks: a huge cloud of white chalk bursts off her hands and the track in super slow motion, chalk particles hanging and swirling in the hard white light while the camera glides around her in a half orbit at ground level, her face fierce, every muscle tense. Then time snaps back to full speed and she rockets away down the red track, the camera whipping to follow her as the chalk cloud is left behind. Sound: the crack of a starting pistol, a deep slowed-down boom, then a sharp whoosh. No on-screen text.",
+    "brief": "Bullet-time shot of a sprinter exploding off the blocks in a cloud of chalk, then snapping back to full speed",
+    "order": 3
+  },
+  {
+    "slug": "hero-falls-dive",
+    "title": "Into the falls",
+    "hook": "Dive the falls. Land in neon.",
+    "group": "hero",
+    "model": "bytedance/seedance-2.5",
+    "tier": "720p",
+    "seconds": 5.1,
+    "usd": 2.46,
+    "aspect": "16:9",
+    "video": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive.mp4",
+    "preview": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive-360.mp4",
+    "medium": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive-540.mp4",
+    "poster": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive-360.jpg",
+    "prompt": "FPV drone dive, one continuous shot, photoreal, big-budget film look. Continue exactly from the first frame. From the very first frame the drone plunges straight down the face of the roaring waterfall at high speed, skimming the falling water, droplets smacking the lens. After one second it barrel-rolls and rips through the thin veil of mist in a split second, and the vast neon city at night is instantly sharp and clear below: the drone dives between glowing magenta and cyan towers, past streams of flying traffic, still accelerating, the towers rushing past on both sides for the rest of the shot. The city is always visible after the first second; never a grey frame. Sound: roaring water and a wind rush that drops into a deep synth bass hit and city hum. No on-screen text.",
+    "brief": "An FPV drone dives down a giant jungle waterfall, punches through the mist and bursts out over a neon city at night",
+    "order": 4
+  },
+  {
+    "slug": "hero-flambe",
+    "title": "Flambé",
+    "hook": "One splash of brandy. Fireball.",
+    "group": "hero",
+    "model": "bytedance/seedance-2.5",
+    "tier": "720p",
+    "seconds": 5.1,
+    "usd": 1.3,
+    "aspect": "16:9",
+    "video": "https://cdn.looptake.com/media/showcase/v3/hero-flambe.mp4",
+    "preview": "https://cdn.looptake.com/media/showcase/v3/hero-flambe-360.mp4",
+    "medium": "https://cdn.looptake.com/media/showcase/v3/hero-flambe-540.mp4",
+    "poster": "https://cdn.looptake.com/media/showcase/v3/hero-flambe.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-flambe-360.jpg",
+    "prompt": "Slow-motion macro food commercial shot, photoreal, dark kitchen. Continue exactly from the first frame. From the very first frame the brandy ignites: a huge orange and blue fireball erupts out of the pan and rolls up toward the camera in super slow motion, flames curling like liquid, glowing droplets of butter flying through the fire, the golden scallops glistening underneath. The chef's hand gives the pan one flick and the scallops jump and flip through the flames. The camera pushes in through the fire. Sound: a deep whump of ignition, a roaring flame, sizzling butter. No on-screen text.",
+    "brief": "Slow-motion macro of a flambé: a fireball erupts from a pan of scallops and rolls toward the lens",
+    "order": 5
   },
   {
     "slug": "hero-night-drift",
@@ -325,24 +351,6 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-skate-gap-360.jpg",
     "prompt": "Fisheye skate video shot, photoreal, golden hour. Continue exactly from the first frame. From the very first frame the skater pushes hard and rolls fast toward the stair set, pops a huge ollie and flies over all the stairs; the camera, low on a follow board, races right under him so his board passes over the lens with the low sun flaring through the gap. He lands hard at the bottom with a crack of wheels, rolls away fast and throws one fist in the air; the camera whips around to follow him. Sound: wheels roaring on concrete, the snap of the tail, the landing slam, a friend shouting. No on-screen text.",
     "brief": "Fisheye skate shot at golden hour: a skater ollies a big stair set, the board passes over the lens, he lands and throws a fist up"
-  },
-  {
-    "slug": "hero-sprint-chalk",
-    "title": "Off the blocks",
-    "hook": "One push. A storm of chalk.",
-    "group": "hero",
-    "model": "bytedance/seedance-2.5",
-    "tier": "720p",
-    "seconds": 5.1,
-    "usd": 1.34,
-    "aspect": "16:9",
-    "video": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk.mp4",
-    "preview": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk-360.mp4",
-    "medium": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk-540.mp4",
-    "poster": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk-360.jpg",
-    "prompt": "Bullet-time sports commercial shot, photoreal, anamorphic. Continue exactly from the first frame. From the very first frame the sprinter explodes out of the starting blocks: a huge cloud of white chalk bursts off her hands and the track in super slow motion, chalk particles hanging and swirling in the hard white light while the camera glides around her in a half orbit at ground level, her face fierce, every muscle tense. Then time snaps back to full speed and she rockets away down the red track, the camera whipping to follow her as the chalk cloud is left behind. Sound: the crack of a starting pistol, a deep slowed-down boom, then a sharp whoosh. No on-screen text.",
-    "brief": "Bullet-time shot of a sprinter exploding off the blocks in a cloud of chalk, then snapping back to full speed"
   },
   {
     "slug": "prod-not-a-diamond",

@@ -15,7 +15,8 @@
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive-360.jpg",
     "prompt": "FPV drone dive, one continuous shot, photoreal, big-budget film look. Continue exactly from the first frame. From the very first frame the drone plunges straight down the face of the roaring waterfall at high speed, skimming the falling water, droplets smacking the lens. After one second it barrel-rolls and rips through the thin veil of mist in a split second, and the vast neon city at night is instantly sharp and clear below: the drone dives between glowing magenta and cyan towers, past streams of flying traffic, still accelerating, the towers rushing past on both sides for the rest of the shot. The city is always visible after the first second; never a grey frame. Sound: roaring water and a wind rush that drops into a deep synth bass hit and city hum. No on-screen text.",
-    "brief": "An FPV drone dives down a giant jungle waterfall, punches through the mist and bursts out over a neon city at night"
+    "brief": "An FPV drone dives down a giant jungle waterfall, punches through the mist and bursts out over a neon city at night",
+    "order": 4
   },
   {
     "slug": "hero-flambe",
@@ -33,7 +34,8 @@
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-flambe.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-flambe-360.jpg",
     "prompt": "Slow-motion macro food commercial shot, photoreal, dark kitchen. Continue exactly from the first frame. From the very first frame the brandy ignites: a huge orange and blue fireball erupts out of the pan and rolls up toward the camera in super slow motion, flames curling like liquid, glowing droplets of butter flying through the fire, the golden scallops glistening underneath. The chef's hand gives the pan one flick and the scallops jump and flip through the flames. The camera pushes in through the fire. Sound: a deep whump of ignition, a roaring flame, sizzling butter. No on-screen text.",
-    "brief": "Slow-motion macro of a flambé: a fireball erupts from a pan of scallops and rolls toward the lens"
+    "brief": "Slow-motion macro of a flambé: a fireball erupts from a pan of scallops and rolls toward the lens",
+    "order": 5
   },
   {
     "slug": "hero-flame-dress",
@@ -51,7 +53,8 @@
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-flame-dress.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-flame-dress-360.jpg",
     "prompt": "Fashion film shot, photoreal, dark stage with haze and one warm spotlight. Continue exactly from the first frame. From the very first frame the dancer spins fast and the camera orbits her in the opposite direction. Mid-spin the hem of her red silk dress catches fire and the whole flaring skirt turns into a swirling ring of real orange flame and glowing embers that follows her spin, lighting her face, sparks spiralling up into the haze. She stops sharply in a strong pose, arms out, and the flames trail off her dress into drifting embers. Her face stays the same and calm throughout. Sound: a big whoosh of fire, crackling embers, one deep drum hit. No on-screen text.",
-    "brief": "A dancer spins on a dark stage and her red silk dress turns into a ring of fire, then she stops in a pose"
+    "brief": "A dancer spins on a dark stage and her red silk dress turns into a ring of fire, then she stops in a pose",
+    "order": 1
   },
   {
     "slug": "hero-kraken-lighthouse",
@@ -69,7 +72,8 @@
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-kraken-lighthouse.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-kraken-lighthouse-360.jpg",
     "prompt": "Epic monster movie shot, photoreal, night storm at sea. Continue exactly from the first frame. From the very first frame lightning flashes and the colossal red tentacle squeezes the lighthouse: stones crack and burst out of the tower, the lamp at the top shatters in a shower of sparks and the beam dies, a second tentacle smashes up out of the boiling sea and a huge wave explodes over the rocks toward the camera. Camera: a fast aerial push-in through the sheets of rain toward the tower, shaking in the wind, another lightning bolt lights everything blue-white. Sound: thunder, roaring sea, cracking stone, a deep creature groan. No on-screen text.",
-    "brief": "A giant kraken tentacle crushes a lighthouse in a lightning storm and a huge wave explodes toward the camera"
+    "brief": "A giant kraken tentacle crushes a lighthouse in a lightning storm and a huge wave explodes toward the camera",
+    "order": 2
   },
   {
     "slug": "hero-night-drift",
@@ -123,6 +127,7 @@
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk-360.jpg",
     "prompt": "Bullet-time sports commercial shot, photoreal, anamorphic. Continue exactly from the first frame. From the very first frame the sprinter explodes out of the starting blocks: a huge cloud of white chalk bursts off her hands and the track in super slow motion, chalk particles hanging and swirling in the hard white light while the camera glides around her in a half orbit at ground level, her face fierce, every muscle tense. Then time snaps back to full speed and she rockets away down the red track, the camera whipping to follow her as the chalk cloud is left behind. Sound: the crack of a starting pistol, a deep slowed-down boom, then a sharp whoosh. No on-screen text.",
-    "brief": "Bullet-time shot of a sprinter exploding off the blocks in a cloud of chalk, then snapping back to full speed"
+    "brief": "Bullet-time shot of a sprinter exploding off the blocks in a cloud of chalk, then snapping back to full speed",
+    "order": 3
   }
 ]

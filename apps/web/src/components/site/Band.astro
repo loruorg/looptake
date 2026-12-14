@@ -1,10 +1,11 @@
 ---
 /**
- * A full-bleed section in one tone. Sections are told apart by tone and scale, never by a rule.
- * The heading is always an h2; `head` content (a lede, actions) follows it.
+ * A full-bleed section on the one black ground. Sections are told apart by scale, never by a
+ * rule or a colour block. The heading is always an h2; `head` content (a lede, actions) follows it.
  */
 interface Props {
-  tone?: 'night' | 'ink' | 'bone' | 'rec';
+  /** Ignored: the site has one ground. Kept so older pages still build; drop it from callers. */
+  tone?: string;
   id?: string;
   title?: string;
   lede?: string;
@@ -14,11 +15,11 @@ interface Props {
   class?: string;
 }
 
-const { tone = 'night', id, title, lede, wide = false, tight = false, class: extra } = Astro.props;
+const { id, title, lede, wide = false, tight = false, class: extra } = Astro.props;
 const headed = Boolean(title || lede || Astro.slots.has('head'));
 ---
 
-<section id={id} class:list={['lt-band', `lt-tone-${tone}`, tight && 'lt-band-tight', extra]}>
+<section id={id} class:list={['lt-band', tight && 'lt-band-tight', extra]}>
   <div class:list={['lt-rail', wide && 'lt-rail-wide']}>
     {
       headed && (

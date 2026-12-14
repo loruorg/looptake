@@ -1,8 +1,9 @@
 ---
 /**
- * Rows of clips that drift sideways, alternate rows the other way. Each row is drawn twice so the
- * loop has no seam; the second copy is hidden from assistive tech and under reduced motion, where
- * the wall becomes a row you scroll.
+ * Rows of clips that drift sideways, alternate rows the other way, and shift a little more as the
+ * page scrolls. `tilt` sets the band at an angle so it runs across the edge of the next section.
+ * Each row is drawn twice so the loop has no seam; the second copy is hidden from assistive tech
+ * and under reduced motion, where the wall becomes a row you scroll.
  */
 import ClipTile from './ClipTile.astro';
 import type { ShowcaseClip } from '../../data/showcase';
@@ -12,22 +13,25 @@ interface Props {
   /** Seconds for one full loop of a row. */
   speed?: number;
   label: string;
+  tilt?: boolean;
+  /** Offer sound on tap; pass the speaker button's name. */
+  soundLabel?: string;
 }
 
-const { rows, speed = 90, label } = Astro.props;
+const { rows, speed = 90, label, tilt = false, soundLabel } = Astro.props;
 ---
 
-<div class="lt-wall" role="region" aria-label={label} style={`--lt-wall-speed: ${speed}s`}>
+<div class:list={['lt-wall', tilt && 'lt-wall-tilt']} role="region" aria-label={label} style={`--lt-wall-speed: ${speed}s`}>
   {
     rows
       .filter((row) => row.length)
       .map((row, i) => (
         <div class="lt-wall-row" data-reverse={i % 2 ? '' : undefined}>
           {row.map((clip) => (
-            <ClipTile clip={clip} />
+            <ClipTile clip={clip} title="" sound={Boolean(soundLabel)} soundLabel={soundLabel} />
           ))}
           {row.map((clip) => (
-            <ClipTile clip={clip} copy />
+            <ClipTile clip={clip} title="" copy />
           ))}
         </div>
       ))

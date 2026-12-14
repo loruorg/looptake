@@ -18,7 +18,8 @@
     "brief": "A real cat pushes a glass off the table and Claude-chan agrees: \"You're absolutely right!\"",
     "characters": [
       "claude-chan"
-    ]
+    ],
+    "order": 2
   },
   {
     "slug": "be-quiet",
@@ -189,7 +190,8 @@
     "brief": "DeepSeek-chan guards a rice cooker in a real kitchen: \"Not for sale! And I'm NOT fat!\"",
     "characters": [
       "deepseek-chan"
-    ]
+    ],
+    "order": 1
   },
   {
     "slug": "server-busy",
@@ -210,6 +212,7 @@
     "brief": "DeepSeek-chan eats dumplings in a real dumpling shop and waves off a phone: \"Server busy. Try again later.\"",
     "characters": [
       "deepseek-chan"
-    ]
+    ],
+    "order": 3
   }
 ]

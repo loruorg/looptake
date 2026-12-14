@@ -310,9 +310,49 @@
   }
 }
 
+/* The band at an angle, wider than the screen so its corners never show. The section that holds
+   it clips sideways only, so the band runs over the edge into the next section. */
+.lt-wall-tilt {
+  position: relative;
+  z-index: 1;
+  width: 116vw;
+  margin-inline: -8vw;
+  rotate: -4deg;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-wall-row {
+      animation:
+        lt-drift var(--lt-wall-speed, 90s) linear infinite,
+        lt-wall-shift linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, cover;
+    }
+    .lt-wall-row[data-reverse] {
+      animation-direction: reverse, normal;
+      --lt-shift: -12vw;
+    }
+  }
+}
+
+@keyframes lt-wall-shift {
+  from {
+    translate: calc(-1 * var(--lt-shift, 12vw)) 0;
+  }
+  to {
+    translate: var(--lt-shift, 12vw) 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lt-wall {
     overflow-x: auto;
+  }
+  .lt-wall-tilt {
+    width: auto;
+    margin-inline: 0;
+    rotate: none;
   }
   .lt-wall-row [data-copy] {
     display: none;
@@ -622,4 +662,45 @@
   box-shadow: none;
   color: #ffffff;
   text-shadow: 0 1px 8px rgb(0 0 0 / 0.7);
+}
+
+/* ── sound: a speaker on clips that have sound ───────────────────────────── */
+
+.lt-tile[data-sound-host] {
+  cursor: pointer;
+}
+
+.lt-tile-sound {
+  position: absolute;
+  inset: auto 0.625rem 0.625rem auto;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.6);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.lt-tile-sound .lt-sound-on,
+.lt-tile[data-loud] .lt-sound-off {
+  display: none;
+}
+
+.lt-tile[data-loud] .lt-sound-on {
+  display: inline;
+}
+
+.lt-tile[data-loud] .lt-tile-sound {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* A tile with a speaker keeps its caption clear of it. */
+.lt-tile[data-sound-host] figcaption {
+  padding-right: 3.75rem;
 }

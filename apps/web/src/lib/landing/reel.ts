@@ -1,93 +1,77 @@
 /**
- * The hero reel: a strip of vertical clips that cut to new ones in turn, like a trailer. The
- * posters are in the HTML and paint first; the videos start after the page has loaded. Each tile
- * holds two videos and swaps them only when the next one has a frame, so a cut is never black.
+ * The hero reel: one full-bleed stage that hard-cuts from clip to clip, like a trailer. The poster
+ * is in the HTML and paints first. The first clip starts as soon as this runs; the next clip loads
+ * in the back video while the front one plays, so a cut is never black.
  *
- * Under reduced motion, Save-Data or a slow connection nothing loads: the posters stay, a still.
+ * The stage holds two pools: wide clips for a landscape screen, tall clips for a portrait one.
+ * Under reduced motion or Save-Data nothing loads and the poster stays.
  */
 import { prefersReducedMotion } from '../motion';
 
-interface ReelClip {
-  src: string;
-  model: string;
-}
-
-
-type Connection = { saveData?: boolean; effectiveType?: string };
+type Connection = { saveData?: boolean };
 
 function still(): boolean {
   const c = (navigator as Navigator & { connection?: Connection }).connection;
-  return prefersReducedMotion() || c?.saveData === true || /(^|-)2g|3g/.test(c?.effectiveType ?? '');
+  return prefersReducedMotion() || c?.saveData === true;
 }
 
 export function startReel(root: HTMLElement): void {
-  const pool: ReelClip[] = JSON.parse(root.dataset.reel ?? '[]');
-  /** One cut somewhere in the reel this often. */
-  const cutMs = Number(root.dataset.cut) || 1000;
-  if (!pool.length || still()) return;
+  if (still()) return;
+  const wide = matchMedia('(min-aspect-ratio: 1/1)').matches;
+  const pool: string[] = JSON.parse((wide ? root.dataset.wide : root.dataset.tall) ?? '[]');
+  const cutMs = Number(root.dataset.cut) || 1200;
+  const videos = [...root.querySelectorAll<HTMLVideoElement>('video')];
+  if (pool.length < 2 || videos.length < 2) return;
 
-  const tiles = [...root.querySelectorAll<HTMLElement>('[data-reel-tile]')].filter((t) => t.offsetParent !== null);
-  if (!tiles.length) return;
-
-  const showing = tiles.map((_, i) => i % pool.length);
-  let next = tiles.length % pool.length;
-  let turn = 0;
+  let front = 0;
+  let index = 0;
   let timer = 0;
+  let running = false;
 
-  const videosOf = (tile: HTMLElement) => [...tile.querySelectorAll('video')] as [HTMLVideoElement, HTMLVideoElement];
-  const label = (tile: HTMLElement, clip: ReelClip) => {
-    const el = tile.querySelector('[data-reel-model]');
-    if (el) el.textContent = clip.model;
+  const load = (v: HTMLVideoElement, i: number) => {
+    v.src = pool[i % pool.length];
+    v.load();
   };
 
-  /** Plays `clip` in `video` and brings it to the front of `tile` once it has a frame. */
-  const show = (tile: HTMLElement, video: HTMLVideoElement, clip: ReelClip, done: () => void) => {
-    const go = () =>
-      video
-        .play()
-        .then(() => {
-          for (const v of videosOf(tile)) {
-            if (v === video) v.dataset.front = '';
-            else {
-              delete v.dataset.front;
-              v.pause();
-            }
-          }
-          label(tile, clip);
-          done();
-        })
-        .catch(() => {});
-    if (video.getAttribute('src') !== clip.src) video.src = clip.src;
-    if (video.readyState >= 2) go();
-    else video.addEventListener('loadeddata', go, { once: true });
-  };
-
-  tiles.forEach((tile, i) => show(tile, videosOf(tile)[0], pool[showing[i]], () => {}));
-
+  /** Brings the back video to the front once it can play, then loads the next clip behind it. */
   const cut = () => {
-    const i = turn % tiles.length;
-    turn += 1;
-    const tile = tiles[i];
-    const [a, b] = videosOf(tile);
-    const back = a.dataset.front !== undefined ? b : a;
-    let k = next;
-    for (let tries = 0; tries < pool.length && showing.includes(k); tries += 1) k = (k + 1) % pool.length;
-    next = (k + 1) % pool.length;
-    show(tile, back, pool[k], () => {
-      showing[i] = k;
-    });
+    const back = videos[1 - front];
+    if (back.readyState < 2) return;
+    back.currentTime = 0;
+    back
+      .play()
+      .then(() => {
+        back.dataset.front = '';
+        delete videos[front].dataset.front;
+        videos[front].pause();
+        front = 1 - front;
+        index += 1;
+        load(videos[1 - front], index + 1);
+      })
+      .catch(() => {});
   };
 
   const run = (on: boolean) => {
+    if (on === running) return;
+    running = on;
     clearInterval(timer);
-    if (on) timer = window.setInterval(cut, cutMs);
-    for (const tile of tiles) {
-      const front = videosOf(tile).find((v) => v.dataset.front !== undefined);
-      if (!front) continue;
-      if (on) front.play().catch(() => {});
-      else front.pause();
-    }
+    if (on) {
+      timer = window.setInterval(cut, cutMs);
+      videos[front].play().catch(() => {});
+    } else videos[front].pause();
   };
+
+  const first = videos[0];
+  first.addEventListener(
+    'playing',
+    () => {
+      first.dataset.front = '';
+      load(videos[1], 1);
+    },
+    { once: true },
+  );
+  load(first, 0);
+  first.play().catch(() => {});
 
   let visible = true;
   new IntersectionObserver(([entry]) => {
@@ -95,4 +79,5 @@ export function startReel(root: HTMLElement): void {
     run(visible && !document.hidden);
   }).observe(root);
   document.addEventListener('visibilitychange', () => run(visible && !document.hidden));
+  run(true);
 }

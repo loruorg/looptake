@@ -69,7 +69,6 @@ test('the product names stay in English in every language', () => {
   for (const lang of LOCALES) {
     const dict = DICTIONARIES[lang];
     assert.match(dict.home.ads.lede, /UGC/, lang);
-    assert.match(dict.home.host.cloud.name, /Looptake Cloud/, lang);
     assert.match(dict.pricing.features.paid.join(' '), /ViceVox/, lang);
   }
 });

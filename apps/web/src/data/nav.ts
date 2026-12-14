@@ -19,7 +19,7 @@ export interface NavSection {
 
 // ── header ──
 
-/** The source code. External: the only link in the header that leaves the site. */
+/** The source code. Linked once, from the footer's open-source line. */
 export const GITHUB_URL = 'https://github.com/loruorg/looptake';
 
 export const HEADER_SECTIONS: readonly NavSection[] = [
@@ -40,7 +40,7 @@ export const HEADER_SECTIONS: readonly NavSection[] = [
     id: 'compare',
     label: 'Compare',
     links: [
-      { href: '/higgsfield-alternative', label: 'Higgsfield alternative', blurb: 'No credits, and you can self-host.' },
+      { href: '/higgsfield-alternative', label: 'Higgsfield alternative', blurb: 'No credits. Lower prices.' },
       { href: '/compare', label: 'All comparisons', blurb: 'Looptake against other studios.' },
       { href: '/alternatives', label: 'Alternatives', blurb: 'Switching from another tool.' },
       { href: '/best', label: 'Best-of guides', blurb: 'Tool roundups by category.' },
@@ -59,12 +59,10 @@ export const HEADER_SECTIONS: readonly NavSection[] = [
   },
 ];
 
-export const HEADER_MODELS: NavLink = { href: '/models', label: 'Models', blurb: 'Every model and what it does best.' };
-export const HEADER_SELF_HOST: NavLink = { href: '/open-source', label: 'Self-host' };
 export const HEADER_PRICING: NavLink = { href: '/pricing', label: 'Pricing' };
 
 /** Top-level links after the groups. */
-export const HEADER_LINKS: readonly NavLink[] = [HEADER_MODELS, HEADER_SELF_HOST, HEADER_PRICING];
+export const HEADER_LINKS: readonly NavLink[] = [HEADER_PRICING];
 
 export const HEADER_ACTIONS = {
   secondary: { href: '/app/sign-in', label: 'Sign in' },
@@ -83,7 +81,6 @@ export const FOOTER_SECTIONS: readonly NavSection[] = [
       { href: '/effects', label: 'Effects' },
       { href: '/apps', label: 'Apps' },
       { href: '/providers', label: 'Providers' },
-      { href: '/models', label: 'Models' },
     ],
   },
   {
@@ -96,11 +93,9 @@ export const FOOTER_SECTIONS: readonly NavSection[] = [
     ],
   },
   {
-    id: 'open-source',
-    label: 'Open source',
+    id: 'product',
+    label: 'Product',
     links: [
-      { href: '/open-source', label: 'Self-host' },
-      { href: GITHUB_URL, label: 'GitHub' },
       { href: '/changelog', label: 'Changelog' },
       { href: '/roadmap', label: 'Roadmap' },
       { href: '/pricing', label: 'Pricing' },
@@ -190,7 +185,6 @@ export const HUBS: readonly Hub[] = [
 /** Every top-level page outside a hub, so nothing is unreachable. */
 export const STANDALONE_PAGES: readonly NavLink[] = [
   { href: '/', label: 'Home' },
-  { href: '/open-source', label: 'Self-host' },
   { href: '/productions', label: 'Productions' },
   { href: '/providers', label: 'Providers' },
   { href: '/higgsfield-alternative', label: 'Higgsfield alternative' },
@@ -198,7 +192,6 @@ export const STANDALONE_PAGES: readonly NavLink[] = [
   { href: '/viral-video-remix', label: 'Viral video remix' },
   { href: '/clip-long-videos', label: 'Clip long videos' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/models', label: 'Models' },
   { href: '/go-viral', label: 'How it works' },
   { href: '/product-demo', label: 'Product demo' },
   { href: '/ai-influencers', label: 'AI avatars and influencers' },

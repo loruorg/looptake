@@ -134,3 +134,70 @@ function hover(v: HTMLVideoElement): void {
     sync();
   });
 }
+
+/**
+ * Sound on tap. A tap on a `[data-sound-host]` (or its `[data-sound]` button) plays its video with
+ * sound: it swaps the silent preview for the full clip (`data-sound-src`) at the same moment and
+ * unmutes it. One clip has sound at a time. Once the visitor has turned sound on, hovering another
+ * clip with sound moves the sound there. A clip that leaves the screen goes quiet.
+ */
+export function startSound(): void {
+  const hosts = [...document.querySelectorAll<HTMLElement>('[data-sound-host]')];
+  if (!hosts.length) return;
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let loud: HTMLElement | null = null;
+  let soundMode = false;
+
+  const parts = (host: HTMLElement) => ({
+    video: host.querySelector<HTMLVideoElement>('video')!,
+    button: host.querySelector<HTMLButtonElement>('[data-sound]')!,
+  });
+
+  const quiet = (host: HTMLElement) => {
+    const { video, button } = parts(host);
+    video.muted = true;
+    button.setAttribute('aria-pressed', 'false');
+    delete host.dataset.loud;
+    if (loud === host) loud = null;
+  };
+
+  const unmute = (host: HTMLElement) => {
+    if (loud && loud !== host) quiet(loud);
+    const { video, button } = parts(host);
+    const full = video.dataset.soundSrc;
+    if (full && video.getAttribute('src') !== full) {
+      const at = video.currentTime;
+      video.src = full;
+      video.addEventListener('loadedmetadata', () => (video.currentTime = at), { once: true });
+    }
+    video.muted = false;
+    video.dataset.on = '';
+    video.play().catch(() => quiet(host));
+    button.setAttribute('aria-pressed', 'true');
+    host.dataset.loud = '';
+    loud = host;
+  };
+
+  const away = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) if (!entry.isIntersecting && entry.target === loud) quiet(loud);
+    },
+    { threshold: 0 },
+  );
+
+  for (const host of hosts) {
+    // A tap anywhere on the clip toggles its sound, except on a link the clip carries.
+    host.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) return;
+      if (loud === host) {
+        quiet(host);
+        soundMode = false;
+      } else {
+        unmute(host);
+        soundMode = true;
+      }
+    });
+    if (canHover) host.addEventListener('pointerenter', () => soundMode && loud !== host && unmute(host));
+    away.observe(host);
+  }
+}

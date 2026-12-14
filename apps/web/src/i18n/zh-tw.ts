@@ -107,7 +107,7 @@ export const zhTw: Dict = {
         links: [
           {
             label: 'Higgsfield替代方案',
-            blurb: '沒有點數，還能自己架設。',
+            blurb: '沒有點數，價格更低。',
           },
           {
             label: '全部對比',
@@ -149,14 +149,14 @@ export const zhTw: Dict = {
         ],
       },
     ],
-    links: ['模型', '自架', '價格'],
+    links: ['價格'],
   },
 
   footer: {
     sections: [
       {
         label: '工作室',
-        links: ['製作', '運鏡', '特效', '應用', '供應商', '模型'],
+        links: ['製作', '運鏡', '特效', '應用', '供應商'],
       },
       {
         label: '創作',
@@ -164,8 +164,8 @@ export const zhTw: Dict = {
         ],
       },
       {
-        label: '開源',
-        links: ['自架', 'GitHub', '更新日誌', '路線圖', '價格'],
+        label: '產品',
+        links: ['更新日誌', '路線圖', '價格'],
       },
       {
         label: '對比',
@@ -185,15 +185,15 @@ export const zhTw: Dict = {
       },
     ],
     nav: '頁尾',
-    promise: '面向劇集、廣告和故事的開源AI工作室。',
+    promise: 'AI 影片工作室。',
+    openSource: 'Looptake 是開源的，也可以在你自己的伺服器上執行。',
     rights: '© {years} {site}。保留所有權利。',
     terms: '條款',
     privacy: '隱私',
     github: 'GitHub上的Looptake',
-    ctaTitle: '把整個影片做出來。',
-    ctaLede: '在雲端免費開始，或用你自己的金鑰自架。永遠沒有點數。',
+    ctaTitle: '做下一支爆款。',
+    ctaLede: '免費開始。不需綁卡。沒有點數。',
     start: '免費開始',
-    selfHost: '免費自架',
   },
 
   language: {
@@ -204,155 +204,48 @@ export const zhTw: Dict = {
   },
 
   home: {
-    title: 'Looptake：面向劇集和廣告的開源AI工作室',
-    description: '用AI做出整個影片：劇本、選角、分鏡、鏡頭、剪輯和發布，用上每個頂級模型。用自己的金鑰免費自架，或直接用Looptake Cloud。永遠沒有點數。',
+    title: 'Looptake：做短影片、廣告和劇集的 AI 影片工作室',
+    description:
+      '讓人停下滑動的影片。所有頂級 AI 模型，每個鏡頭都是同一個角色，卡點剪輯、配音、字幕和發布，全在一個工作室裡完成。沒有點數，失敗不收費，免費開始。',
     hero: {
-      title: '把整個影片做出來。',
-      lede: 'Looptake是面向劇集、廣告和故事的開源AI工作室。劇本、選角、分鏡、鏡頭、剪輯和發布，都在一個地方。',
+      title: '讓人停止滑動。',
+      lede: '第一秒就抓住人的 AI 影片。',
       start: '免費開始',
-      selfHost: '免費自架',
-      note: '本頁每個片段都由Looptake用AI生成。',
-      reel: '用Looptake做的片段，一個接一個切換',
+      reel: '用 Looptake 製作的影片',
     },
-    trend: {
-      title: '讓動漫角色走進現實。',
-      lede: '本月熱潮，變成工作流：一張角色設定圖、一段手機影片、一條提示詞。用你自己的角色，或用我們的。',
-      cta: '看看怎麼做',
-      label: '粉絲角色。與模型廠商無關。',
-      sheet: '角色設定圖：正面、側面、背面和特寫',
+    sound: {
+      label: '聲音',
+      hint: '點一下聽聲音。',
     },
-    productions: {
-      title: '一個想法進去，一整合片出來。',
-      lede: '一個製作專案把劇本、演員和每個鏡頭放在一起。第12集和第1集看起來一樣。',
-      steps: [
-        {
-          name: '想法',
-          body: '一句話就夠。',
-        },
-        {
-          name: '劇本',
-          body: '場景、臺詞和節奏。',
-        },
-        {
-          name: '選角',
-          body: '面孔、地點和聲音，只存一次。',
-        },
-        {
-          name: '分鏡',
-          body: '先給每個鏡頭做便宜的草稿。',
-        },
-        {
-          name: '鏡頭',
-          body: '每個鏡頭用最合適的模型。',
-        },
-        {
-          name: '剪輯',
-          body: '踩點剪輯，配上人聲、音樂和字幕。',
-        },
-        {
-          name: '發布',
-          body: '全部匯出，或透過ViceVox發布。',
-        },
-      ],
-      idea: '一部35秒的搶案：兩個小偷偷走一顆發藍光的鑽石。在廂型車裡，它孵出了一條小龍。',
-      script: '鏡頭1/6。瑪拉在紅色雷射網下匍匐前進。一道光束掃下來，從她頭頂一指寬處掠過。耳機裡傳來：「還有十秒，瑪拉。」',
-      exports: 'MP4、分軌、專案JSON、時間線',
-      more: '了解製作',
+    mascots: {
+      title: '動漫角色，走進現實。',
+      lede: '你的角色出現在你家廚房，像手機拍的一樣。一張設定圖，一句提示詞。',
+      cta: '馬上做一個',
     },
-    countdown: {
-      title: '她用手指倒數。',
-      lede: '一條提示詞：人群、頻閃、急推鏡頭和低音炸響，自帶原生聲音。下一個鏡頭就從這裡接上。',
-      remake: '重製這個',
+    viral: {
+      title: '為爆款而生。',
+      lede: '每支一句提示詞。不用攝影機，不用團隊，不用重拍。',
     },
-    models: {
-      title: '每個頂級模型。任何供應商。',
-      lede: 'Seedance、Veo、Nano Banana、GPT Image、FLUX等，都在一個工作室裡。用Looptake Cloud，或接入OpenRouter、fal、Replicate、直連API或你自己的GPU。',
-      models: '個模型',
-      labs: '家實驗室',
-      names: '模型名稱',
-      compare: '五個片段，五個模型',
-      all: '檢視全部{count}個模型',
-      providers: '供應商和你自己的金鑰',
-    },
-    cast: {
-      title: '選角一次，到處使用。',
-      lede: '把角色、地點、道具和聲音存為Elements。在任何提示詞裡寫@和名字，同一張臉就會回到每個鏡頭、每一集。',
-      prompt: '{a}在{b}接起電話。',
-      a: '@Rin',
-      b: '@Rooftop',
-    },
-    presets: {
-      title: '運鏡和風格。一鍵搞定。',
-      lede: '急推、甩鏡、環繞、監控視角、35毫米膠片。每個預設都在真實片段上測試過，你得到的是想要的鏡頭，而不是碰運氣。',
-      moves: '全部運鏡',
-      effects: '特效',
-      apps: '應用',
+    price: {
+      title: '半價。',
+      lede: '所有頂級模型。沒有點數。失敗的任務不收費。',
+      cta: '查看價格',
     },
     ads: {
       title: '像帖子一樣的廣告。',
       lede: 'UGC廣告、產品宣傳片，一個產品十個開頭，適配每種動態消息。AI生成的人物始終標註為AI。',
       cta: '做UGC廣告',
-      product: '做產品影片',
     },
-    agents: {
-      title: '讓你的 AI 代理來導演。',
-      lede: '應用裡的一切都在API、MCP伺服器和CLI中，用同一個方案和同一個無限佇列。',
-      items: [
-        {
-          name: 'REST API',
-          body: '啟動並跟蹤任何任務。完成後用Webhook通知你。',
-        },
-        {
-          name: 'MCP伺服器',
-          body: 'Claude、Cursor和任何MCP客戶端都能寫劇本、選角、拍攝和剪輯。',
-        },
-        {
-          name: 'CLI',
-          body: '在終端或CI中一條命令，輸出JSON。',
-        },
-        {
-          name: 'n8n等',
-          body: '從HTTP節點呼叫API。用Webhook啟動流程。',
-        },
-      ],
-      docs: '開發者文件',
-    },
-    host: {
-      title: '你的伺服器，或我們的。',
-      lede: '一個應用，兩種執行方式。同樣的功能，同樣的匯出。',
-      self: {
-        name: '自架',
-        price: '永久免費',
-        body: '你的伺服器，你的金鑰。',
-        points: ['一個Docker映象', '任何供應商，用你的金鑰', '沒有限制，席位不限', 'AGPL-3.0，程式碼在GitHub上'],
-        cta: '自架Looptake',
-      },
-      cloud: {
-        name: 'Looptake Cloud',
-        price: '每月{price}起',
-        body: '無需運維。',
-        points: ['每個頂級模型，合併定價', '無限的寬鬆佇列', '更新和備份由我們負責', '免費方案起步'],
-        cta: '檢視方案',
-      },
-    },
-    plans: {
-      title: '沒有點數。永遠沒有。',
-      lede: '每個方案都有一個每月重置的用量條。無限模型從不計入用量，失敗的任務不花錢。',
-      perMonth: '/月',
-      yearly: '按年付費',
-      about: '每月約{n}個Seedance 2.5片段',
-      free: '免費方案，無需信用卡',
-      cta: '比較方案',
+    moves: {
+      title: '所有運鏡，一鍵搞定。',
+      lede: '急推、甩鏡、環繞、密錄器視角。每一個都在真實影片上測過。',
+      cta: '全部運鏡',
     },
     faqTitle: '常見問題',
     faq: [
       {
         q: 'Looptake是什麼？',
-        a: '一個開源AI工作室，用來做不止一個鏡頭的影片：劇集、廣告、小品、音樂影片和講解影片。寫劇本、選角、用每個頂級模型拍攝、剪輯併發布。',
-      },
-      {
-        q: '自架真的免費嗎？',
-        a: '是的。Looptake採用AGPL-3.0。用你自己的供應商金鑰執行一個Docker映象：沒有限制，沒有計費，席位不限。見[自架]({openSourceHref})。',
+        a: '做短影片、廣告、劇集和 MV 的 AI 影片工作室。寫劇本、選角、用頂級模型拍攝、剪輯、發布，一站完成。',
       },
       {
         q: '你們用點數嗎？',
@@ -361,10 +254,6 @@ export const zhTw: Dict = {
       {
         q: '用量用完了怎麼辦？',
         a: '用無限模型、用你自己的供應商金鑰、升級方案，或者等重置。沒有超額費用，也沒有充值。',
-      },
-      {
-        q: '可以用哪些模型？',
-        a: '來自{labs}家實驗室的{count}個圖像、影片和音訊模型，每個都有自己的頁面。見[全部模型]({modelsHref})。',
       },
       {
         q: '角色怎麼保持一致？',
@@ -380,19 +269,14 @@ export const zhTw: Dict = {
       },
       {
         q: '可以匯出作品嗎？',
-        a: '可以：MP4、音訊分軌、專案JSON和時間線，在雲端和你自己的伺服器上都可以。',
+        a: '可以：MP4、音訊分軌、專案 JSON 和時間軸。',
       },
       {
         q: '我的 AI 代理能用Looptake嗎？',
         a: '能。每個操作都在REST API、CLI和MCP伺服器中。見[開發者文件](/developers)。',
       },
     ],
-    close: {
-      title: '把整個影片做出來。',
-      lede: '在雲端免費開始，或今晚就在你自己的伺服器上執行。',
-    },
   },
-
   pricing: {
     title: 'Looptake價格：沒有點數的AI影片方案',
     description: 'Looptake Cloud方案按年付費每月{price}起，帶用量條和無限模型，沒有點數。失敗的任務不花錢。你也可以用自己的金鑰免費自架Looptake，沒有任何限制。',

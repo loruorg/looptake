@@ -1,18 +1,18 @@
 ---
 /**
- * One clip: the poster at once, the silent preview when it nears the screen (or on hover). The
- * caption names the clip, its model and that it is AI-made. `lib/landing/media.ts` plays it.
+ * One clip: the poster at once, the silent preview when it nears the screen (or on hover). With
+ * `sound`, a clip that has sound gets a speaker button: a tap plays it with sound, and once sound
+ * is on, hovering another clip moves the sound there. `lib/landing/media.ts` plays it.
  */
 import type { ShowcaseClip } from '../../data/showcase';
-import { CATALOG } from '../../data/catalog.gen';
 
 interface Props {
-  clip: Pick<ShowcaseClip, 'slug' | 'title' | 'model' | 'thumb' | 'preview' | 'aspect'>;
+  clip: Pick<ShowcaseClip, 'slug' | 'title' | 'hook' | 'thumb' | 'preview' | 'video' | 'aspect' | 'silent'>;
   /** A word over the top of the clip: a camera move, a step. */
   label?: string;
-  /** Replaces the clip's title in the caption. Pass `''` for no caption. */
+  /** The caption. Pass `''` for no caption. */
   title?: string;
-  /** Replaces the model line. */
+  /** A second caption line. */
   meta?: string;
   href?: string;
   /** `view` plays while on screen; `hover` plays on pointer hover and on screen on touch. */
@@ -21,25 +21,28 @@ interface Props {
   eager?: boolean;
   /** A copy for a drifting wall: hidden from assistive tech and from reduced motion. */
   copy?: boolean;
+  /** Offer the clip's sound. The page must run `startSound`. */
+  sound?: boolean;
+  /** The speaker button's names, in the page's language. */
+  soundLabel?: string;
 }
 
-const { clip, label, title = clip.title, meta, href, play = 'view', eager = false, copy = false } = Astro.props;
-const modelName = CATALOG.models.find((m) => m.id === clip.model)?.name ?? clip.model;
-const line = meta ?? `${modelName} · AI-made`;
+const { clip, label, title = clip.title, meta, href, play = 'view', eager = false, copy = false, sound = false, soundLabel = 'Sound' } = Astro.props;
+const audible = sound && !clip.silent && !copy;
 ---
 
-<figure class="lt-tile" data-hover-host data-aspect={clip.aspect} data-copy={copy ? '' : undefined} aria-hidden={copy ? 'true' : undefined}>
-  <img
-    src={clip.thumb}
-    alt={`${clip.title}, a clip made with ${modelName}`}
-    width="360"
-    height={clip.aspect === '16:9' ? 203 : 640}
-    loading={eager ? 'eager' : 'lazy'}
-    decoding="async"
-  />
+<figure
+  class="lt-tile"
+  data-hover-host
+  data-aspect={clip.aspect}
+  data-copy={copy ? '' : undefined}
+  data-sound-host={audible ? '' : undefined}
+  aria-hidden={copy ? 'true' : undefined}>
+  <img src={clip.thumb} alt={clip.hook} width="360" height={clip.aspect === '16:9' ? 203 : clip.aspect === '1:1' ? 360 : 640} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   <video
     data-lazy-video
     data-src={clip.preview}
+    data-sound-src={audible ? clip.video : undefined}
     data-poster-only
     data-hover-play={play === 'hover' ? '' : undefined}
     muted
@@ -53,9 +56,20 @@ const line = meta ?? `${modelName} · AI-made`;
     title && (
       <figcaption>
         <span class="lt-tile-title">{title}</span>
-        <span class="lt-tile-meta">{line}</span>
+        {meta && <span class="lt-tile-meta">{meta}</span>}
       </figcaption>
     )
   }
-  {href && !copy && <a class="lt-tile-link" href={href} aria-label={title || clip.title}></a>}
+  {href && !copy && <a class="lt-tile-link" href={href} aria-label={title || clip.hook}></a>}
+  {
+    audible && (
+      <button class="lt-tile-sound" type="button" data-sound aria-pressed="false" aria-label={soundLabel}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+          <path class="lt-sound-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path class="lt-sound-off" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    )
+  }
 </figure>

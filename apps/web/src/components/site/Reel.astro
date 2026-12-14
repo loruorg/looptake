@@ -1,50 +1,34 @@
 ---
 /**
- * The hero: full-bleed clips that keep cutting, with the page's h1 set over the lower edge in
- * poster type. Wide clips play on one stage that cuts from clip to clip; vertical clips play as a
- * strip (2 tiles on a phone, 3 on a tablet, 5 on a laptop, 6 on a wide screen) that cuts tile by
- * tile. The first poster is the largest paint; videos start after load (`lib/landing/reel.ts`).
+ * The hero: one full-bleed stage that hard-cuts between the most intense clips, with the h1, a
+ * line and one button over its lower edge. A landscape screen plays the wide pool, a portrait
+ * screen the tall pool. The first poster is the largest paint and has a fixed box, so nothing
+ * shifts; `lib/landing/reel.ts` starts the clips at once.
  */
 import type { ShowcaseClip } from '../../data/showcase';
-import { CATALOG } from '../../data/catalog.gen';
 
 interface Props {
-  clips: readonly ShowcaseClip[];
-  /** For the strip's accessible name. */
+  wide: readonly ShowcaseClip[];
+  tall: readonly ShowcaseClip[];
+  /** The stage's accessible name. */
   label: string;
 }
 
-const { clips, label } = Astro.props;
-const name = (id: string) => CATALOG.models.find((m) => m.id === id)?.name ?? id;
-const stage = clips.every((c) => c.aspect === '16:9');
-const pool = clips.map((c) => ({ src: stage ? (c.medium ?? c.preview) : c.preview, model: name(c.model) }));
-const tiles = stage ? clips.slice(0, 1) : clips.slice(0, 6);
+const { wide, tall, label } = Astro.props;
+const [firstWide] = wide;
+const [firstTall] = tall;
+const wideSrc = wide.map((c) => c.medium ?? c.preview);
+const tallSrc = tall.map((c) => c.preview);
 ---
 
-<section class="lt-reel lt-tone-night">
-  <div class:list={['lt-reel-stage', stage && 'lt-reel-wide']} data-reel={JSON.stringify(pool)} data-cut={stage ? 1400 : 950} role="img" aria-label={label}>
-    {
-      tiles.map((clip, i) => (
-        <div class="lt-reel-tile" data-reel-tile>
-          <img
-            src={clip.thumb}
-            srcset={stage ? `${clip.thumb} 360w, ${clip.poster} 720w` : undefined}
-            sizes={stage ? '100vw' : undefined}
-            alt=""
-            width="360"
-            height={stage ? 203 : 640}
-            loading={i < 2 ? 'eager' : 'lazy'}
-            fetchpriority={i === 0 ? 'high' : undefined}
-            decoding="async"
-          />
-          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
-          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
-          <span class="lt-reel-model" data-reel-model aria-hidden="true">
-            {name(clip.model)}
-          </span>
-        </div>
-      ))
-    }
+<section class="lt-reel">
+  <div class="lt-reel-stage" data-reel data-wide={JSON.stringify(wideSrc)} data-tall={JSON.stringify(tallSrc)} data-cut="1100" role="img" aria-label={label}>
+    <picture>
+      {firstWide && <source media="(min-aspect-ratio: 1/1)" srcset={`${firstWide.thumb} 360w, ${firstWide.poster} 1280w`} sizes="100vw" width="1280" height="720" />}
+      <img src={firstTall?.thumb} alt="" width="360" height="640" fetchpriority="high" decoding="async" />
+    </picture>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   </div>
   <div class="lt-rail lt-rail-wide lt-reel-copy">
     <slot />
@@ -55,52 +39,30 @@ const tiles = stage ? clips.slice(0, 1) : clips.slice(0, 6);
   import { startReel } from '../../lib/landing/reel';
 
   const root = document.querySelector<HTMLElement>('[data-reel]');
-  if (root) {
-    const begin = () => ('requestIdleCallback' in window ? requestIdleCallback(() => startReel(root)) : startReel(root));
-    if (document.readyState === 'complete') begin();
-    else addEventListener('load', begin, { once: true });
-  }
+  if (root) startReel(root);
 </script>
 
 <style>
   .lt-reel {
     position: relative;
+    display: grid;
+    min-height: max(34rem, calc(100svh - var(--lt-nav-h, 4rem)));
     overflow: clip;
-    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  .lt-reel-stage,
+  .lt-reel-copy {
+    grid-area: 1 / 1;
   }
 
   .lt-reel-stage {
-    --lt-reel-cols: 2;
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(var(--lt-reel-cols), minmax(0, 1fr));
-    gap: 2px;
-    height: min(calc(100vw / var(--lt-reel-cols) * 16 / 9), 66svh);
-    min-height: 18rem;
+    overflow: hidden;
     background: #000;
   }
 
-  /* The bottom of the strip fades into the ground the headline stands on. */
-  .lt-reel-stage::after {
-    content: '';
-    position: absolute;
-    inset: 45% 0 0;
-    background: linear-gradient(to bottom, transparent, var(--lt-bg));
-    pointer-events: none;
-  }
-
-  .lt-reel-tile {
-    position: relative;
-    overflow: hidden;
-    background: var(--lt-surface);
-  }
-
-  .lt-reel-tile:nth-child(n + 3) {
-    display: none;
-  }
-
-  .lt-reel-tile > img,
-  .lt-reel-tile > video {
+  .lt-reel-stage img,
+  .lt-reel-stage video {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -108,73 +70,39 @@ const tiles = stage ? clips.slice(0, 1) : clips.slice(0, 6);
     object-fit: cover;
   }
 
-  /* A cut is a cut: no fade. */
-  .lt-reel-tile > video {
+  /* A cut is a cut: no fade. Each new clip punches in a little. */
+  .lt-reel-stage video {
     opacity: 0;
   }
 
-  .lt-reel-tile > video[data-front] {
+  .lt-reel-stage video[data-front] {
     opacity: 1;
+    animation: lt-reel-punch 700ms var(--lt-ease-enter);
   }
 
-  .lt-reel-model {
+  @keyframes lt-reel-punch {
+    from {
+      scale: 1.08;
+    }
+  }
+
+  /* The lower half darkens into the ground the headline stands on. */
+  .lt-reel-stage::after {
+    content: '';
     position: absolute;
-    inset: 0.75rem auto auto 0.75rem;
+    inset: 40% 0 0;
     z-index: 1;
-    font-family: var(--lt-font-mono);
-    font-size: 0.6875rem;
-    color: #f4f1ea;
-    text-shadow: 0 1px 8px rgb(0 0 0 / 0.7);
+    background: linear-gradient(to bottom, transparent, #000);
+    pointer-events: none;
   }
 
   .lt-reel-copy {
     position: relative;
-    z-index: 1;
-    margin-top: calc(-0.55 * var(--lt-step-hero));
+    z-index: 2;
+    align-self: end;
     display: grid;
-    gap: var(--lt-space-6);
-  }
-
-  /* One wide stage: cover-cropped on a phone, the whole frame from a laptop up. */
-  .lt-reel-stage.lt-reel-wide {
-    --lt-reel-cols: 1;
-    height: max(26rem, 64svh);
-  }
-
-  .lt-reel-wide .lt-reel-model {
-    inset: 1rem var(--lt-gutter) auto auto;
-  }
-
-  @media (min-width: 64rem) {
-    .lt-reel-stage.lt-reel-wide {
-      height: min(56.25vw, 66svh);
-    }
-  }
-
-  @media (min-width: 48rem) {
-    .lt-reel-stage:not(.lt-reel-wide) {
-      --lt-reel-cols: 3;
-    }
-    .lt-reel-tile:nth-child(3) {
-      display: block;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .lt-reel-stage:not(.lt-reel-wide) {
-      --lt-reel-cols: 5;
-    }
-    .lt-reel-tile:nth-child(-n + 5) {
-      display: block;
-    }
-  }
-
-  @media (min-width: 100rem) {
-    .lt-reel-stage:not(.lt-reel-wide) {
-      --lt-reel-cols: 6;
-    }
-    .lt-reel-tile {
-      display: block;
-    }
+    justify-items: start;
+    gap: var(--lt-space-5);
+    padding-block: var(--lt-space-12) clamp(2.5rem, 1.5rem + 4vw, 5rem);
   }
 </style>

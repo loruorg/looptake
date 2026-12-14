@@ -124,23 +124,12 @@ const drawer = [
 </header>
 
 <style>
+  /* Solid black: a blur over moving video would repaint every frame. */
   .lt-nav {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in oklab, var(--lt-bg) 86%, transparent);
-  }
-
-  @supports not (backdrop-filter: blur(1px)) {
-    .lt-nav {
-      background: var(--lt-bg);
-    }
-  }
-
-  @supports (backdrop-filter: blur(1px)) {
-    .lt-nav {
-      backdrop-filter: blur(14px) saturate(1.4);
-    }
+    background: var(--lt-bg);
   }
 
   .lt-nav-inner {
