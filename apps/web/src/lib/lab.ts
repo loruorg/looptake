@@ -884,7 +884,7 @@ export function labErrorMessage(error: unknown, action: 'run' | 'read' = 'read')
         : 'The Lab service is not live yet. The model list and prices still work.';
     }
     if (error.type === 'usage_limit_reached') {
-      return "This run does not fit in what is left of the month. Nothing ran.";
+      return "This run needs more credits than are left this month. Nothing ran.";
     }
     if (error.type === 'rate_limited' && action === 'run') {
       return error.retryAfterSeconds

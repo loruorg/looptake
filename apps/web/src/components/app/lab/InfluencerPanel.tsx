@@ -8,7 +8,7 @@
  */
 import { useId, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { formatUsd } from '../../../lib/catalog';
+import { formatCost } from '../../../lib/cost';
 import { estimateRun } from '../../../lib/director';
 import type { CharacterType, InfluencerFields, LabRun, Reference, Trait, TraitName } from '../../../lib/lab';
 import {
@@ -447,7 +447,7 @@ export default function InfluencerPanel({ state, onFields, runs, now, onSave, on
           </div>
           {each !== null && (
             <p className="lt-field-hint lt-faint">
-              {formatUsd(each)} a sheet. Run renders <span className="lt-num">{fields.batch}</span>, each a take of the same character.
+              {formatCost(each)} a sheet. Run renders <span className="lt-num">{fields.batch}</span>, each a take of the same character.
             </p>
           )}
 

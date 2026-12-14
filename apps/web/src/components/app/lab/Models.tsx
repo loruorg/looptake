@@ -8,7 +8,8 @@
 import { useId, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { CatalogModel } from '../../../lib/catalog';
-import { DEFAULT_QUOTE_CHARACTERS, formatUsd } from '../../../lib/catalog';
+import { DEFAULT_QUOTE_CHARACTERS } from '../../../lib/catalog';
+import { formatCost } from '../../../lib/cost';
 import type { RunKind, RunSettings } from '../../../lib/director';
 import { eligible, estimateRun, maxModelsFor } from '../../../lib/director';
 import type { Advice } from '../../../lib/lab';
@@ -59,7 +60,7 @@ function Price({ model, settings }: { readonly model: CatalogModel; readonly set
     <span className="lt-lab-model-price">
       <span className="lt-num lt-lab-model-usd">
         {run.estimate && <span title="An estimate. The bill is the final price.">~</span>}
-        {formatUsd(run.usd)}
+        {formatCost(run.usd)}
       </span>
       <span className="lt-num lt-faint">
         {priceBasis(settings, item.tier, run.items.length)}
@@ -152,7 +153,7 @@ function AdvisorPanel({
                     <span className="lt-lab-pick-head">
                       <span className="lt-lab-pick-name">{model?.name ?? pick.model}</span>
                       {budgetPick?.model === pick.model && <span className="lt-badge lt-badge-good">Budget pick</span>}
-                      {usd !== null && <span className="lt-num lt-lab-pick-price">{formatUsd(usd)}</span>}
+                      {usd !== null && <span className="lt-num lt-lab-pick-price">{formatCost(usd)}</span>}
                     </span>
                     <span className="lt-lab-fit">
                       <span className="lt-meter-track lt-lab-fit-track" aria-hidden="true">

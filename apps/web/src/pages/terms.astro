@@ -52,7 +52,7 @@ const SUMMARY: readonly { readonly lead: string; readonly body: string }[] = [
   },
   {
     lead: 'A plan pays for model calls.',
-    body: `AI media and the writing features use the plan's monthly usage, and each run shows its share first. Editing, scheduling and posting use nothing. A failed generation uses nothing.`,
+    body: `AI media and the writing features take the plan's monthly credits, and each run shows its credits first. Editing, scheduling and posting take none. A failed generation takes none.`,
   },
   {
     lead: 'Cancel any time.',
@@ -151,14 +151,14 @@ const CLAUSES: readonly Clause[] = [
   },
   {
     id: 'usage',
-    title: 'Usage and unlimited models',
+    title: 'Credits and unlimited models',
     body: [
-      'Each plan includes a monthly amount of model usage: AI media, voice, transcription and the writing features (Brief, hooks and scripts, brand analysis and automations). Text and slideshow formats, editing, scheduling, posting and analytics use nothing. Usage resets each period and does not carry over, except where a plan says so.',
-      `Each job shows its share of the month before it runs. While it runs, it holds its quote × ${ESTIMATE_RESERVE}. When it finishes, it counts at the provider's final price, never more than the hold, and the rest is released.`,
-      'When the month is used up, jobs stop until the next period. You can run unlimited models, use your own provider keys, or upgrade. There is no overage charge.',
+      'Each plan gives a number of credits each period. Credits pay for AI media, voice, transcription and the writing features (Brief, hooks and scripts, brand analysis and automations). Text and slideshow formats, editing, scheduling, posting and analytics take none. Credits reset each period and do not carry over, except where a plan says so. Credits have no cash value, cannot be bought separately and cannot be transferred.',
+      `Each job shows its credits before it runs. While it runs, it holds its quote × ${ESTIMATE_RESERVE}. When it finishes, it takes the credits of the provider's final price, never more than the hold, and the rest is released.`,
+      'When the credits are used up, jobs stop until the next period. You can run unlimited models, use your own provider keys, or upgrade. There is no overage charge.',
       `Unlimited models are unlimited under fair use. ${FAIR_USE_TEXT} We may slow or stop use that looks automated to resell or to harm the service.`,
-      'Jobs that run on your own provider keys never count against the plan. You pay that provider directly.',
-      'A generation that fails uses nothing: the worker that detects the failure releases what it held.',
+      'Jobs that run on your own provider keys take no credits. You pay that provider directly.',
+      'A generation that fails takes no credits: the worker that detects the failure releases what it held.',
       'Teams that held a prepaid credit balance when plans started received a plan for a time in its place, and the balance was closed. Their past top-up receipts stay readable in billing.',
     ],
     see: [{ href: '/pricing', label: 'Plans and unlimited models' }],

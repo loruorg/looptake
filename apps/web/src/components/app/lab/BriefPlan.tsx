@@ -5,7 +5,7 @@
  */
 import { useEffect } from 'react';
 import { isRetryable, newIdempotencyKey } from '../../../lib/api';
-import { formatUsd } from '../../../lib/catalog';
+import { formatCost } from '../../../lib/cost';
 import {
   CHAIN_POLL_MS,
   chainBody,
@@ -104,7 +104,7 @@ export default function BriefPlan({ plan, state, workspaceId, onChange }: Props)
     <li className="lt-lab-brief-card lt-lab-brief-plan" data-status={status}>
       <div className="lt-lab-brief-card-head">
         <strong>{plan.title}</strong>
-        <span className="lt-num lt-lab-brief-price">{formatUsd(chain?.estimateUsd ?? plan.estimateUsd)}</span>
+        <span className="lt-num lt-lab-brief-price">{formatCost(chain?.estimateUsd ?? plan.estimateUsd)}</span>
       </div>
       <p className="lt-label lt-faint">
         Plan · {steps.length} {steps.length === 1 ? 'step' : 'steps'}
@@ -168,7 +168,7 @@ function Step({ step }: { readonly step: PlanStep | ChainStep }) {
             <span className="lt-sr-only">Step {step.number}: </span>
             {step.title}
           </span>
-          <span className="lt-num">{step.estimateUsd > 0 ? formatUsd(step.estimateUsd) : 'Free'}</span>
+          <span className="lt-num">{step.estimateUsd > 0 ? formatCost(step.estimateUsd) : 'Free'}</span>
         </p>
         {notes.length > 0 && <p className="lt-label lt-faint">{notes.join(' · ')}</p>}
         {step.post && <Post post={step.post} />}

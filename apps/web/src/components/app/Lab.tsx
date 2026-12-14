@@ -23,7 +23,7 @@ import { RECIPES } from '../../data/recipes';
 import type { Recipe } from '../../data/recipes';
 import { SHOWCASE } from '../../data/showcase';
 import type { CatalogModel } from '../../lib/catalog';
-import { formatUsd } from '../../lib/catalog';
+import { formatCost } from '../../lib/cost';
 import type {
   BriefAction,
   BriefRecipeAction,
@@ -1391,7 +1391,7 @@ export default function Lab() {
           clip.source
             ? 'The instruction, model and source clip are the ones it used.'
             : 'The prompt, model, tier, length, Look and moves are the ones it used.'
-        } It ran on ${model} for ${formatUsd(clip.usd)}. Change anything, then Run.`,
+        } It ran on ${model} for ${formatCost(clip.usd)}. Change anything, then Run.`,
       });
       return;
     }

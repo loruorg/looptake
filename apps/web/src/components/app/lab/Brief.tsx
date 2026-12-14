@@ -8,7 +8,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { RECIPES } from '../../../data/recipes';
-import { formatUsd } from '../../../lib/catalog';
+import { formatCost } from '../../../lib/cost';
 import {
   BRIEF_EXAMPLES,
   BRIEF_MAX_CHARS,
@@ -263,11 +263,11 @@ export default function Brief({ workspaceId, onRun, onEdit, initialInput = null 
       <div id={`${ids}-body`} className="lt-lab-brief-body" hidden={!open}>
         {cards.length > 0 && (
           <p className="lt-lab-brief-total" data-over={over} role="status">
-            Proposed <span className="lt-num">{formatUsd(total)}</span>
+            Proposed <span className="lt-num">{formatCost(total)}</span>
             {budgetUsd !== null ? (
               <>
                 {' '}
-                of your <span className="lt-num">{formatUsd(budgetUsd)}</span> budget
+                of your <span className="lt-num">{formatCost(budgetUsd)}</span> budget
                 {over ? ', over it' : ''}
               </>
             ) : null}
@@ -381,7 +381,7 @@ function BriefCard({ card, action, onRun, onEdit, onDismiss }: CardProps) {
     <li className="lt-lab-brief-card" data-status={status}>
       <div className="lt-lab-brief-card-head">
         <strong>{action.title}</strong>
-        <span className="lt-num lt-lab-brief-price">{formatUsd(action.estimateUsd)}</span>
+        <span className="lt-num lt-lab-brief-price">{formatCost(action.estimateUsd)}</span>
       </div>
       <p className="lt-label lt-faint">
         {kindWord(action)}

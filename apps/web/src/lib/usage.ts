@@ -5,6 +5,7 @@
  */
 import { SESSION_API, apiRequest, field } from './api';
 import { formatUsd } from './catalog';
+import { setBillingOff } from './cost';
 
 export type SubscriptionStatus = 'free' | 'active' | 'canceling' | 'past_due' | 'canceled';
 
@@ -64,6 +65,7 @@ export function usedShare(balance: Balance | null): number {
 export function parseUsage(raw: unknown): Usage | null {
   const billing = field(raw, 'billing');
   if (billing !== 'plans' && billing !== 'off') return null;
+  setBillingOff(billing === 'off');
   const plan = field(raw, 'plan');
   const period = field(raw, 'period');
   const interval = field(plan, 'interval');

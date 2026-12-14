@@ -11,7 +11,7 @@ import {
   FAIR_USE_TEXT,
   PAST_DUE_GRACE_DAYS,
 } from '../data/plans';
-import { cloudPlan } from '../data/cloudPlans';
+import { cloudPlan, jobCredits } from '../data/cloudPlans';
 import {
   API_KEY_PREFIX,
   CLI_PACKAGE,
@@ -71,19 +71,23 @@ const GROUPS: readonly Group[] = [
       },
       {
         q: 'What does a plan include?',
-        a: 'A monthly amount of model usage at the provider’s price: clips, images, voice, music, avatars, and writing by a language model such as scripts, hooks and briefs. Scheduling, posting, editing and analytics use none of it. The app shows it as a share of the month.',
+        a: `Monthly credits: ${cloudPlan('starter').credits?.toLocaleString('en-US')} on Starter, ${cloudPlan('plus').credits?.toLocaleString('en-US')} on Plus and ${cloudPlan('ultra').credits?.toLocaleString('en-US')} on Ultra. Credits pay for clips, images, voice, music, avatars, and writing by a language model such as scripts, hooks and briefs. Scheduling, posting, editing and analytics take none.`,
+      },
+      {
+        q: 'How many credits does a job take?',
+        a: `Every job shows its credits before it runs. A 10-second 720p video with sound is ${jobCredits('video')} credits. A 1K image is about ${jobCredits('image')}.`,
       },
       {
         q: 'What are unlimited models?',
-        a: `Paid plans run some image and video models without counting them, at set quality. ${FAIR_USE_TEXT}`,
+        a: `Paid plans run some image and video models without credits, at set quality. ${FAIR_USE_TEXT}`,
       },
       {
-        q: 'What happens when the month is used up?',
-        a: 'Jobs on other models stop until the next period. Run on an unlimited model, use your own provider keys, upgrade, or wait for the reset. There is no overage charge.',
+        q: 'What happens when my credits run out?',
+        a: 'Jobs on other models stop until the next period. Run on an unlimited model, use your own provider keys, upgrade, or wait for the reset. There is no overage charge, no top-up and no credit pack.',
       },
       {
         q: 'What does a failed job cost?',
-        a: 'Nothing. What it held of the month is released.',
+        a: 'Nothing. Its credits come back.',
       },
       {
         q: 'Can I pay yearly?',
@@ -99,11 +103,7 @@ const GROUPS: readonly Group[] = [
       },
       {
         q: 'How do seats work?',
-        a: `Starter, Plus and Ultra are for one person. Team takes ${cloudPlan('team').seats?.min} to ${cloudPlan('team').seats?.max} seats and Scale ${cloudPlan('scale').seats?.min} to ${cloudPlan('scale').seats?.max}, billed per seat, with one shared pool.`,
-      },
-      {
-        q: 'Do I need a plan to self-host?',
-        a: 'No. A self-hosted server has no plans and no limits. It shows what each job cost at the provider, and you can set spend caps.',
+        a: `Starter, Plus and Ultra are for one person. Team takes ${cloudPlan('team').seats?.min} to ${cloudPlan('team').seats?.max} seats and Scale ${cloudPlan('scale').seats?.min} to ${cloudPlan('scale').seats?.max}, billed per seat, with one shared credit pool.`,
       },
     ],
   },
@@ -184,7 +184,7 @@ const GROUPS: readonly Group[] = [
 const ALL: readonly FaqEntry[] = GROUPS.flatMap((group) => group.entries);
 
 const next = [
-  { href: '/pricing', title: 'Pricing', blurb: 'Plans, unlimited models and model prices.' },
+  { href: '/pricing', title: 'Pricing', blurb: 'Plans, monthly credits and unlimited models.' },
   { href: '/go-viral', title: 'How it works', blurb: 'From one sentence to a posted video.' },
   { href: '/product-demo', title: 'Product demo', blurb: 'See it run, no sign-up.' },
   { href: '/roadmap', title: 'Roadmap', blurb: 'What we plan to build next.' },

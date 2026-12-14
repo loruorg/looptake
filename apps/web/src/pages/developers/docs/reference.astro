@@ -53,7 +53,7 @@ done`;
     <li>Ids are lower-case UUIDs. Store them as strings. A malformed id is <code>400 invalid_input</code>.</li>
     <li>Timestamps are ISO 8601 UTC. Schedules also take an IANA <code>timezone</code>.</li>
     <li>Most calls take <code>workspaceId</code>; without it the key's default workspace is used.</li>
-    <li>Usage is a share of the month. On Looptake Cloud the API never sends a budget.</li>
+    <li>Usage is in credits: a job's <code>credits</code>, and the month's <code>balance</code> (<code>used</code>, <code>total</code>, <code>left</code>).</li>
   </ul>
 
   <h2 id="async">202 and polling</h2>
