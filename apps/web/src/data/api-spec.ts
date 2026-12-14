@@ -4415,7 +4415,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     path: '/providers',
     summary: 'Add a provider connection and test it.',
     description:
-      'The key is sealed at rest and never returned. The connection is tested at once; `checkError` says why a test failed. A team adds hosted providers only; an instance admin also adds a local server (ComfyUI, an OpenAI-compatible server) with its `baseUrl`. Every process picks up the change within seconds.',
+      'The key is sealed at rest and never returned. The connection is tested at once; `checkError` says why a test failed. A team adds hosted providers only; an instance admin also adds a local server (ComfyUI, a chat-completions-compatible server) with its `baseUrl`. Every process picks up the change within seconds.',
     scope: 'providers:write',
     status: 201,
     rateLimit: 'default',
@@ -4427,8 +4427,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
       { name: 'kind', type: 'string', required: true, values: ['openrouter', 'fal', 'replicate', 'comfyui', 'elevenlabs', 'modelark', 'gemini', 'anthropic', 'openai_compatible', 'looptake_cloud'], description: 'The provider. See `kinds` in GET /providers.' },
       { name: 'label', type: 'string', required: false, description: 'A name for the connection, unique for its owner. Defaults to the provider’s name.' },
       { name: 'key', type: 'string', required: false, description: 'The provider’s API key. Required except for a local server.' },
-      { name: 'baseUrl', type: 'string', required: false, format: 'uri', description: 'The server’s address. Instance connections only; required for ComfyUI and an OpenAI-compatible server.' },
-      { name: 'settings', type: 'object', required: false, description: 'For an OpenAI-compatible server: `chatModels`, `vendor`, `speechModels`, `transcriptionModels`. Other kinds take none.' },
+      { name: 'baseUrl', type: 'string', required: false, format: 'uri', description: 'The server’s address. Instance connections only; required for ComfyUI and a chat-completions-compatible server.' },
+      { name: 'settings', type: 'object', required: false, description: 'For a chat-completions-compatible server: `chatModels`, `vendor`, `speechModels`, `transcriptionModels`. Other kinds take none.' },
     ],
     example: {
       path: '/providers',

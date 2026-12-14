@@ -2692,9 +2692,9 @@ export interface ProvidersCreateParams {
   label?: string;
   /** The provider’s API key. Required except for a local server. */
   key?: string;
-  /** The server’s address. Instance connections only; required for ComfyUI and an OpenAI-compatible server. */
+  /** The server’s address. Instance connections only; required for ComfyUI and a chat-completions-compatible server. */
   baseUrl?: string;
-  /** For an OpenAI-compatible server: `chatModels`, `vendor`, `speechModels`, `transcriptionModels`. Other kinds take none. */
+  /** For a chat-completions-compatible server: `chatModels`, `vendor`, `speechModels`, `transcriptionModels`. Other kinds take none. */
   settings?: Record<string, unknown>;
 }
 

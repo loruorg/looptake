@@ -10740,7 +10740,7 @@ Add a provider connection and test it. `operationId: post-providers`
 
 scope `providers:write` · → 201 · limit 600/300s · free
 
-The key is sealed at rest and never returned. The connection is tested at once; `checkError` says why a test failed. A team adds hosted providers only; an instance admin also adds a local server (ComfyUI, an OpenAI-compatible server) with its `baseUrl`. Every process picks up the change within seconds.
+The key is sealed at rest and never returned. The connection is tested at once; `checkError` says why a test failed. A team adds hosted providers only; an instance admin also adds a local server (ComfyUI, a chat-completions-compatible server) with its `baseUrl`. Every process picks up the change within seconds.
 
 **Body**
 
@@ -10750,8 +10750,8 @@ The key is sealed at rest and never returned. The connection is tested at once; 
 | `kind` | `enum` | yes | The provider. See `kinds` in GET /providers. One of: `openrouter`, `fal`, `replicate`, `comfyui`, `elevenlabs`, `modelark`, `gemini`, `anthropic`, `openai_compatible`, `looptake_cloud`. |
 | `label` | `string` | — | A name for the connection, unique for its owner. Defaults to the provider’s name. |
 | `key` | `string` | — | The provider’s API key. Required except for a local server. |
-| `baseUrl` | `string` | — | The server’s address. Instance connections only; required for ComfyUI and an OpenAI-compatible server. Format `uri`. |
-| `settings` | `object` | — | For an OpenAI-compatible server: `chatModels`, `vendor`, `speechModels`, `transcriptionModels`. Other kinds take none. |
+| `baseUrl` | `string` | — | The server’s address. Instance connections only; required for ComfyUI and a chat-completions-compatible server. Format `uri`. |
+| `settings` | `object` | — | For a chat-completions-compatible server: `chatModels`, `vendor`, `speechModels`, `transcriptionModels`. Other kinds take none. |
 
 - A label the owner already uses is 409.
 

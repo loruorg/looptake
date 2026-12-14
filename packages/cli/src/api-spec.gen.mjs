@@ -7,11 +7,11 @@
 //
 //     node packages/cli/scripts/generate-api-spec.mjs
 //
-// Source sha256: 508defedca727537d90bbb6e5e4e89c2ca957388f976f3fd5a5f775b4813b23c
+// Source sha256: 5cdcb15dd34b3505edf279510130db7ea3f629ed1cffe0ebe668831fefd9f1b6
 // The helpers at the bottom are the registry's own functions with types erased.
 
 /** sha256 over the TypeScript sources this file was generated from. */
-export const SOURCE_DIGEST = "508defedca727537d90bbb6e5e4e89c2ca957388f976f3fd5a5f775b4813b23c";
+export const SOURCE_DIGEST = "5cdcb15dd34b3505edf279510130db7ea3f629ed1cffe0ebe668831fefd9f1b6";
 
 export const API_BASE = "https://looptake.com/api/v1";
 
@@ -8070,7 +8070,7 @@ export const ENDPOINTS = [
     "method": "POST",
     "path": "/providers",
     "summary": "Add a provider connection and test it.",
-    "description": "The key is sealed at rest and never returned. The connection is tested at once; `checkError` says why a test failed. A team adds hosted providers only; an instance admin also adds a local server (ComfyUI, an OpenAI-compatible server) with its `baseUrl`. Every process picks up the change within seconds.",
+    "description": "The key is sealed at rest and never returned. The connection is tested at once; `checkError` says why a test failed. A team adds hosted providers only; an instance admin also adds a local server (ComfyUI, a chat-completions-compatible server) with its `baseUrl`. Every process picks up the change within seconds.",
     "scope": "providers:write",
     "status": 201,
     "rateLimit": "default",
@@ -8124,13 +8124,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "format": "uri",
-        "description": "The server’s address. Instance connections only; required for ComfyUI and an OpenAI-compatible server."
+        "description": "The server’s address. Instance connections only; required for ComfyUI and a chat-completions-compatible server."
       },
       {
         "name": "settings",
         "type": "object",
         "required": false,
-        "description": "For an OpenAI-compatible server: `chatModels`, `vendor`, `speechModels`, `transcriptionModels`. Other kinds take none."
+        "description": "For a chat-completions-compatible server: `chatModels`, `vendor`, `speechModels`, `transcriptionModels`. Other kinds take none."
       }
     ],
     "example": {
