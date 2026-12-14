@@ -39,7 +39,7 @@ const howTo = page.steps.length
   schema={[webPageSchema(page.metaTitle, page.metaDescription, path), ...howTo, faqSchema(page.faq), ...schema]}
   noCta
 >
-  <section class="lt-band lt-tone-night lt-family-hero">
+  <section class="lt-band lt-family-hero">
     <div class:list={['lt-rail lt-rail-wide', wide ? 'lt-family-stack' : 'lt-split']}>
       <div class="lt-family-intro">
         <h1>{page.title}</h1>
@@ -158,7 +158,7 @@ const howTo = page.steps.length
     )
   }
 
-  <section class="lt-band lt-tone-rec lt-close-band" aria-labelledby="close-title">
+  <section class="lt-band lt-close-band" aria-labelledby="close-title">
     <div class="lt-rail lt-rail-wide">
       <h2 id="close-title">{page.close ?? 'Make the whole video.'}</h2>
       <div class="lt-actions">

@@ -107,7 +107,7 @@ export const ptBr: Dict = {
         links: [
           {
             label: 'Alternativa ao Higgsfield',
-            blurb: 'Sem créditos, e você pode hospedar.',
+            blurb: 'Os mesmos modelos, mais barato.',
           },
           {
             label: 'Todas as comparações',
@@ -149,14 +149,14 @@ export const ptBr: Dict = {
         ],
       },
     ],
-    links: ['Modelos', 'Auto-hospedar', 'Preços'],
+    links: ['Preços'],
   },
 
   footer: {
     sections: [
       {
         label: 'Estúdio',
-        links: ['Produções', 'Movimentos de câmera', 'Efeitos', 'Apps', 'Provedores', 'Modelos'],
+        links: ['Produções', 'Movimentos de câmera', 'Efeitos', 'Apps', 'Provedores'],
       },
       {
         label: 'Criar',
@@ -172,8 +172,8 @@ export const ptBr: Dict = {
         ],
       },
       {
-        label: 'Código aberto',
-        links: ['Auto-hospedar', 'GitHub', 'Novidades', 'Roadmap', 'Preços'],
+        label: 'Produto',
+        links: ['Novidades', 'Roadmap', 'Preços'],
       },
       {
         label: 'Comparar',
@@ -218,15 +218,15 @@ export const ptBr: Dict = {
       },
     ],
     nav: 'Rodapé',
-    promise: 'O estúdio de IA de código aberto para séries, anúncios e histórias.',
+    promise: 'O estúdio de vídeo com IA.',
+    openSource: 'O Looptake é open source e pode rodar no seu próprio servidor.',
     rights: '© {years} {site}. Todos os direitos reservados.',
     terms: 'Termos',
     privacy: 'Privacidade',
     github: 'Looptake no GitHub',
-    ctaTitle: 'Faça o vídeo inteiro.',
-    ctaLede: 'Comece grátis na nuvem ou hospede você mesmo com suas chaves. Nunca com créditos.',
+    ctaTitle: 'Faça o próximo.',
+    ctaLede: 'Comece grátis. Sem cartão.',
     start: 'Comece grátis',
-    selfHost: 'Hospede grátis',
   },
 
   language: {
@@ -237,177 +237,52 @@ export const ptBr: Dict = {
   },
 
   home: {
-    title: 'Looptake: estúdio de IA de código aberto para séries',
-    description: 'Faça o vídeo inteiro com IA: roteiro, elenco, storyboard, takes, edição e postagem com cada modelo top. Hospede grátis ou use o Looptake Cloud. Sem créditos.',
+    title: 'Looptake: estúdio de vídeo com IA para clipes e anúncios',
+    description:
+      'Vídeos que ninguém passa direto. Os melhores modelos de IA, os mesmos personagens em cada plano, cortes no ritmo e postagem em um só estúdio. Comece grátis.',
     hero: {
-      title: 'Faça o vídeo inteiro.',
-      lede: 'Looptake é o estúdio de IA de código aberto para séries, anúncios e histórias. Roteiro, elenco, storyboard, takes, edição e postagem em um só lugar.',
+      title: 'Pare o scroll.',
+      lede: 'Vídeo com IA que prende no primeiro segundo.',
       start: 'Comece grátis',
-      selfHost: 'Hospede grátis',
-      note: 'Cada clipe desta página foi feito com IA no Looptake.',
-      reel: 'Clipes feitos com o Looptake, cortando de um para o outro',
+      reel: 'Clipes feitos com o Looptake',
     },
-    trend: {
-      title: 'Personagens de anime na vida real.',
-      lede: 'A trend do mês como fluxo de trabalho: uma ficha de personagem, seu vídeo do celular e um prompt. Use seus personagens ou os nossos.',
-      cta: 'Como fazer',
-      label: 'Personagens de fãs. Sem vínculo com os criadores dos modelos.',
-      sheet: 'Uma ficha de personagem: frente, lado, costas e closes',
+    sound: {
+      label: 'Som',
+      hint: 'Toque num clipe para ouvir.',
     },
-    productions: {
-      title: 'Entra uma ideia. Sai um episódio pronto.',
-      lede: 'Uma produção guarda o roteiro, o elenco e cada take em um só lugar. O episódio 12 parece o episódio 1.',
-      steps: [
-        {
-          name: 'Ideia',
-          body: 'Uma linha basta.',
-        },
-        {
-          name: 'Roteiro',
-          body: 'Cenas, falas e momentos.',
-        },
-        {
-          name: 'Elenco',
-          body: 'Rostos, lugares e vozes, salvos uma vez.',
-        },
-        {
-          name: 'Storyboard',
-          body: 'Primeiro, um rascunho barato de cada take.',
-        },
-        {
-          name: 'Takes',
-          body: 'Cada take no modelo que combina.',
-        },
-        {
-          name: 'Corte',
-          body: 'No ritmo, com voz, música e legendas.',
-        },
-        {
-          name: 'Postar',
-          body: 'Exporte tudo ou poste pelo ViceVox.',
-        },
-      ],
-      idea: 'Um assalto em 35 segundos: dois ladrões roubam um diamante azul brilhante. Na van, dele sai um dragão minúsculo.',
-      script: 'Take 1 de 6. Mara rasteja sob uma grade de lasers vermelhos. Um feixe desce e passa a um dedo da cabeça dela. No ponto: “Dez segundos, Mara.”',
-      exports: 'MP4, stems, JSON do projeto, linha do tempo',
-      more: 'Como as produções funcionam',
+    mascots: {
+      title: 'Anime. Na vida real.',
+      lede: 'Seu personagem na sua cozinha, filmado no celular. Uma ficha, um prompt.',
+      cta: 'Faça o seu',
     },
-    countdown: {
-      title: 'Ela contou nos dedos.',
-      lede: 'Um prompt: uma multidão, luzes estroboscópicas, um zoom brusco e o drop do grave, com som nativo. O próximo take começa onde este termina.',
-      remake: 'Refazer este',
+    viral: {
+      title: 'Feitos para viralizar.',
+      lede: 'Um prompt cada. Sem câmera, sem equipe, sem regravar.',
     },
-    models: {
-      title: 'Cada modelo top. Qualquer provedor.',
-      lede: 'Seedance, Veo, Nano Banana, GPT Image, FLUX e mais em um estúdio. Use o Looptake Cloud ou traga OpenRouter, fal, Replicate, uma API direta ou sua própria GPU.',
-      models: 'modelos',
-      labs: 'laboratórios',
-      names: 'Nomes de modelos',
-      compare: 'Cinco clipes, cinco modelos',
-      all: 'Ver os {count} modelos',
-      providers: 'Provedores e suas chaves',
-    },
-    cast: {
-      title: 'Escale uma vez. Use sempre.',
-      lede: 'Salve personagens, lugares, objetos e vozes como Elements. Escreva @ e um nome em qualquer prompt, e o mesmo rosto volta em cada take e cada episódio.',
-      prompt: '{a} atende o telefone no {b}.',
-      a: '@Rin',
-      b: '@Rooftop',
-    },
-    presets: {
-      title: 'Movimentos de câmera e looks. Um clique.',
-      lede: 'Zoom brusco, chicote, órbita, câmera de segurança, filme 35 mm. Cada preset foi testado em clipes reais: você recebe o take, não um palpite.',
-      moves: 'Todos os movimentos de câmera',
-      effects: 'Efeitos',
-      apps: 'Apps',
+    price: {
+      title: 'Pela metade do preço.',
+      lede: 'Todos os melhores modelos em um plano. Um job que falha não custa nada.',
+      cta: 'Ver preços',
     },
     ads: {
       title: 'Anúncios que parecem posts.',
       lede: 'Anúncios UGC, promos de produto e dez ganchos para um produto, cortados para cada feed. Pessoas feitas com IA continuam marcadas como IA.',
       cta: 'Faça anúncios UGC',
-      product: 'Faça vídeos de produto',
     },
-    agents: {
-      title: 'Deixe seus agentes dirigirem.',
-      lede: 'Tudo do app está na API, no servidor MCP e na CLI, no mesmo plano e na mesma fila ilimitada.',
-      items: [
-        {
-          name: 'API REST',
-          body: 'Inicie e acompanhe qualquer job. Um webhook avisa quando termina.',
-        },
-        {
-          name: 'Servidor MCP',
-          body: 'Claude, Cursor e qualquer cliente MCP podem escrever, escalar, filmar e cortar.',
-        },
-        {
-          name: 'CLI',
-          body: 'Um comando no terminal ou no CI, com saída em JSON.',
-        },
-        {
-          name: 'n8n e afins',
-          body: 'Chame a API de um nó HTTP. Comece um fluxo por webhook.',
-        },
-      ],
-      docs: 'Documentação para desenvolvedores',
-    },
-    host: {
-      title: 'Seu servidor ou o nosso.',
-      lede: 'Um app, dois jeitos de rodar. Os mesmos recursos, as mesmas exportações.',
-      self: {
-        name: 'Auto-hospedar',
-        price: 'Grátis para sempre',
-        body: 'Seu servidor, suas chaves.',
-        points: [
-          'Uma imagem Docker',
-          'Qualquer provedor, suas chaves',
-          'Sem limites, assentos ilimitados',
-          'AGPL-3.0, código no GitHub',
-        ],
-        cta: 'Hospede o Looptake',
-      },
-      cloud: {
-        name: 'Looptake Cloud',
-        price: 'A partir de {price}/mês',
-        body: 'Nada para manter.',
-        points: [
-          'Cada modelo top, preços agrupados',
-          'Fila ilimitada relaxada',
-          'Atualizações e backups por nossa conta',
-          'Plano grátis para começar',
-        ],
-        cta: 'Ver planos',
-      },
-    },
-    plans: {
-      title: 'Sem créditos. Nunca.',
-      lede: 'Cada plano tem uma barra de uso que zera todo mês. Modelos ilimitados nunca contam, e um job que falha não custa nada.',
-      perMonth: '/mês',
-      yearly: 'cobrado por ano',
-      about: 'Cerca de {n} clipes do Seedance 2.5 por mês',
-      free: 'Plano grátis, sem cartão',
-      cta: 'Comparar planos',
+    moves: {
+      title: 'Todo movimento de câmera. Um clique.',
+      lede: 'Crash zoom, chicote, órbita, bodycam. Cada um testado em clipes reais.',
+      cta: 'Todos os movimentos de câmera',
     },
     faqTitle: 'Perguntas',
     faq: [
       {
         q: 'O que é o Looptake?',
-        a: 'Um estúdio de IA de código aberto para vídeos com mais de um take: séries, anúncios, esquetes, clipes musicais e vídeos explicativos. Escreva, escale, filme com cada modelo top, corte e poste.',
-      },
-      {
-        q: 'Hospedar é grátis mesmo?',
-        a: 'Sim. O Looptake é AGPL-3.0. Rode uma imagem Docker com suas próprias chaves de provedor: sem limites, sem cobrança e com assentos ilimitados. Veja [auto-hospedar]({openSourceHref}).',
+        a: 'Um estúdio de vídeo com IA para clipes, anúncios, séries e videoclipes. Escreva, escale o elenco, filme com os melhores modelos, edite e publique.',
       },
       {
         q: 'Vocês usam créditos?',
-        a: 'Não. Um plano na nuvem tem uma barra de uso que zera todo mês. Jobs nos modelos ilimitados nunca contam. Veja [preços]({pricingHref}).',
-      },
-      {
-        q: 'O que acontece quando meu uso acaba?',
-        a: 'Use um modelo ilimitado, suas próprias chaves de provedor, um plano maior, ou espere a renovação. Não há cobrança extra nem recarga.',
-      },
-      {
-        q: 'Quais modelos posso usar?',
-        a: '{count} modelos de imagem, vídeo e áudio de {labs} laboratórios, cada um com sua página. Veja [todos os modelos]({modelsHref}).',
+        a: 'Sim. Cada plano tem créditos todo mês, e um job que falha não custa nada. Veja os [preços]({pricingHref}).',
       },
       {
         q: 'Como os personagens continuam iguais?',
@@ -423,19 +298,14 @@ export const ptBr: Dict = {
       },
       {
         q: 'Posso exportar meu trabalho?',
-        a: 'Sim: MP4, stems de áudio, o projeto em JSON e a linha do tempo, na nuvem e no seu próprio servidor.',
+        a: 'Sim: MP4, stems de áudio, o projeto em JSON e a timeline.',
       },
       {
         q: 'Meu agente pode usar o Looptake?',
         a: 'Sim. Cada ação está na API REST, na CLI e no servidor MCP. Veja [a documentação para desenvolvedores](/developers).',
       },
     ],
-    close: {
-      title: 'Faça o vídeo inteiro.',
-      lede: 'Comece grátis na nuvem ou rode no seu próprio servidor hoje à noite.',
-    },
   },
-
   pricing: {
     title: 'Preços do Looptake: créditos mensais para vídeo e imagens com IA',
     description:

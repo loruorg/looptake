@@ -370,13 +370,13 @@ import '../../styles/app-screen.css';
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 999px;
-    background: var(--tone, var(--lt-pastel-lavender));
+    background: var(--tone, var(--lt-surface));
     font-size: var(--lt-step-label);
     font-weight: 600;
   }
 
   .lt-lab-plan-step[data-status='running'] .lt-lab-plan-number {
-    box-shadow: 0 0 0 2px var(--tone-strong, var(--lt-pastel-lavender-strong));
+    box-shadow: 0 0 0 2px var(--tone-strong, var(--lt-muted));
   }
 
   .lt-lab-plan-step[data-status='failed'] .lt-lab-plan-number {
@@ -411,7 +411,7 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-1);
     padding: var(--lt-space-2) var(--lt-space-3);
     border-radius: var(--lt-radius-sm);
-    background: color-mix(in oklab, var(--tone, var(--lt-pastel-lavender)) 45%, transparent);
+    background: color-mix(in oklab, var(--tone, var(--lt-surface)) 45%, transparent);
     font-size: var(--lt-step-label);
     overflow-wrap: anywhere;
   }

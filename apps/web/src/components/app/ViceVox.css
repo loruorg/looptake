@@ -16,7 +16,7 @@
   justify-items: start;
   padding: var(--lt-space-4) var(--lt-space-5);
   border-radius: var(--lt-radius);
-  background: color-mix(in oklab, var(--lt-pastel-lavender) 70%, var(--lt-bg));
+  background: color-mix(in oklab, var(--lt-surface) 70%, var(--lt-bg));
 }
 
 .lt-vv-pitch {

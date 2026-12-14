@@ -63,7 +63,7 @@ import '../../../styles/app-screen.css';
     width: 2rem;
     height: 2rem;
     border-radius: var(--lt-radius-sm);
-    background: linear-gradient(135deg, var(--lt-pastel-lavender), var(--lt-pastel-sky));
+    background: linear-gradient(135deg, var(--lt-surface), var(--lt-surface));
     color: var(--lt-ink);
   }
 
@@ -146,7 +146,7 @@ import '../../../styles/app-screen.css';
 
   .lt-key-env .lt-scope:has(input:checked) {
     border-color: var(--lt-ink);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--lt-pastel-lavender-strong) 60%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--lt-muted) 60%, transparent);
   }
 
   /* The scope groups: one small card per resource, in columns while there is room. */
@@ -192,7 +192,7 @@ import '../../../styles/app-screen.css';
 
   /* A ticked scope sits on a lavender wash. Only ink and the dim ink are read on it. */
   .lt-scope-groups .lt-scope:has(input:checked) {
-    background: color-mix(in oklab, var(--lt-pastel-lavender) 70%, var(--lt-bg));
+    background: color-mix(in oklab, var(--lt-surface) 70%, var(--lt-bg));
   }
 
   .lt-scope input {

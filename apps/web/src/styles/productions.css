@@ -110,7 +110,7 @@
 
 .lt-pr-mark-running,
 .lt-pr-mark-queued {
-  background: var(--lt-pastel-sky-strong);
+  background: var(--lt-muted);
 }
 
 .lt-pr-mark-approval {
@@ -122,7 +122,7 @@
 }
 
 .lt-pr-mark-stale {
-  background: var(--lt-pastel-butter-strong);
+  background: var(--lt-muted);
 }
 
 .lt-pr-empty {
@@ -177,19 +177,19 @@
 
 .lt-pr-stage-running,
 .lt-pr-stage-queued {
-  background: var(--lt-pastel-sky);
+  background: var(--lt-surface);
 }
 
 .lt-pr-stage-approval {
-  background: var(--lt-pastel-peach);
+  background: var(--lt-surface);
 }
 
 .lt-pr-stage-failed {
-  background: var(--lt-pastel-rose);
+  background: var(--lt-surface);
 }
 
 .lt-pr-stage-stale {
-  background: var(--lt-pastel-butter);
+  background: var(--lt-surface);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -383,7 +383,7 @@
   inset: auto auto var(--lt-space-2) var(--lt-space-2);
   padding: 2px var(--lt-space-2);
   border-radius: var(--lt-radius-pill);
-  background: var(--lt-pastel-sky-strong);
+  background: var(--lt-muted);
   font-size: var(--lt-step-label);
 }
 
@@ -533,7 +533,7 @@
 }
 
 .lt-pr-block-video {
-  background: var(--lt-kind-video);
+  background: var(--lt-surface);
   cursor: pointer;
 }
 
@@ -542,11 +542,11 @@
 }
 
 .lt-pr-block-voice {
-  background: var(--lt-kind-audio);
+  background: var(--lt-surface);
 }
 
 .lt-pr-block-music {
-  background: var(--lt-kind-music);
+  background: var(--lt-surface);
 }
 
 .lt-pr-join {
@@ -632,7 +632,7 @@
 }
 
 .lt-pr-fail {
-  background: var(--lt-pastel-rose);
+  background: var(--lt-surface);
 }
 
 .lt-pr-check-name {

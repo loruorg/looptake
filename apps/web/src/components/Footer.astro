@@ -1,9 +1,9 @@
 ---
 /**
- * Site footer, rendered from nav.ts: the closing call to action (a block of REC), the link
- * columns, and the name in poster type across the bottom, like the last card of the credits.
+ * Site footer, rendered from nav.ts: the closing call to action, the link columns, one line that
+ * Looptake is open source, and the name in poster type across the bottom.
  */
-import { FOOTER_SECTIONS } from '../data/nav';
+import { FOOTER_SECTIONS, GITHUB_URL } from '../data/nav';
 import { START_HREF } from '../data/home';
 import { SITE_NAME, SUPPORT_CONTACT_EMAIL, FOUNDED_YEAR } from '../lib/site';
 import Wordmark from './Wordmark.astro';
@@ -37,7 +37,6 @@ const sections = FOOTER_SECTIONS.map((section, i) => ({
       title={words.ctaTitle}
       lede={words.ctaLede}
       primary={{ href: START_HREF, label: words.start }}
-      secondary={{ href: '/open-source', label: words.selfHost }}
     />
   )
 }
@@ -68,6 +67,10 @@ const sections = FOOTER_SECTIONS.map((section, i) => ({
         }
       </nav>
     </div>
+
+    <p class="lt-label lt-faint lt-footer-source">
+      {words.openSource} <a href={GITHUB_URL} rel="noopener">{words.github}</a>
+    </p>
 
     <div class="lt-footer-bottom">
       <p class="lt-label lt-faint">{fmt(words.rights, { years: yearRange, site: SITE_NAME })}</p>
@@ -137,12 +140,16 @@ const sections = FOOTER_SECTIONS.map((section, i) => ({
     color: var(--lt-accent-text);
   }
 
+  .lt-footer-source {
+    margin: var(--lt-space-12) 0 0;
+  }
+
   .lt-footer-bottom {
     display: flex;
     flex-wrap: wrap;
     gap: var(--lt-space-4);
     justify-content: space-between;
-    padding-top: var(--lt-space-12);
+    padding-top: var(--lt-space-4);
   }
 
   .lt-footer-bottom p {

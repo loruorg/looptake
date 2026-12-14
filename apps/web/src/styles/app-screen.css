@@ -53,7 +53,7 @@
 }
 
 .lt-app .lt-btn-primary:hover {
-  background: #27272a;
+  background: #d4d4d4;
 }
 
 .lt-app .lt-btn-quiet {
@@ -169,33 +169,33 @@
 
 /* Pastel slots. An element with `data-pastel` gets `--tone` (fill) and `--tone-strong` (mark). */
 [data-pastel='lavender'] {
-  --tone: var(--lt-pastel-lavender);
-  --tone-strong: var(--lt-pastel-lavender-strong);
+  --tone: var(--lt-surface);
+  --tone-strong: var(--lt-muted);
 }
 
 [data-pastel='mint'] {
-  --tone: var(--lt-pastel-mint);
-  --tone-strong: var(--lt-pastel-mint-strong);
+  --tone: var(--lt-surface);
+  --tone-strong: var(--lt-muted);
 }
 
 [data-pastel='peach'] {
-  --tone: var(--lt-pastel-peach);
-  --tone-strong: var(--lt-pastel-peach-strong);
+  --tone: var(--lt-surface);
+  --tone-strong: var(--lt-muted);
 }
 
 [data-pastel='sky'] {
-  --tone: var(--lt-pastel-sky);
-  --tone-strong: var(--lt-pastel-sky-strong);
+  --tone: var(--lt-surface);
+  --tone-strong: var(--lt-muted);
 }
 
 [data-pastel='butter'] {
-  --tone: var(--lt-pastel-butter);
-  --tone-strong: var(--lt-pastel-butter-strong);
+  --tone: var(--lt-surface);
+  --tone-strong: var(--lt-muted);
 }
 
 [data-pastel='rose'] {
-  --tone: var(--lt-pastel-rose);
-  --tone-strong: var(--lt-pastel-rose-strong);
+  --tone: var(--lt-surface);
+  --tone-strong: var(--lt-muted);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -284,7 +284,7 @@
   width: 1.5rem;
   height: 1.5rem;
   border-radius: var(--lt-radius-xs);
-  background: var(--tone-strong, var(--lt-pastel-lavender-strong));
+  background: var(--tone-strong, var(--lt-muted));
   box-shadow: inset 0 0 0 1px rgb(9 9 11 / 0.06);
   font-size: 0.75rem;
   font-weight: 700;
@@ -511,13 +511,13 @@
   /* Declared here, not read from the token, so `--lt-ring-angle` turns it on this element. */
   background: conic-gradient(
     from var(--lt-ring-angle),
-    var(--lt-pastel-lavender-strong),
-    var(--lt-pastel-sky-strong),
-    var(--lt-pastel-mint-strong),
-    var(--lt-pastel-butter-strong),
-    var(--lt-pastel-peach-strong),
-    var(--lt-pastel-rose-strong),
-    var(--lt-pastel-lavender-strong)
+    var(--lt-muted),
+    var(--lt-muted),
+    var(--lt-muted),
+    var(--lt-muted),
+    var(--lt-muted),
+    var(--lt-muted),
+    var(--lt-muted)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -546,7 +546,7 @@
 .lt-usage-flag {
   padding: 0 0.375rem;
   border-radius: var(--lt-radius-pill);
-  background: var(--lt-pastel-rose);
+  background: var(--lt-surface);
   font-size: 0.6875rem;
   font-weight: 650;
   text-transform: uppercase;
@@ -582,7 +582,7 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: var(--lt-radius-pill);
-  background: linear-gradient(135deg, var(--lt-pastel-lavender-strong), var(--lt-pastel-sky-strong));
+  background: linear-gradient(135deg, var(--lt-muted), var(--lt-muted));
   font-size: 0.6875rem;
   font-weight: 700;
   color: var(--lt-ink);
@@ -1516,9 +1516,9 @@
     background: linear-gradient(
       100deg,
       transparent 20%,
-      color-mix(in oklab, var(--lt-pastel-lavender) 70%, transparent) 42%,
+      color-mix(in oklab, var(--lt-surface) 70%, transparent) 42%,
       rgb(255 255 255 / 0.9) 50%,
-      color-mix(in oklab, var(--lt-pastel-sky) 70%, transparent) 58%,
+      color-mix(in oklab, var(--lt-surface) 70%, transparent) 58%,
       transparent 80%
     );
     transform: translateX(-100%);
@@ -1557,7 +1557,7 @@
   position: absolute;
   inset: -20%;
   z-index: -1;
-  background: var(--lt-gradient-mesh);
+  background: var(--lt-bg);
   opacity: 0.55;
   filter: blur(24px);
 }
@@ -1669,7 +1669,7 @@
   padding: var(--lt-space-3) var(--lt-space-4);
   border: 1px solid color-mix(in oklab, var(--lt-alert) 30%, var(--lt-line));
   border-radius: var(--lt-radius-sm);
-  background: color-mix(in oklab, var(--lt-pastel-rose) 55%, var(--lt-bg));
+  background: color-mix(in oklab, var(--lt-surface) 55%, var(--lt-bg));
   color: var(--lt-ink);
 }
 
@@ -1695,9 +1695,9 @@
   display: grid;
   gap: var(--lt-space-2);
   padding: var(--lt-space-3) var(--lt-space-4);
-  border: 1px solid color-mix(in oklab, var(--lt-pastel-mint-strong) 70%, var(--lt-line));
+  border: 1px solid color-mix(in oklab, var(--lt-muted) 70%, var(--lt-line));
   border-radius: var(--lt-radius-sm);
-  background: color-mix(in oklab, var(--lt-pastel-mint) 45%, var(--lt-bg));
+  background: color-mix(in oklab, var(--lt-surface) 45%, var(--lt-bg));
 }
 
 .lt-note p {
@@ -1759,13 +1759,13 @@
   border-radius: inherit;
   background: linear-gradient(
     90deg,
-    var(--lt-pastel-lavender-strong),
-    var(--lt-pastel-sky-strong),
-    var(--lt-pastel-mint-strong),
-    var(--lt-pastel-butter-strong),
-    var(--lt-pastel-peach-strong),
-    var(--lt-pastel-rose-strong),
-    var(--lt-pastel-lavender-strong)
+    var(--lt-muted),
+    var(--lt-muted),
+    var(--lt-muted),
+    var(--lt-muted),
+    var(--lt-muted),
+    var(--lt-muted),
+    var(--lt-muted)
   );
   background-size: 200% 100%;
   transform-origin: left;
@@ -1813,27 +1813,27 @@
   position: absolute;
   inset: 0 0 auto;
   height: 3px;
-  background: var(--lt-pastel-sky-strong);
+  background: var(--lt-muted);
 }
 
 .lt-stat:nth-child(6n + 2)::before {
-  background: var(--lt-pastel-mint-strong);
+  background: var(--lt-muted);
 }
 
 .lt-stat:nth-child(6n + 3)::before {
-  background: var(--lt-pastel-peach-strong);
+  background: var(--lt-muted);
 }
 
 .lt-stat:nth-child(6n + 4)::before {
-  background: var(--lt-pastel-lavender-strong);
+  background: var(--lt-muted);
 }
 
 .lt-stat:nth-child(6n + 5)::before {
-  background: var(--lt-pastel-butter-strong);
+  background: var(--lt-muted);
 }
 
 .lt-stat:nth-child(6n + 6)::before {
-  background: var(--lt-pastel-rose-strong);
+  background: var(--lt-muted);
 }
 
 .lt-stat-label {
@@ -1853,7 +1853,7 @@
 /* One hero per screen. */
 .lt-stat-hero {
   grid-column: span 2;
-  background: linear-gradient(135deg, var(--lt-pastel-lavender), var(--lt-pastel-sky) 60%, var(--lt-pastel-mint));
+  background: linear-gradient(135deg, var(--lt-surface), var(--lt-surface) 60%, var(--lt-surface));
   border-color: transparent;
 }
 
@@ -1913,19 +1913,19 @@
 
 .lt-badge-good {
   border-color: transparent;
-  background: var(--lt-pastel-mint);
+  background: var(--lt-surface);
   color: var(--lt-ink);
 }
 
 .lt-badge-warn {
   border-color: transparent;
-  background: var(--lt-pastel-butter);
+  background: var(--lt-surface);
   color: var(--lt-ink);
 }
 
 .lt-badge-bad {
   border-color: transparent;
-  background: var(--lt-pastel-rose);
+  background: var(--lt-surface);
   color: var(--lt-ink);
   font-weight: 600;
 }
@@ -1970,7 +1970,7 @@
 /* A row whose subject needs attention. The badge says why. */
 .lt-row-alert {
   border-color: color-mix(in oklab, var(--lt-alert) 30%, var(--lt-line));
-  background: color-mix(in oklab, var(--lt-pastel-rose) 40%, var(--lt-bg));
+  background: color-mix(in oklab, var(--lt-surface) 40%, var(--lt-bg));
 }
 
 /* A dormant row (an archived workspace): only the ground changes. */
@@ -1984,7 +1984,7 @@
 .lt-row-current {
   border-color: var(--lt-ink);
   background: var(--lt-bg);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--lt-pastel-lavender-strong) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--lt-muted) 60%, transparent);
 }
 
 /* The subject of a row. `overflow-wrap: anywhere` breaks long unspaced strings. */
@@ -2026,7 +2026,7 @@
   display: grid;
   place-items: center;
   border-radius: var(--lt-radius-pill);
-  background: linear-gradient(135deg, var(--lt-pastel-peach), var(--lt-pastel-rose));
+  background: linear-gradient(135deg, var(--lt-surface), var(--lt-surface));
   font-size: 0.75rem;
   font-weight: 650;
   color: var(--lt-ink);
@@ -3089,7 +3089,7 @@
   width: 2.5rem;
   height: 0.25rem;
   border-radius: var(--lt-radius-pill);
-  background: linear-gradient(90deg, var(--lt-pastel-lavender-strong), var(--lt-pastel-mint-strong), var(--lt-pastel-peach-strong), var(--lt-pastel-lavender-strong));
+  background: linear-gradient(90deg, var(--lt-muted), var(--lt-muted), var(--lt-muted), var(--lt-muted));
   background-size: 200% 100%;
   animation: lt-run-flow 2s linear infinite;
 }
@@ -3261,15 +3261,15 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--lt-pastel-sky-strong);
+  background: var(--lt-muted);
 }
 
 .lt-toast[data-tone='good']::before {
-  background: var(--lt-pastel-mint-strong);
+  background: var(--lt-muted);
 }
 
 .lt-toast[data-tone='bad']::before {
-  background: var(--lt-pastel-rose-strong);
+  background: var(--lt-muted);
 }
 
 .lt-toast[data-on='true'] {
@@ -3310,9 +3310,9 @@
   z-index: -1;
   height: 22rem;
   background:
-    radial-gradient(40% 55% at 12% 30%, var(--tone-strong, var(--lt-pastel-lavender-strong)) 0%, transparent 70%),
-    radial-gradient(35% 50% at 88% 20%, var(--lt-pastel-sky) 0%, transparent 70%),
-    radial-gradient(30% 45% at 55% 10%, var(--tone, var(--lt-pastel-mint)) 0%, transparent 70%);
+    radial-gradient(40% 55% at 12% 30%, var(--tone-strong, var(--lt-muted)) 0%, transparent 70%),
+    radial-gradient(35% 50% at 88% 20%, var(--lt-surface) 0%, transparent 70%),
+    radial-gradient(30% 45% at 55% 10%, var(--tone, var(--lt-surface)) 0%, transparent 70%);
   opacity: 0.55;
   filter: blur(28px);
 }
@@ -3469,8 +3469,8 @@
 
 .lt-howto-paper {
   background:
-    radial-gradient(60% 80% at 20% 20%, var(--tone-strong, var(--lt-pastel-lavender-strong)) 0%, transparent 70%),
-    radial-gradient(60% 80% at 90% 90%, var(--lt-pastel-sky) 0%, transparent 70%),
+    radial-gradient(60% 80% at 20% 20%, var(--tone-strong, var(--lt-muted)) 0%, transparent 70%),
+    radial-gradient(60% 80% at 90% 90%, var(--lt-surface) 0%, transparent 70%),
     var(--tone, var(--lt-muted));
 }
 
@@ -3927,7 +3927,7 @@
 
 .lt-hist-card[data-focus='true'] {
   border-color: var(--lt-ink);
-  box-shadow: 0 0 0 3px var(--tone-strong, var(--lt-pastel-lavender-strong));
+  box-shadow: 0 0 0 3px var(--tone-strong, var(--lt-muted));
 }
 
 .lt-hist-media {
@@ -4258,7 +4258,7 @@
 }
 
 .lt-app .lt-lab-model[data-on='true'] {
-  background: color-mix(in oklab, var(--lt-pastel-lavender) 55%, var(--lt-bg));
+  background: color-mix(in oklab, var(--lt-surface) 55%, var(--lt-bg));
 }
 
 .lt-app .lt-lab-model-name {
@@ -4329,10 +4329,10 @@
 .lt-app .lt-lab-cell[data-status='running'] .lt-lab-cell-frame,
 .lt-app .lt-lab-cell[data-status='queued'] .lt-lab-cell-frame {
   background:
-    radial-gradient(60% 50% at 25% 30%, var(--lt-pastel-lavender-strong) 0%, transparent 70%),
-    radial-gradient(55% 45% at 80% 70%, var(--lt-pastel-sky-strong) 0%, transparent 70%),
-    radial-gradient(50% 40% at 40% 90%, var(--lt-pastel-peach) 0%, transparent 70%),
-    var(--lt-pastel-mint);
+    radial-gradient(60% 50% at 25% 30%, var(--lt-muted) 0%, transparent 70%),
+    radial-gradient(55% 45% at 80% 70%, var(--lt-muted) 0%, transparent 70%),
+    radial-gradient(50% 40% at 40% 90%, var(--lt-surface) 0%, transparent 70%),
+    var(--lt-surface);
   background-size: 160% 160%;
 }
 
@@ -4472,37 +4472,23 @@
 }
 
 /* ── Lab tools: caption, remix, face swap, influencer ─────────────────────
-   Pastels are fills only, with near-black text on them. Each tool has one: caption butter, remix
-   sky to lavender, face swap peach, influencer rose to lavender. Motion is transform and opacity,
+   Each tool card is a grey block. Motion is transform and opacity,
    and stops under reduced motion. */
 
 .lt-tool,
 .lt-cast {
-  --lt-p-lavender: #e9e3ff;
-  --lt-p-lavender-2: #c8b6ff;
-  --lt-p-mint: #d3f5e4;
-  --lt-p-mint-2: #9fe5c2;
-  --lt-p-peach: #ffe3d1;
-  --lt-p-peach-2: #ffc4a3;
-  --lt-p-sky: #dcecff;
-  --lt-p-sky-2: #a9cdff;
-  --lt-p-butter: #fff3bf;
-  --lt-p-butter-2: #ffe27a;
-  --lt-p-rose: #ffe0ec;
-  --lt-p-rose-2: #ffb3cf;
-  --lt-p-ink: #09090b;
-  --lt-tool-tint: var(--lt-p-butter);
-  --lt-tool-tint-2: var(--lt-p-butter-2);
+  --lt-tool-tint: var(--lt-surface);
+  --lt-tool-tint-2: var(--lt-muted);
 }
 
 .lt-tool[data-tool='remix'] {
-  --lt-tool-tint: var(--lt-p-sky);
-  --lt-tool-tint-2: var(--lt-p-lavender-2);
+  --lt-tool-tint: var(--lt-surface);
+  --lt-tool-tint-2: var(--lt-muted);
 }
 
 .lt-tool[data-tool='faceswap'] {
-  --lt-tool-tint: var(--lt-p-peach);
-  --lt-tool-tint-2: var(--lt-p-peach-2);
+  --lt-tool-tint: var(--lt-surface);
+  --lt-tool-tint-2: var(--lt-muted);
 }
 
 .lt-tool {
@@ -4565,8 +4551,8 @@
   align-items: flex-start;
   padding: var(--lt-space-2) var(--lt-space-3);
   border-radius: var(--lt-radius);
-  background: linear-gradient(135deg, var(--lt-tool-tint), color-mix(in oklab, var(--lt-tool-tint) 40%, #ffffff));
-  color: var(--lt-p-ink);
+  background: linear-gradient(135deg, var(--lt-tool-tint), color-mix(in oklab, var(--lt-tool-tint) 40%, var(--lt-bg)));
+  color: var(--lt-ink);
   font-size: 0.75rem;
   line-height: 1.4;
 }
@@ -4578,7 +4564,7 @@
   width: 1.25rem;
   height: 1.25rem;
   border-radius: 999px;
-  background: var(--lt-p-ink);
+  background: var(--lt-ink);
   color: #ffffff;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -4640,7 +4626,7 @@
   border-radius: var(--lt-radius);
   background:
     radial-gradient(120% 80% at 20% 0%, color-mix(in oklab, var(--lt-tool-tint-2) 55%, transparent), transparent 60%),
-    linear-gradient(165deg, #1d2030 0%, #463c63 55%, #a97f96 100%);
+    linear-gradient(165deg, #0a0a0a 0%, #262626 100%);
   box-shadow: var(--lt-shadow);
   container-type: size;
 }
@@ -4731,8 +4717,8 @@
   justify-content: center;
   padding: var(--lt-space-3);
   border-radius: var(--lt-radius);
-  background: linear-gradient(135deg, var(--lt-tool-tint), color-mix(in oklab, var(--lt-tool-tint-2) 50%, #ffffff));
-  color: var(--lt-p-ink);
+  background: linear-gradient(135deg, var(--lt-tool-tint), color-mix(in oklab, var(--lt-tool-tint-2) 50%, var(--lt-bg)));
+  color: var(--lt-ink);
 }
 
 .lt-tool-pair-card {
@@ -4741,7 +4727,7 @@
   width: 4rem;
   height: 4rem;
   overflow: hidden;
-  border: 1.5px dashed color-mix(in oklab, var(--lt-p-ink) 35%, transparent);
+  border: 1.5px dashed color-mix(in oklab, var(--lt-ink) 35%, transparent);
   border-radius: var(--lt-radius);
   background: #ffffffb3;
   font-size: 0.6875rem;
@@ -4750,7 +4736,7 @@
 
 .lt-tool-pair-card[data-filled='true'] {
   border-style: solid;
-  border-color: var(--lt-p-ink);
+  border-color: var(--lt-ink);
 }
 
 .lt-tool-pair-card[data-round='true'] {
@@ -4782,14 +4768,14 @@
   border: 1px solid color-mix(in oklab, var(--lt-tool-tint-2) 70%, var(--lt-line));
   border-radius: var(--lt-radius);
   background: var(--lt-tool-tint);
-  color: var(--lt-p-ink);
+  color: var(--lt-ink);
 }
 
 .lt-tool-consent > input {
   width: 1.125rem;
   height: 1.125rem;
   margin: 0.1rem 0 0;
-  accent-color: var(--lt-p-ink);
+  accent-color: var(--lt-ink);
 }
 
 .lt-tool-consent > label {
@@ -4802,7 +4788,7 @@
 .lt-tool-consent > p {
   grid-column: 2;
   margin: 0;
-  color: color-mix(in oklab, var(--lt-p-ink) 70%, transparent);
+  color: color-mix(in oklab, var(--lt-ink) 70%, transparent);
 }
 
 /* Colours. */
@@ -4897,7 +4883,7 @@
   border-color: transparent;
   background:
     linear-gradient(var(--lt-bg), var(--lt-bg)) padding-box,
-    linear-gradient(135deg, var(--lt-p-lavender-2), var(--lt-p-mint-2), var(--lt-p-peach-2)) border-box;
+    linear-gradient(135deg, var(--lt-muted), var(--lt-muted), var(--lt-muted)) border-box;
   box-shadow: var(--lt-shadow);
 }
 
@@ -4907,7 +4893,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: calc(var(--lt-radius) - 4px);
-  background: linear-gradient(165deg, #1d2030 0%, #463c63 60%, #a97f96 100%);
+  background: linear-gradient(165deg, #0a0a0a 0%, #262626 100%);
   container-type: size;
 }
 
@@ -5221,8 +5207,8 @@
 /* ── the influencer builder ── */
 
 .lt-cast {
-  --lt-tool-tint: var(--lt-p-rose);
-  --lt-tool-tint-2: var(--lt-p-lavender-2);
+  --lt-tool-tint: var(--lt-surface);
+  --lt-tool-tint-2: var(--lt-muted);
 }
 
 .lt-cast-grid {
@@ -5292,7 +5278,7 @@
   border-color: transparent;
   background:
     linear-gradient(var(--lt-bg), var(--lt-bg)) padding-box,
-    linear-gradient(135deg, var(--lt-p-rose-2), var(--lt-p-lavender-2), var(--lt-p-sky-2)) border-box;
+    linear-gradient(135deg, var(--lt-muted), var(--lt-muted), var(--lt-muted)) border-box;
   box-shadow: var(--lt-shadow);
 }
 
@@ -5303,15 +5289,15 @@
   margin-bottom: var(--lt-space-1);
   overflow: hidden;
   border-radius: calc(var(--lt-radius) - 4px);
-  background: linear-gradient(160deg, var(--lt-p-mint), var(--lt-p-sky));
+  background: linear-gradient(160deg, var(--lt-surface), var(--lt-surface));
 }
 
 .lt-cast-type[data-type='bold'] .lt-cast-type-art {
-  background: linear-gradient(160deg, var(--lt-p-peach), var(--lt-p-rose));
+  background: linear-gradient(160deg, var(--lt-surface), var(--lt-surface));
 }
 
 .lt-cast-type[data-type='extreme'] .lt-cast-type-art {
-  background: linear-gradient(160deg, var(--lt-p-lavender), var(--lt-p-butter));
+  background: linear-gradient(160deg, var(--lt-surface), var(--lt-surface));
 }
 
 .lt-cast-type-art > svg {
@@ -5434,7 +5420,7 @@
   overflow: hidden;
   border-radius: var(--lt-radius-lg);
   background: #ffffff;
-  color: var(--lt-p-ink);
+  color: var(--lt-ink);
   list-style: none;
 }
 
@@ -5444,10 +5430,10 @@
   inset: -30%;
   z-index: -1;
   background:
-    radial-gradient(45% 45% at 30% 30%, var(--lt-p-rose), transparent 75%),
-    radial-gradient(45% 45% at 70% 40%, var(--lt-p-lavender), transparent 75%),
-    radial-gradient(50% 45% at 45% 70%, var(--lt-p-sky), transparent 75%),
-    var(--lt-p-lavender);
+    radial-gradient(45% 45% at 30% 30%, var(--lt-surface), transparent 75%),
+    radial-gradient(45% 45% at 70% 40%, var(--lt-surface), transparent 75%),
+    radial-gradient(50% 45% at 45% 70%, var(--lt-surface), transparent 75%),
+    var(--lt-surface);
   animation: lt-cast-mesh 14s ease-in-out infinite alternate;
 }
 
@@ -5499,7 +5485,7 @@
   height: 4rem;
   overflow: hidden;
   border-radius: var(--lt-radius);
-  background: linear-gradient(160deg, var(--lt-p-mint), var(--lt-p-sky));
+  background: linear-gradient(160deg, var(--lt-surface), var(--lt-surface));
 }
 
 .lt-cast-how-art > svg {
@@ -5509,7 +5495,7 @@
 
 .lt-cast-how-art[data-step='sheet'] {
   padding: 0.5rem;
-  background: linear-gradient(160deg, var(--lt-p-butter), var(--lt-p-peach));
+  background: linear-gradient(160deg, var(--lt-surface), var(--lt-surface));
 }
 
 .lt-cast-how-art[data-step='sheet'] .lt-lab-sheet-diagram {
@@ -5518,7 +5504,7 @@
 }
 
 .lt-cast-how-art[data-step='motion'] {
-  background: linear-gradient(160deg, var(--lt-p-lavender), var(--lt-p-rose));
+  background: linear-gradient(160deg, var(--lt-surface), var(--lt-surface));
 }
 
 .lt-cast-how-art[data-step='motion'] > svg {
@@ -5595,7 +5581,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 20%, color-mix(in oklab, var(--lt-p-lavender-2) 60%, transparent) 50%, transparent 80%);
+  background: linear-gradient(100deg, transparent 20%, color-mix(in oklab, var(--lt-muted) 60%, transparent) 50%, transparent 80%);
   transform: translateX(-100%);
   animation: lt-cast-shimmer 1.4s var(--lt-ease-move) infinite;
 }
@@ -5639,13 +5625,13 @@
    source clip; a cutout shows its picture over a checkerboard, an expand inside the new frame. */
 
 .lt-tool[data-tool='clip'] {
-  --lt-tool-tint: var(--lt-p-mint);
-  --lt-tool-tint-2: var(--lt-p-mint-2);
+  --lt-tool-tint: var(--lt-surface);
+  --lt-tool-tint-2: var(--lt-muted);
 }
 
 .lt-tool[data-tool='picture'] {
-  --lt-tool-tint: var(--lt-p-rose);
-  --lt-tool-tint-2: var(--lt-p-rose-2);
+  --lt-tool-tint: var(--lt-surface);
+  --lt-tool-tint-2: var(--lt-muted);
 }
 
 .lt-tool[data-grade='true'] .lt-tool-frame-media {
@@ -5682,7 +5668,7 @@
   height: 0.875rem;
   margin-inline-end: var(--lt-space-1);
   border-radius: 999px;
-  background: linear-gradient(135deg, #f4a259 0%, #5b8def 55%, #2d6a4f 100%);
+  background: linear-gradient(135deg, #404040 0%, #0a0a0a 100%);
   vertical-align: -0.125rem;
 }
 
@@ -5713,7 +5699,7 @@
   margin-top: 1.5rem;
   border-radius: 999px;
   background: var(--lt-tool-tint);
-  color: var(--lt-p-ink);
+  color: var(--lt-ink);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -5740,7 +5726,7 @@
 }
 
 .lt-tool-frame[data-checker='true'] {
-  background: repeating-conic-gradient(#ededf0 0 25%, #ffffff 0 50%) 0 0 / 1rem 1rem;
+  background: repeating-conic-gradient(var(--lt-muted) 0 25%, var(--lt-surface) 0 50%) 0 0 / 1rem 1rem;
 }
 
 .lt-tool-frame[data-checker='true'] .lt-tool-frame-note {
@@ -5748,7 +5734,7 @@
 }
 
 .lt-tool-frame[data-expand='true'] {
-  background: repeating-linear-gradient(45deg, var(--lt-tool-tint) 0 0.5rem, #ffffff 0.5rem 1rem);
+  background: repeating-linear-gradient(45deg, var(--lt-tool-tint) 0 0.5rem, var(--lt-bg) 0.5rem 1rem);
 }
 
 .lt-tool-frame[data-expand='true'] .lt-tool-frame-media {
@@ -5766,8 +5752,8 @@
 
 .lt-tool[data-tool='resync'],
 .lt-tool[data-tool='product'] {
-  --lt-tool-tint: var(--lt-p-peach);
-  --lt-tool-tint-2: var(--lt-p-peach-2);
+  --lt-tool-tint: var(--lt-surface);
+  --lt-tool-tint-2: var(--lt-muted);
 }
 
 /* The one-frame limit: plain text with a peach mark, so it is read before the fields. */
@@ -5788,7 +5774,7 @@
   left: 0;
   width: 3px;
   border-radius: 999px;
-  background: var(--lt-p-peach-2);
+  background: var(--lt-muted);
 }
 
 .lt-lips-audio,
@@ -5846,8 +5832,8 @@
 }
 
 .lt-lips-take[data-on='true'] {
-  border-color: var(--lt-p-ink);
-  background: linear-gradient(135deg, var(--lt-tool-tint), color-mix(in oklab, var(--lt-tool-tint) 35%, #ffffff));
+  border-color: var(--lt-ink);
+  background: linear-gradient(135deg, var(--lt-tool-tint), color-mix(in oklab, var(--lt-tool-tint) 35%, var(--lt-bg)));
 }
 
 .lt-lips-take > input {
@@ -5924,7 +5910,7 @@
 }
 
 .lt-product-steps .lt-lab-task[data-on='true'] .lt-tool-step-n {
-  background: var(--lt-p-ink);
+  background: var(--lt-ink);
 }
 
 .lt-product-steps .lt-lab-task[data-on='false'] .lt-tool-step-n {
@@ -6014,7 +6000,7 @@
 }
 
 .lt-product-take[data-on='true'] {
-  border-color: var(--lt-p-ink);
+  border-color: var(--lt-ink);
 }
 
 .lt-product-take-frame {
@@ -6023,7 +6009,7 @@
   aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: var(--lt-radius-sm);
-  background: linear-gradient(160deg, var(--lt-tool-tint), color-mix(in oklab, var(--lt-tool-tint-2) 45%, #ffffff));
+  background: linear-gradient(160deg, var(--lt-tool-tint), color-mix(in oklab, var(--lt-tool-tint-2) 45%, var(--lt-bg)));
   text-align: center;
 }
 

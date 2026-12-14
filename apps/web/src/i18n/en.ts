@@ -88,22 +88,23 @@ export const en = {
     github: 'GitHub',
     /** The groups in the header, in order: each link's label and blurb. */
     header: HEADER_SECTIONS.map((s) => ({ label: s.label, links: s.links.map((l) => ({ label: l.label, blurb: l.blurb ?? '' })) })),
-    /** Models, Self-host, Pricing. */
+    /** Pricing. */
     links: HEADER_LINKS.map((l) => l.label),
   },
 
   footer: {
     sections: FOOTER_SECTIONS.map((s) => ({ label: s.label, links: s.links.map((l) => l.label) })),
     nav: 'Footer',
-    promise: 'The open-source AI studio for series, ads and stories.',
+    promise: 'The AI video studio.',
+    /** One plain line, with a link to the code. */
+    openSource: 'Looptake is open source and can run on your own server.',
     rights: '© {years} {site}. All rights reserved.',
     terms: 'Terms',
     privacy: 'Privacy',
     github: 'Looptake on GitHub',
-    ctaTitle: 'Make the whole video.',
-    ctaLede: 'Start free in the Cloud, or self-host it with your own keys. No credits, ever.',
+    ctaTitle: 'Make the next one.',
+    ctaLede: 'Free to start. No card.',
     start: 'Start free',
-    selfHost: 'Self-host free',
   },
 
   language: {
@@ -115,137 +116,52 @@ export const en = {
   },
 
   home: {
-    title: 'Looptake: open-source AI studio for series and ads',
+    title: 'Looptake: AI video studio for clips, ads and series',
     description:
-      'Make the whole video with AI: script, cast, storyboard, shots, edit and posting on every top model. Self-host free with your keys, or use Looptake Cloud. No credits.',
+      'Make video people stop scrolling for. Every top AI model, the same characters in every shot, cuts on the beat and posting, in one studio. Start free.',
     hero: {
-      title: 'Make the whole video.',
-      lede: 'Looptake is the open-source AI studio for series, ads and stories. Script, cast, storyboard, shots, edit and posting in one place.',
+      title: 'Stop the scroll.',
+      lede: 'AI video that hits in the first second.',
       start: 'Start free',
-      selfHost: 'Self-host free',
-      note: 'Every clip on this page is AI-made with Looptake.',
-      reel: 'Clips made with Looptake, cutting from one to the next',
+      reel: 'Clips made with Looptake',
     },
-    trend: {
-      title: 'Anime characters in real life.',
-      lede: 'The trend of the month, as a workflow: a character sheet, your phone footage and one prompt. Use your own characters or ours.',
-      cta: 'How to make one',
-      label: 'Fan characters. Not affiliated with the model makers.',
-      sheet: 'A character sheet: front, side, back and close-ups',
+    sound: {
+      label: 'Sound',
+      hint: 'Tap a clip for sound.',
     },
-    productions: {
-      title: 'One idea in. A finished episode out.',
-      lede: 'A production keeps the script, the cast and every shot in one place. Episode 12 looks like episode 1.',
-      /** The filmstrip, in order. */
-      steps: [
-        { name: 'Idea', body: 'One line is enough.' },
-        { name: 'Script', body: 'Scenes, lines and beats.' },
-        { name: 'Cast', body: 'Faces, places and voices, saved once.' },
-        { name: 'Storyboard', body: 'A cheap draft of every shot first.' },
-        { name: 'Shots', body: 'Each shot on the model that suits it.' },
-        { name: 'Cut', body: 'On the beat, with voice, music and captions.' },
-        { name: 'Post', body: 'Export it all, or post through ViceVox.' },
-      ],
-      idea: 'A 35-second heist: two thieves steal a glowing blue diamond. In the van, it hatches into a tiny dragon.',
-      script: 'Shot 1 of 6. Mara crawls under a grid of red lasers. One beam sweeps down and passes a finger’s width over her head. In her earpiece: "Ten seconds, Mara."',
-      exports: 'MP4, stems, project JSON, timeline',
-      more: 'How productions work',
+    mascots: {
+      title: 'Anime. In real life.',
+      lede: 'Your character in your kitchen, shot on a phone. One sheet, one prompt.',
+      cta: 'Make one',
     },
-    countdown: {
-      title: 'She counted down with her fingers.',
-      lede: 'One prompt: a crowd, strobes, a crash zoom and the bass drop, with native sound. Then the next shot picks up where this one ends.',
-      remake: 'Remake this',
+    viral: {
+      title: 'Built to go viral.',
+      lede: 'One prompt each. No camera, no crew, no reshoots.',
     },
-    models: {
-      title: 'Every top model. Any provider.',
-      lede: 'Seedance, Veo, Nano Banana, GPT Image, FLUX and more in one studio. Use Looptake Cloud, or bring OpenRouter, fal, Replicate, a direct API or your own GPU.',
-      models: 'models',
-      labs: 'labs',
-      names: 'Model names',
-      compare: 'Five clips, five models',
-      all: 'See all {count} models',
-      providers: 'Providers and your own keys',
-    },
-    cast: {
-      title: 'Cast once. Use everywhere.',
-      lede: 'Save characters, places, props and voices as Elements. Write @ and a name in any prompt, and the same face comes back in every shot and every episode.',
-      /** `{a}` and `{b}` are Element mentions, drawn in the accent. */
-      prompt: '{a} answers the phone on {b}.',
-      a: '@Rin',
-      b: '@Rooftop',
-    },
-    presets: {
-      title: 'Camera moves and looks. One click.',
-      lede: 'Crash zoom, whip pan, orbit, security cam, 35 mm film. Each preset is tested on real clips, so you get the shot, not a guess.',
-      moves: 'All camera moves',
-      effects: 'Effects',
-      apps: 'Apps',
+    price: {
+      title: 'Half the price.',
+      lede: 'Every top model in one plan. A failed job costs nothing.',
+      cta: 'See pricing',
     },
     ads: {
       title: 'Ads that look like posts.',
       lede: 'UGC ads, product promos and ten hooks for one product, cut for every feed. AI-made people stay labelled as AI.',
       cta: 'Make UGC ads',
-      product: 'Make product videos',
     },
-    agents: {
-      title: 'Let your agents direct.',
-      lede: 'Everything in the app is in the API, the MCP server and the CLI, on the same plan and the same unlimited queue.',
-      items: [
-        { name: 'REST API', body: 'Start and watch any job. A webhook tells you when it is done.' },
-        { name: 'MCP server', body: 'Claude, Cursor and any MCP client can write, cast, shoot and cut.' },
-        { name: 'CLI', body: 'One command in a terminal or a CI job, with JSON out.' },
-        { name: 'n8n and friends', body: 'Call the API from an HTTP node. Start a flow from a webhook.' },
-      ],
-      docs: 'Developer docs',
-    },
-    host: {
-      title: 'Your server or ours.',
-      lede: 'One app, two ways to run it. Same features, same exports.',
-      self: {
-        name: 'Self-host',
-        price: 'Free forever',
-        body: 'Your server, your keys.',
-        points: ['One Docker image', 'Any provider, your own keys', 'No limits, unlimited seats', 'AGPL-3.0, code on GitHub'],
-        cta: 'Self-host Looptake',
-      },
-      cloud: {
-        name: 'Looptake Cloud',
-        price: 'From {price}/mo',
-        body: 'Nothing to run.',
-        points: ['Every top model, pooled prices', 'Unlimited relaxed queue', 'Updates and backups done for you', 'Free plan to start'],
-        cta: 'See plans',
-      },
-    },
-    plans: {
-      title: 'No credits. Ever.',
-      lede: 'Each plan has a usage bar that resets every month. Unlimited models never count against it, and a failed job costs nothing.',
-      perMonth: '/mo',
-      yearly: 'billed yearly',
-      about: 'About {n} Seedance 2.5 clips a month',
-      free: 'Free plan, no card',
-      cta: 'Compare plans',
+    moves: {
+      title: 'Every camera move. One click.',
+      lede: 'Crash zoom, whip pan, orbit, bodycam. Each one tested on real clips.',
+      cta: 'All camera moves',
     },
     faqTitle: 'Questions',
     faq: [
       {
         q: 'What is Looptake?',
-        a: 'An open-source AI studio for video with more than one shot: series, ads, skits, music videos and explainers. Write it, cast it, shoot it with every top model, cut it and post it.',
-      },
-      {
-        q: 'Is self-hosting really free?',
-        a: 'Yes. Looptake is AGPL-3.0. Run one Docker image with your own provider keys: no limits, no billing and unlimited seats. See [self-host]({openSourceHref}).',
+        a: 'An AI video studio for clips, ads, series and music videos. Write it, cast it, shoot it on every top model, cut it and post it.',
       },
       {
         q: 'Do you use credits?',
-        a: 'No. A Cloud plan has a usage bar that resets every month. Jobs on the unlimited models never count against it. See [pricing]({pricingHref}).',
-      },
-      {
-        q: 'What happens when my usage runs out?',
-        a: 'Run on an unlimited model, use your own provider keys, move up a plan, or wait for the reset. There is no overage and no top-up.',
-      },
-      {
-        q: 'Which models can I use?',
-        a: '{count} image, video and audio models from {labs} labs, each with its own page. See [all models]({modelsHref}).',
+        a: 'Yes. Each plan has credits every month, and a failed job costs nothing. See [pricing]({pricingHref}).',
       },
       {
         q: 'How do characters stay the same?',
@@ -261,17 +177,13 @@ export const en = {
       },
       {
         q: 'Can I export my work?',
-        a: 'Yes: MP4, audio stems, the project as JSON and the timeline, in the Cloud and on your own server.',
+        a: 'Yes: MP4, audio stems, the project as JSON and the timeline.',
       },
       {
         q: 'Can my agent use Looptake?',
         a: 'Yes. Every action is in the REST API, the CLI and the MCP server. See [the developer docs](/developers).',
       },
     ],
-    close: {
-      title: 'Make the whole video.',
-      lede: 'Start free in the Cloud, or run it on your own server tonight.',
-    },
   },
 
   pricing: {

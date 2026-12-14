@@ -1,0 +1,85 @@
+---
+/**
+ * A rail of large vertical clips that runs past the edges of the screen. With a mouse, the rail
+ * slides sideways as the page scrolls; on a touch screen it is a row you swipe. Each clip plays
+ * muted while on screen, and a tap gives it sound.
+ */
+import ClipTile from './ClipTile.astro';
+import type { ShowcaseClip } from '../../data/showcase';
+
+interface Props {
+  clips: readonly ShowcaseClip[];
+  label: string;
+  soundLabel: string;
+  /** Captions from the clips' hooks. */
+  captions?: boolean;
+}
+
+const { clips, label, soundLabel, captions = false } = Astro.props;
+---
+
+<div class="lt-rail-clips" role="region" aria-label={label}>
+  <ul class="lt-rail-track" role="list">
+    {
+      clips.map((clip) => (
+        <li>
+          <ClipTile clip={clip} title={captions ? clip.hook : ''} sound soundLabel={soundLabel} />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .lt-rail-clips {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-inline: var(--lt-gutter);
+    scroll-padding-inline: var(--lt-gutter);
+    view-timeline: --lt-rail block;
+  }
+
+  .lt-rail-clips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lt-rail-track {
+    display: flex;
+    gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-rail-track > li {
+    flex: none;
+    width: clamp(15rem, 9rem + 20vw, 24rem);
+    scroll-snap-align: start;
+  }
+
+  /* With a mouse, page scroll drives the rail from its first clip to its last. */
+  @supports (animation-timeline: view()) {
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .lt-rail-clips {
+        overflow-x: clip;
+      }
+      .lt-rail-track {
+        animation: lt-rail-slide linear both;
+        animation-timeline: --lt-rail;
+        animation-range: entry 30% exit 70%;
+      }
+    }
+  }
+
+  @keyframes lt-rail-slide {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: calc(100vw - 100% - 2 * var(--lt-gutter)) 0;
+    }
+  }
+</style>

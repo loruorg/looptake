@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /**
- * Turns showcase manifests (the JSON arrays the content pipeline writes, one per batch) into
+ * Turns the showcase manifests in `content/showcase/` (JSON arrays, one file per batch) into
  * `src/data/showcase-v3.gen.ts`. Every entry is a real generation: this script only checks and
  * copies, it never fills a field.
  *
- *   node scripts/import-showcase.mjs <manifests-dir>     write the file
- *   node scripts/import-showcase.mjs <manifests-dir> --check   fail when the file is stale
+ *   node scripts/import-showcase.mjs            write the file
+ *   node scripts/import-showcase.mjs --check    fail when the file is stale
+ *
+ * Optional clip fields: `silent` (true when the video has no sound track), `order` (a number; lower comes first in its group, before clips with no
+ * order) and `replaces` (the slug of an older clip: the new clip takes its place on every page).
  *
  * A clip needs every field of `ShowcaseClip`, a group from `GROUPS`, a catalog model and media on
- * the CDN under `media/showcase/v3/`. An image (`kind: "image"`) needs its own smaller set. A bad
+ * the CDN under `media/showcase/v3/` or `v4/`. An image (`kind: "image"`) needs its own smaller set. A bad
  * entry stops the import with its file and slug; nothing is half written.
  */
 import { readFile, readdir, writeFile } from 'node:fs/promises';
@@ -19,21 +22,20 @@ const here = dirname(fileURLToPath(import.meta.url));
 const web = dirname(here);
 const OUT = join(web, 'src/data/showcase-v3.gen.ts');
 const CATALOG = join(web, '../../crates/core/src/catalog.json');
-const CDN = 'https://cdn.looptake.com/media/showcase/v3/';
+/** Showcase media lives under one of these. */
+const CDN = ['https://cdn.looptake.com/media/showcase/v3/', 'https://cdn.looptake.com/media/showcase/v4/'];
 
-/** The groups a v3 clip may have. Each is a named slot on the site (see `src/data/home.ts`). */
-const GROUPS = ['mascots', 'hero', 'production', 'ugc-ads', 'promos', 'images', 'explainers', 'presets'];
+/** The groups a clip may have. Each is a named slot on the site (see `src/data/home.ts`); `archive`
+ * keeps a clip for the pages that name it by slug, off every slot. */
+const GROUPS = ['mascots', 'viral', 'hero', 'production', 'ugc-ads', 'promos', 'images', 'explainers', 'presets', 'archive'];
 
 const CLIP_TEXT = ['slug', 'title', 'hook', 'group', 'model', 'tier', 'prompt'];
 const CLIP_MEDIA = ['video', 'preview', 'poster', 'thumb'];
 const IMAGE_TEXT = ['slug', 'title', 'model', 'prompt', 'batch'];
 const IMAGE_MEDIA = ['image', 'thumb'];
 
-const [dir, flag] = process.argv.slice(2);
-if (!dir) {
-  process.stderr.write('usage: node scripts/import-showcase.mjs <manifests-dir> [--check]\n');
-  process.exit(2);
-}
+const DIR = join(web, 'content/showcase');
+const flag = process.argv[2];
 
 const models = new Set(JSON.parse(await readFile(CATALOG, 'utf8')).models.map((m) => m.id));
 const problems = [];
@@ -45,16 +47,16 @@ const skipped = [];
 function need(entry, where, keys, kind) {
   for (const key of keys) {
     const value = entry[key];
-    const ok = kind === 'media' ? typeof value === 'string' && value.startsWith(CDN) : typeof value === 'string' && value.trim();
-    if (!ok) problems.push(`${where}: ${key} ${kind === 'media' ? `is not under ${CDN}` : 'is missing'}`);
+    const ok = kind === 'media' ? typeof value === 'string' && CDN.some((root) => value.startsWith(root)) : typeof value === 'string' && value.trim();
+    if (!ok) problems.push(`${where}: ${key} ${kind === 'media' ? `is not under ${CDN.join(' or ')}` : 'is missing'}`);
   }
 }
 
-const files = (await readdir(dir)).filter((name) => name.endsWith('.json')).sort();
+const files = (await readdir(DIR)).filter((name) => name.endsWith('.json')).sort();
 for (const file of files) {
   let entries;
   try {
-    entries = JSON.parse(await readFile(join(dir, file), 'utf8'));
+    entries = JSON.parse(await readFile(join(DIR, file), 'utf8'));
   } catch (error) {
     problems.push(`${file}: not JSON (${error.message})`);
     continue;
@@ -99,6 +101,10 @@ for (const file of files) {
     if (!GROUPS.includes(entry.group)) problems.push(`${where}: group ${entry.group} is not one of ${GROUPS.join(', ')}`);
     if (!['9:16', '16:9', '1:1'].includes(entry.aspect)) problems.push(`${where}: aspect ${entry.aspect}`);
     if (!(entry.seconds > 0)) problems.push(`${where}: seconds is missing`);
+    if (entry.order !== undefined && !Number.isFinite(entry.order)) problems.push(`${where}: order is not a number`);
+    if (entry.replaces !== undefined && (typeof entry.replaces !== 'string' || entry.replaces === entry.slug)) {
+      problems.push(`${where}: replaces must name another slug`);
+    }
     clips.push({
       slug: entry.slug,
       title: entry.title,
@@ -117,22 +123,31 @@ for (const file of files) {
       prompt: entry.prompt,
       ...(entry.brief ? { brief: entry.brief } : {}),
       ...(Array.isArray(entry.characters) && entry.characters.length ? { characters: entry.characters } : {}),
+      ...(entry.silent === true ? { silent: true } : {}),
+      ...(entry.order !== undefined ? { order: entry.order } : {}),
+      ...(entry.replaces ? { replaces: entry.replaces } : {}),
     });
   }
 }
+
+const replaced = clips.filter((c) => c.replaces).map((c) => c.replaces);
+for (const slug of replaced.filter((slug, i) => replaced.indexOf(slug) !== i)) problems.push(`${slug}: replaced twice`);
+for (const clip of clips.filter((c) => c.replaces && replaced.includes(c.slug))) problems.push(`${clip.slug}: replaces and is replaced`);
 
 if (problems.length) {
   process.stderr.write(`import-showcase: ${problems.length} problem(s)\n${problems.map((p) => `  ${p}`).join('\n')}\n`);
   process.exit(1);
 }
 
-const byGroup = (a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.slug.localeCompare(b.slug);
+const rank = (clip) => clip.order ?? Number.POSITIVE_INFINITY;
+const byGroup = (a, b) =>
+  GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || (rank(a) === rank(b) ? 0 : rank(a) < rank(b) ? -1 : 1) || a.slug.localeCompare(b.slug);
 clips.sort(byGroup);
 images.sort((a, b) => a.group.localeCompare(b.group) || a.slug.localeCompare(b.slug));
 
 const text = `/**
  * GENERATED FILE: DO NOT EDIT. Written by \`scripts/import-showcase.mjs\` from the showcase
- * manifests. Regenerate: node scripts/import-showcase.mjs <manifests-dir>
+ * manifests in \`content/showcase/\`. Regenerate: node scripts/import-showcase.mjs
  */
 import type { ShowcaseClip, ShowcaseStill } from './showcase';
 
@@ -151,6 +166,6 @@ if (flag === '--check') {
 } else {
   await writeFile(OUT, text);
   process.stdout.write(
-    `import-showcase: wrote ${clips.length} clips and ${images.length} images from ${files.length - skipped.length} manifest(s)${skipped.length ? `, skipped ${skipped.join(', ')} (not a showcase manifest)` : ''}\n`,
+    `import-showcase: wrote ${clips.length} clips and ${images.length} images from ${files.length - skipped.length} manifest(s) in content/showcase${skipped.length ? `, skipped ${skipped.join(', ')} (not a showcase manifest)` : ''}\n`,
   );
 }
