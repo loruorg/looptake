@@ -7,26 +7,27 @@
  *   ![Caption](tool:dub)                           one tool loop, keyed as in TOOL_LOOPS
  *   ![Caption](image:look/golden-hour)             one image: look/<id>, sheet/<kind>, compare/<model id>
  *   ![Caption](images:compare)                     a set: compare, looks or sheets
- *   ![Caption](models:video)                       a price table: <kind>, or <kind>/featured
  *
- * Every clip and image names its model and what the run cost a team: the provider's receipt plus
- * the markup. Every clip links to the Lab to remake it; a tool loop opens its tool. An unknown slug, key or kind throws, so a typo fails the build.
+ * Every clip and image shows what the run took, in credits. No model is named on a public page.
+ * Every clip links to the Lab to remake it; a tool loop opens its tool. An unknown slug, key or kind throws, so a typo fails the build.
  */
 
 import { CATALOG } from '../data/catalog.gen';
 import { LOOKS } from '../data/director';
 import { IMAGE_COMPARE, LOOK_FRAMES, SHEETS, SHOWCASE, TOOL_LOOPS, type ShowcaseClip, type ShowcaseImage } from '../data/showcase';
 import { remakeHref } from '../data/landing';
-import { formatUsd, rate, type CatalogModel } from './catalog';
-import { finalTier, modelPath, tierRates } from './spend';
+import type { CatalogModel } from './catalog';
+import { creditsFor } from '../data/cloudPlans';
 
-export const EMBED_SCHEMES = ['clip', 'clips', 'tool', 'image', 'images', 'models'] as const;
+export const EMBED_SCHEMES = ['clip', 'clips', 'tool', 'image', 'images'] as const;
 
 const SCHEME = new RegExp(`^(${EMBED_SCHEMES.join('|')}):(.+)$`);
 
 function escape(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+
+const credits = (usd: number): string => `${creditsFor(usd).toLocaleString('en-US')} credits`;
 
 function modelOf(id: string): CatalogModel {
   const found = CATALOG.models.find((m) => m.id === id);
@@ -41,12 +42,12 @@ function clipOf(slug: string): ShowcaseClip {
 }
 
 function clipHtml(clip: ShowcaseClip): string {
-  const m = modelOf(clip.model);
+  modelOf(clip.model);
   return (
     `<div class="lt-embed-item">` +
     `<video muted loop playsinline preload="none" width="360" height="640" poster="${escape(clip.thumb)}" data-lazy-video data-src="${escape(clip.preview)}" aria-label="${escape(clip.title)}"></video>` +
-    `<p class="lt-embed-meta"><a href="${modelPath(m)}">${escape(m.name)}</a>` +
-    `<span>${clip.seconds} s · ${escape(clip.tier)} · ${formatUsd(clip.usd)}</span>` +
+    `<p class="lt-embed-meta">` +
+    `<span>${clip.seconds} s · ${escape(clip.tier)} · ${credits(clip.usd)}</span>` +
     `<a href="${remakeHref(clip)}">Remake this</a></p>` +
     `</div>`
   );
@@ -55,24 +56,24 @@ function clipHtml(clip: ShowcaseClip): string {
 function toolHtml(id: string): string {
   const loop = TOOL_LOOPS[id];
   if (!loop) throw new Error(`embeds: no tool loop "${id}"`);
-  const models = loop.models.map((m) => modelOf(m)).map((m) => `<a href="${modelPath(m)}">${escape(m.name)}</a>`);
+  loop.models.forEach(modelOf);
   return (
     `<div class="lt-embed-item">` +
     `<video muted loop playsinline preload="none" width="360" height="640" poster="${escape(loop.thumb)}" data-lazy-video data-src="${escape(loop.preview)}" aria-label="${escape(loop.title)}"></video>` +
-    `<p class="lt-embed-meta">${models.join(', ')}` +
-    `<span>${loop.seconds} s · ${formatUsd(loop.usd)}</span>` +
+    `<p class="lt-embed-meta">` +
+    `<span>${loop.seconds} s · ${credits(loop.usd)}</span>` +
     `<a href="/app/lab?mode=${encodeURIComponent(id)}">Open the tool</a></p>` +
     `</div>`
   );
 }
 
 function imageHtml(image: ShowcaseImage, label: string, wide: boolean): string {
-  const m = modelOf(image.model);
+  modelOf(image.model);
   const [w, h] = wide ? [1280, 720] : [832, 1110];
   return (
     `<div class="lt-embed-item">` +
     `<img src="${escape(image.thumb)}" srcset="${escape(image.thumb)} 512w, ${escape(image.image)} ${w}w" sizes="(max-width: 40rem) 90vw, 22rem" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${escape(label)}">` +
-    `<p class="lt-embed-meta">${label === m.name ? '' : `<span>${escape(label)}</span>`}<a href="${modelPath(m)}">${escape(m.name)}</a><span>${formatUsd(image.usd)}</span></p>` +
+    `<p class="lt-embed-meta"><span>${escape(label)}</span><span>${credits(image.usd)}</span></p>` +
     `</div>`
   );
 }
@@ -88,44 +89,15 @@ function oneImage(key: string): string {
   if (set === 'look' && LOOK_FRAMES[id]) return imageHtml(LOOK_FRAMES[id], `${lookName(id)} look`, false);
   if (set === 'sheet' && SHEETS[id]) return imageHtml(SHEETS[id], `${id.charAt(0).toUpperCase()}${id.slice(1)} sheet`, true);
   const compared = set === 'compare' ? IMAGE_COMPARE.find((i) => i.model === key.slice('compare/'.length)) : undefined;
-  if (compared) return imageHtml(compared, modelOf(compared.model).name, false);
+  if (compared) return imageHtml(compared, `Model ${IMAGE_COMPARE.indexOf(compared) + 1}`, false);
   throw new Error(`embeds: no image "${key}"`);
 }
 
 function imageSet(name: string): { html: string[]; wide: boolean } {
-  if (name === 'compare') return { html: IMAGE_COMPARE.map((i) => imageHtml(i, modelOf(i.model).name, false)), wide: false };
+  if (name === 'compare') return { html: IMAGE_COMPARE.map((i, n) => imageHtml(i, `Model ${n + 1}`, false)), wide: false };
   if (name === 'looks') return { html: LOOKS.filter((l) => LOOK_FRAMES[l.id]).map((l) => imageHtml(LOOK_FRAMES[l.id], `${l.name} look`, false)), wide: false };
   if (name === 'sheets') return { html: Object.keys(SHEETS).map((k) => oneImage(`sheet/${k}`)), wide: true };
   throw new Error(`embeds: no image set "${name}"`);
-}
-
-function priceTable(spec: string): string {
-  const [kind, filter] = spec.split('/');
-  const models = CATALOG.models.filter((m) => m.kind === kind && (filter !== 'featured' || m.featured));
-  if (!models.length) throw new Error(`embeds: no models for "${spec}"`);
-  const unit = models[0].price.unit === 'image' ? 'image' : 'second';
-  const rows = [...models]
-    .sort((a, b) => tierRates(a)[0].usd - tierRates(b)[0].usd)
-    .map((m) => {
-      const low = tierRates(m)[0];
-      const top = finalTier(m);
-      return (
-        `<tr><th scope="row"><a href="${modelPath(m)}">${escape(m.name)}</a></th>` +
-        `<td>${escape(m.bestFor ?? '')}</td>` +
-        `<td class="lt-num">${formatUsd(low.usd)} <span class="lt-faint">${escape(low.tier === '*' ? '' : low.tier)}</span></td>` +
-        `<td class="lt-num">${formatUsd(rate(m, top))} <span class="lt-faint">${escape(top === '*' ? '' : top)}</span></td>` +
-        (unit === 'second' ? `<td>${m.audio ? 'Yes' : 'No'}</td>` : '') +
-        `</tr>`
-      );
-    })
-    .join('');
-  return (
-    `<div class="lt-table-wrap" tabindex="0" role="region" aria-label="Prices per ${unit}">` +
-    `<table class="lt-table"><thead><tr><th scope="col">Model</th><th scope="col">Best for</th>` +
-    `<th scope="col" class="lt-num">Lowest tier, per ${unit}</th><th scope="col" class="lt-num">Top tier, per ${unit}</th>` +
-    (unit === 'second' ? `<th scope="col">Sound</th>` : '') +
-    `</tr></thead><tbody>${rows}</tbody></table></div>`
-  );
 }
 
 /**
@@ -137,9 +109,6 @@ export function embedHtml(src: string, caption: string): string | null {
   if (!match) return null;
   const [, scheme, value] = match;
   const cap = caption ? `<figcaption>${escape(caption)}</figcaption>` : '';
-  if (scheme === 'models') {
-    return `<figure class="lt-embed lt-embed-table">${priceTable(value)}${cap}</figure>`;
-  }
   let items: string[];
   let shape = '';
   const isClips = scheme === 'clip' || scheme === 'clips' || scheme === 'tool';
