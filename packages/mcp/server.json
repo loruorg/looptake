@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.looptake/looptake",
   "title": "Looptake",
-  "description": "Generate short-form video and images, then schedule and publish them through ViceVox.",
-  "version": "0.1.0",
+  "description": "Script, cast, generate, edit and post videos with more than one shot through ViceVox.",
+  "version": "0.1.1",
   "websiteUrl": "https://looptake.com/developers/docs/mcp",
   "icons": [
     { "src": "https://looptake.com/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] },
@@ -20,7 +20,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@looptake/mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {

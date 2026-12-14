@@ -1,8 +1,8 @@
 {
   "name": "@looptake/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "mcpName": "com.looptake/looptake",
-  "description": "The Looptake API as Model Context Protocol tools. Generate, schedule and publish short-form video from an agent.",
+  "description": "The Looptake API as Model Context Protocol tools: script, cast, generate, edit and post videos with more than one shot from an agent.",
   "keywords": [
     "mcp",
     "model-context-protocol",

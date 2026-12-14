@@ -1,7 +1,7 @@
 {
   "name": "looptake",
-  "version": "1.0.0",
-  "description": "Command line interface for Looptake: turn a website into a daily short-form video engine. Generate, schedule and auto-post through ViceVox to TikTok, Instagram, YouTube and other networks.",
+  "version": "1.0.1",
+  "description": "Command line interface for Looptake, the open-source AI studio for videos with more than one shot: script, cast, storyboard, shots, edit and post through ViceVox.",
   "keywords": [
     "looptake",
     "cli",

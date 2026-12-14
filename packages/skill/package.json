@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Claude agent skill for the Looptake API: short-form video generation, scheduling and auto-posting through ViceVox to TikTok, Instagram, YouTube and other networks.",
+  "description": "Claude agent skill for the Looptake API: script, cast, generate, edit and post videos with more than one shot through ViceVox.",
   "license": "MIT",
   "engines": {
     "node": ">=22.18.0"

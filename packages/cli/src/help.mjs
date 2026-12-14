@@ -45,9 +45,9 @@ export function rootHelp({ version, width = terminalWidth() } = {}) {
   const singles = COMMANDS.filter((c) => c.words.length === 1);
   const out = [];
 
-  out.push(`looptake ${version} — marketing that ships while you build.`);
+  out.push(`looptake ${version} — make the whole video.`);
   out.push('');
-  out.push(wrap('Generate, schedule and auto-post short-form video through ViceVox from the command line. Every command is one call to the public REST API v1.', width));
+  out.push(wrap('The open-source AI studio for videos with more than one shot. Script, cast, generate, edit and post through ViceVox from the command line. Every command is one call to the public REST API v1.', width));
   out.push('');
   out.push(heading('USAGE'));
   out.push('  looptake <command> [subcommand] [options]');
