@@ -2,7 +2,7 @@
   {
     "slug": "anime-dumpling-thief",
     "title": "Who ate my dumplings?",
-    "hook": "Three pan slams. One dumpling left.",
+    "hook": "Pan slams. One dumpling left.",
     "group": "mascots",
     "model": "bytedance/seedance-2.5",
     "tier": "720p",
