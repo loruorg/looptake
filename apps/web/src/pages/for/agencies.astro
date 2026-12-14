@@ -52,8 +52,8 @@ const faq: readonly FaqEntry[] = [
     a: 'Client review pages and shared reports show your agency name, logo and colours instead of Looptake. Every team has it.',
   },
   {
-    q: 'Is usage shared across clients?',
-    a: 'Yes. The plan belongs to your team, and Team and Scale pool every seat’s usage. You can see usage per workspace.',
+    q: 'Are credits shared across clients?',
+    a: 'Yes. The plan belongs to your team, and Team and Scale pool every seat’s credits. You can see credits used per workspace.',
   },
   {
     q: 'How many clients can I run?',
@@ -205,8 +205,8 @@ const faq: readonly FaqEntry[] = [
     font-weight: 600;
   }
   .lt-board-col:last-child .lt-board-card {
-    background: var(--lt-pastel-mint);
-    box-shadow: 0 0 0 1px var(--lt-pastel-mint-strong);
+    background: var(--lt-surface);
+    box-shadow: 0 0 0 1px var(--lt-muted);
   }
   @media (prefers-reduced-motion: no-preference) {
     .lt-board-card {
@@ -303,7 +303,7 @@ const faq: readonly FaqEntry[] = [
 
   .lt-row-pick th,
   .lt-row-pick td {
-    background: color-mix(in oklab, var(--lt-pastel-lavender) 60%, transparent);
+    background: color-mix(in oklab, var(--lt-surface) 60%, transparent);
   }
   .lt-more {
     margin-top: var(--lt-space-6);

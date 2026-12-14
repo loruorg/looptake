@@ -41,8 +41,8 @@ Code-based synthesis, where a program builds a waveform from parameters you set,
 ### Pick a route for each sound
 
 - Generated effect from text: fits when you need a specific sound timed to a cut or an action, such as a hit, a whoosh or a product set down. You control the sound apart from the picture.
-- Audio made with the clip: many video models generate sound in the same pass as the picture, so each effect lands on its frame. The [models page](/models) tags them Audio. [Veo 3.1](/models/google/veo-3.1) is listed for "Cinematic shots with native dialogue and sound" and [Wan 3.0](/models/alibaba/wan-3.0) for "Long takes up to 30 seconds with sound". Add sound afterward for models without the tag.
-- Generated effect without a video: [Seed Audio 1.0](/models/bytedance-seed/seed-audio-1-0) makes "Speech, sound effects and ambience from one prompt" in the Lab's Speech tool.
+- Audio made with the clip: many video models generate sound in the same pass as the picture, so each effect lands on its frame. The Lab tags them Audio. Add sound afterward for models without the tag.
+- Generated effect without a video: the Lab's Speech tool has a model that makes speech, sound effects and ambience from one prompt.
 - Recorded or library sound: fits when you need the same sound every time, such as a brand's tap or chime across a series of videos.
 
 ### Plan for several takes
@@ -53,7 +53,7 @@ If the bowl rings too long, add "dry, no echo" and generate again. The time the 
 
 ### Accounts and tools
 
-You need an account with a video tool, a way to generate sound, and a plan that covers each generation. In Looptake, [plans have no credits](/pricing), and a failed job costs nothing.
+You need an account with a video tool, a way to generate sound, and a plan that covers each generation. In Looptake, [every job shows its credits before it runs](/pricing), and a failed job costs nothing.
 
 Sound is a layer in the finished video, next to voiceover and music. That layering suits [faceless video content](/blog/ultimate-guide-to-faceless-video-content), where sound carries part of the story.
 
@@ -141,9 +141,9 @@ Royalty-free usually refers to the payment model, with no fee for each use. It d
 
 Commercial use is set by the generator's own terms, not by the words "royalty-free" on a landing page. Look for the commercial license by name in those terms. Then read the audio rules of each platform you post to.
 
-### Does Veo 3.1 generate sound?
+### Can a video model generate the sound too?
 
-Yes. The catalog lists [Veo 3.1](/models/google/veo-3.1) for "Cinematic shots with native dialogue and sound". Describe the sound in the prompt next to the picture, and leave Sound on in the video settings.
+Yes. Many video models make native dialogue and sound, and the Lab tags them Audio. Describe the sound in the prompt next to the picture, and leave Sound on in the video settings.
 
 ### Why does the same prompt give a different sound every time?
 

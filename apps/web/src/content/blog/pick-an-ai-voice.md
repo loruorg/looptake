@@ -1,7 +1,7 @@
 ---
-title: "How to pick an AI voice from 36 speech models"
+title: "How to pick an AI voice: compare speech models on one script"
 description: "Pick an AI voice: write the script for the ear, time it at about 150 words per minute, compare speech models blind on one script, then check rights and labels."
-metaTitle: "How to Pick an AI Voice From 36 Speech Models"
+metaTitle: "How to Pick an AI Voice: Compare Speech Models"
 published: 2026-10-26
 updated: 2026-10-31
 keywords: [ai voice, text to speech, ai voice generator, ai voice cloning, best ai voice for videos]
@@ -97,7 +97,7 @@ An AI voice sounds artificial when the script was written for the eye, so repair
 
 6. Keep one idea per sentence, short enough to say in one breath. If you run out of air reading a line, split it.
 
-7. Add delivery directions only where the model supports them. S2.1 Pro, S2 Pro, Drama 3 and the Gemini TTS models take written instructions, and [Eleven v3](/models/elevenlabs/eleven-v3) reads emotion from inline audio tags. A model without support may read a tag aloud, so test one line first.
+7. Add delivery directions only where the model supports them. Some speech models take written instructions, and some read emotion from inline audio tags. A model without support may read a tag aloud, so test one line first.
 
 8. Read the script aloud and mark where you stumble. The voice will stumble at the same spots, so rewrite those lines until you can say them without an unintended pause.
 
@@ -109,15 +109,15 @@ Run these fixes in order on one script, then generate a single take. If it still
 
 The fairest way to compare AI voice speech models is to give each one the same script, such as the 60 word draft from the worked example, and score the takes without knowing which model made them.
 
-| Job | Models in the catalog |
+| Job | What to look for in the model picker |
 | --- | --- |
-| Clone a voice | [S2.1 Pro](/models/fish-audio/s2.1-pro), [HeyGen Voice](/models/heygen/heygen-voice-1), [HeyGen Voice Turbo](/models/heygen/heygen-voice-1-turbo), [Seed Audio 1.0](/models/bytedance-seed/seed-audio-1-0), [Drama 3](/models/fish-audio/drama-3) |
-| Voice a dialogue of 2 to 40 turns | S2.1 Pro, [S2 Pro](/models/fish-audio/s2-pro), Drama 3, [Gemini 3.8 Flash TTS](/models/google/gemini-3.8-flash-tts), [Gemini 3.8 Flash Lite TTS](/models/google/gemini-3.8-flash-lite-tts), Gemini 3.1 Flash TTS Preview |
-| Take delivery instructions (tone, pace, emotion) | S2.1 Pro, S2 Pro, [S1](/models/fish-audio/s1), Drama 3 and the Gemini TTS models |
-| Expressive narration in many languages | [Eleven v4](/models/elevenlabs/eleven-v4), [Speech 2.8 HD](/models/minimax/speech-2.8-hd) |
-| The cheapest clean narration | [Kokoro 82M](/models/hexgrad/kokoro-82m) |
+| Clone a voice | Voice cloning |
+| Voice a dialogue of 2 to 40 turns | Multi-speaker |
+| Take delivery instructions (tone, pace, emotion) | Instructions or audio tags |
+| Expressive narration in many languages | The languages you need, and an expressive tag |
+| The cheapest clean narration | The lowest credits per 1,000 characters |
 
-The [models page](/models) lists all 36 speech models. Each model page shows whether the model clones a voice, voices several speakers and takes delivery instructions.
+The Lab lists every speech model, and the picker shows whether each one clones a voice, voices several speakers and takes delivery instructions.
 
 ### Run the same script through each model
 
@@ -130,13 +130,13 @@ Ask someone to rename the files A, B and C so you don't know which model made wh
 3. Pronunciation: the voice says your brand name correctly.
 4. Fit: the voice sounds right for your language and audience.
 
-The catalog lists [Eleven Multilingual v2](/models/elevenlabs/eleven-multilingual-v2) for steady narration in many languages and [Eleven Flash v2.5](/models/elevenlabs/eleven-flash-v2.5) for fast multilingual reads. Treat these as starting points and let your ears decide.
+The picker marks models for steady narration in many languages and for fast multilingual reads. Treat these as starting points and let your ears decide.
 
 ### Check language and accent before you produce
 
 Read the provider's supported-language list first.
 
-A language on a list can still miss your accent or dialect. Render one sentence in your own accent and listen before you spend usage on the full script.
+A language on a list can still miss your accent or dialect. Render one sentence in your own accent and listen before you spend credits on the full script.
 
 A model with no stock voices needs a cloned voice or the provider's voice name on each turn. Cloning takes 10 to 30 seconds of one speaker on the models that clone, so get that speaker's permission first.
 
@@ -156,11 +156,11 @@ Speech is quoted per character of the text and the instructions, so a longer scr
 
 ### Best for
 
-- S2.1 Pro: cloning from one short clip, plus two-voice dialogue with delivery instructions.
-- Gemini 3.8 Flash TTS: a two-voice dialogue directed by plain instructions, with no cloning.
-- Eleven v4: a single narrator, when you need no cloning, dialogue or delivery instructions.
-- Drama 3: directed performances from cues in brackets, plus cloning and dialogue.
-- Eleven Multilingual v2 and Flash v2.5: steady narration and quick reads, judged against your own script.
+- A cloning model: one short clip in, your voice out, often with two-voice dialogue.
+- A dialogue model: two voices directed by plain instructions.
+- An expressive narrator: one voice, when you need no cloning, dialogue or directions.
+- A performance model: directed reads from cues in brackets.
+- A multilingual model: steady narration and quick reads, judged against your own script.
 
 ## Advanced AI voice tips: rights, disclosure and licensing
 
@@ -213,7 +213,7 @@ If a term is vague, ask the provider in writing before you publish. A saved repl
 
 A four-line note takes under a minute and covers most disputes:
 
-- Model (for example Eleven v3, S2 Pro, Speech 2.8 HD or Gemini 3.8 Flash TTS)
+- Model (its full id from the Lab)
 - Voice name, and the consent document if it is a clone
 - Date generated
 - Terms version you read: the date shown on the terms page, or a saved copy

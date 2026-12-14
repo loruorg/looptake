@@ -187,7 +187,7 @@ Then turn the list into a weekly routine:
 
 Test a claim as text before you pay for media. Run a customer question such as "Is this jacket waterproof?" as a Wall of text video in Looptake first.
 
-Text-only formats use no AI media, so you pay only for the writing. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics do not count against your usage.
+Text-only formats use no AI media, so you pay only for the writing. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics use no credits.
 
 If the text version holds watch time better than your other formats on that topic, render it again with generated visuals, which cost the most. A generated presenter is a generated person, so never show one as a real customer review.
 

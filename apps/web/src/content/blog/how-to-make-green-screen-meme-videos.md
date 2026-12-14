@@ -117,7 +117,7 @@ You check a green screen meme video by testing the export on your phone before y
 4. Zoom in on the keyed edges around hair, hands and fabric. Pass: no green outline shows on any frame of the beat.
 5. Re-check the clip rights and the AI label. Pass: you can say where the meme clip came from and why you may post it, and the AI label is on if any part of the video is generated.
 6. Test the idea as a text format first. Post the setup, meme beat and payoff as a text-only green screen meme, and spend on AI media only if viewers stay. Pass: the text version holds attention through the meme beat.
-7. Schedule the post and read the results. In Looptake, open Publish, use Calendar to schedule and Analytics to measure. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics do not count against your usage. To post on a schedule, see [auto-posting to TikTok](/auto-post-to-tiktok). Pass: you can name the second where viewers leave, and the [viral content principles](/viral-content-principles) show how to read that drop without borrowing someone else's benchmarks.
+7. Schedule the post and read the results. In Looptake, open Publish, use Calendar to schedule and Analytics to measure. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics use no credits. To post on a schedule, see [auto-posting to TikTok](/auto-post-to-tiktok). Pass: you can name the second where viewers leave, and the [viral content principles](/viral-content-principles) show how to read that drop without borrowing someone else's benchmarks.
 
 ## Frequently asked questions
 

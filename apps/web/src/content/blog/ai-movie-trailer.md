@@ -47,7 +47,7 @@ Before the first prompt of an AI movie trailer, you need a trailer type and fram
 
 The Reframe clip tool outputs 9:16, 1:1, 4:5 or 16:9 with no model cost, according to the [Lab docs](/developers/docs/lab), so one render can serve several feeds.
 
-For a 21:9 cinema frame, use Seedance 2.5, FLUX 3 Video or Hailuo 3. [Veo 3.1](/models/google/veo-3.1) makes only 16:9 and 9:16. The [guide to AI video aspect ratios](/blog/ai-video-aspect-ratios) covers the rest.
+For a 21:9 cinema frame, pick a model that lists 21:9. Some make only 16:9 and 9:16. The [guide to AI video aspect ratios](/blog/ai-video-aspect-ratios) covers the rest.
 
 ### Gather tools and accounts
 
@@ -58,9 +58,9 @@ In the Lab you compare models on one prompt, then use Video, Speech, Music, Join
 ### Know what it costs
 
 [Looptake's pricing page](/pricing) says a failed job costs nothing.
-The [Looptake FAQ](/faq) says a failed job costs nothing. Scheduling, posting and editing do not count against your plan's usage. Text-only formats use no AI media, so they cost only the writing.
+The [Looptake FAQ](/faq) says a failed job costs nothing. Scheduling, posting and editing use no credits. Text-only formats use no AI media, so they cost only the writing.
 
-[Veo 3.1](/models/google/veo-3.1) makes clips of 4 to 8 seconds, so plan one shot per clip. A 45-second trailer then needs at least six clips (45 / 8 = 5.6, rounded up). Testing the script as text first means you pay for those six clips only once.
+Many cinematic models make clips of 4 to 8 seconds, so plan one shot per clip. A 45-second trailer then needs at least six clips (45 / 8 = 5.6, rounded up). Testing the script as text first means you pay for those six clips only once.
 
 ## How to make an AI movie trailer: step by step
 
@@ -90,7 +90,7 @@ The total is 12 + 25 + 50 + (0 to 3) + 12 = about 100 words. Straight reading wo
 
  You should get about 100 words. Read it aloud against a timer and cut any beat that runs over its range.
 
-3. Compare video models on the hook shot. Open the Lab and run one shot prompt on Veo 3.1, Kling 3.0, Seedance 2.5 and Wan 3.0 side by side. Give each prompt a subject, a lens, light, movement and one action only:
+3. Compare video models on the hook shot. Open the Lab and run one shot prompt on four video models side by side. Give each prompt a subject, a lens, light, movement and one action only:
 
  `A lighthouse keeper in her sixties, yellow oilskin coat, 35mm lens, slow push-in, storm-grey dusk with lamp glow behind her, she turns her head toward the horizon. Deep low hit on the cut, wind.`
 
@@ -180,7 +180,7 @@ Make the trailer for your own original story instead. A trailer for an existing 
 
 ### Which AI model should I use for trailer shots?
 
-Try Veo 3.1, Veo 3.1 Fast and Gen-4.5 for cinematic shots. Use Seedance 2.5 when one prompt needs several shots in sequence. Render the same shot prompt on two models and keep the version whose subject looks steadiest from frame to frame.
+Try the cinematic models for single shots, and a multi-shot model when one prompt needs several shots in sequence. Render the same shot prompt on two models and keep the version whose subject looks steadiest from frame to frame.
 
 ### Do I have to label an AI trailer?
 

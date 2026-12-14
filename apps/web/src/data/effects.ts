@@ -761,7 +761,7 @@ export const EFFECTS: readonly Effect[] = [
         },
         {
           q: 'Can the hologram talk?',
-          a: 'Open it in Create, add a spoken line in quotes and run it on Seedance 2.5.',
+          a: 'Open it in Create, add a spoken line in quotes and run it on a video model with dialogue.',
         },
       ],
     },
@@ -1975,7 +1975,7 @@ export const EFFECTS: readonly Effect[] = [
       faq: [
         {
           q: 'Can I add a voice?',
-          a: 'Yes. Write a line in quotes in Create and run it on Seedance 2.5.',
+          a: 'Yes. Write a line in quotes in Create and run it on a video model with dialogue.',
         },
         {
           q: 'Is it labelled as AI?',
@@ -2158,7 +2158,7 @@ export const EFFECTS: readonly Effect[] = [
         },
         {
           q: 'Do the voices match the words?',
-          a: 'Seedance 2.5 speaks the lines in quotes. Keep each line short.',
+          a: 'Dialogue video models speak the lines in quotes. Keep each line short.',
         },
       ],
     },
@@ -2268,7 +2268,7 @@ export const EFFECTS: readonly Effect[] = [
       faq: [
         {
           q: 'Does it have real ASMR sound?',
-          a: 'Seedance 2.5 makes the sound with the picture: each cut is crisp and close.',
+          a: 'Sound models make the sound with the picture: each cut is crisp and close.',
         },
         {
           q: 'What objects work best?',

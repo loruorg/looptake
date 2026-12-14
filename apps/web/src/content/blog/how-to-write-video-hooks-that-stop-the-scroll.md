@@ -160,7 +160,7 @@ Vary shapes across a batch. Write the mechanism name next to each hook, such as 
 
 Keep a hook file of lines you noticed, including support replies you had to rewrite before they landed. Their wording is raw material for your next batch.
 
-Any score, including the hook analyzer or a viral score, sorts a review queue and does not predict views. Looptake's Analytics (Publish) shows results for connected accounts, and [Looptake's FAQ](/faq) says analytics do not count against your plan's usage.
+Any score, including the hook analyzer or a viral score, sorts a review queue and does not predict views. Looptake's Analytics (Publish) shows results for connected accounts, and [Looptake's FAQ](/faq) says analytics use no credits.
 
 ## Frequently asked questions
 

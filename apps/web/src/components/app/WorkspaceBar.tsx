@@ -10,7 +10,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { API_V1, apiErrorMessage, apiRequest, field, needsAccount } from '../../lib/api';
 import { currentWorkspaceId, workspaceHref } from '../../lib/workspace';
-import { parseUsage, usageLine } from '../../lib/usage';
+import { credits, parseUsage, usageLine, usedShare } from '../../lib/usage';
 import type { Usage } from '../../lib/usage';
 import Icon from './Icon';
 
@@ -69,9 +69,13 @@ function Tile({ workspace }: { readonly workspace: WorkspaceRow | null }) {
 }
 
 function UsagePill({ usage }: { readonly usage: Usage }) {
-  const low = usage.billing === 'plans' && (usage.percentUsed ?? 0) >= LOW_PERCENT;
+  const low = usage.billing === 'plans' && usedShare(usage.balance) * 100 >= LOW_PERCENT;
   const short =
-    usage.billing === 'off' ? usageLine(usage).replace(' provider cost this month', '') : `${Math.round(usage.percentUsed ?? 0)}% used`;
+    usage.billing === 'off'
+      ? usageLine(usage).replace(' provider cost this month', '')
+      : usage.balance
+        ? `${credits(usage.balance.left)} credits`
+        : 'Credits';
   return (
     <a className="lt-usage-pill" href="/app/settings/billing" data-low={low} title={usageLine(usage)}>
       <span className="lt-usage-ring" aria-hidden="true" />

@@ -7,11 +7,11 @@ export const SITE_NAME = 'Looptake';
 export const SITE_TAGLINE = 'Make the whole video.';
 
 /** Footer, OG card and llms.txt header. */
-export const SITE_PROMISE = 'The open-source AI studio for series, ads and stories.';
+export const SITE_PROMISE = 'The AI studio for series, ads and stories.';
 
 /** Fallback meta description. check-meta fails a page that uses it unchanged on two pages. */
 export const SITE_DESCRIPTION =
-  'Looptake is the open-source AI studio for series, ads and stories: script, cast, storyboard, shots, edit and posting, on every top model. Self-host it or use the Cloud.';
+  'Looptake is the open-source AI studio for series, ads and stories: script, cast, storyboard, shots, edit and posting, on every top model. Start free.';
 
 export const PRIVACY_CONTACT_EMAIL = 'privacy@looptake.com';
 export const SUPPORT_CONTACT_EMAIL = 'support@looptake.com';

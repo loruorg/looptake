@@ -92,11 +92,11 @@ To make AI b-roll for a talking-head video, split the script into lines, write o
 
  When the product is real, send a photo of it as the start frame and prompt only the motion: a pour, a turn, a splash. The [image-to-video prompt guide](/blog/image-to-video-prompts) has examples.
 
- Each model page lists its clip lengths and frame shapes. [Veo 3.1 Lite](/models/google/veo-3.1-lite), for example, makes clips of 4 to 8 seconds. Pick 9:16.
+ The model picker lists each model's clip lengths and frame shapes. Some low-cost models make clips of only 4 to 8 seconds. Pick 9:16.
 
  B-roll needs no dialogue, so turn Sound off in the video settings when a voiceover plays on top. You should see a vertical clip that matches your line length.
 
-5. Run the first prompt through Lab compare, which runs one prompt on up to six models side by side. Use three or four low-cost video models such as Veo 3.1 Lite or Seedance 1.5 Pro, and keep the clip with the cleanest motion. For product shots, try Kling 3.0 Pro.
+5. Run the first prompt through Lab compare, which runs one prompt on up to six models side by side. Use three or four low-cost video models and keep the clip with the cleanest motion. For product shots, add a realism model.
 
  Keep that one model and one Look for every remaining shot, and change only the prompt. Draft at the cheapest tier and finish only the keepers (see [draft, then finish](/blog/draft-then-finish-ai-video)).
 

@@ -51,7 +51,7 @@ Batch time follows the floor. If each video in a text-only batch takes 20 minute
 
 Time one real batch, then replace the 20 minutes with your own figure.
 
-Cost depends on what you render. [Looptake's FAQ](/faq) says your plan's usage covers model calls and for writing by a language model, and "Scheduling, posting, editing and analytics do not count against your usage." Text-only formats such as Wall of text, Slideshow and Green screen meme have no AI media, so you pay only for the writing. [Looptake's pricing page](/pricing) says that a failed job costs nothing.
+Cost depends on what you render. [Looptake's FAQ](/faq) says your plan's credits cover model calls and for writing by a language model, and "Scheduling, posting, editing and analytics use no credits." Text-only formats such as Wall of text, Slideshow and Green screen meme have no AI media, so you pay only for the writing. [Looptake's pricing page](/pricing) says that a failed job costs nothing.
 
 ## How to post consistently on social media: step by step
 

@@ -39,3 +39,23 @@
 # Plans replaced credits.
 /developers/docs/credits-and-limits  /developers/docs/plans-and-limits  301
 /blog/pay-as-you-go-or-a-plan  /pricing  301
+
+# No public page names AI models: the model pages and the model index went to the nearest page.
+/models  /ai-video-generator  301
+/models/*  /ai-video-generator  301
+/ja/models  /ja  301
+/ko/models  /ko  301
+/zh-cn/models  /zh-cn  301
+/zh-tw/models  /zh-tw  301
+/es/models  /es  301
+/pt-br/models  /pt-br  301
+/de/models  /de  301
+
+# Self-hosting is documented, not marketed.
+/open-source  /developers/docs/self-host  301
+
+# Blog posts that only ranked models, sent to the nearest guide.
+/blog/which-ai-video-model-for-which-shot  /blog/how-to-write-an-ai-video-prompt  301
+/blog/best-ai-image-model-for-product-photos  /blog/how-to-prompt-realistic-ai-photos  301
+/blog/4k-ai-video  /blog/draft-then-finish-ai-video  301
+/blog/ai-video-cost-per-second  /pricing  301

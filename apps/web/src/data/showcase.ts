@@ -214,7 +214,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "medium": "https://cdn.looptake.com/media/showcase/pug-courier-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/pug-courier.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/pug-courier-360.jpg",
-    "prompt": "A pug courier’s first day: an upbeat funk track at 118 BPM, four 4-second shots of the same pug, cut on the beat, film look.\n\nThe plan the Brief made: a 30-second funk track on Lyria 3 Clip, four 4-second shots on Seedance 2.0 at 720p without sound, a join cut on the beat over the track, then the Film grade.\n\nShot 1 of 4:\nGoal: A pug courier races across the city on his first day.\nSet: A city at golden hour, warm light between tall buildings.\nBeats:\n- 0-4s: A fawn pug in a red bike helmet and a navy messenger bag rides a kick scooter between yellow taxis, ears flapping.\nLook: Shot on 35mm Kodak Portra 400, 50mm lens, gentle halation on highlights, fine organic grain, warm skin, slightly lifted blacks, natural vignetting.\nCamera: Low tracking shot alongside the scooter at street level.\nContinuity: The same fawn pug in every shot, in a red bike helmet with a navy messenger bag.",
+    "prompt": "A pug courier’s first day: an upbeat funk track at 118 BPM, four 4-second shots of the same pug, cut on the beat, film look.\n\nThe plan the Brief made: a 30-second funk track, four 4-second shots at 720p without sound, a join cut on the beat over the track, then the Film grade.\n\nShot 1 of 4:\nGoal: A pug courier races across the city on his first day.\nSet: A city at golden hour, warm light between tall buildings.\nBeats:\n- 0-4s: A fawn pug in a red bike helmet and a navy messenger bag rides a kick scooter between yellow taxis, ears flapping.\nLook: Shot on 35mm Kodak Portra 400, 50mm lens, gentle halation on highlights, fine organic grain, warm skin, slightly lifted blacks, natural vignetting.\nCamera: Low tracking shot alongside the scooter at street level.\nContinuity: The same fawn pug in every shot, in a red bike helmet with a navy messenger bag.",
     "look": "35mm-film",
     "brief": "A pug courier’s first day: an upbeat funk track at 118 BPM, four 4-second shots of the same pug, cut on the beat, film look"
   },
@@ -2646,7 +2646,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/lipsync-photo-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/lipsync-photo.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/lipsync-photo-360.jpg",
-    "prompt": "A frame from the creator testimonial clip plus a voice line made with Kokoro: \"Okay, two weeks with this and my skin has honestly never looked better. I'm obsessed.\"",
+    "prompt": "A frame from the creator testimonial clip plus a generated voice line: \"Okay, two weeks with this and my skin has honestly never looked better. I'm obsessed.\"",
     "source": "ugc-serum"
   },
   {
@@ -2834,7 +2834,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "preview": "https://cdn.looptake.com/media/showcase/tool-speech-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-speech.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/tool-speech-360.jpg",
-    "note": "Eleven v4, voice George, with audio tags: \"[whispers] Okay. Nobody move. [pause] The cat... has learned to open the fridge.\" The still is from Nano Banana."
+    "note": "A stock voice with audio tags: \"[whispers] Okay. Nobody move. [pause] The cat... has learned to open the fridge.\" The still is AI-made too."
   },
   "voice": {
     "title": "Same words, new voice",
@@ -2849,7 +2849,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "preview": "https://cdn.looptake.com/media/showcase/tool-voice-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-voice.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/tool-voice-360.jpg",
-    "note": "\"Hi. I would like to speak to the manager.\" First in Kokoro, then in MiniMax Speech 2.8 HD, deep male voice."
+    "note": "\"Hi. I would like to speak to the manager.\" First on a light speech model, then on an expressive one, deep male voice."
   },
   "music": {
     "title": "A lo-fi track from one prompt",
@@ -2863,7 +2863,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "preview": "https://cdn.looptake.com/media/showcase/tool-music-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-music.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/tool-music-360.jpg",
-    "note": "Lyria 3 Clip: a bouncy lo-fi jazz groove at 90 BPM. The first 10 seconds over cover art from Seedream."
+    "note": "A bouncy lo-fi jazz groove at 90 BPM. The first 10 seconds over AI-made cover art."
   },
   "lipsync": {
     "title": "A photo that talks",
@@ -2893,7 +2893,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "preview": "https://cdn.looptake.com/media/showcase/tool-dub-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-dub.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/tool-dub-360.jpg",
-    "note": "The same still and the same voice (Eleven v4, Brian) in two languages: \"Good evening. Breaking news: the office coffee machine has been fixed. Nobody believes it.\""
+    "note": "The same still and the same stock voice in two languages: \"Good evening. Breaking news: the office coffee machine has been fixed. Nobody believes it.\""
   },
   "caption": {
     "title": "Word-by-word captions",
@@ -2935,7 +2935,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "preview": "https://cdn.looptake.com/media/showcase/tool-upscale-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-upscale.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/tool-upscale-360.jpg",
-    "note": "A 480p Seedance 2.0 Mini draft and its 2x upscale, the same crop on both sides of a moving divider."
+    "note": "A 480p draft and its 2x upscale, the same crop on both sides of a moving divider."
   },
   "influencer": {
     "title": "One face, four places",
@@ -3040,7 +3040,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "preview": "https://cdn.looptake.com/media/showcase/tool-product-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-product.jpg",
     "thumb": "https://cdn.looptake.com/media/showcase/tool-product-360.jpg",
-    "note": "A portrait and the energy can photo made into one photo, then that photo speaking a script in Eleven v4."
+    "note": "A portrait and the energy can photo made into one photo, then that photo speaking a script."
   }
 };
 

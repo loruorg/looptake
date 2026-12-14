@@ -37,7 +37,7 @@ A recurring presenter or mascot only works if viewers recognize it in the first 
 Have these ready:
 
 - A one-paragraph description of a fictional presenter or mascot. Include age, hair, one easy-to-spot piece of clothing and one distinctive detail.
-- An image model that accepts reference images. The Looptake catalog includes Seedream 5.0 Pro, Nano Banana Pro, GPT Image 2.5 Flare and GPT Image 2.5 Sunburst.
+- An image model that accepts reference images. Looptake has several, and the model picker shows how many references each takes.
 - A place to generate images and clips, and a Looptake account to run the model calls.
 
 Reference limits, and the way you supply the images, differ by provider. Check the current limit in each provider's own documentation before you decide how many views to attach.
@@ -79,7 +79,7 @@ A neutral pose keeps arms from hiding the jacket and stops one gesture from repe
 9. Upload a short recording as a voice reference if the character talks. The cast then speaks in that voice.
 10. Render 9:16 clips in the Video tool and check each clip against the sheet. Keep the script near 50 words for a 20 second clip.
 
-Video models in the catalog take up to 4 references, so a character, a set and a prop leave one slot spare. Image models take more: Seedream 5.0 Pro and Nano Banana Pro take up to 14, and GPT Image 2.5 Flare up to 16, which covers a larger cast.
+Video models in the catalog take up to 4 references, so a character, a set and a prop leave one slot spare. Image models take more, up to 14 or 16, which covers a larger cast.
 
 Make scene stills in the Image tool (/app/lab?mode=image) before the clip. Attach Mara's sheet, and describe only the action and the location.
 
@@ -114,12 +114,12 @@ You check an AI character sheet with seven quick tests, each with a clear pass, 
 1. Compare the face in every panel. Look at the front view, the back view and the face close-up. A pass is the same hair, hairline and skin tone in each one, and the same eyes and nose in the front view and the close-up. If a panel drifts, make another version of the sheet.
 2. Compare the outfit and color palette panel to panel. A pass is the same garment, the same colors and the same accessories in every view, with no tint across the sheet.
 3. Check the layout. Zoom in on each panel. A pass is three clean panels with thin gaps, with no garbled text or stray letters.
-4. Open the Lab and run the same sheet prompt on two models, for example Nano Banana and GPT Image 2. Judge both results on the face, the outfit and the layout from tests 1 to 3. Save the sheet that passes the most as your reference.
+4. Open the Lab and run the same sheet prompt on two models, for example two image models that take references. Judge both results on the face, the outfit and the layout from tests 1 to 3. Save the sheet that passes the most as your reference.
 5. Generate one scene still with the sheet attached as a reference. A pass is a face and outfit in the still that match the sheet.
 6. Check the vertical output. A pass is a 9:16 frame with the whole face inside it, nothing cut at the forehead or chin.
 7. Count the script words before you voice it. Use a rule of thumb of 150 words a minute: 150 x 20 / 60 = 50 words for a 20 second clip. A pass is a script close to 50 words.
 
-If a test fails, fix that step and run it again. Tests 1 to 3 fail most often and cost the least to repeat, so run them before you spend usage on stills or clips.
+If a test fails, fix that step and run it again. Tests 1 to 3 fail most often and cost the least to repeat, so run them before you spend credits on stills or clips.
 
 Once all seven pass, the same sheet is ready for every post that features the character.
 
@@ -131,7 +131,7 @@ Make one character sheet, save it to Cast & Sets, and attach it to every run as 
 
 ### How many reference images can I attach?
 
-Video models in the Looptake catalog take up to 4 references. Image models take more: Seedream 5.0 Pro and Nano Banana Pro up to 14, GPT Image 2.5 Flare up to 16. Attach only the sheets the shot needs.
+Video models in Looptake take up to 4 references. Image models take more, up to 14 or 16. Attach only the sheets the shot needs.
 
 ### What if the face still drifts in a clip?
 

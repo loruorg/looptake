@@ -48,7 +48,7 @@ function entry({ compareMeta, alternativesMeta, ...c }: Input): Competitor {
     compare: {
       slug: `looptake-vs-${c.slug}`,
       title: `Looptake vs ${c.name}`,
-      lede: `${c.name} is strong at one thing: ${c.strength.charAt(0).toLowerCase()}${c.strength.slice(1)} Looptake is the open-source studio for video with more than one shot, with no credits.`,
+      lede: `${c.name} is strong at one thing: ${c.strength.charAt(0).toLowerCase()}${c.strength.slice(1)} Looptake makes the whole video: more than one shot, one cast, every top model, and the credits of each job before it runs.`,
       ...compareMeta,
     },
     alternatives: alternativesMeta && {
@@ -74,7 +74,7 @@ export const COMPETITORS: readonly Competitor[] = [
     features: 'Cinema Studio, Marketing Studio, Elements, 94 apps, hosted MCP, CLI and a developer API.',
     bestFor: 'Creators who want one-click apps and trend effects.',
     pickThemWhen: 'You want their one-click apps and effects, and credits that reset each month suit how you work.',
-    pickUsWhen: 'You make videos with more than one shot, you want no credits, or you want to run the studio on your own server.',
+    pickUsWhen: 'You make videos with more than one shot, with one cast, and you want unlimited models in the API and MCP too.',
     faq: [
       {
         q: 'Do Higgsfield credits expire?',
@@ -84,7 +84,7 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Higgsfield: Pricing and Features | Looptake',
       metaDescription:
-        'Looptake vs Higgsfield, from their own pricing page: plans, credits, unlimited rules, MCP and self-hosting. Looptake has no credits and is open source.',
+        'Looptake vs Higgsfield, from their own pricing page: plans, credits, unlimited rules and MCP. Looptake runs unlimited models in the API and MCP too.',
     },
     alternativesMeta: null,
   }),
@@ -95,22 +95,22 @@ export const COMPETITORS: readonly Competitor[] = [
     source: 'https://www.krea.ai/pricing',
     official: true,
     prices: 'Free 100 units a day. Basic $9 ($5.25 yearly). Pro $35 ($21). Max $70 to $165. Business $50 to $2,000, up to 50 seats.',
-    unlimited: 'Relaxed mode on its own image models. A 7-day Nano Banana 3 promo. Unlimited LoRA training on Max.',
+    unlimited: 'Relaxed mode on its own image models. A 7-day image promo. Unlimited style training on Max.',
     strength: 'Real-time generation, and Krea Nodes with an App Builder that turns a graph into an app.',
-    features: 'Agent, nodes, app builder, LoRA training, upscaler, team spend limits and an API.',
+    features: 'Agent, nodes, app builder, style training, upscaler, team spend limits and an API.',
     bestFor: 'Designers who iterate on images in real time and build node graphs.',
     pickThemWhen: 'You work on single images in real time, or you build node graphs and apps.',
-    pickUsWhen: 'You make multi-shot videos with a fixed cast, or you want no credits and a self-hosted option.',
+    pickUsWhen: 'You make multi-shot videos with a fixed cast, on every top model.',
     faq: [],
     compareMeta: {
       metaTitle: 'Looptake vs Krea: AI Video Studio Compared | Looptake',
       metaDescription:
-        'Looptake vs Krea: prices from Krea’s pricing page, relaxed and unlimited rules, and what each does best. Looptake is open source with no credits.',
+        'Looptake vs Krea: prices from Krea’s pricing page, relaxed and unlimited rules, and what each does best. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'Krea Alternatives for AI Video in 2026 | Looptake',
       metaDescription:
-        'The best Krea alternatives for AI video and images: prices as each studio publishes them, unlimited rules and strengths, plus open-source Looptake.',
+        'The best Krea alternatives for AI video and images: prices as each studio publishes them, unlimited rules and strengths, plus Looptake.',
     },
   }),
   entry({
@@ -121,11 +121,11 @@ export const COMPETITORS: readonly Competitor[] = [
     official: true,
     prices: 'Free 125 credits once. Standard $15. Pro $35. Max $95 for 9,500 credits with a 1-month rollover.',
     unlimited: 'The Unlimited plan closed to new users on 2026-06-01. "Unlimited Mode" remains for some models on Pro and Max.',
-    strength: 'Its own models (Gen-4.5, Aleph 2.0 video editing, Act-Two) and Workflows that publish a model chain as an endpoint.',
+    strength: 'Its own models, video-to-video editing and Workflows that publish a model chain as an endpoint.',
     features: 'Agent, App Studio, Runway Ads, Brand Kits, voice clone, MCP and ProRes or HDR export.',
     bestFor: 'Editors who want Runway’s own models and video-to-video editing.',
-    pickThemWhen: 'You need Aleph video editing or Runway’s own models, and pro export formats.',
-    pickUsWhen: 'You want every top model in one studio, productions with series memory, no credits, or your own server.',
+    pickThemWhen: 'You need Runway’s own video editing models and pro export formats.',
+    pickUsWhen: 'You want every top model in one studio and productions with series memory.',
     faq: [
       {
         q: 'Does Runway still have an unlimited plan?',
@@ -135,7 +135,7 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Runway: Plans, Models, Unlimited | Looptake',
       metaDescription:
-        'Looptake vs Runway: prices and unlimited rules from Runway’s pricing page, own models against every model, and why Looptake has no credits.',
+        'Looptake vs Runway: prices and unlimited rules from Runway’s pricing page, own models against every top model in one studio. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'Runway Alternatives for AI Video in 2026 | Looptake',
@@ -155,17 +155,17 @@ export const COMPETITORS: readonly Competitor[] = [
     features: 'Consistent characters (13 to 353 per tier), 8 to 32 parallel jobs, music video from a song, UGC ad and micro-drama starters and MCP.',
     bestFor: 'Creators who want a chat agent to make a short film for them.',
     pickThemWhen: 'You want a chat agent to make the whole film and you are happy with credits.',
-    pickUsWhen: 'You want to direct each shot yourself, keep a series going, pay no credits, or self-host.',
+    pickUsWhen: 'You want to direct each shot yourself and keep a series going.',
     faq: [],
     compareMeta: {
       metaTitle: 'Looptake vs OpenArt: Multi-Scene AI Video | Looptake',
       metaDescription:
-        'Looptake vs OpenArt: both make multi-scene video. Prices from OpenArt’s pricing page, how each keeps characters, and why Looptake has no credits.',
+        'Looptake vs OpenArt: both make multi-scene video. Prices from OpenArt’s pricing page, and how each keeps characters. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'OpenArt Alternatives for AI Video in 2026 | Looptake',
       metaDescription:
-        'OpenArt alternatives for multi-scene AI video: prices as each studio publishes them, unlimited rules and strengths, plus open-source Looptake.',
+        'OpenArt alternatives for multi-scene AI video: prices as each studio publishes them, unlimited rules and strengths, plus Looptake.',
     },
   }),
   entry({
@@ -180,7 +180,7 @@ export const COMPETITORS: readonly Competitor[] = [
     features: 'Spaces (a shared canvas), MCP, a ComfyUI integration, an API on every plan and teams.',
     bestFor: 'Designers who want stock, upscaling and generation in one subscription.',
     pickThemWhen: 'You need the stock library and the upscaler with your generations.',
-    pickUsWhen: 'You make multi-shot video with a fixed cast, and you want no credits or your own server.',
+    pickUsWhen: 'You make multi-shot video with a fixed cast.',
     faq: [
       {
         q: 'Is Magnific the same as Freepik?',
@@ -190,7 +190,7 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Magnific (Freepik) for AI Video | Looptake',
       metaDescription:
-        'Looptake vs Magnific, formerly Freepik: prices and Relax mode from Magnific’s pricing page, and what each does best. Looptake is open source.',
+        'Looptake vs Magnific, formerly Freepik: prices and Relax mode from Magnific’s pricing page, and what each does best. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'Magnific and Freepik Alternatives in 2026 | Looptake',
@@ -208,19 +208,19 @@ export const COMPETITORS: readonly Competitor[] = [
     unlimited: 'No unlimited plan.',
     strength: 'The cheapest top-quality first-party video with native audio.',
     features: 'Multi-shot storyboard (2 to 6 shots), element and face references, voice binding, motion control, lip-sync, avatars and an API.',
-    bestFor: 'Creators who want Kling’s own model at first-party prices.',
-    pickThemWhen: 'You only want Kling’s model and its multi-shot storyboard.',
-    pickUsWhen: 'You want many models in one production, a cast that carries across episodes, or a self-hosted studio.',
+    bestFor: 'Creators who want one maker’s video model at first-party prices.',
+    pickThemWhen: 'You only want its own model and its multi-shot storyboard.',
+    pickUsWhen: 'You want many models in one production and a cast that carries across episodes.',
     faq: [],
     compareMeta: {
       metaTitle: 'Looptake vs Kling AI: Studio or Single Model | Looptake',
       metaDescription:
-        'Looptake vs Kling AI: Kling’s plans from a 2026 review, its multi-shot storyboard, and a studio that runs many models with one cast and no credits.',
+        'Looptake vs Kling AI: Kling’s plans from a 2026 review, its multi-shot storyboard, and a studio that runs many models with one cast.',
     },
     alternativesMeta: {
       metaTitle: 'Kling AI Alternatives for Video in 2026 | Looptake',
       metaDescription:
-        'Kling AI alternatives: studios and model apps with their published prices, unlimited rules and strengths, plus open-source Looptake with no credits.',
+        'Kling AI alternatives: studios and model apps with their published prices, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
     },
   }),
   entry({
@@ -231,16 +231,16 @@ export const COMPETITORS: readonly Competitor[] = [
     official: false,
     prices: 'Free 800 once. Lite $15. Standard $35. Pro $125.',
     unlimited: 'No unlimited plan.',
-    strength: 'Script to storyboard to video on its own open model, LTX-2.',
+    strength: 'Script to storyboard to video on its own open model.',
     features: 'Storyboard, consistent characters and collaborators.',
     bestFor: 'Teams who want script-to-storyboard on LTX’s own model.',
     pickThemWhen: 'You want LTX’s storyboard flow on its own model.',
-    pickUsWhen: 'You want every top model in the same storyboard, no credits, or the whole studio on your own server.',
+    pickUsWhen: 'You want every top model in the same storyboard.',
     faq: [],
     compareMeta: {
       metaTitle: 'Looptake vs LTX Studio: Storyboard to Video | Looptake',
       metaDescription:
-        'Looptake vs LTX Studio: both go from script to storyboard to video. Prices from a 2026 review, models, and why Looptake is open source with no credits.',
+        'Looptake vs LTX Studio: both go from script to storyboard to video. Prices from a 2026 review, and the models each one runs. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'LTX Studio Alternatives for AI Video in 2026 | Looptake',
@@ -260,17 +260,17 @@ export const COMPETITORS: readonly Competitor[] = [
     features: 'Effects and swaps, and MCP.',
     bestFor: 'People who want quick effects on a phone.',
     pickThemWhen: 'You want quick effects and swaps from a phone app.',
-    pickUsWhen: 'You make series, ads or stories with more than one shot, on every top model, with no credits.',
+    pickUsWhen: 'You make series, ads or stories with more than one shot, on every top model.',
     faq: [],
     compareMeta: {
       metaTitle: 'Looptake vs Pika: Effects or Full Productions | Looptake',
       metaDescription:
-        'Looptake vs Pika: prices from Pika’s pricing page, effects and swaps against multi-shot productions, and a studio with no credits you can self-host.',
+        'Looptake vs Pika: prices from Pika’s pricing page, effects and swaps against multi-shot productions, and a studio that makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'Pika Alternatives for AI Video in 2026 | Looptake',
       metaDescription:
-        'Pika alternatives for AI video and effects: prices as each studio publishes them, unlimited rules and strengths, plus open-source Looptake.',
+        'Pika alternatives for AI video and effects: prices as each studio publishes them, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
     },
   }),
   entry({
@@ -281,21 +281,21 @@ export const COMPETITORS: readonly Competitor[] = [
     official: false,
     prices: 'Basic $20. Pro $50. Teams $75. Ultra $100 since September 2026.',
     unlimited: 'No unlimited plan.',
-    strength: 'Character-3 talking avatars, and a Studio that is now an agent.',
+    strength: 'Talking avatars, and a Studio that is now an agent.',
     features: 'Talking avatars up to 10 minutes, an agent and MCP. Its pricing page also sells GPU compute.',
     bestFor: 'Talking-head and avatar videos.',
     pickThemWhen: 'Your video is one talking avatar for minutes at a time.',
-    pickUsWhen: 'Your video has scenes, a cast and camera moves, and you want no credits or your own server.',
+    pickUsWhen: 'Your video has scenes, a cast and camera moves.',
     faq: [],
     compareMeta: {
       metaTitle: 'Looptake vs Hedra: Avatars or Productions | Looptake',
       metaDescription:
-        'Looptake vs Hedra: prices from a 2026 review, Character-3 talking avatars against multi-shot productions, and a studio with no credits.',
+        'Looptake vs Hedra: prices from a 2026 review, and talking avatars against multi-shot productions with one cast on every top model.',
     },
     alternativesMeta: {
       metaTitle: 'Hedra Alternatives for AI Video in 2026 | Looptake',
       metaDescription:
-        'Hedra alternatives for AI avatars and video: prices as each studio publishes them, unlimited rules and strengths, plus open-source Looptake.',
+        'Hedra alternatives for AI avatars and video: prices as each studio publishes them, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
     },
   }),
   entry({
@@ -310,17 +310,17 @@ export const COMPETITORS: readonly Competitor[] = [
     features: 'Timeline, UGC ads, avatars, stock, MCP and a CLI.',
     bestFor: 'Teams who edit stock-heavy videos together on a timeline.',
     pickThemWhen: 'You edit stock-heavy videos as a team on a timeline.',
-    pickUsWhen: 'You generate every shot with top models, keep a cast across episodes, and want no credits or your own server.',
+    pickUsWhen: 'You generate every shot with top models and keep a cast across episodes.',
     faq: [],
     compareMeta: {
       metaTitle: 'Looptake vs invideo AI: Agent Video Compared | Looptake',
       metaDescription:
-        'Looptake vs invideo AI: per-seat prices from invideo’s pricing page, its timeline agent, and a studio that generates every shot with no credits.',
+        'Looptake vs invideo AI: per-seat prices from invideo’s pricing page, its timeline agent, and a studio that generates every shot. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'invideo AI Alternatives in 2026 | Looptake',
       metaDescription:
-        'invideo AI alternatives for agent-made video: prices as each studio publishes them, unlimited rules and strengths, plus open-source Looptake.',
+        'invideo AI alternatives for agent-made video: prices as each studio publishes them, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
     },
   }),
 ];

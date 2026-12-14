@@ -5,7 +5,7 @@ metaTitle: "How to Make a Longer AI Video: 30 to 60 Seconds"
 published: 2026-10-20
 updated: 2026-10-31
 keywords: [longer ai video, how long can ai video be, extend ai video, ai video 30 seconds, chain ai video clips]
-related: [multi-shot-ai-video, image-to-video-prompts, ai-video-cost-per-second]
+related: [multi-shot-ai-video, image-to-video-prompts, draft-then-finish-ai-video]
 image: https://cdn.looptake.com/media/blog/make-a-longer-ai-video/cover.webp
 imageAlt: "A woman works on a laptop at a window desk next to a camera on a tripod."
 draft: false
@@ -36,22 +36,22 @@ Turn the word count into shots. Divide 30 seconds by 5 second shots and you get 
 
 Choose the length the script needs. A single offer or tip fits in 30 seconds. A short explainer with three points needs about 60 seconds and 150 words.
 
-Then find what one run of your model produces. The [Looptake model pages](/models) list the longest run for each video model: 30 s for Wan 3.0, Wan 3.0 Prime and Seedance 2.5.
+Then find what one run of your model produces. The model picker lists the longest run for each video model.
 
-| Longest run | Models |
+| Longest run | Video models in Looptake |
 |---|---|
-| 30 s | Wan 3.0, Wan 3.0 Prime, Seedance 2.5 |
-| 20 s | FLUX 3 Video |
-| 15 s | Seedance 2.0, 2.0 Fast and 2.0 Mini; Kling 3.0 Standard and Pro; Hailuo 3 and 3 Max; Grok Imagine Video, 1.5 and 1.5 Lite; HappyHorse 1.0 and 1.1; HeyGen Video |
-| 12 s | Seedance 1.5 Pro |
-| 10 s | Wan 2.6, Wan 2.7, Kling O1, Hailuo 2.3, Gen-4.5 |
-| 8 s | Veo 3.1, Veo 3.1 Fast, Veo 3.1 Lite |
+| 30 s | 3 |
+| 20 s | 1 |
+| 15 s | 13 |
+| 12 s | 1 |
+| 10 s | 5 |
+| 8 s | 3 |
 
 Divide your target by the model's limit to count shots. On an 8 second model, a 30 second video needs at least four shots (30 / 8 = 3.75). On a 15 second model it needs two.
 
 Pick a plan last. According to [Looptake's pricing page](/pricing), 
 
-Cost grows with length. On the same model and tier, a 60 second video costs about twice a 30 second one. Per-second numbers are in the breakdown of [AI video cost per second](/blog/ai-video-cost-per-second).
+Cost grows with length. On the same model and tier, a 60 second video costs about twice a 30 second one. Every job shows its credits before it runs, so check the number for both lengths on [pricing](/pricing).
 
 ## How to make a longer AI video: step by step
 
@@ -63,7 +63,7 @@ A longer AI video comes from one of three routes, followed by the same assembly:
 | Chained clips | Continuous action, no cut at the joins | Adds up over four or five links | One generation per link | One action that runs on |
 | Sequence of shots | Visible cuts, 2 to 6 seconds each | Resets at every cut | Short generations, retry one shot at a time | Anything over 30 seconds |
 
-For a long take, set the duration in the Video tool on a model such as Wan 3.0 or Seedance 2.5. Long takes drift, so write timed beats in the prompt ("0-5s: ..., 5-12s: ...") and add one continuity line that repeats the subject, outfit and setting.
+For a long take, set the duration in the Video tool on a model that goes to 30 seconds. Long takes drift, so write timed beats in the prompt ("0-5s: ..., 5-12s: ...") and add one continuity line that repeats the subject, outfit and setting.
 
 For chained clips, each clip starts on the last frame of the one before, so the joins don't show. Each link can use a different model. Attach a [character sheet as a reference](/blog/character-set-prop-sheets) to every link to slow the drift.
 
@@ -140,7 +140,7 @@ Split the script into 5 to 10 second shots and generate each one, extending from
 
 ### How long can one AI video clip be?
 
-In the [Looptake model catalog](/models), most models stop at 8 to 15 seconds, and three go to 30: Wan 3.0, Wan 3.0 Prime and Seedance 2.5. To go past that, use a clip's last frame as the first frame of the next.
+In Looptake, most video models stop at 8 to 15 seconds, and three go to 30. To go past that, use a clip's last frame as the first frame of the next.
 
 ### Can I make a 60 second AI video?
 

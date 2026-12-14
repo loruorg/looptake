@@ -20,7 +20,7 @@ After reading, you can pick a source motion that loops, build the clip so the en
 ## Key takeaways
 
 - Write the script and caption to loop too: the last line should lead into the first.
-- Editing does not count against your plan's usage ([Looptake's FAQ](/faq)), so fix pacing and format with Trim, Speed and Reframe before you regenerate.
+- Editing uses no credits ([Looptake's FAQ](/faq)), so fix pacing and format with Trim, Speed and Reframe before you regenerate.
 - Ambient and product shots loop well. Talking presenters and readable on-screen text rarely do.
 - Test a short clip first: a longer clip has more time to drift away from its start frame.
 
@@ -34,7 +34,7 @@ A looping AI video needs four things: a motion that returns to where it began, a
 
  Motion that doesn't come back makes the model reverse or jump: a person walking out of frame, a glass breaking, a push in. Fast camera turns, hands and scene cuts also tend to fail.
 
-2. Pick a tool and model that take a start frame. In Looptake, the Video tool makes clips from text or a start frame. Open the model's page in the [Looptake model catalog](/models) and check two things: the supported durations, and whether it takes a last frame as well as a first.
+2. Pick a tool and model that take a start frame. In Looptake, the Video tool makes clips from text or a start frame. Check two things in the model picker: the supported durations, and whether it takes a last frame as well as a first.
 
  A model that takes only a first frame can't be told where to end. For wording that keeps the motion steady, see the guide to [image-to-video prompts](/blog/image-to-video-prompts).
 
@@ -80,7 +80,7 @@ A looping AI video comes from a motion that returns to its start, the same image
 
  Play the clip on repeat with headphones. At the join you should hear no click, no gap and no restarted beat.
 
-7. Finish with plain editing. Looptake says [scheduling, posting, editing and analytics do not count against your plan's usage](/faq).
+7. Finish with plain editing. Looptake says [scheduling, posting, editing and analytics use no credits](/faq).
  - Trim at the frame nearest the first frame, or on a moment of fast motion where the eye doesn't catch the join.
  - In an editor, crossfade the last quarter second into the first.
  - Set Speed between 0.5x and 2x, with pitch kept, to match the pace of the music.
@@ -154,7 +154,7 @@ A loop jumps when the last frame differs from the first in position, lighting or
 
 ### Which AI video models can loop?
 
-Models that take a last frame can loop: 17 of the 26 video models in the [Looptake catalog](/models). Check a model's inputs before you generate. A model that accepts only a start frame can't be pinned to the same ending, so its clip may drift.
+Models that take a last frame can loop, and most video models in the Lab do. Check a model's inputs before you generate. A model that accepts only a start frame can't be pinned to the same ending, so its clip may drift.
 
 ### How long should a looping short be?
 

@@ -84,7 +84,7 @@ You pick an AI video style by testing the hook in a text format, matching a Look
 
 2. Pick a Look that fits the story. Found footage wants a camera nobody chose: Security cam, Night camcorder or Phone selfie. The worse the camera, the more real the event feels.
 
- Products want Studio editorial or 35mm film, where the light is controlled and surfaces read. Mood pieces want Golden hour or Neon noir. Stylized stories want Anime cel or Claymation on a model good at them (see [which AI video model suits which shot](/blog/which-ai-video-model-for-which-shot)).
+ Products want Studio editorial or 35mm film, where the light is controlled and surfaces read. Mood pieces want Golden hour or Neon noir. Stylized stories want Anime cel or Claymation on a model good at them (compare a few in the Lab on one prompt).
 
 3. Match the camera move to the Look. A Security cam sits locked in a high corner and never whip pans. You should see a move that camera could physically make. The post on [camera moves for AI video](/blog/camera-moves-for-ai-video) lists the options.
 
@@ -138,7 +138,7 @@ You check that an AI video style worked by running six short checks on the finis
 5. Set the AI label on each platform when you post, then reopen the post on TikTok, Instagram and YouTube to confirm it shows. Each app has its own toggle, so set all three.
 6. Post two styles of the same script and compare retention in each platform's own analytics. Change only the style line. Keep the hook, voiceover, music, captions and posting time the same. Retention can differ by style, or not at all, so treat one pair as a hint and repeat it.
 
-In Looptake, schedule both versions in Publish, Calendar and read them in Publish, Analytics. Per [Looptake's FAQ](/faq), scheduling, posting and analytics do not count against your plan's usage. The [viral content principles](/viral-content-principles) cover what to read in the numbers.
+In Looptake, schedule both versions in Publish, Calendar and read them in Publish, Analytics. Per [Looptake's FAQ](/faq), scheduling, posting and analytics use no credits. The [viral content principles](/viral-content-principles) cover what to read in the numbers.
 
 ## Frequently asked questions
 

@@ -41,7 +41,7 @@ const meResponse = (scopes = ALL_SCOPES) => ({
   success: true,
   data: {
     team: { id: '5b2b27b7-6a63-4a6e-91f1-d5c62d26239a', name: 'Test' },
-    usage: { billing: 'plans', percentUsed: 37.5 },
+    usage: { billing: 'plans', balance: { used: 825, total: 2200, left: 1375 } },
     defaultWorkspace: { id: 'b54c6c13-08bc-4fd7-abf5-dfc9a16f31fd', name: 'Test' },
     key: { id: '06a0a902-7e7a-4122-9e4f-c5d138dc24fd', name: 'test', scopes },
   },
@@ -416,7 +416,7 @@ test('tools/call round trips: request headers, envelope, and the data an agent r
       return {
         json: {
           success: true,
-          data: { billing: 'plans', percentUsed: 37.5, plan: { id: 'plus' } },
+          data: { billing: 'plans', balance: { used: 825, total: 2200, left: 1375 }, plan: { id: 'plus' } },
         },
       };
     }
@@ -436,7 +436,7 @@ test('tools/call round trips: request headers, envelope, and the data an agent r
 
   assert.equal(response.result.isError, undefined);
   const payload = payloadOf(response);
-  assert.equal(payload.data.percentUsed, 37.5);
+  assert.equal(payload.data.balance.left, 1375);
   assert.deepEqual(response.result.structuredContent, payload);
 
   const call = api.received.find((entry) => entry.path.startsWith('/api/v1/usage'));

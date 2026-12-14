@@ -26,12 +26,6 @@ export const ROUNDUPS: readonly Roundup[] = [
         url: 'https://runwayml.com',
       },
       {
-        name: 'Google Veo',
-        bestFor: 'Realistic generated scenes with native audio',
-        limitation: 'A model, not a social workflow. Hooks, captions and posting are up to you.',
-        url: 'https://deepmind.google/models/veo/',
-      },
-      {
         name: 'InVideo AI',
         bestFor: 'Full videos of any length from a prompt, edited by typing commands',
         limitation: 'Broad by design, so short-form hooks and posting are not its focus.',
@@ -41,7 +35,7 @@ export const ROUNDUPS: readonly Roundup[] = [
         name: 'Looptake',
         bestFor: 'A finished viral short from one sentence, scored and auto-posted',
         limitation:
-          'Short-form only. Pick Runway or Veo for cinematic shots, or InVideo AI for long videos.',
+          'Short-form first. Pick Runway for single cinematic shots, or InVideo AI for long videos.',
         url: LOOPTAKE_URL,
       },
       {
@@ -60,7 +54,7 @@ export const ROUNDUPS: readonly Roundup[] = [
     faq: [
       {
         q: 'What is the best AI video generator for TikTok?',
-        a: 'For a finished, posted TikTok from one sentence, a full-pipeline tool like Looptake. For the best raw shots, a model such as Runway or Veo, then edit them yourself.',
+        a: 'For a finished, posted TikTok from one sentence, a full-pipeline tool like Looptake. For raw shots you edit yourself, a shot generator such as Runway.',
       },
       {
         q: 'Can AI make a whole video from text?',

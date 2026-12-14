@@ -569,7 +569,7 @@ function TeamDetail({
   const [plan, setPlan] = useState<string>('enterprise');
   const [seats, setSeats] = useState('');
   const [until, setUntil] = useState('');
-  const [budget, setBudget] = useState('');
+  const [credits, setCredits] = useState('');
   const [parallel, setParallel] = useState('');
   const [planBad, setPlanBad] = useState<string | null>(null);
   const detail = useLoad(
@@ -598,10 +598,10 @@ function TeamDetail({
       }
       body.until = end.toISOString();
       if (seats.trim()) body.seats = Number(seats);
-      if (budget.trim()) body.budgetUsd = Number(budget);
+      if (credits.trim()) body.credits = Number(credits);
       if (parallel.trim()) body.parallelJobs = Number(parallel);
-      if (plan === 'enterprise' && (!budget.trim() || !parallel.trim())) {
-        setPlanBad('Enterprise needs a monthly budget and jobs at once.');
+      if (plan === 'enterprise' && (!credits.trim() || !parallel.trim())) {
+        setPlanBad('Enterprise needs monthly credits and jobs at once.');
         return;
       }
     }
@@ -679,8 +679,8 @@ function TeamDetail({
                       <input id={`${ids}-seats`} className="lt-input" type="number" min={1} value={seats} onChange={(e) => setSeats(e.target.value)} />
                     </div>
                     <div className="lt-field">
-                      <label htmlFor={`${ids}-budget`}>Budget a month (USD)</label>
-                      <input id={`${ids}-budget`} className="lt-input" type="number" min={0} value={budget} onChange={(e) => setBudget(e.target.value)} />
+                      <label htmlFor={`${ids}-credits`}>Credits a month</label>
+                      <input id={`${ids}-credits`} className="lt-input" type="number" min={0} step={1} value={credits} onChange={(e) => setCredits(e.target.value)} />
                     </div>
                     <div className="lt-field">
                       <label htmlFor={`${ids}-parallel`}>Jobs at once</label>

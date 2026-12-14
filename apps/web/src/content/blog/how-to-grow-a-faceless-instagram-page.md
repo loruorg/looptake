@@ -79,11 +79,11 @@ Word counts use a rule of thumb of about 150 words per minute, which is 2.5 word
 
 5. Test the hook in a text-only format first. In Looptake, [Make a short](/ai-video-generator) takes one sentence and returns a finished 9:16 video. Run the same hook as Wall of text, Slideshow or Green screen meme (see [text-based video formats](/blog/text-based-video-format-for-tiktok)). Post it and watch whether people stay past the first seconds. Only then spend on AI media.
 
- Text-only formats cost only the writing. [Looptake's FAQ](/faq) lists what counts against your plan's usage: every model call (clips, images, voice, music and avatars), plus scripts, hooks and captions written by a language model. Scheduling, posting, editing and analytics do not count against your usage, and a failed job costs nothing.
+ Text-only formats cost only the writing. [Looptake's FAQ](/faq) lists what takes credits: every model call (clips, images, voice, music and avatars), plus scripts, hooks and captions written by a language model. Scheduling, posting, editing and analytics use no credits, and a failed job costs nothing.
 
  [Looptake's pricing page](/pricing) says a failed job costs nothing.
 
- Once a hook holds attention, add image-to-video clips from models in the [model catalog](/models) such as Kling 3.0, Veo 3.1 or Seedance 2.0. It worked when the clips replace the text background and the hook line stays the same.
+ Once a hook holds attention, add image-to-video clips from the video models in the Lab. It worked when the clips replace the text background and the hook line stays the same.
 
 6. Add voiceover and word-timed captions. Use the Speech lab tool for one consistent voice, and the Caption lab tool for word-timed captions on your clip. For a repeating on-screen character, use Looptake Presenters, which keep one face across posts. It worked when the captions match each spoken word and the voice sounds the same in every post.
 

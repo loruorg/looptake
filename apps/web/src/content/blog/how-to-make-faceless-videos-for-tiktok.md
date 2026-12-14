@@ -92,7 +92,7 @@ The script works when it carries one idea and each part's word count matches its
 
 ### Make the voiceover and check its pace against the word count
 
-Open the Speech tool in the Lab, paste the script and pick a speech model from the [model catalog](/models), such as ElevenLabs Eleven v3.
+Open the Speech tool in the Lab, paste the script and pick a speech model.
 
 The guide on [how to pick an AI voice](/blog/pick-an-ai-voice) compares the models. Play the result: a 62 word script should land close to 25 seconds. If it runs long, cut words instead of speeding the audio up.
 
@@ -100,7 +100,7 @@ To reach another language, run the clip through Language swap. Then check the du
 
 ### Add visuals that change with each beat of the script
 
-Use b-roll, a screen recording or AI clips from models such as Veo 3.1, Seedance 2.0 or Kling 3.0. It worked when the hook, body and ask each have their own picture and every shot matches the sentence spoken over it.
+Use b-roll, a screen recording or AI clips from the video models in the Lab. It worked when the hook, body and ask each have their own picture and every shot matches the sentence spoken over it.
 
 ### Add captions inside the safe zones
 
@@ -110,7 +110,7 @@ Keep captions and key text clear of the buttons on the right, the caption and us
 
 ### Add music under the voice
 
-Generate a track in the Music tool with a model such as Google Lyria 3, or use a licensed track. Set it low enough that every spoken word stays clear.
+Generate a track in the Music tool with a music model, or use a licensed track. Set it low enough that every spoken word stays clear.
 
 Play the ask at the end. If you have to listen twice to catch it, lower the music.
 
@@ -156,7 +156,7 @@ Run it as a weekly loop. The days here are an example routine, not a recommended
 - Tuesday, Wednesday and Thursday: post one format each day from Calendar.
 - Next Monday: open Analytics and repeat steps 1 to 4.
 
-In Looptake, [scheduling goes through ViceVox](/auto-post-to-tiktok), so each post goes out from the Calendar. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics do not count against your usage.
+In Looptake, [scheduling goes through ViceVox](/auto-post-to-tiktok), so each post goes out from the Calendar. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics use no credits.
 
 By the second Monday you have two weeks of numbers in your note. A format that wins twice on one account is the one to remake first.
 

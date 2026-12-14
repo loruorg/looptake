@@ -8,7 +8,7 @@ import type { PresetInput } from '../../../data/presets';
 import { apiErrorMessage } from '../../../lib/api';
 import type { AppView } from '../../../lib/apps';
 import { getApp, missingInputs, needsConsent, runApp, runBody } from '../../../lib/apps';
-import { formatUsd } from '../../../lib/catalog';
+import { formatCost } from '../../../lib/cost';
 import type { Chain } from '../../../lib/chain';
 import { CHAIN_POLL_MS, fetchChain } from '../../../lib/chain';
 import type { Reference } from '../../../lib/lab';
@@ -234,7 +234,7 @@ function Runner({ view }: { readonly view: AppView }) {
           </button>
           {view.estimateUsd !== null && (
             <span className="lt-faint">
-              About <span className="lt-num">{formatUsd(view.estimateUsd)}</span> at these settings
+              About <span className="lt-num">{formatCost(view.estimateUsd)}</span> at these settings
             </span>
           )}
           {missing.length > 0 && <span className="lt-faint">Add {missing.map((input) => input.label.toLowerCase()).join(', ')}.</span>}

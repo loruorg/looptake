@@ -22,7 +22,7 @@ After reading, you can choose a tool, write a timed script before opening any ap
 - At about 150 words per minute (a rule of thumb), a 15 second clip holds about 37 words and a 30 second clip 75.
 - Prove the claim in a text-only video before you pay to render a presenter.
 - Change one element per variant, such as the first line, so each result has one cause.
-- Rejected drafts still count against your usage: keeping one draft in three triples the cost of each kept video.
+- Rejected drafts still take credits: keeping one draft in three triples the cost of each kept video.
 
 ## What is an AI UGC generator?
 
@@ -39,8 +39,8 @@ A phone review of your blender that a customer films and sends you with permissi
 A generator runs five stages in software:
 
 1. Script: the words, written by you or by a language model.
-2. Face: a video model (software that generates moving images from text or a still) or an avatar model draws the presenter and the shot. The [Looptake model catalog](/models) lists Veo 3.1 (Google), Seedance 2.5 (ByteDance), Kling 3.0 Pro and the avatar model HeyGen Avatar IV.
-3. Voice: a speech model, such as ElevenLabs Eleven v3 in the [catalog](/models), reads the script aloud (text to speech).
+2. Face: a video model (software that generates moving images from text or a still) or an avatar model draws the presenter and the shot. Looptake has every top video model and an avatar model in one studio.
+3. Voice: a speech model reads the script aloud (text to speech).
 4. Captions: the spoken words appear on screen, timed to the audio.
 5. Render: everything is joined into one 9:16 file, meaning 9 units wide for every 16 tall.
 
@@ -211,13 +211,13 @@ Language swap dubs an existing clip into another language, so in your own test c
 
 [Looptake's pricing](/pricing) says a failed job costs nothing.
 
-[Looptake's FAQ](/faq) lists what counts against your plan's usage: every model call (clips, images, voice, music and avatars), and the language-model writing of scripts, hooks and captions. A render, a script and a voiceover each have their own line.
+[Looptake's FAQ](/faq) lists what takes credits: every model call (clips, images, voice, music and avatars), and the language-model writing of scripts, hooks and captions. A render, a script and a voiceover each have their own line.
 
-Scheduling, posting, editing and analytics do not count against your usage. A failed job costs nothing.
+Scheduling, posting, editing and analytics use no credits. A failed job costs nothing.
 
 Each model's price follows its provider, so read the current figure on the pricing page before you plan a batch.
 
-Rejected drafts that rendered still count against your usage. If you keep one draft in three, the cost per kept video is three times the cost of one render. Failed jobs are refunded, so leave them out of the count.
+Rejected drafts that rendered still take credits. If you keep one draft in three, the cost per kept video is three times the cost of one render. Failed jobs are refunded, so leave them out of the count.
 
 For a batch, fill in this formula with the figures from looptake.com/pricing:
 

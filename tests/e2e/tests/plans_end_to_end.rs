@@ -74,7 +74,10 @@ async fn a_subscription_sets_the_month_and_a_used_up_month_leaves_only_unlimited
     let usage = world.get(&key, "/api/v1/usage").await;
     assert_eq!(usage.status, 200, "{}", usage.body());
     assert_eq!(usage.data()["plan"]["id"], "plus");
-    assert_eq!(usage.data()["percentUsed"], json!(0.0));
+    assert_eq!(
+        usage.data()["balance"],
+        json!({ "used": 0, "total": 2_200, "left": 2_200 })
+    );
     let text = usage.body().to_string();
     assert!(
         !text.contains("budget") && !text.contains("costUsd\":0"),
@@ -119,5 +122,5 @@ async fn a_subscription_sets_the_month_and_a_used_up_month_leaves_only_unlimited
     assert_eq!(relaxed.data()["items"][0]["lane"], "relaxed");
 
     let used_up = world.get(&key, "/api/v1/usage").await;
-    assert_eq!(used_up.data()["percentUsed"], json!(100.0));
+    assert_eq!(used_up.data()["balance"]["left"], json!(0));
 }

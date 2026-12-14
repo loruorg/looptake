@@ -50,6 +50,7 @@ function render(data) {
         `    monthlyCents: ${ts(p.monthlyCents)},\n` +
         `    yearlyCents: ${ts(p.yearlyCents)},\n` +
         `    perSeat: ${p.perSeat},\n` +
+        `    credits: ${ts(p.credits)},\n` +
         `    contactSales: ${p.contactSales},\n` +
         `    minSeats: ${p.minSeats},\n` +
         `    maxSeats: ${ts(p.maxSeats)},\n` +
@@ -72,8 +73,9 @@ function render(data) {
  *
  * Regenerate:  node scripts/check-plans.mjs --write
  *
- * Every figure is computed in Rust. Budgets are never published: \`about\` is how many of each
- * reference job one seat's month holds. Copy lives in \`plans.ts\` and the i18n dictionaries.
+ * Every figure is computed in Rust. \`credits\` is a plan's monthly credits and \`about\` how many
+ * of each reference job one seat's month holds. Copy lives in \`plans.ts\` and the i18n
+ * dictionaries.
  */
 
 /** No ceiling is \`null\`, never a sentinel: \`4294967295 posts\` is how that mistake reads. */
@@ -97,6 +99,8 @@ export interface GeneratedPlan {
   /** Per month billed yearly. */
   readonly yearlyCents: number | null;
   readonly perSeat: boolean;
+  /** Credits a month, per seat on a per-seat plan. \`null\` on a custom plan. */
+  readonly credits: number | null;
   readonly contactSales: boolean;
   readonly minSeats: number;
   readonly maxSeats: number | null;
@@ -116,11 +120,12 @@ export interface GeneratedPlan {
   readonly about: readonly (number | null)[];
 }
 
-/** The provider's price of one unit of a flat-priced kind of work, in USD. No markup. */
+/** What one unit of a flat-priced kind of work takes: the provider's USD price and its credits. */
 export interface GeneratedUsagePrice {
   readonly kind: string;
   readonly unit: string;
   readonly usd: number;
+  readonly credits: number;
 }
 
 export interface GeneratedReferenceJob {
@@ -128,6 +133,8 @@ export interface GeneratedReferenceJob {
   readonly model: string;
   readonly tier: string;
   readonly seconds: number | null;
+  /** What one takes, in credits. */
+  readonly credits: number;
 }
 
 /** The limits every team works under. Each one stops abuse; none is a price. */
@@ -141,6 +148,9 @@ export interface GeneratedLimits {
   readonly workspaces: GeneratedQuota;
   readonly maxResolution: string;
 }
+
+/** The provider cost one credit stands for, in micro-USD. */
+export const CREDIT_MICROS = ${data.creditMicros};
 
 export const GENERATED_PLANS: readonly GeneratedPlan[] = [
 ${plans}

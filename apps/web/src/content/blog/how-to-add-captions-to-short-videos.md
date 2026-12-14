@@ -175,7 +175,7 @@ Aim for 4 to 6 words per line. With 2.5 words a second, from the 150 words a min
 
 ### Does adding captions in Looptake cost anything?
 
-Writing captions with a language model counts against your plan's usage, and editing uses none, per the [Looptake FAQ](/faq). and you see the price before you run, according to [Looptake pricing](/pricing). A failed job costs nothing.
+Writing captions with a language model takes credits, and editing uses none, per the [Looptake FAQ](/faq). and you see the price before you run, according to [Looptake pricing](/pricing). A failed job costs nothing.
 
 ## Add captions to your next short video
 

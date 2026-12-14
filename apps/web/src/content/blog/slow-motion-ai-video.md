@@ -72,9 +72,9 @@ The model page shows the rate per second, so a 5 second clip costs 5 times that 
 
 You make a slow motion AI video by picking one path, retiming footage you shot or generating the shot, and then following eight steps that end in a 9:16 export.
 
-1. Pick the path. Use Speed if you already have a 30 fps clip and want a modest stretch. Generate the clip if you only have a product photo or an idea. You should know your path before you spend usage.
+1. Pick the path. Use Speed if you already have a 30 fps clip and want a modest stretch. Generate the clip if you only have a product photo or an idea. You should know your path before you spend credits.
 2. Shoot or write the prompt. If you shoot, use bright light, a steady phone, and an action that starts in the first second. If you generate, use the prompt formula that follows these steps. You should end up with a 5 second take or a prompt of one or two sentences.
-3. Compare models in Lab on one prompt. Paste the prompt into Lab and run [Kling 3.0 Pro, FLUX 3 Video, Seedance 2.0 and Gen-4.5](/models). Liquids and particles are hard to draw, so keep the best of two or three takes. You should see clips side by side that differ in droplet shape, ice and light.
+3. Compare models in Lab on one prompt. Paste the prompt into Lab and run it on four video models at once. Liquids and particles are hard to draw, so keep the best of two or three takes. You should see clips side by side that differ in droplet shape, ice and light.
 4. Generate in Video. Run the winning model from text, or load your product photo as the start frame. Keep the clip at 5 seconds with the impact in the first second. You should see the burst early and the rest of the clip settle.
 5. Retime footage with Speed. Set 0.5x on your shot clip, with pitch kept. You should see smooth half-speed motion and hear no chirp in the audio. Skip this step for a generated clip, which already looks slow.
 6. Join clips. Place normal speed, then the slow insert, then normal speed again. A 3 second insert works as B-roll (see the [guide to AI B-roll](/blog/ai-b-roll)). You should see one continuous clip with a single slow beat in the middle.
@@ -152,7 +152,7 @@ You check a finished slow motion AI video by running six tests on the exported 9
 3. Check the framing and caption position. Pass: the file is 9:16 and captions sit clear of the username, buttons and caption area of TikTok, Reels and Shorts. Test caption fit with the [caption length checker](/caption-length-checker).
 4. Watch the first second. Pass: the impact or slow moment starts in the first second, not after a setup shot. Then play the sound with your eyes closed. Pass: no restart or jump at a cut.
 5. Compare the AI label setting with the clip. A generated clip gets the label. For retimed real footage, check the platform's current rules on the upload screen.
-6. Open your usage bar. Pass: each charge matches the price shown before the run, or less.
+6. Open your credits balance. Pass: each charge matches the credits shown before the run, or less.
 
 ## Frequently asked questions
 
@@ -176,7 +176,7 @@ A generated clip can need an AI label, and the rules differ by platform. Read th
 
 ### Does a failed generation cost anything?
 
-A failed job costs nothing, per [the Looptake FAQ](/faq). Editing, including Speed, does not count against your plan's usage. Rerun the prompt with new wording until the splash holds.
+A failed job costs nothing, per [the Looptake FAQ](/faq). Editing, including Speed, uses no credits. Rerun the prompt with new wording until the splash holds.
 
 ## Your next steps for slow motion AI video
 

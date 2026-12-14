@@ -7,7 +7,7 @@ import { SHOWCASE, type ShowcaseClip } from '../data/showcase';
 
 export type BlogTopic = 'Ads' | 'Faceless' | 'Posting' | 'Scripts' | 'AI video' | 'Editing' | 'Growth' | 'Pricing';
 
-/** The pastel token each topic tints with (`--lt-pastel-<tone>` and `--lt-pastel-<tone>-strong`). */
+/** The tone name of each topic. The covers are black and white, so it only names the topic. */
 export const TOPIC_TONE: Record<BlogTopic, string> = {
   Ads: 'peach',
   Faceless: 'lavender',
@@ -58,7 +58,6 @@ const COVERS: Record<string, [slug: string, topic: BlogTopic]> = {
   'tiktok-slideshow': ['capybara-ceo', 'Posting'],
   'twist-surprising-ai-ideas': ['hydraulic-duck', 'Growth'],
   'ultimate-guide-to-faceless-video-content': ['penguin-hailuo', 'Faceless'],
-  'which-ai-video-model-for-which-shot': ['penguin-seedance', 'AI video'],
 };
 
 export interface BlogCover {

@@ -1,7 +1,7 @@
 /**
  * Plan copy and team limits for every page. The plan figures come from `plans.gen.ts` (generated
  * from `crates/core/src/plan.rs`) through `cloudPlans.ts`; this file adds copy and helpers only.
- * Money is integer cents or whole dollars. No page names a budget: plans show "about N" counts.
+ * Money is integer cents or whole dollars. Plans show monthly credits and "about N" counts.
  */
 
 import { LIMITS, PAST_DUE_GRACE_DAYS, USAGE_PRICES, type GeneratedQuota } from './plans.gen';
@@ -12,7 +12,7 @@ export { LIMITS, PAST_DUE_GRACE_DAYS };
 /** The canonical claims, word for word, so every page says them the same way. */
 export const CLAIMS = {
   models: 'Every image, video and audio model. One plan. Every price on the page.',
-  billing: 'You see what a job uses before you run it. A failed job uses nothing.',
+  billing: 'You see the credits of a job before you run it. A failed job costs nothing.',
   plans: `A free plan, and paid plans from $${FROM_USD} a month. Every paid plan has unlimited models.`,
 } as const;
 
@@ -51,7 +51,7 @@ export const MAX_INFLUENCERS = LIMITS.influencers;
 
 // ── usage ──
 
-/** What never counts against a plan: no model runs. */
+/** What takes no credits: no model runs. */
 export const FREE_ACTIONS: readonly string[] = [
   'Rendering text and slideshow formats',
   'Editing and captions',

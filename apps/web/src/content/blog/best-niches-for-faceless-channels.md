@@ -132,7 +132,7 @@ The FTC [announced a final rule](https://www.ftc.gov/news-events/news/press-rele
 
 Validate the angle in a text-only format first. Wall of text, Slideshow and Green screen meme use no AI media, so a test costs only the writing.
 
-The [Looptake FAQ](/faq) lists what your plan's usage covers: every model call (clips, images, voice, music and avatars) plus writing by a language model. A failed job costs nothing.
+The [Looptake FAQ](/faq) lists what your plan's credits cover: every model call (clips, images, voice, music and avatars) plus writing by a language model. A failed job costs nothing.
 
 For one niche angle, post three text-only videos with three different hooks. Keep the hook that holds attention, then render that script with AI media.
 

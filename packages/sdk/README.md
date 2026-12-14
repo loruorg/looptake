@@ -10,10 +10,13 @@ import Looptake from '@looptake/sdk';
 
 const looptake = new Looptake({ apiKey: process.env.LOOPTAKE_API_KEY });
 
-const quote = await looptake.models.quote({ model: 'bytedance/seedance-2.5', seconds: 4 });
-console.log(`${quote.usage.percentOfBudget}% of the month`);
+const { models } = await looptake.models.list({ kind: 'video' });
+const model = models[0].id;
 
-const run = await looptake.lab.runs.create({ kind: 'video', models: ['bytedance/seedance-2.5'], prompt: 'A raccoon wipes a steam wand.' });
+const quote = await looptake.models.quote({ model, seconds: 4 });
+console.log(`${quote.usage.credits} credits`);
+
+const run = await looptake.lab.runs.create({ kind: 'video', models: [model], prompt: 'A raccoon wipes a steam wand.' });
 const done = await looptake.waitFor(run);
 console.log(done.items.map((item) => item.outputs[0]?.url));
 ```

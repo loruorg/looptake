@@ -20,7 +20,7 @@ After reading, you can make a 9:16 clip of 5 to 15 seconds for Shorts, Reels or 
 ## Key takeaways
 
 - Clean reference footage decides most results: one performer, one continuous take, a steady camera and bright light.
-- Per [Looptake's Lab documentation](/developers/docs/lab), Seedance refuses a picture or clip that may show a real person. Use a stylized character or Wan 3.0.
+- Per [Looptake's Lab documentation](/developers/docs/lab), some models refuse a picture or clip that may show a real person. Use a stylized character or a model that accepts real people.
 - Draft on the cheapest tier, compare models, and pay for a higher tier only on the clip you keep.
 - A mascot can demonstrate a product but can never speak as a real, satisfied customer.
 
@@ -50,13 +50,13 @@ Prepare these two files:
 
 ### Input limits by model
 
-According to [Looptake's Lab docs](/developers/docs/lab), Remix runs on models tagged remix: Wan 3.0, Seedance 2.0 Mini and FLUX Video Edit. Motion mode is for video models only. Other models set different clip limits, so check the row for the model you choose.
+According to [Looptake's Lab docs](/developers/docs/lab), Remix runs on the models tagged remix: two video models and one video edit model. Motion mode is for video models only. Each model sets its own clip limit, so check it in the model picker.
 
 | Where | Documented limit | Source |
 |---|---|---|
 | Remix, Motion mode | Source clip up to 30 seconds, and no longer than every chosen model makes. Output is as long as the source | [Lab docs](/developers/docs/lab) |
-| [Wan 3.0](/models/alibaba/wan-3.0) | "Long takes up to 30 seconds with sound" | Model page |
-| [Seedance 2.0 Mini](/models/bytedance/seedance-2.0-mini) | Clips of 4 to 15 seconds. Refuses a picture or clip that may show a real person | Model page, [Lab docs](/developers/docs/lab) |
+| The long remix model | Long takes up to 30 seconds with sound | Model picker |
+| The short remix model | Clips of 4 to 15 seconds. Refuses a picture or clip that may show a real person | Model picker, [Lab docs](/developers/docs/lab) |
 
 Models also refuse known characters and brands. A refused item fails with the reason and is refunded in full.
 
@@ -72,11 +72,11 @@ AI motion transfer in Looptake takes eight steps, from filming the reference cli
 
  For turns, add a character sheet with front, back and face. You should see a figure that could swap places with the performer at second zero.
 
-3. Open Remix in the Lab, choose Motion mode, upload the clip and image, and run Wan 3.0. Run Seedance 2.0 Mini with the same two files. You should get two clips of your character making the same move.
+3. Open Remix in the Lab, choose Motion mode, upload the clip and image, and run both remix video models with the same two files. You should get two clips of your character making the same move.
 
 4. Add optional direction in the prompt box, such as "in a neon arcade at night" or "locked-off camera". Change one phrase per run. You should see the background change while the move stays the same.
 
-5. Compare the Wan 3.0 and Seedance 2.0 Mini results side by side. Keep the version where the hands and feet match the reference. You should see which model drops fingers or slides feet.
+5. Compare the two results side by side. Keep the version where the hands and feet match the reference. You should see which model drops fingers or slides feet.
 
 6. Draft at the cheapest tier, then finish only the keeper at a higher tier. You should see a small draft bill and one finished clip.
 
@@ -156,7 +156,7 @@ A generated character is never a real customer. The FTC announced a [final rule 
 
 ### How long can the source video be in Remix?
 
-Remix takes a source clip of up to 30 seconds, and no longer than every chosen model makes, according to [Looptake's Lab documentation](/developers/docs/lab). [Seedance 2.0 Mini](/models/bytedance/seedance-2.0-mini) makes clips of 4 to 15 seconds, so with it in the run, keep the source to 15 seconds.
+Remix takes a source clip of up to 30 seconds, and no longer than every chosen model makes, according to [Looptake's Lab documentation](/developers/docs/lab). The short remix model makes clips of 4 to 15 seconds, so with it in the run, keep the source to 15 seconds.
 
 ### Can I use a video from someone else as the source?
 
@@ -180,7 +180,7 @@ If a model charges $0.01 per second, a 10 second clip from a 10 second reference
 
 In the next 10 minutes, film or pick one reference clip: one performer, full body in frame, steady camera, no cuts, even light. Save a full-body image of your character in the same 9:16 shape.
 
-Today, open Remix in the Lab and run that clip and image on Wan 3.0 and Seedance 2.0 Mini. Price each run first: add the seconds made and the seconds read, then multiply by the rate per second. Keep the result with steadier hands and feet.
+Today, open Remix in the Lab and run that clip and image on both remix video models. Price each run first: add the seconds made and the seconds read, then multiply by the rate per second. Keep the result with steadier hands and feet.
 
 Before you post, confirm the character looks the same from first frame to last, the hands and feet show no artifacts, you hold the rights to the reference footage, and the AI label is on.
 

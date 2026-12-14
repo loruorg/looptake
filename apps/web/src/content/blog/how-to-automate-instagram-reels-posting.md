@@ -53,9 +53,9 @@ Plan one connection session, then one batch session each week. If connecting tak
 
 In that batch, write 4 scripts of 25 seconds each, check each export against Instagram's Reel specs, and queue all four. Each should then show as scheduled.
 
-Only some steps spend money. On Looptake, [model calls count against your plan's usage](/pricing), and you see each price before you run.
+Only some steps spend money. On Looptake, [model calls take credits](/pricing), and you see each price before you run.
 
-Model calls and AI writing count against your plan's usage. Scheduling, posting, editing and analytics do not count against your usage, a failed job costs nothing.
+Model calls and AI writing take credits. Scheduling, posting, editing and analytics use no credits, a failed job costs nothing.
 
 ## How to automate Instagram Reels posting: step by step
 
@@ -64,7 +64,7 @@ You automate Instagram Reels posting by running eight steps in order across thre
 1. Write one sentence that names the viewer and the claim. In Looptake, open Make a short and type it. You should see a suggested hook, script and format. The claim stays yours, so check it is true before you go on.
 2. Calculate the script length. Plan speech at about 150 words per minute, a rule of thumb, so words = seconds x 150 / 60. For 25 seconds: 25 x 150 / 60 = about 62 words. Your draft should land within a few words of that. The guide to [AI script writing for short-form video](/blog/ai-script-writing-for-short-form) covers the brief.
 3. Start stage 1 with text-only formats. Pick Wall of text, Slideshow or Green screen meme for week one. These formats use no AI media, so you pay only for the writing.
-4. Start stage 2 once a hook holds attention. Check your own Reels in Instagram Insights, then re-render the winning script with AI visuals and voice. The [model catalog](/models) includes Veo 3.1 and Seedance 2.0 for video, Nano Banana for images and ElevenLabs Eleven v3 for speech.
+4. Start stage 2 once a hook holds attention. Check your own Reels in Instagram Insights, then re-render the winning script with AI visuals and voice. The Lab has every top video, image and speech model in one place.
 5. Check the caption text. Keep burned-in captions to the spoken words, as the guide on [adding captions to short videos](/blog/how-to-add-captions-to-short-videos) shows. For the post caption and hashtags, confirm the length with the [caption length checker](/caption-length-checker) against Instagram's limits.
 6. Review each draft. Open Turbo (a queue of suggested videos with no AI media spend) or Approvals (client review). Approve only when all six checks pass: the first line states the hook within the first seconds, the word count matches the duration, captions are readable, audio is clear, framing fits 9:16, and no generated person is presented as a customer.
 7. Schedule on the Calendar. Choose a number of Reels you can review every week and keep it fixed. The page on how to [auto-post to Instagram Reels on a schedule](/auto-post-to-instagram) covers the connection. For the TikTok side of the same batch, see [how to schedule TikTok posts](/blog/how-to-schedule-tiktok-posts).
@@ -78,7 +78,7 @@ You automate Instagram Reels posting by running eight steps in order across thre
 | Schedule and post | Scheduling, posting | Replies |
 | Results | Analytics | Reading Insights on your account |
 
-A first weekly batch can be three 25 second Reels, each script about 62 words. Week one uses Wall of text, so only the writing counts against your plan's usage. Approve each draft in Turbo or Approvals before it goes on the Calendar.
+A first weekly batch can be three 25 second Reels, each script about 62 words. Week one uses Wall of text, so only the writing takes credits. Approve each draft in Turbo or Approvals before it goes on the Calendar.
 
 The same batch works for an ecommerce seller with three product claims, for a small brand that sends the drafts through Approvals to a client, or for a faceless channel with three tips from one niche.
 
@@ -98,7 +98,7 @@ The most common mistakes when automating Instagram Reels come from the account, 
 6. Posting repetitive output. Ten Reels with the same opening line, format and stock visuals read as low effort. Change the hook, the format and the first frame across a batch. The guide to [growing a faceless Instagram page](/blog/how-to-grow-a-faceless-instagram-page) shows how to keep a series consistent without cloning each post.
 7. Skipping the caption check. Paste the caption and hashtags into the caption length checker and compare the result with Instagram's own limits before you approve the draft.
 
-Automation does not make a weak hook better. A text-only test tells you whether the claim holds before you spend usage on AI media.
+Automation does not make a weak hook better. A text-only test tells you whether the claim holds before you spend credits on AI media.
 
 When a publish fails, work through these checks in order, then retry:
 

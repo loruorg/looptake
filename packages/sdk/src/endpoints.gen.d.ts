@@ -139,7 +139,11 @@ export type MeGetResponse = {
       start: string;
       end: string;
     };
-    percentUsed: number;
+    balance: {
+      used: number;
+      total: number;
+      left: number;
+    };
     costUsd: unknown;
     parallelJobs: number;
     seats: number;
@@ -192,7 +196,11 @@ export type UsageListResponse = {
     start: string;
     end: string;
   };
-  percentUsed: number;
+  balance: {
+    used: number;
+    total: number;
+    left: number;
+  };
   costUsd: unknown;
   parallelJobs: number;
   seats: number;
@@ -213,7 +221,7 @@ export type UsageListResponse = {
   estimates: Array<{
     label: string;
     model: string;
-    percentOfBudget: number;
+    credits: number;
     moreLikeThis: number;
     costUsd: unknown;
   }>;
@@ -2684,9 +2692,9 @@ export interface ProvidersCreateParams {
   label?: string;
   /** The provider’s API key. Required except for a local server. */
   key?: string;
-  /** The server’s address. Instance connections only; required for ComfyUI and an OpenAI-compatible server. */
+  /** The server’s address. Instance connections only; required for ComfyUI and a chat-completions-compatible server. */
   baseUrl?: string;
-  /** For an OpenAI-compatible server: `chatModels`, `vendor`, `speechModels`, `transcriptionModels`. Other kinds take none. */
+  /** For a chat-completions-compatible server: `chatModels`, `vendor`, `speechModels`, `transcriptionModels`. Other kinds take none. */
   settings?: Record<string, unknown>;
 }
 
@@ -2992,7 +3000,7 @@ export type ModelsQuoteResponse = {
   priceIsEstimate: boolean;
   usage: {
     lane: string;
-    percentOfBudget: number;
+    credits: number;
     moreLikeThis: number;
     costUsd: unknown;
   };
@@ -3006,7 +3014,7 @@ export interface LabRunsCreateParams {
   kind: "video" | "image" | "edit" | "upscale" | "avatar" | "speech" | "voice" | "music" | "dub" | "lipsync" | "caption" | "remix" | "faceswap" | "trim" | "reframe" | "sound" | "speed" | "grade" | "join" | "cutout" | "relight" | "expand" | "resync";
   /** The final prompt text, with any Director fields, look and camera moves already in it. For an avatar, the script; for speech, the text to speak. Required for image, video, edit, upscale, avatar, music, speech without `turns`, and a remix swap, where it says what to put in. Voice, dub, lipsync and resync fill a short default; for lipsync and resync it directs the motion. For a motion remix or a face swap it is extra direction, up to 7,500 characters, added to the instruction the model is sent. For relight, the light in your words, with or without `preset`; for expand, what fills the new area. Not used by caption, cutout or the clip tools. In an image or video prompt, `@handle` calls an element: see `POST /elements/resolve`. At most 8000. */
   prompt?: string;
-  /** One to six model ids from GET /models. Required except for caption, cutout, relight, expand and resync, which run on a default model when it is left out. Music takes one or two; a dub takes exactly one. Caption takes one transcriber tagged `timestamps`, such as `openai/whisper-large-v3-turbo`. Cutout defaults to the cheapest image model that makes a transparent background; relight and expand to `google/gemini-nano-banana-2.1`; resync takes one model tagged `lipsync` and defaults to `heygen/avatar-iv`. Not used by the clip tools. From 1 to 6. */
+  /** One to six model ids from GET /models. Required except for caption, cutout, relight, expand and resync, which run on a default model when it is left out. Music takes one or two; a dub takes exactly one. Caption takes one transcriber tagged `timestamps`, such as `vendor/transcribe-a`. Cutout defaults to the cheapest image model that makes a transparent background; relight and expand to `vendor/image-c`; resync takes one model tagged `lipsync` and defaults to `vendor/avatar-a`. Not used by the clip tools. From 1 to 6. */
   models?: string[];
   /** Run each model at its cheapest tier. Default: `false`. */
   draft?: boolean;
@@ -3038,7 +3046,7 @@ export interface LabRunsCreateParams {
   sourceLanguage?: LanguageTag;
   /** A stock voice id, for speech, voice and dub. Each model that lists it speaks in it; the others use their default, the first they list. 400 when no model in `models` lists it. For lipsync and resync with `script`: a voice `speechModel` lists, default its first. */
   voice?: string;
-  /** A voice per model, for speech and voice, such as `{"elevenlabs/eleven-v4": "sarah"}`. Each key must be in `models`, and each value a voice that model lists. */
+  /** A voice per model, for speech and voice, such as `{"vendor/speech-a": "sarah"}`. Each key must be in `models`, and each value a voice that model lists. */
   voices?: Record<string, unknown>;
   /** Delivery, for speech and voice: tone, pace, emotion. Sent to the models whose `params` has `instructions`; the others ignore it. At most 500. */
   instructions?: string;
@@ -3064,11 +3072,11 @@ export interface LabRunsCreateParams {
   audioSeconds?: number;
   /** For lipsync and resync, in place of `audioUrl`: words `speechModel` speaks first, about two minutes at most. The item is priced on the time it takes to say, one second per 15 characters, plus the speech. At most 1800. */
   script?: string;
-  /** For lipsync and resync with `script`: the speech model that says it. GET /models?kind=speech lists them. Default: `"elevenlabs/eleven-v4"`. */
+  /** For lipsync and resync with `script`: the speech model that says it. Default: the instance’s default speech model. GET /models?kind=speech lists them. */
   speechModel?: string;
   /** For resync: the time of the frame to animate, in seconds from the start, below `seconds`. Default: the frame Looptake picks. At least 0. */
   frameSeconds?: number;
-  /** For dub: re-animate the speaker to each language with `heygen/avatar-iv`, from one frame of the clip. Needs `sourceVideoUrl`, one person talking, and `seconds` up to 120. Default: `false`. */
+  /** For dub: re-animate the speaker to each language with the default lip-sync model, from one frame of the clip. Needs `sourceVideoUrl`, one person talking, and `seconds` up to 120. Default: `false`. */
   resyncLips?: boolean;
   /** For caption: how the captions look, `{style, position, size, color, accent}`, each optional. `style` is `highlight` (default), `pop`, `bounce`, `typewriter`, `outline`, `box`, `glass`, `gradient`, `neon` or `minimal`; `position` is `bottom` (default), `middle` or `top`; `size` is `s`, `m` (default) or `l`; `color` (the text) and `accent` (the spoken word, the box, the glow or the gradient’s end) are `#rrggbb` and default to the style’s own colours. */
   captions?: Record<string, unknown>;
@@ -5496,7 +5504,7 @@ export interface LooptakeResources {
     get(options?: RequestOptions): Promise<MeGetResponse>;
   };
   readonly usage: {
-    /** Read the plan and this period’s usage. `GET /usage`. */
+    /** Read the plan and this period’s credits. `GET /usage`. */
     list(options?: RequestOptions): Promise<UsageListResponse>;
   };
   readonly billing: {

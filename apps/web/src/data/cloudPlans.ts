@@ -1,10 +1,11 @@
 /**
- * Looptake Cloud plans, as the marketing pages show them: prices, seats, parallel jobs, the
- * unlimited models and "about N" outputs a month. Every figure comes from `plans.gen.ts`, which
- * `crates/core/src/plan.rs` generates. Copy lives in the i18n dictionaries. Budgets are never
- * shown: they only turn into "about N" counts.
+ * Looptake Cloud plans, as the marketing pages show them: prices, monthly credits, seats, parallel
+ * jobs, the unlimited offers and "about N" outputs a month. Every figure comes from `plans.gen.ts`,
+ * which `crates/core/src/plan.rs` generates. Copy lives in the i18n dictionaries. Public pages
+ * describe an unlimited offer by its output, never by its model.
  */
 import {
+  CREDIT_MICROS,
   GENERATED_PLANS,
   GENERATED_REFERENCE_JOBS,
   RELAXED,
@@ -12,16 +13,18 @@ import {
   type GeneratedPlan,
   type GeneratedPlanId,
 } from './plans.gen';
-import { CATALOG } from './catalog.gen';
-import type { CatalogModel } from '../lib/catalog';
 
 export type PlanId = GeneratedPlanId;
 export type Audience = 'individual' | 'business';
 
-/** One unlimited model on a plan: runs in the relaxed queue at these settings and never counts. */
+/** Unlimited models of one kind at one setting: run in the relaxed queue and use no credits. */
 export interface Unlimited {
-  readonly model: string;
-  readonly setting: string;
+  readonly media: 'image' | 'video';
+  readonly tier: string;
+  /** The longest unlimited clip. `null` for images. */
+  readonly maxSeconds: number | null;
+  /** How many models run unlimited at this setting. */
+  readonly models: number;
 }
 
 interface Figures {
@@ -33,19 +36,26 @@ interface Figures {
   readonly monthly: number | null;
   /** USD a month when billed yearly. */
   readonly yearly: number | null;
+  /** Credits a month, per seat on business plans. `null` on a custom plan. */
+  readonly credits: number | null;
   /** Jobs at once, per seat on business plans. */
   readonly parallel: number | null;
   /** The ceiling on jobs at once for a business team. */
   readonly parallelMax?: number;
   readonly seats: { readonly min: number; readonly max: number } | null;
-  readonly unlimitedImages: readonly Unlimited[];
-  readonly unlimitedVideo: readonly Unlimited[];
+  readonly unlimited: readonly Unlimited[];
 }
 
-const unlimited = (offer: GeneratedOffer): Unlimited => ({
-  model: offer.model,
-  setting: offer.maxSeconds === null ? offer.tier : `${offer.tier}, ${offer.maxSeconds} s`,
-});
+/** The offers grouped by kind and setting, images first. */
+function unlimited(offers: readonly GeneratedOffer[]): Unlimited[] {
+  const groups = new Map<string, Unlimited>();
+  for (const offer of [...offers].sort((a, b) => (a.media === b.media ? 0 : a.media === 'image' ? -1 : 1))) {
+    const key = `${offer.media}|${offer.tier}|${offer.maxSeconds}`;
+    const seen = groups.get(key);
+    groups.set(key, seen ? { ...seen, models: seen.models + 1 } : { media: offer.media, tier: offer.tier, maxSeconds: offer.maxSeconds, models: 1 });
+  }
+  return [...groups.values()];
+}
 
 const dollars = (cents: number | null, plan: GeneratedPlan): number | null =>
   plan.contactSales ? null : (cents ?? 0) / 100;
@@ -57,11 +67,11 @@ function figures(plan: GeneratedPlan): Figures {
     audience: plan.perSeat || plan.contactSales ? 'business' : 'individual',
     monthly: dollars(plan.monthlyCents, plan),
     yearly: dollars(plan.yearlyCents, plan),
+    credits: plan.credits,
     parallel: plan.parallelJobs,
     ...(plan.maxParallelJobs === null ? {} : { parallelMax: plan.maxParallelJobs }),
     seats: plan.contactSales ? null : { min: plan.minSeats, max: plan.maxSeats ?? plan.minSeats },
-    unlimitedImages: plan.unlimited.filter((o) => o.media === 'image').map(unlimited),
-    unlimitedVideo: plan.unlimited.filter((o) => o.media === 'video').map(unlimited),
+    unlimited: unlimited(plan.unlimited),
   };
 }
 
@@ -75,34 +85,38 @@ export const FAIR_USE = {
   waitMinutes: RELAXED.spacingMinutes,
 } as const;
 
-type ReferenceJobId = 'seedance-25' | 'seedance-20-fast' | 'banana';
+export type ReferenceJobId = 'video' | 'fast' | 'image';
 
-/** The i18n key of each reference job, by model. */
-const REFERENCE_JOB_IDS: Record<string, ReferenceJobId> = {
-  'bytedance/seedance-2.5': 'seedance-25',
-  'bytedance/seedance-2.0-fast': 'seedance-20-fast',
-  'google/gemini-nano-banana-2.1': 'banana',
-};
+/** The i18n key of each reference job, in the order `plan.rs` lists them. */
+const REFERENCE_JOB_IDS: readonly ReferenceJobId[] = ['video', 'fast', 'image'];
 
 /** The jobs the pricing page counts in "about N a month", in the order it lists them. */
 export interface ReferenceJob {
   readonly id: ReferenceJobId;
-  readonly model: string;
   readonly tier: string;
   readonly seconds: number | null;
+  /** What one takes, in credits. */
+  readonly credits: number;
 }
 
-function catalogModel(id: string): CatalogModel {
-  const found = CATALOG.models.find((m) => m.id === id);
-  if (!found) throw new Error(`cloudPlans.ts: "${id}" is not in the catalog`);
-  return found;
+if (GENERATED_REFERENCE_JOBS.length !== REFERENCE_JOB_IDS.length) {
+  throw new Error('cloudPlans.ts: plan.rs lists another number of reference jobs; update REFERENCE_JOB_IDS');
 }
 
-export const REFERENCE_JOBS: readonly ReferenceJob[] = GENERATED_REFERENCE_JOBS.map((job) => {
-  const id = REFERENCE_JOB_IDS[job.model];
-  if (!id) throw new Error(`cloudPlans.ts: no copy for the reference job "${job.model}"`);
-  return { id, model: job.model, tier: job.tier, seconds: job.seconds };
-});
+export const REFERENCE_JOBS: readonly ReferenceJob[] = GENERATED_REFERENCE_JOBS.map((job, i) => ({
+  id: REFERENCE_JOB_IDS[i] as ReferenceJobId,
+  tier: job.tier,
+  seconds: job.seconds,
+  credits: job.credits,
+}));
+
+/** The credits of a reference job: "a 10 s video is 152 credits". */
+export function jobCredits(id: ReferenceJobId): number {
+  return REFERENCE_JOBS.find((job) => job.id === id)?.credits ?? 0;
+}
+
+/** The provider cost of one credit, in USD. */
+export const CREDIT_USD = CREDIT_MICROS / 1_000_000;
 
 /** Rounds a count down so it never promises more: 654 is "650", 42 stays "42". */
 function roundDown(n: number): number {
@@ -141,4 +155,12 @@ export const MAX_SAVE_PERCENT = Math.max(...CLOUD_PLANS.map((p) => p.savePercent
 /** The cheapest paid plan's yearly price a month: "from $9". */
 export const FROM_USD = Math.min(...CLOUD_PLANS.flatMap((p) => (p.yearly ? [p.yearly] : [])));
 
-export const modelName = (id: string): string => catalogModel(id).name;
+/** An unlimited offer in English, by its output: "3 image models at 1K", "a video model at 480p, up to 6 s". */
+export function unlimitedText(u: Unlimited): string {
+  const kind = u.media === 'image' ? 'image' : 'video';
+  const who = u.models === 1 ? `a ${kind} model` : `${u.models} ${kind} models`;
+  return `${who} at ${u.tier}${u.maxSeconds === null ? '' : `, up to ${u.maxSeconds} s`}`;
+}
+
+/** Credits a provider cost in USD takes, rounded up as the API rounds it. */
+export const creditsFor = (usd: number): number => Math.ceil(usd / CREDIT_USD - 1e-9);

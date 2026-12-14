@@ -385,7 +385,7 @@ test('--json prints the envelope and nothing else on stdout', async () => {
   await withServer(
     {
       'GET /api/v1/me': () =>
-        ok({ team: { id: 'team_1', name: 'Northwind', plan: 'creator' }, usage: { percentUsed: 12 }, key: { id: 'key_1', scopes: ['posts:read'] } }),
+        ok({ team: { id: 'team_1', name: 'Northwind', plan: 'creator' }, usage: { balance: { used: 264, total: 2200, left: 1936 } }, key: { id: 'key_1', scopes: ['posts:read'] } }),
     },
     async ({ base, home }) => {
       const { code, stdout, stderr } = await cli(['whoami', '--json', '--verbose'], { base, home, env: { LOOPTAKE_API_KEY: KEY } });
@@ -509,7 +509,7 @@ test('the human table goes to stdout and pagination is reported', async () => {
 
 test('login verifies the key, stores it at 0600, and whoami reads it back', async () => {
   await withServer(
-    { 'GET /api/v1/me': () => ok({ team: { name: 'Northwind', plan: 'creator' }, usage: { percentUsed: 12 }, key: { id: 'key_1', scopes: [] } }) },
+    { 'GET /api/v1/me': () => ok({ team: { name: 'Northwind', plan: 'creator' }, usage: { balance: { used: 264, total: 2200, left: 1936 } }, key: { id: 'key_1', scopes: [] } }) },
     async ({ base, home, seen }) => {
       const login = await cli(['login', '--key', KEY, '--json'], { base, home });
       assert.equal(login.code, EXIT.OK);
@@ -566,7 +566,7 @@ test('a paid POST carries a derived Idempotency-Key that is stable across runs',
 });
 
 test('a read carries no Idempotency-Key', async () => {
-  await withServer({ 'GET /api/v1/usage': () => ok({ percentUsed: 1 }) }, async ({ base, home, seen }) => {
+  await withServer({ 'GET /api/v1/usage': () => ok({ balance: { used: 22, total: 2200, left: 2178 } }) }, async ({ base, home, seen }) => {
     await cli(['usage'], { base, home, env: { LOOPTAKE_API_KEY: KEY } });
     assert.equal(seen[0].headers['idempotency-key'], undefined);
   });

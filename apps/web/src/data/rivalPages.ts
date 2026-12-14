@@ -11,11 +11,11 @@ const starter = cloudPlan('starter');
 
 /** Looptake's side of every comparison table, row by row. */
 export const LOOPTAKE_ROW = {
-  prices: `A free plan. Paid plans from $${starter.monthly} a month, or $${starter.yearly} billed yearly. Self-host free.`,
-  unlimited: 'A relaxed queue with fair use, in the app, the API and MCP. It never counts against your usage.',
+  prices: `A free plan. Paid plans from $${starter.monthly} a month, or $${starter.yearly} billed yearly, with monthly credits.`,
+  unlimited: 'A relaxed queue with fair use, in the app, the API and MCP. It uses no credits.',
   strength: 'Video with more than one shot: series, ads, stories and music videos, with one cast.',
-  features: 'Productions with series memory, Elements, camera presets, every top model, any provider, API, MCP and CLI.',
-  hosting: 'Open source under AGPL-3.0. Self-host with your own keys, or use Looptake Cloud.',
+  features: 'Productions with series memory, Elements, camera presets, every top model, API, MCP and CLI.',
+  credits: 'Every job shows its credits before it runs. A failed job costs nothing.',
 } as const;
 
 export const ROW_LABELS = {
@@ -23,15 +23,14 @@ export const ROW_LABELS = {
   unlimited: 'Unlimited',
   strength: 'Best at',
   features: 'Features',
-  hosting: 'Where it runs',
 } as const;
 
 /** What sets Looptake apart, the same on every page. */
 export const DIFFERENT = [
   { title: 'The whole video', body: 'Script, cast, storyboard, shots, cut and post in one production, with series memory.' },
-  { title: 'No credits', body: 'A usage bar that resets every month. Unlimited models never count. A failed job costs nothing.' },
-  { title: 'Every model, any provider', body: 'Use Looptake Cloud, or bring OpenRouter, fal, Replicate, a direct API or your own GPU.' },
-  { title: 'Open source', body: 'AGPL-3.0. The same app on your server, free, with no limits. See [self-host](/open-source).' },
+  { title: 'Credits you can read', body: 'Every job shows its credits before it runs. A failed job costs nothing. Unlimited models use none.' },
+  { title: 'Every top model', body: 'Image, video, voice and music models in one studio. Compare one prompt on several at once.' },
+  { title: 'Unlimited everywhere', body: 'Unlimited models run in the app, the API and MCP. Not only on the website.' },
 ];
 
 const HERO = clipsOf(['rooftop-cutscene', 'pug-courier', 'grandma-dj']);
@@ -54,12 +53,12 @@ function siblings(c: Competitor): Competitor[] {
 
 const SHARED_FAQ = [
   {
-    q: 'Does Looptake use credits?',
-    a: 'No. Each plan has a usage bar that resets every month, and jobs on the unlimited models never count. See [pricing](/pricing).',
+    q: 'How do Looptake credits work?',
+    a: 'Each plan gives credits every month. Every job shows its credits before it runs, a failed job costs nothing, and jobs on the unlimited models use none. See [pricing](/pricing).',
   },
   {
-    q: 'Can I self-host Looptake?',
-    a: 'Yes. Looptake is AGPL-3.0. Run one Docker image with your own provider keys: no limits and no billing. See [self-host](/open-source).',
+    q: 'Can I use my own provider keys?',
+    a: 'Yes, on every paid plan. Jobs on your own keys use no credits.',
   },
 ];
 
@@ -67,7 +66,7 @@ const SWITCH_STEPS = [
   { title: 'Bring your assets', body: 'Download your images, clips and audio. Upload them to Looptake.' },
   { title: 'Save your cast', body: 'Turn your characters, products and places into Elements, with a sheet each.' },
   { title: 'Remake one video', body: 'Rebuild a recent video as a production and compare the two.' },
-  { title: 'Pick where it runs', body: 'Stay on the Free plan, choose a plan, or [self-host](/open-source) with your own keys.' },
+  { title: 'Pick a plan', body: 'Stay on the Free plan or choose a plan on [pricing](/pricing).' },
 ];
 
 export function compareFamily(c: Competitor): FamilyPage {
@@ -94,7 +93,7 @@ export function compareFamily(c: Competitor): FamilyPage {
     faq: [...c.faq, ...SHARED_FAQ],
     related: [
       ...siblings(c).map(compareLink),
-      { href: '/higgsfield-alternative', title: 'Higgsfield alternative', blurb: 'No credits, and you can self-host.' },
+      { href: '/higgsfield-alternative', title: 'Higgsfield alternative', blurb: 'Unlimited in the API and MCP too.' },
     ],
   };
 }
@@ -122,7 +121,7 @@ export function alternativesFamily(c: Competitor): FamilyPage {
     faq: [
       {
         q: `What is the best ${c.name} alternative?`,
-        a: 'It depends on the job. For video with more than one shot, one cast and no credits, Looptake. For one job done well, see the list on this page.',
+        a: 'It depends on the job. For video with more than one shot and one cast, Looptake. For one job done well, see the list on this page.',
       },
       ...SHARED_FAQ,
     ],

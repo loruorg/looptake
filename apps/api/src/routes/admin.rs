@@ -23,8 +23,8 @@ const DEFAULT_LIMIT: i64 = 50;
 const MAX_REASON: usize = 500;
 const MAX_TERM: usize = 200;
 /// An admin plan override is capped so a typo cannot hand out a fortune.
-/// The largest budget an admin may set, in USD a period.
-const MAX_BUDGET_USD: f64 = 1_000_000.0;
+/// The most credits an admin may set a period.
+const MAX_CREDITS: i64 = 100_000_000;
 /// How many ledger rows the team detail shows.
 const USAGE_ROWS: i64 = 20;
 
@@ -73,8 +73,8 @@ pub struct PlanBody {
     pub seats: Option<u32>,
     /// When the grant ends. Required for every plan but `free`.
     pub until: Option<chrono::DateTime<chrono::Utc>>,
-    /// Enterprise's budget, in USD a period; optional on the other plans.
-    pub budget_usd: Option<f64>,
+    /// Enterprise's credits a period; optional on the other plans.
+    pub credits: Option<i64>,
     /// Enterprise's parallel jobs; optional on the other plans.
     pub parallel_jobs: Option<u32>,
     pub reason: Option<String>,
@@ -491,18 +491,18 @@ pub async fn set_plan(
             .until
             .filter(|until| *until > state.clock.now())
             .ok_or(ApiError::Invalid("`until` must be a future instant."))?;
-        let budget_override = match body.budget_usd {
-            Some(usd) if usd.is_finite() && (0.0..=MAX_BUDGET_USD).contains(&usd) => {
-                Some(looptake_core::micros_for_usd(usd))
+        let budget_override = match body.credits {
+            Some(credits) if (0..=MAX_CREDITS).contains(&credits) => {
+                Some(credits * looptake_core::MICROS_PER_CREDIT)
             }
-            Some(_) => return Err(ApiError::Invalid("`budgetUsd` must be from 0 to 1000000.")),
+            Some(_) => return Err(ApiError::Invalid("`credits` must be from 0 to 100000000.")),
             None => None,
         };
         if plan == looptake_core::PlanId::Enterprise
             && (budget_override.is_none() || body.parallel_jobs.is_none())
         {
             return Err(ApiError::Invalid(
-                "Enterprise needs `budgetUsd` and `parallelJobs`.",
+                "Enterprise needs `credits` and `parallelJobs`.",
             ));
         }
         Some(looptake_db::subscriptions::Grant {
@@ -527,7 +527,7 @@ pub async fn set_plan(
         Some(id),
         &reason,
         json!({ "plan": plan.as_str(), "seats": body.seats, "until": body.until,
-                "budgetUsd": body.budget_usd, "parallelJobs": body.parallel_jobs }),
+                "credits": body.credits, "parallelJobs": body.parallel_jobs }),
     );
     match state
         .store
@@ -871,7 +871,7 @@ mod tests {
             .put_as_session(
                 &harness.session,
                 &path,
-                json!({ "plan": "enterprise", "seats": 40, "until": until, "budgetUsd": 2000,
+                json!({ "plan": "enterprise", "seats": 40, "until": until, "credits": 200_000,
                         "parallelJobs": 100, "reason": "Contract 12" }),
             )
             .await;

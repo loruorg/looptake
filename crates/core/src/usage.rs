@@ -1,8 +1,8 @@
-//! Usage: what a job costs the provider, and the meter a plan's budget is checked against.
+//! Usage: what a job costs the provider, and the meter a plan's credits are checked against.
 //!
 //! Usage is provider cost in integer micro-USD (`i64`): what the providers charge, no markup.
 //! Floats break "the ledger sums to the meter", so the only floats are the catalog's own USD
-//! prices and the percentages shown to people. A job reserves its estimate before it runs, settles
+//! prices. People see credits: one credit is [`MICROS_PER_CREDIT`] of provider cost. A job reserves its estimate before it runs, settles
 //! to the provider's receipt after, and the rest goes back. A job on an unlimited model (the
 //! relaxed lane) or on the team's own keys is recorded and not counted.
 
@@ -13,6 +13,28 @@ pub const MICROS_PER_USD: i64 = 1_000_000;
 
 /// Micro-USD in one cent.
 pub const MICROS_PER_CENT: i64 = 10_000;
+
+/// The provider cost one credit stands for, in micro-USD: one US cent. Plans, the meter and every
+/// job's estimate are shown in credits; the ledger stays in micro-USD.
+pub const MICROS_PER_CREDIT: i64 = MICROS_PER_CENT;
+
+/// The credits a cost of `micros` takes, rounded up, so a job never shows less than it uses.
+#[must_use]
+pub const fn credits_for(micros: i64) -> i64 {
+    if micros <= 0 {
+        return 0;
+    }
+    (micros - 1) / MICROS_PER_CREDIT + 1
+}
+
+/// The whole credits `micros` holds, rounded down: what a budget gives.
+#[must_use]
+pub const fn whole_credits(micros: i64) -> i64 {
+    if micros <= 0 {
+        return 0;
+    }
+    micros / MICROS_PER_CREDIT
+}
 
 /// Slack under which a USD figure counts as a whole number of micro-USD: binary floating point
 /// must not round `0.009` up to `9001`.
@@ -384,11 +406,16 @@ impl Meter {
                 .is_none_or(|budget| self.used.saturating_add(amount) <= budget)
     }
 
-    /// The share used, as a percentage from 0 to 100 with one decimal. `None` without a budget;
-    /// a zero budget is fully used.
+    /// The period in credits: used, total and left. `None` without a budget.
     #[must_use]
-    pub fn percent_used(self) -> Option<f64> {
-        self.budget.map(|budget| percent(self.used, budget))
+    pub fn credits(self) -> Option<Credits> {
+        let total = whole_credits(self.budget?);
+        let used = credits_for(self.used);
+        Some(Credits {
+            used,
+            total,
+            left: total.saturating_sub(used).max(0),
+        })
     }
 
     /// The highest threshold that `before` had not reached and this meter has, if any.
@@ -407,13 +434,13 @@ impl Meter {
         match self.budget {
             None => Estimate {
                 lane,
-                percent_of_budget: None,
+                credits: None,
                 more_like_this: None,
                 cost_usd: Some(usd_of(cost.max(0))),
             },
-            Some(budget) => Estimate {
+            Some(_) => Estimate {
                 lane,
-                percent_of_budget: Some(if counted { percent(cost, budget) } else { 0.0 }),
+                credits: Some(if counted { credits_for(cost) } else { 0 }),
                 more_like_this: if counted && cost > 0 {
                     Some(self.left().unwrap_or(0) / cost)
                 } else {
@@ -425,16 +452,15 @@ impl Meter {
     }
 }
 
-/// `used` as a percentage of `budget`, one decimal, from 0 to 100. A zero budget is fully used.
-fn percent(used: i64, budget: i64) -> f64 {
-    if budget <= 0 {
-        return 100.0;
-    }
-    let tenths = i128::from(used.max(0)) * 1_000 / i128::from(budget);
-    let tenths = tenths.min(1_000);
-    #[expect(clippy::cast_precision_loss, reason = "at most 1000, exact in f64")]
-    let shown = tenths as f64 / 10.0;
-    shown
+/// One period in credits, as people see it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+pub struct Credits {
+    /// Credits used this period, open reservations included, rounded up.
+    pub used: i64,
+    /// The period's credits, rollover included.
+    pub total: i64,
+    /// What is left, never negative.
+    pub left: i64,
 }
 
 /// Whether `used` is at least `threshold` percent of `budget`, in integers.
@@ -444,14 +470,14 @@ fn reaches(used: i64, budget: i64, threshold: u8) -> bool {
 
 /// What one job would take, as the run bar shows it.
 ///
-/// With a budget: the share of the period and how many more like it fit. With billing off: the
-/// provider cost in USD. Never both, so a Cloud customer never sees a cost.
+/// With a plan: its credits and how many more like it fit. With billing off: the provider cost in
+/// USD. Never both.
 #[derive(Debug, Clone, Copy, PartialEq, serde::Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Estimate {
     pub lane: Lane,
-    /// The share of the period's budget this job takes, one decimal. `None` with billing off.
-    pub percent_of_budget: Option<f64>,
+    /// The credits this job takes, zero when it is not counted. `None` with billing off.
+    pub credits: Option<i64>,
     /// How many more like it fit in what is left. `None` when the job is not counted.
     pub more_like_this: Option<i64>,
     /// The provider cost, with billing off only.
@@ -704,30 +730,46 @@ mod tests {
             budget: Some(1_000),
         };
         assert_eq!(over.left(), Some(0), "never negative");
-        assert_eq!(over.percent_used(), Some(100.0), "capped at 100");
+        assert_eq!(
+            over.credits(),
+            Some(Credits {
+                used: 1,
+                total: 0,
+                left: 0
+            }),
+            "never negative"
+        );
         let off = Meter {
             used: i64::MAX,
             budget: None,
         };
         assert!(off.fits(i64::MAX), "billing off has no budget");
         assert_eq!(off.left(), None);
-        assert_eq!(off.percent_used(), None);
+        assert_eq!(off.credits(), None);
         assert_eq!(
             Meter {
-                used: 0,
-                budget: Some(0)
+                used: 371 * MICROS_PER_CREDIT + 1,
+                budget: Some(2_200 * MICROS_PER_CREDIT)
             }
-            .percent_used(),
-            Some(100.0)
+            .credits(),
+            Some(Credits {
+                used: 372,
+                total: 2_200,
+                left: 1_828
+            }),
+            "a part credit counts as used"
         );
-        assert_eq!(
-            Meter {
-                used: 371,
-                budget: Some(1_000)
-            }
-            .percent_used(),
-            Some(37.1)
-        );
+    }
+
+    #[test]
+    fn credits_round_a_cost_up_and_a_budget_down() {
+        assert_eq!(credits_for(0), 0);
+        assert_eq!(credits_for(-5), 0);
+        assert_eq!(credits_for(1), 1);
+        assert_eq!(credits_for(MICROS_PER_CREDIT), 1);
+        assert_eq!(credits_for(MICROS_PER_CREDIT + 1), 2);
+        assert_eq!(whole_credits(MICROS_PER_CREDIT * 3 - 1), 2);
+        assert_eq!(whole_credits(-1), 0);
     }
 
     #[test]
@@ -753,24 +795,24 @@ mod tests {
     }
 
     #[test]
-    fn an_estimate_shows_a_share_in_the_cloud_and_a_cost_with_billing_off() {
+    fn an_estimate_shows_credits_in_the_cloud_and_a_cost_with_billing_off() {
         let meter = Meter {
-            used: 400,
-            budget: Some(1_000),
+            used: 400 * MICROS_PER_CREDIT,
+            budget: Some(1_000 * MICROS_PER_CREDIT),
         };
-        let metered = meter.estimate(21, Lane::Metered);
-        assert_eq!(metered.percent_of_budget, Some(2.1));
+        let metered = meter.estimate(21 * MICROS_PER_CREDIT - 5, Lane::Metered);
+        assert_eq!(metered.credits, Some(21), "rounded up");
         assert_eq!(metered.more_like_this, Some(28), "600 left / 21");
         assert_eq!(metered.cost_usd, None, "never a cost in the cloud");
         let relaxed = meter.estimate(21, Lane::Relaxed);
-        assert_eq!(relaxed.percent_of_budget, Some(0.0));
+        assert_eq!(relaxed.credits, Some(0));
         assert_eq!(relaxed.more_like_this, None);
         let off = Meter {
             used: 400,
             budget: None,
         }
         .estimate(2_500_000, Lane::Metered);
-        assert_eq!(off.percent_of_budget, None);
+        assert_eq!(off.credits, None);
         assert_eq!(off.cost_usd, Some(2.5));
     }
 

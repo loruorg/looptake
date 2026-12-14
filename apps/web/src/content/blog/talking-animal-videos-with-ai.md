@@ -54,7 +54,7 @@ Use photo lip sync when you want your own pet or an existing picture. Use text-t
 
 [Looptake's Lipsync tool](/blog/make-a-photo-talk) takes one portrait and one voice track and makes the face say it. Choose it when the words must be exact or the voice must be a specific one, such as a voice actor or a brand voice.
 
-With a text-to-video model, one run produces the speech and the mouth movement together. Veo 3.1 and Seedance 2.5 carry the dialogue tag in the [Looptake model catalog](/models).
+With a text-to-video model, one run produces the speech and the mouth movement together. The Lab tags the video models that make dialogue.
 
 With one cat photo, the two routes split like this. In Lipsync, you upload the photo with a recorded line, and the cat's face says it. On the prompt route, you describe the cat, and a dialogue-tagged video model generates the cat, the movement and the speech.
 
@@ -64,7 +64,7 @@ The first route keeps the cat you own. The second gives you a cat that can walk 
 
 ### What drives the cost
 
-The [Looptake FAQ](/faq) says every model call (clips, images, voice, music and avatars) counts against your plan's usage, and so does writing by a language model.
+The [Looptake FAQ](/faq) says every model call (clips, images, voice, music and avatars) takes credits, and so does writing by a language model.
 
 Scheduling, posting and editing use none, and a failed job costs nothing.
 
@@ -93,7 +93,7 @@ You can run the chain yourself: [Make your first video](/app/sign-up).
  - Dog: "I heard the fridge open." / "You said it was for you." / "I'm not angry. I'm filing it under owed." The hook is a sound the owner knows, the turn is an accusation, and the punchline raises the stakes calmly.
  - Shop mascot, a hedgehog for a candle shop: "Don't light that candle yet." / "Trim the wick first." / "I'm a hedgehog, and even I know that." The hook is an instruction, the turn is the useful tip, and the punchline gives the mascot a voice.
 
-4. Choose the voice in the Speech lab tool, using ElevenLabs Eleven v3 or v4. Set pace, age and tone to suit the animal, then play the audio before you animate. A bad read is cheaper to redo than a bad clip.
+4. Choose the voice in the Speech lab tool, using an expressive speech model. Set pace, age and tone to suit the animal, then play the audio before you animate. A bad read is cheaper to redo than a bad clip.
 
 5. Animate with Lipsync (talking photo). Upload the photo and the audio. It worked when the mouth follows the words for the full audio length.
 

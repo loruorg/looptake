@@ -94,9 +94,9 @@ AI script writing for short-form video runs in seven steps, from a word limit to
 
  It runs 55 words, about 22 seconds at 2.5 words per second. Before it ships, a human must edit three lines: replace "forty minutes" with a figure you can stand behind, confirm the product really turns deposits on by default, and confirm the card is charged only on a miss.
 
-7. Turn the script into a 9:16 video. In Looptake, the [AI video generator](/ai-video-generator) turns one sentence into a finished 9:16 short with hook, script, visuals, voice, captions and music. Calendar schedules the post, and [Looptake's FAQ](/faq) says scheduling does not count against your plan's usage.
+7. Turn the script into a 9:16 video. In Looptake, the [AI video generator](/ai-video-generator) turns one sentence into a finished 9:16 short with hook, script, visuals, voice, captions and music. Calendar schedules the post, and [Looptake's FAQ](/faq) says scheduling uses no credits.
 
- Writing by a language model also counts against your plan's usage. According to the [pricing page](/pricing), you see the price before you run. When it worked, a captioned video sits in your Calendar at the time you chose.
+ Writing by a language model also takes credits. According to the [pricing page](/pricing), you see the price before you run. When it worked, a captioned video sits in your Calendar at the time you chose.
 
 [Make your first video](/app/sign-up) from the barbershop sentence above and check the word count against your table.
 

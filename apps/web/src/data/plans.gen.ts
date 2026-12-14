@@ -6,8 +6,9 @@
  *
  * Regenerate:  node scripts/check-plans.mjs --write
  *
- * Every figure is computed in Rust. Budgets are never published: `about` is how many of each
- * reference job one seat's month holds. Copy lives in `plans.ts` and the i18n dictionaries.
+ * Every figure is computed in Rust. `credits` is a plan's monthly credits and `about` how many
+ * of each reference job one seat's month holds. Copy lives in `plans.ts` and the i18n
+ * dictionaries.
  */
 
 /** No ceiling is `null`, never a sentinel: `4294967295 posts` is how that mistake reads. */
@@ -31,6 +32,8 @@ export interface GeneratedPlan {
   /** Per month billed yearly. */
   readonly yearlyCents: number | null;
   readonly perSeat: boolean;
+  /** Credits a month, per seat on a per-seat plan. `null` on a custom plan. */
+  readonly credits: number | null;
   readonly contactSales: boolean;
   readonly minSeats: number;
   readonly maxSeats: number | null;
@@ -50,11 +53,12 @@ export interface GeneratedPlan {
   readonly about: readonly (number | null)[];
 }
 
-/** The provider's price of one unit of a flat-priced kind of work, in USD. No markup. */
+/** What one unit of a flat-priced kind of work takes: the provider's USD price and its credits. */
 export interface GeneratedUsagePrice {
   readonly kind: string;
   readonly unit: string;
   readonly usd: number;
+  readonly credits: number;
 }
 
 export interface GeneratedReferenceJob {
@@ -62,6 +66,8 @@ export interface GeneratedReferenceJob {
   readonly model: string;
   readonly tier: string;
   readonly seconds: number | null;
+  /** What one takes, in credits. */
+  readonly credits: number;
 }
 
 /** The limits every team works under. Each one stops abuse; none is a price. */
@@ -76,6 +82,9 @@ export interface GeneratedLimits {
   readonly maxResolution: string;
 }
 
+/** The provider cost one credit stands for, in micro-USD. */
+export const CREDIT_MICROS = 10000;
+
 export const GENERATED_PLANS: readonly GeneratedPlan[] = [
   {
     id: "free",
@@ -83,6 +92,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     monthlyCents: null,
     yearlyCents: null,
     perSeat: false,
+    credits: 75,
     contactSales: false,
     minSeats: 1,
     maxSeats: 1,
@@ -91,7 +101,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     popular: false,
     features: {"watermark":true,"api":false,"ownKeys":false,"priorityQueue":false,"firstMonthRollover":false},
     unlimited: [],
-    about: [1,1,22],
+    about: [0,1,22],
   },
   {
     id: "starter",
@@ -99,6 +109,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     monthlyCents: 1500,
     yearlyCents: 900,
     perSeat: false,
+    credits: 900,
     contactSales: false,
     minSeats: 1,
     maxSeats: 1,
@@ -107,7 +118,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     popular: false,
     features: {"watermark":false,"api":true,"ownKeys":true,"priorityQueue":false,"firstMonthRollover":false},
     unlimited: [{"model":"black-forest-labs/flux-3-image-klein","tier":"1K","maxSeconds":null,"media":"image"},{"model":"tencent/hy-image-v3.5-preview","tier":"1K","maxSeconds":null,"media":"image"}],
-    about: [17,19,267],
+    about: [5,19,267],
   },
   {
     id: "plus",
@@ -115,6 +126,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     monthlyCents: 3500,
     yearlyCents: 2100,
     perSeat: false,
+    credits: 2200,
     contactSales: false,
     minSeats: 1,
     maxSeats: 1,
@@ -123,7 +135,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     popular: true,
     features: {"watermark":false,"api":true,"ownKeys":true,"priorityQueue":false,"firstMonthRollover":false},
     unlimited: [{"model":"black-forest-labs/flux-3-image-klein","tier":"1K","maxSeconds":null,"media":"image"},{"model":"tencent/hy-image-v3.5-preview","tier":"1K","maxSeconds":null,"media":"image"},{"model":"bytedance-seed/seedream-5-0-flash","tier":"1K","maxSeconds":null,"media":"image"},{"model":"x-ai/grok-imagine-video-1.5-lite","tier":"480p","maxSeconds":6,"media":"video"}],
-    about: [42,48,654],
+    about: [14,48,654],
   },
   {
     id: "ultra",
@@ -131,6 +143,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     monthlyCents: 7900,
     yearlyCents: 4700,
     perSeat: false,
+    credits: 5000,
     contactSales: false,
     minSeats: 1,
     maxSeats: 1,
@@ -139,7 +152,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     popular: false,
     features: {"watermark":false,"api":true,"ownKeys":true,"priorityQueue":false,"firstMonthRollover":false},
     unlimited: [{"model":"black-forest-labs/flux-3-image-klein","tier":"1K","maxSeconds":null,"media":"image"},{"model":"tencent/hy-image-v3.5-preview","tier":"1K","maxSeconds":null,"media":"image"},{"model":"bytedance-seed/seedream-5-0-flash","tier":"1K","maxSeconds":null,"media":"image"},{"model":"google/gemini-nano-banana-2.1","tier":"1K","maxSeconds":null,"media":"image"},{"model":"bytedance-seed/seedream-5-0-lite","tier":"2K","maxSeconds":null,"media":"image"},{"model":"x-ai/grok-imagine-video-1.5-lite","tier":"480p","maxSeconds":6,"media":"video"},{"model":"bytedance/seedance-2.0-mini","tier":"480p","maxSeconds":5,"media":"video"}],
-    about: [97,110,1488],
+    about: [33,110,1488],
   },
   {
     id: "team",
@@ -147,6 +160,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     monthlyCents: 4500,
     yearlyCents: 2900,
     perSeat: true,
+    credits: 2500,
     contactSales: false,
     minSeats: 2,
     maxSeats: 20,
@@ -155,7 +169,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     popular: false,
     features: {"watermark":false,"api":true,"ownKeys":true,"priorityQueue":false,"firstMonthRollover":false},
     unlimited: [{"model":"black-forest-labs/flux-3-image-klein","tier":"1K","maxSeconds":null,"media":"image"},{"model":"tencent/hy-image-v3.5-preview","tier":"1K","maxSeconds":null,"media":"image"},{"model":"bytedance-seed/seedream-5-0-flash","tier":"1K","maxSeconds":null,"media":"image"},{"model":"x-ai/grok-imagine-video-1.5-lite","tier":"480p","maxSeconds":6,"media":"video"}],
-    about: [48,55,744],
+    about: [16,55,744],
   },
   {
     id: "scale",
@@ -163,6 +177,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     monthlyCents: 8900,
     yearlyCents: 5900,
     perSeat: true,
+    credits: 6000,
     contactSales: false,
     minSeats: 5,
     maxSeats: 50,
@@ -171,7 +186,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     popular: false,
     features: {"watermark":false,"api":true,"ownKeys":true,"priorityQueue":true,"firstMonthRollover":true},
     unlimited: [{"model":"black-forest-labs/flux-3-image-klein","tier":"1K","maxSeconds":null,"media":"image"},{"model":"tencent/hy-image-v3.5-preview","tier":"1K","maxSeconds":null,"media":"image"},{"model":"bytedance-seed/seedream-5-0-flash","tier":"1K","maxSeconds":null,"media":"image"},{"model":"google/gemini-nano-banana-2.1","tier":"1K","maxSeconds":null,"media":"image"},{"model":"bytedance-seed/seedream-5-0-lite","tier":"2K","maxSeconds":null,"media":"image"},{"model":"x-ai/grok-imagine-video-1.5-lite","tier":"480p","maxSeconds":6,"media":"video"},{"model":"bytedance/seedance-2.0-mini","tier":"480p","maxSeconds":5,"media":"video"}],
-    about: [116,132,1785],
+    about: [39,132,1785],
   },
   {
     id: "enterprise",
@@ -179,6 +194,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     monthlyCents: null,
     yearlyCents: null,
     perSeat: false,
+    credits: null,
     contactSales: true,
     minSeats: 1,
     maxSeats: null,
@@ -192,21 +208,21 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
 ];
 
 export const GENERATED_REFERENCE_JOBS: readonly GeneratedReferenceJob[] = [
-  {"label":"Seedance 2.5 clip, 5 s, 480p","model":"bytedance/seedance-2.5","tier":"480p","seconds":5},
-  {"label":"Seedance 2.0 Fast clip, 5 s, 720p","model":"bytedance/seedance-2.0-fast","tier":"720p","seconds":5},
-  {"label":"Nano Banana 2.1 image, 1K","model":"google/gemini-nano-banana-2.1","tier":"1K","seconds":null},
+  {"label":"10 s video, 720p, with sound","model":"bytedance/seedance-2.0","tier":"720p","seconds":10,"credits":152},
+  {"label":"5 s video, 720p, fast","model":"bytedance/seedance-2.0-fast","tier":"720p","seconds":5,"credits":46},
+  {"label":"Image, 1K","model":"google/gemini-nano-banana-2.1","tier":"1K","seconds":null,"credits":4},
 ];
 
 export const USAGE_PRICES: readonly GeneratedUsagePrice[] = [
-  {"kind":"image","unit":"image","usd":0.07392},
-  {"kind":"premium_video","unit":"generation","usd":0.378},
-  {"kind":"influencer_video_per_second","unit":"second of video","usd":0.05},
-  {"kind":"influencer_preview","unit":"preview","usd":0.3},
-  {"kind":"studio_render","unit":"render","usd":1.134},
-  {"kind":"tts_per_15s","unit":"15 seconds of speech","usd":0.038334},
-  {"kind":"clip_minute","unit":"minute of source video","usd":0.038334},
-  {"kind":"music","unit":"music track","usd":0.076667},
-  {"kind":"broll","unit":"cutaway","usd":0.1296},
+  {"kind":"image","unit":"image","usd":0.07392,"credits":8},
+  {"kind":"premium_video","unit":"generation","usd":0.378,"credits":38},
+  {"kind":"influencer_video_per_second","unit":"second of video","usd":0.05,"credits":5},
+  {"kind":"influencer_preview","unit":"preview","usd":0.3,"credits":30},
+  {"kind":"studio_render","unit":"render","usd":1.134,"credits":114},
+  {"kind":"tts_per_15s","unit":"15 seconds of speech","usd":0.038334,"credits":4},
+  {"kind":"clip_minute","unit":"minute of source video","usd":0.038334,"credits":4},
+  {"kind":"music","unit":"music track","usd":0.076667,"credits":8},
+  {"kind":"broll","unit":"cutaway","usd":0.1296,"credits":13},
 ];
 
 /** The relaxed queue's fair use: slots per seats, the daily ceiling per seat, the spacing past it. */

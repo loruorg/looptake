@@ -74,7 +74,7 @@ Start with a text format. On day 3, draft a Wall of text video. Plan speech at a
 
 That script fits on one note. A Wall of text video has no generated footage, so the writing is the only work, and Slideshow and Green screen meme work the same way. For timing and typography, read the guide to [text-based video formats for TikTok](/blog/text-based-video-format-for-tiktok).
 
-To skip writing every script by hand, [type your one-sentence idea](/ai-video-generator) into Looptake and it writes the hook, builds the scenes and adds voice, captions and music in 9:16. The [Looptake FAQ](/faq) says scheduling, posting, editing and analytics do not count against your usage. [Make your first video](/app/sign-up).
+To skip writing every script by hand, [type your one-sentence idea](/ai-video-generator) into Looptake and it writes the hook, builds the scenes and adds voice, captions and music in 9:16. The [Looptake FAQ](/faq) says scheduling, posting, editing and analytics use no credits. [Make your first video](/app/sign-up).
 
 4. Post the first video manually in the TikTok app on day 7. The video should appear on your profile grid.
 5. Post to your calendar and reply to comments on days 8 to 14. Set the pace with the [decision tree for how often to post on TikTok](/blog/how-often-to-post-on-tiktok), matched to what you can produce. Each post should go out on its planned day, and each comment should get an answer.

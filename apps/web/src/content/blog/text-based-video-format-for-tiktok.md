@@ -173,7 +173,7 @@ Text-based videos come from three production routes (by hand, Looptake's text-on
 
 Building by hand costs only your time. You set the type, the timing and the contrast yourself, which suits a single video you want full control over.
 
-Looptake's text-only formats make no model calls. [Looptake's FAQ](/faq) says your plan's usage covers model calls such as clips, images, voice, music and avatars.
+Looptake's text-only formats make no model calls. [Looptake's FAQ](/faq) says your plan's credits cover model calls such as clips, images, voice, music and avatars.
 
 The terms on Looptake's [pricing page](/pricing) says a failed job costs nothing. They add: Two formats have their own walkthroughs: the [TikTok slideshow guide](/blog/tiktok-slideshow) and the [green screen meme guide](/blog/how-to-make-green-screen-meme-videos).
 
@@ -199,9 +199,9 @@ A text video works as a test layer when you publish the hook or claim as words o
 
 ### What the test costs
 
-Text-only formats spend nothing on AI media. Writing and planning by a language model (scripts, hooks, captions and briefs) count against your plan's usage too.
+Text-only formats spend nothing on AI media. Writing and planning by a language model (scripts, hooks, captions and briefs) take credits too.
 
-Scheduling, posting, editing and analytics do not count against your usage, and a failed job costs nothing.
+Scheduling, posting, editing and analytics use no credits, and a failed job costs nothing.
 
 A test round is therefore a few scripts and some posting slots.
 
@@ -257,7 +257,7 @@ A typical script is a handful of frames, such as a claim, a setup and a payoff, 
 
 ### Do text-only videos cost anything in Looptake?
 
-They cost only the writing. In Looptake, Wall of text, Slideshow and Green screen meme use no AI media. If a language model writes the script or hook, that writing counts against your plan's usage. Scheduling, posting, editing and analytics do not count against your usage.
+They cost only the writing. In Looptake, Wall of text, Slideshow and Green screen meme use no AI media. If a language model writes the script or hook, that writing takes credits. Scheduling, posting, editing and analytics use no credits.
 
 ## Make your first text-based video this week
 

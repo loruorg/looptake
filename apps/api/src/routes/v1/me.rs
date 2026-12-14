@@ -111,7 +111,7 @@ mod tests {
         let data = response.data();
         assert!(data["team"].get("plan").is_none(), "plans are gone");
         assert_eq!(data["usage"]["plan"]["id"], serde_json::json!("ultra"));
-        assert_eq!(data["usage"]["percentUsed"], serde_json::json!(0.0));
+        assert_eq!(data["usage"]["balance"]["used"], serde_json::json!(0));
         assert_eq!(
             data["defaultWorkspace"]["name"],
             serde_json::json!("Northwind")

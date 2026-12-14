@@ -1,6 +1,6 @@
 ---
 title: "Multi-shot AI video: a scene with cuts"
-description: "How to make a multi-shot AI video: write the shot list, split the seconds and words, then run it as one Seedance 2.5 generation or one clip per shot and join them."
+description: "How to make a multi-shot AI video: write the shot list, split the seconds and words, then run it as one multi-shot generation or one clip per shot and join them."
 metaTitle: "Multi-Shot AI Video: A Scene With Cuts"
 published: 2026-10-12
 updated: 2026-10-31
@@ -49,16 +49,16 @@ Scenes with cuts of 15 to 30 seconds fit this method. For anything past 30 secon
 
 ### Documented limits by model
 
-Providers set shot counts, clip lengths, aspect ratios and reference inputs per version, so compare versions, not brands. [Looptake's Seedance 2.5 page](/models/bytedance/seedance-2.5) describes the model as "The most realistic motion, multi-shot scenes and dialogue", with clips of 4 to 30 seconds.
+Providers set shot counts, clip lengths, aspect ratios and reference inputs per version, so compare versions, not brands. The Lab tags the models that make several shots in one run, with clips of 4 to 30 seconds.
 
-Any other catalog video model can still make a scene, one run per shot. The [guide to matching AI video models to shots](/blog/which-ai-video-model-for-which-shot) covers that choice.
+Any other video model can still make a scene, one run per shot.
 
 | Model | Shots per generation | Seconds per clip | Aspect ratios | Reference inputs |
 |---|---|---|---|---|
-| Seedance 2.5 (ByteDance) | Several shots | 4 to 30 | 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 | Up to 4 |
-| Any other catalog video model | One shot per run | Listed on its model page | Listed on its model page | Up to 4 |
+| A multi-shot model | Several shots | 4 to 30 | 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 | Up to 4 |
+| Any other video model | One shot per run | Listed in the model picker | Listed in the model picker | Up to 4 |
 
-For a 30 second ad on Seedance 2.5, you can request the whole sequence in one run. On a model with a shorter clip limit, you generate each shot separately and combine them with Join clips, which takes up to ten clips and a music track.
+For a 30 second ad on a multi-shot model, you can request the whole sequence in one run. On a model with a shorter clip limit, you generate each shot separately and combine them with Join clips, which takes up to ten clips and a music track.
 
 ### What it costs
 
@@ -137,7 +137,7 @@ You check a multi-shot AI video by playing the file the way viewers will see it 
 4. Watch shot 1 alone. A pass is a hook you can see or hear before the first cut.
 5. Pause on frames with text. Captions should sit clear of the username, the description and the side buttons on TikTok, Reels and Shorts. Then run your caption text through the [caption length checker](/caption-length-checker), which is among [Looptake's free tools](/resources).
 6. Count the voiceover words. A pass is a count at or under about 37 words for 15 seconds or about 75 for 30 seconds, with each line ending on its own shot.
-7. Compare your usage bar with the price shown before the run. On [Looptake's pricing](/pricing), the bill is never more than the hold, so the drop should match or come in lower.
+7. Compare your credits with the credits shown before the run. On [Looptake](/pricing), a job never takes more than it showed, so the drop should match or come in lower.
 
 ## Frequently asked questions
 
@@ -155,7 +155,7 @@ Each generation draws the face again. Reuse one written description in every sho
 
 ### Can I mix models in one scene?
 
-You can mix models when you make one run per shot. Keep one color look and one light description in every prompt so the cuts match. The [table of which AI video model suits which shot](/blog/which-ai-video-model-for-which-shot) helps you choose.
+You can mix models when you make one run per shot. Keep one color look and one light description in every prompt so the cuts match.
 
 ### What does a failed or regenerated shot cost?
 
@@ -165,7 +165,7 @@ According to [Looptake's FAQ](/faq), a failed job costs nothing. A regenerated s
 
 Today, write a shot list of five shots for a 15 second vertical video. Give each shot an action, framing, camera move, lighting and seconds, then write a script of about 37 words, about 7 per shot.
 
-This week, make that video twice from the same shot list: once as a single Seedance 2.5 generation and once as one run per shot. Compare both in Lab on your phone, checking the cuts, any drift in the face or outfit, and the cost on each receipt.
+This week, make that video twice from the same shot list: once as a single multi-shot generation and once as one run per shot. Compare both in Lab on your phone, checking the cuts, any drift in the face or outfit, and the cost on each receipt.
 
 This month, run the playback check and the receipt check before every post, and note which approach fit each video.
 

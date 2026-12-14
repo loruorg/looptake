@@ -72,9 +72,9 @@ You make an AI ASMR video in seven steps, from choosing one format to scheduling
 
  > Extreme macro ASMR video, vertical, dark slate counter, soft top light. From the very first frame golden honey pours slowly from a steel spoon into a round silicone mold. It folds over itself and settles into a glossy dome. Sound: a thick honey pour, a soft bubble pop, a low spoon clink. No text.
 
-4. Open Lab and run the cut prompt against up to six models. Pick models that make sound in the same run as the picture, so the crunch arrives with the cut: [Seedance 2.5](/models/bytedance/seedance-2.5), [Kling 3.0 Pro](/models/kwaivgi/kling-v3.0-pro), [Seedance 2.0](/models/bytedance/seedance-2.0) and [Wan 3.0](/models/alibaba/wan-3.0) all do. The [models page](/models) tags every model with sound as Audio. Draft at the cheapest tier, then rerun only the keeper at full quality. You should see four clips side by side. Keep the one where the crunch lands on the cut.
+4. Open Lab and run the cut prompt against up to six models. Pick models that make sound in the same run as the picture, so the crunch arrives with the cut. The Lab tags every model with sound as Audio. Draft at the cheapest tier, then rerun only the keeper at full quality. You should see four clips side by side. Keep the one where the crunch lands on the cut.
 
-5. Open Sound to extract an MP3 or mute a clip, Speech to add a voice, and Music (Lyria 3) to add a track. Use them only when the generated audio needs fixing or replacing. You should hear one sound per movement.
+5. Open Sound to extract an MP3 or mute a clip, Speech to add a voice, and Music to add a track. Use them only when the generated audio needs fixing or replacing. You should hear one sound per movement.
 
 6. Open Join clips and add up to ten clips of 5 to 6 seconds. Five clips at 6 seconds make 30 seconds; three at 5 seconds make 15. Use Reframe to set 9:16, then add word-timed captions with Caption. For a look that suits quiet, sound-led clips, compare these [caption styles for short videos](/blog/caption-styles-for-short-videos). You should see a vertical video of 15 to 30 seconds.
 
@@ -118,7 +118,7 @@ You check an AI ASMR video by running seven checks on the finished file before y
 
 ### How do you make AI ASMR videos?
 
-Write a five-part prompt and generate clips with a model that makes audio, such as Veo 3.1. Join them into a vertical video of 15 to 30 seconds, then add captions and the AI label where the app requires it before you post.
+Write a five-part prompt and generate clips with a model that makes audio. Join them into a vertical video of 15 to 30 seconds, then add captions and the AI label where the app requires it before you post.
 
 ### Does an AI ASMR video trigger tingles for everyone?
 
@@ -126,7 +126,7 @@ No. ASMR is a response only some people feel, so a clip can sound right and stil
 
 ### Which AI video models make sound for ASMR clips?
 
-In Looptake's catalog, Seedance 2.5, Kling 3.0 Pro, Seedance 2.0, Wan 3.0 and the Veo 3.1 models make clips with their own sound. Run one ASMR prompt through them in Lab, listen to each with headphones at low volume, and keep the clip whose sound matches the action.
+In Looptake, many video models make clips with their own sound. Run one ASMR prompt through four of them in Lab, listen to each with headphones at low volume, and keep the clip whose sound matches the action.
 
 ### Do I need to label AI ASMR videos on TikTok, Instagram and YouTube?
 

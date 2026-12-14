@@ -5,7 +5,7 @@ metaTitle: "AI Video Draft, Then Finish: How to Cut Render Spend"
 published: 2026-10-15
 updated: 2026-10-31
 keywords: [ai video draft, ai video cost, cheap ai video, upscale ai video, ai video budget]
-related: [which-ai-video-model-for-which-shot, ai-video-cost-per-second, ai-video-seed]
+related: [how-to-write-an-ai-video-prompt, make-a-longer-ai-video, ai-video-seed]
 image: https://cdn.looptake.com/media/blog/draft-then-finish-ai-video/cover.webp
 imageAlt: "Two people review footage on desk monitors while a third holds a tablet beside cameras on tripods."
 draft: false
@@ -32,11 +32,11 @@ Before you draft, have three things ready: a one-sentence prompt, the draft tier
 
 [Looptake's home page](/) puts the method in one line: "Draft at a model's cheapest tier, then finish the take you pick at the final tier with the same seed." A finish runs the chosen take again with the same prompt, seed and references, or sends it to an upscale model.
 
-Open the model's page on [looptake.com/models](/models) and find its tiers:
+Open the model picker in the Lab and find the model's tiers:
 
-- 480p: Wan 3.0, Wan 3.0 Prime, Seedance 2.0, 2.5, 2.0 Fast, 2.0 Mini and 1.5 Pro, the Grok Imagine Video models, Hailuo 3 Max and HeyGen Video.
-- 720p: Veo 3.1, Veo 3.1 Fast, Veo 3.1 Lite, FLUX 3 Video, Wan 2.6, Wan 2.7 and HappyHorse 1.0 and 1.1.
-- One tier only, so no cheaper draft: Kling 3.0 Standard, Kling 3.0 Pro and Kling O1 (720p), Gen-4.5 (720p), Hailuo 3 (2K) and Hailuo 2.3 (1080p).
+- Most video models draft at 480p.
+- Some draft at 720p.
+- A few have one tier only, so there is no cheaper draft.
 
 Check whether the model takes a seed. According to Looptake's [AI video seed guide](/blog/ai-video-seed), 16 of the 26 catalog video models do, so the finish starts from the same noise. On the other 10, the finish is a new take of the same prompt.
 
@@ -44,7 +44,7 @@ Set your take count before you render. If you plan four drafts and one finish, y
 
 Billing follows the provider. [Looptake's pricing page](/pricing) says that a failed job costs nothing. Read each model's rate on its own page.
 
-[Looptake's FAQ](/faq) says your plan's usage covers model calls and for language-model writing, so scripts, hooks and captions count against your plan's usage. Scheduling, posting, editing and analytics do not count against your usage.
+[Looptake's FAQ](/faq) says your plan's credits cover model calls and for language-model writing, so scripts, hooks and captions take credits. Scheduling, posting, editing and analytics use no credits.
 
 Test the claim in a text-only format first: Wall of text, Slideshow or Green screen meme. These use no AI media, so they cost only the writing. Post the text version or show it to a few people, and render only a script that holds attention, in the [AI video generator](/ai-video-generator).
 
@@ -55,14 +55,14 @@ To see a short draft before any AI media spend, use the [free AI UGC generator](
 You go from one sentence to an approved AI video draft in seven steps in the Looptake Lab, and you pay the final price once, for the take you keep.
 
 1. Write the prompt and switch on Draft. A weak prompt reads "A video about my candle shop." A strong one reads "15 second 9:16 clip: a hand lights a soy candle on a kitchen shelf, slow push-in, morning window light, one spoken line about the cedar smell." You should see a lower quote for each model.
-2. Pick one model and run several takes, or pick several models and compare them side by side. The Lab runs one prompt on [up to 6 models](/) side by side. The guide to [which AI video model fits which shot](/blog/which-ai-video-model-for-which-shot) helps you pick.
+2. Pick one model and run several takes, or pick several models and compare them side by side. The Lab runs one prompt on [up to 6 models](/) side by side.
 3. Read each quote before you press Run. Each model shows its own price, so you see what a draft costs first.
 4. Judge each draft on three things: the idea (the first second hooks), the motion (the hand moves the way you wrote it) and the framing (the candle stays inside 9:16). Reject a draft that fails any one.
 5. Pick the take you want and press Finish.
 6. Wait for the finish to run at the final tier with the same seed. You pay the final price once, and the rejected takes cost only the draft price.
 7. Check the finish before you post. The same seed usually keeps composition, motion and timing. Detail changes, because a higher resolution gives the model more pixels to fill, so text on a sign, a hand or a background face can come out different. Zoom into those three spots first.
 
-If the finish changes something you liked, finish with an upscale instead. [FLUX Video Upscale](/models/black-forest-labs/flux-video-upscale) finishes a draft at 1.5x to 3x resolution and keeps the exact take. Its page lists two tiers, precise and creative.
+If the finish changes something you liked, finish with an upscale instead. The upscale model finishes a draft at 1.5x to 3x resolution and keeps the exact take. It has two tiers, precise and creative.
 
 A one-tier model has no draft. Test the idea on a cheaper model first, which gives you a new take rather than a finish. Then run the idea on the model you want, or upscale the cheap take.
 

@@ -121,13 +121,13 @@ export const ADMIN_ENDPOINTS = [
     path: '/teams/{id}/plan',
     summary: 'Give a team a plan by hand, or take it away.',
     description:
-      'For Enterprise and support. Sets a plan until a date, with Enterprise\'s budget and parallel jobs; `free` removes the grant. Refused while the team pays through Stripe.',
+      'For Enterprise and support. Sets a plan until a date, with Enterprise\'s credits and parallel jobs; `free` removes the grant. Refused while the team pays through Stripe.',
     pathParams: [id('team')],
     body: [
       { name: 'plan', type: 'string', required: true, description: 'starter, plus, ultra, team, scale, enterprise or free.' },
       { name: 'seats', type: 'integer', required: false, description: 'Seats. Default: the plan\'s minimum.' },
       { name: 'until', type: 'string', required: false, description: 'When the grant ends, RFC 3339. Required for every plan but free.' },
-      { name: 'budgetUsd', type: 'number', required: false, description: 'The period\'s budget in USD of provider cost. Required for enterprise.' },
+      { name: 'credits', type: 'integer', required: false, description: 'Credits a period. Required for enterprise.' },
       { name: 'parallelJobs', type: 'integer', required: false, description: 'Jobs at once. Required for enterprise.' },
       reason(true),
     ],

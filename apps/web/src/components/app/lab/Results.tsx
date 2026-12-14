@@ -9,7 +9,7 @@
  */
 import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, Ref } from 'react';
-import { formatUsd } from '../../../lib/catalog';
+import { formatCost } from '../../../lib/cost';
 import type { RunKind, RunSettings } from '../../../lib/director';
 import { CLIP_TOOL_MODEL } from '../../../lib/director';
 import type { LabItem, LabOutput, LabRun, RunRequest } from '../../../lib/lab';
@@ -294,12 +294,12 @@ function Cell({
             <span>Unlimited</span>
           ) : item.providerUsd !== null ? (
             <span>
-              <span className="lt-faint">Provider cost</span> <span className="lt-num">{formatUsd(item.providerUsd)}</span>
+              <span className="lt-faint">Cost</span> <span className="lt-num">{formatCost(item.providerUsd)}</span>
             </span>
           ) : (
             quote !== null && (
               <span>
-                <span className="lt-faint">Quote</span> <span className="lt-num">{formatUsd(quote)}</span>
+                <span className="lt-faint">Quote</span> <span className="lt-num">{formatCost(quote)}</span>
               </span>
             )
           )}
@@ -336,7 +336,7 @@ function Cell({
                   if (!finishBusy) actions.onFinish(run, item);
                 }}
               >
-                {price.upscale ? 'Upscale' : 'Finish'} · {formatUsd(price.usd)}
+                {price.upscale ? 'Upscale' : 'Finish'} · {formatCost(price.usd)}
               </button>
             )}
             {final && (
@@ -443,8 +443,8 @@ function Viewer({
             )}
             {item.providerUsd !== null && (
               <div>
-                <dt>Provider cost</dt>
-                <dd className="lt-num">{item.lane === 'relaxed' ? 'Unlimited' : formatUsd(item.providerUsd)}</dd>
+                <dt>Cost</dt>
+                <dd className="lt-num">{item.lane === 'relaxed' ? 'Unlimited' : formatCost(item.providerUsd)}</dd>
               </div>
             )}
             {output.seconds !== null && (
@@ -641,7 +641,7 @@ export function History({ state, session, page, onPage, onOpen, onReload, curren
                     {run.draft && <span>Draft</span>}
                     {cost > 0 && (
                       <span>
-                        <span className="lt-num">{formatUsd(cost)}</span>
+                        <span className="lt-num">{formatCost(cost)}</span>
                       </span>
                     )}
                     {run.createdAt && <span>{dateTimeLabel(run.createdAt)}</span>}

@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { SESSION_API, apiErrorMessage, apiRequest, field } from '../../lib/api';
 import { dollars, formatUsd } from '../../lib/catalog';
-import { parseUsage, resetDay } from '../../lib/usage';
+import { credits, isUsedUp, parseUsage, resetDay, usedShare } from '../../lib/usage';
 import type { Usage } from '../../lib/usage';
 import { receiptLink } from '../../lib/teamBilling';
 import SpendCaps from './SpendCaps';
@@ -146,7 +146,8 @@ function PlanCard({ data, onError }: { readonly data: Overview; readonly onError
   const { usage } = data;
   const plan = usage.plan;
   const [busy, setBusy] = useState(false);
-  const share = Math.min(1, Math.max(0, (usage.percentUsed ?? 0) / 100));
+  const share = usedShare(usage.balance);
+  const balance = usage.balance;
   async function portal() {
     setBusy(true);
     try {
@@ -174,9 +175,9 @@ function PlanCard({ data, onError }: { readonly data: Overview; readonly onError
       <div className="lt-billing-side">
         <div className="lt-meter">
           <div className="lt-billing-meter-head">
-            <p className="lt-stat-label">This month</p>
+            <p className="lt-stat-label">Credits this month</p>
             <p className="lt-num">
-              {Math.round(usage.percentUsed ?? 0)}% used, resets {resetDay(usage)}
+              {balance ? `${credits(balance.used)} of ${credits(balance.total)} used` : 'Unknown'}, resets {resetDay(usage)}
             </p>
           </div>
           <div className="lt-meter-track lt-billing-meter" aria-hidden="true">
@@ -188,9 +189,9 @@ function PlanCard({ data, onError }: { readonly data: Overview; readonly onError
             The last payment failed. Update the card by {dateLabel(plan.graceEndsAt)}, or the team moves to Free.
           </p>
         )}
-        {(usage.percentUsed ?? 0) >= 100 && (
+        {isUsedUp(usage) && (
           <p className="lt-callout lt-callout-warn">
-            This month is used up. Run on an unlimited model, use your own provider keys, upgrade, or wait for {resetDay(usage)}.
+            This month&rsquo;s credits are used up. Run on an unlimited model, use your own provider keys, upgrade, or wait for {resetDay(usage)}.
           </p>
         )}
         {data.configured && data.hasCustomer && plan?.managedByStripe && (

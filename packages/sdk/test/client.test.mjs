@@ -99,7 +99,7 @@ test('a paginated endpoint returns data and pagination', async () => {
 });
 
 test('models.quote sends its body and returns data', async () => {
-  const quote = { model: 'bytedance/seedance-2.5', tier: '480p', priceIsEstimate: false, usage: { lane: 'metered', percentOfBudget: 0.8, moreLikeThis: 121, costUsd: null } };
+  const quote = { model: 'vendor/video-model', tier: '480p', priceIsEstimate: false, usage: { lane: 'metered', credits: 42, moreLikeThis: 121, costUsd: null } };
   const s = stub([200, ok(quote)]);
   assert.deepEqual(await client(s.fetch).models.quote({ model: quote.model, seconds: 4 }), quote);
   assert.deepEqual(s.calls[0].body, { model: quote.model, seconds: 4 });

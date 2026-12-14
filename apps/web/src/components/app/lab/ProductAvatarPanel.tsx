@@ -5,7 +5,8 @@
  * first, or to a recording. Run runs the open step; both prices show here before either runs.
  */
 import { useId } from 'react';
-import { formatUsd, rate } from '../../../lib/catalog';
+import { rate } from '../../../lib/catalog';
+import { formatCost } from '../../../lib/cost';
 import type { RunEstimate } from '../../../lib/director';
 import { eligible } from '../../../lib/director';
 import type { LabRun, Reference } from '../../../lib/lab';
@@ -30,7 +31,7 @@ import { MODELS_BY_ID, clock, safeHref } from './shared';
 /** `$0.04`, or `~$0.35` when the receipt decides. */
 function price(...estimates: readonly RunEstimate[]): string {
   const usd = estimates.reduce((sum, entry) => sum + entry.usd, 0);
-  return `${estimates.some((entry) => entry.estimate) ? '~' : ''}${formatUsd(usd)}`;
+  return `${estimates.some((entry) => entry.estimate) ? '~' : ''}${formatCost(usd)}`;
 }
 
 const STEPS: readonly { readonly id: ProductStep; readonly n: number; readonly label: string; readonly summary: string }[] = [
@@ -110,7 +111,7 @@ export default function ProductAvatarPanel({ state, onState, runs, now, referenc
   const talk = talkEstimate(fields);
   const settings = photoSettings(fields);
   const lipModel = MODELS_BY_ID.get(fields.lipModel) ?? null;
-  const lipRate = lipModel ? formatUsd(rate(lipModel, Object.keys(lipModel.price.rates)[0] ?? '*')) : null;
+  const lipRate = lipModel ? formatCost(rate(lipModel, Object.keys(lipModel.price.rates)[0] ?? '*')) : null;
   const spoken = audioLength(fields.audio);
   // Until the audio has a length, step 2 shows its rate a second, not a guess.
   const talkPrice = spoken === null ? (lipRate === null ? '' : `${lipRate}/s`) : price(talk);

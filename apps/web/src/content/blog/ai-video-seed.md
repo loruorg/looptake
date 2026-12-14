@@ -137,20 +137,15 @@ Write the winning prompt and its seed in your log, then add the finish settings 
 
 ## Which AI video models take a seed
 
-The [Looptake model catalog](/models) has 26 video models. 16 of them take a seed and 10 do not.
+Looptake has 26 video models. 16 of them take a seed and 10 do not, and the model picker shows a Seed field only where it works.
 
 | Criterion | Takes a seed | No seed |
 | --- | --- | --- |
-| Models | Seedance (5 versions), Veo 3.1 (3), Wan (4), HappyHorse (2), HeyGen Video, Gen-4.5 | FLUX 3 Video, Kling 3.0 (2), Kling O1, Hailuo (3), Grok Imagine Video (3) |
 | Rerun with the same prompt | Can repeat the random start | New take every run |
 | Test one changed word | Yes, keep the seed | No, compare whole takes |
 | Hold the look across clips | Seed, plus first frame | First frame, reference images or a sheet |
 
-Seed models in the catalog: Seedance 1.5 Pro, 2.0, 2.0 Fast, 2.0 Mini and 2.5; Veo 3.1, Veo 3.1 Fast and Veo 3.1 Lite; Wan 2.6, 2.7, 3.0 and 3.0 Prime; HappyHorse 1.0 and 1.1; HeyGen Video; Gen-4.5.
-
-Seedance is ByteDance's model family, so the word "seed" means two things in the catalog: the family name and the setting. Every Seedance version in the catalog has the setting.
-
-FLUX 3 Video, Kling 3.0 Standard, Kling 3.0 Pro, Kling O1, Hailuo 3, Hailuo 3 Max, Hailuo 2.3, Grok Imagine Video, Grok Imagine Video 1.5 and Grok Imagine Video 1.5 Lite have no seed field, so every run is a new take. Changing one word also changes framing and motion, so you can't tell which change did what.
+Models with no seed field make a new take on every run. Changing one word also changes framing and motion, so you can't tell which change did what.
 
 You can still work in a controlled way on a model with no seed. Generate several takes of the same prompt, pick the one you like, and keep that file, because it is the only copy of that random start.
 
@@ -227,13 +222,13 @@ Keep the seed when you change one detail, such as a prompt word or a setting, so
 
 No. The same seed gives a close clip. A changed prompt, model, size or length moves the result, and model updates or different hardware can shift a rerun even when your settings stay the same.
 
-### Is an AI video seed the same thing as Seedance?
+### Is a seed the same as a style or a model?
 
-No, the word has two meanings. A seed is the number that sets a generation's random start. Seedance is the name of a family of video models from ByteDance, and a Seedance clip can use a seed like any model that accepts one.
+No. A seed is only the number that sets a generation's random start. The prompt, the model and the references decide the style.
 
 ### Which AI video models take a seed?
 
-16 of the 26 video models in the Looptake catalog take one, every Seedance version among them. Kling, Hailuo, FLUX 3 Video and Grok Imagine Video take none. Support can differ between versions of one family, so check a model's settings before you plan a one-change-at-a-time comparison.
+16 of the 26 video models in Looptake take one. The other 10 take none. Support can differ between versions of one family, so check a model's settings before you plan a one-change-at-a-time comparison.
 
 ### Where do I find the seed of a clip?
 

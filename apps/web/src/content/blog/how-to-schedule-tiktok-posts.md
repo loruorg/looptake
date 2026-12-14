@@ -117,7 +117,7 @@ A label doesn't cover a false claim. If a generated presenter says "I've used th
 
 Test a claim before you render AI media by putting it in a text-only format first, such as Wall of text, Slideshow or Green screen meme. The guide to [text-based video formats for TikTok](/blog/text-based-video-format-for-tiktok) covers how to pick one.
 
-In Looptake, text-only formats use no AI media, so you pay only for the writing. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics do not count against your usage.
+In Looptake, text-only formats use no AI media, so you pay only for the writing. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics use no credits.
 
 ## How to check that your scheduled TikTok post worked
 
@@ -152,9 +152,9 @@ The toggle is missing when you're not on the TikTok Studio upload page in a web 
 
 Instagram Reels and YouTube Shorts each publish their own window on a help page: Meta's Business Help Center covers Reels, and YouTube Help covers Shorts. For TikTok, the TikTok Studio time picker shows the window. Plan your refill dates from those pages.
 
-### Does scheduling count against usage in Looptake?
+### Does scheduling use credits in Looptake?
 
-No. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics do not count against your usage. Scripts and AI media do count against your plan's usage.
+No. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics use no credits. Scripts and AI media do take credits.
 
 [Looptake's pricing page](/pricing) states that a failed job costs nothing.
 

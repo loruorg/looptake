@@ -6,7 +6,7 @@ import { useId, useState } from 'react';
 import type { FormEvent } from 'react';
 import { SHEET_TEMPLATES } from '../../../data/director';
 import { castLabel, estimateRun } from '../../../lib/director';
-import { formatUsd } from '../../../lib/catalog';
+import { formatCost } from '../../../lib/cost';
 import type { NewReference, Reference, ReferenceKind, SheetRequest } from '../../../lib/lab';
 import Dropzone from '../Dropzone';
 import { Empty, Loading } from '../ScreenState.tsx';
@@ -540,7 +540,7 @@ export default function Cast(props: Props) {
           )}
           <div className="lt-cluster">
             <button type="submit" className="lt-btn lt-btn-quiet lt-btn-sm" aria-busy={props.sheeting}>
-              {props.sheeting ? 'Starting' : sheetPrice ? `Make the sheet · ${formatUsd(sheetPrice.usd)}` : 'Make the sheet'}
+              {props.sheeting ? 'Starting' : sheetPrice ? `Make the sheet · ${formatCost(sheetPrice.usd)}` : 'Make the sheet'}
             </button>
             <span className="lt-label lt-faint">The element is in Cast now. Its sheet shows up in Compare: keep the take you like.</span>
           </div>

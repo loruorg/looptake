@@ -161,7 +161,7 @@ Photo mode and your own editor produce the same thing: a post that viewers swipe
 
 The video route changes the writing. Slide timing is fixed when the video renders, so apply the word budget to every slide before you export.
 
-Looptake's Slideshow format renders text slides as a 9:16 video with captions and music. It uses no AI media, so you pay only for the writing. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics do not count against your usage.
+Looptake's Slideshow format renders text slides as a 9:16 video with captions and music. It uses no AI media, so you pay only for the writing. On [Looptake's plans](/pricing), editing, scheduling, posting and analytics use no credits.
 
 A rendered video loses the swipe interaction of photo mode. Viewers can't flip back to a slide, and a slide that runs too short is gone. Check your text against the 9:16 frame and the on-screen buttons with the margins from your template.
 

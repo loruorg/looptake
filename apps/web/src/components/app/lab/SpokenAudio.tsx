@@ -4,7 +4,8 @@
  */
 import type { SpeechTake, SpokenAudio as Audio, AudioSource } from '../../../lib/lips';
 import { MAX_LIPS_SECONDS, MAX_SCRIPT_CHARS, VOICE_MODELS, pickTake, spokenSeconds } from '../../../lib/lips';
-import { formatUsd, rate } from '../../../lib/catalog';
+import { rate } from '../../../lib/catalog';
+import { formatCost } from '../../../lib/cost';
 import { voiceFor } from '../../../lib/director';
 import { SecondsField, UrlField } from './EditPanel';
 import { MODELS_BY_ID, displayable } from './shared';
@@ -145,7 +146,7 @@ export default function SpokenAudio({ id, legend, audio, onAudio, takes, workspa
               >
                 {VOICE_MODELS.map((entry) => (
                   <option key={entry.id} value={entry.id}>
-                    {entry.name} · {formatUsd(rate(entry, '*'))} / 1K chars
+                    {entry.name} · {formatCost(rate(entry, '*'))} / 1K chars
                   </option>
                 ))}
               </select>

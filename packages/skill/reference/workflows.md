@@ -19,7 +19,7 @@ curl "$BASE/me" -H "Authorization: Bearer $LOOPTAKE_API_KEY"
   "success": true,
   "data": {
     "team": { "id": "e7293116-fd57-4456-8da0-032f4976145f", "name": "Northwind Labs" },
-    "usage": { "billing": "plans", "plan": { "id": "plus", "name": "Plus", "status": "active" }, "period": { "start": "2026-08-01T00:00:00Z", "end": "2026-09-01T00:00:00Z" }, "percentUsed": 37.5, "parallelJobs": 4 },
+    "usage": { "billing": "plans", "plan": { "id": "plus", "name": "Plus", "status": "active" }, "period": { "start": "2026-08-01T00:00:00Z", "end": "2026-09-01T00:00:00Z" }, "balance": { "used": 825, "total": 2200, "left": 1375 }, "parallelJobs": 4 },
     "defaultWorkspace": { "id": "91e14cbf-2c80-4b3b-a6bf-776bbde6b54c", "name": "Northwind", "websiteUrl": "https://northwind.example" },
     "key": { "id": "d81ed241-9404-4a1a-8864-242ecc540416", "name": "CI publisher", "scopes": ["generations:read", "generations:write", "posts:read", "posts:write"] }
   }
@@ -31,8 +31,9 @@ Three things to take from it, every time:
 1. **`key.scopes`** — plan only what these allow. The key above cannot create an influencer
    (`influencers:write` is absent), so workflow 3 is impossible with it and saying so now costs
    nothing.
-2. **`usage.percentUsed`** — how much of the month is gone. `GET /usage` adds about how many more
-   of a few common jobs fit. Turbo video and the plan's unlimited models never count.
+2. **`usage.balance`** — the month's credits: used, total and left. `GET /usage` adds the credits
+   of a few common jobs and about how many more fit. Turbo video and the plan's unlimited models
+   take no credits.
 3. **`defaultWorkspace.id`** — the brand you are writing for. Pass `workspaceId` explicitly as soon
    as a team has more than one (`GET /workspaces`).
 

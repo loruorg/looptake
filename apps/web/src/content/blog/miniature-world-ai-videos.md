@@ -45,8 +45,8 @@ A miniature prompt asks the model for these cues directly: shallow focus, a high
 You need a one-sentence idea, a video model, an optional image model for a start frame, a Looptake account (the Free plan works) and time for four passes.
 
 1. Write an idea in one sentence: the subject and its tiny task, such as "workers frost a cake."
-2. Pick a video model. The catalog has Veo 3.1, Veo 3.1 Fast, Veo 3.1 Lite, Seedance 2.0, Seedance 2.0 Mini, Kling 3.0 Pro, Hailuo 3 and Wan 3.0.
-3. Optionally, pick an image model for a start frame, such as Nano Banana 2, GPT Image 2 or FLUX.2 Pro.
+2. Pick two or three video models in the Lab.
+3. Optionally, pick an image model for a start frame.
 4. Open a Looptake account. The Free plan is enough to test.
 5. Set aside time for four passes: write the prompt, compare models in Lab, render the pick, then finish with sound and captions.
 
@@ -70,7 +70,7 @@ You make a miniature AI video by writing one scene idea, testing it across model
  - City: Miniature tilt-shift macro video, vertical. A toy-sized city on a kitchen table beside a thumb, four tiny pedestrians cross a street made of tape, high angle, warm saturated light, shallow depth of field, slow orbit, a tiny tram glides past, 12 seconds, 9:16.
  - Nature: Miniature tilt-shift macro video, vertical. Four thumb-sized hikers in red jackets cross a mossy log beside a pinecone, high angle, soft morning light, shallow depth of field, slow tracking shot, one hiker steps over a fern, 10 seconds, 9:16.
 
-4. Edit a working prompt phrase by phrase instead of copying it whole. Take this Seedance 2.0 Mini prompt: "Miniature tilt-shift macro video, vertical. From the very first frame a tiny toy-sized red fire truck with flashing lights races across a kitchen table toward a big birthday cake with lit candles." Thumb-sized firefighters then put out the candles, and one relights.
+4. Edit a working prompt phrase by phrase instead of copying it whole. Take this prompt: "Miniature tilt-shift macro video, vertical. From the very first frame a tiny toy-sized red fire truck with flashing lights races across a kitchen table toward a big birthday cake with lit candles." Thumb-sized firefighters then put out the candles, and one relights.
  - "Miniature tilt-shift macro video" blurs the top and bottom of the frame like a lens close to a small object.
  - "From the very first frame" puts the scale cue in the first second.
  - "Toy-sized" and "birthday cake" give the size word and the known object.
@@ -86,7 +86,7 @@ You make a miniature AI video by writing one scene idea, testing it across model
 
 8. Add word-timed captions with the Caption tool, then use Reframe to export 9:16 for TikTok, Reels and Shorts. To pick a look, see these [caption styles for short videos](/blog/caption-styles-for-short-videos). Turn on each platform's AI-content label when you upload.
 
-9. Keep the same set and change the tiny task: firefighters this week, a rescue team on a glass next week. Schedule each clip in Calendar, or set recurring posting in Automations; the guide to [auto-posting to TikTok](/auto-post-to-tiktok) covers scheduling. According to [Looptake's FAQ](/faq), scheduling, posting and editing do not count against your plan's usage.
+9. Keep the same set and change the tiny task: firefighters this week, a rescue team on a glass next week. Schedule each clip in Calendar, or set recurring posting in Automations; the guide to [auto-posting to TikTok](/auto-post-to-tiktok) covers scheduling. According to [Looptake's FAQ](/faq), scheduling, posting and editing use no credits.
 
 Compare your prompt across models and render the best one: [Make your first video](/app/sign-up) with Lab and the Video tool.
 
@@ -158,7 +158,7 @@ A diorama is a whole tiny scene, such as thumb-sized workers frosting a cake, an
 
 ### Which model should I start with?
 
-Start with whichever model holds the scale best for your scene after one prompt runs through several in Lab. Candidates in the catalog include Veo 3.1, Seedance 2.0, Kling 3.0 Pro, Hailuo 3 and Wan 3.0. Judge each clip on its scale cue and its motion.
+Start with whichever model holds the scale best for your scene after one prompt runs through several in Lab. Judge each clip on its scale cue and its motion.
 
 ### How is usage counted?
 
@@ -168,7 +168,7 @@ Looptake's [pricing page](/pricing) says a failed job costs nothing. Per [Loopta
 
 Make your first miniature AI video today by writing one scene prompt and running it in Lab.
 
-Give the prompt a scale cue, such as a fork beside thumb-sized bakers, plus a high angle, shallow depth of field and one motion. Run it on Veo 3.1, Seedance 2.0 and Kling 3.0, and keep the model where the scale cue shows in the first second.
+Give the prompt a scale cue, such as a fork beside thumb-sized bakers, plus a high angle, shallow depth of field and one motion. Run it on three video models, and keep the model where the scale cue shows in the first second.
 
 This week, render the winner at 9:16 and 10 to 15 seconds. Add sound and captions, apply the platform's AI label, and post one clip.
 

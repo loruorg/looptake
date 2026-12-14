@@ -26,7 +26,7 @@ const { page, path, crumbs, schema = [] } = Astro.props;
 const cta = page.cta ?? { href: START_HREF, label: 'Start free' };
 /** One wide clip is the page's poster: it plays full width under the headline. */
 const wide = page.hero.length === 1 && page.hero[0].aspect === '16:9';
-const secondary = page.secondary ?? { href: '/open-source', label: 'Self-host free' };
+const secondary = page.secondary ?? { href: '/pricing', label: 'See pricing' };
 const howTo = page.steps.length
   ? [howToSchema(page.howToTitle ?? page.title, page.lede, page.steps.map((s) => ({ name: s.title, text: s.body || s.title })))]
   : [];

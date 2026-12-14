@@ -37,11 +37,11 @@ An AI real estate video needs four things before you start: one good photo per r
 - Set aside 30 to 60 minutes for your first clip.
 
 Cost builds up per job, so you can estimate a video before you make it. [Looptake's pricing page](/pricing) states that a failed job costs nothing.
-Every model call counts against your plan's usage, including room clips, voice and music. Language-model writing of scripts and captions counts against your plan's usage too. [Looptake's FAQ](/faq) lists what does not count against your plan's usage: editing, scheduling and posting use none. A failed job costs nothing.
+Every model call takes credits, including room clips, voice and music. Language-model writing of scripts and captions takes credits too. [Looptake's FAQ](/faq) lists what uses no credits: editing, scheduling and posting use none. A failed job costs nothing.
 
 If a model charges extra for sound, a silent clip costs less. Make each room clip silent and put one music track under the whole video.
 
-For room clips, the [model catalog](/models) lists image-to-video models such as Veo 3.1 Lite, Kling 3.0 Standard and Wan 3.0.
+For room clips, use the image-to-video models in the Lab.
 
 You can hear a draft script before you spend anything. The [free AI UGC render](/free-ai-ugc-generator) allows 1 render a day per account, up to 15 seconds, about 37 words.
 
@@ -137,7 +137,7 @@ Run these six steps on every short.
 Pick the cheapest fix first and recheck the clip with steps 1 and 2.
 
 - Regenerate with a gentler move and a prompt that says to keep the room unchanged, for example "slow push-in, the room stays exactly as in the photo, no new objects." [Camera moves for AI video](/blog/camera-moves-for-ai-video) lists wording that keeps motion slow.
-- Switch model. Veo 3.1, Kling 3.0, Seedance 2.0 and Wan 3.0 each handle rooms differently.
+- Switch model. Each video model handles rooms differently.
 - Shorten the clip. Trim it to the seconds that keep the room as it is.
 - Use the still photo with a simple pan. A weak source image also causes warping, so swap in a sharper original before you retry.
 - Drop the shot. A listing short with four accurate rooms beats one with five and a wrong window.
@@ -158,7 +158,7 @@ Use the label each platform offers: [TikTok's AI-generated content label](https:
 
 [Looptake's pricing](/pricing) says a failed job costs nothing.
 
-Scripts and captions count against your plan's usage too, while scheduling and posting use none, according to [the Looptake FAQ](/faq). To estimate, add the price of each clip, voice and music track from its model page.
+Scripts and captions take credits too, while scheduling and posting use none, according to [the Looptake FAQ](/faq). To estimate, add the price of each clip, voice and music track from its model page.
 
 ### Can an AI agent give a client testimonial?
 
@@ -176,7 +176,7 @@ Don't post it. Compare it with the original photo, then rerun that photo with on
 4. Before posting, compare each clip with the original photos and apply the platform's AI label.
 5. Next week, set a rhythm of one listing short, one neighborhood short and one market-update short. Talking head, Stat video and Slideshow fit the last two.
 
-Once the rhythm is set, schedule it in Looptake Publish. According to [Looptake's FAQ](/faq), Calendar scheduling and Automations for recurring posting do not count against your plan's usage.
+Once the rhythm is set, schedule it in Looptake Publish. According to [Looptake's FAQ](/faq), Calendar scheduling and Automations for recurring posting use no credits.
 
 When the photos are ready, [make your first listing short in Looptake](/app/sign-up).
 

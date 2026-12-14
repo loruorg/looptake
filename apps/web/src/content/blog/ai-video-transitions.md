@@ -13,13 +13,13 @@ draft: false
 
 AI video transitions are generated clips that join two shots: a morph between start and end frames, a match cut, or a camera move like a whip pan. Mark joins at scene changes, generate a bridge from a start frame, trim it, fix timing with Speed, reframe to 9:16 and join the clips. Default to a plain cut; platform AI labels apply to generated clips.
 
-A 30-second vertical short can hold an outfit change, a kitchen that becomes a street, or a product shot that leads into a lifestyle shot. Cut raw, each of those joins looks abrupt. A generated bridge fixes that, but every generated clip counts against your usage and takes seconds from a short that is already tight.
+A 30-second vertical short can hold an outfit change, a kitchen that becomes a street, or a product shot that leads into a lifestyle shot. Cut raw, each of those joins looks abrupt. A generated bridge fixes that, but every generated clip takes credits and takes seconds from a short that is already tight.
 
 Only the scene changes in your shot list need a transition. You will be able to decide whether a join needs a generated clip, build one, time it against the voiceover, and check the labels before you post.
 
 ## Key takeaways
 
-- A generated transition is generated media: it [counts against your plan's usage](/faq), a failed job returns them, and editing uses none.
+- A generated transition is generated media: it [takes credits](/faq), a failed job returns them, and editing uses none.
 - Five scenes with four bridges make nine clips (2n minus 1), and Join clips [takes up to 10](/changelog).
 - Each second of bridge is a second less for the voiceover: about 2.5 words at a rule-of-thumb [150 words per minute](https://en.wikipedia.org/wiki/Words_per_minute).
 - A generated transition can need an AI label on TikTok, Instagram and YouTube. The check section links each platform's page.
@@ -45,7 +45,7 @@ In a vertical short, the last frame of a 9:16 kitchen shot is the start and the 
 
 For a morph, both images must share the camera position and framing. Make the start image first in the Image tool. Then make the end image with the start as a reference and one change in the prompt.
 
-Every video model in [Looptake's model catalog](/models) takes a first frame. Grok Imagine Video (all three), HappyHorse 1.0 and 1.1, Wan 2.6, HeyGen Video, Hailuo 2.3 and Gen-4.5 take no last frame.
+Every video model in Looptake takes a first frame. Some take no last frame, and the model picker says which.
 
 In the Lab, a model that takes a last frame shows a Last frame slot next to the first frame. The model fills the motion between the two images, and that is a morph. The [image-to-video prompts guide](/blog/image-to-video-prompts) shows how to write that prompt.
 
@@ -56,7 +56,7 @@ Have ready:
 - The clips or stills for both sides of every join.
 - The tools for the later steps: Video, Trim, Speed, Reframe and Join clips.
 
-A bridging clip is generated media, so it counts against your plan's usage. [Looptake's pricing](/pricing) sets
+A bridging clip is generated media, so it takes credits. [Looptake's pricing](/pricing) sets
 ## How to make AI video transitions: step by step
 
 You make an AI video transition by generating a short bridging clip from the last frame of clip A, then trimming, timing and joining it between the two scenes. The example here is one 30-second vertical short with three scenes and two joins.
@@ -79,7 +79,7 @@ You make an AI video transition by generating a short bridging clip from the las
 
  The result should start on your still and end in a blur.
 
-4. Run the same prompt and start frame in the Lab on up to six models, for example Veo 3.1, Kling 3.0, Seedance 2.0, Hailuo 3 and Wan 3.0. Every model is a separate generation that counts against your plan's usage, so compare fewer models when cost matters.
+4. Run the same prompt and start frame in the Lab on up to six models. Every model is a separate generation that takes credits, so compare fewer models when cost matters.
 
  Judge one join only, with four checks:
  - The subject sits where clip A ends.
@@ -133,9 +133,9 @@ You check an AI video transition by running six short tests on the exported file
 
 3. Confirm the export is 9:16 with no bars. Pass: the picture fills a phone screen from edge to edge. If a bar shows, run Reframe on the clip that causes it and join the pieces again.
 
-4. Check your usage bar. Pass: the change matches the Lab runs and generations you started.
+4. Check your credits. Pass: the change matches the Lab runs and generations you started.
 
- A failed job costs nothing. It also says editing uses none, so Trim, Speed, Reframe and Join clips should not move the usage bar.
+ A failed job costs nothing. It also says editing uses none, so Trim, Speed, Reframe and Join clips should not move your credits.
 
 5. Check the labels. Pass: every generated clip that calls for a label carries one.
 
@@ -151,7 +151,7 @@ You check an AI video transition by running six short tests on the exported file
 
 ### Do AI video transitions cost money?
 
-Yes, when you generate a bridging clip. Each model call counts against your plan's usage: you see [the price before you run](/pricing).
+Yes, when you generate a bridging clip. Each model call takes credits: you see [the price before you run](/pricing).
 
 [Looptake's FAQ](/faq) says a failed job costs nothing. Editing, including trimming, speed changes, reframing and joining clips, uses none.
 
@@ -167,7 +167,7 @@ For Instagram and Facebook, read [Meta's approach to labeling AI content](https:
 
 ### Can I make a transition between two photos?
 
-Yes, on a model that takes a last frame. Put one photo in the first frame slot and the other in the last frame slot, and describe the motion in the prompt. In the [Looptake model catalog](/models), 17 of the 26 video models take a last frame.
+Yes, on a model that takes a last frame. Put one photo in the first frame slot and the other in the last frame slot, and describe the motion in the prompt. In Looptake, most video models take a last frame.
 
 ### When should I use a plain cut instead?
 

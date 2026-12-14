@@ -5,7 +5,7 @@
  */
 
 /** The day the figures were read. */
-export const HIGGSFIELD_CHECKED = '2026-12-12';
+export const HIGGSFIELD_CHECKED = '2026-12-15';
 
 export const HIGGSFIELD_SOURCES = {
   pricing: 'https://higgsfield.ai/pricing.md',
@@ -21,10 +21,10 @@ export const HIGGSFIELD_SOURCES = {
 /** Plan prices in USD: monthly, then the price a month billed yearly. Per seat for Team and Scale. */
 export const HIGGSFIELD_PLANS = {
   starter: { monthly: 19, yearly: 19 },
-  plus: { monthly: 59, yearly: 35 },
-  /** The 3,000-credit Ultra; the first month is $89. */
-  ultra: { monthly: 129, yearly: 59 },
-  team: { monthly: 60, yearly: 45 },
+  plus: { monthly: 59, yearly: 30 },
+  /** The 3,000-credit Ultra; the first month is $79. */
+  ultra: { monthly: 129, yearly: 45 },
+  team: { monthly: 55, yearly: 45 },
   scale: { monthly: 119.99, yearly: 80 },
 } as const;
 

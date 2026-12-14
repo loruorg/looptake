@@ -1,20 +1,19 @@
 ---
 /**
- * Pricing, in any language: the Cloud plans with an Individual/Business and a Monthly/Yearly
- * switch (radio buttons and `:has()`, no script), the self-host column, Looptake beside
- * Higgsfield, and the questions. Every figure comes from `data/cloudPlans.ts` or
- * `data/higgsfield.ts`.
+ * Pricing, in any language: the Cloud plans with their monthly credits, an Individual/Business
+ * and a Monthly/Yearly switch (radio buttons and `:has()`, no script), and the questions. Every
+ * figure comes from `data/cloudPlans.ts`. No model is named: unlimited offers are described by
+ * their output.
  */
 import Base from '../../layouts/Base.astro';
 import Band from '../site/Band.astro';
 import CloseBand from '../site/CloseBand.astro';
 import FaqList from '../FaqList.astro';
-import { CLOUD_PLANS, FAIR_USE, FROM_USD, MAX_SAVE_PERCENT, POPULAR, modelName, type CloudPlan } from '../../data/cloudPlans';
-import { HIGGSFIELD_CHECKED, HIGGSFIELD_PLANS, HIGGSFIELD_SOURCES } from '../../data/higgsfield';
+import { CLOUD_PLANS, FAIR_USE, FROM_USD, MAX_SAVE_PERCENT, POPULAR, cloudPlan, jobCredits, type CloudPlan, type Unlimited } from '../../data/cloudPlans';
 import { START_HREF } from '../../data/home';
 import { SUPPORT_CONTACT_EMAIL } from '../../lib/site';
 import { softwareApplicationSchema, faqSchema, type FaqEntry } from '../../lib/schema';
-import { t, fmt, num, LOCALE_INFO, type Locale } from '../../i18n';
+import { t, fmt, num, type Locale } from '../../i18n';
 
 interface Props {
   lang?: Locale;
@@ -31,14 +30,22 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
   q: entry.q,
   a: fmt(entry.a, {
     images: num(FAIR_USE.images, lang),
-    video: num(FAIR_USE.videoDrafts, lang),
+    drafts: num(FAIR_USE.videoDrafts, lang),
     wait: FAIR_USE.waitMinutes,
-    openSourceHref: '/open-source',
+    video: num(jobCredits('video'), lang),
+    image: num(jobCredits('image'), lang),
   }),
 }));
 
-const unlimitedOf = (plan: CloudPlan) =>
-  [...plan.unlimitedImages, ...plan.unlimitedVideo].map((u) => `${modelName(u.model)} (${u.setting})`);
+const unlimitedLine = (u: Unlimited) => {
+  const words = u.media === 'image' ? k.unlimitedImage : k.unlimitedVideo;
+  return fmt(u.models === 1 ? words.one : words.many, { n: u.models, tier: u.tier, s: u.maxSeconds ?? '' });
+};
+
+const creditsLine = (plan: CloudPlan) =>
+  plan.credits === null
+    ? k.creditsCustom
+    : fmt(plan.audience === 'business' ? k.creditsSeat : k.credits, { n: num(plan.credits, lang) });
 
 const featuresOf = (plan: CloudPlan): readonly string[] => {
   if (plan.id === 'free') return k.features.free;
@@ -53,33 +60,7 @@ const ctaOf = (plan: CloudPlan) =>
       ? { href: `mailto:${SUPPORT_CONTACT_EMAIL}?subject=Looptake%20Enterprise`, label: k.contact }
       : { href: `/app/sign-up?plan=${plan.id}&next=${encodeURIComponent('/app/settings/billing')}`, label: fmt(k.choose, { plan: plan.name }) };
 
-/** Looptake against Higgsfield, row by row. */
-const c = k.compare;
-const ours = (id: 'starter' | 'plus' | 'ultra' | 'team' | 'scale') => {
-  const plan = CLOUD_PLANS.find((p) => p.id === id);
-  return plan && plan.monthly !== null && plan.yearly !== null
-    ? `${plan.name}: ${fmt(c.price, { m: money(plan.monthly), y: money(plan.yearly) })}`
-    : '';
-};
-const theirs = (id: keyof typeof HIGGSFIELD_PLANS, name: string, text = c.price) =>
-  `${name}: ${fmt(text, { m: money(HIGGSFIELD_PLANS[id].monthly), y: money(HIGGSFIELD_PLANS[id].yearly) })}`;
-const rows = [
-  { label: c.rows.entry, us: ours('starter'), them: `Starter: ${money(HIGGSFIELD_PLANS.starter.monthly)}`, src: HIGGSFIELD_SOURCES.pricing },
-  { label: c.rows.mid, us: ours('plus'), them: theirs('plus', 'Plus'), src: HIGGSFIELD_SOURCES.pricing },
-  { label: c.rows.top, us: ours('ultra'), them: theirs('ultra', 'Ultra', c.theirs.top), src: HIGGSFIELD_SOURCES.pricing },
-  { label: c.rows.team, us: ours('team'), them: theirs('team', 'Team'), src: HIGGSFIELD_SOURCES.pricing },
-  { label: c.rows.scale, us: ours('scale'), them: theirs('scale', 'Scale'), src: HIGGSFIELD_SOURCES.pricing },
-  { label: c.rows.usage, us: c.ours.usage, them: c.theirs.usage, src: HIGGSFIELD_SOURCES.credits },
-  { label: c.rows.unlimited, us: c.ours.unlimited, them: c.theirs.unlimited, src: HIGGSFIELD_SOURCES.unlimited },
-  { label: c.rows.agents, us: c.ours.agents, them: c.theirs.agents, src: HIGGSFIELD_SOURCES.uses },
-  { label: c.rows.failed, us: c.ours.failed, them: c.theirs.failed, src: HIGGSFIELD_SOURCES.failed },
-  { label: c.rows.cancel, us: c.ours.cancel, them: c.theirs.cancel, src: HIGGSFIELD_SOURCES.failed },
-  { label: c.rows.training, us: c.ours.training, them: c.theirs.training, src: HIGGSFIELD_SOURCES.ownership },
-];
-const sources = [...new Set(rows.map((r) => r.src))];
-const checked = new Intl.DateTimeFormat(LOCALE_INFO[lang].tag, { dateStyle: 'long', timeZone: 'UTC' }).format(
-  new Date(`${HIGGSFIELD_CHECKED}T00:00:00Z`),
-);
+const freeCredits = cloudPlan('free').credits ?? 0;
 ---
 
 <Base
@@ -115,7 +96,6 @@ const checked = new Intl.DateTimeFormat(LOCALE_INFO[lang].tag, { dateStyle: 'lon
           {
             CLOUD_PLANS.map((plan) => {
               const cta = ctaOf(plan);
-              const unlimited = unlimitedOf(plan);
               const business = plan.audience === 'business';
               return (
                 <li class:list={['lt-plan', plan.id === POPULAR && 'lt-tone-rec']} data-audience={plan.audience}>
@@ -144,9 +124,10 @@ const checked = new Intl.DateTimeFormat(LOCALE_INFO[lang].tag, { dateStyle: 'lon
                   <a class="lt-btn lt-btn-primary" href={cta.href}>
                     {cta.label}
                   </a>
+                  <p class="lt-plan-credits">{creditsLine(plan)}</p>
                   {plan.about.length > 0 && (
                     <div class="lt-plan-block">
-                      <h3>{business ? k.aboutSeat : k.about}</h3>
+                      <h3>{k.about}</h3>
                       <ul role="list">
                         {plan.about.map((a) => (
                           <li>{fmt(k.jobs[a.job.id], { n: num(a.count, lang) })}</li>
@@ -159,7 +140,7 @@ const checked = new Intl.DateTimeFormat(LOCALE_INFO[lang].tag, { dateStyle: 'lon
                       <a href="/terms">{k.unlimited}</a>
                     </h3>
                     <ul role="list">
-                      {unlimited.length ? unlimited.map((u) => <li>{u}</li>) : <li>{k.unlimitedNone}</li>}
+                      {plan.unlimited.length ? plan.unlimited.map((u) => <li>{unlimitedLine(u)}</li>) : <li>{k.unlimitedNone}</li>}
                     </ul>
                   </div>
                   <div class="lt-plan-block">
@@ -181,64 +162,16 @@ const checked = new Intl.DateTimeFormat(LOCALE_INFO[lang].tag, { dateStyle: 'lon
               );
             })
           }
-          <li class="lt-plan lt-tone-bone lt-plan-self">
-            <div class="lt-plan-head">
-              <h2>{k.selfHost.name}</h2>
-            </div>
-            <p class="lt-plan-blurb">{k.selfHost.blurb}</p>
-            <p class="lt-plan-price"><b>{k.selfHost.price}</b></p>
-            <p class="lt-plan-billed">AGPL-3.0</p>
-            <a class="lt-btn lt-btn-primary" href="/open-source">{k.selfHost.cta}</a>
-            <div class="lt-plan-block">
-              <ul role="list">
-                {k.selfHost.points.map((p) => <li>{p}</li>)}
-              </ul>
-            </div>
-          </li>
         </ul>
       </div>
     </section>
   </div>
 
-  <Band tone="bone" id="higgsfield" title={c.title} lede={fmt(c.lede, { date: checked })} wide>
-    <div class="lt-table-wrap" tabindex="0" role="region" aria-label={c.title}>
-      <table class="lt-table lt-vs">
-        <thead>
-          <tr>
-            <th scope="col"><span class="lt-sr-only">{c.title}</span></th>
-            <th scope="col">{c.us}</th>
-            <th scope="col">{c.them}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            rows.map((row) => (
-              <tr>
-                <th scope="row">{row.label}</th>
-                <td class="lt-vs-us">{row.us}</td>
-                <td>{row.them}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-    <p class="lt-label lt-vs-sources">
-      {c.sources}:{' '}
-      {sources.map((src, i) => (
-        <>
-          {i > 0 && ', '}
-          <a href={src} rel="nofollow noopener">{new URL(src).pathname.split('/').filter(Boolean).pop()}</a>
-        </>
-      ))}
-    </p>
-  </Band>
-
   <Band id="faq" title={k.faqTitle} wide>
     <FaqList entries={faq} />
   </Band>
 
-  <CloseBand title={k.close.title} lede={k.close.lede} primary={{ href: START_HREF, label: k.start }} secondary={{ href: '/open-source', label: k.selfHost.cta }} />
+  <CloseBand title={k.close.title} lede={fmt(k.close.lede, { n: num(freeCredits, lang) })} primary={{ href: START_HREF, label: k.start }} />
 </Base>
 
 <style>
@@ -337,8 +270,7 @@ const checked = new Intl.DateTimeFormat(LOCALE_INFO[lang].tag, { dateStyle: 'lon
     background: var(--lt-surface);
   }
 
-  .lt-plan.lt-tone-rec,
-  .lt-plan.lt-tone-bone {
+  .lt-plan.lt-tone-rec {
     background: var(--lt-bg);
   }
 
@@ -383,14 +315,17 @@ const checked = new Intl.DateTimeFormat(LOCALE_INFO[lang].tag, { dateStyle: 'lon
     font-variation-settings: 'wdth' var(--lt-wdth-tight);
   }
 
-  .lt-plan-self .lt-plan-price b {
-    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
-  }
-
   .lt-plan-price span,
   .lt-plan-billed {
     font-size: var(--lt-step-ui);
     color: var(--lt-ink-dim);
+  }
+
+  .lt-plan-credits {
+    font-family: var(--lt-font-display);
+    font-weight: 800;
+    font-size: var(--lt-step-title);
+    line-height: 1.1;
   }
 
   .lt-plan .lt-btn {
@@ -433,22 +368,5 @@ const checked = new Intl.DateTimeFormat(LOCALE_INFO[lang].tag, { dateStyle: 'lon
     content: '+ ';
     font-weight: 700;
     color: var(--lt-accent-text);
-  }
-
-  .lt-vs {
-    min-width: 40rem;
-  }
-
-  .lt-vs th[scope='row'] {
-    width: 22%;
-  }
-
-  .lt-vs-us {
-    font-weight: 650;
-  }
-
-  .lt-vs-sources {
-    margin-top: var(--lt-space-4);
-    color: var(--lt-ink-dim);
   }
 </style>

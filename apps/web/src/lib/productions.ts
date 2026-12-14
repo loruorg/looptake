@@ -6,6 +6,7 @@
  * Shapes mirror `looptake_core::production` as `GET /productions/{id}` writes it.
  */
 import { API_V1, apiRequest, newIdempotencyKey } from './api';
+import { formatCost } from './cost';
 
 export const PRODUCTION_PATHS = {
   templates: `${API_V1}/productions/templates`,
@@ -343,8 +344,7 @@ export function clipAt(timeline: Timeline, ms: number): { index: number; sourceM
   return null;
 }
 
-/** USD as a person reads it. */
+/** A provider price as a person reads it: credits in the cloud, USD with billing off. */
 export function usd(amount: number): string {
-  if (amount <= 0) return '$0';
-  return amount < 0.01 ? '<$0.01' : `$${amount.toFixed(2)}`;
+  return formatCost(amount);
 }

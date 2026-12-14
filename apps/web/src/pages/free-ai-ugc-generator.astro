@@ -256,7 +256,7 @@ const more = [
 
   :global(.lt-ugc-character:has(input:checked)) {
     border-color: var(--lt-ink);
-    background: color-mix(in oklab, var(--lt-pastel-lavender) 50%, var(--lt-bg));
+    background: color-mix(in oklab, var(--lt-surface) 50%, var(--lt-bg));
   }
 
   :global(.lt-ugc-character input) {
@@ -293,19 +293,19 @@ const more = [
   /* Scoped to the island: `[data-tint]` on its own would claim the attribute site-wide. */
   /* The four preset faces, one pastel each. */
   :global(.lt-ugc [data-tint='accent']) {
-    --lt-ugc-tint: var(--lt-pastel-lavender-strong);
+    --lt-ugc-tint: var(--lt-muted);
   }
 
   :global(.lt-ugc [data-tint='signal']) {
-    --lt-ugc-tint: var(--lt-pastel-mint-strong);
+    --lt-ugc-tint: var(--lt-muted);
   }
 
   :global(.lt-ugc [data-tint='mark']) {
-    --lt-ugc-tint: var(--lt-pastel-peach-strong);
+    --lt-ugc-tint: var(--lt-muted);
   }
 
   :global(.lt-ugc [data-tint='accent-text']) {
-    --lt-ugc-tint: var(--lt-pastel-sky-strong);
+    --lt-ugc-tint: var(--lt-muted);
   }
 
   :global(.lt-ugc-avatar-head) {

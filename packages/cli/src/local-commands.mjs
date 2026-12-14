@@ -131,7 +131,7 @@ export async function loginCommand(ctx) {
     apiBase,
     verified: Boolean(identity),
     team: identity?.team ?? null,
-    percentUsed: identity?.usage?.percentUsed ?? null,
+    credits: identity?.usage?.balance ?? null,
     scopes: identity?.key?.scopes ?? null,
   };
 

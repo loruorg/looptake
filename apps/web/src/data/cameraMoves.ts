@@ -59,7 +59,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Dolly zoom',
         'Write your shot or add a photo as the first frame.',
-        'Run it on Seedance 2.5 or Kling 3.0 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -67,8 +67,8 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
           a: 'The camera moves back while the lens zooms in, or the other way round. The subject keeps its size and the background seems to grow or shrink. It is also called the vertigo effect.',
         },
         {
-          q: 'Which AI video model does a dolly zoom best?',
-          a: 'Seedance 2.5 and Kling 3.0 Pro follow the move most often. Keep the subject in the centre and the clip at 5 seconds.',
+          q: 'How do I get a clean dolly zoom?',
+          a: 'Run the prompt on two or three video models at once in the Lab and keep the take that holds the move. Keep the subject in the centre and the clip at 5 seconds.',
         },
       ],
     },
@@ -97,7 +97,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Bullet time',
         'Describe one peak moment, like a jump, a kick or a splash.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -139,7 +139,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Crash zoom',
         'Describe the moment the zoom lands on, like a face that reacts.',
-        'Run it on Kling 3.0 Pro or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -177,7 +177,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Orbit',
         'Describe one subject who stays in place, or add a photo as the first frame.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -219,7 +219,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Whip pan',
         'Describe where the shot starts and what the camera swings to.',
-        'Run it on Kling 3.0 Pro and keep the take with the cleanest stop.',
+        'Run it on two video models and keep the take with the cleanest stop.',
       ),
       faq: [
         {
@@ -257,7 +257,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Push in',
         'Describe one face and what the person feels.',
-        'Run it on Veo 3.1 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -295,7 +295,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Pull out',
         'Describe the subject and the place the wide shot shows at the end.',
-        'Run it on Veo 3.1 or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -333,7 +333,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'FPV drone',
         'Describe a place with depth, like a canyon, a factory or a city street.',
-        'Run it on Seedance 2.5 or Hailuo 3 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -371,7 +371,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Aerial pullback',
         'Describe the subject and the big place around them.',
-        'Run it on Seedance 2.5 or Veo 3.1 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -409,7 +409,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Crane up',
         'Describe the subject and what the high view shows.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -447,7 +447,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Crane down',
         'Describe the place from above and the subject the camera lands on.',
-        'Run it on Seedance 2.5 or Gen-4.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -485,7 +485,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Arc shot',
         'Describe the subject and which side the camera starts on.',
-        'Run it on Kling 3.0 Pro or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -523,7 +523,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Tracking shot',
         'Describe one subject that walks, runs or drives in one direction.',
-        'Run it on Veo 3.1 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -561,7 +561,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Snorricam',
         'Describe a person who walks, runs or stumbles, and how they feel.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -599,7 +599,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Hyperlapse',
         'Describe a busy place, like a city street at dusk or a station.',
-        'Run it on Seedance 2.5 at 8 seconds and keep the best take.',
+        'Run it at 8 seconds on two video models and keep the best take.',
       ),
       faq: [
         {
@@ -637,7 +637,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Rack focus',
         'Describe one thing close to the lens and one subject behind it.',
-        'Run it on Veo 3.1 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -675,7 +675,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Through object',
         'Describe the opening and what is behind it.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -713,7 +713,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Eyes in',
         'Add a sharp portrait with open eyes as the first frame.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -751,7 +751,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Dutch angle',
         'Describe a tense moment, like a chase, a threat or a bad dream.',
-        'Run it on Kling 3.0 Pro or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -789,7 +789,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Overhead',
         'Describe what lies on the ground or the table below the camera.',
-        'Run it on Kling 3.0 Pro or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -827,7 +827,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Hero low angle',
         'Describe the subject and the sky or the ceiling behind them.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -865,7 +865,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Tilt up reveal',
         'Describe the subject from the ground up, shoes first.',
-        'Run it on Kling 3.0 Pro or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -903,7 +903,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Robo arm',
         'Add a product photo as the first frame and describe a splash or a pour.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -941,7 +941,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Barrel roll',
         'Describe a scene with a clear horizon or a long corridor.',
-        'Run it on Seedance 2.5 or Hailuo 3 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -972,7 +972,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Handheld drift',
         'Describe a real moment, like a street, a party or a kitchen.',
-        'Run it on Veo 3.1 or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1003,7 +1003,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Walk back',
         'Describe a person who walks and talks to the camera.',
-        'Run it on Veo 3.1 with sound on and keep the best take.',
+        'Run it with sound on and keep the best take.',
       ),
       faq: [
         {
@@ -1034,7 +1034,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Frame block',
         'Describe a busy place, like a market, a station or a street.',
-        'Run it on Veo 3.1 or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1065,7 +1065,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Exposure shift',
         'Describe a change of light, like a door that opens onto a sunny street.',
-        'Run it on Veo 3.1 or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1096,7 +1096,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Focus hunt',
         'Describe a sudden moment someone films in a hurry.',
-        'Run it on Veo 3.1 or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1127,7 +1127,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Peek',
         'Describe what the hidden observer watches and what they hide behind.',
-        'Run it on Veo 3.1 or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1158,7 +1158,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Truck left',
         'Describe a subject with things in front of and behind it.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1189,7 +1189,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Truck right',
         'Describe a subject with layers in front of and behind it.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1220,7 +1220,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Double dolly',
         'Describe one person who stands still and a place that moves past.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1251,7 +1251,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Super dolly in',
         'Describe the subject the camera rushes toward.',
-        'Run it on Kling 3.0 Pro or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1282,7 +1282,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Slider',
         'Add a product photo as the first frame, or describe a detail.',
-        'Run it on Kling 3.0 Pro or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1290,8 +1290,8 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
           a: 'A short, slow sideways move on a small rail. It adds life and depth to a still subject such as a product.',
         },
         {
-          q: 'Which model is best for product sliders?',
-          a: 'Kling 3.0 Pro keeps product shapes and labels steady. Seedance 2.5 adds sound.',
+          q: 'How do I keep the product steady in a slider?',
+          a: 'Name the product and its label in the prompt, run two video models side by side and keep the take with the sharpest label.',
         },
       ],
     },
@@ -1313,7 +1313,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Pedestal up',
         'Describe the subject and what sits above it.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1344,7 +1344,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Pedestal down',
         'Describe what the camera arrives at, at eye level.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1375,7 +1375,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Pan left',
         'Describe where the pan starts and the subject it ends on.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1406,7 +1406,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Pan right',
         'Describe the place the pan crosses and where it stops.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1437,7 +1437,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Tilt down',
         'Describe what is above and the subject below.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1468,7 +1468,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Crane over the head',
         'Describe the subject from behind and the scene in front of them.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1476,8 +1476,8 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
           a: 'It starts on the subject and ends on what they face, from above. It links a person to the place they enter.',
         },
         {
-          q: 'Which model does it best?',
-          a: 'Seedance 2.5 and Kling 3.0 Pro keep the subject steady while the camera passes over.',
+          q: 'How do I keep the subject steady?',
+          a: 'Keep the subject small and centred, then run two video models side by side and keep the steadiest pass.',
         },
       ],
     },
@@ -1499,7 +1499,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Turntable',
         'Add a product photo on a plain background as the first frame.',
-        'Run it on Kling 3.0 Pro or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1530,7 +1530,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         '360 orbit',
         'Describe one subject who stays in place in an open space.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1561,7 +1561,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Drone orbit',
         'Describe the landmark and the land around it.',
-        'Run it on Seedance 2.5 or Veo 3.1 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1592,7 +1592,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Helicopter shot',
         'Describe the landscape and the subject at the end of the flight.',
-        'Run it on Seedance 2.5 or Veo 3.1 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1623,7 +1623,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Car chase',
         'Describe the car, the road and the speed.',
-        'Run it on Kling 3.0 Pro or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1631,8 +1631,8 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
           a: 'Add a photo of the car as the first frame or a reference. The model keeps its shape and colour.',
         },
         {
-          q: 'Which model is best for fast cars?',
-          a: 'Kling 3.0 Pro holds fast motion well. Seedance 2.5 adds engine sound.',
+          q: 'How do I get fast cars right?',
+          a: 'Ask for one car and one direction of travel. Run two video models with sound on and keep the take with clean motion and engine noise.',
         },
       ],
     },
@@ -1654,7 +1654,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Head tracking',
         'Describe a person who walks, turns or runs.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1685,7 +1685,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Object POV',
         'Describe the object the camera is inside and the person who opens it.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1716,7 +1716,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'POV walk',
         'Describe the place and where the walk goes.',
-        'Run it on Seedance 2.5 or Veo 3.1 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1747,7 +1747,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Shaky cam',
         'Describe the action and why the camera shakes.',
-        'Run it on Veo 3.1 or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1778,7 +1778,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Low shutter',
         'Describe a scene with movement and lights.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1809,7 +1809,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Timelapse',
         'Describe the place and the time that passes, such as day to night.',
-        'Run it on Seedance 2.5 or Veo 3.1 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1840,7 +1840,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Slow zoom in',
         'Describe the subject the zoom closes in on.',
-        'Run it on Seedance 2.5 or Veo 3.1 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1871,7 +1871,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Yoyo zoom',
         'Describe the subject and the beat it moves to.',
-        'Run it on Kling 3.0 Pro or Seedance 2.5 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1902,7 +1902,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Zoom out reveal',
         'Describe the small detail and the big scene around it.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1933,7 +1933,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Glam',
         'Add a portrait as the first frame.',
-        'Run it on Seedance 2.5 or Kling 3.0 Pro and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {
@@ -1963,7 +1963,7 @@ export const CAMERA_MOVES: readonly CameraMove[] = [
       steps: howTo(
         'Static shot',
         'Describe the subject and what they do in the frame.',
-        'Run it on Seedance 2.5 or Veo 3.1 and keep the best take.',
+        'Run it on two video models in the Lab and keep the best take.',
       ),
       faq: [
         {

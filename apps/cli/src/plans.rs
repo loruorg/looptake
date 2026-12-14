@@ -2,9 +2,9 @@
 //! from the code that enforces them.
 //!
 //! `scripts/check-plans.mjs` generates `apps/web/src/data/plans.gen.ts` from this output, so the
-//! site holds no second copy of the prices. Budgets are never published: each plan carries "about
-//! N" of three reference jobs instead, computed here from the budget and the catalog. Copy stays
-//! out of `crates/core`.
+//! site holds no second copy of the prices. Each plan carries its monthly credits and "about N" of
+//! three reference jobs, computed here from the credits and the catalog. Copy stays out of
+//! `crates/core`.
 
 use looptake_core::limits::{LIMITS, Quota};
 use looptake_core::plan::{Interval, PLANS, Plan, Pricing, REFERENCE_JOBS};
@@ -14,12 +14,14 @@ use serde_json::{Value, json};
 #[must_use]
 pub fn table() -> Value {
     json!({
+        "creditMicros": looptake_core::MICROS_PER_CREDIT,
         "plans": PLANS.iter().map(plan_json).collect::<Vec<_>>(),
         "referenceJobs": REFERENCE_JOBS.iter().map(|job| json!({
             "label": job.label,
             "model": job.model,
             "tier": job.tier,
             "seconds": job.seconds,
+            "credits": job.credits(),
         })).collect::<Vec<_>>(),
         "usagePrices": looptake_core::UsageKind::ALL
             .iter()
@@ -28,6 +30,7 @@ pub fn table() -> Value {
                 "kind": kind.as_str(),
                 "unit": unit_of(*kind),
                 "usd": looptake_core::usd_of(kind.unit_micros()),
+                "credits": looptake_core::credits_for(kind.unit_micros()),
             }))
             .collect::<Vec<_>>(),
         "pastDueGraceDays": looptake_core::PAST_DUE_GRACE_DAYS,
@@ -50,13 +53,13 @@ pub fn table() -> Value {
     })
 }
 
-/// One plan: prices, seats, parallel jobs, unlimited models, features and "about N" of each
-/// reference job per seat. Never the budget itself.
+/// One plan: prices, credits, seats, parallel jobs, unlimited models, features and "about N" of
+/// each reference job per seat.
 fn plan_json(plan: &Plan) -> Value {
     let (min_seats, max_seats) = plan.seat_range();
     let about: Vec<Value> = REFERENCE_JOBS
         .iter()
-        // One seat's budget: a per-seat plan shows it per seat.
+        // One seat's credits: a per-seat plan shows them per seat.
         .map(|job| {
             plan.budget_micros(1)
                 .map_or(Value::Null, |budget| json!(job.how_many(budget)))
@@ -68,6 +71,8 @@ fn plan_json(plan: &Plan) -> Value {
         "monthlyCents": plan.invoice_cents(Interval::Monthly),
         "yearlyCents": plan.invoice_cents(Interval::Yearly).map(|cents| cents / 12),
         "perSeat": plan.is_per_seat(),
+        // Per seat on a per-seat plan.
+        "credits": plan.credits,
         "contactSales": matches!(plan.pricing, Pricing::Custom),
         "minSeats": min_seats,
         "maxSeats": max_seats,
@@ -123,13 +128,14 @@ pub fn human() -> String {
             plan.invoice_cents(Interval::Yearly),
         ) {
             (Some(monthly), Some(yearly)) => format!(
-                "{} a month, or {} a month billed yearly{}",
+                "{} a month, or {} a month billed yearly{}, {} credits a month",
                 usd(monthly),
                 usd(yearly / 12),
-                if plan.is_per_seat() { ", per seat" } else { "" }
+                if plan.is_per_seat() { ", per seat" } else { "" },
+                plan.credits.unwrap_or(0)
             ),
             _ if matches!(plan.pricing, Pricing::Custom) => "contact sales".to_owned(),
-            _ => "free".to_owned(),
+            _ => format!("free, {} credits a month", plan.credits.unwrap_or(0)),
         };
         let unlimited: Vec<&str> = plan.unlimited.iter().map(|offer| offer.model).collect();
         let _ = writeln!(
@@ -160,7 +166,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_table_has_every_plan_and_no_budget() {
+    fn the_table_has_every_plan_with_its_credits() {
         let table = table();
         let plans = table["plans"].as_array().expect("plans");
         assert_eq!(plans.len(), PLANS.len());
@@ -168,10 +174,9 @@ mod tests {
         assert_eq!(plans[2]["monthlyCents"], 3_500);
         assert_eq!(plans[2]["yearlyCents"], 2_100);
         assert_eq!(plans[2]["popular"], true);
-        assert_eq!(
-            plans[2]["about"][0], 42,
-            "Seedance 2.5 clips in Plus's month"
-        );
+        assert_eq!(plans[2]["credits"], 2_200);
+        assert_eq!(plans[2]["about"][0], 14, "10 s videos in Plus's month");
+        assert_eq!(table["referenceJobs"][0]["credits"], 152);
         assert!(
             plans[6]["about"][0].is_null(),
             "Enterprise is agreed with sales"
@@ -181,7 +186,6 @@ mod tests {
             !text.contains("budget"),
             "budgets are never published: {text}"
         );
-        assert!(!text.to_lowercase().contains("credit"), "{text}");
     }
 
     #[test]
@@ -196,7 +200,7 @@ mod tests {
         for plan in &PLANS {
             assert!(text.contains(plan.name), "{}", plan.name);
         }
-        assert!(text.contains("$15 a month, or $9 a month billed yearly"));
+        assert!(text.contains("$15 a month, or $9 a month billed yearly, 900 credits a month"));
     }
 
     #[test]

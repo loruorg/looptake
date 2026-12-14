@@ -168,7 +168,7 @@ export interface Hub {
 }
 
 export const HUBS: readonly Hub[] = [
-  { path: '/blog', label: 'Blog', data: 'blog', expected: 69 },
+  { path: '/blog', label: 'Blog', data: 'blog', expected: 65 },
   { path: '/for', label: 'Industries', data: 'industries', expected: 12 },
   { path: '/use-cases', label: 'Use cases', data: 'usecases', expected: 7 },
   { path: '/camera-moves', label: 'Camera moves', data: 'presetPages', expected: 57 },
