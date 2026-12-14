@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "exp-camera-moves",
+    "title": "3 moves, any shot",
+    "hook": "Your shots look boring? Steal these.",
+    "group": "explainers",
+    "model": "bytedance/seedance-2.0-mini",
+    "tier": "480p",
+    "seconds": 21.3,
+    "usd": 1.16,
+    "aspect": "9:16",
+    "video": "https://cdn.looptake.com/media/showcase/v3/exp-camera-moves.mp4",
+    "preview": "https://cdn.looptake.com/media/showcase/v3/exp-camera-moves-360.mp4",
+    "medium": "https://cdn.looptake.com/media/showcase/v3/exp-camera-moves-540.mp4",
+    "poster": "https://cdn.looptake.com/media/showcase/v3/exp-camera-moves.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/exp-camera-moves-360.jpg",
+    "prompt": "Voice-over (elevenlabs/eleven-v4):\n[excited] Your shots look boring? Steal these three moves.\nOne: the dolly zoom. Push in, zoom out, and the whole world stretches.\nTwo: the whip pan. Snap the camera so fast, the blur becomes the cut.\nThree: the low orbit. Get low, circle your subject, and they look like a hero.\nUse all three, and your phone shoots like a movie.\n\nShots:\n- Low-angle orbit hero shot, vertical 9:16, cinematic night. The camera sits just above the wet asphalt, looking up at a young woman with a short glossy black bob and a bright red glossy raincoat standing in a rain-soaked neon city street, and sweeps fast in a smooth half circle around her from her side to her front. The neon buildings and falling rain rotate behind her, puddles flash with magenta and cyan reflections in the foreground. She slowly lifts her chin and looks down into the lens like a hero. Smooth, fast, continuous motion, anamorphic film look.\n- Hitchcock dolly zoom, the vertigo effect, vertical 9:16, cinematic night, photoreal. A young woman with a short glossy black bob, a bright red glossy raincoat and white sneakers stands perfectly still in the centre of a long rain-soaked neon city street, puddles reflecting magenta and cyan light, and stares into the lens. From the very first frame the camera dollies forward toward her while the lens zooms out at the same speed: she stays exactly the same size and position in the frame the whole time, while the street, buildings and neon lights behind her stretch wider and rush away into the distance, the perspective warping dramatically. Rain falls. One continuous shot, no cuts. No text.\n- Whip pan, vertical 9:16, cinematic night. Start on a young woman with a short glossy black bob and a bright red glossy raincoat standing under a glowing neon awning on a rain-soaked city street. After one second the camera whips violently to the right, a fast snap pan with heavy horizontal motion blur streaking all the neon lights, and lands sharp on a yellow taxi splashing through a big puddle, water spraying toward the lens. Fast, kinetic, handheld energy. Magenta and cyan neon, rain, anamorphic film look.",
+    "brief": "A 20-second explainer: 3 camera moves that make any shot cinematic, each move shown on screen, fast cuts and bold captions"
+  },
+  {
+    "slug": "exp-cold-phone",
+    "title": "Why your phone dies in the cold",
+    "hook": "Your phone isn't broken. It's freezing.",
+    "group": "explainers",
+    "model": "bytedance/seedance-2.0-mini",
+    "tier": "480p",
+    "seconds": 22.3,
+    "usd": 1.24,
+    "aspect": "9:16",
+    "video": "https://cdn.looptake.com/media/showcase/v3/exp-cold-phone.mp4",
+    "preview": "https://cdn.looptake.com/media/showcase/v3/exp-cold-phone-360.mp4",
+    "medium": "https://cdn.looptake.com/media/showcase/v3/exp-cold-phone-540.mp4",
+    "poster": "https://cdn.looptake.com/media/showcase/v3/exp-cold-phone.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/exp-cold-phone-360.jpg",
+    "prompt": "Voice-over (elevenlabs/eleven-v4):\n[excited] Your phone isn't broken. It's freezing.\nAt minus ten, a battery at thirty percent can just... die.\nInside, lithium ions swim through a liquid. Cold makes that liquid thick, like honey.\nThe ions crawl, the voltage drops, and your phone thinks it's empty.\nThe fix? Keep it in an inside pocket, close to your body.\nWarm it up, and your charge comes back.\n\nShots:\n- Vertical 9:16 extreme macro shot at night. A black smartphone lies face up in fresh powder snow under cold blue moonlight. From the very first frame white frost crystals race across its glass screen in fast fractal patterns, branching and spreading edge to edge, snowflakes landing and sparkling. Slow push in. Photoreal. The screen shows nothing: no text, no icons, no numbers.\n- Vertical 9:16 wide shot from a chairlift seat climbing into a howling mountain blizzard at dusk, the empty chairs ahead swinging in the wind, snow blasting sideways past the lens, ice on the steel cable, the camera shaking in the gusts. Photoreal, cold blue light. No text, no people's faces.\n- Vertical 9:16 close shot over the shoulder of a skier in a red ski jacket and thick black gloves on a chairlift in a snowstorm, snow whipping sideways past the camera. The gloved hand holds up a smartphone with a bright plain white glowing screen; suddenly the screen dies and goes completely black; the skier shakes the phone hard. Handheld, photoreal. No text, no icons, no numbers on the screen.\n- Vertical 9:16 abstract macro science visual, photoreal. Hundreds of glowing electric-blue particles stream fast and energetically through a clear liquid channel between two polished metal plates, swirling and flashing, little sparks of light, deep black background, fast camera glide along the channel. No text.\n- Vertical 9:16 macro shot, photoreal. Thick golden honey pours slowly and folds onto itself in heavy ribbons, cold blue light, white frost crystals growing over its surface, tiny glowing blue particles trapped inside the honey barely moving. Slow push in. No text.\n- Vertical 9:16 abstract macro, photoreal. Glowing blue particles in a thick icy gel slow down to a crawl and dim out one by one, frost creeping across the frame from the edges, the light fading until the frame is almost dark. Slow push in. No text.\n- Vertical 9:16 close-up, snow falling, warm evening light. A gloved hand slides a black smartphone into the inside chest pocket of an open orange puffer jacket, then pulls the zip up fast. Handheld, photoreal, natural hand movement. No text.\n- Vertical 9:16 close-up, cosy warm golden light, snowflakes drifting. Two bare hands cup a black smartphone close to the chest; the screen wakes up and glows bright plain warm white, lighting the fingers, breath vapour curling past, a few snowflakes melt on the glass. Slow push in, photoreal. No text, no icons, no numbers on the screen.",
+    "brief": "A 20-second explainer: why your phone dies in the cold, with fast visuals, bold captions and the fix at the end"
+  }
+]

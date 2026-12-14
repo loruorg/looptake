@@ -18,9 +18,10 @@ export type ShowcaseGroup = 'viral' | 'ads' | 'ugc' | 'studio' | 'compare' | 'dr
  * The groups of the v3 clips, imported from the content manifests (`scripts/import-showcase.mjs`).
  * Each one fills a named slot on the site: see `src/data/home.ts`.
  * `mascots`: Looptake's own designs of the community AI-model characters (fan characters), in
- * real places. `production`: one multi-shot production and its cast sheets.
+ * real places. `viral`: short clips made to be shared. `production`: one multi-shot production and
+ * its cast sheets.
  */
-export type ShowcaseV3Group = 'mascots' | 'hero' | 'production' | 'ugc-ads' | 'promos' | 'images' | 'explainers' | 'presets';
+export type ShowcaseV3Group = 'mascots' | 'viral' | 'hero' | 'production' | 'ugc-ads' | 'promos' | 'images' | 'explainers' | 'presets';
 
 export type UgcFormat =
   | 'testimonial'
@@ -73,6 +74,10 @@ interface ClipBase {
   brief?: string;
   /** Ids of the original characters in the clip. */
   characters?: string[];
+  /** Rank in its group from the manifest: lower comes first. */
+  order?: number;
+  /** The slug of the older clip this one takes the place of. */
+  replaces?: string;
 }
 
 export interface UgcClip extends ClipBase {
@@ -3036,12 +3041,32 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
 };
 
 /** Every clip: the older showcase, then the v3 clips from the manifests. */
-export const SHOWCASE: readonly ShowcaseClip[] = [...LEGACY, ...SHOWCASE_V3];
+/** Remakes by the slug they replace, for the targets that exist. */
+const ALL = [...LEGACY, ...SHOWCASE_V3];
+const REMAKES = new Map(
+  SHOWCASE_V3.flatMap((clip) => (clip.replaces && ALL.some((c) => c.slug === clip.replaces) ? [[clip.replaces, clip] as const] : [])),
+);
+const REMAKE_SET = new Set(REMAKES.values());
 
-const BY_SLUG = new Map(SHOWCASE.map((clip) => [clip.slug, clip]));
+/** Every clip, with each remake in the place of the clip it replaces. */
+export const SHOWCASE: readonly ShowcaseClip[] = ALL.flatMap((clip) => (REMAKE_SET.has(clip) ? [] : [REMAKES.get(clip.slug) ?? clip]));
 
-/** The clips with these slugs, in order. A slug that is not in the showcase is left out. */
-export const clipsOf = (slugs: readonly string[]): ShowcaseClip[] => slugs.flatMap((slug) => BY_SLUG.get(slug) ?? []);
+/** By slug. An old slug finds its remake, so lists that name it show the new clip. */
+const BY_SLUG = new Map<string, ShowcaseClip>([...SHOWCASE.map((clip) => [clip.slug, clip] as const), ...REMAKES]);
+
+/** The clip with this slug, or its remake. */
+export const clipOf = (slug: string): ShowcaseClip | undefined => BY_SLUG.get(slug);
+
+/** The clips with these slugs, in order, without repeats. A slug that is not in the showcase is left out. */
+export const clipsOf = (slugs: readonly string[]): ShowcaseClip[] => [...new Set(slugs.flatMap((slug) => BY_SLUG.get(slug) ?? []))];
+
+const NEW = new Set(SHOWCASE_V3.filter((clip) => !clip.replaces));
+
+/** Every clip of a group: the new v3 clips in manifest order, then the older ones and remakes. */
+export const inSlot = (group: ShowcaseGroup): readonly ShowcaseClip[] => {
+  const all = SHOWCASE.filter((clip) => clip.group === group);
+  return [...all.filter((clip) => NEW.has(clip)), ...all.filter((clip) => !NEW.has(clip))];
+};
 
 /**
  * A named slot for new content: the v3 clips of `group` first, then `fallback`, without repeats,
@@ -3049,7 +3074,7 @@ export const clipsOf = (slugs: readonly string[]): ShowcaseClip[] => slugs.flatM
  * shows them.
  */
 export function slotClips(group: ShowcaseV3Group, fallback: readonly string[], size: number): readonly ShowcaseClip[] {
-  const fresh = SHOWCASE.filter((clip) => clip.group === group);
+  const fresh = inSlot(group);
   const seen = new Set(fresh.map((c) => c.slug));
   return [...fresh, ...clipsOf(fallback).filter((c) => !seen.has(c.slug))].slice(0, size);
 }

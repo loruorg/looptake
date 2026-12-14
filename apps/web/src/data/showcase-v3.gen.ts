@@ -1,6 +1,6 @@
 /**
  * GENERATED FILE: DO NOT EDIT. Written by `scripts/import-showcase.mjs` from the showcase
- * manifests. Regenerate: node scripts/import-showcase.mjs <manifests-dir>
+ * manifests in `content/showcase/`. Regenerate: node scripts/import-showcase.mjs
  */
 import type { ShowcaseClip, ShowcaseStill } from './showcase';
 
