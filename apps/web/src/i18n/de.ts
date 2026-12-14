@@ -301,9 +301,9 @@ export const de: Dict = {
     ],
   },
   pricing: {
-    title: 'Looptake Preise: monatliche Credits für KI-Video und Bilder',
+    title: 'Looptake Preise: monatliche Credits für KI-Video',
     description:
-      'Looptake-Pläne ab {price} im Monat bei jährlicher Zahlung. Monatliche Credits für jedes Bild-, Video- und Sprachmodell, unbegrenzte Modelle in jedem bezahlten Plan, und ein fehlgeschlagener Job kostet nichts.',
+      'Looptake-Pläne ab {price} im Monat bei Jahreszahlung. Monatliche Credits für jedes Bild-, Video- und Sprachmodell, unbegrenzte Modelle in jedem Plan.',
     heading: 'Jedes Modell. Ein Plan.',
     lede: 'Monatliche Credits für jedes Bild-, Video- und Sprachmodell. Du siehst die Credits, bevor ein Job läuft. Ein fehlgeschlagener Job kostet nichts.',
     audience: { label: 'Pläne für', individual: 'Einzelne', business: 'Business' },

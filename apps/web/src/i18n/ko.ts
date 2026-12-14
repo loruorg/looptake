@@ -276,7 +276,7 @@ export const ko: Dict = {
   pricing: {
     title: 'Looptake 요금: AI 영상과 이미지를 위한 월간 크레딧',
     description:
-      'Looptake 플랜은 연간 결제 시 월 {price}부터. 모든 이미지, 영상, 음성 모델에 쓰는 월간 크레딧, 모든 유료 플랜의 무제한 모델, 실패한 작업은 무료입니다.',
+      'Looptake 플랜은 연간 결제 시 월 {price}부터. 모든 이미지, 영상, 음성 모델에 쓰는 월간 크레딧과 모든 유료 플랜의 무제한 모델. 실패한 작업은 무료입니다.',
     heading: '모든 모델. 하나의 플랜.',
     lede: '모든 이미지, 영상, 음성 모델에 쓰는 월간 크레딧. 작업을 실행하기 전에 크레딧을 확인합니다. 실패한 작업은 무료입니다.',
     audience: { label: '대상', individual: '개인', business: '비즈니스' },

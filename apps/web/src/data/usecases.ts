@@ -258,7 +258,7 @@ export const USE_CASES: readonly FamilyPage[] = [
     title: 'AI UGC ads that look like posts',
     metaTitle: 'AI UGC Ads Generator for TikTok and Reels | Looptake',
     metaDescription:
-      'Make AI UGC ads: a creator-style clip about your product, ten hooks per angle, cut for every feed and labelled as AI. Start free.',
+      'Make AI UGC ads: a creator-style clip about your product, ten hooks per angle, cut for every feed and labelled as AI. Start free today.',
     lede: 'One product, ten hooks, every feed. Looptake writes the angle, casts an AI creator, shoots the clip with native sound and labels it as AI.',
     hero: ugcClips,
     note: 'Every person in these clips is AI-made. The products are invented.',

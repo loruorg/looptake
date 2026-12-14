@@ -105,7 +105,7 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Krea: AI Video Studio Compared | Looptake',
       metaDescription:
-        'Looptake vs Krea: prices from Krea’s pricing page, relaxed and unlimited rules, and what each does best.',
+        'Looptake vs Krea: prices from Krea’s pricing page, relaxed and unlimited rules, and what each does best. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'Krea Alternatives for AI Video in 2026 | Looptake',
@@ -135,7 +135,7 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Runway: Plans, Models, Unlimited | Looptake',
       metaDescription:
-        'Looptake vs Runway: prices and unlimited rules from Runway’s pricing page, own models against every top model in one studio.',
+        'Looptake vs Runway: prices and unlimited rules from Runway’s pricing page, own models against every top model in one studio. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'Runway Alternatives for AI Video in 2026 | Looptake',
@@ -160,7 +160,7 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs OpenArt: Multi-Scene AI Video | Looptake',
       metaDescription:
-        'Looptake vs OpenArt: both make multi-scene video. Prices from OpenArt’s pricing page, and how each keeps characters.',
+        'Looptake vs OpenArt: both make multi-scene video. Prices from OpenArt’s pricing page, and how each keeps characters. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'OpenArt Alternatives for AI Video in 2026 | Looptake',
@@ -190,7 +190,7 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Magnific (Freepik) for AI Video | Looptake',
       metaDescription:
-        'Looptake vs Magnific, formerly Freepik: prices and Relax mode from Magnific’s pricing page, and what each does best.',
+        'Looptake vs Magnific, formerly Freepik: prices and Relax mode from Magnific’s pricing page, and what each does best. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'Magnific and Freepik Alternatives in 2026 | Looptake',
@@ -220,7 +220,7 @@ export const COMPETITORS: readonly Competitor[] = [
     alternativesMeta: {
       metaTitle: 'Kling AI Alternatives for Video in 2026 | Looptake',
       metaDescription:
-        'Kling AI alternatives: studios and model apps with their published prices, unlimited rules and strengths, plus Looptake.',
+        'Kling AI alternatives: studios and model apps with their published prices, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
     },
   }),
   entry({
@@ -240,7 +240,7 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs LTX Studio: Storyboard to Video | Looptake',
       metaDescription:
-        'Looptake vs LTX Studio: both go from script to storyboard to video. Prices from a 2026 review, and the models each one runs.',
+        'Looptake vs LTX Studio: both go from script to storyboard to video. Prices from a 2026 review, and the models each one runs. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'LTX Studio Alternatives for AI Video in 2026 | Looptake',
@@ -270,7 +270,7 @@ export const COMPETITORS: readonly Competitor[] = [
     alternativesMeta: {
       metaTitle: 'Pika Alternatives for AI Video in 2026 | Looptake',
       metaDescription:
-        'Pika alternatives for AI video and effects: prices as each studio publishes them, unlimited rules and strengths, plus Looptake.',
+        'Pika alternatives for AI video and effects: prices as each studio publishes them, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
     },
   }),
   entry({
@@ -290,12 +290,12 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Hedra: Avatars or Productions | Looptake',
       metaDescription:
-        'Looptake vs Hedra: prices from a 2026 review, talking avatars against multi-shot productions.',
+        'Looptake vs Hedra: prices from a 2026 review, and talking avatars against multi-shot productions with one cast on every top model.',
     },
     alternativesMeta: {
       metaTitle: 'Hedra Alternatives for AI Video in 2026 | Looptake',
       metaDescription:
-        'Hedra alternatives for AI avatars and video: prices as each studio publishes them, unlimited rules and strengths, plus Looptake.',
+        'Hedra alternatives for AI avatars and video: prices as each studio publishes them, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
     },
   }),
   entry({
@@ -315,12 +315,12 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs invideo AI: Agent Video Compared | Looptake',
       metaDescription:
-        'Looptake vs invideo AI: per-seat prices from invideo’s pricing page, its timeline agent, and a studio that generates every shot.',
+        'Looptake vs invideo AI: per-seat prices from invideo’s pricing page, its timeline agent, and a studio that generates every shot. Looptake makes the whole video.',
     },
     alternativesMeta: {
       metaTitle: 'invideo AI Alternatives in 2026 | Looptake',
       metaDescription:
-        'invideo AI alternatives for agent-made video: prices as each studio publishes them, unlimited rules and strengths, plus Looptake.',
+        'invideo AI alternatives for agent-made video: prices as each studio publishes them, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
     },
   }),
 ];

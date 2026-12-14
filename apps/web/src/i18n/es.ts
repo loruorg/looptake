@@ -307,9 +307,9 @@ export const es: Dict = {
     ],
   },
   pricing: {
-    title: 'Precios de Looptake: créditos mensuales para video e imágenes con IA',
+    title: 'Precios de Looptake: créditos mensuales para video IA',
     description:
-      'Planes de Looptake desde {price} al mes con pago anual. Créditos mensuales para cada modelo de imagen, video y voz, modelos ilimitados en cada plan de pago, y un trabajo fallido no cuesta nada.',
+      'Planes de Looptake desde {price} al mes con pago anual. Créditos mensuales para cada modelo de imagen, video y voz, y modelos ilimitados en cada plan.',
     heading: 'Cada modelo. Un plan.',
     lede: 'Créditos mensuales para cada modelo de imagen, video y voz. Ves los créditos antes de que un trabajo se ejecute. Un trabajo fallido no cuesta nada.',
     audience: { label: 'Planes para', individual: 'Individual', business: 'Empresas' },

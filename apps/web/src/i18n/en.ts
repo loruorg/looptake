@@ -189,7 +189,7 @@ export const en = {
   pricing: {
     title: 'Looptake pricing: monthly credits for AI video and images',
     description:
-      'Looptake plans from {price} a month billed yearly. Monthly credits for every image, video and voice model, unlimited models on every paid plan, and a failed job costs nothing.',
+      'Looptake plans from {price} a month billed yearly. Monthly credits for every image, video and voice model, and unlimited models on every paid plan.',
     heading: 'Every model. One plan.',
     lede: 'Monthly credits for every image, video and voice model. See the credits before a job runs. A failed job costs nothing.',
     audience: { label: 'Plans for', individual: 'Individual', business: 'Business' },

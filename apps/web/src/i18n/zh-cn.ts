@@ -276,7 +276,7 @@ export const zhCn: Dict = {
   pricing: {
     title: 'Looptake 价格：AI 视频和图片的每月积分',
     description:
-      'Looptake 套餐按年付费每月 {price} 起。每月积分可用于所有图片、视频和语音模型，每个付费套餐都有无限模型，失败的任务不收费。',
+      'Looptake 套餐按年付费每月 {price} 起。每月积分可用于所有图片、视频和语音模型，每个付费套餐都有无限模型。失败的任务不收费，任务运行前就能看到所需积分。',
     heading: '所有模型。一个套餐。',
     lede: '每月积分可用于所有图片、视频和语音模型。任务运行前就能看到积分。失败的任务不收费。',
     audience: { label: '套餐对象', individual: '个人', business: '企业' },

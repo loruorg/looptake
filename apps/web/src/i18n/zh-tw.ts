@@ -276,7 +276,7 @@ export const zhTw: Dict = {
   pricing: {
     title: 'Looptake 價格：AI 影片和圖片的每月點數',
     description:
-      'Looptake 方案按年付費每月 {price} 起。每月點數可用於所有圖片、影片和語音模型，每個付費方案都有無限模型，失敗的工作不收費。',
+      'Looptake 方案按年付費每月 {price} 起。每月點數可用於所有圖片、影片和語音模型，每個付費方案都有無限模型。失敗的工作不收費，工作執行前就能看到所需點數。',
     heading: '所有模型。一個方案。',
     lede: '每月點數可用於所有圖片、影片和語音模型。工作執行前就能看到點數。失敗的工作不收費。',
     audience: { label: '方案對象', individual: '個人', business: '企業' },
