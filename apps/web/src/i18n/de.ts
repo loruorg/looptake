@@ -107,7 +107,7 @@ export const de: Dict = {
         links: [
           {
             label: 'Higgsfield-Alternative',
-            blurb: 'Keine Credits. Günstiger.',
+            blurb: 'Dieselben Modelle, günstiger.',
           },
           {
             label: 'Alle Vergleiche',
@@ -219,7 +219,7 @@ export const de: Dict = {
     privacy: 'Datenschutz',
     github: 'Looptake auf GitHub',
     ctaTitle: 'Mach den nächsten.',
-    ctaLede: 'Kostenlos starten. Keine Karte. Keine Credits.',
+    ctaLede: 'Kostenlos starten. Keine Karte.',
     start: 'Kostenlos starten',
   },
 
@@ -255,7 +255,7 @@ export const de: Dict = {
     },
     price: {
       title: 'Zum halben Preis.',
-      lede: 'Jedes Top-Modell. Keine Credits. Ein fehlgeschlagener Job kostet nichts.',
+      lede: 'Jedes Top-Modell in einem Plan. Ein fehlgeschlagener Job kostet nichts.',
       cta: 'Preise ansehen',
     },
     ads: {
@@ -276,11 +276,7 @@ export const de: Dict = {
       },
       {
         q: 'Nutzt ihr Credits?',
-        a: 'Nein. Ein Cloud-Plan hat einen Nutzungsbalken, der sich jeden Monat zurücksetzt. Jobs auf den Unlimited-Modellen zählen nie dagegen. Siehe [Preise]({pricingHref}).',
-      },
-      {
-        q: 'Was passiert, wenn meine Nutzung aufgebraucht ist?',
-        a: 'Nutze ein Unlimited-Modell, deine eigenen Anbieter-Schlüssel, einen größeren Plan, oder warte auf den Reset. Es gibt keine Mehrkosten und kein Aufladen.',
+        a: 'Ja. Jeder Plan hat jeden Monat Credits, und ein fehlgeschlagener Job kostet nichts. Siehe [Preise]({pricingHref}).',
       },
       {
         q: 'Wie bleiben Figuren gleich?',

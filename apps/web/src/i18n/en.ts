@@ -104,7 +104,7 @@ export const en = {
     privacy: 'Privacy',
     github: 'Looptake on GitHub',
     ctaTitle: 'Make the next one.',
-    ctaLede: 'Free to start. No card. No credits.',
+    ctaLede: 'Free to start. No card.',
     start: 'Start free',
   },
 
@@ -141,7 +141,7 @@ export const en = {
     },
     price: {
       title: 'Half the price.',
-      lede: 'Every top model. No credits. A failed job costs nothing.',
+      lede: 'Every top model in one plan. A failed job costs nothing.',
       cta: 'See pricing',
     },
     ads: {
@@ -162,11 +162,7 @@ export const en = {
       },
       {
         q: 'Do you use credits?',
-        a: 'No. A Cloud plan has a usage bar that resets every month. Jobs on the unlimited models never count against it. See [pricing]({pricingHref}).',
-      },
-      {
-        q: 'What happens when my usage runs out?',
-        a: 'Run on an unlimited model, use your own provider keys, move up a plan, or wait for the reset. There is no overage and no top-up.',
+        a: 'Yes. Each plan has credits every month, and a failed job costs nothing. See [pricing]({pricingHref}).',
       },
       {
         q: 'How do characters stay the same?',

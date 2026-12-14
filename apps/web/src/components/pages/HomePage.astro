@@ -129,7 +129,7 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
   .lt-home-title {
     margin: 0;
     max-width: 12ch;
-    font-size: clamp(3.5rem, 1rem + 11vw, 12rem);
+    font-size: clamp(4rem, 1rem + 12vw, 12rem);
     line-height: 0.88;
     text-transform: uppercase;
   }
@@ -213,6 +213,10 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
 
   .lt-home-closing {
     padding-top: clamp(4rem, 2rem + 6vw, 9rem);
+  }
+
+  .lt-home-closing :global(.lt-wall-row > .lt-tile) {
+    width: clamp(18rem, 10rem + 24vw, 34rem);
   }
 
   /* Scroll-driven: headings sweep in from the side, the price grows into place. */

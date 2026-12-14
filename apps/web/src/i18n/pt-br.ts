@@ -107,7 +107,7 @@ export const ptBr: Dict = {
         links: [
           {
             label: 'Alternativa ao Higgsfield',
-            blurb: 'Sem créditos. Mais barato.',
+            blurb: 'Os mesmos modelos, mais barato.',
           },
           {
             label: 'Todas as comparações',
@@ -225,7 +225,7 @@ export const ptBr: Dict = {
     privacy: 'Privacidade',
     github: 'Looptake no GitHub',
     ctaTitle: 'Faça o próximo.',
-    ctaLede: 'Comece grátis. Sem cartão. Sem créditos.',
+    ctaLede: 'Comece grátis. Sem cartão.',
     start: 'Comece grátis',
   },
 
@@ -261,7 +261,7 @@ export const ptBr: Dict = {
     },
     price: {
       title: 'Pela metade do preço.',
-      lede: 'Todos os melhores modelos. Sem créditos. Um job que falha não custa nada.',
+      lede: 'Todos os melhores modelos em um plano. Um job que falha não custa nada.',
       cta: 'Ver preços',
     },
     ads: {
@@ -282,11 +282,7 @@ export const ptBr: Dict = {
       },
       {
         q: 'Vocês usam créditos?',
-        a: 'Não. Um plano na nuvem tem uma barra de uso que zera todo mês. Jobs nos modelos ilimitados nunca contam. Veja [preços]({pricingHref}).',
-      },
-      {
-        q: 'O que acontece quando meu uso acaba?',
-        a: 'Use um modelo ilimitado, suas próprias chaves de provedor, um plano maior, ou espere a renovação. Não há cobrança extra nem recarga.',
+        a: 'Sim. Cada plano tem créditos todo mês, e um job que falha não custa nada. Veja os [preços]({pricingHref}).',
       },
       {
         q: 'Como os personagens continuam iguais?',

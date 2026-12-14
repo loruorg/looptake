@@ -38,8 +38,12 @@ const tallSrc = tall.map((c) => c.preview);
 <script>
   import { startReel } from '../../lib/landing/reel';
 
+  // The first poster paints, then the clips start: on a fast connection that is well under a second.
   const root = document.querySelector<HTMLElement>('[data-reel]');
-  if (root) startReel(root);
+  if (root) {
+    if (document.readyState === 'complete') startReel(root);
+    else addEventListener('load', () => startReel(root), { once: true });
+  }
 </script>
 
 <style>

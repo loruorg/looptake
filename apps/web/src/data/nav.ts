@@ -40,7 +40,7 @@ export const HEADER_SECTIONS: readonly NavSection[] = [
     id: 'compare',
     label: 'Compare',
     links: [
-      { href: '/higgsfield-alternative', label: 'Higgsfield alternative', blurb: 'No credits. Lower prices.' },
+      { href: '/higgsfield-alternative', label: 'Higgsfield alternative', blurb: 'Same models, lower prices.' },
       { href: '/compare', label: 'All comparisons', blurb: 'Looptake against other studios.' },
       { href: '/alternatives', label: 'Alternatives', blurb: 'Switching from another tool.' },
       { href: '/best', label: 'Best-of guides', blurb: 'Tool roundups by category.' },
