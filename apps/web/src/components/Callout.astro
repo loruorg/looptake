@@ -1,0 +1,48 @@
+---
+/** An aside in one of three tones. */
+interface Props {
+  /** `note` explains, `warn` prevents a mistake, `plain` is a quiet aside with no tone. */
+  tone?: 'note' | 'warn' | 'plain';
+  /** Overrides the default label. Keep it to one or two words. */
+  label?: string;
+}
+
+const { tone = 'note', label } = Astro.props;
+
+const DEFAULT_LABEL: Record<string, string> = {
+  note: 'Note',
+  warn: 'Careful',
+  plain: '',
+};
+
+const heading = label ?? DEFAULT_LABEL[tone];
+---
+
+<aside
+  class:list={[
+    'lt-callout',
+    tone === 'note' && 'lt-callout-note',
+    tone === 'warn' && 'lt-callout-warn',
+  ]}
+>
+  {heading && <p class="lt-callout-label">{heading}</p>}
+  <div class="lt-callout-body"><slot /></div>
+</aside>
+
+<style>
+  .lt-callout-label {
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-label);
+    font-weight: 650;
+    color: var(--lt-ink);
+    margin: 0 0 var(--lt-space-2);
+  }
+
+  .lt-callout-body :global(> * + *) {
+    margin-top: var(--lt-space-3);
+  }
+
+  .lt-callout-body :global(p) {
+    margin: 0;
+  }
+</style>

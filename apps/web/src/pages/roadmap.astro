@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE_NAME, SUPPORT_CONTACT_EMAIL } from '../lib/site';
+import { webPageSchema } from '../lib/schema';
+
+interface Item {
+  readonly title: string;
+  readonly body: string;
+}
+
+const NEXT: readonly Item[] = [
+  {
+    title: 'More languages',
+    body: 'We plan to add more script and voiceover languages, starting with the ones customers ask for most.',
+  },
+  {
+    title: 'More publishing targets',
+    body: 'We plan to auto-post to Facebook Reels, LinkedIn and X, next to TikTok, Instagram and YouTube.',
+  },
+  {
+    title: 'Canva and Google Drive imports',
+    body: 'We plan to let you pull designs and clips from Canva and Google Drive into a video.',
+  },
+  {
+    title: 'A/B hook testing',
+    body: 'We plan to post two hooks on the same video and keep the one that holds viewers longer.',
+  },
+  {
+    title: 'Combined agency calendar',
+    body: 'We plan to show every client workspace in one calendar view.',
+  },
+];
+---
+
+<Base
+  title="Looptake roadmap: what we plan to build next"
+  description="What Looptake plans to build next: more languages, Facebook Reels, LinkedIn and X publishing, Canva and Drive imports, A/B hook testing and an agency calendar."
+  crumbs={[]}
+  schema={[webPageSchema(`${SITE_NAME} roadmap`, 'What Looptake plans to build next. A direction, not a commitment.', '/roadmap')]}
+>
+  <PageHero
+    title="Roadmap"
+    lede="What we plan to build next. No dates. Plans can change."
+    mood="work"
+    cta={{ href: '/changelog', label: 'What shipped' }}
+    secondary={{ href: '/faq', label: 'FAQ' }}
+  />
+
+  <Section title="Next" narrow>
+    <ol class="lt-roadmap" role="list" data-stagger>
+      {
+        NEXT.map((item) => (
+          <li class="lt-card lt-lift">
+            <h3 class="lt-card-title">{item.title}</h3>
+            <p class="lt-dim">{item.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section title="Tell us what you need" narrow raised>
+    <p data-reveal>
+      Blocked by something missing? Write to <a href={`mailto:${SUPPORT_CONTACT_EMAIL}`}>{SUPPORT_CONTACT_EMAIL}</a>.
+      Requests from customers who are blocked move first. What works today is on the
+      <a href="/ai-video-generator">AI video generator</a> page, and on <a href="/pricing">pricing</a>.
+    </p>
+  </Section>
+</Base>
+
+<style>
+  .lt-roadmap {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+  .lt-roadmap p {
+    margin: var(--lt-space-1) 0 0;
+  }
+</style>

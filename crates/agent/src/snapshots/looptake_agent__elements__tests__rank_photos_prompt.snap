@@ -1,0 +1,88 @@
+---
+source: crates/agent/src/elements.rs
+expression: transcript(&ranked)
+---
+task: script_writing
+schema: element_photos_v1
+maxOutputTokens: 2000
+
+--- system ---
+You check photos for a character reference pack. For each photo say which view it is, how sharp it is, how much of the character is hidden, and whether it is alone in the frame. Then describe how it looks. Describe appearance only: never guess a name, an age, an ethnicity, a job or anything else that is not visible.
+
+--- user ---
+3 photos of one character, numbered from 1 in the order attached.
+
+--- schema ---
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "photos",
+    "description"
+  ],
+  "properties": {
+    "photos": {
+      "type": "array",
+      "description": "One entry per photo, in the order sent.",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "view",
+          "sharpness",
+          "occlusion",
+          "oneSubject",
+          "note"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "description": "The photo's number, from 1.",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "front",
+              "three_quarter",
+              "side",
+              "back",
+              "face",
+              "detail",
+              "wide",
+              "other"
+            ]
+          },
+          "sharpness": {
+            "type": "integer",
+            "description": "0 is blurred, 10 is sharp.",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "occlusion": {
+            "type": "integer",
+            "description": "How much of the subject is hidden by hands, hair, objects, crop or shadow. 0 is nothing, 10 is most of it.",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "oneSubject": {
+            "type": "boolean",
+            "description": "True when the subject is the only person or product in the photo."
+          },
+          "note": {
+            "type": "string",
+            "description": "What is wrong with it, in a few words, or empty."
+          }
+        }
+      }
+    },
+    "description": {
+      "type": "string",
+      "description": "What the subject looks like, in two to four plain sentences a prompt can use: shape, colours, materials, clothes, hair. Appearance only."
+    }
+  }
+}

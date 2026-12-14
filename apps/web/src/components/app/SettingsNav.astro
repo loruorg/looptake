@@ -1,0 +1,365 @@
+---
+/**
+ * The settings sub-navigation. Security is listed though it lives under `/app/security`; Activity
+ * (owner-only), Background work and Sign-up (instance admin only) come last.
+ *
+ * Static markup, styled below. An exact path match gets `aria-current="page"`; another page in the
+ * same section (e.g. `/app/security/totp`) gets `aria-current="true"`. Both are styled the same.
+ * The path is normalised as in `App.astro` (`build.format: 'file'` adds `.html`).
+ */
+export type SettingsSection =
+  | 'account'
+  | 'team'
+  | 'workspaces'
+  | 'brand-kit'
+  | 'white-label'
+  | 'notifications'
+  | 'billing'
+  | 'developers'
+  | 'providers'
+  | 'security'
+  | 'audit'
+  | 'jobs'
+  | 'sign-up';
+
+interface Props {
+  readonly current: SettingsSection;
+}
+
+const { current } = Astro.props;
+
+const here = Astro.url.pathname
+  .replace(/index\.html$/, '')
+  .replace(/\.html$/, '')
+  .replace(/(.)\/$/, '$1');
+
+const LINKS: readonly { readonly id: SettingsSection; readonly href: string; readonly label: string }[] = [
+  // First, and it is the only entry in this list about the person reading it: their own name, the
+  // address they sign in with, and closing the account. Everything below configures the tenant.
+  { id: 'account', href: '/app/settings/account', label: 'Your account' },
+  { id: 'team', href: '/app/settings', label: 'Team' },
+  { id: 'workspaces', href: '/app/settings/workspaces', label: 'Workspaces' },
+  { id: 'brand-kit', href: '/app/settings/brand-kit', label: 'Brand kit' },
+  { id: 'white-label', href: '/app/settings/white-label', label: 'White label' },
+  { id: 'notifications', href: '/app/settings/notifications', label: 'Notifications' },
+  { id: 'billing', href: '/app/settings/billing', label: 'Billing' },
+  { id: 'developers', href: '/app/settings/developers', label: 'API keys' },
+  { id: 'providers', href: '/app/settings/providers', label: 'Providers' },
+  { id: 'security', href: '/app/security', label: 'Security' },
+  { id: 'audit', href: '/app/settings/audit', label: 'Activity' },
+  { id: 'jobs', href: '/app/settings/jobs', label: 'Background work' },
+  { id: 'sign-up', href: '/app/settings/sign-up', label: 'Sign-up' },
+];
+---
+
+<nav class="lt-settings-nav" aria-label="Settings">
+  <div class="lt-settings-tabs">
+    {
+      LINKS.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.href === here ? 'page' : link.id === current ? 'true' : undefined}
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </div>
+</nav>
+
+<style is:global>
+  /*
+    Underlined tabs on a hairline. Eleven tabs are wider than a phone, so the row scrolls sideways
+    with no scrollbar; the edges fade only on the side that has more tabs behind it (a scroll-driven
+    mask where supported, a fixed fade on the right elsewhere).
+  */
+  @property --lt-tabs-fade-start {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @property --lt-tabs-fade-end {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  .lt-settings-nav {
+    margin-bottom: var(--lt-space-6);
+    border-bottom: 1px solid var(--lt-line);
+  }
+
+  .lt-settings-tabs {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    margin-bottom: -1px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--lt-space-12);
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(--lt-tabs-fade-start),
+      #000 calc(100% - var(--lt-tabs-fade-end)),
+      transparent 100%
+    );
+  }
+
+  .lt-settings-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lt-settings-tabs a {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    height: var(--lt-control-h-sm);
+    margin: 0 0 var(--lt-space-2);
+    padding: 0 var(--lt-space-3);
+    border-radius: var(--lt-radius-sm);
+    font-size: var(--lt-step-label);
+    font-weight: 500;
+    color: var(--lt-ink-dim);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--lt-dur-fast) var(--lt-ease-move),
+      color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-settings-tabs a:first-child {
+    margin-left: calc(-1 * var(--lt-space-3));
+  }
+
+  .lt-settings-tabs a:hover {
+    background: var(--lt-muted);
+    color: var(--lt-ink);
+  }
+
+  /* The ring sits inside the tab, so the scrolling row does not clip it. */
+  .lt-settings-tabs a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* The rule under the current tab, laid over the hairline. */
+  .lt-settings-tabs a::after {
+    content: '';
+    position: absolute;
+    left: var(--lt-space-3);
+    right: var(--lt-space-3);
+    bottom: calc(-1 * var(--lt-space-2));
+    height: 2px;
+    border-radius: 2px;
+    background: var(--lt-ink);
+    transform: scaleX(0);
+  }
+
+  /* Any `aria-current`, not only `page`: one entry covers two pages under `/app/security`. */
+  .lt-settings-tabs a[aria-current] {
+    color: var(--lt-ink);
+    font-weight: 600;
+    scroll-initial-target: nearest;
+  }
+
+  .lt-settings-tabs a[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .lt-settings-tabs {
+      animation: lt-tabs-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  @supports not (animation-timeline: scroll()) {
+    @media (max-width: 64rem) {
+      .lt-settings-tabs {
+        --lt-tabs-fade-end: var(--lt-space-8);
+      }
+    }
+  }
+
+  @keyframes lt-tabs-fade {
+    0% {
+      --lt-tabs-fade-start: 0px;
+      --lt-tabs-fade-end: 2rem;
+    }
+
+    8%,
+    92% {
+      --lt-tabs-fade-start: 2rem;
+      --lt-tabs-fade-end: 2rem;
+    }
+
+    100% {
+      --lt-tabs-fade-start: 2rem;
+      --lt-tabs-fade-end: 0px;
+    }
+  }
+  /*
+    Pieces the settings screens share. They live here because this component is on every settings
+    page; each rule is opt-in through an `lt-settings-*` class, so nothing reaches another screen.
+  */
+
+  /* A list of rows inside one card, split by hairlines. */
+  .lt-rows.lt-settings-list {
+    gap: 0;
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-sm);
+    overflow: hidden;
+  }
+
+  .lt-settings-list > .lt-row {
+    justify-content: flex-start;
+    gap: var(--lt-space-2) var(--lt-space-3);
+    padding: var(--lt-space-3) var(--lt-space-4);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .lt-settings-list > .lt-row + .lt-row,
+  .lt-settings-list > .lt-row + .lt-row:hover {
+    border-top: 1px solid var(--lt-line-soft);
+  }
+
+  .lt-settings-list .lt-row-main {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+
+  /* A section never sizes the screen: long codes and chips wrap inside it. */
+  .lt-settings-screen > * {
+    min-width: 0;
+  }
+
+  .lt-settings-list .lt-row-title {
+    gap: var(--lt-space-1) var(--lt-space-2);
+  }
+
+  .lt-settings-list .lt-row-actions {
+    margin-left: auto;
+    gap: var(--lt-space-2);
+  }
+
+  /* The row you are on, or the one the screen is showing: a tinted row. */
+  .lt-settings-list > .lt-row-current,
+  .lt-settings-list > .lt-row[data-selected='true'] {
+    background: var(--lt-muted);
+  }
+
+  .lt-settings-list > .lt-row-muted {
+    background: var(--lt-surface);
+  }
+
+  .lt-settings-list > .lt-row-muted .lt-row-title {
+    color: var(--lt-ink-dim);
+  }
+
+  /* Facts in a row's meta line, split by a dot that is drawn, not read. */
+  .lt-settings-list .lt-row-meta {
+    align-items: center;
+    gap: 2px var(--lt-space-2);
+  }
+
+  .lt-settings-list .lt-row-meta > span + span::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    margin-right: var(--lt-space-2);
+    border-radius: 50%;
+    background: var(--lt-mark);
+    vertical-align: middle;
+  }
+
+  /* On a phone the facts stack, and the actions start under the text rather than the mark. */
+  @media (max-width: 40rem) {
+    .lt-settings-list > .lt-row {
+      align-items: flex-start;
+    }
+
+    .lt-settings-list .lt-row-meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .lt-settings-list .lt-row-meta > span + span::before {
+      display: none;
+    }
+
+    .lt-settings-list .lt-row-actions {
+      flex: 1 1 100%;
+      margin-left: calc(2rem + var(--lt-space-3));
+    }
+  }
+
+  /* A monogram in the pastel it was given. */
+  .lt-mono-mark[data-tone] {
+    background: linear-gradient(135deg, var(--tone), var(--tone-strong));
+  }
+
+  .lt-mono-mark.lt-mono-square {
+    border-radius: var(--lt-radius-sm);
+  }
+
+  /* A role or a state in a pastel pill. The word is the signal; the colour repeats it. */
+  .lt-badge[data-tone] {
+    border-color: transparent;
+    background: var(--tone);
+    color: var(--lt-ink);
+  }
+
+  /* A field that should not run the width of the card. */
+  .lt-settings-narrow {
+    max-width: 26rem;
+  }
+
+  /* The card footer: a note on the left, the action on the right, on the raised ground. */
+  .lt-panel > .lt-settings-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lt-space-2) var(--lt-space-4);
+    margin: var(--lt-space-5) calc(-1 * var(--lt-space-5)) calc(-1 * var(--lt-space-5));
+    padding: var(--lt-space-3) var(--lt-space-5);
+    border-top: 1px solid var(--lt-line);
+    border-radius: 0 0 calc(var(--lt-radius) - 1px) calc(var(--lt-radius) - 1px);
+    background: var(--lt-surface);
+  }
+
+  .lt-settings-foot > p {
+    flex: 1 1 18rem;
+    margin: 0;
+    max-width: var(--lt-measure);
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-settings-foot > :last-child:not(p) {
+    margin-left: auto;
+  }
+
+  /* The card for something that cannot be undone: a rose edge, nothing louder. */
+  .lt-panel.lt-settings-danger {
+    border-color: color-mix(in oklab, var(--lt-pastel-rose-strong) 70%, var(--lt-line));
+  }
+
+  .lt-panel.lt-settings-danger > .lt-settings-foot {
+    border-top-color: color-mix(in oklab, var(--lt-pastel-rose-strong) 45%, var(--lt-line));
+  }
+
+  /* Empty states inside a settings section are a note, not a screen. */
+  .lt-settings-screen .lt-state {
+    padding: var(--lt-space-8) var(--lt-space-6);
+  }
+</style>

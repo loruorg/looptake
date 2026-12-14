@@ -1,0 +1,148 @@
+---
+/** Page shell: head, one JSON-LD graph, header, footer. Pages emit their own h1. */
+import '../styles/global.css';
+import '../styles/site.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_NAME, SITE_ORIGIN, DEFAULT_OG_IMAGE, OG_IMAGE_SIZE, TWITTER_HANDLE } from '../lib/site';
+import { graph, organizationSchema, websiteSchema, breadcrumbSchema, type Crumb } from '../lib/schema';
+import LangSuggest from '../components/LangSuggest.astro';
+import { LOCALE_INFO, alternates, splitPath, t } from '../i18n';
+
+interface Props {
+  /** The `<title>`. Written for a person, under 60 characters so it is not truncated. */
+  title: string;
+  /** The meta description. A sentence a person would read, 140 to 160 characters. */
+  description: string;
+  /** Extra JSON-LD nodes for this page, merged into the one graph. */
+  schema?: object[];
+  /** Set on a page that must not be indexed. Nothing is noindexed by default. */
+  noindex?: boolean;
+  /** Overrides the social card for pages that have their own. */
+  ogImage?: string;
+  /**
+   * The trail, excluding Home and excluding this page's own entry. Supplying it does two
+   * things at once: renders the visible breadcrumb and emits the BreadcrumbList node. They
+   * cannot disagree, because they are the same array.
+   */
+  crumbs?: readonly Crumb[];
+  /** `article` for blog posts. */
+  ogType?: 'website' | 'article';
+  /** Widens the content rail. For reference tables and the app shell, not for prose. */
+  wide?: boolean;
+  /** Suppresses the footer's large call to action, on pages that already end in one. */
+  noCta?: boolean;
+}
+
+const {
+  title,
+  description,
+  schema = [],
+  noindex = false,
+  ogImage = DEFAULT_OG_IMAGE,
+  crumbs,
+  ogType = 'website',
+  wide = false,
+  noCta = false,
+} = Astro.props;
+
+/** Canonical URL without `index.html` or `.html`, matching the sitemap. */
+function canonicalPath(pathname: string): string {
+  const stripped = pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  if (stripped === '/') return '';
+  return stripped.endsWith('/') ? stripped.slice(0, -1) : stripped;
+}
+
+const canonical = `${SITE_ORIGIN}${canonicalPath(Astro.url.pathname)}` || SITE_ORIGIN;
+
+/** The page's language from its path, and its twins in the other languages when it has them. */
+const { lang, path } = splitPath(Astro.url.pathname);
+const locale = LOCALE_INFO[lang];
+const twins = noindex ? [] : alternates(path);
+const absolute = (href: string) => (href === '/' ? SITE_ORIGIN : `${SITE_ORIGIN}${href}`);
+
+const ogImageUrl = ogImage ? new URL(ogImage, SITE_ORIGIN).href : null;
+
+const jsonLd = graph([
+  organizationSchema(),
+  websiteSchema(),
+  ...(crumbs?.length ? [breadcrumbSchema(crumbs)] : []),
+  ...schema,
+]);
+---
+
+<!doctype html>
+<html lang={locale.tag} class="lt-site">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {twins.map((twin) => <link rel="alternate" hreflang={twin.hreflang} href={absolute(twin.href)} />)}
+
+    <link rel="preload" href="/fonts/bricolage.180843e2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted.002189f2.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale.og} />
+    {
+      ogImageUrl && (
+        <>
+          <meta property="og:image" content={ogImageUrl} />
+          <meta property="og:image:width" content={String(OG_IMAGE_SIZE.width)} />
+          <meta property="og:image:height" content={String(OG_IMAGE_SIZE.height)} />
+          <meta property="og:image:alt" content={title} />
+        </>
+      )
+    }
+
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+    {TWITTER_HANDLE && <meta name="twitter:site" content={TWITTER_HANDLE} />}
+
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="color-scheme" content="dark" />
+
+  </head>
+
+  <body>
+    <a class="lt-skip-link" href="#main">{t(lang).common.skip}</a>
+
+    <Nav />
+
+    <main id="main" tabindex="-1">
+      {
+        crumbs?.length ? (
+          <div class:list={['lt-rail', wide && 'lt-rail-wide']} style="padding-top: var(--lt-space-8)">
+            <Breadcrumbs crumbs={crumbs} current={title} />
+          </div>
+        ) : null
+      }
+      <slot />
+    </main>
+
+    <Footer noCta={noCta} />
+    <LangSuggest />
+    <script>
+      import '../lib/reveal';
+    </script>
+
+    {/* JSON-LD sits in body so the stylesheet links come first in head. */}
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+  </body>
+</html>

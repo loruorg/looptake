@@ -1,0 +1,26 @@
+[package]
+name = "looptake-db"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+looptake-core = { workspace = true }
+sqlx = { workspace = true }
+# The app's login role is read from its connection URL (`Db::ensure_login_role`).
+url = { workspace = true }
+percent-encoding = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+# Only the live-database tests need a runtime; they run only when DATABASE_URL is set.
+tokio = { workspace = true }

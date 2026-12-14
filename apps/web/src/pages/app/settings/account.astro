@@ -1,0 +1,198 @@
+---
+/**
+ * Settings: your account, the only settings screen about the person. `client:load`, because it
+ * opens on a text field.
+ */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import AccountSettings from '../../../components/app/AccountSettings.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="Your profile and account"
+  description="Change the name and picture your team sees, check the address you sign in with, and close your account for good."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Your account</h1>
+      <p>
+        This screen is about you rather than about the team. Your name and picture are yours across
+        every team you belong to, and closing your account closes the person, not the company.
+      </p>
+    </div>
+  </div>
+
+  <SettingsNav current="account" />
+
+  <AccountSettings client:load />
+</App>
+
+<style is:global>
+  /*
+    Global rather than scoped: React creates this markup at runtime, which Astro's scoped attribute
+    never reaches. Shared settings pieces (`lt-settings-*`) are in `SettingsNav.astro`; what
+    follows is only this screen.
+  */
+
+  .lt-account > section + section {
+    margin-top: var(--lt-space-8);
+  }
+
+  .lt-account .lt-panel > * + * {
+    margin-top: var(--lt-space-4);
+  }
+
+  /* The two profile fields side by side while there is room. */
+  .lt-account-fields {
+    display: grid;
+    gap: var(--lt-space-4) var(--lt-space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    align-items: start;
+  }
+
+  /* The two facts that are read rather than edited. A definition list because that is what they
+     are: a label and its one value, not a form nobody can submit. */
+  .lt-account-facts {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) 1fr;
+    gap: var(--lt-space-3) 0;
+    margin: 0;
+  }
+
+  .lt-account-facts dd {
+    padding-left: var(--lt-space-6);
+  }
+
+  .lt-account-facts dt {
+    color: var(--lt-ink-dim);
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-account-facts dd {
+    margin: 0;
+    font-weight: 550;
+    overflow-wrap: anywhere;
+  }
+
+  .lt-account-facts dt:not(:first-of-type),
+  .lt-account-facts dt:not(:first-of-type) + dd {
+    padding-top: var(--lt-space-3);
+    border-top: 1px solid var(--lt-line-soft);
+  }
+
+  /*
+    The closure block. A rose edge on the card; the heading, the words and the one red button set
+    it apart.
+  */
+  .lt-account-danger p {
+    max-width: var(--lt-measure);
+    line-height: 1.6;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-account-danger strong,
+  .lt-account-danger .lt-account-final {
+    color: var(--lt-ink);
+  }
+
+  .lt-account .lt-account-danger > p + p {
+    margin-top: var(--lt-space-2);
+  }
+
+  .lt-account-final {
+    font-weight: 600;
+  }
+
+  /* What is standing in the way. Each row is a count, the reason it counts, and the screen that
+     clears it, so the list is a set of instructions rather than a set of complaints. */
+  .lt-account-blockers {
+    padding: var(--lt-space-4);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-surface);
+  }
+
+  .lt-account-blockers h3 {
+    font-size: var(--lt-step-ui);
+    font-weight: 650;
+  }
+
+  .lt-account-blockers > * + * {
+    margin-top: var(--lt-space-2);
+  }
+
+  .lt-account .lt-account-blockers p {
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-account-blockers ul {
+    list-style: none;
+    margin: var(--lt-space-3) 0 0;
+    padding: 0;
+    display: grid;
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+  }
+
+  .lt-account-blockers li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px var(--lt-space-4);
+    align-items: center;
+    padding: var(--lt-space-3);
+  }
+
+  .lt-account-blockers li + li {
+    border-top: 1px solid var(--lt-line-soft);
+  }
+
+  .lt-account-blockers li p {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .lt-account .lt-account-blockers li p:first-child {
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  .lt-account-blockers li .lt-btn {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  @media (max-width: 34rem) {
+    .lt-account-blockers li {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
+
+    .lt-account-blockers li .lt-btn {
+      grid-column: 1;
+      grid-row: auto;
+      margin-top: var(--lt-space-2);
+    }
+  }
+
+  /* The password and the button, in the card's footer. */
+  .lt-account-close-form .lt-field {
+    flex: 1 1 100%;
+  }
+
+  .lt-account-close-form .lt-field-hint {
+    max-width: 34rem;
+  }
+
+  .lt-account-close-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2) var(--lt-space-3);
+  }
+
+  .lt-account-close-row .lt-input {
+    flex: 1 1 14rem;
+    max-width: 22rem;
+  }
+</style>

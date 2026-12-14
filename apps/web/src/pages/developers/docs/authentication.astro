@@ -1,0 +1,101 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import { SCOPES, ERROR_TYPES } from '../../../data/api-spec';
+import { API_BASE, API_KEY_PREFIX } from '../../../lib/site';
+
+const toc = [
+  { id: 'keys', label: 'Keys' },
+  { id: 'headers', label: 'Headers' },
+  { id: 'scopes', label: 'Scopes' },
+  { id: 'failures', label: 'Failures' },
+  { id: 'rotation', label: 'Rotation' },
+];
+
+const unauthorized = ERROR_TYPES.find((e) => e.type === 'unauthorized')!;
+const forbidden = ERROR_TYPES.find((e) => e.type === 'forbidden_scope')!;
+
+const headers = `curl "${API_BASE}/me" -H "Authorization: Bearer $LOOPTAKE_API_KEY"
+curl "${API_BASE}/me" -H "X-API-Key: $LOOPTAKE_API_KEY"`;
+
+const forbiddenSample = `{
+  "success": false,
+  "error": { "type": "forbidden_scope", "message": "This key does not carry posts:write." }
+}`;
+---
+
+<Docs slug="authentication" toc={toc}>
+  <h2 id="keys">Keys</h2>
+  <ul>
+    <li>A key belongs to a team, not a person or a workspace. One key can reach every workspace.</li>
+    <li>Live keys start with <code>{API_KEY_PREFIX}</code>. Test keys start with <code>lt_test_</code> and never post to a platform.</li>
+    <li>A key is shown once and stored as a SHA-256 hash. If you lose it, revoke it and create another.</li>
+    <li>Scopes are fixed when the key is created. Give each job its own key with only the scopes it needs.</li>
+  </ul>
+
+  <h2 id="headers">Headers</h2>
+  <p>
+    Send the key as a Bearer token or in <code>X-API-Key</code>. Both work the same. Never put a
+    key in a URL. <code>GET /me</code> needs no scope and returns the scopes the key carries.
+  </p>
+  <Code code={headers} lang="bash" title="Either header" />
+
+  <h2 id="scopes">Scopes</h2>
+  <p>Every endpoint needs exactly one scope. Read and write are separate.</p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="API scopes">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Scope</th>
+          <th scope="col">Grants</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          SCOPES.map((scope) => (
+            <tr>
+              <th scope="row">
+                <code>{scope.name}</code>
+                {scope.sessionOnly && <span class="lt-pill lt-scope-session">Session only</span>}
+              </th>
+              <td>{scope.grants}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <code>posts:approve</code> is session only: an approval must name a person, so no key can hold
+    it. Use client review links for approvals.
+  </p>
+
+  <h2 id="failures">Failures</h2>
+  <ul>
+    <li>
+      <strong><code>{unauthorized.type}</code> ({unauthorized.status})</strong>: {unauthorized.meaning}{' '}
+      Every auth failure returns this same type and message.
+    </li>
+    <li>
+      <strong><code>{forbidden.type}</code> ({forbidden.status})</strong>: {forbidden.meaning} The
+      message names the missing scope.
+    </li>
+    <li>A resource in another team is <code>404 not_found</code>, never 403.</li>
+  </ul>
+  <Code code={forbiddenSample} lang="json" title="403" />
+
+  <h2 id="rotation">Rotation</h2>
+  <p>
+    Create the new key, deploy it, check <code>lastUsedAt</code> on the old key, then revoke the old
+    one. Revocation applies on the next request. If a key leaks, revoke it first. See{' '}
+    <a href="/developers/docs/errors-and-rate-limits">errors and rate limits</a> for the other
+    error types.
+  </p>
+</Docs>
+
+<style>
+  .lt-scope-session {
+    margin-left: var(--lt-space-2);
+    vertical-align: middle;
+  }
+</style>

@@ -1,0 +1,213 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import FaqList from '../components/FaqList.astro';
+import { CONTENT_RUBRIC, CRITERIA, WEIGHT_TOTAL, scoreText } from '../lib/score';
+import { articleSchema, faqSchema, type FaqEntry } from '../lib/schema';
+
+// Scores are computed at build time with the same function the hook analyzer runs.
+const total = (text: string): number => scoreText(text, CONTENT_RUBRIC).total;
+
+const PRINCIPLES: readonly { readonly title: string; readonly points: readonly string[] }[] = [
+  {
+    title: 'Hooks',
+    points: [
+      'The first second decides. Put the payoff in the first three words.',
+      'Be specific: a number, a price, a name, a time. Vague lines get scrolled past.',
+      'Open a question the viewer wants closed. Do not answer it in the hook.',
+      'Talk to one person ("you"), not to everyone.',
+      'Write ten hooks per idea. Keep the best two.',
+    ],
+  },
+  {
+    title: 'Retention',
+    points: [
+      'Change something on screen every one to three seconds: a cut, a zoom, new text.',
+      'Cut every word that does not move the story. Short-form has no warm-up.',
+      'Pay off the hook. A hook that lies loses the next video too.',
+      'Keep it as short as the idea allows. A full 15 seconds beats a half-watched 60.',
+    ],
+  },
+  {
+    title: 'Loops',
+    points: [
+      'End on a line that leads back into the first frame, so the replay has no visible start.',
+      'Replays count as watch time on every platform.',
+      'Put the reveal near the end, so the viewer stays for it.',
+    ],
+  },
+  {
+    title: 'Captions',
+    points: [
+      'Most viewers start with the sound off. Burn in word-timed captions.',
+      'Keep text inside the safe area, away from the platform buttons.',
+      'The post caption adds context and keywords. Do not repeat the hook word for word.',
+      'Use a few relevant hashtags, not a wall of them.',
+    ],
+  },
+];
+
+const PAIRS: readonly { readonly weak: string; readonly strong: string }[] = [
+  {
+    weak: 'In this video I am going to show you the 3 hooks that worked.',
+    strong: '3 hooks did 90% of the views last month.',
+  },
+  {
+    weak: 'Our coffee tastes better than the stuff you buy at the supermarket.',
+    strong: 'Your supermarket coffee was roasted 4 months ago. Ours was roasted Tuesday.',
+  },
+  {
+    weak: 'We help teams ship content faster.',
+    strong: 'Your team ships content on the week you are busiest. Here is how.',
+  },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Does a high hook score mean a viral video?',
+    a: 'No. It means the first line is strong. Visuals, pacing, payoff and the account also decide views.',
+  },
+  {
+    q: 'How long should an on-screen hook be?',
+    a: 'About five to twelve words, two readable lines in a 9:16 frame.',
+  },
+  {
+    q: 'Can Looptake apply these principles for me?',
+    a: 'Yes. The [AI video generator](/ai-video-generator) writes scored hooks, cuts for retention, burns in animated captions and gives each video a viral score.',
+  },
+];
+---
+
+<Base
+  title="Viral content principles: hooks, retention, loops"
+  description="Short rules for short-form video that travels: how to write hooks, hold retention, build loops and caption for sound-off viewers on TikTok, Reels and Shorts."
+  crumbs={[]}
+  ogType="article"
+  schema={[
+    articleSchema({
+      title: 'Viral content principles: hooks, retention, loops',
+      description: 'Short rules for hooks, retention, loops and captions in short-form video.',
+      path: '/viral-content-principles',
+      published: '2026-10-14',
+    }),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    title="Viral content principles"
+    lede="Short rules for TikTok, Reels and Shorts that people watch to the end."
+    cta={{ href: '/hook-analyzer', label: 'Score a hook' }}
+    secondary={{ href: '/ai-video-generator', label: 'AI video generator' }}
+  />
+
+  <Section title="The principles" id="principles">
+    <div class="lt-vcp-grid" data-stagger>
+      {
+        PRINCIPLES.map((p) => (
+          <article class="lt-card lt-lift">
+            <h3 class="lt-card-title">{p.title}</h3>
+            <ul class="lt-vcp-list">
+              {p.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section
+    title="How a hook is scored"
+    lede={`The hook analyzer grades a line out of ${WEIGHT_TOTAL}. Heavier rows matter more.`}
+    raised
+    narrow
+    id="rubric"
+  >
+    <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Hook criteria" data-reveal>
+      <table class="lt-table">
+        <thead>
+          <tr>
+            <th scope="col">Criterion</th>
+            <th scope="col" class="lt-num">Weight</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            CRITERIA.map((c) => (
+              <tr>
+                <th scope="row">{c.label}</th>
+                <td class="lt-num">{c.weight}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section title="Before and after" lede={`Hook analyzer scores, out of ${WEIGHT_TOTAL}.`} narrow id="examples">
+    <ul class="lt-vcp-pairs" role="list" data-stagger>
+      {
+        PAIRS.map((pair) => (
+          <li class="lt-card">
+            <p class="lt-dim">
+              <span class="lt-num lt-label">{total(pair.weak)}</span> {pair.weak}
+            </p>
+            <p>
+              <span class="lt-num lt-label lt-vcp-good">{total(pair.strong)}</span> {pair.strong}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="Questions" narrow raised id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section title="Let Looptake do it" narrow centered id="cta">
+    <div class="lt-cluster" style="justify-content:center" data-reveal>
+      <p class="lt-lede">Describe a video in one sentence. Get one built on these rules.</p>
+      <a class="lt-btn lt-btn-primary" href="/ai-video-generator">Try the AI video generator</a>
+      <a class="lt-btn lt-btn-quiet" href="/go-viral">How it works</a>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-vcp-grid {
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+  .lt-vcp-list {
+    margin: var(--lt-space-2) 0 0;
+    padding-left: var(--lt-space-4);
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+  .lt-vcp-pairs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+  .lt-vcp-pairs p {
+    margin: 0;
+  }
+  .lt-vcp-pairs p + p {
+    margin-top: var(--lt-space-2);
+  }
+  .lt-vcp-pairs .lt-num {
+    display: inline-block;
+    min-width: 2.5rem;
+    font-weight: 650;
+  }
+  .lt-vcp-good {
+    color: var(--lt-signal);
+  }
+</style>

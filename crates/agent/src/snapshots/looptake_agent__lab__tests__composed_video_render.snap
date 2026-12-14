@@ -1,0 +1,17 @@
+---
+source: crates/agent/src/lab.rs
+expression: composed.prompt
+---
+Goal: Make the viewer laugh, then feel for him.
+Cast:
+- A, barista: A raccoon in a tiny green apron. Voice: dry, tired.
+Set: A closing café at 1am, chairs on tables.
+Beats:
+- 0-2s: He wipes the counter.
+- 2-8s: He looks at the camera and sighs.
+Look: Shot on a phone at night, sodium light.
+Camera: Eye level, 28mm. The camera drifts as if handheld.
+Sound:
+- Dialogue: "Last one, I promise." (quiet).
+- SFX: Cloth on steel.
+Continuity: He stays left of the till.

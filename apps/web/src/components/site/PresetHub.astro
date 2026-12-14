@@ -1,0 +1,137 @@
+---
+/**
+ * The hub of a preset library: a poster headline, then each group as a grid. An entry with a
+ * preview run shows it (hover to play); one without shows its name in poster type.
+ */
+import Base from '../../layouts/Base.astro';
+import Band from './Band.astro';
+import ClipTile from './ClipTile.astro';
+import type { PresetPage } from '../../data/presetPages';
+import { itemListSchema, webPageSchema } from '../../lib/schema';
+
+interface Props {
+  metaTitle: string;
+  metaDescription: string;
+  path: string;
+  title: string;
+  lede: string;
+  pages: readonly PresetPage[];
+  order: readonly string[];
+  cta: { href: string; label: string };
+}
+
+const { metaTitle, metaDescription, path, title, lede, pages, order, cta } = Astro.props;
+const groups = order
+  .map((label) => ({
+    label,
+    items: pages.filter((p) => p.group === label),
+  }))
+  .filter((g) => g.items.length);
+const list = pages.map((p) => ({ name: p.name, href: p.href, description: p.summary }));
+---
+
+<Base
+  title={metaTitle}
+  description={metaDescription}
+  crumbs={[]}
+  schema={[itemListSchema(list, title), webPageSchema(metaTitle, metaDescription, path)]}
+>
+  <Band wide>
+    <header class="lt-band-head">
+      <h1 class="lt-ph-title">{title}</h1>
+      <p>{lede}</p>
+      <div class="lt-actions">
+        <a class="lt-btn lt-btn-primary lt-btn-xl" href={cta.href}>
+          {cta.label} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </header>
+    {
+      groups.map((group) => (
+        <section class="lt-ph-group" aria-label={group.label}>
+          <h2>{group.label}</h2>
+          {group.items.some((item) => item.clip) && (
+            <ul class="lt-ph-grid" role="list">
+              {group.items.map(
+                (item) =>
+                  item.clip && (
+                    <li>
+                      <ClipTile clip={item.clip} label={item.name} title="" href={item.href} play="hover" />
+                    </li>
+                  ),
+              )}
+            </ul>
+          )}
+          {group.items.some((item) => !item.clip) && (
+            <ul class="lt-links lt-ph-more" role="list">
+              {group.items.map(
+                (item) =>
+                  !item.clip && (
+                    <li>
+                      <a href={item.href}>
+                        <b>{item.name}</b>
+                        <span>{item.summary}</span>
+                      </a>
+                    </li>
+                  ),
+              )}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+  </Band>
+</Base>
+
+<script>
+  import { startMedia } from '../../lib/landing/media';
+  startMedia();
+</script>
+
+<style>
+  .lt-ph-title {
+    margin: 0;
+    font-size: var(--lt-step-hero);
+    line-height: var(--lt-leading-hero);
+  }
+
+  .lt-ph-group {
+    margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  .lt-ph-group h2 {
+    margin: 0 0 var(--lt-space-6);
+    font-size: var(--lt-step-display);
+    line-height: var(--lt-leading-display);
+  }
+
+  .lt-ph-grid {
+    display: grid;
+    gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .lt-ph-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .lt-ph-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* One shape for every entry, whatever the clip's own ratio. */
+  .lt-ph-grid :global(.lt-tile) {
+    aspect-ratio: 4 / 5;
+  }
+
+  .lt-ph-more {
+    margin-top: var(--lt-space-4);
+  }
+</style>

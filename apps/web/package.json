@@ -1,0 +1,41 @@
+{
+  "name": "@looptake/web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro sync && tsrs --noEmit --runExternalCode -p tsconfig.json",
+    "test": "node scripts/run-lib-tests.mjs",
+    "fonts": "uv run scripts/subset-fonts.py",
+    "fonts:check": "uv run scripts/subset-fonts.py --check",
+    "postbuild": "node scripts/check-links.mjs && node scripts/check-meta.mjs && node scripts/check-csp.mjs && node scripts/check-schema.mjs && node scripts/check-consent.mjs",
+    "images": "node scripts/gen-images.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsrs": "^7.1.0-rc.4"
+  }
+}

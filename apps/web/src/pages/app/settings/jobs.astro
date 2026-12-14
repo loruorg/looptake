@@ -1,0 +1,57 @@
+---
+/**
+ * Settings: background work.
+ *
+ * `client:load` rather than `client:idle`. This is the screen somebody opens because something has
+ * not happened, and an idle hydration means the answer to "is anything running" arrives after a
+ * delay indistinguishable from the problem they came to look at.
+ */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import Jobs from '../../../components/app/Jobs.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="Background work"
+  description="Every render, publish, crawl and analytics run this team has queued, what state each is in, how many attempts it has left, and the error that stopped the ones that stopped."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Background work</h1>
+      <p>
+        Renders, publishes, website crawls and analytics runs are all done in the background, so a
+        request that starts one comes back before the work is finished. This is that work: what is
+        waiting, what is running, what finished, and what stopped and why.
+      </p>
+    </div>
+  </div>
+
+  <SettingsNav current="jobs" />
+
+  <Jobs client:load />
+</App>
+
+<style is:global>
+  /*
+    Global rather than scoped: React creates this markup at runtime, which Astro's scoped
+    attribute never reaches.
+  */
+
+  /* The worker's own message, verbatim. Monospaced because it is a machine's sentence and not
+     ours — a platform's refusal or a transport error — and wrapped rather than truncated, because
+     the useful half of one of these is usually at the end. */
+  .lt-job-error {
+    display: block;
+    max-width: 34rem;
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .lt-jobs-note {
+    margin-top: var(--lt-space-4);
+    max-width: 46rem;
+  }
+</style>

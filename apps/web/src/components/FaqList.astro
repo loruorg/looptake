@@ -1,0 +1,47 @@
+---
+/** Questions and answers. Use the same array as faqSchema(). */
+import type { FaqEntry } from '../lib/schema';
+import Prose from './Prose.astro';
+
+interface Props {
+  readonly entries: readonly FaqEntry[];
+  /** Opens the first entry, so the pattern is legible without a click. */
+  readonly openFirst?: boolean;
+}
+
+const { entries, openFirst = true } = Astro.props;
+---
+
+<div class="lt-faq-list">
+  {
+    entries.map((entry, i) => (
+      <details class="lt-faq" open={openFirst && i === 0}>
+        <summary>
+          {entry.q}
+          <svg class="lt-faq-mark" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path
+              d="M7 1.5v11M1.5 7h11"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </summary>
+        <p>
+          <Prose text={entry.a} />
+        </p>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .lt-faq-list {
+    max-width: 48rem;
+    border-top: 1px solid var(--lt-line);
+  }
+
+  .lt-faq-list :global(p) {
+    margin: 0;
+  }
+</style>

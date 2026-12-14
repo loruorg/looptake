@@ -1,0 +1,458 @@
+---
+// One blog post: reading column, contents list, end CTA, related posts.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import BlogCover from '../../components/BlogCover.astro';
+import Section from '../../components/Section.astro';
+import { getCollection, render } from 'astro:content';
+import { blogPostingSchema } from '../../lib/schema';
+import type { InferGetStaticPropsType } from 'astro';
+
+export async function getStaticPaths() {
+  const WORDS_PER_MINUTE = 220;
+
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.published.getTime() - a.data.published.getTime(),
+  );
+
+  const summary = (entry: (typeof posts)[number]) => ({
+    slug: entry.id,
+    title: entry.data.title,
+    description: entry.data.description,
+    image: entry.data.image,
+  });
+
+  const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+
+  return posts.map((post, index) => {
+    // Approximate: counts raw markdown tokens.
+    const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+
+    // Unknown slugs and self-references are skipped.
+    const related = post.data.related
+      .filter((slug) => slug !== post.id)
+      .map((slug) => posts.find((entry) => entry.id === slug))
+      .filter((entry) => entry !== undefined)
+      .map(summary);
+
+    return {
+      params: { slug: post.id },
+      props: {
+        post,
+        publishedIso: isoDate(post.data.published),
+        updatedIso: post.data.updated ? isoDate(post.data.updated) : null,
+        wordCount: words,
+        readMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+        // The list is newest first, so the entry before this one is the newer post.
+        newer: index > 0 ? summary(posts[index - 1]) : null,
+        older: index < posts.length - 1 ? summary(posts[index + 1]) : null,
+        related,
+      },
+    };
+  });
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { post, publishedIso, updatedIso, wordCount, readMinutes, newer, older, related } =
+  Astro.props;
+
+const path = `/blog/${post.id}`;
+// The 1200x630 share image sits beside the cover. Posts with no image share the blog's card.
+const ogImage = post.data.image?.replace(/cover\.webp$/, 'og.jpg') ?? '/og/blog.png';
+const { Content, headings } = await render(post);
+
+// Contents list from h2/h3. The anchor plugin appends a '#' to each heading's text.
+const toc = headings
+  .filter((heading) => heading.depth === 2 || heading.depth === 3)
+  .map((heading) => ({
+    depth: heading.depth,
+    slug: heading.slug,
+    text: heading.text.replace(/#$/, '').trim(),
+  }));
+
+const LONG_DATE = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const readable = (iso: string) => LONG_DATE.format(new Date(`${iso}T00:00:00Z`));
+---
+
+<Base
+  title={post.data.metaTitle}
+  description={post.data.description}
+  crumbs={[{ name: 'Blog', href: '/blog' }]}
+  ogType="article"
+  ogImage={ogImage}
+  schema={[
+    blogPostingSchema({
+      title: post.data.title,
+      description: post.data.description,
+      path,
+      published: publishedIso,
+      modified: updatedIso ?? undefined,
+      image: ogImage,
+      wordCount,
+      keywords: post.data.keywords,
+    }),
+  ]}
+>
+  <PageHero title={post.data.title} lede={post.data.description}>
+    <dl class="lt-post-facts">
+      <div>
+        <dt class="lt-label lt-faint">Published</dt>
+        <dd><time datetime={publishedIso}>{readable(publishedIso)}</time></dd>
+      </div>
+      {
+        updatedIso && (
+          <div>
+            <dt class="lt-label lt-faint">Revised</dt>
+            <dd>
+              <time datetime={updatedIso}>{readable(updatedIso)}</time>
+            </dd>
+          </div>
+        )
+      }
+      <div>
+        <dt class="lt-label lt-faint">Read</dt>
+        <dd class="lt-num">{readMinutes} min</dd>
+      </div>
+    </dl>
+    {!post.data.image && <BlogCover slot="aside" id={post.id} hero />}
+  </PageHero>
+
+  <div class="lt-rail lt-post">
+    {
+      toc.length > 0 && (
+        <nav class="lt-post-toc" aria-label="On this page">
+          <ol>
+            {toc.map((heading) => (
+              <li class:list={[heading.depth === 3 && 'lt-post-toc-sub']}>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="lt-post-main">
+      {
+        post.data.image && (
+          <img
+            class="lt-post-image"
+            src={post.data.image}
+            alt={post.data.imageAlt}
+            width="1600"
+            height="894"
+            fetchpriority="high"
+            decoding="async"
+          />
+        )
+      }
+      <article class="lt-prose"><Content /></article>
+
+      <aside class="lt-post-cta" aria-label="Try Looptake" data-reveal>
+        <p class="lt-label lt-faint">Looptake</p>
+        <p class="lt-post-cta-title">Describe a video in one sentence. Get a short built to go viral.</p>
+        <p class="lt-dim">
+          Hook, script, visuals, voiceover, captions and music, rendered for TikTok, Reels and
+          Shorts, then posted on schedule.
+        </p>
+        <div class="lt-cluster">
+          <a class="lt-btn lt-btn-primary lt-btn-sm" href="/ai-video-generator">Try the AI video generator</a>
+          <a class="lt-btn lt-btn-quiet lt-btn-sm" href="/pricing">Pricing</a>
+        </div>
+      </aside>
+
+      {
+        (newer || older) && (
+          <nav class="lt-post-seq" aria-label="More posts">
+            {newer ? (
+              <a class="lt-post-seq-link" rel="prev" href={`/blog/${newer.slug}`}>
+                <span class="lt-label lt-faint">Newer post</span>
+                <span class="lt-post-seq-title">{newer.title}</span>
+              </a>
+            ) : (
+              <span />
+            )}
+            {older && (
+              <a class="lt-post-seq-link lt-post-seq-next" rel="next" href={`/blog/${older.slug}`}>
+                <span class="lt-label lt-faint">Older post</span>
+                <span class="lt-post-seq-title">{older.title}</span>
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </div>
+  </div>
+
+  {
+    related.length > 0 && (
+      <Section title="Read next" id="related">
+        <ul class="lt-post-related" role="list" data-stagger>
+          {related.map((sibling) => (
+            <li>
+              <article class="lt-card lt-linkbox lt-lift lt-post-related-card" data-hover-host>
+                <BlogCover id={sibling.slug} image={sibling.image} />
+                <h3 class="lt-card-title">
+                  <a href={`/blog/${sibling.slug}`}>{sibling.title}</a>
+                </h3>
+                <p class="lt-dim">{sibling.description}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+        <p class="lt-dim lt-post-all">
+          <a href="/blog">All posts</a> · <a href="/resources">Free tools</a> ·{' '}
+          <a href="/faq">FAQ</a>
+        </p>
+      </Section>
+    )
+  }
+</Base>
+
+<script>
+  import { startMedia } from '../../lib/landing/media';
+
+  startMedia();
+</script>
+
+<style>
+  /* ── hero facts ──────────────────────────────────────────────────────── */
+
+  .lt-post-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-3) var(--lt-space-8);
+    margin: 0;
+    padding-top: var(--lt-space-2);
+  }
+
+  .lt-post-facts > div {
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-post-facts dt {
+    font-family: var(--lt-font-mono);
+    text-transform: uppercase;
+    letter-spacing: var(--lt-tracking-caps);
+  }
+
+  .lt-post-facts dd {
+    margin: 0;
+    color: var(--lt-ink);
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-label);
+  }
+
+  /* ── the two-column reading layout ───────────────────────────────────── */
+
+  /* Contents nav is first in the DOM so tab order matches reading order. */
+  .lt-post {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--lt-space-16);
+    align-items: start;
+    padding-bottom: var(--lt-space-16);
+  }
+
+  .lt-post-toc {
+    position: sticky;
+    top: var(--lt-space-16);
+    max-height: calc(100svh - var(--lt-space-24));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: var(--lt-space-2);
+  }
+
+  .lt-post-toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-2);
+    border-left: 1px solid var(--lt-line);
+  }
+
+  .lt-post-toc li {
+    padding-left: var(--lt-space-4);
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-label);
+  }
+
+  .lt-post-toc-sub {
+    padding-left: var(--lt-space-8);
+  }
+
+  .lt-post-toc a {
+    color: var(--lt-ink-dim);
+    text-decoration: none;
+  }
+
+  .lt-post-toc a:hover {
+    color: var(--lt-accent-text);
+  }
+
+  .lt-post-main {
+    min-width: 0;
+    max-width: 46rem;
+  }
+
+  .lt-post-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--lt-space-8);
+    border-radius: var(--lt-radius-lg);
+  }
+
+  /* Markdown tables at label size to fit the reading column. */
+  .lt-prose :global(.lt-table) {
+    font-size: var(--lt-step-label);
+  }
+
+  /* ── sequence ────────────────────────────────────────────────────────── */
+
+  .lt-post-seq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--lt-space-4);
+    margin-top: var(--lt-space-16);
+    padding-top: var(--lt-space-8);
+    border-top: 1px solid var(--lt-line);
+  }
+
+  .lt-post-seq-link {
+    display: grid;
+    gap: var(--lt-space-2);
+    padding: var(--lt-space-4);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    text-decoration: none;
+    transition:
+      border-color var(--lt-dur-fast) var(--lt-ease-move),
+      color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-post-seq-link:hover {
+    border-color: var(--lt-mark);
+  }
+
+  .lt-post-seq-link:hover .lt-post-seq-title {
+    color: var(--lt-accent-text);
+  }
+
+  .lt-post-seq-next {
+    text-align: right;
+  }
+
+  .lt-post-seq-title {
+    color: var(--lt-ink);
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-label);
+    font-weight: 600;
+  }
+
+  /* ── end CTA and related ── */
+
+  .lt-post-cta {
+    display: grid;
+    gap: var(--lt-space-3);
+    margin-top: var(--lt-space-12);
+    padding: var(--lt-space-6);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-lg);
+    background:
+      radial-gradient(60% 120% at 100% 0%, color-mix(in oklab, var(--lt-pastel-lavender) 80%, transparent), transparent 70%),
+      radial-gradient(50% 120% at 0% 100%, color-mix(in oklab, var(--lt-pastel-mint) 70%, transparent), transparent 70%),
+      var(--lt-bg);
+    box-shadow: var(--lt-shadow-sm);
+  }
+
+  .lt-post-cta p {
+    margin: 0;
+  }
+
+  .lt-post-cta-title {
+    color: var(--lt-ink);
+    font-weight: 600;
+  }
+
+  .lt-post-related {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--lt-space-4);
+  }
+
+  .lt-post-related > li {
+    display: flex;
+  }
+
+  .lt-post-related-card {
+    display: grid;
+    gap: var(--lt-space-2);
+    align-content: start;
+    width: 100%;
+    padding: var(--lt-space-2) var(--lt-space-2) var(--lt-space-4);
+  }
+
+  .lt-post-related-card > :not(:global(.lt-cover)) {
+    padding-inline: var(--lt-space-3);
+  }
+
+  .lt-post-related-card > :global(.lt-cover) {
+    margin-bottom: var(--lt-space-2);
+  }
+
+  .lt-post-related-card:hover .lt-card-title {
+    color: var(--lt-accent-text);
+  }
+
+  .lt-post-all {
+    margin-top: var(--lt-space-6);
+  }
+
+  @media (max-width: 60rem) {
+    .lt-post {
+      grid-template-columns: 1fr;
+      gap: var(--lt-space-8);
+    }
+
+    .lt-post-toc {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      padding-bottom: var(--lt-space-4);
+      border-bottom: 1px solid var(--lt-line);
+    }
+
+    .lt-post-toc ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--lt-space-2) var(--lt-space-4);
+      border-left: 0;
+    }
+
+    .lt-post-toc li,
+    .lt-post-toc-sub {
+      padding-left: 0;
+    }
+
+    .lt-post-seq {
+      grid-template-columns: 1fr;
+    }
+
+    .lt-post-seq-next {
+      text-align: left;
+    }
+  }
+</style>

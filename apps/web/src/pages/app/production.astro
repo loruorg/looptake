@@ -1,0 +1,16 @@
+---
+/**
+ * One production, read from `?id=`: its stages, live, and the script, storyboard, edit and review.
+ */
+import App from '../../layouts/App.astro';
+import Board from '../../components/app/productions/Board.tsx';
+import '../../styles/app-screen.css';
+import '../../styles/productions.css';
+---
+
+<App
+  title="Production: script, storyboard, edit and post"
+  description="A production's stages, live: the script, the storyboard frames and takes, the edit with its preview, the review checks and the post."
+>
+  <Board client:load />
+</App>

@@ -1,0 +1,72 @@
+---
+/**
+ * Trends: the formats, topics, sounds and hashtags the worker reads every day, each one a link
+ * into the Lab's Brief. `client:load`, because the screen is the list.
+ */
+import App from '../../layouts/App.astro';
+import Trends from '../../components/app/Trends.tsx';
+import '../../styles/app-screen.css';
+---
+
+<App
+  title="Trends: what to make today"
+  description="Formats, topics, sounds and hashtags trending on TikTok, Instagram and YouTube Shorts, refreshed every day. Each one opens the Lab with a plan request about it."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Trends</h1>
+      <p>
+        What is working on TikTok, Instagram and YouTube Shorts today. Pick one and the Lab's Brief
+        plans three clips on it, priced before anything runs.
+      </p>
+    </div>
+  </div>
+  <Trends client:load />
+</App>
+
+<style is:global>
+  .lt-trends-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .lt-trend-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .lt-trend {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--lt-line);
+    border-radius: 0.75rem;
+  }
+  .lt-trend-rank {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.55;
+    text-align: right;
+  }
+  .lt-trend-title {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .lt-trend-meta {
+    margin: 0.15rem 0 0;
+    font-size: 0.875rem;
+    opacity: 0.7;
+  }
+  @media (max-width: 480px) {
+    .lt-trend {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lt-trend-rank {
+      display: none;
+    }
+  }
+</style>

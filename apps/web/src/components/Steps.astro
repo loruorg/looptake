@@ -1,0 +1,118 @@
+---
+/** Numbered steps. `body` supports the inline-link grammar. */
+import Prose from './Prose.astro';
+
+interface Step {
+  readonly title: string;
+  readonly body: string;
+}
+
+interface Props {
+  readonly steps: readonly Step[];
+  /** Lays the steps out in a row. Default is a column, which reads better on a phone. */
+  readonly horizontal?: boolean;
+}
+
+const { steps, horizontal = false } = Astro.props;
+
+/** Each step's dot takes the next pastel, so a sequence reads as one. */
+const TONES = ['lavender', 'sky', 'mint', 'butter', 'peach', 'rose'] as const;
+---
+
+<ol class:list={['lt-steps', horizontal && 'lt-steps-row']} role="list">
+  {
+    steps.map((step, i) => (
+      <li class="lt-step" style={`--i:${i}`} data-tone={TONES[i % TONES.length]} data-reveal>
+        <div class="lt-step-marker" aria-hidden="true">
+          <span class="lt-num">{String(i + 1).padStart(2, '0')}</span>
+        </div>
+        <div class="lt-step-body">
+          <h3>{step.title}</h3>
+          <p class="lt-dim"><Prose text={step.body} /></p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .lt-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-8);
+    counter-reset: step;
+  }
+
+  .lt-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--lt-space-6);
+    align-items: start;
+    position: relative;
+  }
+
+  .lt-step-marker {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--tone-strong);
+    background: var(--tone);
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    font-weight: 600;
+    color: var(--lt-ink);
+    flex: none;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--lt-bg);
+  }
+
+  /* The connector runs from this step's pastel into the next one's. */
+  .lt-step:not(:last-child) .lt-step-marker::after {
+    content: '';
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    width: 2px;
+    height: calc(var(--lt-space-8) - 4px);
+    transform: translateX(-50%);
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--tone-strong), var(--lt-line));
+  }
+
+  .lt-step-body h3 {
+    font-size: var(--lt-step-title);
+    margin-bottom: var(--lt-space-2);
+  }
+
+  .lt-step-body p {
+    margin: 0;
+    max-width: var(--lt-measure);
+  }
+
+  @media (min-width: 60rem) {
+    .lt-steps-row {
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: var(--lt-space-6);
+    }
+
+    .lt-steps-row .lt-step {
+      grid-template-columns: 1fr;
+      gap: var(--lt-space-4);
+    }
+
+    .lt-steps-row .lt-step:not(:last-child) .lt-step-marker::after {
+      top: 50%;
+      left: calc(100% + 8px);
+      width: 8rem;
+      height: 2px;
+      transform: translateY(-50%);
+      background: linear-gradient(to right, var(--tone-strong), transparent);
+    }
+  }
+</style>

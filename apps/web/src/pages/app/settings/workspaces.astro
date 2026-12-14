@@ -1,0 +1,181 @@
+---
+/**
+ * Settings: workspaces and their brand context.
+ *
+ * `client:idle`. The first act here is reading a brand context, not typing; the create form is
+ * at the bottom of the screen and the island has hydrated long before a person reaches it.
+ */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import Workspaces from '../../../components/app/Workspaces.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="Workspaces and brand context"
+  description="One workspace per brand. Read the identity, audience, tone, angles and palette Looptake derived from the site, and re-read the website when the positioning changes."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Workspaces</h1>
+      <p>
+        A workspace is one brand: its website, the brand context read from it, its accounts and
+        everything it publishes. Billing shows how many the team holds and the limit.
+      </p>
+    </div>
+  </div>
+
+  <SettingsNav current="workspaces" />
+
+  <Workspaces client:idle />
+</App>
+
+<style is:global>
+  /*
+    Global rather than scoped: React creates this markup at runtime, which Astro's scoped
+    attribute never reaches. Shared settings pieces (`lt-settings-*`) are in `SettingsNav.astro`.
+  */
+
+  .lt-ws-screen .lt-note {
+    margin-bottom: var(--lt-space-3);
+  }
+
+  /* An archived workspace's monogram: no colour, a dashed ring. */
+  .lt-ws-screen .lt-row-muted .lt-mono-mark {
+    border: 1px dashed var(--lt-mark);
+    background: var(--lt-bg);
+    color: var(--lt-ink-dim);
+  }
+
+  /* The brand context reads as a document: the label in a narrow column, the value beside it,
+     each pair on its own hairline. */
+  .lt-brand-panel {
+    padding-block: var(--lt-space-2);
+  }
+
+  .lt-brand.lt-kv {
+    gap: 0;
+  }
+
+  .lt-brand > div {
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    gap: var(--lt-space-1) var(--lt-space-6);
+    padding-block: var(--lt-space-3);
+  }
+
+  .lt-brand > div + div {
+    border-top: 1px solid var(--lt-line-soft);
+  }
+
+  .lt-brand dt {
+    padding-top: 1px;
+    color: var(--lt-ink-dim);
+    font-weight: 550;
+  }
+
+  .lt-brand dd {
+    max-width: var(--lt-measure);
+    line-height: 1.6;
+  }
+
+  .lt-brand .lt-chips {
+    max-width: none;
+  }
+
+  .lt-brand .lt-chip {
+    min-height: 1.5rem;
+    border: 1px solid var(--lt-line);
+    background: var(--lt-bg);
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink);
+  }
+
+  @media (max-width: 40rem) {
+    .lt-brand > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* A palette entry: the brand's own colour, with its hex beside it. The swatch is a `style`
+     attribute because the value is data from the API and not a token from the theme. Never the
+     swatch alone: a colour with no label cannot be copied, quoted or checked. */
+  .lt-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+  }
+
+  /* `.lt-swatch` is also the brand kit's bare dot in `app-screen.css`; here it is a chip. */
+  .lt-brand .lt-chip.lt-swatch {
+    width: auto;
+    height: auto;
+    padding-left: 3px;
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-pill);
+  }
+
+  .lt-swatch-dot {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--lt-ink) 14%, transparent);
+    flex: none;
+  }
+
+  /* The panel that holds the loop while a site is being read. */
+  .lt-analyzing {
+    display: grid;
+    gap: var(--lt-space-3);
+    margin-bottom: var(--lt-space-3);
+  }
+
+  .lt-analyzing p {
+    margin: 0;
+    max-width: var(--lt-measure);
+    line-height: 1.55;
+  }
+
+  /* The approval switch (its own component) inside this screen: a full-width card with a quiet
+     heading, since the section head above already names it. */
+  .lt-ws-screen .lt-approval-switch {
+    max-width: none;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-ws-screen .lt-approval-switch h3 {
+    font-size: var(--lt-step-ui);
+    font-weight: 650;
+    letter-spacing: 0;
+  }
+
+  .lt-ws-screen .lt-approval-switch > p,
+  .lt-ws-screen .lt-approval-switch > .lt-alert,
+  .lt-ws-screen .lt-approval-switch > .lt-note {
+    max-width: var(--lt-measure);
+  }
+
+  .lt-ws-screen .lt-approval-switch > p {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: 1.6;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-ws-screen .lt-approval-switch .lt-btn {
+    min-height: var(--lt-control-h-sm);
+    padding-inline: var(--lt-space-3);
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-ws-screen .lt-approval-switch .lt-cluster {
+    gap: var(--lt-space-2);
+  }
+
+  /* The new workspace: name and website side by side, the button in the footer. */
+  .lt-ws-new-row {
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    max-width: 48rem;
+  }
+</style>

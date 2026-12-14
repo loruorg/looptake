@@ -1,0 +1,42 @@
+{
+  "name": "@looptake/mcp",
+  "version": "0.1.0",
+  "mcpName": "com.looptake/looptake",
+  "description": "The Looptake API as Model Context Protocol tools. Generate, schedule and publish short-form video from an agent.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "looptake",
+    "short-form-video",
+    "tiktok",
+    "instagram-reels",
+    "youtube-shorts"
+  ],
+  "homepage": "https://looptake.com/developers/docs/mcp",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "looptake-mcp": "bin/looptake-mcp.mjs"
+  },
+  "exports": {
+    ".": "./src/server.mjs",
+    "./registry": "./src/registry.mjs",
+    "./tools": "./src/tools.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate-registry.mjs",
+    "check:registry": "node scripts/generate-registry.mjs --check",
+    "test": "node --test test/*.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

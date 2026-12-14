@@ -1,0 +1,154 @@
+---
+/**
+ * The shared performance report: one prerendered document at `/report` for every token.
+ *
+ * Tokens are minted at runtime, so `public/_redirects` rewrites `/report/*` onto this page with a
+ * 200 (a 301 would drop the token) and `components/report/ReportScreen.tsx` reads it after mount.
+ * `noindex, nofollow` and out of the sitemap, because the URL is the credential. Uses the reviewer
+ * frame from `styles/review.css`.
+ */
+import Wordmark from '../../components/Wordmark.astro';
+import ReportScreen from '../../components/report/ReportScreen.tsx';
+import { SITE_NAME, SITE_ORIGIN, SUPPORT_CONTACT_EMAIL } from '../../lib/site';
+import { graph, organizationSchema, websiteSchema } from '../../lib/schema';
+import '../../styles/global.css';
+import '../../styles/app-screen.css';
+import '../../styles/review.css';
+import '../../styles/report.css';
+
+const title = 'The performance report you were sent';
+const description =
+  'Somebody using Looptake shared a report of how their short videos performed. It covers one brand over one fixed period, and it needs no account to read.';
+
+/*
+  Strips `.html` as `Base.astro` does. The canonical is the tokenless address, so no token is
+  published.
+*/
+const canonicalPath = Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+const canonical = `${SITE_ORIGIN}${canonicalPath.replace(/\/$/, '')}`;
+
+const jsonLd = graph([organizationSchema(), websiteSchema()]);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="preload" href="/fonts/bricolage.180843e2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted.002189f2.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    {/* No card image, and that is a choice rather than an omission, exactly as on the review
+        page. This URL gets pasted into chat apps by the people who receive it, and every unfurl
+        is a fetch of the address by a service the recipient did not choose. */}
+
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+  </head>
+
+  <body>
+    <a class="lt-skip-link" href="#main">Skip to the main content</a>
+
+    <header class="lt-rv-bar">
+      <div class="lt-rv-bar-inner">
+        {/* Hidden by the island when the team is white-labelled. */}
+        <a href="/" class="lt-rv-brand-mark" aria-label={`${SITE_NAME} home`}><Wordmark /></a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="lt-rv-main">
+      <div class="lt-rv-intro">
+        <h1>A performance report shared with you</h1>
+        <p class="lt-lede lt-rv-brand-mark">
+          Somebody who uses Looptake to publish short videos sent you this link so you can see how
+          those videos did. You need no account and there is nothing to sign up for. The numbers
+          below are the whole page.
+        </p>
+      </div>
+
+      {/* Ahead of the island rather than after it, so a reader with scripting off meets the
+          explanation before the placeholder rows that will never fill in for them. */}
+      <noscript>
+        <div class="lt-error">
+          <p class="lt-error-title">This page needs JavaScript to open your link</p>
+          <p>
+            The figures are fetched by the browser using the code at the end of the address, so
+            with scripting turned off there is nothing here to read. Open the same address in a
+            browser with JavaScript on, or reply to whoever sent it and ask for the numbers another
+            way.
+          </p>
+        </div>
+      </noscript>
+
+      <ReportScreen client:load />
+
+      <section class="lt-prose lt-rv-about lt-rv-brand-mark" aria-labelledby="lt-rp-about">
+        <h2 id="lt-rp-about">What a shared report is</h2>
+        <p>
+          Looptake is a tool for making and publishing short videos. When somebody wants to show a
+          client, a colleague or an investor how a month of that work went, they can create a link
+          like this one and send it on. Whoever receives it gets no account, no password and no
+          seat on anything. They get one page, covering one brand, for a limited time.
+        </p>
+
+        <h3>What this page can and cannot show you</h3>
+        <p>
+          The link carries one brand's published numbers for one stretch of time, and nothing else.
+          There is no account list, no calendar, no draft and no way to ask for a
+          wider range: the period was fixed at the moment the link was made and the page has no
+          control that could change it. That is deliberate rather than missing. A link that gets
+          forwarded around must never turn into a read-only seat on somebody's business, and a
+          report that quietly kept accumulating would show a recipient months of work nobody agreed
+          to send them.
+        </p>
+
+        <h3>Where the numbers come from</h3>
+        <p>
+          Each figure is the count TikTok, Instagram or YouTube itself last reported for a post
+          that has already published. Looptake does not estimate, model or fill any of them in, so a
+          post that has gone out but has not been counted yet reads as a zero rather than as a
+          guess. Captions shown here are the captions those posts carry in public on the account
+          that published them.
+        </p>
+
+        <h3>If this page says the link is not working</h3>
+        <p>
+          Every reason a report link can stop working answers in one identical way, so that nobody
+          testing addresses at random can learn which guess was close. That is why this page will
+          not name a reason. It does not have one to name. The two ordinary ones are that the link
+          reached the end of its life, which every one of them has, or that the person who made it
+          withdrew it. Ask whoever sent the link for a fresh one. Making another and sending it is
+          the whole fix, and it is theirs to do.
+        </p>
+      </section>
+    </main>
+
+    <footer class="lt-rv-foot" role="contentinfo">
+      <p class="lt-label lt-faint">
+        <a href="/terms">Terms</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/privacy">Privacy</a>
+        <span aria-hidden="true"> · </span>
+        <a href={`mailto:${SUPPORT_CONTACT_EMAIL}`}>{SUPPORT_CONTACT_EMAIL}</a>
+      </p>
+    </footer>
+  </body>
+</html>

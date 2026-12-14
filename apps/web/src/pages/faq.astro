@@ -1,0 +1,268 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import LinkCard from '../components/LinkCard.astro';
+import { FORMAT_COUNT } from '../data/formats';
+import { LANGUAGE_COUNT } from '../data/languages';
+import {
+  CLAIMS,
+  FAIR_USE_TEXT,
+  PAST_DUE_GRACE_DAYS,
+} from '../data/plans';
+import { cloudPlan } from '../data/cloudPlans';
+import {
+  API_KEY_PREFIX,
+  CLI_PACKAGE,
+  INVOICE_RETENTION_YEARS,
+  MCP_PACKAGE,
+  MCP_URL,
+  MEDIA_RETENTION,
+  PLATFORMS,
+  SUPPORT_CONTACT_EMAIL,
+} from '../lib/site';
+import { faqSchema, webPageSchema, type FaqEntry } from '../lib/schema';
+
+interface Group {
+  readonly id: string;
+  readonly title: string;
+  readonly entries: readonly FaqEntry[];
+}
+
+const GROUPS: readonly Group[] = [
+  {
+    id: 'product',
+    title: 'The product',
+    entries: [
+      {
+        q: 'What is Looptake?',
+        a: `An [AI video generator](/ai-video-generator) for short-form. Describe the video in one sentence and Looptake writes the hook and script, picks a viral format, builds the visuals, voice, captions and music, renders it in 9:16 and posts it to ${PLATFORMS.join(', ')}.`,
+      },
+      {
+        q: 'What can I start from?',
+        a: 'A prompt, a website URL for brand-aware videos, a link to a viral video to [remix](/viral-video-remix), a long video to [clip into shorts](/clip-long-videos), or a CSV with one row per video.',
+      },
+      {
+        q: 'Which formats are there?',
+        a: `${FORMAT_COUNT} formats that already perform on short-form, such as talking heads, slideshows, wall of text and green-screen memes. Pick one, or let Looptake pick for your topic.`,
+      },
+      {
+        q: 'Do I need to film or show my face?',
+        a: 'No. Videos use AI clips and images, text and [AI avatars and influencers](/ai-influencers). You can add your own clips.',
+      },
+      {
+        q: 'Which languages are supported?',
+        a: `Scripts and voiceover in ${LANGUAGE_COUNT} languages. The script is written in the language, not translated after.`,
+      },
+      {
+        q: 'Can I edit the result?',
+        a: 'Yes. The scene editor changes text, clips, voice, captions and music per scene. Each video also gets a viral score, so you see weak hooks before you post.',
+      },
+    ],
+  },
+  {
+    id: 'pricing',
+    title: 'Plans and billing',
+    entries: [
+      {
+        q: 'How does billing work?',
+        a: `${CLAIMS.plans} ${CLAIMS.billing} See [pricing](/pricing).`,
+      },
+      {
+        q: 'What does a plan include?',
+        a: 'A monthly amount of model usage at the provider’s price: clips, images, voice, music, avatars, and writing by a language model such as scripts, hooks and briefs. Scheduling, posting, editing and analytics use none of it. The app shows it as a share of the month.',
+      },
+      {
+        q: 'What are unlimited models?',
+        a: `Paid plans run some image and video models without counting them, at set quality. ${FAIR_USE_TEXT}`,
+      },
+      {
+        q: 'What happens when the month is used up?',
+        a: 'Jobs on other models stop until the next period. Run on an unlimited model, use your own provider keys, upgrade, or wait for the reset. There is no overage charge.',
+      },
+      {
+        q: 'What does a failed job cost?',
+        a: 'Nothing. What it held of the month is released.',
+      },
+      {
+        q: 'Can I pay yearly?',
+        a: 'Yes. Yearly billing costs less a month. Change or cancel the plan at any time in the billing portal: an upgrade applies now, a downgrade at the end of the period.',
+      },
+      {
+        q: 'What if a payment fails?',
+        a: `The plan keeps working for ${PAST_DUE_GRACE_DAYS} days. If the card is not fixed by then, the team moves to the free plan.`,
+      },
+      {
+        q: 'How many jobs run at once?',
+        a: `It depends on the plan: ${cloudPlan('starter').parallel} on Starter, ${cloudPlan('plus').parallel} on Plus and ${cloudPlan('ultra').parallel} on Ultra. Team and Scale add jobs for each seat.`,
+      },
+      {
+        q: 'How do seats work?',
+        a: `Starter, Plus and Ultra are for one person. Team takes ${cloudPlan('team').seats?.min} to ${cloudPlan('team').seats?.max} seats and Scale ${cloudPlan('scale').seats?.min} to ${cloudPlan('scale').seats?.max}, billed per seat, with one shared pool.`,
+      },
+      {
+        q: 'Do I need a plan to self-host?',
+        a: 'No. A self-hosted server has no plans and no limits. It shows what each job cost at the provider, and you can set spend caps.',
+      },
+    ],
+  },
+  {
+    id: 'teams',
+    title: 'Teams and agencies',
+    entries: [
+      {
+        q: 'Does Looptake work for agencies?',
+        a: 'Yes. Each client gets a workspace with its own brand kit, accounts and calendar. Roles are owner, admin, editor and client, and every action goes to the audit log. See [Looptake for agencies](/for/agencies).',
+      },
+      {
+        q: 'How do client approvals work?',
+        a: 'Send a review link. The client approves, rejects or comments without an account.',
+      },
+      {
+        q: 'Is there white label?',
+        a: 'Yes, for every team. Review pages and reports show your name, logo and colours.',
+      },
+      {
+        q: 'What is a brand kit?',
+        a: 'Logo, colours, fonts, voice, caption style and outro, applied to every render in the workspace.',
+      },
+    ],
+  },
+  {
+    id: 'publishing',
+    title: 'Publishing',
+    entries: [
+      {
+        q: 'Can Looptake post for me?',
+        a: `Yes, through [ViceVox](/integrations#vicevox). Connect ${PLATFORMS.join(', ')} and other networks in ViceVox, then connect ViceVox once in Looptake, by approving Looptake in ViceVox or with one API key for the team. Set a time, then edit or cancel the post from the calendar or the Posts page before publishing starts.`,
+      },
+      {
+        q: 'Does it learn from results?',
+        a: 'Yes. Analytics per post, account and hook feed the next batch, and trends feed new hooks.',
+      },
+    ],
+  },
+  {
+    id: 'developers',
+    title: 'API, CLI and MCP',
+    entries: [
+      {
+        q: 'Is there an API?',
+        a: `Yes, for every team. A REST API with scoped keys (prefix ${API_KEY_PREFIX}), webhooks and OpenAPI 3.1. See [the developer docs](/developers).`,
+      },
+      {
+        q: 'Is there a CLI?',
+        a: `Yes: npx ${CLI_PACKAGE}. It prints JSON for scripts and can wait until a post is live.`,
+      },
+      {
+        q: 'Can an AI agent use Looptake?',
+        a: `Yes, through MCP. Use the hosted endpoint at ${MCP_URL} with your API key as a Bearer token, or run ${MCP_PACKAGE} locally over stdio. See [agents](/agents).`,
+      },
+    ],
+  },
+  {
+    id: 'data',
+    title: 'Rights and data',
+    entries: [
+      {
+        q: 'Do I own the videos?',
+        a: 'Yes. You can use them commercially, including in paid ads. Do not present an AI presenter as a real person or a real customer. See the [terms](/terms).',
+      },
+      {
+        q: 'How long are my videos kept?',
+        a: `Media is kept ${MEDIA_RETENTION}. Paid invoices are kept ${INVOICE_RETENTION_YEARS} years, as tax law requires.`,
+      },
+      {
+        q: 'Is my data private?',
+        a: `Each team's data is isolated at the database level. Social tokens are encrypted at rest. See the [privacy notice](/privacy), or write to ${SUPPORT_CONTACT_EMAIL}.`,
+      },
+    ],
+  },
+];
+
+const ALL: readonly FaqEntry[] = GROUPS.flatMap((group) => group.entries);
+
+const next = [
+  { href: '/pricing', title: 'Pricing', blurb: 'Plans, unlimited models and model prices.' },
+  { href: '/go-viral', title: 'How it works', blurb: 'From one sentence to a posted video.' },
+  { href: '/product-demo', title: 'Product demo', blurb: 'See it run, no sign-up.' },
+  { href: '/roadmap', title: 'Roadmap', blurb: 'What we plan to build next.' },
+];
+---
+
+<Base
+  title="Looptake FAQ: plans, billing, agencies, API"
+  description="Answers about Looptake: inputs, formats, AI avatars, plans and billing, white label for agencies, auto-posting, the API, MCP and your data."
+  crumbs={[]}
+  schema={[
+    faqSchema(ALL),
+    webPageSchema(
+      'Looptake FAQ',
+      'Answers about Looptake inputs, formats, plans, billing, agencies, auto-posting, the API and data.',
+      '/faq',
+    ),
+  ]}
+>
+  <PageHero
+    title="Questions and answers"
+    lede={`Short answers. Anything else: ${SUPPORT_CONTACT_EMAIL}.`}
+    mood="think"
+  >
+    <nav class="lt-faq-jump" aria-label="Question groups" data-stagger>
+      {
+        GROUPS.map((group) => (
+          <a class="lt-pill" href={`#${group.id}`}>
+            {group.title}
+          </a>
+        ))
+      }
+    </nav>
+  </PageHero>
+
+  {
+    GROUPS.map((group, i) => (
+      <Section title={group.title} narrow raised={i % 2 === 1} id={group.id}>
+        <FaqList entries={group.entries} openFirst={i === 0} />
+      </Section>
+    ))
+  }
+
+  <Section title="Read next">
+    <ul class="lt-faq-next" role="list" data-stagger>
+      {
+        next.map((n) => (
+          <li class="lt-lift">
+            <LinkCard href={n.href} title={n.title} blurb={n.blurb} />
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+</Base>
+
+<style>
+  .lt-faq-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+  }
+  .lt-faq-jump a {
+    text-decoration: none;
+    transition:
+      border-color var(--lt-dur-fast) var(--lt-ease-move),
+      color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+  .lt-faq-jump a:hover {
+    border-color: var(--lt-mark);
+    color: var(--lt-ink);
+  }
+  .lt-faq-next {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  }
+</style>

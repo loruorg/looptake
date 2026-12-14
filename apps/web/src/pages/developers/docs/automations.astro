@@ -1,0 +1,102 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import { API_BASE } from '../../../lib/site';
+
+const toc = [
+  { id: 'states', label: 'States' },
+  { id: 'create', label: 'Create' },
+  { id: 'generate', label: 'Generate and review' },
+  { id: 'launch', label: 'Launch' },
+  { id: 'after', label: 'After launch' },
+];
+
+const STATES = [
+  { status: 'draft', legal: 'PATCH, generate' },
+  { status: 'generating', legal: 'Wait. Poll GET /automations/{id}.' },
+  { status: 'review', legal: 'Read posts, launch' },
+  { status: 'launched', legal: 'extend, pause, cancel' },
+  { status: 'paused', legal: 'resume, cancel' },
+];
+
+const create = `curl -X POST "${API_BASE}/automations" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "name": "September daily",
+    "cadence": { "postsPerDay": 1, "days": 30, "startDate": "2026-09-01", "times": ["15:00"], "timezone": "Europe/Lisbon" },
+    "selectedAccounts": { "vicevox": ["ff9d429b-07c5-4320-a98c-ac6e1791b828"] }
+  }'`;
+
+const run = `# Fill every slot. Returns 202; poll until the status is review.
+curl -X POST "${API_BASE}/automations/4ecde50a-7af3-43b9-b66e-a36422c7e51f/generate" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY"
+
+# Review the batch.
+curl "${API_BASE}/automations/4ecde50a-7af3-43b9-b66e-a36422c7e51f/posts" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY"
+
+# Schedule all of it.
+curl -X POST "${API_BASE}/automations/4ecde50a-7af3-43b9-b66e-a36422c7e51f/launch" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Idempotency-Key: $(uuidgen)"`;
+---
+
+<Docs slug="automations" toc={toc}>
+  <h2 id="states">States</h2>
+  <p>The status decides which call is allowed. Any other call returns <code>409 conflict</code>.</p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Automation states">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Status</th>
+          <th scope="col">Allowed</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          STATES.map((s) => (
+            <tr>
+              <th scope="row"><code>{s.status}</code></th>
+              <td>{s.legal}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="create">Create</h2>
+  <p>
+    <code>cadence</code> is <code>postsPerDay</code>, <code>days</code>, <code>startDate</code>,{' '}
+    <code>times</code> and <code>timezone</code>. Default: one post a day for seven days from
+    tomorrow. <code>selectedAccounts</code> takes the <code>vicevox</code> key with ViceVox account
+    ids. Edit with <code>PATCH</code> while in draft only.
+  </p>
+  <Code code={create} lang="bash" title="Request" />
+
+  <h2 id="generate">Generate and review</h2>
+  <p>
+    <code>generate</code> writes one post per slot and moves the run to <code>review</code>. It
+    publishes nothing. <code>GET /automations/{'{id}'}/posts</code> is the review queue; these posts
+    do not appear in <code>GET /generations</code>.
+  </p>
+  <Code code={run} lang="bash" title="Generate, review, launch" />
+
+  <h2 id="launch">Launch</h2>
+  <p>
+    <code>launch</code> schedules every post in the run. Send an <code>Idempotency-Key</code> so a
+    retry cannot schedule the month twice.
+  </p>
+
+  <h2 id="after">After launch</h2>
+  <ul>
+    <li><code>extend</code> adds days at the same rhythm, with no gap.</li>
+    <li><code>pause</code> holds unpublished posts; <code>resume</code> releases them.</li>
+    <li><code>cancel</code> cancels every post not yet published. Published posts stay.</li>
+  </ul>
+  <p>
+    See <a href="/tiktok-automation">Automations</a> for the product view, and the{' '}
+    <a href="/developers/reference#automations">reference</a> for every field.
+  </p>
+</Docs>

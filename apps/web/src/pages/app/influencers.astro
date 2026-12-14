@@ -1,0 +1,264 @@
+---
+/**
+ * AI influencers. `client:idle`: the screen opens on a list that needs a request anyway. The
+ * island renders the `h1`.
+ */
+import App from '../../layouts/App.astro';
+import Influencers from '../../components/app/Influencers.tsx';
+import '../../styles/app-screen.css';
+---
+
+<App
+  title="Looptake AI influencers"
+  description="Create reusable AI presenters and render lip-synced talking-head videos from them, with the share of the month of every render shown before you start it."
+>
+  <Influencers client:idle />
+</App>
+
+<style is:global>
+  /*
+    This screen's own styles. Global, because React creates this markup at runtime (see `sign-in.astro`). Shared pieces come
+    from `styles/app-screen.css`.
+    The accent is only on the button that uses the plan.
+  */
+
+  /* A button that reads as a link because it changes the view rather than the URL. */
+  .lt-back,
+  .lt-linkish {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--lt-ink);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .lt-back {
+    color: var(--lt-ink-dim);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .lt-back::before {
+    content: '← ';
+  }
+
+  .lt-back:hover,
+  .lt-linkish:hover {
+    color: var(--lt-accent-text);
+  }
+
+  .lt-linkish {
+    font-weight: 650;
+  }
+
+  /* The price on the button itself, after a rule. */
+  .lt-btn-cost {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    padding-left: var(--lt-space-2);
+    border-left: 1px solid color-mix(in oklab, var(--lt-accent-ink) 40%, transparent);
+    opacity: 0.85;
+  }
+
+  /* The whole word is wider than the abbreviation, and `.lt-btn` never wraps. A button carrying a
+     price is allowed to take two lines rather than run off the edge of a phone; the label and the
+     price stay two fields either way. */
+  .lt-btn:has(> .lt-btn-cost) {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .lt-panel-lede {
+    max-width: var(--lt-measure);
+    font-size: var(--lt-step-label);
+    line-height: 1.55;
+    margin-bottom: var(--lt-space-4);
+  }
+
+  .lt-form {
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+
+  .lt-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: var(--lt-space-4);
+  }
+
+  .lt-form-error {
+    margin-bottom: 0;
+  }
+
+  .lt-form-actions {
+    align-items: center;
+    margin-top: var(--lt-space-2);
+  }
+
+  .lt-inf-title {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-4);
+  }
+
+  /* The monogram that stands in for a portrait the content policy will not load. Larger on the
+     detail screen, where it is the only thing standing in for a face. */
+  .lt-mono-mark-lg {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: var(--lt-step-body);
+  }
+
+  .lt-kv-row {
+    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  }
+
+  .lt-inf-tags {
+    margin-top: var(--lt-space-4);
+  }
+
+  /* Consent, separated from the attributes above it by a rule rather than by whitespace.
+     The attributes describe the character; this says whether the character may be rendered at
+     all, and the two should not read as items in one list. */
+  .lt-consent {
+    display: grid;
+    gap: var(--lt-space-2);
+    margin-top: var(--lt-space-6);
+    padding-top: var(--lt-space-4);
+    border-top: 1px solid var(--lt-mark);
+  }
+
+  .lt-consent p {
+    margin: 0;
+    max-width: var(--lt-measure);
+  }
+
+  /* The two commands that lodge a release. A numbered list because they are ordered — the second
+     one names what the first one returned — and the code sits on its own line at every width,
+     since a wrapped command is one somebody copies half of. */
+  .lt-steps {
+    display: grid;
+    gap: var(--lt-space-3);
+    margin: 0;
+    padding-left: var(--lt-space-6);
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-steps code {
+    display: block;
+    margin-bottom: var(--lt-space-1);
+    overflow-wrap: anywhere;
+    color: var(--lt-ink);
+  }
+
+  /* Runs a withdrawal did not stop, each with a cancel control. Takes focus when it appears. */
+  .lt-consent-runs {
+    display: grid;
+    gap: var(--lt-space-3);
+    margin-top: var(--lt-space-2);
+  }
+
+  .lt-consent-runs .lt-row-meta {
+    max-width: var(--lt-measure);
+  }
+
+  /* ── the character grid ──────────────────────────────────────────────── */
+
+  .lt-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+    gap: var(--lt-space-4);
+  }
+
+  .lt-card-row {
+    display: grid;
+    gap: var(--lt-space-3);
+    align-content: start;
+    padding: var(--lt-space-4);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
+    transition: border-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-card-row:hover,
+  .lt-card-row:focus-within {
+    border-color: var(--lt-mark);
+  }
+
+  .lt-card-head {
+    display: flex;
+    gap: var(--lt-space-3);
+    align-items: flex-start;
+  }
+
+  .lt-card-desc {
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+    color: var(--lt-ink-dim);
+    /* Three lines is enough to tell two characters apart; the rest is on the detail screen. */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── the duration control ────────────────────────────────────────────── */
+
+  .lt-duration-row {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-4);
+  }
+
+  /*
+    The slider sets the price, so it gets the accent. `accent-color` keeps the native control.
+  */
+  .lt-range {
+    flex: 1 1 12rem;
+    min-height: 2.75rem;
+    accent-color: var(--lt-accent);
+  }
+
+  .lt-duration-value {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-title);
+    line-height: 1;
+    min-width: 4ch;
+    text-align: right;
+    color: var(--lt-ink);
+  }
+
+  .lt-render-status:empty {
+    display: none;
+  }
+
+  .lt-note-head {
+    font-weight: 650;
+    color: var(--lt-ink);
+  }
+
+  .lt-video-script {
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+    color: var(--lt-ink-dim);
+    max-width: var(--lt-measure);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 46rem) {
+    .lt-duration-row {
+      flex-wrap: wrap;
+    }
+  }
+</style>

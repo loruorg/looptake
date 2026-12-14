@@ -1,0 +1,141 @@
+---
+/**
+ * The language switcher, in the nav and the footer. Each language links to this page's twin, or
+ * to that language's home page when this page is English only. A `<details>`, so it works without
+ * JavaScript; the script only closes it on an outside click or Escape.
+ */
+import { LOCALES, LOCALE_INFO, splitPath, switchHref, t } from '../i18n';
+
+interface Props {
+  /** `nav` shows the language tag, `footer` the language's name. */
+  variant?: 'nav' | 'footer' | 'sheet';
+}
+
+const { variant = 'nav' } = Astro.props;
+const { lang } = splitPath(Astro.url.pathname);
+const label = t(lang).language.label;
+const current = LOCALE_INFO[lang];
+---
+
+<details class:list={['lt-lang', `lt-lang-${variant}`]} data-lang-switch>
+  <summary aria-label={`${label}: ${current.name}`}>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3" />
+      <path d="M1.75 8h12.5M8 1.75c1.8 1.9 2.7 4 2.7 6.25S9.8 12.35 8 14.25M8 1.75C6.2 3.65 5.3 5.75 5.3 8s.9 4.35 2.7 6.25" stroke="currentColor" stroke-width="1.3" />
+    </svg>
+    <span>{variant === 'nav' ? current.tag.toUpperCase() : current.name}</span>
+  </summary>
+  <ul class="lt-lang-list" role="list">
+    {
+      LOCALES.map((l) => (
+        <li>
+          <a
+            href={switchHref(Astro.url.pathname, l)}
+            hreflang={LOCALE_INFO[l].tag}
+            lang={LOCALE_INFO[l].tag}
+            aria-current={l === lang ? 'true' : undefined}
+          >
+            {LOCALE_INFO[l].name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<script>
+  const switches = [...document.querySelectorAll<HTMLDetailsElement>('[data-lang-switch]')];
+  document.addEventListener('click', (e) => {
+    for (const d of switches) if (d.open && !d.contains(e.target as Node)) d.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const d of switches) d.open = false;
+  });
+</script>
+
+<style>
+  .lt-lang {
+    position: relative;
+  }
+  .lt-lang summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    min-height: var(--lt-control-h);
+    padding: 0 var(--lt-space-3);
+    border-radius: var(--lt-radius-sm);
+    color: var(--lt-ink-dim);
+    font-size: var(--lt-step-label);
+    font-weight: 550;
+    cursor: pointer;
+    list-style: none;
+  }
+  .lt-lang summary::-webkit-details-marker {
+    display: none;
+  }
+  .lt-lang summary:hover,
+  .lt-lang[open] summary {
+    color: var(--lt-ink);
+    background: var(--lt-muted);
+  }
+  .lt-lang-list {
+    position: absolute;
+    z-index: 60;
+    right: 0;
+    top: calc(100% + var(--lt-space-2));
+    min-width: 12rem;
+    margin: 0;
+    padding: var(--lt-space-1);
+    list-style: none;
+    background: var(--lt-bg);
+    border-radius: var(--lt-radius);
+    box-shadow: var(--lt-shadow-pop);
+    transform-origin: top right;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-lang[open] .lt-lang-list {
+      animation: lt-lang-in var(--lt-dur-spring) var(--lt-ease-spring);
+    }
+    .lt-lang-sheet[open] .lt-lang-list {
+      animation: none;
+    }
+  }
+  @keyframes lt-lang-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.96);
+    }
+  }
+  .lt-lang-footer .lt-lang-list {
+    top: auto;
+    bottom: calc(100% + var(--lt-space-2));
+    left: 0;
+    right: auto;
+    transform-origin: bottom left;
+  }
+  .lt-lang-sheet .lt-lang-list {
+    position: static;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+  .lt-lang-list a {
+    display: block;
+    padding: var(--lt-space-2) var(--lt-space-3);
+    border-radius: var(--lt-radius-sm);
+    color: var(--lt-ink-dim);
+    text-decoration: none;
+    font-size: var(--lt-step-label);
+  }
+  .lt-lang-list a:hover {
+    color: var(--lt-ink);
+    background: var(--lt-muted);
+  }
+  .lt-lang-list a[aria-current='true'] {
+    color: var(--lt-ink);
+    font-weight: 600;
+    background: var(--lt-surface);
+  }
+</style>

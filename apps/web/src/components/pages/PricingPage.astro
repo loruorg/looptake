@@ -1,0 +1,454 @@
+---
+/**
+ * Pricing, in any language: the Cloud plans with an Individual/Business and a Monthly/Yearly
+ * switch (radio buttons and `:has()`, no script), the self-host column, Looptake beside
+ * Higgsfield, and the questions. Every figure comes from `data/cloudPlans.ts` or
+ * `data/higgsfield.ts`.
+ */
+import Base from '../../layouts/Base.astro';
+import Band from '../site/Band.astro';
+import CloseBand from '../site/CloseBand.astro';
+import FaqList from '../FaqList.astro';
+import { CLOUD_PLANS, FAIR_USE, FROM_USD, MAX_SAVE_PERCENT, POPULAR, modelName, type CloudPlan } from '../../data/cloudPlans';
+import { HIGGSFIELD_CHECKED, HIGGSFIELD_PLANS, HIGGSFIELD_SOURCES } from '../../data/higgsfield';
+import { START_HREF } from '../../data/home';
+import { SUPPORT_CONTACT_EMAIL } from '../../lib/site';
+import { softwareApplicationSchema, faqSchema, type FaqEntry } from '../../lib/schema';
+import { t, fmt, num, LOCALE_INFO, type Locale } from '../../i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const dict = t(lang);
+const k = dict.pricing;
+
+const money = (usd: number) => `$${num(usd, lang)}`;
+const from = money(FROM_USD);
+
+const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
+  q: entry.q,
+  a: fmt(entry.a, {
+    images: num(FAIR_USE.images, lang),
+    video: num(FAIR_USE.videoDrafts, lang),
+    wait: FAIR_USE.waitMinutes,
+    openSourceHref: '/open-source',
+  }),
+}));
+
+const unlimitedOf = (plan: CloudPlan) =>
+  [...plan.unlimitedImages, ...plan.unlimitedVideo].map((u) => `${modelName(u.model)} (${u.setting})`);
+
+const featuresOf = (plan: CloudPlan): readonly string[] => {
+  if (plan.id === 'free') return k.features.free;
+  const extra = plan.id === 'team' ? k.features.team : plan.id === 'scale' ? k.features.scale : plan.id === 'enterprise' ? k.features.enterprise : [];
+  return [...extra, ...k.features.paid];
+};
+
+const ctaOf = (plan: CloudPlan) =>
+  plan.id === 'free'
+    ? { href: START_HREF, label: k.start }
+    : plan.id === 'enterprise'
+      ? { href: `mailto:${SUPPORT_CONTACT_EMAIL}?subject=Looptake%20Enterprise`, label: k.contact }
+      : { href: `/app/sign-up?plan=${plan.id}&next=${encodeURIComponent('/app/settings/billing')}`, label: fmt(k.choose, { plan: plan.name }) };
+
+/** Looptake against Higgsfield, row by row. */
+const c = k.compare;
+const ours = (id: 'starter' | 'plus' | 'ultra' | 'team' | 'scale') => {
+  const plan = CLOUD_PLANS.find((p) => p.id === id);
+  return plan && plan.monthly !== null && plan.yearly !== null
+    ? `${plan.name}: ${fmt(c.price, { m: money(plan.monthly), y: money(plan.yearly) })}`
+    : '';
+};
+const theirs = (id: keyof typeof HIGGSFIELD_PLANS, name: string, text = c.price) =>
+  `${name}: ${fmt(text, { m: money(HIGGSFIELD_PLANS[id].monthly), y: money(HIGGSFIELD_PLANS[id].yearly) })}`;
+const rows = [
+  { label: c.rows.entry, us: ours('starter'), them: `Starter: ${money(HIGGSFIELD_PLANS.starter.monthly)}`, src: HIGGSFIELD_SOURCES.pricing },
+  { label: c.rows.mid, us: ours('plus'), them: theirs('plus', 'Plus'), src: HIGGSFIELD_SOURCES.pricing },
+  { label: c.rows.top, us: ours('ultra'), them: theirs('ultra', 'Ultra', c.theirs.top), src: HIGGSFIELD_SOURCES.pricing },
+  { label: c.rows.team, us: ours('team'), them: theirs('team', 'Team'), src: HIGGSFIELD_SOURCES.pricing },
+  { label: c.rows.scale, us: ours('scale'), them: theirs('scale', 'Scale'), src: HIGGSFIELD_SOURCES.pricing },
+  { label: c.rows.usage, us: c.ours.usage, them: c.theirs.usage, src: HIGGSFIELD_SOURCES.credits },
+  { label: c.rows.unlimited, us: c.ours.unlimited, them: c.theirs.unlimited, src: HIGGSFIELD_SOURCES.unlimited },
+  { label: c.rows.agents, us: c.ours.agents, them: c.theirs.agents, src: HIGGSFIELD_SOURCES.uses },
+  { label: c.rows.failed, us: c.ours.failed, them: c.theirs.failed, src: HIGGSFIELD_SOURCES.failed },
+  { label: c.rows.cancel, us: c.ours.cancel, them: c.theirs.cancel, src: HIGGSFIELD_SOURCES.failed },
+  { label: c.rows.training, us: c.ours.training, them: c.theirs.training, src: HIGGSFIELD_SOURCES.ownership },
+];
+const sources = [...new Set(rows.map((r) => r.src))];
+const checked = new Intl.DateTimeFormat(LOCALE_INFO[lang].tag, { dateStyle: 'long', timeZone: 'UTC' }).format(
+  new Date(`${HIGGSFIELD_CHECKED}T00:00:00Z`),
+);
+---
+
+<Base
+  title={k.title}
+  description={fmt(k.description, { price: from })}
+  schema={[softwareApplicationSchema(), faqSchema(faq)]}
+  noCta
+>
+  <div class="lt-pricing">
+    <section class="lt-band lt-tone-night lt-price-hero">
+      <div class="lt-rail lt-rail-wide">
+        <h1>{k.heading}</h1>
+        <p class="lt-lede">{k.lede}</p>
+        <div class="lt-price-switches">
+          <fieldset class="lt-switch">
+            <legend class="lt-sr-only">{k.audience.label}</legend>
+            <label><input type="radio" name="audience" value="individual" checked /><span>{k.audience.individual}</span></label>
+            <label><input type="radio" name="audience" value="business" /><span>{k.audience.business}</span></label>
+          </fieldset>
+          <fieldset class="lt-switch">
+            <legend class="lt-sr-only">{k.period.label}</legend>
+            <label><input type="radio" name="period" value="monthly" /><span>{k.period.monthly}</span></label>
+            <label><input type="radio" name="period" value="yearly" checked /><span>{k.period.yearly}</span></label>
+          </fieldset>
+          <p class="lt-price-save">{fmt(k.period.save, { pct: MAX_SAVE_PERCENT })}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lt-band lt-tone-night lt-band-tight lt-price-plans" aria-label={k.heading}>
+      <div class="lt-rail lt-rail-wide">
+        <ul class="lt-plans" role="list">
+          {
+            CLOUD_PLANS.map((plan) => {
+              const cta = ctaOf(plan);
+              const unlimited = unlimitedOf(plan);
+              const business = plan.audience === 'business';
+              return (
+                <li class:list={['lt-plan', plan.id === POPULAR && 'lt-tone-rec']} data-audience={plan.audience}>
+                  <div class="lt-plan-head">
+                    <h2>{plan.name}</h2>
+                    {plan.id === POPULAR && <p class="lt-plan-flag">{k.popular}</p>}
+                  </div>
+                  <p class="lt-plan-blurb">{k.plans[plan.id]}</p>
+                  {plan.monthly === null || plan.yearly === null ? (
+                    <p class="lt-plan-price">{k.custom}</p>
+                  ) : (
+                    <p class="lt-plan-price">
+                      <b data-period="yearly">{money(plan.yearly)}</b>
+                      <b data-period="monthly">{money(plan.monthly)}</b>
+                      <span>{business ? k.perSeat : k.perMonth}</span>
+                    </p>
+                  )}
+                  {plan.monthly ? (
+                    <p class="lt-plan-billed">
+                      <span data-period="yearly">{k.billedYearly}</span>
+                      <span data-period="monthly">{k.billedMonthly}</span>
+                    </p>
+                  ) : (
+                    <p class="lt-plan-billed">&nbsp;</p>
+                  )}
+                  <a class="lt-btn lt-btn-primary" href={cta.href}>
+                    {cta.label}
+                  </a>
+                  {plan.about.length > 0 && (
+                    <div class="lt-plan-block">
+                      <h3>{business ? k.aboutSeat : k.about}</h3>
+                      <ul role="list">
+                        {plan.about.map((a) => (
+                          <li>{fmt(k.jobs[a.job.id], { n: num(a.count, lang) })}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <div class="lt-plan-block">
+                    <h3>
+                      <a href="/terms">{k.unlimited}</a>
+                    </h3>
+                    <ul role="list">
+                      {unlimited.length ? unlimited.map((u) => <li>{u}</li>) : <li>{k.unlimitedNone}</li>}
+                    </ul>
+                  </div>
+                  <div class="lt-plan-block">
+                    <ul role="list">
+                      {plan.seats && business && <li>{fmt(k.seats, { min: plan.seats.min, max: plan.seats.max })}</li>}
+                      {plan.parallel !== null && (
+                        <li>
+                          {business && plan.parallelMax
+                            ? fmt(k.parallelSeat, { n: plan.parallel, max: plan.parallelMax })
+                            : fmt(k.parallel, { n: plan.parallel })}
+                        </li>
+                      )}
+                      {featuresOf(plan).map((f) => (
+                        <li>{f}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              );
+            })
+          }
+          <li class="lt-plan lt-tone-bone lt-plan-self">
+            <div class="lt-plan-head">
+              <h2>{k.selfHost.name}</h2>
+            </div>
+            <p class="lt-plan-blurb">{k.selfHost.blurb}</p>
+            <p class="lt-plan-price"><b>{k.selfHost.price}</b></p>
+            <p class="lt-plan-billed">AGPL-3.0</p>
+            <a class="lt-btn lt-btn-primary" href="/open-source">{k.selfHost.cta}</a>
+            <div class="lt-plan-block">
+              <ul role="list">
+                {k.selfHost.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <Band tone="bone" id="higgsfield" title={c.title} lede={fmt(c.lede, { date: checked })} wide>
+    <div class="lt-table-wrap" tabindex="0" role="region" aria-label={c.title}>
+      <table class="lt-table lt-vs">
+        <thead>
+          <tr>
+            <th scope="col"><span class="lt-sr-only">{c.title}</span></th>
+            <th scope="col">{c.us}</th>
+            <th scope="col">{c.them}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td class="lt-vs-us">{row.us}</td>
+                <td>{row.them}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="lt-label lt-vs-sources">
+      {c.sources}:{' '}
+      {sources.map((src, i) => (
+        <>
+          {i > 0 && ', '}
+          <a href={src} rel="nofollow noopener">{new URL(src).pathname.split('/').filter(Boolean).pop()}</a>
+        </>
+      ))}
+    </p>
+  </Band>
+
+  <Band id="faq" title={k.faqTitle} wide>
+    <FaqList entries={faq} />
+  </Band>
+
+  <CloseBand title={k.close.title} lede={k.close.lede} primary={{ href: START_HREF, label: k.start }} secondary={{ href: '/open-source', label: k.selfHost.cta }} />
+</Base>
+
+<style>
+  .lt-price-hero {
+    padding-bottom: var(--lt-space-8);
+  }
+
+  .lt-price-hero h1 {
+    margin: 0 0 var(--lt-space-6);
+    max-width: 12ch;
+    font-size: var(--lt-step-hero);
+    line-height: var(--lt-leading-hero);
+  }
+
+  .lt-price-hero .lt-lede {
+    margin: 0 0 var(--lt-space-12);
+    max-width: 44rem;
+  }
+
+  .lt-price-switches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-3) var(--lt-space-4);
+    align-items: center;
+  }
+
+  .lt-switch {
+    display: inline-flex;
+    margin: 0;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--lt-surface);
+  }
+
+  .lt-switch label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .lt-switch input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .lt-switch span {
+    display: block;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.5rem;
+    font-weight: 650;
+    color: var(--lt-ink-dim);
+    transition: background-color var(--lt-dur-fast) var(--lt-ease-move), color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-switch input:checked + span {
+    background: var(--lt-ink);
+    color: var(--lt-bg);
+  }
+
+  .lt-switch input:focus-visible + span {
+    outline: var(--lt-focus-width) solid var(--lt-focus-color);
+    outline-offset: 2px;
+  }
+
+  .lt-price-save {
+    margin: 0;
+    font-weight: 700;
+    color: var(--lt-accent-text);
+  }
+
+  .lt-plans {
+    display: grid;
+    gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+    grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-pricing:has(input[name='audience'][value='individual']:checked) [data-audience='business'],
+  .lt-pricing:has(input[name='audience'][value='business']:checked) [data-audience='individual'],
+  .lt-pricing:has(input[name='period'][value='yearly']:checked) [data-period='monthly'],
+  .lt-pricing:has(input[name='period'][value='monthly']:checked) [data-period='yearly'] {
+    display: none;
+  }
+
+  .lt-plan {
+    display: grid;
+    align-content: start;
+    gap: var(--lt-space-3);
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border-radius: var(--lt-radius-xl);
+    background: var(--lt-surface);
+  }
+
+  .lt-plan.lt-tone-rec,
+  .lt-plan.lt-tone-bone {
+    background: var(--lt-bg);
+  }
+
+  .lt-plan-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-plan h2 {
+    margin: 0;
+    font-size: var(--lt-step-title);
+  }
+
+  .lt-plan-flag {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    font-weight: 700;
+  }
+
+  .lt-plan p:not(.lt-plan-price) {
+    margin: 0;
+  }
+
+  .lt-plan-blurb {
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--lt-space-2);
+    margin-top: var(--lt-space-3);
+  }
+
+  .lt-plan-price b {
+    font-family: var(--lt-font-display);
+    font-weight: 800;
+    font-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+    line-height: 0.9;
+    font-variation-settings: 'wdth' var(--lt-wdth-tight);
+  }
+
+  .lt-plan-self .lt-plan-price b {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .lt-plan-price span,
+  .lt-plan-billed {
+    font-size: var(--lt-step-ui);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-plan .lt-btn {
+    margin-block: var(--lt-space-2);
+  }
+
+  .lt-plan-block {
+    display: grid;
+    gap: var(--lt-space-2);
+    padding-top: var(--lt-space-3);
+  }
+
+  .lt-plan-block h3 {
+    margin: 0;
+    font-family: var(--lt-font-body);
+    font-size: var(--lt-step-label);
+    font-weight: 700;
+    color: var(--lt-ink);
+  }
+
+  .lt-plan-block h3 a {
+    text-decoration: none;
+  }
+
+  .lt-plan-block ul {
+    display: grid;
+    gap: var(--lt-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--lt-step-ui);
+  }
+
+  .lt-plan-block li {
+    padding-left: 1.1em;
+    text-indent: -1.1em;
+  }
+
+  .lt-plan-block li::before {
+    content: '+ ';
+    font-weight: 700;
+    color: var(--lt-accent-text);
+  }
+
+  .lt-vs {
+    min-width: 40rem;
+  }
+
+  .lt-vs th[scope='row'] {
+    width: 22%;
+  }
+
+  .lt-vs-us {
+    font-weight: 650;
+  }
+
+  .lt-vs-sources {
+    margin-top: var(--lt-space-4);
+    color: var(--lt-ink-dim);
+  }
+</style>

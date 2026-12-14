@@ -1,0 +1,6177 @@
+{
+  "maxMoves": 3,
+  "controls": [
+    {
+      "key": "genre",
+      "label": "Genre",
+      "section": "look",
+      "options": [
+        {
+          "id": "epic",
+          "name": "Epic",
+          "summary": "Vast scale, heroic framing",
+          "prompt": "An epic film: vast landscapes, heroic low framing, slow powerful movement and a sense of huge scale."
+        },
+        {
+          "id": "drama",
+          "name": "Drama",
+          "summary": "Quiet, close, human",
+          "prompt": "A character drama: quiet natural performances, close framing on faces and soft motivated light."
+        },
+        {
+          "id": "noir",
+          "name": "Noir",
+          "summary": "Hard shadows, night, smoke",
+          "prompt": "A film noir: hard low-key light, deep shadows, venetian blind patterns, smoke and night streets."
+        },
+        {
+          "id": "comedy",
+          "name": "Comedy",
+          "summary": "Bright, clear, well lit",
+          "prompt": "A comedy: bright even light, clear wide framing that shows the whole gag, warm saturated colour."
+        },
+        {
+          "id": "horror",
+          "name": "Horror",
+          "summary": "Dark corners, dread",
+          "prompt": "A horror film: dark corners, cold desaturated colour, slow creeping framing and something wrong at the edge of the frame."
+        },
+        {
+          "id": "action",
+          "name": "Action",
+          "summary": "Fast, kinetic, high energy",
+          "prompt": "An action film: fast kinetic camera, hard contrast, sparks and debris and a strong sense of speed."
+        },
+        {
+          "id": "documentary",
+          "name": "Documentary",
+          "summary": "Observational, real light",
+          "prompt": "A documentary: observational handheld camera, natural light, real places and unposed moments."
+        },
+        {
+          "id": "commercial",
+          "name": "Commercial",
+          "summary": "Glossy, product-first",
+          "prompt": "A premium commercial: glossy controlled light, clean sets, the product or subject always the hero of the frame."
+        },
+        {
+          "id": "anime",
+          "name": "Anime",
+          "summary": "2D anime cels",
+          "prompt": "A 2D anime: hand-drawn cel shading, clean ink lines, painted backgrounds and expressive faces."
+        },
+        {
+          "id": "music-video",
+          "name": "Music video",
+          "summary": "Bold style, rhythm cuts",
+          "prompt": "A music video: bold stylised light, strong colour and movement that follows the rhythm."
+        },
+        {
+          "id": "sci-fi",
+          "name": "Science fiction",
+          "summary": "Clean future tech, cool light",
+          "prompt": "A science fiction film: sleek future technology, cool practical light and large clean sets."
+        },
+        {
+          "id": "western",
+          "name": "Western",
+          "summary": "Dust, sun, wide horizons",
+          "prompt": "A western: dusty wide horizons, hard sun, leather and wood, long shadows at the end of the day."
+        }
+      ]
+    },
+    {
+      "key": "era",
+      "label": "Era",
+      "section": "look",
+      "options": [
+        {
+          "id": "1920s",
+          "name": "1920s",
+          "summary": "Silent-film black and white",
+          "prompt": "It looks like the 1920s: black and white silent-film stock, high contrast, slight speed-up and vignetted frame edges."
+        },
+        {
+          "id": "1930s",
+          "name": "1930s",
+          "summary": "Golden-age black and white",
+          "prompt": "It looks like the 1930s: glossy black and white studio film, soft glamour light, art deco sets and wardrobe."
+        },
+        {
+          "id": "1940s",
+          "name": "1940s",
+          "summary": "Wartime black and white",
+          "prompt": "It looks like the 1940s: grainy black and white film, hard light, felt hats, trench coats and wartime streets."
+        },
+        {
+          "id": "1950s",
+          "name": "1950s",
+          "summary": "Saturated early colour",
+          "prompt": "It looks like the 1950s: saturated early colour film, pastel cars and diners, neat suits and full skirts."
+        },
+        {
+          "id": "1960s",
+          "name": "1960s",
+          "summary": "Bold mod colour",
+          "prompt": "It looks like the 1960s: warm colour film, bold mod patterns, beehive hair and sharp tailoring."
+        },
+        {
+          "id": "1970s",
+          "name": "1970s",
+          "summary": "Warm grain, browns and oranges",
+          "prompt": "It looks like the 1970s: warm grainy film, browns, oranges and mustard, flared trousers and wood panelling."
+        },
+        {
+          "id": "1980s",
+          "name": "1980s",
+          "summary": "Neon, haze, big hair",
+          "prompt": "It looks like the 1980s: neon and haze, saturated magenta and blue, big hair and shoulder pads."
+        },
+        {
+          "id": "1990s",
+          "name": "1990s",
+          "summary": "Muted film, grunge and denim",
+          "prompt": "It looks like the 1990s: muted contrasty film, denim and flannel, chunky tech and fluorescent office light."
+        },
+        {
+          "id": "2000s",
+          "name": "2000s",
+          "summary": "Digital early 2000s",
+          "prompt": "It looks like the 2000s: early digital video, low-rise fashion, flip phones and cool blue-green colour."
+        },
+        {
+          "id": "2010s",
+          "name": "2010s",
+          "summary": "Clean digital, teal and orange",
+          "prompt": "It looks like the 2010s: clean digital cinema, teal and orange colour, smartphones everywhere."
+        },
+        {
+          "id": "2020s",
+          "name": "2020s",
+          "summary": "Today",
+          "prompt": "It looks like the 2020s: today, modern clothes and tech, natural colour and crisp detail."
+        },
+        {
+          "id": "future",
+          "name": "Future",
+          "summary": "Near future tech and fashion",
+          "prompt": "It looks like the near future: sleek clothing, holographic screens, quiet electric vehicles and soft cool light."
+        }
+      ]
+    },
+    {
+      "key": "body",
+      "label": "Camera",
+      "section": "look",
+      "options": [
+        {
+          "id": "modern-digital",
+          "name": "Modern digital",
+          "summary": "Clean large-sensor cinema camera",
+          "prompt": "Shot on a modern large-sensor digital cinema camera, clean detail, wide dynamic range, no grain."
+        },
+        {
+          "id": "film-35mm",
+          "name": "35mm film",
+          "summary": "Fine grain, soft highlights",
+          "prompt": "Shot on 35mm motion picture film, fine organic grain, soft roll-off in the highlights, gentle halation."
+        },
+        {
+          "id": "film-16mm",
+          "name": "16mm film",
+          "summary": "Coarse grain, small gate",
+          "prompt": "Shot on 16mm film, coarse visible grain, softer detail, slight gate weave and warm colour."
+        },
+        {
+          "id": "super-8",
+          "name": "Super 8",
+          "summary": "Home-movie grain and flicker",
+          "prompt": "Shot on Super 8 film, heavy grain, light flicker, faded warm colour and soft rounded frame edges."
+        },
+        {
+          "id": "imax-65mm",
+          "name": "65mm large format",
+          "summary": "Huge clarity and depth",
+          "prompt": "Shot on 65mm large-format film, very fine grain, huge clarity and depth, rich tonal range."
+        },
+        {
+          "id": "dv-camcorder",
+          "name": "DV camcorder",
+          "summary": "2000s tape, sharp and video-like",
+          "prompt": "Recorded on a 2000s DV camcorder, video-like motion, edge sharpening, small colour bleed and a little noise."
+        },
+        {
+          "id": "vhs",
+          "name": "VHS",
+          "summary": "Soft tape, colour bleed, tracking lines",
+          "prompt": "Recorded on VHS tape, soft low detail, colour bleed, wobbling tracking lines and a hiss of noise."
+        },
+        {
+          "id": "phone",
+          "name": "Phone",
+          "summary": "Modern phone camera, HDR and wide lens",
+          "prompt": "Shot on a modern phone camera, wide lens, strong HDR, crisp detail and small digital noise in the shadows."
+        },
+        {
+          "id": "security-cam",
+          "name": "Security cam",
+          "summary": "High corner, wide and flat",
+          "prompt": "Recorded by a fixed security camera high in a corner, wide distorted lens, flat colour, low frame rate and a burned-in timestamp."
+        },
+        {
+          "id": "bodycam",
+          "name": "Bodycam",
+          "summary": "Chest-mounted, shaky, fisheye",
+          "prompt": "Recorded on a chest-mounted body camera, fisheye lens, shaky walking motion, blown highlights and a timestamp overlay."
+        },
+        {
+          "id": "drone",
+          "name": "Drone",
+          "summary": "Stabilised aerial camera",
+          "prompt": "Shot from a camera drone, smooth gimbal-stabilised motion, high vantage point and crisp wide detail."
+        },
+        {
+          "id": "gopro",
+          "name": "Action camera",
+          "summary": "Ultra-wide, mounted close",
+          "prompt": "Shot on an action camera mounted close to the subject, ultra-wide lens, strong barrel distortion and very sharp detail."
+        }
+      ]
+    },
+    {
+      "key": "lens",
+      "label": "Lens",
+      "section": "look",
+      "options": [
+        {
+          "id": "clean",
+          "name": "Clean and sharp",
+          "summary": "Modern spherical lens",
+          "prompt": "Modern spherical lens, clean and sharp from edge to edge, no flares, true colour."
+        },
+        {
+          "id": "anamorphic",
+          "name": "Anamorphic",
+          "summary": "Oval bokeh, blue streak flares",
+          "prompt": "Anamorphic lens, oval bokeh, horizontal blue streak flares and a slight stretch at the edges of the frame."
+        },
+        {
+          "id": "vintage-anamorphic",
+          "name": "Vintage anamorphic",
+          "summary": "Soft edges, warm flares",
+          "prompt": "Vintage anamorphic lens, soft corners, warm amber flares, low contrast and gentle barrel distortion."
+        },
+        {
+          "id": "warm-vintage",
+          "name": "Warm vintage",
+          "summary": "Soft glow, lifted blacks",
+          "prompt": "Vintage spherical lens with a soft glow around highlights, lifted blacks and warm colour."
+        },
+        {
+          "id": "halation",
+          "name": "Halation glow",
+          "summary": "Red glow around bright edges",
+          "prompt": "Vintage lens with strong halation: a red-orange glow around bright edges and lights."
+        },
+        {
+          "id": "macro",
+          "name": "Macro",
+          "summary": "Very close, very shallow focus",
+          "prompt": "Macro lens a few centimetres from the subject, tiny details large in frame, a razor-thin plane of focus."
+        },
+        {
+          "id": "fisheye",
+          "name": "Fisheye",
+          "summary": "Round, curved horizon",
+          "prompt": "Fisheye lens, strong barrel distortion, curved horizon and a very wide field of view."
+        },
+        {
+          "id": "wide-24mm",
+          "name": "Wide 24mm",
+          "summary": "Close and wide, space around the subject",
+          "prompt": "24mm wide lens close to the subject, deep space around them and lines that lean toward the edges."
+        },
+        {
+          "id": "telephoto",
+          "name": "Telephoto",
+          "summary": "Flat, compressed, far away",
+          "prompt": "Long telephoto lens from far away, compressed flat perspective, background pulled close and soft."
+        },
+        {
+          "id": "tilt-shift",
+          "name": "Tilt-shift",
+          "summary": "Miniature look",
+          "prompt": "Tilt-shift lens, a thin band of focus across the middle and blurred top and bottom, so the scene looks like a miniature."
+        }
+      ]
+    },
+    {
+      "key": "aperture",
+      "label": "Aperture",
+      "section": "look",
+      "options": [
+        {
+          "id": "f1-4",
+          "name": "f/1.4 wide open",
+          "summary": "Subject sharp, background melts",
+          "prompt": "Aperture wide open at f/1.4, only the subject is sharp and the background melts into soft bokeh."
+        },
+        {
+          "id": "f2-8",
+          "name": "f/2.8",
+          "summary": "Soft background, readable place",
+          "prompt": "Aperture at f/2.8, the subject is sharp and the background is soft but still readable."
+        },
+        {
+          "id": "f4",
+          "name": "f/4 moderate",
+          "summary": "Subject and near space sharp",
+          "prompt": "Aperture at f/4, the subject and the space around them are sharp and the far background is soft."
+        },
+        {
+          "id": "f11",
+          "name": "f/11 deep focus",
+          "summary": "Everything sharp, front to back",
+          "prompt": "Deep focus at f/11, everything from the foreground to the horizon is sharp."
+        }
+      ]
+    },
+    {
+      "key": "light",
+      "label": "Light",
+      "section": "look",
+      "options": [
+        {
+          "id": "practicals",
+          "name": "Practicals",
+          "summary": "Lamps in the frame light the scene",
+          "prompt": "Light from practical lamps inside the frame, warm pools of light and dark space between them."
+        },
+        {
+          "id": "silhouette",
+          "name": "Silhouette",
+          "summary": "Dark subject on a bright background",
+          "prompt": "The subject is a dark silhouette against a bright background, no fill light on the face."
+        },
+        {
+          "id": "window",
+          "name": "Window light",
+          "summary": "Soft side light from a window",
+          "prompt": "Soft daylight from a large window to one side, gentle falloff into shadow on the far side of the face."
+        },
+        {
+          "id": "overhead-fall",
+          "name": "Overhead fall",
+          "summary": "Hard top light, deep eye shadows",
+          "prompt": "A single hard light from directly above, deep shadows under the eyes and a pool of light on the floor."
+        },
+        {
+          "id": "contre-jour",
+          "name": "Contre-jour",
+          "summary": "Backlit, glowing edges",
+          "prompt": "Strong backlight behind the subject, glowing rim on hair and shoulders and a soft flare toward the lens."
+        },
+        {
+          "id": "soft-cross",
+          "name": "Soft cross",
+          "summary": "Two soft lights from opposite sides",
+          "prompt": "Two soft lights from opposite sides that cross on the subject, even modelling and a gentle glow."
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "summary": "Magenta and cyan signs",
+          "prompt": "Colourful neon signs in magenta and cyan light the subject, reflections on wet surfaces."
+        },
+        {
+          "id": "golden-hour",
+          "name": "Golden hour",
+          "summary": "Low warm sun",
+          "prompt": "Low golden-hour sun a few degrees above the horizon, warm rim light and long soft shadows."
+        },
+        {
+          "id": "moonlight",
+          "name": "Moonlight",
+          "summary": "Cool blue night light",
+          "prompt": "Cool blue moonlight from above and behind, silver edges and deep soft shadows."
+        },
+        {
+          "id": "candlelight",
+          "name": "Candlelight",
+          "summary": "Warm flicker, dark room",
+          "prompt": "Warm flickering candlelight close to the subject, the rest of the room falls into darkness."
+        },
+        {
+          "id": "overcast",
+          "name": "Overcast",
+          "summary": "Soft shadowless daylight",
+          "prompt": "Soft overcast daylight, almost no shadows, muted even colour."
+        },
+        {
+          "id": "studio-softbox",
+          "name": "Studio softbox",
+          "summary": "Clean beauty light",
+          "prompt": "A large softbox key light in front and a little above, clean even skin and a soft catchlight in the eyes."
+        }
+      ]
+    },
+    {
+      "key": "grade",
+      "label": "Grade",
+      "section": "look",
+      "options": [
+        {
+          "id": "teal-orange",
+          "name": "Teal and orange",
+          "summary": "Blockbuster contrast, warm skin on cool shadows",
+          "prompt": "Teal and orange grade: cool teal shadows, warm orange skin tones, deep contrast."
+        },
+        {
+          "id": "portra-warm",
+          "name": "Portra warm",
+          "summary": "Soft warm film skin",
+          "prompt": "Warm portrait film grade: creamy skin, soft warm highlights, gentle lifted blacks and fine grain."
+        },
+        {
+          "id": "ektachrome",
+          "name": "Slide film",
+          "summary": "Punchy blues and clean whites",
+          "prompt": "Slide film grade: punchy saturated blues and greens, clean whites and deep rich shadows."
+        },
+        {
+          "id": "cinestill-night",
+          "name": "Tungsten night film",
+          "summary": "Red halos round city lights",
+          "prompt": "Tungsten night film grade: cool blue-teal shadows, warm skin and red halos around every light."
+        },
+        {
+          "id": "velvia",
+          "name": "Vivid landscape",
+          "summary": "Saturated greens and skies",
+          "prompt": "Vivid landscape film grade: very saturated greens, deep blue skies and strong contrast."
+        },
+        {
+          "id": "tri-x",
+          "name": "Black and white grain",
+          "summary": "Gritty monochrome",
+          "prompt": "Gritty black and white grade: deep blacks, bright whites, heavy film grain and strong contrast."
+        },
+        {
+          "id": "silver-mono",
+          "name": "Silver monochrome",
+          "summary": "Soft, silky black and white",
+          "prompt": "Soft black and white grade: silky mid-greys, gentle contrast and a silver sheen on highlights."
+        },
+        {
+          "id": "bleach-bypass",
+          "name": "Bleach bypass",
+          "summary": "Silver, low saturation, hard",
+          "prompt": "Bleach bypass grade: low saturation, silvery highlights, crushed shadows and harsh contrast."
+        },
+        {
+          "id": "cross-process",
+          "name": "Cross process",
+          "summary": "Green shadows, yellow highs",
+          "prompt": "Cross-processed grade: green-cyan shadows, yellow highlights, high saturation and contrast."
+        },
+        {
+          "id": "day-for-night",
+          "name": "Day for night",
+          "summary": "Blue, underexposed daylight",
+          "prompt": "Day-for-night grade: daylight pushed dark and blue, the sky almost black, cool moonlit skin."
+        },
+        {
+          "id": "sepia",
+          "name": "Sepia",
+          "summary": "Old brown print",
+          "prompt": "Sepia grade: warm brown tones, faded highlights and soft contrast, like an old print."
+        },
+        {
+          "id": "duotone-pink-blue",
+          "name": "Pink and blue duotone",
+          "summary": "Two-colour pop",
+          "prompt": "Duotone grade: shadows in deep blue and highlights in hot pink, nothing else."
+        },
+        {
+          "id": "duotone-orange-teal",
+          "name": "Orange and navy duotone",
+          "summary": "Two-colour poster look",
+          "prompt": "Duotone grade: navy shadows and bright orange highlights, a flat poster look."
+        },
+        {
+          "id": "pastel-dream",
+          "name": "Pastel dream",
+          "summary": "Soft, airy, candy colour",
+          "prompt": "Pastel grade: soft lifted blacks, airy highlights, mint, peach and lilac colour."
+        },
+        {
+          "id": "neon-night",
+          "name": "Neon night",
+          "summary": "Magenta and cyan glow",
+          "prompt": "Neon grade: deep black shadows with saturated magenta and cyan light and glowing highlights."
+        },
+        {
+          "id": "cyberpunk",
+          "name": "Cyberpunk",
+          "summary": "Purple haze, acid green",
+          "prompt": "Cyberpunk grade: purple haze in the shadows, acid green and pink highlights, high contrast."
+        },
+        {
+          "id": "nordic-muted",
+          "name": "Muted Nordic",
+          "summary": "Cold, grey, quiet",
+          "prompt": "Muted Nordic grade: cold desaturated colour, grey-blue shadows and soft pale highlights."
+        },
+        {
+          "id": "desert-heat",
+          "name": "Desert heat",
+          "summary": "Bleached orange and dust",
+          "prompt": "Desert grade: bleached warm oranges and tans, hazy highlights and dusty shadows."
+        },
+        {
+          "id": "jungle-green",
+          "name": "Jungle green",
+          "summary": "Deep humid greens",
+          "prompt": "Jungle grade: deep humid greens, yellow-green highlights and dark rich shadows."
+        },
+        {
+          "id": "ice-blue",
+          "name": "Ice blue",
+          "summary": "Frozen cyan and white",
+          "prompt": "Ice grade: cyan-blue shadows, clean white highlights and cold pale skin."
+        },
+        {
+          "id": "golden-glow",
+          "name": "Golden glow",
+          "summary": "Honey light on everything",
+          "prompt": "Golden grade: warm honey highlights, amber midtones and soft brown shadows."
+        },
+        {
+          "id": "autumn",
+          "name": "Autumn",
+          "summary": "Rust, amber and olive",
+          "prompt": "Autumn grade: rust reds, amber and olive greens, warm soft contrast."
+        },
+        {
+          "id": "spring-fresh",
+          "name": "Spring fresh",
+          "summary": "Clean greens and blossom pink",
+          "prompt": "Spring grade: fresh light greens, blossom pinks and bright clean whites."
+        },
+        {
+          "id": "summer-pop",
+          "name": "Summer pop",
+          "summary": "Bright, saturated, sunny",
+          "prompt": "Summer grade: bright saturated colour, turquoise water, yellow sun and warm skin."
+        },
+        {
+          "id": "winter-steel",
+          "name": "Winter steel",
+          "summary": "Steel blue and grey",
+          "prompt": "Winter grade: steel blue shadows, grey midtones and cold white highlights."
+        },
+        {
+          "id": "horror-green",
+          "name": "Sickly green",
+          "summary": "Unwell green-yellow",
+          "prompt": "Horror grade: sickly green-yellow midtones, crushed shadows and pale skin."
+        },
+        {
+          "id": "thriller-cold",
+          "name": "Cold thriller",
+          "summary": "Cyan steel, low saturation",
+          "prompt": "Thriller grade: cold cyan-steel colour, low saturation and deep clean shadows."
+        },
+        {
+          "id": "romance-blush",
+          "name": "Blush romance",
+          "summary": "Soft pinks and warm light",
+          "prompt": "Romance grade: soft blush pinks, warm creamy highlights and gentle contrast."
+        },
+        {
+          "id": "noir-contrast",
+          "name": "Noir contrast",
+          "summary": "Ink black and white",
+          "prompt": "Noir grade: ink-black shadows, hard white highlights and almost no midtones."
+        },
+        {
+          "id": "faded-matte",
+          "name": "Faded matte",
+          "summary": "Lifted blacks, soft colour",
+          "prompt": "Faded matte grade: lifted grey blacks, soft low-saturation colour and a flat film look."
+        },
+        {
+          "id": "vintage-kodak",
+          "name": "Vintage snapshot",
+          "summary": "Warm yellow family-album film",
+          "prompt": "Vintage snapshot grade: warm yellow cast, faded reds, soft contrast like an old family album."
+        },
+        {
+          "id": "polaroid",
+          "name": "Instant photo",
+          "summary": "Cyan shadows, creamy highs",
+          "prompt": "Instant photo grade: cyan-green shadows, creamy warm highlights and soft low contrast."
+        },
+        {
+          "id": "vhs-colour",
+          "name": "VHS colour",
+          "summary": "Bleeding reds, soft blacks",
+          "prompt": "VHS grade: bleeding reds, soft grey blacks, slight green cast and low sharpness."
+        },
+        {
+          "id": "technicolor",
+          "name": "Three-strip colour",
+          "summary": "Rich primary colour",
+          "prompt": "Classic three-strip colour grade: rich saturated primaries, deep reds and glossy skin."
+        },
+        {
+          "id": "miami-sunset",
+          "name": "Sunset vice",
+          "summary": "Hot pink and orange sky",
+          "prompt": "Sunset grade: hot pink and orange highlights, purple shadows and glowing skies."
+        },
+        {
+          "id": "arctic-night",
+          "name": "Arctic night",
+          "summary": "Deep blue with green glow",
+          "prompt": "Arctic night grade: deep navy shadows, teal midtones and a faint green glow in the sky."
+        },
+        {
+          "id": "rust-industrial",
+          "name": "Industrial rust",
+          "summary": "Orange-brown metal and grime",
+          "prompt": "Industrial grade: orange-brown rust tones, grimy teal shadows and hard contrast."
+        },
+        {
+          "id": "chrome-future",
+          "name": "Chrome future",
+          "summary": "Silver, white and cool blue",
+          "prompt": "Future chrome grade: silver and white surfaces, cool blue accents and clean bright contrast."
+        },
+        {
+          "id": "candy-pop",
+          "name": "Candy pop",
+          "summary": "Bright candy colours",
+          "prompt": "Candy grade: bright bubblegum pink, lemon yellow and sky blue on clean whites."
+        },
+        {
+          "id": "earth-tones",
+          "name": "Earth tones",
+          "summary": "Clay, sand and moss",
+          "prompt": "Earth grade: clay browns, sand beiges and moss greens with soft natural contrast."
+        },
+        {
+          "id": "deep-ocean",
+          "name": "Deep ocean",
+          "summary": "Blue-green depth",
+          "prompt": "Ocean grade: deep blue-green shadows, aqua midtones and pale sunlit highlights."
+        },
+        {
+          "id": "lavender-haze",
+          "name": "Lavender haze",
+          "summary": "Soft violet glow",
+          "prompt": "Lavender grade: soft violet shadows, pink-lilac highlights and a hazy glow."
+        },
+        {
+          "id": "blood-moon",
+          "name": "Blood moon",
+          "summary": "Deep red night",
+          "prompt": "Red night grade: deep red highlights, black shadows and dark crimson midtones."
+        },
+        {
+          "id": "documentary-natural",
+          "name": "Natural",
+          "summary": "True to life, no grade",
+          "prompt": "Natural grade: true-to-life colour, neutral whites and real skin, nothing pushed."
+        }
+      ]
+    },
+    {
+      "key": "ramp",
+      "label": "Speed ramp",
+      "section": "camera",
+      "options": [
+        {
+          "id": "linear",
+          "name": "Linear",
+          "summary": "Normal speed all the way",
+          "prompt": "normal speed from start to end, no change in the speed of time"
+        },
+        {
+          "id": "flash-in",
+          "name": "Flash in",
+          "summary": "Fast in, then real time",
+          "prompt": "the clip starts very fast and snaps to normal speed just before the key moment"
+        },
+        {
+          "id": "flash-out",
+          "name": "Flash out",
+          "summary": "Real time, then fast out",
+          "prompt": "normal speed through the key moment, then the clip speeds up very fast as it leaves"
+        },
+        {
+          "id": "slow-mo",
+          "name": "Slow motion",
+          "summary": "Everything slow",
+          "prompt": "slow motion through the whole clip, about a quarter of real speed, every detail readable"
+        },
+        {
+          "id": "bullet-time",
+          "name": "Bullet time",
+          "summary": "Time stops at the peak",
+          "prompt": "time freezes at the peak of the action while the camera keeps moving, then snaps back to speed"
+        },
+        {
+          "id": "impact",
+          "name": "Impact",
+          "summary": "Slow on the hit",
+          "prompt": "normal speed up to the impact, a sudden drop to slow motion on the hit, then back to speed"
+        },
+        {
+          "id": "ramp-up",
+          "name": "Ramp up",
+          "summary": "Slow to fast",
+          "prompt": "starts in slow motion and ramps up smoothly to fast motion by the end"
+        },
+        {
+          "id": "ramp-down",
+          "name": "Ramp down",
+          "summary": "Fast to slow",
+          "prompt": "starts fast and ramps down smoothly into slow motion for the final moment"
+        }
+      ]
+    },
+    {
+      "key": "pacing",
+      "label": "Pacing",
+      "section": "camera",
+      "options": [
+        {
+          "id": "calm",
+          "name": "Calm",
+          "summary": "Slow and steady",
+          "prompt": "The pacing is calm: slow steady movement, long holds and no sudden changes."
+        },
+        {
+          "id": "dynamic",
+          "name": "Dynamic",
+          "summary": "Energy without chaos",
+          "prompt": "The pacing is dynamic: purposeful movement, quick reframes and a clear build to the key moment."
+        },
+        {
+          "id": "chaotic",
+          "name": "Chaotic",
+          "summary": "Frantic and raw",
+          "prompt": "The pacing is chaotic: fast erratic movement, sudden reframes and action that spills out of frame."
+        },
+        {
+          "id": "single-take",
+          "name": "Single take",
+          "summary": "One continuous shot",
+          "prompt": "One continuous take with no cuts, the camera follows the action from start to end."
+        },
+        {
+          "id": "rhythmic",
+          "name": "On the beat",
+          "summary": "Moves land on a steady beat",
+          "prompt": "The movement lands on a steady beat, each change of pose or framing on the next beat."
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "disintegrate",
+      "name": "Disintegrate",
+      "summary": "The subject breaks into dust and blows away",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds still on {subject}. At 1 s the edges of {subject} start to crack into fine grey ash. From 2 s the ash lifts away in the wind, piece by piece, from the shoulders down, until nothing is left at 4 s. The background stays sharp and still. Soft wind sound, dry crackle.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "dust",
+        "snap",
+        "fade away",
+        "vfx"
+      ],
+      "slug": "disintegrate",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-disintegrate-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-disintegrate.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-disintegrate.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "melt",
+      "name": "Melt",
+      "summary": "The subject melts into a glossy puddle",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds still on {subject}. At 1 s {subject} starts to soften and sag like warm wax. From 2 s the shape slides down and pools on the floor in a thick glossy puddle that keeps the colours of {subject}. At 4.5 s only the puddle is left. Slow wet dripping sounds.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "melting",
+        "liquid",
+        "wax",
+        "vfx"
+      ],
+      "slug": "melt",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-melt-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-melt.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-melt.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "inflate",
+      "name": "Inflate",
+      "summary": "The subject puffs up like a balloon and floats",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s {subject} starts to puff up like a balloon, round and shiny, still the same colours. At 3 s the round shape lifts off the ground and floats up out of the top of the frame. Rubbery squeaks and a soft whoosh.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "balloon",
+        "puff",
+        "float",
+        "funny"
+      ],
+      "slug": "inflate",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-inflate-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-inflate.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-inflate.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "levitate",
+      "name": "Levitate",
+      "summary": "The subject rises off the ground and floats",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds still on {subject}. At 1 s {subject} slowly rises off the ground, feet and shadow separate, dust and small stones lift with them. At 3 s {subject} floats half a metre in the air, turning a little, calm. A low hum.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "float",
+        "magic",
+        "fly",
+        "anti gravity"
+      ],
+      "slug": "levitate",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-levitate-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-levitate.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-levitate.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "explode",
+      "name": "Explode",
+      "summary": "The subject bursts into colourful pieces",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s cracks of bright light run across {subject}. At 1.5 s {subject} bursts into thousands of colourful pieces that fly toward the camera in slow motion, then drift and settle. The background stays the same. A deep boom, then soft tinkling.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "explosion",
+        "burst",
+        "boom",
+        "vfx"
+      ],
+      "slug": "explode",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-explode-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-explode.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-explode.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "freeze",
+      "name": "Freeze",
+      "summary": "The subject freezes into ice",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s frost spreads over {subject} from the feet up, white crystals grow fast. At 3 s {subject} is a clear blue ice statue, cold mist rolls off it and small icicles hang down. Crackling ice sounds.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "ice",
+        "frozen",
+        "frost",
+        "winter"
+      ],
+      "slug": "freeze",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-freeze-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-freeze.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-freeze.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "set-on-fire",
+      "name": "Set on fire",
+      "summary": "Flames rise around the subject",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s small orange flames appear around the edges of {subject} without harming them. From 2 s the flames grow into a bright ring of fire that lights the whole scene warm orange, sparks rise into the air. {subject} stays calm and unhurt. Roaring fire, crackle.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "fire",
+        "flames",
+        "on fire",
+        "hot"
+      ],
+      "slug": "on-fire-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-set-on-fire-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-set-on-fire.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-set-on-fire.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "turn-to-gold",
+      "name": "Turn to gold",
+      "summary": "The subject turns into shining gold",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s a gold shine starts at the top of {subject} and flows down over the whole surface like liquid metal. At 3.5 s {subject} is a polished solid gold statue that reflects the room, a slow glint passes across it. A bright metallic chime.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "gold",
+        "golden",
+        "statue",
+        "midas"
+      ],
+      "slug": "turn-to-gold",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-turn-to-gold-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-turn-to-gold.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-turn-to-gold.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "shatter",
+      "name": "Shatter",
+      "summary": "The subject cracks and breaks like glass",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s a crack runs across {subject} like glass. At 2 s {subject} shatters into sharp glass shards that fly out in slow motion and catch the light, then fall to the floor. Loud glass break, tinkling shards.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "glass",
+        "break",
+        "crack",
+        "smash"
+      ],
+      "slug": "shatter",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-shatter-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-shatter.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-shatter.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "burn-to-ash",
+      "name": "Burn to ash",
+      "summary": "The subject burns away like paper",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s a glowing orange edge appears at the bottom of {subject} like burning paper. The edge climbs up and leaves black curling ash that floats away. At 4 s nothing is left but drifting embers. Soft crackle.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "burn",
+        "ash",
+        "paper",
+        "embers"
+      ],
+      "slug": "burn-to-ash",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "liquid-metal",
+      "name": "Liquid metal",
+      "summary": "The subject turns to flowing chrome",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s {subject} turns to mirror chrome from the centre out. At 2.5 s the chrome ripples like liquid, reflects the room and reforms into the same shape. Deep wobbling metallic sound.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "chrome",
+        "mercury",
+        "metal",
+        "liquid"
+      ],
+      "slug": "liquid-metal",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal",
+      "summary": "The subject turns into clear crystal",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s clear crystal facets grow over {subject}. At 3 s {subject} is a cut crystal statue, light splits into small rainbows that dance on the walls. Soft glassy chimes.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "diamond",
+        "glass",
+        "crystal",
+        "rainbow"
+      ],
+      "slug": "crystal",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "hologram",
+      "name": "Hologram",
+      "summary": "The subject becomes a blue hologram",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s scan lines sweep over {subject} and the colour drains to glowing cyan. At 2 s {subject} is a flickering blue hologram, see-through, with thin lines and small glitches. A soft electric hum.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "sci-fi",
+        "projection",
+        "futuristic",
+        "glitch"
+      ],
+      "slug": "hologram",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "x-ray",
+      "name": "X-ray",
+      "summary": "An x-ray scan passes over the subject",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s a bright scanner bar moves slowly down over {subject}. Where it passes, {subject} shows as a blue-white x-ray image with a cartoon skeleton inside. At 4 s the bar leaves and the normal image comes back. Beeping scanner sound.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "skeleton",
+        "scan",
+        "funny",
+        "airport"
+      ],
+      "slug": "x-ray",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "glitch",
+      "name": "Glitch",
+      "summary": "Digital glitches tear the image apart",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s the image starts to glitch: colour channels split, blocks tear sideways and lines of noise roll through. At 3 s the glitch peaks, then snaps back to the clean image at 4.5 s. Digital crackle and buzz.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "datamosh",
+        "digital",
+        "error",
+        "vhs"
+      ],
+      "slug": "glitch",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "balloon-float",
+      "name": "Balloon float",
+      "summary": "Balloons lift the subject into the sky",
+      "category": "vfx",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s a bunch of colourful balloons appears tied to {subject}. At 2 s the balloons lift {subject} gently off the ground and carry them up into a blue sky, swaying a little. Light cheerful whoosh.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "balloons",
+        "fly",
+        "up",
+        "cute"
+      ],
+      "slug": "balloon-float",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "transformation",
+      "name": "Transformation",
+      "summary": "A quick spin into a new outfit and power",
+      "category": "transform",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        },
+        {
+          "key": "into",
+          "kind": "text",
+          "label": "What they turn into",
+          "optional": true,
+          "placeholder": "a hero in shining silver armour"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s {subject} spins once on the spot and a swirl of light wraps around them. At 2.5 s the light bursts away and {subject} is now {into}, same face, a proud pose. Whoosh, then a deep impact hit.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "glow up",
+        "outfit change",
+        "superhero",
+        "spin"
+      ],
+      "slug": "ai-transformation-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-transformation-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-transformation.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-transformation.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "toy-to-real",
+      "name": "Toy to real",
+      "summary": "A toy grows into the real thing",
+      "category": "transform",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A photo of a toy on a table."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the toy car"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject} on a table. At 1 s {subject} starts to grow and its plastic turns into real materials: metal, glass, rubber. At 3.5 s it is the full-size real thing, the table is gone and it stands in a real street. Rising whoosh, a real engine or sound at the end.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "toy",
+        "grow",
+        "real life",
+        "reveal"
+      ],
+      "slug": "toy-to-real",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "time-ageing",
+      "name": "Time ageing",
+      "summary": "The subject ages through the years",
+      "category": "transform",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A clear face, front on."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on the face of {subject}. Over 5 seconds {subject} ages smoothly from young to old: the hair greys, lines appear around the eyes, the skin softens. Same person, same pose, same light. A soft ticking clock.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "aging",
+        "old",
+        "time",
+        "face"
+      ],
+      "slug": "time-ageing",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "plushie",
+      "name": "Plushie",
+      "summary": "The subject turns into a soft plush toy",
+      "category": "style",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera holds on {subject}. At 1 s soft fabric spreads over {subject}, with stitched seams and button eyes. At 3 s {subject} is a cute plush toy on the same spot, it gives a small squishy bounce. Soft squeak.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "plush",
+        "toy",
+        "cute",
+        "kawaii"
+      ],
+      "slug": "plushie-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-plushie-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-plushie.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-plushie.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "claymation",
+      "name": "Claymation",
+      "summary": "The scene turns into stop-motion clay",
+      "category": "style",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "Any photo."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "At 0 s the photo turns into stop-motion claymation: {subject} and everything around them become plasticine with visible thumbprints. {subject} waves and smiles with slightly jerky frame-by-frame motion on a tiny handmade set. Soft tabletop light.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "clay",
+        "stop motion",
+        "plasticine",
+        "handmade"
+      ],
+      "slug": "claymation-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-claymation-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-claymation.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-claymation.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "3d-figure",
+      "name": "3D figure",
+      "summary": "The subject becomes a collectible figure",
+      "category": "style",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera starts on {subject}. At 1 s {subject} shrinks and turns into a glossy collectible figure, about 20 cm tall, on a round clear base on a desk. The camera slowly pushes in, a box with the same figure stands behind it. Soft desk lamp light.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "figurine",
+        "collectible",
+        "toy",
+        "action figure"
+      ],
+      "slug": "3d-figure-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-3d-figure-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-3d-figure.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-3d-figure.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "hand-drawn-anime",
+      "name": "Hand-drawn anime",
+      "summary": "The photo turns into a hand-painted anime scene",
+      "category": "style",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "Any photo."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "At 0 s the photo turns into a hand-painted 2D anime scene: soft watercolour backgrounds, clean ink lines, warm light. {subject} looks around and smiles, hair moving in a gentle breeze, clouds drift slowly in a bright sky. Soft wind and birds.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "anime",
+        "hand drawn",
+        "watercolour",
+        "cartoon"
+      ],
+      "slug": "hand-drawn-anime-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hand-drawn-anime-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hand-drawn-anime.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hand-drawn-anime.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "paper-cutout",
+      "name": "Paper cutout",
+      "summary": "The scene turns into layered paper",
+      "category": "style",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "Any photo."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "At 0 s the photo turns into a layered paper cutout scene: flat coloured paper shapes with soft shadows between the layers. {subject} moves like a paper puppet, the layers shift with gentle parallax. Rustling paper sounds.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "paper",
+        "craft",
+        "cutout",
+        "papercraft"
+      ],
+      "slug": "paper-cutout",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "comic-book",
+      "name": "Comic book",
+      "summary": "The photo becomes a living comic page",
+      "category": "style",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "Any photo."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "At 0 s the photo turns into a bold comic book panel: thick ink lines, halftone dots, flat bright colours. {subject} strikes an action pose, speed lines burst behind them and a blank speech bubble pops in. Punchy whoosh.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "comic",
+        "halftone",
+        "pop art",
+        "superhero"
+      ],
+      "slug": "comic-book-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-comic-book-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-comic-book.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-comic-book.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "pixel-game",
+      "name": "Pixel game",
+      "summary": "The subject becomes a retro game character",
+      "category": "style",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "Any photo."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "At 0 s the photo turns into a 16-bit pixel art video game level. {subject} is a pixel character who runs and jumps across platforms and grabs a shining coin, a score counter ticks up in the corner. Chiptune jump and coin sounds.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "8-bit",
+        "16-bit",
+        "retro game",
+        "pixel art"
+      ],
+      "slug": "pixel-game",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "renaissance",
+      "name": "Renaissance",
+      "summary": "The photo becomes a living oil painting",
+      "category": "style",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A portrait."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "At 0 s the photo turns into a classical oil painting with visible brush strokes, warm varnish and dark background. {subject} blinks, turns slightly toward the viewer and a faint smile appears. Gentle candle flicker on the canvas. Quiet room tone.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "oil painting",
+        "classic art",
+        "portrait",
+        "museum"
+      ],
+      "slug": "renaissance-painting-effect",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "lo-fi-loop",
+      "name": "Lo-fi loop",
+      "summary": "A calm looping scene with soft motion",
+      "category": "style",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A calm scene: a room, a window, a street."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "a quiet room by a rainy window"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.0-mini",
+          "bytedance/seedance-2.5",
+          "kwaivgi/kling-v3.0-std"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "A calm lo-fi loop of {subject}: rain runs down the window, a desk lamp glows, steam rises from a cup, a cat breathes slowly. Nothing else moves. The last frame matches the first so it loops. Soft rain and a slow lo-fi beat.",
+          "firstFrame": "{photo}",
+          "seconds": 8,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "lofi",
+        "loop",
+        "cozy",
+        "study"
+      ],
+      "slug": "lofi-loop-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "tiny-me",
+      "name": "Tiny me",
+      "summary": "A tiny version of you on a desk",
+      "category": "scale",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo of you",
+          "hint": "Your full body, front on."
+        },
+        {
+          "key": "place",
+          "kind": "text",
+          "label": "Where tiny you is",
+          "optional": true,
+          "placeholder": "on a coffee cup on a café table"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "reference"
+        ],
+        "settings": {
+          "prompt": "A real phone video of a tiny version of the person in the reference picture, 5 cm tall, standing {place}. Same face, hair and clothes. At 1 s they wave at the camera, at 3 s they sit down and swing their legs. Real light and shadows. Café sounds.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "mini me",
+        "tiny person",
+        "miniature",
+        "cute"
+      ],
+      "slug": "tiny-me-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tiny-me-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tiny-me.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tiny-me.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "giant-product",
+      "name": "Giant product",
+      "summary": "Your product towers over a city",
+      "category": "scale",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "product",
+          "kind": "product",
+          "label": "Product",
+          "hint": "A clear photo on a plain background."
+        },
+        {
+          "key": "productName",
+          "kind": "text",
+          "label": "Product name",
+          "optional": true,
+          "placeholder": "the bottle"
+        },
+        {
+          "key": "city",
+          "kind": "text",
+          "label": "Where",
+          "optional": true,
+          "placeholder": "a busy city square at golden hour"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "reference"
+        ],
+        "settings": {
+          "prompt": "A wide cinematic shot of {productName} from the reference picture, giant, 50 metres tall, standing in {city}. Same shape, colours and label. People and cars look tiny around it. The camera cranes up slowly from street level to its top. Crowd sounds and a deep swell.",
+          "references": [
+            "{product}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "product ad",
+        "giant",
+        "billboard",
+        "cgi"
+      ],
+      "slug": "giant-product-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-giant-product-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-giant-product.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-giant-product.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "snow-globe",
+      "name": "Snow globe",
+      "summary": "The subject inside a shaken snow globe",
+      "category": "scale",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "One clear subject in the middle of the frame."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "reference"
+        ],
+        "settings": {
+          "prompt": "A close shot of a glass snow globe on a wooden table. Inside is a tiny {subject} from the reference picture, same face and clothes, on a snowy base. At 1 s a hand shakes the globe and snow swirls around them, they look up and smile. Warm fairy lights behind. Soft music box.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "christmas",
+        "winter",
+        "snow globe",
+        "holiday"
+      ],
+      "slug": "snow-globe-effect",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "earth-zoom-out",
+      "name": "Earth zoom out",
+      "summary": "From your photo up to space",
+      "category": "scale",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A photo of a person outdoors."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera starts close on {subject} and pulls straight up and away very fast: the street, the city, the coast, the clouds, then the whole Earth turning in black space, all in one smooth move. Rising whoosh and a deep calm tone at the end.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "zoom out",
+        "space",
+        "earth",
+        "google earth"
+      ],
+      "slug": "earth-zoom-out-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-earth-zoom-out-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-earth-zoom-out.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-earth-zoom-out.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "security-cam",
+      "name": "Security cam",
+      "summary": "Caught on a security camera at night",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "The animal or person who is caught on camera."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "a raccoon"
+        },
+        {
+          "key": "action",
+          "kind": "text",
+          "label": "What they do",
+          "optional": true,
+          "placeholder": "opens the fridge and steals a pizza"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "reference"
+        ],
+        "settings": {
+          "prompt": "Night footage from a fixed security camera high in a corner, black and white with an infrared glow, wide lens, a timestamp in the corner. {subject} from the reference picture {action}. Low frame rate, grainy, nobody else around. Faint room hum.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "16:9",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "cctv",
+        "caught on camera",
+        "night vision",
+        "funny animals"
+      ],
+      "slug": "ai-security-camera-video",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-security-cam-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-security-cam.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-security-cam.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "doorbell-cam",
+      "name": "Doorbell cam",
+      "summary": "Caught on a doorbell camera",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "Who is at the door."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "a delivery cat"
+        },
+        {
+          "key": "action",
+          "kind": "text",
+          "label": "What they do",
+          "optional": true,
+          "placeholder": "rings the bell and does a little dance"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "reference"
+        ],
+        "settings": {
+          "prompt": "Doorbell camera footage: a fisheye view from a front door at night, a porch light, a timestamp in the corner. {subject} from the reference picture walks up the path and {action}. Slight compression, low frame rate. A tinny doorbell chime.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "ring cam",
+        "doorbell",
+        "porch",
+        "caught on camera"
+      ],
+      "slug": "ai-doorbell-camera-video",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-doorbell-cam-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-doorbell-cam.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-doorbell-cam.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "bodycam",
+      "name": "Bodycam",
+      "summary": "A shaky chest camera point of view",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "Who or what the camera sees."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "a lost penguin"
+        },
+        {
+          "key": "action",
+          "kind": "text",
+          "label": "What happens",
+          "optional": true,
+          "placeholder": "waddles down a supermarket aisle"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "reference"
+        ],
+        "settings": {
+          "prompt": "Body camera footage from the chest of a person walking: fisheye lens, shaky walking motion, a timestamp in the corner. {subject} from the reference picture {action}, the person follows slowly. Radio static and footsteps.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "16:9",
+          "audio": true
+        }
+      },
+      "tags": [
+        "body camera",
+        "pov",
+        "police style",
+        "found footage"
+      ],
+      "slug": "ai-bodycam-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "found-footage",
+      "name": "Found footage",
+      "summary": "A shaky lost camcorder clip",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "The scene or the thing that was filmed."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "a strange light in the woods"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "reference"
+        ],
+        "settings": {
+          "prompt": "Found footage on an old camcorder at night: shaky handheld, a weak torch beam, grainy low-light noise. The camera finds {subject} from the reference picture between the trees, holds on it for two seconds, then drops to the ground. Heavy breathing, twigs snap.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "16:9",
+          "audio": true
+        }
+      },
+      "tags": [
+        "horror",
+        "camcorder",
+        "lost tape",
+        "creepy"
+      ],
+      "slug": "found-footage-effect",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "street-interview",
+      "name": "Street interview",
+      "summary": "A street vox pop with a surprise answer",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Who answers",
+          "hint": "A person, a pet or a character.",
+          "optional": true
+        },
+        {
+          "key": "question",
+          "kind": "text",
+          "label": "The question",
+          "placeholder": "What is the best thing about Mondays?"
+        },
+        {
+          "key": "answer",
+          "kind": "text",
+          "label": "The answer",
+          "placeholder": "There is nothing good about Mondays. I am a cat."
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "google/veo-3.1-fast"
+        ],
+        "needs": [],
+        "settings": {
+          "prompt": "A street interview filmed on a phone on a busy city pavement in the day. A hand holds a microphone toward a passer-by, who looks like the person in the reference picture if there is one. The interviewer asks: \"{question}\" The passer-by looks at the camera and answers: \"{answer}\" Natural city sounds, real voices.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "vox pop",
+        "interview",
+        "street",
+        "funny"
+      ],
+      "slug": "ai-street-interview-generator",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-street-interview-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-street-interview.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-street-interview.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "news-report",
+      "name": "News report",
+      "summary": "A TV news report with your headline",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "The reporter",
+          "hint": "A person or a character.",
+          "optional": true
+        },
+        {
+          "key": "headline",
+          "kind": "text",
+          "label": "What the news is",
+          "placeholder": "A cat has been elected mayor of a small town"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "google/veo-3.1-fast"
+        ],
+        "needs": [],
+        "settings": {
+          "prompt": "A TV news report: a reporter in a smart coat, who looks like the person in the reference picture if there is one, stands outside a town hall with a microphone and speaks to the camera: \"Breaking news. {headline}.\" A lower-third bar at the bottom, steady tripod shot, daylight. Clear voice, light wind.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "16:9",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "breaking news",
+        "tv",
+        "reporter",
+        "funny news"
+      ],
+      "slug": "ai-news-report-generator",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-news-report-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-news-report.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-news-report.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "asmr-cut",
+      "name": "ASMR cut",
+      "summary": "A slow satisfying cut with crisp sound",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "What is cut",
+          "hint": "One object on a plain surface.",
+          "optional": true
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "a glass kiwi"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "google/veo-3.1-fast"
+        ],
+        "needs": [],
+        "settings": {
+          "prompt": "A macro close-up on a wooden board: a sharp knife slowly slices through {subject}, the inside glows and the slices fall apart in perfect layers. Very crisp, close ASMR sound of each cut. Soft studio light, shallow focus.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "asmr",
+        "satisfying",
+        "cutting",
+        "glass fruit"
+      ],
+      "slug": "ai-asmr-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "character-vlog",
+      "name": "Character vlog",
+      "summary": "A selfie vlog by any character",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "The character who films the vlog."
+        },
+        {
+          "key": "line",
+          "kind": "text",
+          "label": "What they say",
+          "placeholder": "Day three of hiding from the rangers. They still have no idea."
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "google/veo-3.1-fast"
+        ],
+        "needs": [
+          "reference"
+        ],
+        "settings": {
+          "prompt": "A selfie vlog filmed on a phone at arm’s length in a pine forest. The character from the reference picture looks into the camera and whispers: \"{line}\" They glance over their shoulder. Handheld, natural light. Birds and wind.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "vlog",
+        "selfie",
+        "bigfoot",
+        "character"
+      ],
+      "slug": "ai-character-vlog",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "baby-podcast",
+      "name": "Baby podcast",
+      "summary": "Babies in big headphones talk shop",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "topic",
+          "kind": "text",
+          "label": "What they talk about",
+          "placeholder": "Nap time is a scam"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "google/veo-3.1-fast"
+        ],
+        "needs": [],
+        "settings": {
+          "prompt": "A cosy podcast studio: two babies in big headphones sit at a desk with microphones. One baby leans into the microphone and says: \"{topic}, and here is why.\" The other baby nods slowly. Warm studio light, a neon sign behind. Clear baby voices.",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "ai baby",
+        "podcast",
+        "funny",
+        "talking baby"
+      ],
+      "slug": "ai-baby-podcast",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "history-pov",
+      "name": "History POV",
+      "summary": "You are there, at a moment in history",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "moment",
+          "kind": "text",
+          "label": "Where and when",
+          "placeholder": "Pompeii, one hour before the eruption"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "google/veo-3.1-fast"
+        ],
+        "needs": [],
+        "settings": {
+          "prompt": "A first-person point of view, a phone held in hand: {moment}. The camera walks through the street, people in period clothes pass by and look at the camera, a detail hints at what is about to happen. Handheld, natural light, real sounds of the place.",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "pov",
+        "history",
+        "time travel",
+        "education"
+      ],
+      "slug": "ai-history-pov-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "y2k-paparazzi",
+      "name": "Y2K paparazzi",
+      "summary": "Caught by flashing cameras, 2000s style",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A full-body photo."
+        },
+        {
+          "key": "subject",
+          "kind": "text",
+          "label": "Who or what is in it",
+          "optional": true,
+          "placeholder": "the person"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "reference"
+        ],
+        "settings": {
+          "prompt": "The person from the reference picture walks out of a club at night in 2000s fashion. Dozens of camera flashes fire from both sides, they shield their eyes, then smile and pose. Shot on a 2000s digital point-and-shoot camera, hard flash, a little motion blur. Shutter clicks and shouting.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "y2k",
+        "paparazzi",
+        "2000s",
+        "flash"
+      ],
+      "slug": "y2k-paparazzi-effect",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "pet-job",
+      "name": "Pet at work",
+      "summary": "Your pet works a human job",
+      "category": "footage",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A photo of your pet."
+        },
+        {
+          "key": "job",
+          "kind": "text",
+          "label": "The job",
+          "optional": true,
+          "placeholder": "a chef in a busy restaurant kitchen"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "reference"
+        ],
+        "settings": {
+          "prompt": "The pet from the reference picture works as {job}: it wears a tiny uniform, moves with skill and looks proud. At 3 s it looks at the camera and gives a small nod. Same fur colours and markings. Real light and sounds of the place.",
+          "references": [
+            "{photo}"
+          ],
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "cat chef",
+        "pets",
+        "funny animals",
+        "job"
+      ],
+      "slug": "ai-pet-video-generator",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "eye-portal",
+      "name": "Eyes in portal",
+      "summary": "Zoom into an eye and into another world",
+      "category": "camera",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A close portrait with clear eyes."
+        },
+        {
+          "key": "world",
+          "kind": "text",
+          "label": "The world inside",
+          "optional": true,
+          "placeholder": "a glowing galaxy of stars"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera starts on the face in the photo and pushes in fast to one eye, into the iris, the pupil fills the frame and the camera flies through it into {world}. One smooth continuous move. A rising whoosh.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "trending": true,
+      "tags": [
+        "eyes in",
+        "eye zoom",
+        "portal",
+        "transition"
+      ],
+      "slug": "eyes-in-portal-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eye-portal-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eye-portal.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eye-portal.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "object-portal",
+      "name": "Through-object transition",
+      "summary": "Fly through an object into the next scene",
+      "category": "camera",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A photo with a keyhole, window or doorway."
+        },
+        {
+          "key": "next",
+          "kind": "text",
+          "label": "The next scene",
+          "optional": true,
+          "placeholder": "a bright beach at sunset"
+        }
+      ],
+      "step": {
+        "tool": "video",
+        "models": [
+          "bytedance/seedance-2.5",
+          "bytedance/seedance-2.0-mini",
+          "kwaivgi/kling-v3.0-pro"
+        ],
+        "needs": [
+          "first_frame"
+        ],
+        "settings": {
+          "prompt": "The camera starts on the scene in the photo and flies forward through a keyhole, window or doorway in it, the frame goes dark for a moment and the camera comes out into {next}. One smooth continuous move. Whoosh.",
+          "firstFrame": "{photo}",
+          "seconds": 5,
+          "aspectRatio": "9:16",
+          "audio": true
+        }
+      },
+      "tags": [
+        "through object",
+        "transition",
+        "keyhole",
+        "fpv"
+      ],
+      "slug": "through-object-transition",
+      "trending": false,
+      "preview": null
+    }
+  ],
+  "apps": [
+    {
+      "id": "character-in-your-footage",
+      "name": "Character in your footage",
+      "summary": "Put a character into your own phone video",
+      "category": "characters",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "clip",
+          "kind": "video",
+          "label": "Your clip",
+          "hint": "A phone clip of 5 to 15 seconds with empty space where the character goes. Its sound is kept."
+        },
+        {
+          "key": "character",
+          "kind": "character",
+          "label": "Character",
+          "hint": "The character sheet from Cast, or one clear picture."
+        },
+        {
+          "key": "placement",
+          "kind": "text",
+          "label": "Where it goes",
+          "optional": true,
+          "placeholder": "on the table next to the cup"
+        },
+        {
+          "key": "action",
+          "kind": "text",
+          "label": "What it does",
+          "optional": true,
+          "placeholder": "waves at the camera, then sips from the cup"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "video",
+          "models": [
+            "bytedance/seedance-2.5"
+          ],
+          "needs": [
+            "video",
+            "reference"
+          ],
+          "settings": {
+            "prompt": "@Video1 is the phone clip and @Image1 is the character. Keep the camera movement, people, lighting and sound of @Video1 unchanged. Add the character from @Image1 as a 30 cm tall chibi {placement}, lit by the same light and casting a real shadow. At 0-3 s it {action}. At 3-6 s it looks at the camera and smiles. Change nothing else.",
+            "references": [
+              "{clip}",
+              "{character}"
+            ],
+            "seconds": 6,
+            "aspectRatio": "9:16",
+            "audio": true
+          }
+        }
+      ],
+      "trending": true,
+      "tags": [
+        "chibi",
+        "anime character in real life",
+        "ai chan",
+        "mixed reality"
+      ],
+      "slug": "character-in-your-footage",
+      "preview": null
+    },
+    {
+      "id": "character-sheet",
+      "name": "Character sheet",
+      "summary": "Front, back and close-up views of one character",
+      "category": "characters",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo or sketch",
+          "hint": "A clear picture of the character, if you have one.",
+          "optional": true
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Who they are",
+          "placeholder": "a cheerful courier in a yellow raincoat with a green backpack"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "settings": {
+            "prompt": "A character reference sheet: one horizontal image with four equal panels on a plain mid-grey background. Full body front, full body back, three-quarter view, and a 2-head-tall chibi version. The same character in every panel, same outfit, hair and colours, soft even studio light, no text. Character: {description}. If there is a reference picture, keep its face and design.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "16:9"
+          }
+        }
+      ],
+      "trending": true,
+      "tags": [
+        "turnaround",
+        "character design",
+        "reference sheet",
+        "consistent character"
+      ],
+      "slug": "ai-character-sheet-generator",
+      "preview": null
+    },
+    {
+      "id": "mascot",
+      "name": "Mascot",
+      "summary": "A brand mascot with a turnaround sheet",
+      "category": "characters",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "brand",
+          "kind": "text",
+          "label": "Brand name",
+          "placeholder": "Trailhead Coffee"
+        },
+        {
+          "key": "what",
+          "kind": "text",
+          "label": "What the brand does",
+          "placeholder": "roasts coffee for hikers"
+        },
+        {
+          "key": "style",
+          "kind": "choice",
+          "label": "Style",
+          "options": [
+            {
+              "value": "a soft 3D animated style",
+              "label": "3D animated"
+            },
+            {
+              "value": "a flat 2D cartoon style with bold outlines",
+              "label": "2D cartoon"
+            },
+            {
+              "value": "a cute kawaii style",
+              "label": "Kawaii"
+            },
+            {
+              "value": "a friendly plush toy style",
+              "label": "Plush"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "openai/gpt-image-2",
+            "google/gemini-3-pro-image"
+          ],
+          "settings": {
+            "prompt": "A mascot for {brand}, a brand that {what}: an original friendly character in {style}, with one clear idea that links it to the brand. A character sheet on a plain light background: front, back, three-quarter view and three expressions (happy, surprised, thinking). Same design in every view. No text, no logos.",
+            "aspectRatio": "16:9"
+          }
+        }
+      ],
+      "tags": [
+        "brand mascot",
+        "character",
+        "logo character",
+        "branding"
+      ],
+      "slug": "ai-mascot-generator",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "photodump",
+      "name": "Photodump",
+      "summary": "A 16-photo camera roll of one character",
+      "category": "fun",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo of the person",
+          "hint": "A clear photo of one face."
+        },
+        {
+          "key": "vibe",
+          "kind": "choice",
+          "label": "Vibe",
+          "options": [
+            {
+              "value": "a weekend in the city: cafés, streets, a rooftop at night",
+              "label": "City weekend"
+            },
+            {
+              "value": "a summer trip: beach, boat, ice cream, sunset",
+              "label": "Summer trip"
+            },
+            {
+              "value": "a cozy week at home: books, cooking, rain on the window",
+              "label": "Cozy week"
+            },
+            {
+              "value": "a concert night: crowd, lights, friends, a late snack",
+              "label": "Concert night"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "bytedance-seed/seedream-4.5",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A casual camera-roll photo dump of the person in the reference photo, {vibe}. Eight different phone photos: selfies, candid shots, details and places, the same person in each, natural phone light, mixed framing. Daytime set.",
+            "references": [
+              "{photo}"
+            ],
+            "count": 8,
+            "aspectRatio": "3:4"
+          }
+        },
+        {
+          "tool": "image",
+          "models": [
+            "bytedance-seed/seedream-4.5",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A casual camera-roll photo dump of the person in the reference photo, {vibe}. Eight different phone photos: selfies, candid shots, details and places, the same person in each, flash and night light, mixed framing. Evening set.",
+            "references": [
+              "{photo}"
+            ],
+            "count": 8,
+            "aspectRatio": "3:4"
+          }
+        }
+      ],
+      "trending": true,
+      "tags": [
+        "photo dump",
+        "instagram carousel",
+        "camera roll",
+        "ai influencer"
+      ],
+      "slug": "ai-photo-dump-generator",
+      "preview": null
+    },
+    {
+      "id": "character-swap",
+      "name": "Character swap",
+      "summary": "Swap the person in a clip for a character",
+      "category": "characters",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "clip",
+          "kind": "video",
+          "label": "Your clip",
+          "hint": "An MP4, MOV or WebM up to 30 seconds."
+        },
+        {
+          "key": "character",
+          "kind": "character",
+          "label": "Character",
+          "hint": "A full-body picture of the character, plain background."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "remix",
+          "models": [
+            "alibaba/wan-3.0",
+            "bytedance/seedance-2.0-mini"
+          ],
+          "settings": {
+            "sourceVideoUrl": "{clip}",
+            "references": [
+              "{character}"
+            ],
+            "mode": "swap",
+            "prompt": "Replace the main person in the clip with the character in the picture. Keep the motion, the camera and the background."
+          }
+        }
+      ],
+      "tags": [
+        "replace person in video",
+        "character replacement",
+        "swap"
+      ],
+      "slug": "ai-character-swap",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "motion-transfer",
+      "name": "Motion transfer",
+      "summary": "Your character performs the moves in a clip",
+      "category": "characters",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "clip",
+          "kind": "video",
+          "label": "Your clip",
+          "hint": "A clip of one person moving: a dance, a walk, a gesture."
+        },
+        {
+          "key": "character",
+          "kind": "character",
+          "label": "Character",
+          "hint": "A full-body picture of the character."
+        },
+        {
+          "key": "direction",
+          "kind": "text",
+          "label": "Direction",
+          "optional": true,
+          "placeholder": "a sunlit kitchen behind them"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "remix",
+          "models": [
+            "alibaba/wan-3.0",
+            "bytedance/seedance-2.0-mini"
+          ],
+          "settings": {
+            "sourceVideoUrl": "{clip}",
+            "references": [
+              "{character}"
+            ],
+            "mode": "motion",
+            "prompt": "{direction}"
+          }
+        }
+      ],
+      "trending": true,
+      "tags": [
+        "dance",
+        "motion control",
+        "animate character",
+        "trend dance"
+      ],
+      "slug": "ai-motion-transfer",
+      "preview": null
+    },
+    {
+      "id": "avatar-for-socials",
+      "name": "Social avatar",
+      "summary": "A profile picture in a new style",
+      "category": "characters",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Selfie"
+        },
+        {
+          "key": "style",
+          "kind": "choice",
+          "label": "Style",
+          "options": [
+            {
+              "value": "a soft 3D animated character",
+              "label": "3D character"
+            },
+            {
+              "value": "a flat vector illustration with bold colours",
+              "label": "Flat vector"
+            },
+            {
+              "value": "a hand-painted anime portrait",
+              "label": "Anime"
+            },
+            {
+              "value": "a pixel art portrait",
+              "label": "Pixel art"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A square profile picture of the person in the reference photo as {style}. Head and shoulders, centred, a plain colourful background, friendly expression, the same face shape, hair and features.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "1:1"
+          }
+        }
+      ],
+      "tags": [
+        "profile picture",
+        "pfp",
+        "avatar",
+        "discord"
+      ],
+      "slug": "ai-avatar-generator",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "pet-portrait",
+      "name": "Pet portrait",
+      "summary": "Your pet as a royal oil painting and more",
+      "category": "characters",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo of your pet"
+        },
+        {
+          "key": "style",
+          "kind": "choice",
+          "label": "Style",
+          "options": [
+            {
+              "value": "a royal oil painting in a gold frame, wearing a velvet cape and a crown",
+              "label": "Royal painting"
+            },
+            {
+              "value": "a cosy watercolour illustration",
+              "label": "Watercolour"
+            },
+            {
+              "value": "an astronaut in a space suit on the moon",
+              "label": "Astronaut"
+            },
+            {
+              "value": "a superhero with a cape over a city",
+              "label": "Superhero"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A portrait of the pet in the reference photo as {style}. The same fur colours, markings and face. High detail, centred.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "4:5"
+          }
+        }
+      ],
+      "tags": [
+        "pet",
+        "dog portrait",
+        "cat portrait",
+        "royal pet"
+      ],
+      "slug": "ai-pet-portrait",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "click-to-ad",
+      "name": "Click to ad",
+      "summary": "A product ad from a product page link",
+      "category": "ads",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "url",
+          "kind": "url",
+          "label": "Product page",
+          "hint": "The page of one product in your shop.",
+          "placeholder": "https://shop.example/products/trail-bottle"
+        },
+        {
+          "key": "style",
+          "kind": "choice",
+          "label": "Style",
+          "options": [
+            {
+              "value": "a premium studio ad",
+              "label": "Studio"
+            },
+            {
+              "value": "a lively outdoor lifestyle ad",
+              "label": "Lifestyle"
+            },
+            {
+              "value": "a bold fast-cut social ad",
+              "label": "Bold"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "settings": {
+            "prompt": "A hero product photo for {style}: {pageTitle}. {pageSummary} The product from the reference picture, same shape, colours and label, centred on a clean surface with soft light and a simple background that suits it.",
+            "references": [
+              "{pageImage}"
+            ],
+            "aspectRatio": "9:16"
+          }
+        },
+        {
+          "tool": "video",
+          "from": [
+            1
+          ],
+          "models": [
+            "bytedance/seedance-2.5",
+            "kwaivgi/kling-v3.0-pro",
+            "bytedance/seedance-2.0-mini"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "settings": {
+            "prompt": "A 5-second {style} for {pageTitle}. The camera moves slowly around the product, light glides over it, small details show its quality, and the final frame holds on the product. Upbeat music.",
+            "seconds": 5,
+            "aspectRatio": "9:16",
+            "audio": true
+          }
+        }
+      ],
+      "prepare": "page",
+      "trending": true,
+      "tags": [
+        "url to video",
+        "product page",
+        "ecommerce ad",
+        "shopify"
+      ],
+      "slug": "url-to-video-ad",
+      "preview": null
+    },
+    {
+      "id": "ad-remake",
+      "name": "Ad remake",
+      "summary": "Your product in a reference ad",
+      "category": "ads",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "clip",
+          "kind": "video",
+          "label": "Your clip",
+          "hint": "The reference ad, up to 30 seconds."
+        },
+        {
+          "key": "product",
+          "kind": "product",
+          "label": "Your product",
+          "hint": "A clear photo on a plain background."
+        },
+        {
+          "key": "what",
+          "kind": "text",
+          "label": "What to swap",
+          "placeholder": "the bottle in the ad"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "remix",
+          "models": [
+            "alibaba/wan-3.0",
+            "bytedance/seedance-2.0-mini"
+          ],
+          "settings": {
+            "sourceVideoUrl": "{clip}",
+            "references": [
+              "{product}"
+            ],
+            "mode": "swap",
+            "prompt": "Replace {what} with the product in the picture. Keep the camera, the motion, the people and the timing of the ad."
+          }
+        }
+      ],
+      "tags": [
+        "ad remake",
+        "swap product",
+        "competitor ad",
+        "ad template"
+      ],
+      "slug": "ai-ad-remake",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "product-placement",
+      "name": "Product placement",
+      "summary": "Put your product into any scene",
+      "category": "ads",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "scene",
+          "kind": "image",
+          "label": "Scene",
+          "hint": "The photo the product goes into."
+        },
+        {
+          "key": "product",
+          "kind": "product",
+          "label": "Product",
+          "hint": "A clear photo on a plain background."
+        },
+        {
+          "key": "where",
+          "kind": "text",
+          "label": "Where it goes",
+          "optional": true,
+          "placeholder": "on the table in the front of the frame"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "Place the product from the second reference picture into the scene from the first reference picture, {where}. Same product shape, colours and label. Match the light, shadows, perspective and grain of the scene so it looks real. Change nothing else in the scene.",
+            "references": [
+              "{scene}",
+              "{product}"
+            ],
+            "aspectRatio": "4:5"
+          }
+        }
+      ],
+      "tags": [
+        "place product",
+        "composite",
+        "lifestyle photo",
+        "mockup"
+      ],
+      "slug": "ai-product-placement",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "packshot",
+      "name": "Packshot",
+      "summary": "A clean studio packshot of your product",
+      "category": "ads",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "product",
+          "kind": "product",
+          "label": "Product",
+          "hint": "Any photo of the product."
+        },
+        {
+          "key": "backdrop",
+          "kind": "choice",
+          "label": "Backdrop",
+          "options": [
+            {
+              "value": "a seamless white backdrop",
+              "label": "White"
+            },
+            {
+              "value": "a soft pastel colour backdrop that suits the product",
+              "label": "Pastel"
+            },
+            {
+              "value": "a dark stone surface with a soft rim light",
+              "label": "Dark stone"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A professional studio packshot of the product in the reference picture on {backdrop}. Same shape, colours and label. Centred, soft key light, gentle shadow under the product, crisp detail.",
+            "references": [
+              "{product}"
+            ],
+            "aspectRatio": "1:1"
+          }
+        }
+      ],
+      "tags": [
+        "product photo",
+        "ecommerce",
+        "white background",
+        "amazon"
+      ],
+      "slug": "ai-product-photo",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "macro-product",
+      "name": "Macro product",
+      "summary": "A macro detail shot of your product",
+      "category": "ads",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "product",
+          "kind": "product",
+          "label": "Product",
+          "hint": "A clear photo of the product."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "An extreme macro close-up of the product in the reference picture: the texture of its surface, a small detail of its design, drops of water catching the light, very shallow focus, dark background.",
+            "references": [
+              "{product}"
+            ],
+            "aspectRatio": "9:16"
+          }
+        },
+        {
+          "tool": "video",
+          "from": [
+            1
+          ],
+          "models": [
+            "bytedance/seedance-2.5",
+            "kwaivgi/kling-v3.0-pro",
+            "bytedance/seedance-2.0-mini"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "director": {
+            "moves": [
+              "slider"
+            ]
+          },
+          "settings": {
+            "prompt": "The macro detail stays sharp, light glides slowly across the surface, a water drop runs down.",
+            "seconds": 5,
+            "aspectRatio": "9:16",
+            "audio": false
+          }
+        }
+      ],
+      "tags": [
+        "macro",
+        "detail shot",
+        "texture",
+        "b-roll"
+      ],
+      "slug": "macro-product-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "giant-product-ad",
+      "name": "Giant product",
+      "summary": "Your product towers over a city, as an ad",
+      "category": "ads",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "product",
+          "kind": "product",
+          "label": "Product",
+          "hint": "A clear photo on a plain background."
+        },
+        {
+          "key": "city",
+          "kind": "text",
+          "label": "Where",
+          "optional": true,
+          "placeholder": "a busy city square at golden hour"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "The product from the reference picture, giant, 50 metres tall, standing in {city}. Same shape, colours and label. Tiny people and cars around it, a low wide view from the street.",
+            "references": [
+              "{product}"
+            ],
+            "aspectRatio": "9:16"
+          }
+        },
+        {
+          "tool": "video",
+          "from": [
+            1
+          ],
+          "models": [
+            "bytedance/seedance-2.5",
+            "kwaivgi/kling-v3.0-pro",
+            "bytedance/seedance-2.0-mini"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "director": {
+            "moves": [
+              "crane-up"
+            ]
+          },
+          "settings": {
+            "prompt": "People stop and look up at the giant product. Birds fly past it. The final frame shows the whole product against the sky.",
+            "seconds": 5,
+            "aspectRatio": "9:16",
+            "audio": true
+          }
+        }
+      ],
+      "tags": [
+        "giant product",
+        "cgi ad",
+        "fake out of home",
+        "foog"
+      ],
+      "slug": "giant-product-ad",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "billboard-ad",
+      "name": "Billboard ad",
+      "summary": "Your product on a city billboard",
+      "category": "ads",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "product",
+          "kind": "product",
+          "label": "Product",
+          "hint": "A clear photo on a plain background."
+        },
+        {
+          "key": "headline",
+          "kind": "text",
+          "label": "Headline",
+          "placeholder": "Cold all day."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "openai/gpt-image-2",
+            "google/gemini-3-pro-image"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A large billboard on a building in a city street at dusk. The billboard shows the product from the reference picture with the headline \"{headline}\" in clean bold letters. People walk below, car lights blur past.",
+            "references": [
+              "{product}"
+            ],
+            "aspectRatio": "9:16"
+          }
+        },
+        {
+          "tool": "video",
+          "from": [
+            1
+          ],
+          "models": [
+            "bytedance/seedance-2.5",
+            "kwaivgi/kling-v3.0-pro",
+            "bytedance/seedance-2.0-mini"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "director": {
+            "moves": [
+              "push-in"
+            ]
+          },
+          "settings": {
+            "prompt": "Traffic passes below the billboard, people walk by, the billboard lights flicker on as dusk falls.",
+            "seconds": 5,
+            "aspectRatio": "9:16",
+            "audio": true
+          }
+        }
+      ],
+      "tags": [
+        "billboard",
+        "mockup",
+        "out of home",
+        "ad"
+      ],
+      "slug": "billboard-mockup-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "ugc-review",
+      "name": "UGC review",
+      "summary": "A creator reviews your product to camera",
+      "category": "ads",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "product",
+          "kind": "product",
+          "label": "Product",
+          "hint": "A clear photo of the product."
+        },
+        {
+          "key": "line",
+          "kind": "text",
+          "label": "What they say",
+          "placeholder": "I did not think a bottle could change my mornings, but this one keeps coffee hot till lunch."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A friendly creator in their kitchen holds the product from the reference picture toward a phone camera, selfie view, natural window light, real skin.",
+            "references": [
+              "{product}"
+            ],
+            "aspectRatio": "9:16"
+          }
+        },
+        {
+          "tool": "video",
+          "from": [
+            1
+          ],
+          "models": [
+            "bytedance/seedance-2.5",
+            "google/veo-3.1-fast"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "settings": {
+            "prompt": "Handheld selfie video. The creator holds the product up to the camera and says: \"{line}\" Natural pauses, real kitchen sounds.",
+            "seconds": 8,
+            "aspectRatio": "9:16",
+            "audio": true
+          }
+        }
+      ],
+      "trending": true,
+      "tags": [
+        "ugc",
+        "testimonial",
+        "review",
+        "tiktok shop"
+      ],
+      "slug": "ai-ugc-video-generator",
+      "preview": null
+    },
+    {
+      "id": "unboxing",
+      "name": "Unboxing",
+      "summary": "Hands unbox your product",
+      "category": "ads",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "product",
+          "kind": "product",
+          "label": "Product",
+          "hint": "A clear photo of the product."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "video",
+          "models": [
+            "bytedance/seedance-2.5",
+            "bytedance/seedance-2.0-mini",
+            "kwaivgi/kling-v3.0-pro"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "Top-down view of a wooden table. Two hands open a plain box, lift the tissue paper and take out the product from the reference picture, turn it in the light and set it down. Crisp paper and box sounds.",
+            "references": [
+              "{product}"
+            ],
+            "seconds": 6,
+            "aspectRatio": "9:16",
+            "audio": true
+          }
+        }
+      ],
+      "tags": [
+        "unboxing",
+        "asmr",
+        "hands",
+        "product"
+      ],
+      "slug": "ai-unboxing-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "product-360",
+      "name": "Product 360",
+      "summary": "A turntable spin of your product",
+      "category": "ads",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "product",
+          "kind": "product",
+          "label": "Product",
+          "hint": "A clear photo on a plain background."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "video",
+          "models": [
+            "kwaivgi/kling-v3.0-pro",
+            "bytedance/seedance-2.5",
+            "bytedance/seedance-2.0-mini"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "director": {
+            "moves": [
+              "lazy-susan"
+            ]
+          },
+          "settings": {
+            "prompt": "The product from the photo on a plain studio turntable.",
+            "firstFrame": "{product}",
+            "seconds": 5,
+            "aspectRatio": "1:1",
+            "audio": false
+          }
+        }
+      ],
+      "tags": [
+        "360 spin",
+        "turntable",
+        "product video",
+        "ecommerce"
+      ],
+      "slug": "product-360-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "poster",
+      "name": "Poster",
+      "summary": "A poster with your title and art",
+      "category": "ads",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A photo to build the poster around.",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "kind": "text",
+          "label": "Title",
+          "placeholder": "SUMMER NIGHTS"
+        },
+        {
+          "key": "details",
+          "kind": "text",
+          "label": "Small text",
+          "optional": true,
+          "placeholder": "July 12, Riverside Park"
+        },
+        {
+          "key": "style",
+          "kind": "choice",
+          "label": "Style",
+          "options": [
+            {
+              "value": "a bold Swiss grid design with big type",
+              "label": "Swiss bold"
+            },
+            {
+              "value": "a vintage screen-printed gig poster",
+              "label": "Vintage gig"
+            },
+            {
+              "value": "a cinematic movie poster with dramatic light",
+              "label": "Movie"
+            },
+            {
+              "value": "a playful hand-drawn illustration",
+              "label": "Illustrated"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "openai/gpt-image-2",
+            "google/gemini-3-pro-image"
+          ],
+          "settings": {
+            "prompt": "A poster in {style}. The title \"{title}\" in large clean letters, and \"{details}\" in small letters at the bottom. If there is a reference photo, build the art around its subject. Strong composition, print-ready.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "2:3"
+          }
+        }
+      ],
+      "tags": [
+        "poster maker",
+        "event poster",
+        "movie poster",
+        "flyer"
+      ],
+      "slug": "ai-poster-generator",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "logo-animation",
+      "name": "Logo animation",
+      "summary": "Your logo builds itself on screen",
+      "category": "ads",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "logo",
+          "kind": "image",
+          "label": "Logo",
+          "hint": "Your logo on a plain background."
+        },
+        {
+          "key": "style",
+          "kind": "choice",
+          "label": "Style",
+          "options": [
+            {
+              "value": "assembles from glowing particles",
+              "label": "Particles"
+            },
+            {
+              "value": "draws itself in one clean line",
+              "label": "Line draw"
+            },
+            {
+              "value": "drops in and bounces with a soft shadow",
+              "label": "Bounce"
+            },
+            {
+              "value": "melts in from liquid chrome",
+              "label": "Liquid chrome"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "video",
+          "models": [
+            "bytedance/seedance-2.5",
+            "bytedance/seedance-2.0-mini",
+            "kwaivgi/kling-v3.0-pro"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A logo reveal on a plain background: the logo from the picture {style}, then holds still and sharp for the last second. Clean, centred, a short whoosh and a soft hit.",
+            "references": [
+              "{logo}"
+            ],
+            "seconds": 5,
+            "aspectRatio": "16:9",
+            "audio": true
+          }
+        }
+      ],
+      "tags": [
+        "logo reveal",
+        "intro",
+        "brand",
+        "motion graphics"
+      ],
+      "slug": "ai-logo-animation",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "headshot",
+      "name": "Headshot",
+      "summary": "A studio headshot from any selfie",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Selfie",
+          "hint": "Your face, front on, in good light."
+        },
+        {
+          "key": "backdrop",
+          "kind": "choice",
+          "label": "Backdrop",
+          "options": [
+            {
+              "value": "a plain mid-grey studio backdrop",
+              "label": "Grey studio"
+            },
+            {
+              "value": "a soft-focus modern office",
+              "label": "Office"
+            },
+            {
+              "value": "a warm beige backdrop",
+              "label": "Warm beige"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A professional headshot of the person in the reference photo: the same face, hair and age, head and shoulders, a dark blazer over a plain top, {backdrop}, soft key light from the left with a gentle fill, 85mm lens at f/2.8, sharp eyes, natural skin texture.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "4:5"
+          }
+        }
+      ],
+      "trending": true,
+      "tags": [
+        "linkedin",
+        "profile photo",
+        "portrait",
+        "business"
+      ],
+      "slug": "ai-headshot-generator",
+      "preview": null
+    },
+    {
+      "id": "virtual-try-on",
+      "name": "Virtual try-on",
+      "summary": "See a garment on a person",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Person",
+          "hint": "A full-body photo, front on."
+        },
+        {
+          "key": "garment",
+          "kind": "product",
+          "label": "Garment",
+          "hint": "A photo of the garment, flat or on a hanger."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "The person from the first reference photo wearing the garment from the second reference photo. Same face, body, pose and background. The garment keeps its exact colour, pattern, fabric and fit details, and drapes naturally. Full body, real photo.",
+            "references": [
+              "{photo}",
+              "{garment}"
+            ],
+            "aspectRatio": "3:4"
+          }
+        }
+      ],
+      "trending": true,
+      "tags": [
+        "try on",
+        "fashion",
+        "clothes",
+        "ecommerce"
+      ],
+      "slug": "ai-virtual-try-on",
+      "preview": null
+    },
+    {
+      "id": "outfit-swap",
+      "name": "Outfit swap",
+      "summary": "A new outfit from words",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A photo of one person."
+        },
+        {
+          "key": "outfit",
+          "kind": "text",
+          "label": "New outfit",
+          "placeholder": "a cream linen suit with white sneakers"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-nano-banana-2.1",
+            "google/gemini-3-pro-image",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "The person from the reference photo wearing {outfit}. Same face, hair, body, pose, light and background. Only the outfit changes.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "3:4"
+          }
+        }
+      ],
+      "tags": [
+        "outfit change",
+        "clothes swap",
+        "style",
+        "fashion"
+      ],
+      "slug": "ai-outfit-changer",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "plushie-maker",
+      "name": "Plushie",
+      "summary": "You or your pet as a plush toy",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A clear photo of a person or a pet."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A soft plush toy of the person or pet in the reference photo, sitting on a bed with soft daylight. Stitched seams, felt details, button eyes, the same colours, hair and outfit, cute rounded proportions. A real product photo.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "1:1"
+          }
+        }
+      ],
+      "tags": [
+        "plush",
+        "toy",
+        "cute",
+        "gift"
+      ],
+      "slug": "ai-plushie-generator",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "3d-figure-maker",
+      "name": "3D figure",
+      "summary": "A collectible figure of you, with its box",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo",
+          "hint": "A full-body photo of one person."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A collectible figure of the person in the reference photo, about 20 cm tall, on a round clear base on a desk. Glossy painted plastic, the same face, hair and outfit. Behind it stands the figure box with a window and the same figure on the art. Soft desk lamp light, a real product photo.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "4:5"
+          }
+        }
+      ],
+      "trending": true,
+      "tags": [
+        "action figure",
+        "figurine",
+        "collectible",
+        "toy box"
+      ],
+      "slug": "ai-action-figure-generator",
+      "preview": null
+    },
+    {
+      "id": "angles",
+      "name": "Angles",
+      "summary": "A new camera angle of your image",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Image"
+        },
+        {
+          "key": "angle",
+          "kind": "choice",
+          "label": "New angle",
+          "options": [
+            {
+              "value": "a low angle looking up",
+              "label": "Low angle"
+            },
+            {
+              "value": "a high angle looking down",
+              "label": "High angle"
+            },
+            {
+              "value": "from behind the subject",
+              "label": "From behind"
+            },
+            {
+              "value": "a side profile view",
+              "label": "Side profile"
+            },
+            {
+              "value": "straight down from above",
+              "label": "Top down"
+            },
+            {
+              "value": "a wide shot that shows the whole place",
+              "label": "Wide shot"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "The same scene as the reference image, seen from {angle}. Same subject, same clothes, same place, same light and time of day. Only the camera position changes.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "16:9"
+          }
+        }
+      ],
+      "tags": [
+        "camera angle",
+        "new view",
+        "coverage",
+        "storyboard"
+      ],
+      "slug": "ai-camera-angle-generator",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "zoom-shots",
+      "name": "Zoom shots",
+      "summary": "Three framings of one image: wide to close",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Image"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "The same scene as the reference image as a wide establishing shot that shows the whole place. Same subject, light and style.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "16:9"
+          }
+        },
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "The same scene as the reference image as a medium close-up of the subject, chest up. Same subject, light and style.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "16:9"
+          }
+        },
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "The same scene as the reference image as an extreme close-up of one telling detail of the subject. Same light and style.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "16:9"
+          }
+        }
+      ],
+      "tags": [
+        "shot list",
+        "coverage",
+        "close up",
+        "wide shot"
+      ],
+      "slug": "ai-zoom-shots",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "relight",
+      "name": "Relight",
+      "summary": "New light on a photo",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo"
+        },
+        {
+          "key": "light",
+          "kind": "choice",
+          "label": "Light",
+          "options": [
+            {
+              "value": "golden-hour",
+              "label": "Golden hour"
+            },
+            {
+              "value": "softbox",
+              "label": "Studio softbox"
+            },
+            {
+              "value": "neon",
+              "label": "Neon"
+            },
+            {
+              "value": "overcast",
+              "label": "Overcast"
+            },
+            {
+              "value": "candle",
+              "label": "Candle"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "relight",
+          "models": [
+            "google/gemini-nano-banana-2.1",
+            "google/gemini-3-pro-image"
+          ],
+          "settings": {
+            "sourceImageUrl": "{photo}",
+            "preset": "{light}"
+          }
+        }
+      ],
+      "tags": [
+        "relighting",
+        "lighting",
+        "golden hour",
+        "studio light"
+      ],
+      "slug": "ai-relight-photo",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "expand",
+      "name": "Expand",
+      "summary": "Extend a photo to a new frame",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo"
+        },
+        {
+          "key": "ratio",
+          "kind": "choice",
+          "label": "New frame",
+          "options": [
+            {
+              "value": "9:16",
+              "label": "9:16 vertical"
+            },
+            {
+              "value": "16:9",
+              "label": "16:9 wide"
+            },
+            {
+              "value": "1:1",
+              "label": "1:1 square"
+            },
+            {
+              "value": "4:5",
+              "label": "4:5 portrait"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "expand",
+          "models": [
+            "google/gemini-nano-banana-2.1",
+            "google/gemini-3-pro-image"
+          ],
+          "settings": {
+            "sourceImageUrl": "{photo}",
+            "aspectRatio": "{ratio}"
+          }
+        }
+      ],
+      "tags": [
+        "outpaint",
+        "uncrop",
+        "extend image",
+        "resize"
+      ],
+      "slug": "ai-image-extender",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "background-remover",
+      "name": "Background remover",
+      "summary": "The subject on a transparent PNG",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "cutout",
+          "models": [
+            "google/gemini-nano-banana-2.1",
+            "google/gemini-3-pro-image"
+          ],
+          "settings": {
+            "sourceImageUrl": "{photo}"
+          }
+        }
+      ],
+      "tags": [
+        "remove background",
+        "transparent",
+        "png",
+        "cutout"
+      ],
+      "slug": "ai-background-remover",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "recolor-product",
+      "name": "Recolor product",
+      "summary": "Your product in a new colour",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "product",
+          "kind": "product",
+          "label": "Product",
+          "hint": "A clear photo of the product."
+        },
+        {
+          "key": "colour",
+          "kind": "text",
+          "label": "New colour",
+          "placeholder": "sage green"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-nano-banana-2.1",
+            "google/gemini-3-pro-image",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "The product from the reference photo in {colour}. Same shape, material, label, light, shadows and background. Only the colour of the product changes.",
+            "references": [
+              "{product}"
+            ],
+            "aspectRatio": "1:1"
+          }
+        }
+      ],
+      "tags": [
+        "color variant",
+        "colorway",
+        "product mockup",
+        "ecommerce"
+      ],
+      "slug": "ai-product-color-changer",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "room-redesign",
+      "name": "Room redesign",
+      "summary": "Your room in a new style",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Room photo"
+        },
+        {
+          "key": "style",
+          "kind": "choice",
+          "label": "Style",
+          "options": [
+            {
+              "value": "warm Scandinavian: light wood, white walls, linen and plants",
+              "label": "Scandinavian"
+            },
+            {
+              "value": "Japanese minimal: low furniture, paper lamps, natural wood",
+              "label": "Japanese minimal"
+            },
+            {
+              "value": "mid-century modern: walnut, mustard and teal, brass lamps",
+              "label": "Mid-century"
+            },
+            {
+              "value": "cozy cottage: floral fabric, old wood, warm lamps",
+              "label": "Cottage"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "The room from the reference photo redesigned in {style}. Same walls, windows, doors and camera angle. New furniture, textiles, colours and decor. Real interior photo, natural light.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "4:3"
+          }
+        }
+      ],
+      "tags": [
+        "interior design",
+        "home",
+        "redesign",
+        "decor"
+      ],
+      "slug": "ai-room-redesign",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "old-photo-restore",
+      "name": "Old photo restore",
+      "summary": "Restore, colourise and bring an old photo to life",
+      "category": "photo",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Old photo",
+          "hint": "A scan or a phone photo of the print."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "The same photo as the reference, restored: scratches, dust and tears removed, faces sharp, natural colour added with true skin tones. Same people, clothes, pose and place.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "4:5"
+          }
+        },
+        {
+          "tool": "video",
+          "from": [
+            1
+          ],
+          "models": [
+            "bytedance/seedance-2.0-mini",
+            "bytedance/seedance-2.5",
+            "kwaivgi/kling-v3.0-std"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "settings": {
+            "prompt": "The people in the photo come to life gently: they blink, breathe and smile a little. The camera stays still. Soft room tone.",
+            "seconds": 5,
+            "aspectRatio": "4:3",
+            "audio": false
+          }
+        }
+      ],
+      "tags": [
+        "restore photo",
+        "colorize",
+        "old photo",
+        "family"
+      ],
+      "slug": "ai-old-photo-restoration",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "sticker",
+      "name": "Sticker",
+      "summary": "A die-cut sticker of you or your pet",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A cute die-cut sticker of the person or pet in the reference photo: a bold cartoon style, a thick white border around the shape, a soft shadow, on a plain light background.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "1:1"
+          }
+        },
+        {
+          "tool": "cutout",
+          "from": [
+            1
+          ],
+          "models": [
+            "google/gemini-nano-banana-2.1",
+            "google/gemini-3-pro-image"
+          ],
+          "settings": {}
+        }
+      ],
+      "tags": [
+        "sticker maker",
+        "emoji",
+        "cartoon",
+        "png"
+      ],
+      "slug": "ai-sticker-maker",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "thumbnail",
+      "name": "Thumbnail",
+      "summary": "A video thumbnail with a bold title",
+      "category": "photo",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo of you",
+          "hint": "Your face, with a clear expression."
+        },
+        {
+          "key": "title",
+          "kind": "text",
+          "label": "Title",
+          "placeholder": "I tried every AI video model"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "openai/gpt-image-2",
+            "google/gemini-3-pro-image"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A video thumbnail, 16:9: the person from the reference photo on the right with a big surprised expression, bold title text \"{title}\" on the left in huge white letters with a dark outline, a bright clean background, high contrast.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "16:9"
+          }
+        }
+      ],
+      "tags": [
+        "youtube thumbnail",
+        "clickbait",
+        "title",
+        "cover"
+      ],
+      "slug": "ai-thumbnail-maker",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "storyboard",
+      "name": "Storyboard",
+      "summary": "8 consistent frames of one story",
+      "category": "fun",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "character",
+          "label": "Main character",
+          "hint": "A picture of the main character, if you have one.",
+          "optional": true
+        },
+        {
+          "key": "story",
+          "kind": "text",
+          "label": "The story",
+          "placeholder": "A courier races across a rainy city to deliver a cake on time"
+        },
+        {
+          "key": "style",
+          "kind": "choice",
+          "label": "Style",
+          "options": [
+            {
+              "value": "clean pencil sketches with light grey shading",
+              "label": "Pencil"
+            },
+            {
+              "value": "cinematic colour frames",
+              "label": "Cinematic"
+            },
+            {
+              "value": "flat colour comic panels",
+              "label": "Comic"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "openai/gpt-image-2",
+            "google/gemini-3-pro-image"
+          ],
+          "settings": {
+            "prompt": "A storyboard sheet of 8 numbered panels in a 4 by 2 grid, {style}. The panels tell this story from start to end: {story}. The same main character in every panel; if there is a reference picture, it is that character. Wide, medium and close shots mixed, clear action in each panel, no other text.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "16:9"
+          }
+        }
+      ],
+      "tags": [
+        "storyboard",
+        "shot list",
+        "previs",
+        "comic"
+      ],
+      "slug": "ai-storyboard-generator",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "bullet-time-scene",
+      "name": "Bullet time scene",
+      "summary": "You frozen mid-air while the camera circles",
+      "category": "video",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo of you",
+          "hint": "A full-body photo."
+        },
+        {
+          "key": "action",
+          "kind": "text",
+          "label": "The moment",
+          "optional": true,
+          "placeholder": "jumps over a puddle and kicks up water"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "The person from the reference photo frozen in mid-air as they {action}, water drops and dust hanging still around them, a city street, dramatic light.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "16:9"
+          }
+        },
+        {
+          "tool": "video",
+          "from": [
+            1
+          ],
+          "models": [
+            "bytedance/seedance-2.5",
+            "kwaivgi/kling-v3.0-pro",
+            "bytedance/seedance-2.0-mini"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "director": {
+            "moves": [
+              "bullet-time"
+            ],
+            "ramp": "bullet-time"
+          },
+          "settings": {
+            "prompt": "The person hangs frozen in mid-air with drops around them, then lands as time returns.",
+            "seconds": 6,
+            "aspectRatio": "16:9",
+            "audio": true
+          }
+        }
+      ],
+      "trending": true,
+      "tags": [
+        "bullet time",
+        "matrix",
+        "freeze frame",
+        "slow motion"
+      ],
+      "slug": "bullet-time-scene",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-scene-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-scene.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-scene.mp4",
+        "model": "bytedance/seedance-2.5"
+      }
+    },
+    {
+      "id": "upscale",
+      "name": "Upscale",
+      "summary": "A sharper, larger video",
+      "category": "video",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "clip",
+          "kind": "video",
+          "label": "Your clip",
+          "hint": "A clip up to 30 seconds."
+        },
+        {
+          "key": "mode",
+          "kind": "choice",
+          "label": "Mode",
+          "options": [
+            {
+              "value": "precise",
+              "label": "Precise: keep every detail"
+            },
+            {
+              "value": "creative",
+              "label": "Creative: add fine detail"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "upscale",
+          "models": [
+            "black-forest-labs/flux-video-upscale"
+          ],
+          "settings": {
+            "prompt": "Upscale the clip. Keep every detail, colour and motion as it is.",
+            "sourceVideoUrl": "{clip}",
+            "tier": "{mode}"
+          }
+        }
+      ],
+      "tags": [
+        "4k",
+        "enhance",
+        "sharpen",
+        "resolution"
+      ],
+      "slug": "ai-video-upscaler",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "face-swap",
+      "name": "Face swap",
+      "summary": "A new face on the person in a clip",
+      "category": "video",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "clip",
+          "kind": "video",
+          "label": "Your clip",
+          "hint": "A clip with one person in frame."
+        },
+        {
+          "key": "face",
+          "kind": "character",
+          "label": "Face",
+          "hint": "One face, front on, eyes open, even light."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "faceswap",
+          "models": [
+            "alibaba/wan-3.0"
+          ],
+          "settings": {
+            "sourceVideoUrl": "{clip}",
+            "references": [
+              "{face}"
+            ],
+            "consent": true
+          }
+        }
+      ],
+      "tags": [
+        "face swap",
+        "deepfake",
+        "face replace",
+        "video"
+      ],
+      "slug": "ai-face-swap-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "sketch-to-video",
+      "name": "Sketch to video",
+      "summary": "A sketch becomes a real moving scene",
+      "category": "video",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "sketch",
+          "kind": "image",
+          "label": "Sketch",
+          "hint": "A drawing on paper or a tablet."
+        },
+        {
+          "key": "scene",
+          "kind": "text",
+          "label": "What it shows",
+          "optional": true,
+          "placeholder": "a lighthouse on a cliff at night in a storm"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A real photo of the scene in the reference sketch: {scene}. Keep the layout, shapes and camera angle of the sketch exactly.",
+            "references": [
+              "{sketch}"
+            ],
+            "aspectRatio": "16:9"
+          }
+        },
+        {
+          "tool": "video",
+          "from": [
+            1
+          ],
+          "models": [
+            "bytedance/seedance-2.5",
+            "kwaivgi/kling-v3.0-pro",
+            "bytedance/seedance-2.0-mini"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "settings": {
+            "prompt": "The scene comes to life: {scene}, with natural motion of wind, water and light.",
+            "seconds": 5,
+            "aspectRatio": "16:9",
+            "audio": true
+          }
+        }
+      ],
+      "tags": [
+        "sketch to image",
+        "drawing to video",
+        "concept art",
+        "previs"
+      ],
+      "slug": "sketch-to-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "draw-to-edit",
+      "name": "Draw to edit",
+      "summary": "Draw arrows on a frame, get that motion",
+      "category": "video",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "frame",
+          "kind": "image",
+          "label": "Frame",
+          "hint": "The clean frame to start from."
+        },
+        {
+          "key": "marks",
+          "kind": "image",
+          "label": "Frame with marks",
+          "hint": "The same frame with arrows and marks drawn on it."
+        },
+        {
+          "key": "note",
+          "kind": "text",
+          "label": "What the marks mean",
+          "optional": true,
+          "placeholder": "the car drives along the arrow and the bird flies up"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "video",
+          "models": [
+            "bytedance/seedance-2.5",
+            "kwaivgi/kling-v3.0-pro",
+            "bytedance/seedance-2.0-mini"
+          ],
+          "needs": [
+            "first_frame",
+            "reference"
+          ],
+          "settings": {
+            "prompt": "Start from the first frame. The second reference picture is the same frame with arrows and marks drawn on it: use them only as directions for the motion and never draw them in the video. {note}. Everything else stays as it is.",
+            "firstFrame": "{frame}",
+            "references": [
+              "{marks}"
+            ],
+            "seconds": 5,
+            "aspectRatio": "16:9",
+            "audio": true
+          }
+        }
+      ],
+      "tags": [
+        "draw to video",
+        "motion path",
+        "arrows",
+        "direct motion"
+      ],
+      "slug": "draw-to-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "before-after",
+      "name": "Before and after",
+      "summary": "A photo transforms into its after",
+      "category": "video",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Before"
+        },
+        {
+          "key": "after",
+          "kind": "text",
+          "label": "The after",
+          "placeholder": "the empty room is now a bright furnished living room"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "video",
+          "models": [
+            "bytedance/seedance-2.0-mini",
+            "bytedance/seedance-2.5",
+            "kwaivgi/kling-v3.0-std"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "settings": {
+            "prompt": "The camera holds still on the photo. At 1 s a soft wipe of light crosses the frame from left to right and changes it: {after}. The final frame holds on the after. Gentle whoosh.",
+            "firstFrame": "{photo}",
+            "seconds": 5,
+            "aspectRatio": "9:16",
+            "audio": true
+          }
+        }
+      ],
+      "tags": [
+        "before after",
+        "transformation",
+        "makeover",
+        "renovation"
+      ],
+      "slug": "before-after-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "caption-clip",
+      "name": "Caption clip",
+      "summary": "Word-timed captions on your clip",
+      "category": "video",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "clip",
+          "kind": "video",
+          "label": "Your clip",
+          "hint": "A clip with speech."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "caption",
+          "settings": {
+            "sourceVideoUrl": "{clip}"
+          }
+        }
+      ],
+      "tags": [
+        "subtitles",
+        "captions",
+        "auto captions",
+        "accessibility"
+      ],
+      "slug": "auto-caption-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "vertical-reframe",
+      "name": "Vertical reframe",
+      "summary": "Any clip in 9:16 for Shorts",
+      "category": "video",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "clip",
+          "kind": "video",
+          "label": "Your clip",
+          "hint": "An MP4, MOV or WebM up to 30 seconds."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "reframe",
+          "settings": {
+            "sourceVideoUrl": "{clip}",
+            "aspectRatio": "9:16",
+            "fit": "crop"
+          }
+        }
+      ],
+      "tags": [
+        "9:16",
+        "vertical video",
+        "resize",
+        "shorts"
+      ],
+      "slug": "convert-video-to-vertical",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "talking-photo",
+      "name": "Talking photo",
+      "summary": "A portrait that speaks your words",
+      "category": "voice",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Portrait",
+          "hint": "One face, front on, mouth closed."
+        },
+        {
+          "key": "script",
+          "kind": "text",
+          "label": "What they say",
+          "placeholder": "Hi! This is a photo, and now it talks."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "lipsync",
+          "models": [
+            "heygen/avatar-iv"
+          ],
+          "settings": {
+            "firstFrame": "{photo}",
+            "script": "{script}"
+          }
+        }
+      ],
+      "trending": true,
+      "tags": [
+        "talking avatar",
+        "photo to video",
+        "lip sync",
+        "avatar"
+      ],
+      "slug": "ai-talking-photo",
+      "preview": null
+    },
+    {
+      "id": "lip-sync",
+      "name": "Lip-sync",
+      "summary": "Your clip says new words",
+      "category": "voice",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "clip",
+          "kind": "video",
+          "label": "Your clip",
+          "hint": "A clip with one face, front on."
+        },
+        {
+          "key": "script",
+          "kind": "text",
+          "label": "New words",
+          "placeholder": "Thanks for watching. See you tomorrow."
+        }
+      ],
+      "steps": [
+        {
+          "tool": "resync",
+          "models": [
+            "heygen/avatar-iv"
+          ],
+          "settings": {
+            "sourceVideoUrl": "{clip}",
+            "script": "{script}"
+          }
+        }
+      ],
+      "tags": [
+        "lip sync",
+        "redub",
+        "change words",
+        "talking"
+      ],
+      "slug": "ai-lip-sync-video",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "dub",
+      "name": "Dub",
+      "summary": "Your clip in another language",
+      "category": "voice",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "clip",
+          "kind": "video",
+          "label": "Your clip",
+          "hint": "A clip with speech."
+        },
+        {
+          "key": "language",
+          "kind": "choice",
+          "label": "Language",
+          "options": [
+            {
+              "value": "es-419",
+              "label": "Spanish"
+            },
+            {
+              "value": "fr-FR",
+              "label": "French"
+            },
+            {
+              "value": "de",
+              "label": "German"
+            },
+            {
+              "value": "pt-BR",
+              "label": "Portuguese"
+            },
+            {
+              "value": "ja",
+              "label": "Japanese"
+            },
+            {
+              "value": "hi",
+              "label": "Hindi"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "dub",
+          "models": [
+            "elevenlabs/eleven-v4"
+          ],
+          "settings": {
+            "sourceVideoUrl": "{clip}",
+            "languages": [
+              "{language}"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "dubbing",
+        "translate video",
+        "voice over",
+        "language"
+      ],
+      "slug": "ai-video-dubbing",
+      "trending": false,
+      "preview": null
+    },
+    {
+      "id": "musical-card",
+      "name": "Musical card",
+      "summary": "A song and a cartoon clip for someone you love",
+      "category": "voice",
+      "output": "video",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo of them",
+          "hint": "A clear photo of one face."
+        },
+        {
+          "key": "name",
+          "kind": "text",
+          "label": "Their name",
+          "placeholder": "Maya"
+        },
+        {
+          "key": "facts",
+          "kind": "text",
+          "label": "Three things about them",
+          "placeholder": "loves hiking, bakes the best bread, never misses a sunrise"
+        },
+        {
+          "key": "occasion",
+          "kind": "choice",
+          "label": "Occasion",
+          "options": [
+            {
+              "value": "birthday",
+              "label": "Birthday"
+            },
+            {
+              "value": "anniversary",
+              "label": "Anniversary"
+            },
+            {
+              "value": "thank you",
+              "label": "Thank you"
+            },
+            {
+              "value": "graduation",
+              "label": "Graduation"
+            }
+          ]
+        },
+        {
+          "key": "genre",
+          "kind": "choice",
+          "label": "Genre",
+          "options": [
+            {
+              "value": "upbeat pop",
+              "label": "Pop"
+            },
+            {
+              "value": "acoustic folk",
+              "label": "Folk"
+            },
+            {
+              "value": "funky disco",
+              "label": "Disco"
+            },
+            {
+              "value": "gentle lullaby",
+              "label": "Lullaby"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "music",
+          "models": [
+            "google/lyria-3-pro-preview"
+          ],
+          "settings": {
+            "prompt": "A short {genre} song with vocals for {name}'s {occasion}. The lyrics name {name} and sing about this: {facts}. A catchy chorus that repeats the name. Warm and happy."
+          }
+        },
+        {
+          "tool": "image",
+          "models": [
+            "google/gemini-3-pro-image",
+            "bytedance-seed/seedream-5-0-pro",
+            "openai/gpt-image-2"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A cheerful cartoon of the person in the reference photo, same face and hair, celebrating a {occasion} with confetti and balloons, bright colours, clean outlines.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "9:16"
+          }
+        },
+        {
+          "tool": "video",
+          "from": [
+            2
+          ],
+          "models": [
+            "bytedance/seedance-2.0-mini",
+            "bytedance/seedance-2.5",
+            "kwaivgi/kling-v3.0-std"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "settings": {
+            "prompt": "The cartoon person dances happily as confetti falls, bouncy cartoon motion.",
+            "seconds": 5,
+            "aspectRatio": "9:16",
+            "audio": false
+          }
+        },
+        {
+          "tool": "video",
+          "from": [
+            2
+          ],
+          "models": [
+            "bytedance/seedance-2.0-mini",
+            "bytedance/seedance-2.5",
+            "kwaivgi/kling-v3.0-std"
+          ],
+          "needs": [
+            "first_frame"
+          ],
+          "settings": {
+            "prompt": "The cartoon person blows a kiss to the camera and waves as balloons float up, bouncy cartoon motion.",
+            "seconds": 5,
+            "aspectRatio": "9:16",
+            "audio": false
+          }
+        },
+        {
+          "tool": "join",
+          "from": [
+            3,
+            4,
+            1
+          ],
+          "settings": {}
+        }
+      ],
+      "trending": true,
+      "tags": [
+        "birthday song",
+        "personal song",
+        "greeting card",
+        "gift"
+      ],
+      "slug": "ai-musical-card",
+      "preview": null
+    },
+    {
+      "id": "meme-maker",
+      "name": "Meme maker",
+      "summary": "A meme from your photo and two lines",
+      "category": "fun",
+      "output": "image",
+      "inputs": [
+        {
+          "key": "photo",
+          "kind": "image",
+          "label": "Photo"
+        },
+        {
+          "key": "top",
+          "kind": "text",
+          "label": "Top line",
+          "placeholder": "ME AT 9 AM"
+        },
+        {
+          "key": "bottom",
+          "kind": "text",
+          "label": "Bottom line",
+          "optional": true,
+          "placeholder": "ME AT 9:05 AM"
+        }
+      ],
+      "steps": [
+        {
+          "tool": "image",
+          "models": [
+            "openai/gpt-image-2",
+            "google/gemini-3-pro-image"
+          ],
+          "needs": [
+            "reference"
+          ],
+          "settings": {
+            "prompt": "A classic meme image: the photo from the reference, with \"{top}\" at the top and \"{bottom}\" at the bottom in big white bold letters with a black outline. Keep the photo as it is.",
+            "references": [
+              "{photo}"
+            ],
+            "aspectRatio": "1:1"
+          }
+        }
+      ],
+      "tags": [
+        "meme generator",
+        "funny",
+        "caption",
+        "reaction"
+      ],
+      "slug": "ai-meme-generator",
+      "trending": false,
+      "preview": null
+    }
+  ]
+}

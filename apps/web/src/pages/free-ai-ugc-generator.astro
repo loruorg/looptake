@@ -1,0 +1,461 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import LinkCard from '../components/LinkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import UgcGenerator from '../components/app/UgcGenerator';
+import { faqSchema, toolSchema, webPageSchema, type FaqEntry } from '../lib/schema';
+import { FORMAT_COUNT } from '../data/formats';
+import { FREE_UGC_LIMITS, FREE_UGC_SECONDS, FREE_UGC_WORD_CAP } from '../data/tools';
+import { LANGUAGE_COUNT } from '../data/languages';
+
+const PATH = '/free-ai-ugc-generator';
+const TITLE = 'Free AI UGC generator: script in, video out';
+const DESCRIPTION = `Free AI UGC generator. Write a short script, pick a presenter, get a vertical UGC-style video with captions. One free render a day, up to ${FREE_UGC_SECONDS} seconds.`;
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'How long can the script be?',
+    a: `About ${FREE_UGC_WORD_CAP} words, which is ${FREE_UGC_SECONDS} seconds at short-form pace. Longer scripts are cut off.`,
+  },
+  {
+    q: 'Do I need to be on camera?',
+    a: 'No. The presenter is AI generated from the traits you pick. Do not present it as a real person or a real customer.',
+  },
+  {
+    q: 'Can I use the video commercially?',
+    a: 'Yes, including in ads. Free renders carry a watermark.',
+  },
+  {
+    q: 'What does the app add?',
+    a: `No daily cap and no watermark, ${LANGUAGE_COUNT} languages, all ${FORMAT_COUNT} formats, saved [AI influencers](/ai-influencers) and auto-posting. App renders use your plan. See [pricing](/pricing).`,
+  },
+];
+
+const more = [
+  { href: '/ai-ugc', title: 'AI UGC', blurb: 'The full UGC ad generator.' },
+  { href: '/ai-influencers', title: 'AI avatars and influencers', blurb: 'One presenter across a whole channel.' },
+  { href: '/stat-video-maker', title: 'Stat video maker', blurb: 'One number, counted up, in 9:16.' },
+  { href: '/resources', title: 'All free tools', blurb: 'Every free tool in one place.' },
+];
+---
+
+<Base
+  title={TITLE}
+  description={DESCRIPTION}
+  crumbs={[]}
+  schema={[
+    toolSchema('Free AI UGC generator', DESCRIPTION, PATH),
+    webPageSchema(TITLE, DESCRIPTION, PATH),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    title="Free AI UGC generator"
+    lede={`Write a short script, pick a presenter, get a UGC-style video. Free renders run up to ${FREE_UGC_SECONDS} seconds.`}
+  />
+
+  <Section tight title="Make a UGC video" id="tool">
+    <div class="lt-tool-panel lt-ugc-panel">
+      <UgcGenerator client:idle />
+    </div>
+  </Section>
+
+  <Section title="Free tier limits" raised id="limits">
+    <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Free tier limits" data-reveal>
+      <table class="lt-table">
+        <thead>
+          <tr>
+            <th scope="col">Limit</th>
+            <th scope="col">Free tier</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            FREE_UGC_LIMITS.map((limit) => (
+              <tr>
+                <th scope="row">{limit.what}</th>
+                <td class="lt-dim">{limit.value}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section title="Related" raised id="more">
+    <div class="lt-grid" data-stagger>
+      {
+        more.map((m) => (
+          <div class="lt-lift">
+            <LinkCard href={m.href} title={m.title} blurb={m.blurb} />
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section title="Make UGC ads at scale" narrow centered id="cta">
+    <div class="lt-cluster" style="justify-content:center" data-reveal>
+      <p class="lt-lede">Batches of AI UGC videos, scheduled and posted for you.</p>
+      <a class="lt-btn lt-btn-primary" href="/ai-ugc">See AI UGC</a>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-ugc-panel {
+    max-width: none;
+  }
+
+  .lt-ugc-cols {
+    display: grid;
+    gap: var(--lt-space-12);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .lt-ugc-note {
+    margin-top: var(--lt-space-4);
+    max-width: var(--lt-measure);
+  }
+
+  /* Closes the limits section by pointing at how the rest of the category is bounded. */
+  .lt-limits-elsewhere {
+    margin-top: var(--lt-space-8);
+    max-width: var(--lt-measure);
+  }
+
+  .lt-ugc-links {
+    margin-top: var(--lt-space-12);
+  }
+
+  :global(.lt-ugc) {
+    display: grid;
+    gap: clamp(var(--lt-space-8), 5vw, var(--lt-space-16));
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+
+  :global(.lt-ugc-form) {
+    display: grid;
+    gap: var(--lt-space-6);
+  }
+
+  :global(.lt-ugc-meters) {
+    display: grid;
+    gap: var(--lt-space-3);
+    padding: var(--lt-space-4) var(--lt-space-6);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+  }
+
+  :global(.lt-ugc-meter-head) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2) var(--lt-space-4);
+    justify-content: space-between;
+    margin: 0;
+    color: var(--lt-ink);
+  }
+
+  :global(.lt-ugc-over) {
+    color: var(--lt-alert);
+    font-weight: 600;
+  }
+
+  :global(.lt-ugc-limits) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+
+  :global(.lt-ugc-limits li) {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) auto;
+    gap: var(--lt-space-1) var(--lt-space-4);
+    align-items: baseline;
+    font-size: var(--lt-step-label);
+  }
+
+  :global(.lt-ugc-limit-name a) {
+    text-decoration: none;
+    color: var(--lt-ink);
+  }
+
+  :global(.lt-ugc-limit-count) {
+    text-align: right;
+    color: var(--lt-ink-dim);
+  }
+
+  :global(.lt-ugc-limits li[data-over='true'] .lt-ugc-limit-count) {
+    color: var(--lt-alert);
+  }
+
+  :global(.lt-ugc-bar) {
+    grid-column: 1 / -1;
+    height: 0.25rem;
+    background: color-mix(in oklab, var(--lt-mark) 40%, transparent);
+  }
+
+  :global(.lt-ugc-limits li[data-over='true'] .lt-ugc-bar-fill) {
+    background: var(--lt-alert);
+  }
+
+  :global(.lt-ugc-limit-note) {
+    grid-column: 1 / -1;
+  }
+
+  :global(.lt-ugc-characters) {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+
+  :global(.lt-ugc-characters legend) {
+    font-size: var(--lt-step-label);
+    letter-spacing: var(--lt-tracking-label);
+    font-weight: 600;
+    padding: 0;
+  }
+
+  :global(.lt-ugc-character-grid) {
+    display: grid;
+    gap: var(--lt-space-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  }
+
+  :global(.lt-ugc-character) {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    grid-template-rows: auto auto;
+    gap: var(--lt-space-1) var(--lt-space-3);
+    align-items: center;
+    padding: var(--lt-space-3);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+    cursor: pointer;
+    transition: border-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  :global(.lt-ugc-character:hover) {
+    border-color: var(--lt-mark);
+  }
+
+  :global(.lt-ugc-character:has(input:checked)) {
+    border-color: var(--lt-ink);
+    background: color-mix(in oklab, var(--lt-pastel-lavender) 50%, var(--lt-bg));
+  }
+
+  :global(.lt-ugc-character input) {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    margin: 0;
+  }
+
+  :global(.lt-ugc-character-name) {
+    font-weight: 600;
+    font-size: var(--lt-step-label);
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  :global(.lt-ugc-character > .lt-label) {
+    grid-column: 3;
+    grid-row: 2;
+    line-height: 1.4;
+  }
+
+  :global(.lt-ugc-avatar) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    position: relative;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--lt-radius-sm);
+    background: color-mix(in oklab, var(--lt-ugc-tint) 45%, var(--lt-bg));
+    overflow: hidden;
+    flex: none;
+  }
+
+  /* Scoped to the island: `[data-tint]` on its own would claim the attribute site-wide. */
+  /* The four preset faces, one pastel each. */
+  :global(.lt-ugc [data-tint='accent']) {
+    --lt-ugc-tint: var(--lt-pastel-lavender-strong);
+  }
+
+  :global(.lt-ugc [data-tint='signal']) {
+    --lt-ugc-tint: var(--lt-pastel-mint-strong);
+  }
+
+  :global(.lt-ugc [data-tint='mark']) {
+    --lt-ugc-tint: var(--lt-pastel-peach-strong);
+  }
+
+  :global(.lt-ugc [data-tint='accent-text']) {
+    --lt-ugc-tint: var(--lt-pastel-sky-strong);
+  }
+
+  :global(.lt-ugc-avatar-head) {
+    position: absolute;
+    left: 50%;
+    top: 18%;
+    width: 34%;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: var(--lt-ugc-tint);
+  }
+
+  :global(.lt-ugc-avatar-body) {
+    position: absolute;
+    left: 50%;
+    bottom: -14%;
+    width: 68%;
+    aspect-ratio: 3 / 2;
+    border-radius: 999px 999px 0 0;
+    transform: translateX(-50%);
+    background: var(--lt-ugc-tint);
+  }
+
+  :global(.lt-ugc-status:empty) {
+    display: none;
+  }
+
+  :global(.lt-ugc-note) {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+    color: var(--lt-ink-dim);
+  }
+
+  :global(.lt-ugc-note .lt-dot) {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: var(--lt-space-2);
+  }
+
+  :global(.lt-ugc-done),
+  :global(.lt-ugc-error) {
+    display: grid;
+    gap: var(--lt-space-3);
+    padding: var(--lt-space-4) var(--lt-space-6);
+    border: 1px solid var(--lt-line);
+    border-left: 1px solid color-mix(in oklab, var(--lt-signal) 55%, transparent);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+  }
+
+  :global(.lt-ugc-error) {
+    border-left-color: var(--lt-alert);
+  }
+
+  :global(.lt-ugc-done-head) {
+    margin: 0;
+    font-family: var(--lt-font-display);
+    font-size: var(--lt-step-body);
+    font-weight: 700;
+    color: var(--lt-ink);
+  }
+
+  :global(.lt-ugc-done p),
+  :global(.lt-ugc-error p) {
+    margin: 0;
+  }
+
+  :global(.lt-ugc-preview) {
+    display: grid;
+    gap: var(--lt-space-4);
+    margin: 0;
+  }
+
+  :global(.lt-ugc-frame) {
+    container-type: inline-size;
+    max-width: 20rem;
+    width: 100%;
+    margin-inline: auto;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--lt-ugc-tint) 55%, var(--lt-bg)),
+      var(--lt-surface)
+    );
+    display: grid;
+    align-content: end;
+    padding: var(--lt-space-6) calc(14% + var(--lt-space-3)) calc(18% + var(--lt-space-3))
+      var(--lt-space-4);
+  }
+
+  /* The presenter in the frame: the same two shapes as the tile, at frame scale. */
+  :global(.lt-ugc-scene) {
+    position: absolute;
+    inset: 12% 20% 26% 12%;
+  }
+
+  :global(.lt-ugc-scene .lt-ugc-avatar-head) {
+    top: 6%;
+    width: 42%;
+    opacity: 0.85;
+  }
+
+  :global(.lt-ugc-scene .lt-ugc-avatar-body) {
+    bottom: 0;
+    width: 92%;
+    opacity: 0.85;
+  }
+
+  /* The caption, burned in the way the renderer burns it: block background, high contrast. */
+  :global(.lt-ugc-overlay) {
+    position: relative;
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(0.75rem, 4.6cqw, 1.0625rem);
+    line-height: 1.25;
+    color: var(--lt-ink);
+    background: color-mix(in oklab, var(--lt-bg) 82%, transparent);
+    border-radius: var(--lt-radius-sm);
+    padding: var(--lt-space-2) var(--lt-space-3);
+    text-wrap: balance;
+    /* Long scripts must not push the presenter out of the frame. */
+    max-height: 45%;
+    overflow: hidden;
+  }
+
+  :global(.lt-ugc-mark) {
+    position: absolute;
+    left: var(--lt-space-4);
+    bottom: var(--lt-space-4);
+    font-family: var(--lt-font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    color: var(--lt-ink-faint);
+  }
+
+  @media (max-width: 70rem) {
+    .lt-ugc-cols {
+      grid-template-columns: 1fr;
+      gap: var(--lt-space-8);
+    }
+  }
+
+  @media (max-width: 60rem) {
+    :global(.lt-ugc) {
+      grid-template-columns: 1fr;
+    }
+
+    :global(.lt-ugc-preview) {
+      order: -1;
+    }
+  }
+</style>

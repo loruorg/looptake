@@ -1,0 +1,351 @@
+---
+/**
+ * The application shell for everything under `/app` (instead of `Base.astro`).
+ *
+ * Always `noindex`; `robots.txt` does not disallow `/app`, so crawlers can read the `noindex`.
+ * No marketing nav or footer call to action, and no JSON-LD beyond the site identity. Signed-in
+ * screens get the sidebar, the command palette and the plan banner; signed-out screens get the
+ * wordmark and a centred column on the pastel mesh.
+ */
+import '../styles/global.css';
+import AppNav from '../components/app/AppNav.astro';
+import Wordmark from '../components/Wordmark.astro';
+import VerifyBanner from '../components/app/VerifyBanner.tsx';
+import PlanBanner from '../components/app/PlanBanner.tsx';
+import CommandPalette from '../components/app/CommandPalette.tsx';
+import { SITE_NAME, SITE_ORIGIN, SUPPORT_CONTACT_EMAIL } from '../lib/site';
+import { SHOWCASE } from '../data/showcase';
+import { graph, organizationSchema, websiteSchema } from '../lib/schema';
+
+interface Props {
+  /** The `<title>`. A UI label, not a search result: short, and the screen's own name. */
+  title: string;
+  /** Still required. It is what a shared link unfurls as, and what a tab group shows. */
+  description: string;
+  /**
+   * Renders the narrow, centred column of the auth screens (no session, so no sidebar).
+   */
+  frame?: 'auth' | 'app';
+}
+
+const { title, description, frame = 'app' } = Astro.props;
+
+/**
+ * The canonical URL. Pages are `noindex`, but the canonical collapses query-string variants
+ * (`/app/sign-up?plan=pro`). The `.html` suffix is stripped as in `Base.astro`.
+ */
+const canonicalPath = Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+const canonical = `${SITE_ORIGIN}${canonicalPath.replace(/\/$/, '')}`;
+
+const jsonLd = graph([organizationSchema(), websiteSchema()]);
+
+/** Three slow reels of real runs beside the signed-out forms, on wide screens only. */
+const REEL_POSTERS = SHOWCASE.filter((clip) => clip.group === 'viral').map((clip) => clip.thumb);
+const REELS = [0, 1, 2].map((column) => REEL_POSTERS.filter((_, index) => index % 3 === column).slice(0, 5));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {/* Not overridable. See the note at the top of this file. */}
+    <meta name="robots" content="noindex, follow" />
+
+    {/* Preload display and body, as in `Base.astro`: both are in the first viewport. Mono is not. */}
+    <link rel="preload" href="/fonts/bricolage.180843e2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted.002189f2.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+  </head>
+
+  <body class:list={['lt-app', frame === 'auth' && 'lt-app-out']}>
+    <a class="lt-skip-link" href="#main">Skip to the main content</a>
+
+    {
+      frame === 'app' ? (
+        <div class="lt-shell">
+          <AppNav />
+          <div class="lt-shell-body">
+            <main id="main" tabindex="-1" class="lt-app-main">
+              <VerifyBanner client:idle />
+              <PlanBanner client:idle />
+              <slot />
+            </main>
+          </div>
+        </div>
+      ) : (
+        <>
+          <header class="lt-out-bar" role="banner">
+            <a href="/" aria-label={`${SITE_NAME} home`}>
+              <Wordmark />
+            </a>
+          </header>
+          <main id="main" tabindex="-1" class="lt-app-main lt-app-auth">
+            <div class="lt-auth-stage">
+              <slot />
+            </div>
+            <div class="lt-auth-art" aria-hidden="true">
+              {
+                REELS.map((reel, index) => (
+                  <div class="lt-auth-col" data-col={index}>
+                    <div class="lt-auth-reel">
+                      {[...reel, ...reel].map((src) => (
+                        <img src={src} alt="" loading="lazy" decoding="async" width="180" height="320" />
+                      ))}
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </main>
+          <footer class="lt-app-foot" role="contentinfo">
+            <p class="lt-label lt-faint">
+              <a href="/terms">Terms</a>
+              <span aria-hidden="true"> · </span>
+              <a href="/privacy">Privacy</a>
+              <span aria-hidden="true"> · </span>
+              <a href={`mailto:${SUPPORT_CONTACT_EMAIL}`}>{SUPPORT_CONTACT_EMAIL}</a>
+            </p>
+          </footer>
+        </>
+      )
+    }
+
+    {frame === 'app' && <CommandPalette client:idle />}
+  </body>
+</html>
+
+<style is:global>
+  /*
+    The shell. Global, because the sidebar's islands and every screen inside it share these names.
+    The top bar of tools spans the width; the sidebar and the screen sit under it. Under 64rem the
+    sidebar is a drawer (`AppNav.astro`).
+  */
+  .lt-shell {
+    display: grid;
+    grid-template-columns: var(--lt-side-w) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'bar bar'
+      'side body';
+    min-height: 100svh;
+    --lt-side-w: 13.5rem;
+    --lt-bar-h: 3.5rem;
+  }
+
+  .lt-shell-body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .lt-app-main {
+    flex: 1;
+    width: 100%;
+    max-width: 92rem;
+    margin-inline: auto;
+    padding: var(--lt-space-6) clamp(1rem, 3vw, 2.5rem) var(--lt-space-12);
+  }
+
+  @media (max-width: 64rem) {
+    .lt-shell {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'bar'
+        'body';
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .lt-app-main {
+      padding: var(--lt-space-4) var(--lt-space-4) var(--lt-space-12);
+    }
+  }
+
+  /* ── signed out ─────────────────────────────────────────────────────── */
+
+  .lt-app-out {
+    background: var(--lt-gradient-mesh);
+    background-attachment: fixed;
+  }
+
+  .lt-out-bar {
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  .lt-out-bar a {
+    text-decoration: none;
+  }
+
+  /*
+    The auth column: `min-height` and `place-items: center`, so a form that grows can push down
+    and scroll on a short viewport. On a wide screen, reels of real runs drift beside it.
+  */
+  .lt-app-auth {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--lt-space-12);
+    max-width: 72rem;
+    min-height: calc(100svh - 3.5rem - 4rem);
+    padding-block: var(--lt-space-8);
+  }
+
+  .lt-auth-stage {
+    display: grid;
+    place-items: center;
+  }
+
+  .lt-auth-art {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .lt-app-auth {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .lt-auth-art {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--lt-space-3);
+      height: min(40rem, calc(100svh - 10rem));
+      overflow: hidden;
+      border-radius: var(--lt-radius-xl);
+      mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    .lt-auth-col[data-col='1'] {
+      margin-top: -6rem;
+    }
+
+    .lt-auth-reel {
+      display: grid;
+      gap: var(--lt-space-3);
+    }
+
+    .lt-auth-reel img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: var(--lt-radius-lg);
+      box-shadow: var(--lt-shadow);
+    }
+  }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .lt-auth-reel {
+      animation: lt-reel 48s linear infinite;
+    }
+
+    .lt-auth-col[data-col='1'] .lt-auth-reel {
+      animation-direction: reverse;
+      animation-duration: 56s;
+    }
+
+    .lt-auth-col[data-col='2'] .lt-auth-reel {
+      animation-duration: 42s;
+    }
+  }
+
+  /* Each reel holds its posters twice, so half its height is one seamless lap. */
+  @keyframes lt-reel {
+    to {
+      transform: translateY(calc(-50% - var(--lt-space-3) / 2));
+    }
+  }
+
+  .lt-verify-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lt-space-3);
+    margin-bottom: var(--lt-space-6);
+  }
+
+  .lt-app-foot {
+    padding: var(--lt-space-6) var(--lt-space-4);
+    text-align: center;
+  }
+
+  .lt-app-foot p {
+    margin: 0;
+  }
+
+  .lt-app-foot a {
+    text-decoration: none;
+  }
+
+  /*
+    A cross-fade between app screens, where the browser supports cross-document view transitions.
+    The sidebar keeps its place; only the screen moves.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+
+    .lt-side {
+      view-transition-name: lt-side;
+    }
+
+    .lt-bar {
+      view-transition-name: lt-bar;
+    }
+
+    .lt-app-main {
+      view-transition-name: lt-screen;
+    }
+
+    ::view-transition-old(lt-screen) {
+      animation: 120ms var(--lt-ease-exit) both lt-screen-out;
+    }
+
+    ::view-transition-new(lt-screen) {
+      animation: 240ms var(--lt-ease-enter) both lt-screen-in;
+    }
+
+    ::view-transition-group(lt-side),
+    ::view-transition-group(lt-bar) {
+      animation: none;
+    }
+  }
+
+  @keyframes lt-screen-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes lt-screen-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+</style>

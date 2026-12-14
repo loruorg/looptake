@@ -1,0 +1,90 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import { ERROR_TYPES, RATE_LIMIT_GROUPS, RATE_LIMIT_HEADERS } from '../../../data/api-spec';
+
+const toc = [
+  { id: 'types', label: 'Error types' },
+  { id: 'retry', label: 'Retries' },
+  { id: 'limits', label: 'Rate limits' },
+  { id: 'headers', label: 'Headers' },
+];
+
+const tick = (s: string) => s.replace(/`/g, '');
+
+const body = `{
+  "success": false,
+  "error": { "type": "rate_limited", "message": "Too many requests. Retry in 42 seconds." }
+}`;
+---
+
+<Docs slug="errors-and-rate-limits" toc={toc}>
+  <h2 id="types">Error types</h2>
+  <p>Each type has one status. Branch on <code>error.type</code>; the message is for people.</p>
+  <Code code={body} lang="json" title="Error body" />
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Error types">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Type</th>
+          <th scope="col" class="lt-num">Status</th>
+          <th scope="col">Meaning and fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          ERROR_TYPES.map((e) => (
+            <tr>
+              <th scope="row"><code>{e.type}</code></th>
+              <td class="lt-num">{e.status}</td>
+              <td>{e.meaning} {tick(e.recover)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="retry">Retries</h2>
+  <ul>
+    <li>Never retry <code>invalid_input</code>, <code>forbidden_scope</code>, <code>usage_limit_reached</code> or <code>conflict</code> unchanged.</li>
+    <li>Retry <code>rate_limited</code> after <code>Retry-After</code> seconds.</li>
+    <li>Retry <code>internal_error</code> with backoff, and send the same <code>Idempotency-Key</code> on calls that use the plan or publish.</li>
+  </ul>
+
+  <h2 id="limits">Rate limits</h2>
+  <p>Counted per key on a sliding window.</p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Rate limit groups">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Group</th>
+          <th scope="col" class="lt-num">Requests</th>
+          <th scope="col" class="lt-num">Window</th>
+          <th scope="col">Applies to</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          Object.values(RATE_LIMIT_GROUPS).map((g) => (
+            <tr>
+              <th scope="row">{g.label}</th>
+              <td class="lt-num">{g.limit}</td>
+              <td class="lt-num">{g.windowSeconds}s</td>
+              <td>{g.applies}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="headers">Headers</h2>
+  <ul>
+    {RATE_LIMIT_HEADERS.map((h) => <li><code>{h.name}</code>: {h.meaning}</li>)}
+  </ul>
+  <p>
+    Read the headers instead of counting calls. The <a href="/developers/docs/cli">CLI</a> and the{' '}
+    <a href="/developers/docs/mcp">MCP server</a> follow these rules for you.
+  </p>
+</Docs>

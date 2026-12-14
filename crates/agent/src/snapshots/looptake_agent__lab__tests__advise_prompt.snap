@@ -1,0 +1,100 @@
+---
+source: crates/agent/src/lab.rs
+expression: rendered
+---
+task: script_writing
+schema: lab_advice_v1
+maxOutputTokens: 2000
+
+--- system ---
+You pick AI image and video models for a shot. Every model listed can technically do the job; rank the ones that will do it best.
+
+RULES
+- Choose only from the listed ids. Never name a model that is not listed.
+- Fit is 0 to 100: how well the model's strengths match what the shot needs (realism, motion, faces, text, sound, length, style).
+- Weigh price only between models of similar fit.
+- The reason is one plain sentence about this shot, with no sales words.
+- Return the best few, best first.
+
+--- user ---
+SHOT: Found-footage phone clip: a raccoon behind a café counter, talking to camera.
+KIND: video
+SECONDS: 8
+TIER: 720p
+REFERENCES: 1
+SOUND: needed
+BUDGET: $1.00 per job
+
+MODELS
+- alibaba/wan-3.0 | Wan 3.0 by Alibaba | long, audio, budget, remix, faceswap, image-to-video | Long takes up to 30 seconds with sound | $0.8000 for this job
+- black-forest-labs/flux-3-video | FLUX 3 Video by Black Forest Labs | realism, 4k, audio, long, image-to-video | Near-top realism for less, up to 4K | $1.3600 for this job
+- bytedance/seedance-2.0 | Seedance 2.0 by ByteDance | realism, audio, image-to-video | Realism close to 2.5 for less, up to 4K | $1.2096 for this job
+- bytedance/seedance-2.5 | Seedance 2.5 by ByteDance | realism, dialogue, multi-shot, audio, long, image-to-video | The most realistic motion, multi-shot scenes and dialogue | $1.8490 for this job
+- google/veo-3.1 | Veo 3.1 by Google | cinematic, dialogue, audio, image-to-video | Cinematic shots with native dialogue and sound | $3.2000 for this job
+- kwaivgi/kling-v3.0-std | Kling 3.0 Standard by Kling | realism, budget, audio, image-to-video | Most of the realism of the top models at a fraction of the price | $1.0080 for this job
+- alibaba/wan-2.7 | Wan 2.7 by Alibaba | audio, image-to-video | Reliable 1080p clips with sound | $0.8000 for this job
+- alibaba/wan-3.0-prime | Wan 3.0 Prime by Alibaba | long, audio, image-to-video | Long takes with more detail | $1.1200 for this job
+- bytedance/seedance-1-5-pro | Seedance 1.5 Pro by ByteDance | budget, audio, image-to-video | Low-cost clips with optional audio | $0.4147 for this job
+- bytedance/seedance-2.0-fast | Seedance 2.0 Fast by ByteDance | realism, fast, audio, image-to-video | Fast realistic drafts | $0.7258 for this job
+- bytedance/seedance-2.0-mini | Seedance 2.0 Mini by ByteDance | realism, budget, remix, audio, image-to-video | Cheap realistic clips with sound | $0.6048 for this job
+- google/veo-3.1-fast | Veo 3.1 Fast by Google | cinematic, audio, image-to-video | Cinematic shots with sound, faster and cheaper | $0.8000 for this job
+- google/veo-3.1-lite | Veo 3.1 Lite by Google | audio, budget, image-to-video | Talking shots with sound for less | $0.4000 for this job
+- kwaivgi/kling-v3.0-pro | Kling 3.0 Pro by Kling | product, realism, audio, image-to-video | Sharp, stable motion and good product shots | $1.3440 for this job
+
+--- schema ---
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "picks"
+  ],
+  "properties": {
+    "picks": {
+      "type": "array",
+      "description": "The best models for this shot, best first.",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "fit",
+          "reason"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "alibaba/wan-3.0",
+              "black-forest-labs/flux-3-video",
+              "bytedance/seedance-2.0",
+              "bytedance/seedance-2.5",
+              "google/veo-3.1",
+              "kwaivgi/kling-v3.0-std",
+              "alibaba/wan-2.7",
+              "alibaba/wan-3.0-prime",
+              "bytedance/seedance-1-5-pro",
+              "bytedance/seedance-2.0-fast",
+              "bytedance/seedance-2.0-mini",
+              "google/veo-3.1-fast",
+              "google/veo-3.1-lite",
+              "kwaivgi/kling-v3.0-pro"
+            ],
+            "description": "A listed model id."
+          },
+          "fit": {
+            "type": "integer",
+            "description": "How well the model suits this shot, 0 to 100.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why it suits this shot, in one plain sentence of at most 20 words."
+          }
+        }
+      }
+    }
+  }
+}

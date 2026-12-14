@@ -1,0 +1,16 @@
+---
+/**
+ * Productions: the workspace's multi-scene videos and the form that starts one.
+ */
+import App from '../../layouts/App.astro';
+import Productions from '../../components/app/productions/Productions.tsx';
+import '../../styles/app-screen.css';
+import '../../styles/productions.css';
+---
+
+<App
+  title="Productions: series, ads and stories"
+  description="Videos with more than one shot: write it, cast it, storyboard it, shoot it with any model, cut it and post it."
+>
+  <Productions client:load />
+</App>

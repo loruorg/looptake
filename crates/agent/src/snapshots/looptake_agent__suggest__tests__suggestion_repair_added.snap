@@ -1,0 +1,26 @@
+---
+source: crates/agent/src/suggest.rs
+expression: added
+---
+
+
+THE CHECK FOUND AI TELLS IN THESE ITEMS
+Rewrite only these slots. Every other item in the batch stays as it is.
+
+SLOT 1 AS WRITTEN
+- hook: Nobody tells you why your first posts flop
+- lines:
+  - The script exists: Your site already holds the script.
+  - Read daily: Looptake reads it once a day.
+  - Three platforms: Three platforms, no editor to open.
+- cta: Follow for tomorrow's video
+- postCaption: Your website is already the script — Looptake posts it daily.
+- hashtags: #shortform #founders
+WHAT THE CHECK FOUND
+- hard: An em dash. Nobody says one out loud: use a full stop or "and". In: "Your website is already the script — Looptake posts it daily."
+
+HOOKS THE OTHER ITEMS KEEP. Do not open with any of these or a rewording of them.
+- Your homepage already wrote 30 days of video without you
+- Stop rewriting your homepage into captions
+
+Write each of these slots again under its own slot number. Fix every finding. Keep the angle, the facts and every word the findings do not name.

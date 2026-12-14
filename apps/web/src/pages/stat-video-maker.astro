@@ -1,0 +1,292 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import LinkCard from '../components/LinkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import StatVideoMaker from '../components/app/StatVideoMaker';
+import { faqSchema, toolSchema, webPageSchema, type FaqEntry } from '../lib/schema';
+import { formatById, FORMAT_COUNT } from '../data/formats';
+import { STAT_VIDEO_DURATION_MS, STAT_VIDEO_FPS } from '../data/tools';
+import { PLATFORMS } from '../lib/site';
+
+const statFormat = formatById('statvideo');
+
+const PATH = '/stat-video-maker';
+const TITLE = 'Stat video maker: one number, one video';
+const DESCRIPTION =
+  'Free stat video maker. Type a number and a line of context, watch the 9:16 count-up preview build as you type, then render it for TikTok, Reels and Shorts.';
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Do I need an account?',
+    a: `Not for the preview. It runs in this tab. A rendered MP4 uses part of a plan and needs an account.`,
+  },
+  {
+    q: 'Is the preview the same as the video?',
+    a: 'Same 9:16 frame, safe area and count-up timing. The render adds background, music and captions at 1080 by 1920.',
+  },
+  {
+    q: 'What makes a good stat video?',
+    a: 'One number, a short label and a source on the frame. A stat people can check is a stat people share.',
+  },
+  {
+    q: 'Can Looptake make these for me?',
+    a: `Yes. ${statFormat.name} is one of ${FORMAT_COUNT} formats in the [AI video generator](/ai-video-generator).`,
+  },
+];
+
+const more = [
+  { href: '/free-ai-ugc-generator', title: 'Free AI UGC generator', blurb: 'A short UGC-style video from a script.' },
+  { href: '/hook-analyzer', title: 'Hook analyzer', blurb: 'Score the first line of a video.' },
+  { href: '/caption-length-checker', title: 'Caption length checker', blurb: 'Check a caption against every limit.' },
+  { href: '/resources', title: 'All free tools', blurb: 'Every free tool in one place.' },
+];
+---
+
+<Base
+  title={TITLE}
+  description={DESCRIPTION}
+  crumbs={[]}
+  schema={[
+    toolSchema('Stat video maker', DESCRIPTION, PATH),
+    webPageSchema(TITLE, DESCRIPTION, PATH),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    title="Stat video maker"
+    lede="Type a number and what it counts. The preview redraws as you type."
+  />
+
+  <Section tight title="Make a stat video" id="tool">
+    <div class="lt-tool-panel lt-sv-panel">
+      <StatVideoMaker client:idle />
+    </div>
+    <p class="lt-label lt-faint lt-sv-panel-note">
+      Preview is free. A render uses a little of your plan: {STAT_VIDEO_DURATION_MS / 1000} seconds at
+      {' '}{STAT_VIDEO_FPS} fps, ready for {PLATFORMS.join(', ')}.
+    </p>
+  </Section>
+
+  <Section title="Questions" narrow raised id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section title="More free tools" id="more">
+    <div class="lt-grid" data-stagger>
+      {
+        more.map((m) => (
+          <div class="lt-lift">
+            <LinkCard href={m.href} title={m.title} blurb={m.blurb} />
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section title="Make the full video" narrow centered id="cta">
+    <div class="lt-cluster" style="justify-content:center" data-reveal>
+      <p class="lt-lede">Describe a video in one sentence. Looptake builds and posts it.</p>
+      <a class="lt-btn lt-btn-primary" href="/ai-video-generator">Try the AI video generator</a>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-sv-panel {
+    max-width: none;
+  }
+
+  .lt-sv-panel-note {
+    margin-top: var(--lt-space-4);
+    max-width: var(--lt-measure);
+  }
+
+  .lt-sv-links {
+    margin-top: var(--lt-space-12);
+  }
+
+  :global(.lt-sv) {
+    display: grid;
+    gap: clamp(var(--lt-space-8), 5vw, var(--lt-space-16));
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+  }
+
+  :global(.lt-sv-form) {
+    display: grid;
+    gap: var(--lt-space-6);
+  }
+
+  :global(.lt-sv-grounds) {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  :global(.lt-sv-grounds legend) {
+    font-size: var(--lt-step-label);
+    letter-spacing: var(--lt-tracking-label);
+    font-weight: 600;
+    padding: 0;
+  }
+
+  :global(.lt-sv-ground) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+    cursor: pointer;
+  }
+
+  :global(.lt-sv-ground:hover) {
+    color: var(--lt-ink);
+  }
+
+  :global(.lt-sv-swatch) {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--lt-mark);
+  }
+
+  :global(.lt-sv-ground[data-ground='ink'] .lt-sv-swatch) {
+    background: var(--lt-bg);
+  }
+
+  :global(.lt-sv-ground[data-ground='accent'] .lt-sv-swatch) {
+    background: var(--lt-accent);
+  }
+
+  :global(.lt-sv-ground[data-ground='signal'] .lt-sv-swatch) {
+    background: var(--lt-signal);
+  }
+
+  /* The status region is empty at rest and must not reserve height it may never use. */
+  :global(.lt-sv-status:empty) {
+    display: none;
+  }
+
+  :global(.lt-sv-note) {
+    margin: 0;
+    padding: var(--lt-space-3) var(--lt-space-4);
+    border: 1px solid var(--lt-line);
+    border-left: 1px solid color-mix(in oklab, var(--lt-mark) 55%, transparent);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+    color: var(--lt-ink-dim);
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+  }
+
+  :global(.lt-sv-note .lt-dot) {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: var(--lt-space-2);
+  }
+
+  :global(.lt-sv-ok) {
+    border-left-color: var(--lt-signal);
+  }
+
+  :global(.lt-sv-bad) {
+    border-left-color: var(--lt-alert);
+  }
+
+  :global(.lt-sv-preview) {
+    display: grid;
+    gap: var(--lt-space-4);
+    margin: 0;
+  }
+
+  :global(.lt-sv-frame) {
+    container-type: inline-size;
+    max-width: 20rem;
+    width: 100%;
+    margin-inline: auto;
+    background: var(--lt-sv-ground);
+    color: var(--lt-sv-ink);
+    display: grid;
+    place-items: center;
+    padding: var(--lt-space-8) calc(14% + var(--lt-space-3)) calc(18% + var(--lt-space-3))
+      var(--lt-space-6);
+    transition: background-color var(--lt-dur-enter) var(--lt-ease-move);
+  }
+
+  :global(.lt-sv-frame[data-ground='ink']) {
+    --lt-sv-ground: var(--lt-bg);
+    --lt-sv-ink: var(--lt-ink);
+    --lt-sv-quiet: var(--lt-ink-faint);
+  }
+
+  :global(.lt-sv-frame[data-ground='accent']) {
+    --lt-sv-ground: var(--lt-accent);
+    --lt-sv-ink: var(--lt-accent-ink);
+    --lt-sv-quiet: color-mix(in oklab, var(--lt-accent-ink) 76%, transparent);
+  }
+
+  :global(.lt-sv-frame[data-ground='signal']) {
+    --lt-sv-ground: var(--lt-signal);
+    --lt-sv-ink: var(--lt-status-ink);
+    --lt-sv-quiet: color-mix(in oklab, var(--lt-status-ink) 74%, transparent);
+  }
+
+  :global(.lt-sv-stage) {
+    display: grid;
+    gap: var(--lt-space-2);
+    justify-items: start;
+    text-align: left;
+    width: 100%;
+  }
+
+  :global(.lt-sv-value) {
+    font-family: var(--lt-font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 15cqw, 4.5rem);
+    line-height: 0.92;
+    letter-spacing: var(--lt-tracking-hero);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :global(.lt-sv-caption) {
+    font-size: clamp(0.875rem, 5.4cqw, 1.375rem);
+    line-height: 1.2;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  :global(.lt-sv-source) {
+    font-size: clamp(0.6875rem, 3.2cqw, 0.875rem);
+    color: var(--lt-sv-quiet);
+    margin: 0;
+  }
+
+  :global(.lt-sv-blank .lt-sv-value) {
+    opacity: 0.3;
+  }
+
+  :global(.lt-sv-mark) {
+    position: absolute;
+    left: var(--lt-space-4);
+    bottom: var(--lt-space-4);
+    font-family: var(--lt-font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    color: var(--lt-sv-quiet);
+  }
+
+  @media (max-width: 60rem) {
+    :global(.lt-sv) {
+      grid-template-columns: 1fr;
+    }
+
+    :global(.lt-sv-preview) {
+      order: -1;
+    }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+/** A code block, highlighted at build time with Prism. */
+import Prism from 'prismjs';
+import 'prismjs/components/prism-bash.js';
+import 'prismjs/components/prism-json.js';
+
+export type CodeLang = 'bash' | 'json' | 'text';
+
+interface Props {
+  /** The source, exactly as it should be pasted. Leading and trailing blank lines are trimmed. */
+  readonly code: string;
+  readonly lang?: CodeLang;
+  /** A short mono caption above the block: "Request", "Response", "Install". */
+  readonly title?: string;
+}
+
+const { code, lang = 'bash', title } = Astro.props;
+
+/** For `text`, where there is no grammar to run and the source still must not be markup. */
+function escapeHtml(source: string): string {
+  return source
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+const source = code.replace(/^\n+/, '').replace(/\s+$/, '');
+const grammar = Prism.languages[lang];
+const html = grammar ? Prism.highlight(source, grammar, lang) : escapeHtml(source);
+---
+
+<div class="lt-code">
+  {title && <p class="lt-code-title">{title}</p>}
+  <pre tabindex="0" class={`language-${lang}`}><code class={`language-${lang}`} set:html={html} /></pre>
+</div>
+
+<style>
+  .lt-code {
+    display: grid;
+    gap: var(--lt-space-2);
+    min-width: 0;
+  }
+
+  .lt-code-title {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    font-family: var(--lt-font-mono);
+    font-size: 0.75rem;
+    color: var(--lt-ink-dim);
+    margin: 0;
+  }
+  .lt-code-title::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--lt-pastel-lavender-strong);
+  }
+
+  .lt-code pre {
+    margin: 0;
+  }
+</style>

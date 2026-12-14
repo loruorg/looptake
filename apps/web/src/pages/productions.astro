@@ -1,0 +1,82 @@
+---
+/** Productions: the multi-scene project, with "Not a diamond" as the proof. */
+import FamilyPage from '../components/site/FamilyPage.astro';
+import { clipsOf } from '../data/showcase';
+import { examplesOf, type FamilyPage as Page } from '../data/family';
+
+const [proof] = clipsOf(['prod-not-a-diamond']);
+const more = clipsOf(['pug-courier', 'grandma-getaway', 'rooftop-cutscene']);
+const START = `/app/sign-up?next=${encodeURIComponent('/app/productions')}`;
+
+const page: Page = {
+  slug: 'productions',
+  title: 'Productions: the whole video in one place.',
+  metaTitle: 'AI Video Productions: Script to Final Cut | Looptake',
+  metaDescription:
+    'A Looptake production holds a multi-scene video from script to post: cast, storyboard, shots on every top model, edit, review and posting, with one cast throughout.',
+  lede: 'A production is a multi-scene project: script, cast, storyboard, shots, edit, review and post. Every scene reads the same cast, so episode 12 looks like episode 1.',
+  hero: proof ? [proof, ...more.slice(0, 2)] : more,
+  note: 'Not a diamond: six shots, two characters, one cut. AI-made.',
+  cta: { href: START, label: 'Start a production' },
+  secondary: { href: '/use-cases/ai-series', label: 'Make a series' },
+  sections: [
+    {
+      title: 'The proof: Not a diamond',
+      body: [
+        'A 35-second heist: two thieves steal a glowing blue diamond, run over the rooftops, and in the van it hatches into a tiny dragon.',
+        'Six shots on Veo 3.1 Fast at 720p, with native dialogue and sound. Two character sheets, and every first frame made from them, so Mara and Juno keep their faces in every shot. A 120 BPM track, cuts on the two-second bars, captions word by word.',
+      ],
+      clips: proof ? [proof] : [],
+    },
+    {
+      title: 'What a production holds',
+      body: ['Each part is a step you can redo alone. Change a line, and only the shots it touches run again.'],
+      points: [
+        { title: 'Brief', body: 'One line, the length, the look and the audience.' },
+        { title: 'Script', body: 'Scenes, beats and lines, with the hook and the end.' },
+        { title: 'Cast', body: 'Characters, places, props and voices as Elements, with a sheet each.' },
+        { title: 'Storyboard', body: 'A still for every shot first, cheap to change.' },
+        { title: 'Shots', body: 'Each shot on the model that suits it, with camera moves and a look.' },
+        { title: 'Edit', body: 'Music, voice, captions and cuts on the beat, on a timeline.' },
+        { title: 'Review', body: 'Comments and approvals before anything posts.' },
+        { title: 'Post', body: 'Export MP4, stems and the project, or post through ViceVox.' },
+      ],
+      tone: 'ink',
+    },
+    {
+      title: 'Series memory',
+      body: [
+        'A series keeps the cast, the places, the running jokes and the episode numbers. The next episode starts from all of it, so the world holds from week to week.',
+        'Agents can run the same steps through the API and MCP, on the same plan.',
+      ],
+      clips: more,
+    },
+  ],
+  examples: examplesOf([...(proof ? [proof] : []), ...more]),
+  examplesTitle: 'Productions made with Looptake',
+  howToTitle: 'How to make a production',
+  steps: [
+    { title: 'Write the brief', body: 'One line about the story, its length and its look.' },
+    { title: 'Approve the script', body: 'Edit any scene or line. The shots follow the script.' },
+    { title: 'Cast it', body: 'Make a sheet for each character and place, or pick them from Cast.' },
+    { title: 'Storyboard and shoot', body: 'Check a still for each shot, then shoot the finals.' },
+    { title: 'Cut, review and post', body: 'Cut on the beat, get approvals, then export or post through ViceVox.' },
+  ],
+  faq: [
+    { q: 'How long can a production be?', a: 'As many scenes as the story needs. Each shot runs 4 to 30 seconds on Seedance 2.5, and the edit joins them.' },
+    { q: 'How do characters stay the same?', a: 'Each one is an Element with a sheet and a voice. Every shot that names it gets the same references.' },
+    { q: 'Can I use different models in one production?', a: 'Yes. Pick the model per shot. See [all models](/models).' },
+    { q: 'Can my team review it?', a: 'Yes. Teammates comment and approve before anything posts.' },
+    { q: 'Do productions use credits?', a: 'No. In the Cloud a production counts against your plan’s monthly usage. Self-hosted, you pay your providers. See [pricing](/pricing).' },
+  ],
+  related: [
+    { href: '/use-cases/ai-micro-drama', title: 'AI micro-drama', blurb: 'Vertical episodes with cliffhangers.' },
+    { href: '/use-cases/ai-series', title: 'AI series', blurb: 'One cast, many episodes.' },
+    { href: '/camera-moves', title: 'Camera moves', blurb: 'The shot language, one click each.' },
+    { href: '/providers', title: 'Providers', blurb: 'Any provider, your keys or ours.' },
+  ],
+  close: 'Start the pilot.',
+};
+---
+
+<FamilyPage page={page} path="/productions" crumbs={[]} />

@@ -1,0 +1,517 @@
+---
+/**
+ * The post list screen. `client:idle`: the screen opens on a table. `?post=<id>` (from calendar
+ * entries) is read by the island after mount, since the page is prerendered. Shared chrome is in
+ * `styles/app-screen.css`; the table and composer styles are in `ScheduleStyles.astro`.
+ */
+import App from '../../layouts/App.astro';
+import Posts from '../../components/app/Posts.tsx';
+import ScheduleStyles from '../../components/app/ScheduleStyles.astro';
+import '../../styles/app-screen.css';
+---
+
+<App
+  title="Looptake posts and results"
+  description="Every Looptake post with its per-platform result: the permalink, the error if there was one, and the views, likes, comments, shares and saves each account reported."
+>
+  <Posts client:idle />
+</App>
+
+<ScheduleStyles />
+
+<style is:global>
+  /*
+    The post list's own polish, scoped under `.lt-posts-screen` so nothing leaks into the calendar
+    or the composer. Shared table and thumbnail rules stay in `ScheduleStyles.astro`.
+  */
+
+  /* ── the filter row: one compact toolbar, labels beside their controls ── */
+
+  .lt-posts-screen .lt-posts-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-2) var(--lt-space-3);
+  }
+
+  .lt-posts-screen .lt-posts-filters .lt-field {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-posts-screen .lt-posts-filters .lt-field > label {
+    font-size: var(--lt-step-label);
+    font-weight: 500;
+    color: var(--lt-ink-dim);
+    white-space: nowrap;
+  }
+
+  .lt-posts-screen .lt-posts-filters .lt-input {
+    min-width: 0;
+    min-height: var(--lt-control-h-sm);
+    height: var(--lt-control-h-sm);
+    padding-block: 0;
+  }
+
+  .lt-posts-screen .lt-posts-filters select.lt-input {
+    width: 9.5rem;
+  }
+
+  .lt-posts-screen .lt-posts-filters input[type='date'] {
+    width: 9.5rem;
+  }
+
+  @media (min-width: 40.01rem) {
+    .lt-posts-screen .lt-posts-filters .lt-input {
+      font-size: var(--lt-step-label);
+    }
+  }
+
+  .lt-posts-screen .lt-posts-apply {
+    gap: var(--lt-space-2);
+  }
+
+  .lt-posts-screen .lt-posts-filters .lt-toolbar-note {
+    flex-basis: 100%;
+    font-size: 0.75rem;
+    color: var(--lt-ink-faint);
+  }
+
+  @media (max-width: 40rem) {
+    .lt-posts-screen .lt-posts-filters .lt-field {
+      flex: 1 1 100%;
+    }
+
+    .lt-posts-screen .lt-posts-filters .lt-field > label {
+      flex: 0 0 6.5rem;
+    }
+
+    .lt-posts-screen .lt-posts-filters .lt-input,
+    .lt-posts-screen .lt-posts-filters select.lt-input,
+    .lt-posts-screen .lt-posts-filters input[type='date'] {
+      flex: 1;
+      width: auto;
+    }
+  }
+
+  /* ── the results heading: the page number as a quiet pill ── */
+
+  .lt-posts-screen .lt-results {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    font-size: 1.0625rem;
+    letter-spacing: -0.015em;
+  }
+
+  .lt-posts-screen .lt-posts-page {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.375rem;
+    padding: 0 var(--lt-space-2);
+    border-radius: var(--lt-radius-pill);
+    background: var(--lt-muted);
+    color: var(--lt-ink-dim);
+    font-size: 0.75rem;
+    font-weight: 550;
+    letter-spacing: 0;
+  }
+
+  /* The grid gap already spaces it from the table. */
+  .lt-posts-screen .lt-posts-waiting {
+    margin-bottom: 0;
+  }
+
+  /* ── the skeleton: the table's own rows ── */
+
+  .lt-posts-skel {
+    overflow: hidden;
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-sm);
+  }
+
+  .lt-posts-skel-head {
+    height: 2.25rem;
+    border-bottom: 1px solid var(--lt-line);
+    background: var(--lt-surface);
+  }
+
+  .lt-posts-skel-row {
+    display: grid;
+    grid-template-columns: 2rem 2.25rem minmax(0, 1fr) 9rem 5.5rem 11rem;
+    gap: var(--lt-space-3);
+    align-items: center;
+    padding: 0.625rem var(--lt-space-3);
+    border-bottom: 1px solid var(--lt-line-soft);
+  }
+
+  .lt-posts-skel-row:last-child {
+    border-bottom: 0;
+  }
+
+  .lt-posts-skel .lt-skel {
+    display: block;
+    min-height: 0;
+  }
+
+  .lt-posts-skel-toggle {
+    height: 2rem;
+  }
+
+  .lt-posts-skel-thumb {
+    aspect-ratio: 9 / 16;
+  }
+
+  .lt-posts-skel-text {
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-posts-skel-text .lt-skel {
+    height: 0.75rem;
+    width: min(18rem, 80%);
+  }
+
+  .lt-posts-skel-text .lt-skel + .lt-skel {
+    width: 6rem;
+    height: 0.625rem;
+  }
+
+  .lt-posts-skel-date {
+    height: 0.75rem;
+  }
+
+  .lt-posts-skel-badge {
+    height: 1.375rem;
+    border-radius: var(--lt-radius-pill);
+  }
+
+  .lt-posts-skel-acts {
+    height: var(--lt-control-h-sm);
+  }
+
+  @media (max-width: 48rem) {
+    .lt-posts-skel-row {
+      grid-template-columns: 2rem 2.25rem minmax(0, 1fr) 5.5rem;
+    }
+
+    .lt-posts-skel-date,
+    .lt-posts-skel-acts {
+      display: none !important;
+    }
+  }
+
+  /* ── the table ── */
+
+  .lt-posts-screen .lt-posts-table {
+    min-width: 58rem;
+  }
+
+  .lt-posts-screen .lt-posts-table td {
+    vertical-align: middle;
+    padding-block: 0.625rem;
+  }
+
+  .lt-posts-screen .lt-posts-table th:first-child,
+  .lt-posts-screen .lt-post-toggle-cell {
+    width: 2.75rem;
+    padding-right: 0;
+  }
+
+  /* The disclosure: a quiet square that fills when its row is open. */
+  .lt-posts-screen .lt-toggle {
+    justify-content: center;
+    width: 2rem;
+    min-width: 2rem;
+    min-height: 2rem;
+    height: 2rem;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .lt-posts-screen .lt-toggle:hover,
+  .lt-posts-screen .lt-toggle[aria-expanded='true'] {
+    background: var(--lt-muted);
+  }
+
+  .lt-posts-screen .lt-post-cell {
+    align-items: center;
+    min-width: 16rem;
+  }
+
+  .lt-posts-screen .lt-post-cell .lt-thumb {
+    border-radius: 0.5rem;
+    box-shadow: var(--lt-shadow-xs);
+  }
+
+  .lt-posts-screen .lt-post-caption {
+    display: -webkit-box;
+    max-width: 36ch;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: var(--lt-step-ui);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .lt-posts-screen .lt-post-id {
+    margin-top: 2px;
+    font-size: 0.75rem;
+  }
+
+  /* A date is not a column of figures to compare digit by digit: proportional digits keep the
+     comma and colon tight. */
+  .lt-posts-screen .lt-posts-table td.lt-post-when {
+    font-variant-numeric: normal;
+    font-feature-settings: normal;
+    color: var(--lt-ink);
+  }
+
+  .lt-posts-screen .lt-post-asap {
+    margin-top: 2px;
+    font-size: 0.75rem;
+  }
+
+  .lt-posts-screen .lt-post-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-1);
+    max-width: 13rem;
+  }
+
+  .lt-posts-screen .lt-post-badges .lt-badge + .lt-badge {
+    margin-left: 0;
+  }
+
+  /* Platform marks as small overlapping discs, the count beside them. */
+  .lt-posts-screen .lt-post-accounts {
+    white-space: nowrap;
+  }
+
+  .lt-posts-screen .lt-post-accounts .lt-plats {
+    vertical-align: middle;
+    gap: 0;
+  }
+
+  .lt-posts-screen .lt-post-accounts .lt-plat {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-pill);
+    background: var(--lt-bg);
+    box-shadow: 0 0 0 2px var(--lt-bg);
+    color: var(--lt-ink);
+    font-size: 0.75rem;
+  }
+
+  .lt-posts-screen .lt-post-accounts .lt-plat + .lt-plat {
+    margin-left: -0.375rem;
+  }
+
+  .lt-posts-screen .lt-post-count {
+    margin-left: var(--lt-space-2);
+    vertical-align: middle;
+  }
+
+  /* ── the actions: one joined group, the reason beside a button on hover and focus ── */
+
+  .lt-posts-screen td.lt-post-acts {
+    width: 1%;
+    white-space: nowrap;
+  }
+
+  .lt-posts-screen .lt-post-actions {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--lt-radius-sm);
+    box-shadow: var(--lt-shadow-xs);
+  }
+
+  .lt-posts-screen .lt-post-actions > .lt-btn {
+    margin-left: -1px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .lt-posts-screen .lt-post-actions > .lt-btn:first-of-type {
+    margin-left: 0;
+    border-radius: var(--lt-radius-sm) 0 0 var(--lt-radius-sm);
+  }
+
+  .lt-posts-screen .lt-post-actions > .lt-btn:last-of-type {
+    border-radius: 0 var(--lt-radius-sm) var(--lt-radius-sm) 0;
+  }
+
+  .lt-posts-screen .lt-post-actions > .lt-btn:hover,
+  .lt-posts-screen .lt-post-actions > .lt-btn:focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Half opacity fades the shared borders unevenly; an unavailable button keeps its frame and
+     dims its word instead. */
+  .lt-posts-screen .lt-post-actions > .lt-btn[aria-disabled='true'] {
+    opacity: 1;
+    background: var(--lt-surface);
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-posts-screen .lt-post-actions > .lt-cancel-reason {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + var(--lt-space-2));
+    z-index: 3;
+    width: max-content;
+    max-width: 17rem;
+    margin: 0;
+    padding: var(--lt-space-2) var(--lt-space-3);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-pop);
+    color: var(--lt-ink-dim);
+    font-size: 0.75rem;
+    line-height: 1.45;
+    white-space: normal;
+    text-align: left;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(4px, -50%);
+  }
+
+  .lt-posts-screen .lt-post-actions > [data-act='publish']:is(:hover, :focus) ~ [data-why='publish'],
+  .lt-posts-screen .lt-post-actions > [data-act='move']:is(:hover, :focus) ~ [data-why='move'],
+  .lt-posts-screen .lt-post-actions > [data-act='cancel']:is(:hover, :focus) ~ [data-why='cancel'] {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-posts-screen .lt-post-actions > .lt-cancel-reason {
+      transition:
+        opacity var(--lt-dur-fast) var(--lt-ease-move),
+        transform var(--lt-dur-fast) var(--lt-ease-move);
+    }
+  }
+
+  .lt-posts-screen td.lt-post-acts .lt-confirm,
+  .lt-posts-screen td.lt-post-acts .lt-field-msg {
+    white-space: normal;
+  }
+
+  .lt-posts-screen td.lt-post-acts .lt-field-msg {
+    max-width: 22rem;
+  }
+
+  /* ── the open row: a card on the raised ground, words beside the per-account results ── */
+
+  .lt-posts-screen .lt-detail-row > td {
+    padding: 0 var(--lt-space-3) var(--lt-space-3);
+  }
+
+  .lt-posts-screen .lt-detail {
+    gap: var(--lt-space-5);
+    padding: var(--lt-space-4);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-xs);
+  }
+
+  @media (min-width: 80rem) {
+    .lt-posts-screen .lt-detail {
+      grid-template-columns: minmax(20rem, 2fr) minmax(0, 3fr);
+      align-items: start;
+    }
+  }
+
+  .lt-posts-screen .lt-detail-words {
+    gap: var(--lt-space-3);
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-posts-screen .lt-detail-caption {
+    font-size: var(--lt-step-ui);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .lt-posts-screen .lt-detail-words > ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-posts-screen .lt-detail-words > .lt-cluster {
+    gap: var(--lt-space-2) var(--lt-space-3);
+  }
+
+  .lt-posts-screen .lt-post-comments {
+    display: grid;
+    gap: var(--lt-space-2);
+    padding-top: var(--lt-space-3);
+    border-top: 1px solid var(--lt-line-soft);
+  }
+
+  .lt-posts-screen .lt-post-comments > .lt-label {
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  .lt-posts-screen .lt-target-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--lt-space-3);
+  }
+
+  .lt-posts-screen .lt-target {
+    gap: var(--lt-space-2);
+    padding: var(--lt-space-3) var(--lt-space-4);
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
+  }
+
+  .lt-posts-screen .lt-target-head {
+    width: 100%;
+  }
+
+  .lt-posts-screen .lt-target-head .lt-mono {
+    margin-left: auto;
+    font-size: 0.75rem;
+  }
+
+  .lt-posts-screen .lt-metrics {
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    gap: var(--lt-space-2) var(--lt-space-3);
+    padding: var(--lt-space-2) 0;
+    border-block: 1px solid var(--lt-line-soft);
+  }
+
+  .lt-posts-screen .lt-metrics dt {
+    font-size: 0.75rem;
+  }
+
+  .lt-posts-screen .lt-metrics dd {
+    font-size: 0.9375rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── the pager ── */
+
+  .lt-posts-screen .lt-pager .lt-cluster {
+    gap: var(--lt-space-2);
+  }
+</style>

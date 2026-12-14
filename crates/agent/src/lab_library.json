@@ -1,0 +1,1692 @@
+{
+  "looks": [
+    {
+      "id": "disposable-flash",
+      "name": "Disposable flash",
+      "summary": "Party snapshot, hard on-camera flash",
+      "prompt": "Shot on a disposable film camera with direct on-camera flash, slight overexposure on the subject, dark falloff behind, Fujicolor grain, orange date stamp in the corner, candid framing a little off level."
+    },
+    {
+      "id": "night-camcorder",
+      "name": "Night camcorder",
+      "summary": "2000s tape, soft and badly compressed",
+      "prompt": "Recorded on a cheap 2000s handheld camcorder at night, 480i softness, interlace and compression blocks, blown highlights, green-tinted shadows, autofocus pumping, timestamp overlay."
+    },
+    {
+      "id": "phone-selfie",
+      "name": "Phone selfie",
+      "summary": "Front camera, arm out, real skin",
+      "prompt": "Front-facing phone camera at arm’s length, slight wide-angle distortion, natural window light, visible skin texture and pores, mild HDR, casual framing with the top of the head cropped."
+    },
+    {
+      "id": "skate-fisheye",
+      "name": "Skate fisheye",
+      "summary": "Low, close, 12mm curve",
+      "prompt": "Low angle a few centimetres from the ground, 12mm fisheye lens, strong barrel distortion, crooked horizon, 35mm film grain, street light and flash mixed, gritty and close."
+    },
+    {
+      "id": "security-cam",
+      "name": "Security cam",
+      "summary": "High corner angle, nobody meant to see this",
+      "prompt": "Fixed high-corner security camera, wide lens, flat grey-green colour, low frame rate stutter, compression noise, monochrome timestamp and camera label burned in."
+    },
+    {
+      "id": "handheld-doc",
+      "name": "Handheld documentary",
+      "summary": "Observational, reacts to the moment",
+      "prompt": "Observational documentary, handheld 35mm on a small cinema camera, natural light only, the operator reacts late to the action, soft focus pulls, muted true-to-life colour."
+    },
+    {
+      "id": "studio-editorial",
+      "name": "Studio editorial",
+      "summary": "Magazine light, clean set",
+      "prompt": "High-end studio editorial, 85mm lens at f/4, large softbox key with a hard rim light, seamless paper backdrop, crisp detail, controlled specular highlights, restrained colour grade."
+    },
+    {
+      "id": "35mm-film",
+      "name": "35mm film",
+      "summary": "Portra warmth, real grain",
+      "prompt": "Shot on 35mm Kodak Portra 400, 50mm lens, gentle halation on highlights, fine organic grain, warm skin, slightly lifted blacks, natural vignetting."
+    },
+    {
+      "id": "golden-hour",
+      "name": "Golden hour",
+      "summary": "Low sun, long shadows, flare",
+      "prompt": "Golden hour backlight a few degrees above the horizon, warm rim on hair and edges, long soft shadows, lens flare streaks, haze in the air, saturated amber and teal."
+    },
+    {
+      "id": "neon-noir",
+      "name": "Neon noir",
+      "summary": "Wet streets, magenta and cyan",
+      "prompt": "Night city after rain, neon signs in magenta and cyan reflecting on wet asphalt, anamorphic lens with horizontal flares, deep shadows, light haze, high contrast grade."
+    },
+    {
+      "id": "anime-cel",
+      "name": "Anime cel",
+      "summary": "Hand-drawn cels, painted sky",
+      "prompt": "2D anime with hand-drawn cel shading, clean ink lines, painted background with dramatic clouds, limited animation on twos, bright saturated palette, soft bloom on highlights."
+    },
+    {
+      "id": "game-cinematic",
+      "name": "Game cinematic",
+      "summary": "Open-world game cutscene, real-time render",
+      "prompt": "A cinematic cutscene from a modern open-world video game, real-time 3D render in a current game engine, ray-traced reflections and global illumination, slightly stylised characters with detailed skin and fabric, saturated sunset colour, lens flare and light bloom."
+    },
+    {
+      "id": "blockbuster",
+      "name": "Blockbuster trailer",
+      "summary": "Anamorphic, teal and orange, epic scale",
+      "prompt": "A big-budget movie trailer shot on large-format digital cinema with anamorphic lenses, 2.39:1 framing feel, oval bokeh and blue horizontal flares, teal shadows and warm orange skin, deep contrast, atmospheric haze and dust in the light."
+    },
+    {
+      "id": "claymation",
+      "name": "Claymation",
+      "summary": "Stop-motion clay, thumbprints and all",
+      "prompt": "Stop-motion claymation, plasticine characters with visible thumbprints, miniature handmade set, slight frame-to-frame jitter, soft tabletop lighting, shallow macro depth of field."
+    }
+  ],
+  "moves": [
+    {
+      "id": "dolly-zoom",
+      "name": "Dolly zoom",
+      "summary": "The subject holds its size while the background stretches away",
+      "prompt": "a dolly zoom: the camera tracks backward while the lens zooms in, so the subject keeps the same size in frame while the background stretches and warps behind them",
+      "group": "zoom",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "dolly-zoom",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dolly-zoom-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dolly-zoom.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dolly-zoom.mp4",
+        "model": "bytedance/seedance-2.5"
+      }
+    },
+    {
+      "id": "bullet-time",
+      "name": "Bullet time",
+      "summary": "Time freezes while the camera sweeps around the action",
+      "prompt": "bullet time: the action freezes in mid-air at its peak while the camera sweeps smoothly in a half circle around the subject, dust and drops hang still in the air, then time snaps back to normal speed",
+      "group": "special",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 6,
+      "trending": true,
+      "slug": "bullet-time-effect",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "crash-zoom",
+      "name": "Crash zoom",
+      "summary": "A sudden fast zoom onto the key moment",
+      "prompt": "a sudden crash zoom: the lens snaps from a wide view to a tight close-up on the key moment in less than half a second, as if the operator was surprised, then holds with a small jolt",
+      "group": "zoom",
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "x-ai/grok-imagine-video-1.5"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "crash-zoom",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crash-zoom-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crash-zoom.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crash-zoom.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit",
+      "summary": "A slow smooth half circle around the subject",
+      "prompt": "a slow smooth orbit around the subject at chest height, the camera circles about half way round at an even speed and keeps the subject in the centre while the background turns behind them",
+      "group": "orbit",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 6,
+      "trending": true,
+      "slug": "orbit-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-orbit-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-orbit.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-orbit.mp4",
+        "model": "bytedance/seedance-2.5"
+      }
+    },
+    {
+      "id": "whip-pan",
+      "name": "Whip pan",
+      "summary": "A fast swing of the camera with motion blur",
+      "prompt": "a fast whip pan: the camera swings sideways toward the unexpected event so quickly that the frame smears into horizontal motion blur, then stops sharp on the new subject",
+      "group": "pan",
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "x-ai/grok-imagine-video-1.5"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "whip-pan",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-whip-pan-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-whip-pan.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-whip-pan.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "push-in",
+      "name": "Push in",
+      "summary": "A slow steady move toward the face",
+      "prompt": "a slow steady push in toward the subject's face, the camera moves forward smoothly from a medium shot and ends in a close-up as the moment lands",
+      "group": "push",
+      "models": [
+        "google/veo-3.1",
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5"
+      ],
+      "seconds": 6,
+      "trending": true,
+      "slug": "push-in-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-push-in-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-push-in.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-push-in.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "pull-out",
+      "name": "Pull out",
+      "summary": "A slow move back that shows where the subject is",
+      "prompt": "a slow steady pull out: the camera moves backward from a close-up of the subject and widens to show the whole place around them, ending in a wide shot where the subject looks small",
+      "group": "push",
+      "models": [
+        "google/veo-3.1",
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 6,
+      "trending": true,
+      "slug": "pull-out-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-pull-out-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-pull-out.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-pull-out.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "fpv-drone",
+      "name": "FPV drone",
+      "summary": "A fast drone that dives and banks through the scene",
+      "prompt": "an fpv drone shot: the camera flies fast and low through the scene, dives over an edge, banks hard around obstacles and skims past surfaces with a slight fisheye look, never stopping",
+      "group": "aerial",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "minimax/hailuo-3"
+      ],
+      "seconds": 6,
+      "trending": true,
+      "slug": "fpv-drone-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-fpv-drone-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-fpv-drone.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-fpv-drone.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "aerial-pullback",
+      "name": "Aerial pullback",
+      "summary": "The camera flies back and up to a huge wide view",
+      "prompt": "an aerial pullback: starting close on the subject, the camera flies backward and upward in one smooth move, the subject shrinks and the landscape opens out until the shot ends in a high wide view",
+      "group": "aerial",
+      "models": [
+        "bytedance/seedance-2.5",
+        "google/veo-3.1",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 7,
+      "trending": true,
+      "slug": "drone-pullback-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-aerial-pullback-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-aerial-pullback.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-aerial-pullback.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "crane-up",
+      "name": "Crane up",
+      "summary": "The camera rises high and looks down on the scene",
+      "prompt": "a crane up: the camera rises smoothly from eye level to high above the scene and tilts down to keep the subject in frame, ending in a high wide view of the whole place",
+      "group": "crane",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "runway/gen-4.5"
+      ],
+      "seconds": 6,
+      "trending": true,
+      "slug": "crane-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-up-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-up.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-up.mp4",
+        "model": "bytedance/seedance-2.0-mini"
+      }
+    },
+    {
+      "id": "crane-down",
+      "name": "Crane down",
+      "summary": "The camera comes down from high above to the subject",
+      "prompt": "a crane down: the camera starts high above the scene looking down and descends smoothly in an arc to eye level, ending in a medium shot of the subject",
+      "group": "crane",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "runway/gen-4.5"
+      ],
+      "seconds": 6,
+      "trending": true,
+      "slug": "crane-down-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-down-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-down.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-down.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "arc-shot",
+      "name": "Arc shot",
+      "summary": "The camera curves around the subject to face it",
+      "prompt": "an arc shot: the camera moves in a quarter circle around the subject at eye level, starting from the side and ending in front of them, at the same distance the whole way",
+      "group": "orbit",
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "arc-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-arc-shot-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-arc-shot.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-arc-shot.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "tracking-shot",
+      "name": "Tracking shot",
+      "summary": "The camera follows the subject at its speed",
+      "prompt": "a tracking shot: the camera follows the walking subject from behind at the same speed and distance, smooth and steady, while the place moves past around them",
+      "group": "track",
+      "models": [
+        "google/veo-3.1",
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5"
+      ],
+      "seconds": 6,
+      "trending": true,
+      "slug": "tracking-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tracking-shot-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tracking-shot.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tracking-shot.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "snorricam",
+      "name": "Snorricam",
+      "summary": "A camera fixed to the body, the world swings around it",
+      "prompt": "a snorricam shot: the camera is rigged to the subject's body and points at their face, so the face stays locked in the centre of the frame while the background lurches and swings around them as they move",
+      "group": "special",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "minimax/hailuo-3"
+      ],
+      "seconds": 6,
+      "trending": true,
+      "slug": "snorricam-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-snorricam-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-snorricam.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-snorricam.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "hyperlapse",
+      "name": "Hyperlapse",
+      "summary": "A timelapse where the camera travels through the place",
+      "prompt": "a hyperlapse: the camera moves forward steadily through the place while time runs very fast, people and cars streak past, clouds race and the light changes, with small jumps between frames",
+      "group": "special",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "alibaba/wan-3.0"
+      ],
+      "seconds": 8,
+      "trending": true,
+      "slug": "hyperlapse",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hyperlapse-b-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hyperlapse-b.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hyperlapse-b.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "rack-focus",
+      "name": "Rack focus",
+      "summary": "Focus shifts from the foreground to the background",
+      "prompt": "a rack focus: the camera stays still with a shallow depth of field, focus starts sharp on an object in the foreground, then shifts smoothly to the subject in the background, which turns sharp while the foreground blurs",
+      "group": "special",
+      "models": [
+        "google/veo-3.1",
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "rack-focus",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-rack-focus-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-rack-focus.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-rack-focus.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "through-object",
+      "name": "Through object",
+      "summary": "The camera passes through a gap into the next space",
+      "prompt": "the camera moves forward through a small opening such as a keyhole, a window, a gap in the leaves or a crack in a wall, the edges fill the frame for a moment, then the camera comes out on the other side into the scene",
+      "group": "special",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 6,
+      "trending": true,
+      "slug": "through-object-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-through-object-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-through-object.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-through-object.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "eyes-in",
+      "name": "Eyes in",
+      "summary": "A fast push into the eye, down to the iris",
+      "prompt": "the camera pushes fast and straight into the subject's eye, from a close-up of the face to an extreme macro of the iris that fills the frame, the pupil grows dark and the shot ends inside it",
+      "group": "push",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "minimax/hailuo-3"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "zoom-into-eye-transition",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eyes-in-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eyes-in.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eyes-in.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "dutch-angle",
+      "name": "Dutch angle",
+      "summary": "The frame tilts sideways and the world feels wrong",
+      "prompt": "a dutch angle: the camera is rolled about 25 degrees so the horizon tilts, and it slowly rolls a few degrees more during the shot, so the scene feels tense and off balance",
+      "group": "special",
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "dutch-angle",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dutch-angle-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dutch-angle.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dutch-angle.mp4",
+        "model": "bytedance/seedance-2.5"
+      }
+    },
+    {
+      "id": "overhead",
+      "name": "Overhead",
+      "summary": "A top-down view from straight above the subject",
+      "prompt": "an overhead shot: the camera looks straight down from directly above the subject, the frame is flat like a map, and the camera turns slowly through a quarter turn as it holds",
+      "group": "crane",
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "overhead-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-overhead-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-overhead.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-overhead.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "hero-low-angle",
+      "name": "Hero low angle",
+      "summary": "A low camera looks up and the subject towers over it",
+      "prompt": "a hero low angle: the camera sits low near the ground and looks up at the subject, then pushes in slowly and rises a little as the subject stands tall against the sky, ending on a powerful close shot",
+      "group": "special",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "low-angle-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hero-low-angle-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hero-low-angle.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hero-low-angle.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "tilt-up-reveal",
+      "name": "Tilt up reveal",
+      "summary": "The camera tilts up from the feet to show the whole subject",
+      "prompt": "a tilt up reveal: the camera stays in place and tilts slowly upward, starting on the feet of the subject or the base of a building, and reveals it up to the face or the top, ending there",
+      "group": "pan",
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "google/veo-3.1-fast"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "tilt-up-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tilt-up-reveal-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tilt-up-reveal.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tilt-up-reveal.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "robo-arm",
+      "name": "Robo arm",
+      "summary": "Fast precise robotic camera moves that snap and stop",
+      "prompt": "a robotic arm camera move: the camera whips in fast and close to the subject, stops dead, then swings in a tight arc to a new angle and stops again, every move precise and perfectly smooth like a motion control rig",
+      "group": "special",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "minimax/hailuo-3"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "robotic-arm-camera-shot",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-robo-arm-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-robo-arm.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-robo-arm.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "barrel-roll",
+      "name": "Barrel roll",
+      "summary": "The camera spins a full turn around the lens",
+      "prompt": "a barrel roll: the camera moves forward and rolls a full 360 degrees around its lens axis, the horizon turns all the way round once at a steady speed and ends level",
+      "group": "special",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "minimax/hailuo-3"
+      ],
+      "seconds": 5,
+      "trending": true,
+      "slug": "barrel-roll-camera",
+      "preview": {
+        "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-barrel-roll-360.mp4",
+        "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-barrel-roll.jpg",
+        "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-barrel-roll.mp4",
+        "model": "x-ai/grok-imagine-video-1.5-lite"
+      }
+    },
+    {
+      "id": "handheld-drift",
+      "name": "Handheld drift",
+      "summary": "Small natural shake, the frame reacts to what happens",
+      "prompt": "handheld with small natural shake and drift, the operator breathes and shifts weight, and the frame reacts a little late to what happens, as if a person who was there filmed it",
+      "group": "handheld",
+      "models": [
+        "google/veo-3.1",
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 6,
+      "trending": false,
+      "slug": "handheld-camera-effect",
+      "preview": null
+    },
+    {
+      "id": "walk-back",
+      "name": "Walk back",
+      "summary": "The operator walks backward in front of the subject",
+      "prompt": "the operator walks backward in front of the subject, who walks toward the camera, uneven steps bob the frame up and down and the distance between them changes a little",
+      "group": "handheld",
+      "models": [
+        "google/veo-3.1",
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 6,
+      "trending": false,
+      "slug": "walk-and-talk-shot",
+      "preview": null
+    },
+    {
+      "id": "frame-block",
+      "name": "Frame block",
+      "summary": "A passer-by crosses close to the lens and blocks the view",
+      "prompt": "a passer-by crosses close to the lens and briefly blocks the frame, a dark out-of-focus shape fills most of the view for a moment, then the scene is clear again",
+      "group": "special",
+      "models": [
+        "google/veo-3.1",
+        "bytedance/seedance-2.5"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "foreground-wipe-transition",
+      "preview": null
+    },
+    {
+      "id": "exposure-shift",
+      "name": "Exposure shift",
+      "summary": "The exposure overshoots and settles when the light changes",
+      "prompt": "the exposure overshoots and settles when the light changes, like stepping from a dark room outside, the frame goes too bright for a second and then the camera adjusts",
+      "group": "special",
+      "models": [
+        "google/veo-3.1",
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "auto-exposure-effect",
+      "preview": null
+    },
+    {
+      "id": "focus-hunt",
+      "name": "Focus hunt",
+      "summary": "The autofocus searches back and forth before it locks",
+      "prompt": "the autofocus hunts back and forth, the picture blurs and sharpens twice at the wrong distance, then it locks onto the subject and stays sharp",
+      "group": "special",
+      "models": [
+        "google/veo-3.1",
+        "bytedance/seedance-2.5"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "autofocus-hunting-effect",
+      "preview": null
+    },
+    {
+      "id": "peek",
+      "name": "Peek",
+      "summary": "Filmed by a hidden observer, partly behind cover",
+      "prompt": "filmed by a hidden observer partly behind a shelf or a door frame, a dark out-of-focus edge covers one side of the frame and the camera leans out slowly, as if no one should see this",
+      "group": "pov",
+      "models": [
+        "google/veo-3.1",
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 6,
+      "trending": false,
+      "slug": "hidden-camera-shot",
+      "preview": null
+    },
+    {
+      "id": "truck-left",
+      "name": "Truck left",
+      "summary": "The camera slides sideways to the left",
+      "prompt": "the camera trucks smoothly sideways to the left at a steady walking speed, parallel to the subject, foreground objects pass faster than the background",
+      "group": "track",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "truck-left-shot",
+      "preview": null
+    },
+    {
+      "id": "truck-right",
+      "name": "Truck right",
+      "summary": "The camera slides sideways to the right",
+      "prompt": "the camera trucks smoothly sideways to the right at a steady walking speed, parallel to the subject, foreground objects pass faster than the background",
+      "group": "track",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "truck-right-shot",
+      "preview": null
+    },
+    {
+      "id": "double-dolly",
+      "name": "Double dolly",
+      "summary": "Subject and camera glide together",
+      "prompt": "a double dolly: the subject stands still on a moving platform and glides forward with the camera, so they float through the scene while the background moves past",
+      "group": "track",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 6,
+      "trending": false,
+      "slug": "double-dolly-shot",
+      "preview": null
+    },
+    {
+      "id": "super-dolly-in",
+      "name": "Super dolly in",
+      "summary": "A very fast, long push toward the subject",
+      "prompt": "a super dolly in: the camera rushes forward very fast over a long distance, from a wide view to a tight close-up of the subject in about two seconds, then stops hard",
+      "group": "push",
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "super-dolly-in",
+      "preview": null
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "summary": "A short smooth slide past a detail",
+      "prompt": "a short slow slider move a few centimetres sideways past the subject, smooth and steady, with gentle parallax between the subject and the background",
+      "group": "track",
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "slider-shot",
+      "preview": null
+    },
+    {
+      "id": "pedestal-up",
+      "name": "Pedestal up",
+      "summary": "The camera rises straight up",
+      "prompt": "a pedestal up: the camera rises straight up at a steady speed without tilting, the subject slides down in the frame and the space above is revealed",
+      "group": "crane",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "pedestal-up-shot",
+      "preview": null
+    },
+    {
+      "id": "pedestal-down",
+      "name": "Pedestal down",
+      "summary": "The camera lowers straight down",
+      "prompt": "a pedestal down: the camera lowers straight down at a steady speed without tilting, from above the subject to their eye level",
+      "group": "crane",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "pedestal-down-shot",
+      "preview": null
+    },
+    {
+      "id": "pan-left",
+      "name": "Pan left",
+      "summary": "The camera turns to the left",
+      "prompt": "a smooth pan left: the camera turns on its axis to the left at a steady speed, the scene sweeps across the frame and the pan ends on a new subject",
+      "group": "pan",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "pan-left-shot",
+      "preview": null
+    },
+    {
+      "id": "pan-right",
+      "name": "Pan right",
+      "summary": "The camera turns to the right",
+      "prompt": "a smooth pan right: the camera turns on its axis to the right at a steady speed, the scene sweeps across the frame and the pan ends on a new subject",
+      "group": "pan",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "pan-right-shot",
+      "preview": null
+    },
+    {
+      "id": "tilt-down",
+      "name": "Tilt down",
+      "summary": "The camera tilts down to the subject",
+      "prompt": "the camera tilts down smoothly from the sky or the top of a building to the subject below, at a steady speed, and settles on them",
+      "group": "pan",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "tilt-down-shot",
+      "preview": null
+    },
+    {
+      "id": "crane-over-head",
+      "name": "Crane over the head",
+      "summary": "The camera rises up and over the subject",
+      "prompt": "the camera cranes up from behind the subject and passes over their head, tilting down as it goes, and ends looking straight down at the scene ahead of them",
+      "group": "crane",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 6,
+      "trending": false,
+      "slug": "crane-over-head-shot",
+      "preview": null
+    },
+    {
+      "id": "lazy-susan",
+      "name": "Turntable",
+      "summary": "The subject turns on a turntable",
+      "prompt": "the subject turns slowly on a turntable, a full smooth rotation in front of a still camera, the light stays fixed so highlights glide across the surface",
+      "group": "orbit",
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "minimax/hailuo-3"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "turntable-product-video",
+      "preview": null
+    },
+    {
+      "id": "orbit-360",
+      "name": "360 orbit",
+      "summary": "A full circle around the subject",
+      "prompt": "a full 360 degree orbit around the subject at an even speed, the camera keeps the subject in the centre while the whole place turns behind them",
+      "group": "orbit",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 8,
+      "trending": false,
+      "slug": "360-orbit-shot",
+      "preview": null
+    },
+    {
+      "id": "drone-orbit",
+      "name": "Drone orbit",
+      "summary": "A high circle around a landmark",
+      "prompt": "a drone orbit: the camera circles high around the subject at a steady speed, looking down at a slight angle, the landscape turns slowly below",
+      "group": "aerial",
+      "models": [
+        "bytedance/seedance-2.5",
+        "google/veo-3.1",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 8,
+      "trending": false,
+      "slug": "drone-orbit-shot",
+      "preview": null
+    },
+    {
+      "id": "helicopter-shot",
+      "name": "Helicopter shot",
+      "summary": "A fast, high flyover",
+      "prompt": "a helicopter shot: the camera flies fast and high over the landscape toward the subject, banking slightly, with a long view to the horizon",
+      "group": "aerial",
+      "models": [
+        "bytedance/seedance-2.5",
+        "google/veo-3.1",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 6,
+      "trending": false,
+      "slug": "helicopter-shot",
+      "preview": null
+    },
+    {
+      "id": "car-chase",
+      "name": "Car chase",
+      "summary": "A low fast shot beside a speeding car",
+      "prompt": "a low fast tracking shot beside a speeding car, the camera rides close to the road at the same speed, the road blurs and the car stays sharp in the frame",
+      "group": "track",
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "car-chase-shot",
+      "preview": null
+    },
+    {
+      "id": "head-tracking",
+      "name": "Head tracking",
+      "summary": "The camera locks onto the face",
+      "prompt": "the camera is locked onto the subject’s face and moves with every turn and step of the head, so the face stays still in the frame while the world moves around it",
+      "group": "handheld",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "head-tracking-shot",
+      "preview": null
+    },
+    {
+      "id": "object-pov",
+      "name": "Object POV",
+      "summary": "The view from inside an object",
+      "prompt": "the camera sees from inside an object, such as a fridge, an oven or a mailbox, the door opens and the person outside looks in at the lens",
+      "group": "pov",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "object-pov-shot",
+      "preview": null
+    },
+    {
+      "id": "pov-walk",
+      "name": "POV walk",
+      "summary": "First person, as if you walk there",
+      "prompt": "a first-person point of view: the camera is the viewer’s eyes, walking forward with a slight natural bob, hands sometimes enter the bottom of the frame",
+      "group": "pov",
+      "models": [
+        "bytedance/seedance-2.5",
+        "google/veo-3.1",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 6,
+      "trending": false,
+      "slug": "pov-walk-video",
+      "preview": null
+    },
+    {
+      "id": "shaky-cam",
+      "name": "Shaky cam",
+      "summary": "Rough, nervous handheld",
+      "prompt": "a rough shaky handheld camera, the frame jolts and twists with fast nervous movement as if the operator runs or panics",
+      "group": "handheld",
+      "models": [
+        "google/veo-3.1",
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "shaky-cam-effect",
+      "preview": null
+    },
+    {
+      "id": "low-shutter",
+      "name": "Low shutter",
+      "summary": "Motion smears into light trails",
+      "prompt": "a slow shutter look: moving people and lights smear into soft motion trails while the still parts of the frame stay sharp",
+      "group": "special",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "minimax/hailuo-3"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "low-shutter-effect",
+      "preview": null
+    },
+    {
+      "id": "timelapse",
+      "name": "Timelapse",
+      "summary": "Hours pass in seconds",
+      "prompt": "a timelapse from a fixed camera: clouds race across the sky, shadows sweep over the ground and people blur past as hours pass in a few seconds",
+      "group": "special",
+      "models": [
+        "bytedance/seedance-2.5",
+        "google/veo-3.1",
+        "minimax/hailuo-3"
+      ],
+      "seconds": 6,
+      "trending": false,
+      "slug": "timelapse-video",
+      "preview": null
+    },
+    {
+      "id": "slow-zoom-in",
+      "name": "Slow zoom in",
+      "summary": "A slow creeping zoom",
+      "prompt": "a very slow creeping zoom in toward the subject over the whole clip, so slow that the viewer feels it more than they see it",
+      "group": "zoom",
+      "models": [
+        "bytedance/seedance-2.5",
+        "google/veo-3.1",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 8,
+      "trending": false,
+      "slug": "slow-zoom-in",
+      "preview": null
+    },
+    {
+      "id": "yoyo-zoom",
+      "name": "Yoyo zoom",
+      "summary": "Zoom in and back out on the beat",
+      "prompt": "a yoyo zoom: the lens zooms in fast on the subject, then straight back out, then in again, in time with a strong beat",
+      "group": "zoom",
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "x-ai/grok-imagine-video-1.5"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "yoyo-zoom-effect",
+      "preview": null
+    },
+    {
+      "id": "zoom-out-reveal",
+      "name": "Zoom out reveal",
+      "summary": "A close detail opens to the whole scene",
+      "prompt": "the camera starts on a tight close-up of a small detail and zooms out steadily to reveal the whole surprising scene around it",
+      "group": "zoom",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 6,
+      "trending": false,
+      "slug": "zoom-out-reveal",
+      "preview": null
+    },
+    {
+      "id": "glam",
+      "name": "Glam",
+      "summary": "Slow, glossy beauty motion",
+      "prompt": "a glamour beauty shot: slow motion, hair moves in a soft breeze, the camera glides slowly around the face with glossy light and sparkle",
+      "group": "special",
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "glam-shot",
+      "preview": null
+    },
+    {
+      "id": "static-shot",
+      "name": "Static shot",
+      "summary": "The camera does not move",
+      "prompt": "a locked-off static camera on a tripod, the frame does not move at all, only the subject moves",
+      "group": "special",
+      "models": [
+        "bytedance/seedance-2.5",
+        "google/veo-3.1",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "seconds": 5,
+      "trending": false,
+      "slug": "static-shot",
+      "preview": null
+    }
+  ],
+  "recipes": [
+    {
+      "id": "found-footage",
+      "name": "Found footage",
+      "kind": "video",
+      "summary": "Real phone video of something that should not be there",
+      "slots": [
+        {
+          "key": "subject",
+          "label": "What is out of place",
+          "placeholder": "a capybara in a grey business suit"
+        },
+        {
+          "key": "place",
+          "label": "Where",
+          "placeholder": "a corporate all-hands meeting"
+        }
+      ],
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "google/veo-3.1-fast",
+        "alibaba/wan-3.0"
+      ],
+      "look": null,
+      "seconds": 8,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "game-cutscene",
+      "name": "Game cutscene",
+      "kind": "video",
+      "summary": "You as the star of an open-world game cinematic",
+      "slots": [
+        {
+          "key": "hero",
+          "label": "The hero (or attach your character sheet)",
+          "placeholder": "a woman in her 20s with short blue hair and a silver bomber jacket"
+        },
+        {
+          "key": "place",
+          "label": "Where",
+          "placeholder": "a rooftop garage above a harbour city at dusk"
+        },
+        {
+          "key": "call",
+          "label": "The call",
+          "placeholder": "her crew needs a driver tonight"
+        }
+      ],
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "alibaba/wan-3.0"
+      ],
+      "look": "game-cinematic",
+      "seconds": 15,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "movie-trailer",
+      "name": "Movie trailer",
+      "kind": "video",
+      "summary": "Four cuts, a reveal and a title card for any premise",
+      "slots": [
+        {
+          "key": "premise",
+          "label": "The premise",
+          "placeholder": "a retired grandma is the city’s last getaway driver"
+        }
+      ],
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro",
+        "alibaba/wan-3.0"
+      ],
+      "look": "blockbuster",
+      "seconds": 15,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "nature-doc",
+      "name": "Nature documentary",
+      "kind": "video",
+      "summary": "A hushed narrator observes ordinary people like wildlife",
+      "slots": [
+        {
+          "key": "subject",
+          "label": "Who is observed",
+          "placeholder": "office workers at the coffee machine"
+        },
+        {
+          "key": "place",
+          "label": "Their habitat",
+          "placeholder": "an open-plan office on a Monday morning"
+        }
+      ],
+      "models": [
+        "bytedance/seedance-2.5",
+        "google/veo-3.1-fast",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "look": "handheld-doc",
+      "seconds": 8,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "live-news",
+      "name": "Live news report",
+      "kind": "video",
+      "summary": "A reporter keeps calm while chaos happens behind",
+      "slots": [
+        {
+          "key": "chaos",
+          "label": "What happens behind",
+          "placeholder": "a herd of escaped goats takes over the town fountain"
+        }
+      ],
+      "models": [
+        "bytedance/seedance-2.5",
+        "google/veo-3.1-fast",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "look": null,
+      "seconds": 8,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "confessional",
+      "name": "Mockumentary confessional",
+      "kind": "video",
+      "summary": "A deadpan interview, then a cut that proves the opposite",
+      "slots": [
+        {
+          "key": "subject",
+          "label": "Who talks",
+          "placeholder": "an office manager in a short-sleeved shirt"
+        },
+        {
+          "key": "claim",
+          "label": "What they claim",
+          "placeholder": "the new coffee machine changed nothing"
+        }
+      ],
+      "models": [
+        "bytedance/seedance-2.5",
+        "google/veo-3.1-fast",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "look": "handheld-doc",
+      "seconds": 8,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "creator-testimonial",
+      "name": "Creator testimonial",
+      "kind": "video",
+      "summary": "A selfie review with a line to camera",
+      "slots": [
+        {
+          "key": "product",
+          "label": "Product",
+          "placeholder": "a matte black insulated bottle"
+        },
+        {
+          "key": "subject",
+          "label": "Creator",
+          "placeholder": "a woman in her 20s with curly hair and a grey hoodie"
+        }
+      ],
+      "models": [
+        "google/veo-3.1-fast",
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "look": "phone-selfie",
+      "seconds": 8,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "street-interview",
+      "name": "Street interview",
+      "kind": "video",
+      "summary": "A stranger on the street pulls out your product",
+      "slots": [
+        {
+          "key": "product",
+          "label": "Product",
+          "placeholder": "a matte black insulated bottle"
+        },
+        {
+          "key": "place",
+          "label": "Street",
+          "placeholder": "a busy shopping street at lunchtime"
+        }
+      ],
+      "models": [
+        "bytedance/seedance-2.5",
+        "google/veo-3.1-fast",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "look": "handheld-doc",
+      "seconds": 8,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "exploded-view",
+      "name": "Exploded view",
+      "kind": "video",
+      "summary": "Your product comes apart in mid-air and snaps back",
+      "slots": [
+        {
+          "key": "product",
+          "label": "Product",
+          "placeholder": "a matte black insulated bottle"
+        }
+      ],
+      "models": [
+        "black-forest-labs/flux-3-video",
+        "bytedance/seedance-2.0",
+        "kwaivgi/kling-v3.0-pro"
+      ],
+      "look": "studio-editorial",
+      "seconds": 6,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "luxury-pour",
+      "name": "Luxury pour",
+      "kind": "video",
+      "summary": "A slow wave of liquid curls around the bottle",
+      "slots": [
+        {
+          "key": "product",
+          "label": "Product",
+          "placeholder": "a faceted glass perfume bottle"
+        }
+      ],
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "black-forest-labs/flux-3-video",
+        "bytedance/seedance-2.0"
+      ],
+      "look": "studio-editorial",
+      "seconds": 5,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "ice-cold-macro",
+      "name": "Ice-cold macro",
+      "kind": "video",
+      "summary": "The product bursts up through crushed ice",
+      "slots": [
+        {
+          "key": "product",
+          "label": "Product",
+          "placeholder": "a cold aluminium energy drink can"
+        }
+      ],
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "black-forest-labs/flux-3-video",
+        "runway/gen-4.5"
+      ],
+      "look": "neon-noir",
+      "seconds": 5,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": false
+    },
+    {
+      "id": "unboxing",
+      "name": "Unboxing demo",
+      "kind": "video",
+      "summary": "Hands open the box and show the detail that matters",
+      "slots": [
+        {
+          "key": "product",
+          "label": "Product",
+          "placeholder": "a matte black insulated bottle"
+        }
+      ],
+      "models": [
+        "bytedance/seedance-2.0",
+        "kwaivgi/kling-v3.0-pro",
+        "alibaba/wan-3.0"
+      ],
+      "look": "handheld-doc",
+      "seconds": 8,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "before-after",
+      "name": "Before and after",
+      "kind": "video",
+      "summary": "The same shot, before your product and after it",
+      "slots": [
+        {
+          "key": "product",
+          "label": "Product",
+          "placeholder": "a matte black insulated bottle"
+        },
+        {
+          "key": "subject",
+          "label": "Before",
+          "placeholder": "a cluttered kitchen counter"
+        }
+      ],
+      "models": [
+        "kwaivgi/kling-v3.0-pro",
+        "bytedance/seedance-2.5",
+        "google/veo-3.1-fast"
+      ],
+      "look": null,
+      "seconds": 8,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "talking-presenter",
+      "name": "Talking presenter",
+      "kind": "avatar",
+      "summary": "A portrait that speaks your script",
+      "slots": [
+        {
+          "key": "product",
+          "label": "Product",
+          "placeholder": "a matte black insulated bottle"
+        },
+        {
+          "key": "subject",
+          "label": "Presenter name",
+          "placeholder": "Mara"
+        }
+      ],
+      "models": [
+        "heygen/avatar-iv"
+      ],
+      "look": null,
+      "seconds": null,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "anime-short",
+      "name": "Anime short",
+      "kind": "video",
+      "summary": "A hand-drawn anime moment with a painted sky",
+      "slots": [
+        {
+          "key": "subject",
+          "label": "Hero",
+          "placeholder": "a girl on a red bicycle"
+        },
+        {
+          "key": "place",
+          "label": "Where",
+          "placeholder": "a seaside track at sunset"
+        }
+      ],
+      "models": [
+        "minimax/hailuo-3",
+        "minimax/hailuo-3-max",
+        "bytedance/seedance-2.0"
+      ],
+      "look": "anime-cel",
+      "seconds": 6,
+      "aspectRatio": "9:16",
+      "resolution": "",
+      "audio": null
+    },
+    {
+      "id": "kinetic-type",
+      "name": "Kinetic type",
+      "kind": "video",
+      "summary": "Bold words animate on screen and land on your name",
+      "slots": [
+        {
+          "key": "subject",
+          "label": "The line",
+          "placeholder": "Cold for 24 hours"
+        },
+        {
+          "key": "product",
+          "label": "Name it lands on",
+          "placeholder": "Polar Bottle"
+        }
+      ],
+      "models": [
+        "minimax/hailuo-3-max",
+        "minimax/hailuo-3",
+        "bytedance/seedance-2.0"
+      ],
+      "look": null,
+      "seconds": 6,
+      "aspectRatio": "9:16",
+      "resolution": "",
+      "audio": false
+    },
+    {
+      "id": "security-cam",
+      "name": "Security cam surprise",
+      "kind": "video",
+      "summary": "A fixed camera catches something nobody explains",
+      "slots": [
+        {
+          "key": "subject",
+          "label": "What it catches",
+          "placeholder": "a goose in a tiny vest checking IDs"
+        },
+        {
+          "key": "place",
+          "label": "Where",
+          "placeholder": "the back door of a nightclub"
+        }
+      ],
+      "models": [
+        "bytedance/seedance-2.5",
+        "kwaivgi/kling-v3.0-std",
+        "alibaba/wan-3.0"
+      ],
+      "look": "security-cam",
+      "seconds": 8,
+      "aspectRatio": "9:16",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "studio-commercial",
+      "name": "Studio commercial",
+      "kind": "video",
+      "summary": "A clean, lit hero shot for a product launch",
+      "slots": [
+        {
+          "key": "product",
+          "label": "Product",
+          "placeholder": "a matte black insulated bottle"
+        }
+      ],
+      "models": [
+        "google/veo-3.1",
+        "black-forest-labs/flux-3-video",
+        "bytedance/seedance-2.0"
+      ],
+      "look": "studio-editorial",
+      "seconds": 8,
+      "aspectRatio": "16:9",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "magazine-cover",
+      "name": "Magazine cover",
+      "kind": "image",
+      "summary": "An editorial portrait with a masthead",
+      "slots": [
+        {
+          "key": "subject",
+          "label": "Cover star",
+          "placeholder": "a chef in a white jacket with flour on her hands"
+        },
+        {
+          "key": "title",
+          "label": "Masthead",
+          "placeholder": "KITCHEN"
+        }
+      ],
+      "models": [
+        "openai/gpt-image-2.5-flare",
+        "google/gemini-3-pro-image",
+        "qwen/qwen-image-3-pro"
+      ],
+      "look": "studio-editorial",
+      "seconds": null,
+      "aspectRatio": "3:4",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "character-sheet",
+      "name": "Character sheet",
+      "kind": "image",
+      "summary": "Front, back and face of one person, for Cast & Sets",
+      "slots": [
+        {
+          "key": "subject",
+          "label": "Character",
+          "placeholder": "Mara, 30s, short bleached hair, oversized green work jacket"
+        }
+      ],
+      "models": [
+        "bytedance-seed/seedream-5-0-pro",
+        "google/gemini-3-pro-image",
+        "openai/gpt-image-2.5-flare"
+      ],
+      "look": null,
+      "seconds": null,
+      "aspectRatio": "16:9",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "set-sheet",
+      "name": "Set sheet",
+      "kind": "image",
+      "summary": "An empty location in one wide view, for Cast & Sets",
+      "slots": [
+        {
+          "key": "place",
+          "label": "Location",
+          "placeholder": "a 24-hour laundromat at 3am, green tile, one flickering tube"
+        }
+      ],
+      "models": [
+        "bytedance-seed/seedream-5-0-pro",
+        "black-forest-labs/flux.2-pro",
+        "google/gemini-3-pro-image"
+      ],
+      "look": null,
+      "seconds": null,
+      "aspectRatio": "16:9",
+      "resolution": null,
+      "audio": null
+    },
+    {
+      "id": "prop-sheet",
+      "name": "Prop sheet",
+      "kind": "image",
+      "summary": "A product from the front and from above, for Cast & Sets",
+      "slots": [
+        {
+          "key": "product",
+          "label": "Product",
+          "placeholder": "a matte black thermos with a cork lid and an orange logo"
+        }
+      ],
+      "models": [
+        "openai/gpt-image-2.5-sunburst",
+        "google/gemini-3-pro-image",
+        "bytedance-seed/seedream-5-0-pro"
+      ],
+      "look": null,
+      "seconds": null,
+      "aspectRatio": "16:9",
+      "resolution": null,
+      "audio": null
+    }
+  ]
+}

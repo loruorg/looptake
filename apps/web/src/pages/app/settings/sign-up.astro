@@ -1,0 +1,23 @@
+---
+/** Settings: who can make an account on this instance. Instance admins only. */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import SignUpSettings from '../../../components/app/SignUpSettings.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="Who can sign up"
+  description="Choose who can make an account on this server: the first account only, anyone, or people with an email at listed domains."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Sign-up</h1>
+      <p>Who can make an account on this server. Invites always work.</p>
+    </div>
+  </div>
+
+  <SettingsNav current="sign-up" />
+
+  <SignUpSettings client:load />
+</App>

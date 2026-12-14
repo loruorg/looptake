@@ -1,0 +1,17 @@
+---
+/** Every comparison. */
+import HubPage from '../../components/site/HubPage.astro';
+import { COMPARE_PAGES } from '../../data/competitors';
+
+const items = COMPARE_PAGES.map((c) => ({ href: `/compare/${c.compare.slug}`, title: `Looptake vs ${c.name}`, blurb: c.bestFor }));
+---
+
+<HubPage
+  metaTitle="Looptake vs Other AI Video Studios | Looptake"
+  metaDescription="Looptake compared with Higgsfield, Krea, Runway, OpenArt, Magnific, Kling, LTX Studio, Pika, Hedra and invideo: prices, unlimited rules and strengths."
+  path="/compare"
+  title="Looptake against the rest."
+  lede="Their strengths first, their prices as they publish them, with the date we read them, and a clear pick for each."
+  items={items}
+  more={[{ href: '/higgsfield-alternative', title: 'Higgsfield alternative', blurb: 'The full case, with sources.' }]}
+/>

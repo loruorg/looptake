@@ -1,0 +1,76 @@
+---
+/**
+ * Settings: the AI providers models run on. `client:load`: the first thing on the screen for a
+ * fresh instance is the form that adds one.
+ */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import Providers from '../../../components/app/Providers.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="AI providers and model routes"
+  description="Add provider keys, test them, set the order each model runs on its providers, choose default models and add your own models."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Providers</h1>
+      <p>
+        Every model runs on a provider you connect: a hosted API with your key, or a server you
+        run. Your team can bring its own keys; its jobs then run on them first.
+      </p>
+    </div>
+  </div>
+
+  <SettingsNav current="providers" />
+
+  <Providers client:load />
+</App>
+
+<style is:global>
+  /* Global, because React creates this markup at runtime. Shared chrome is in `app-screen.css`. */
+  .lt-providers-screen {
+    display: grid;
+    gap: var(--lt-space-8);
+  }
+
+  .lt-providers-screen .lt-tabs {
+    display: flex;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-provider-starters {
+    display: grid;
+    gap: var(--lt-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  .lt-provider-starters li {
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-provider-add {
+    display: grid;
+    gap: var(--lt-space-4);
+    max-width: 36rem;
+    margin-top: var(--lt-space-6);
+  }
+
+  .lt-provider-add h3 {
+    margin: 0;
+  }
+
+  .lt-provider-routes li[draggable='true'] {
+    cursor: grab;
+  }
+
+  .lt-inline-form {
+    display: flex;
+    gap: var(--lt-space-2);
+  }
+</style>

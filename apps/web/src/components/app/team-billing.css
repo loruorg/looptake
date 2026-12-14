@@ -1,0 +1,34 @@
+.lt-team-billing { min-width: 0; }
+.lt-team-billing > p { max-width: 70ch; }
+.lt-caps { padding-block: 0; }
+.lt-cap-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 1fr); gap: var(--lt-space-6); padding-block: var(--lt-space-5); }
+.lt-cap-row + .lt-cap-row { border-top: 1px solid var(--lt-line); }
+.lt-cap-row h3 { margin: 0 0 var(--lt-space-2); font-size: var(--lt-step-ui); overflow-wrap: anywhere; }
+.lt-cap-row p { margin-block: var(--lt-space-2); }
+.lt-cap-progress { display: block; width: 100%; max-width: 20rem; height: 0.5rem; accent-color: var(--lt-ink); }
+.lt-cap-form { display: flex; flex-wrap: wrap; align-items: start; gap: var(--lt-space-3); }
+.lt-cap-form .lt-field { flex: 1 1 12rem; min-width: 0; }
+.lt-cap-form > .lt-btn { margin-top: 1.65rem; }
+.lt-cap-form > p { flex-basis: 100%; }
+.lt-cap-form .lt-field-hint { line-height: 1.5; }
+.lt-billing-details { display: grid; gap: var(--lt-space-4); max-width: 42rem; }
+.lt-billing-details textarea { height: auto; padding-block: var(--lt-space-2); resize: vertical; }
+.lt-billing-details .lt-btn { justify-self: start; }
+.lt-statement-actions { margin-block: var(--lt-space-4); }
+.lt-statement-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--lt-space-6); }
+.lt-statement-summary address { font-style: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lt-statement-summary address p { margin: var(--lt-space-2) 0; }
+.lt-team-billing .lt-table th:first-child { overflow-wrap: anywhere; }
+.lt-team-billing section > h3 { font-size: var(--lt-step-ui); margin-top: var(--lt-space-6); }
+.lt-team-billing .lt-section-head { flex-wrap: wrap; }
+@media (max-width: 40rem) {
+  .lt-cap-row { grid-template-columns: minmax(0, 1fr); gap: var(--lt-space-3); }
+  .lt-cap-form > .lt-btn { margin-top: 0; align-self: center; }
+}
+
+.lt-cap-progress { appearance: none; border: 0; border-radius: var(--lt-radius-pill); overflow: hidden; }
+.lt-cap-progress::-webkit-progress-bar { background: var(--lt-line); }
+.lt-cap-progress::-webkit-progress-value { background: var(--lt-ink); }
+.lt-cap-progress::-moz-progress-bar { background: var(--lt-ink); }
+.lt-statement-summary .lt-kv > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--lt-space-4); padding-block: var(--lt-space-2); }
+.lt-statement-summary .lt-kv dd { margin: 0; text-align: right; }

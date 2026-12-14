@@ -1,0 +1,292 @@
+---
+/** Docs shell: sidebar from src/data/docs.ts, on-page contents from the `toc` prop, and a pager. */
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { DOCS, DOC_GROUPS, REFERENCE, docBySlug, docHref, docNeighbours } from '../data/docs';
+import { webPageSchema } from '../lib/schema';
+
+export interface TocEntry {
+  /** Must match the id of an h2 on the page. */
+  readonly id: string;
+  readonly label: string;
+}
+
+interface Props {
+  readonly slug: string;
+  readonly toc: readonly TocEntry[];
+  /** Extra JSON-LD nodes. */
+  readonly schema?: object[];
+}
+
+const { slug, toc, schema = [] } = Astro.props;
+
+const doc = docBySlug(slug);
+const here = docHref(slug);
+const { prev, next } = docNeighbours(slug);
+---
+
+<Base
+  title={doc.metaTitle}
+  description={doc.metaDescription}
+  ogImage="/og/developers.png"
+  crumbs={[{ name: 'Developers', href: '/developers' }]}
+  schema={[webPageSchema(doc.metaTitle, doc.metaDescription, here), ...schema]}
+>
+  <PageHero title={doc.title} lede={doc.lede} />
+
+  <div class="lt-rail lt-docs">
+    <nav class="lt-docs-side" aria-label="Documentation">
+      {
+        DOC_GROUPS.map((group) => (
+          <div class="lt-docs-group">
+            <h2 class="lt-column-label" id={`docs-band-${group.id}`}>
+              {group.label}
+            </h2>
+            <ul aria-labelledby={`docs-band-${group.id}`}>
+              {DOCS.filter((d) => d.group === group.id).map((d) => (
+                <li>
+                  <a
+                    href={docHref(d.slug)}
+                    aria-current={d.slug === slug ? 'page' : undefined}
+                    class:list={['lt-docs-link', d.slug === slug && 'lt-docs-link-here']}
+                  >
+                    {d.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <div class="lt-docs-group">
+        <h2 class="lt-column-label" id="docs-band-reference">Reference</h2>
+        <ul aria-labelledby="docs-band-reference">
+          <li><a class="lt-docs-link" href={REFERENCE.href}>{REFERENCE.label}</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="lt-docs-main">
+      {
+        toc.length > 0 && (
+          <nav class="lt-docs-toc" aria-label="On this page" data-reveal>
+            <ol>
+              {toc.map((entry) => (
+                <li>
+                  <a href={`#${entry.id}`}>{entry.label}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <article class="lt-prose lt-docs-body">
+        <slot />
+      </article>
+
+      <nav class="lt-docs-pager" aria-label="Documentation pages" data-stagger>
+        <a class="lt-docs-pager-link lt-lift" href={prev.href} rel="prev">
+          <span class="lt-label lt-faint">Previous</span>
+          <span class="lt-docs-pager-title">{prev.label}</span>
+        </a>
+        <a class="lt-docs-pager-link lt-docs-pager-next lt-lift" href={next.href} rel="next">
+          <span class="lt-label lt-faint">Next</span>
+          <span class="lt-docs-pager-title">{next.label}</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .lt-docs {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--lt-space-12);
+    align-items: start;
+    padding-bottom: var(--lt-space-32);
+  }
+
+  .lt-docs-side {
+    position: sticky;
+    top: var(--lt-space-16);
+    max-height: calc(100svh - var(--lt-space-24));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    gap: var(--lt-space-8);
+    padding-right: var(--lt-space-2);
+  }
+
+  .lt-docs-side ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-docs-group :global(.lt-column-label) {
+    margin-bottom: var(--lt-space-2);
+  }
+
+  .lt-docs-link {
+    display: block;
+    padding: var(--lt-space-1) var(--lt-space-3);
+    margin-left: calc(var(--lt-space-3) * -1);
+    border-radius: var(--lt-radius-sm);
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+    color: var(--lt-ink-dim);
+    text-decoration: none;
+  }
+
+  .lt-docs-link {
+    transition:
+      background-color var(--lt-dur-fast) var(--lt-ease-move),
+      color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-docs-link:hover {
+    color: var(--lt-ink);
+    background: var(--lt-muted);
+  }
+
+  .lt-docs-link-here,
+  .lt-docs-link-here:hover {
+    color: var(--lt-ink);
+    font-weight: 600;
+    background: var(--lt-pastel-lavender);
+  }
+
+  .lt-docs-main {
+    min-width: 0;
+  }
+
+  .lt-docs-toc {
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
+    padding: var(--lt-space-4) var(--lt-space-6);
+    margin-bottom: var(--lt-space-12);
+    max-width: var(--lt-measure);
+  }
+
+  .lt-docs-toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2) var(--lt-space-6);
+    counter-reset: toc;
+  }
+
+  .lt-docs-toc li {
+    counter-increment: toc;
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-docs-toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: var(--lt-font-mono);
+    color: var(--lt-mark);
+    margin-right: var(--lt-space-2);
+  }
+
+  .lt-docs-toc a {
+    color: var(--lt-ink-dim);
+    text-decoration: none;
+  }
+
+  .lt-docs-toc a:hover {
+    color: var(--lt-ink);
+  }
+
+  /* Text keeps a reading measure; code and tables may run wider. */
+  .lt-docs-body {
+    max-width: 46rem;
+  }
+
+  .lt-docs-body :global(p),
+  .lt-docs-body :global(ul),
+  .lt-docs-body :global(ol) {
+    max-width: var(--lt-measure);
+  }
+
+  .lt-docs-body :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .lt-docs-pager {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: var(--lt-space-4);
+    margin-top: var(--lt-space-24);
+    padding-top: var(--lt-space-8);
+    border-top: 1px solid var(--lt-line);
+    max-width: 46rem;
+  }
+
+  .lt-docs-pager-link {
+    display: grid;
+    gap: var(--lt-space-1);
+    padding: var(--lt-space-4) var(--lt-space-6);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-xs);
+    text-decoration: none;
+  }
+
+  .lt-docs-pager-link:hover {
+    color: inherit;
+  }
+
+  .lt-docs-pager-next {
+    text-align: right;
+  }
+
+  .lt-docs-pager-title {
+    font-weight: 600;
+    color: var(--lt-ink);
+    line-height: var(--lt-leading-title);
+  }
+
+
+
+  /* Narrow screens: the sidebar becomes a wrapped strip above the article, same DOM order. */
+  @media (max-width: 64rem) {
+    .lt-docs {
+      grid-template-columns: 1fr;
+      gap: var(--lt-space-8);
+    }
+
+    .lt-docs-side {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      gap: var(--lt-space-6);
+      padding-bottom: var(--lt-space-6);
+      border-bottom: 1px solid var(--lt-line);
+    }
+
+    .lt-docs-side ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--lt-space-2);
+    }
+
+    .lt-docs-link {
+      margin-left: 0;
+      border: 1px solid var(--lt-line);
+      border-radius: 999px;
+      padding: var(--lt-space-1) var(--lt-space-3);
+    }
+
+    .lt-docs-link-here {
+      border-color: var(--lt-pastel-lavender-strong);
+    }
+  }
+</style>

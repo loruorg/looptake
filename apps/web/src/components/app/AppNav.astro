@@ -1,0 +1,501 @@
+---
+/**
+ * The app's frame: a top bar of tools and a sidebar of the other sections.
+ *
+ * The bar holds Home, Create (the Lab), Productions, three menus (Image, Video, Audio) that open
+ * on hover or focus with their tools, their featured models and a loop, then single tools that
+ * leave the bar as it narrows, then search, the usage pill and the account menu. The sidebar holds
+ * the workspace and the Productions, Shorts, Publish and Library sections. Under 64rem the bar
+ * gets a second row of tool chips and the sidebar is a drawer.
+ *
+ * Rendered by the layout on every signed-in screen. Sign-out is a POST button, never a link
+ * (prefetchers follow links). The current item has `aria-current="page"` plus weight and a fill,
+ * not colour alone. Lab tools share `/app/lab`, so the script below marks the one `?mode=` names.
+ */
+import WorkspaceBar from './WorkspaceBar.tsx';
+import Wordmark from '../Wordmark.astro';
+import Icon from './Icon.astro';
+import { ACCOUNT_LINKS, BAR_GROUPS, BAR_TOOLS, NAV_GROUPS, TOOLS, TOOLS_BY_ID, type NavItem, type Tool } from '../../data/appTools';
+import { TOOL_MEDIA } from '../../data/toolMedia';
+import { CATALOG } from '../../data/catalog.gen';
+import { SESSION_API } from '../../lib/api';
+import { SUPPORT_CONTACT_EMAIL } from '../../lib/site';
+import { fromLabel, modeOfKind } from './media';
+
+/** Every path an item owns: its own, plus one per screen it covers. */
+function pathsOf(item: NavItem): readonly string[] {
+  return [item.href.split('?')[0], ...(item.covers ?? []).map((id) => `/app/${id}`)];
+}
+
+/** The current path, without the `.html` that `build.format: 'file'` gives. */
+const path = Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '') || '/app';
+
+/** The sidebar: every group but Create, whose tools are in the bar. */
+const SIDE_GROUPS = NAV_GROUPS.filter((group) => group.id !== 'create');
+
+/** The sidebar item this path belongs to: the longest owned prefix wins. */
+let current: string | null = null;
+let best = -1;
+for (const item of SIDE_GROUPS.flatMap((group) => group.items)) {
+  for (const owned of pathsOf(item)) {
+    const hit = path === owned || path.startsWith(`${owned}/`);
+    if (hit && owned.length > best) {
+      current = item.id;
+      best = owned.length;
+    }
+  }
+}
+
+const tool = (id: Tool['id']) => TOOLS_BY_ID.get(id) as Tool;
+const LAB = tool('lab');
+
+/** The featured models a menu lists, at most six, cheapest first. */
+function featured(kinds: readonly string[]) {
+  return CATALOG.models
+    .filter((model) => model.featured && kinds.includes(model.kind))
+    .slice(0, 6)
+    .map((model) => ({
+      id: model.id,
+      name: model.name,
+      lab: model.lab,
+      price: fromLabel(model),
+      href: `/app/lab?mode=${modeOfKind(model.kind)}&model=${encodeURIComponent(model.id)}`,
+    }));
+}
+
+const MENUS = BAR_GROUPS.map((group) => ({
+  ...group,
+  items: group.tools.map(tool),
+  models: featured(group.kinds),
+  loop: TOOL_MEDIA[group.media],
+}));
+
+const SINGLES = BAR_TOOLS.map((entry) => ({ ...tool(entry.id), hideBelow: entry.hideBelow }));
+
+/** Phones get every tool as a chip, Home first. */
+const STRIP = [{ id: 'explore', label: 'Home', href: '/app', icon: 'explore' as const, pastel: undefined, mode: undefined }, ...TOOLS.filter((entry) => entry.id !== 'lab'), LAB];
+---
+
+<header class="lt-bar">
+  <div class="lt-bar-row">
+    <button type="button" class="lt-icon-btn lt-bar-drawer" data-lt-drawer-open aria-controls="lt-side" aria-expanded="false">
+      <Icon name="menu" size={18} />
+      <span class="lt-sr-only">Open the menu</span>
+    </button>
+    <a class="lt-bar-brand" href="/app" aria-label="Looptake, Home"><Wordmark /></a>
+
+    <nav class="lt-bar-nav" aria-label="Tools">
+      <ul class="lt-bar-list">
+        <li>
+          <a class="lt-bar-link" href="/app" data-tools="explore" aria-current={path === '/app' ? 'page' : undefined}>Home</a>
+        </li>
+        <li>
+          <a class="lt-bar-link" href={LAB.href} data-tools="lab" data-pastel={LAB.pastel}>
+            <span class="lt-bar-dot" aria-hidden="true"></span>
+            {LAB.label}
+          </a>
+        </li>
+        <li>
+          <a
+            class="lt-bar-link"
+            href="/app/productions"
+            aria-current={path.startsWith('/app/production') ? 'page' : undefined}
+          >
+            Productions
+          </a>
+        </li>
+        <li>
+          <a class="lt-bar-link" href="/app/apps" data-tools="apps" aria-current={path === '/app/apps' ? 'page' : undefined}>Apps</a>
+        </li>
+        {
+          MENUS.map((menu) => (
+            <li class="lt-bar-menu" data-menu={menu.id}>
+              <a class="lt-bar-link" href={menu.href} data-tools={menu.tools.join(' ')} data-pastel={menu.pastel} aria-haspopup="true">
+                <span class="lt-bar-dot" aria-hidden="true" />
+                {menu.label}
+                <Icon name="chevron" size={11} class="lt-bar-caret" />
+              </a>
+              <div class="lt-bar-pop">
+                <div class="lt-bar-pop-col">
+                  <p class="lt-bar-pop-head">Tools</p>
+                  {menu.items.map((item) => (
+                    <a class="lt-bar-pop-item" href={item.href} data-pastel={item.pastel}>
+                      <span class="lt-bar-pop-glyph" aria-hidden="true">
+                        <Icon name={item.icon} size={16} />
+                      </span>
+                      <span class="lt-bar-pop-text">
+                        <span class="lt-bar-pop-name">{item.label}</span>
+                        <span class="lt-bar-pop-line">{item.line}</span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+                <div class="lt-bar-pop-col">
+                  <p class="lt-bar-pop-head">Models</p>
+                  {menu.models.map((model) => (
+                    <a class="lt-bar-pop-item" href={model.href}>
+                      <span class="lt-bar-pop-glyph lt-bar-pop-lab" aria-hidden="true">
+                        {model.lab.charAt(0)}
+                      </span>
+                      <span class="lt-bar-pop-text">
+                        <span class="lt-bar-pop-name">{model.name}</span>
+                        <span class="lt-bar-pop-line">
+                          {model.lab} · {model.price}
+                        </span>
+                      </span>
+                    </a>
+                  ))}
+                  <button type="button" class="lt-bar-pop-all" data-lt-palette>
+                    <Icon name="search" size={14} />
+                    Every model
+                    <kbd class="lt-kbd" data-lt-modkey>Ctrl K</kbd>
+                  </button>
+                </div>
+                <figure class="lt-bar-pop-media" data-pastel={menu.pastel}>
+                  <video src={menu.loop.preview} poster={menu.loop.poster} muted loop playsinline preload="none" aria-hidden="true" />
+                  <figcaption>
+                    <span class="lt-bar-pop-name">{tool(menu.media).label}</span>
+                    <span class="lt-bar-pop-line">{tool(menu.media).line}</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </li>
+          ))
+        }
+        <li class="lt-bar-rule" aria-hidden="true"></li>
+        {
+          SINGLES.map((item) => (
+            <li data-hide-below={item.hideBelow}>
+              <a class="lt-bar-link" href={item.href} data-tools={item.id} data-pastel={item.pastel}>
+                <span class="lt-bar-dot" aria-hidden="true" />
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <span class="lt-bar-end">
+      <button type="button" class="lt-bar-search" data-lt-palette>
+        <Icon name="search" size={15} />
+        <span class="lt-bar-search-text">Search</span>
+        <kbd class="lt-kbd" data-lt-modkey>Ctrl K</kbd>
+        <span class="lt-sr-only">tools, models and runs</span>
+      </button>
+      <span id="lt-bar-usage" class="lt-usage-slot"></span>
+      <details class="lt-nav-menu lt-me">
+        <summary>
+          <span class="lt-avatar" data-lt-initials aria-hidden="true"></span>
+          <span class="lt-sr-only">Account</span>
+        </summary>
+        <div class="lt-nav-pop lt-me-pop">
+          <p class="lt-me-who">
+            <span class="lt-me-name" data-lt-name>Account</span>
+            <span class="lt-me-mail" data-lt-email></span>
+          </p>
+          <hr />
+          {
+            ACCOUNT_LINKS.map((link) => (
+              <a href={link.href} aria-current={path === link.href || path.startsWith(`${link.href}/`) ? 'page' : undefined}>
+                <Icon name={link.icon} size={15} />
+                {link.label}
+              </a>
+            ))
+          }
+          <a href="/app/admin" data-lt-admin hidden aria-current={path === '/app/admin' ? 'page' : undefined}>
+            <Icon name="shield" size={15} />
+            Admin
+          </a>
+          <hr />
+          <a href="/">
+            <Icon name="home" size={15} />
+            Looptake home page
+          </a>
+          <a href={`mailto:${SUPPORT_CONTACT_EMAIL}`}>
+            <Icon name="mail" size={15} />
+            Email support
+          </a>
+          <form method="post" action={`${SESSION_API}/sign-out`}>
+            <button type="submit">
+              <Icon name="logout" size={15} />
+              Sign out
+            </button>
+          </form>
+          <p class="lt-me-legal">
+            <a href="/terms">Terms</a>
+            <a href="/privacy">Privacy</a>
+          </p>
+        </div>
+      </details>
+    </span>
+  </div>
+
+  <nav class="lt-bar-strip" aria-label="Tools">
+    {
+      STRIP.map((item) => (
+        <a
+          class="lt-bar-chip"
+          href={item.href}
+          data-tools={item.id}
+          data-pastel={item.pastel}
+          aria-current={item.id === 'explore' && path === '/app' ? 'page' : undefined}
+        >
+          <span class="lt-bar-chip-glyph" aria-hidden="true">
+            <Icon name={item.icon} size={13} />
+          </span>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<div class="lt-side-scrim" data-lt-drawer-close hidden></div>
+
+<aside class="lt-side" id="lt-side" aria-label="Sections">
+  <div class="lt-side-head">
+    <a class="lt-side-brand" href="/app" aria-label="Looptake, Home"><Wordmark /></a>
+    <button type="button" class="lt-icon-btn lt-side-close" data-lt-drawer-close>
+      <Icon name="x" size={18} />
+      <span class="lt-sr-only">Close the menu</span>
+    </button>
+  </div>
+
+  <div class="lt-side-ws">
+    <WorkspaceBar client:idle />
+  </div>
+
+  <nav class="lt-side-nav" aria-label="Sections">
+    {
+      SIDE_GROUPS.map((group) => (
+        <details class="lt-side-group" open data-group={group.id}>
+          <summary class="lt-side-label">
+            {group.label}
+            <Icon name="chevron" size={12} class="lt-side-label-mark" />
+          </summary>
+          <ul>
+            {group.items.map((item) => (
+              <li>
+                <a
+                  class="lt-side-link"
+                  href={item.href}
+                  data-id={item.id}
+                  data-pastel={item.pastel}
+                  aria-current={item.id === current ? 'page' : undefined}
+                >
+                  <span class="lt-side-glyph">
+                    <Icon name={item.icon} size={15} />
+                  </span>
+                  <span class="lt-side-text">{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))
+    }
+  </nav>
+
+  <div class="lt-side-foot">
+    <a class="lt-side-link" href="/">
+      <span class="lt-side-glyph">
+        <Icon name="home" size={15} />
+      </span>
+      <span class="lt-side-text">Home page</span>
+    </a>
+    <a class="lt-side-link" href="/app/settings" aria-current={path.startsWith('/app/settings') ? 'page' : undefined}>
+      <span class="lt-side-glyph">
+        <Icon name="settings" size={15} />
+      </span>
+      <span class="lt-side-text">Settings</span>
+    </a>
+  </div>
+</aside>
+
+<script>
+  /*
+    What the markup cannot do on its own. A `<script>` rather than inline handlers, because the CSP
+    blocks inline handlers and Astro bundles this into a hashed external file.
+  */
+  import { WORKSPACE_PARAM, currentWorkspaceId } from '../../lib/workspace';
+  import { SESSION_API, apiRequest, field, needsAccount } from '../../lib/api';
+  import { toolForMode } from '../../data/appTools';
+
+  const side = document.getElementById('lt-side');
+  const scrim = document.querySelector<HTMLElement>('.lt-side-scrim');
+  const opener = document.querySelector<HTMLButtonElement>('[data-lt-drawer-open]');
+
+  // 1. Carry the workspace across a navigation: the links are static, the selection is in the URL.
+  const workspace = currentWorkspaceId();
+  if (workspace !== null) {
+    const links = '.lt-side-link, .lt-bar a[href^="/app"]';
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(links)) {
+      const url = new URL(link.href, window.location.origin);
+      url.searchParams.set(WORKSPACE_PARAM, workspace);
+      link.href = `${url.pathname}${url.search}`;
+    }
+  }
+
+  // 2. The Lab tools share one path: mark the one `?mode=` names, and follow the Lab's own switch.
+  // A tool with its own bar item lights that item; one inside a menu lights the menu.
+  function markMode(mode: string | null) {
+    if (!window.location.pathname.replace(/\.html$/, '').endsWith('/app/lab')) return;
+    const id = toolForMode(mode).id;
+    const owns = (link: HTMLElement) => (link.dataset.tools ?? '').split(' ').includes(id);
+    const bar = [...document.querySelectorAll<HTMLAnchorElement>('.lt-bar-link')];
+    const own = bar.find((link) => link.dataset.tools === id) ?? bar.find(owns);
+    for (const link of [...bar, ...document.querySelectorAll<HTMLAnchorElement>('.lt-bar-chip')]) {
+      const on = link.classList.contains('lt-bar-chip') ? link.dataset.tools === id : link === own;
+      if (on) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  markMode(new URLSearchParams(window.location.search).get('mode'));
+  document.addEventListener('lt:lab-mode', (event) => markMode((event as CustomEvent<string | null>).detail));
+
+  // 3. Who is signed in: the avatar, the name, and the admin link for platform admins.
+  apiRequest<unknown>('GET', `${SESSION_API}/account`).then(
+    (data) => {
+      const email = field(data, 'email');
+      const name = field(data, 'displayName');
+      const shown = typeof name === 'string' && name.trim() !== '' ? name.trim() : typeof email === 'string' ? email : '';
+      if (shown === '') return;
+      const initials = shown
+        .split(/[\s@._-]+/)
+        .filter((part) => part !== '')
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase() ?? '')
+        .join('');
+      for (const node of document.querySelectorAll<HTMLElement>('[data-lt-initials]')) node.textContent = initials;
+      for (const node of document.querySelectorAll<HTMLElement>('[data-lt-name]')) node.textContent = shown;
+      if (typeof email === 'string' && email !== shown) {
+        for (const node of document.querySelectorAll<HTMLElement>('[data-lt-email]')) node.textContent = email;
+      }
+      if (field(data, 'platformAdmin') === true) {
+        document.querySelector<HTMLElement>('[data-lt-admin]')?.removeAttribute('hidden');
+      }
+    },
+    // The site worker turns a visitor without a cookie away; an expired session ends here.
+    (error) => {
+      if (!needsAccount(error)) return;
+      const here = window.location.pathname + window.location.search;
+      window.location.replace(`/app/sign-in?next=${encodeURIComponent(here)}`);
+    },
+  );
+
+  // 4. The shortcut hint names the right key.
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+    for (const node of document.querySelectorAll<HTMLElement>('[data-lt-modkey]')) node.textContent = '⌘K';
+  }
+
+  // 5. The search button wakes its island, which listens on the window.
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('[data-lt-palette]')) window.dispatchEvent(new CustomEvent('lt:palette'));
+  });
+
+  // 6. A menu's loop plays while the menu is open, and never under reduced motion.
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  for (const menu of document.querySelectorAll<HTMLElement>('.lt-bar-menu')) {
+    const video = menu.querySelector('video');
+    if (!video) continue;
+    const play = () => {
+      if (!still.matches) void video.play().catch(() => {});
+    };
+    const stop = () => video.pause();
+    menu.addEventListener('pointerenter', play);
+    menu.addEventListener('focusin', play);
+    menu.addEventListener('pointerleave', () => {
+      stop();
+      delete menu.dataset.shut;
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (menu.contains(event.relatedTarget as Node | null)) return;
+      stop();
+      delete menu.dataset.shut;
+    });
+  }
+
+  // 7. The phone strip scrolls the current tool into view.
+  const chip = document.querySelector<HTMLElement>('.lt-bar-chip[aria-current="page"]');
+  const strip = chip?.parentElement;
+  if (chip && strip) strip.scrollLeft = chip.offsetLeft - strip.clientWidth / 2 + chip.clientWidth / 2;
+
+  // 8. The drawer, under 64rem. Escape and the scrim close it; focus goes in and comes back.
+  function setDrawer(open: boolean) {
+    if (!side || !scrim || !opener) return;
+    side.dataset.open = open ? 'true' : 'false';
+    scrim.hidden = !open;
+    opener.setAttribute('aria-expanded', String(open));
+    document.documentElement.toggleAttribute('data-lt-drawer', open);
+    if (open) side.querySelector<HTMLElement>('[aria-current="page"], a')?.focus();
+    else opener.focus();
+  }
+  opener?.addEventListener('click', () => setDrawer(true));
+  for (const node of document.querySelectorAll('[data-lt-drawer-close]')) {
+    node.addEventListener('click', () => setDrawer(false));
+  }
+
+  // 9. Group state is remembered, so a closed group stays closed on the next screen.
+  const GROUPS_KEY = 'lt-side-closed';
+  let closed: string[] = [];
+  try {
+    closed = JSON.parse(localStorage.getItem(GROUPS_KEY) ?? '[]');
+  } catch {
+    closed = [];
+  }
+  for (const group of document.querySelectorAll<HTMLDetailsElement>('.lt-side-group')) {
+    const id = group.dataset.group ?? '';
+    // A group holding the current screen always opens.
+    if (closed.includes(id) && !group.querySelector('[aria-current="page"]')) group.open = false;
+    group.addEventListener('toggle', () => {
+      const next = new Set(closed);
+      if (group.open) next.delete(id);
+      else next.add(id);
+      closed = [...next];
+      try {
+        localStorage.setItem(GROUPS_KEY, JSON.stringify(closed));
+      } catch {
+        // Private mode: the state lasts for this page only.
+      }
+    });
+  }
+
+  // 10. Menus close on Escape and on an outside click. On the document, because the workspace
+  // switcher is created by React after this runs. Escape also closes an open bar menu.
+  const OPEN = '.lt-nav-menu[open]';
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const open = document.querySelector<HTMLDetailsElement>(OPEN);
+    if (open) {
+      const hadFocus = open.contains(document.activeElement);
+      open.open = false;
+      if (hadFocus) open.querySelector('summary')?.focus();
+      return;
+    }
+    const menu = document.activeElement?.closest<HTMLElement>('.lt-bar-menu');
+    if (menu) {
+      menu.querySelector<HTMLElement>('.lt-bar-link')?.focus();
+      menu.dataset.shut = 'true';
+      return;
+    }
+    if (side?.dataset.open === 'true') setDrawer(false);
+  });
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    for (const menu of document.querySelectorAll<HTMLDetailsElement>(OPEN)) {
+      if (!menu.contains(target)) menu.open = false;
+    }
+  });
+
+  // 11. Keep the current item in view inside the scrolling list.
+  const nav = document.querySelector<HTMLElement>('.lt-side-nav');
+  const marked = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (nav && marked) {
+    const box = nav.getBoundingClientRect();
+    const item = marked.getBoundingClientRect();
+    if (item.bottom > box.bottom || item.top < box.top) nav.scrollTop += item.top - box.top - box.height / 2;
+  }
+</script>

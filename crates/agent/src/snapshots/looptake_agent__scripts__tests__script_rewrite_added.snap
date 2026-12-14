@@ -1,0 +1,18 @@
+---
+source: crates/agent/src/scripts.rs
+expression: added
+---
+
+
+YOUR DRAFT
+- `hook`: Your website already holds 30 posts a month, and you have not filmed one.
+- `turn`: Most founders think marketing needs a free afternoon. But the copy is done. It is sitting on your home page right now.
+- `payoff`: Looptake reads that page once a day and turns it into 30 posts a month. You never open a timeline. Setup takes under four minutes from pasting a URL. It is seamless — and quick.
+- `cta`: Paste your URL today and watch tomorrow's video write itself.
+
+WHAT THE CHECK FOUND
+The draft scored 70 of 100. A pass is 90 with no hard finding.
+- hard: An em dash. Nobody says one out loud: use a full stop or "and". In: "It is seamless — and quick."
+- hard: Banned words: "seamless". In: "It is seamless — and quick."
+
+Write the whole script again to the same beats and word budgets. Fix every finding. Keep the lines that work and every fact inside the claims above.

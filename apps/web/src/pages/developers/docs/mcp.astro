@@ -1,0 +1,269 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import Callout from '../../../components/Callout.astro';
+import { API_KEY_PREFIX, MCP_PACKAGE, MCP_URL, SITE_ORIGIN } from '../../../lib/site';
+import { MCP_TOOLS, MCP_TOOL_COUNT, KEY_SCOPES } from '../../../data/api-spec';
+
+const toc = [
+  { id: 'options', label: 'Hosted or local' },
+  { id: 'oauth', label: 'Connect with OAuth' },
+  { id: 'hosted', label: 'Hosted with a key' },
+  { id: 'claude-code', label: 'Claude Code' },
+  { id: 'claude-desktop', label: 'Claude Desktop' },
+  { id: 'cursor', label: 'Cursor' },
+  { id: 'env', label: 'Local options' },
+  { id: 'tools', label: 'Tools' },
+  { id: 'safety', label: 'Limits for agents' },
+];
+
+const key = `${API_KEY_PREFIX}…`;
+const clean = (s: string) => s.replace(/`/g, '').replace(/\s*\u2014\s*/g, ', ');
+
+const claudeCode = `# Hosted, OAuth: then run /mcp in Claude Code to sign in
+claude mcp add --transport http looptake ${MCP_URL}
+
+# Hosted, API key
+claude mcp add --transport http looptake ${MCP_URL} \\
+  --header "Authorization: Bearer ${key}"
+
+# Local
+claude mcp add looptake --env LOOPTAKE_API_KEY=${key} -- npx -y ${MCP_PACKAGE}`;
+
+const desktopLocal = `{
+  "mcpServers": {
+    "looptake": {
+      "command": "npx",
+      "args": ["-y", "${MCP_PACKAGE}"],
+      "env": { "LOOPTAKE_API_KEY": "${key}" }
+    }
+  }
+}`;
+
+const desktopHosted = `{
+  "mcpServers": {
+    "looptake": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "${MCP_URL}", "--header", "Authorization: Bearer \${LOOPTAKE_API_KEY}"],
+      "env": { "LOOPTAKE_API_KEY": "${key}" }
+    }
+  }
+}`;
+
+const claudeHosted = `{
+  "mcpServers": {
+    "looptake": {
+      "type": "http",
+      "url": "${MCP_URL}",
+      "headers": { "Authorization": "Bearer ${key}" }
+    }
+  }
+}`;
+
+const cursorOAuth = `{
+  "mcpServers": {
+    "looptake": { "url": "${MCP_URL}" }
+  }
+}`;
+
+const cursorHosted = `{
+  "mcpServers": {
+    "looptake": {
+      "url": "${MCP_URL}",
+      "headers": { "Authorization": "Bearer ${key}" }
+    }
+  }
+}`;
+
+const env = `LOOPTAKE_API_KEY=${key}    # required
+LOOPTAKE_WORKSPACE=<id>             # pin every call to one workspace
+LOOPTAKE_READ_ONLY=1                # register read tools only
+LOOPTAKE_TIMEOUT_MS=60000           # per-request timeout`;
+
+/** The OAuth scopes, as the consent screen words them. The API maps each onto key scopes. */
+const OAUTH_SCOPES = [
+  { name: 'read', grants: 'Read your workspaces, posts, videos, usage and analytics.' },
+  { name: 'create', grants: 'Make videos and images, which uses the plan.' },
+  { name: 'publish', grants: 'Schedule and publish posts to your connected accounts.' },
+] as const;
+
+const readOnlyScopes = KEY_SCOPES.filter((s) => s.name.endsWith(':read')).map((s) => s.name);
+const CONFIRM_LABEL = { publish: 'Publishes', spend: 'Uses the plan', destructive: 'Destructive' } as const;
+---
+
+<Docs slug="mcp" toc={toc}>
+  <h2 id="options">Hosted or local</h2>
+  <ul>
+    <li>
+      <strong>Hosted</strong>: Streamable HTTP at <code>{MCP_URL}</code>. Sign in with OAuth, or
+      send <code>Authorization: Bearer &lt;API key&gt;</code>. Nothing to install.
+    </li>
+    <li>
+      <strong>Local</strong>: stdio via <code>npx -y {MCP_PACKAGE}</code>, key in{' '}
+      <code>LOOPTAKE_API_KEY</code>. Needs Node 22.12 or later. The key stays on your machine.
+    </li>
+  </ul>
+  <p>
+    Both expose the same tools as the REST API, with the same scopes and errors. A tool is listed
+    only if the key has its scope. Included on every account.
+  </p>
+
+  <h2 id="oauth">Connect with OAuth</h2>
+  <p>
+    Add the hosted URL to your MCP client and sign in with your Looptake account. You need no API
+    key.
+  </p>
+  <ol>
+    <li>In your MCP client, add a remote server. If it asks for a transport, choose Streamable HTTP.</li>
+    <li>Enter <code>{MCP_URL}</code> as the URL. Add no headers.</li>
+    <li>The client opens a Looptake page in your browser. Sign in if you are signed out.</li>
+    <li>Read what the app asks for, then press Approve. The browser goes back to the client.</li>
+  </ol>
+  <p>
+    The app acts for you, on the team you are signed in to. It never gets more access than your
+    role gives you.
+  </p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="OAuth scopes">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Scope</th>
+          <th scope="col">Lets the app</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          OAUTH_SCOPES.map((scope) => (
+            <tr>
+              <th scope="row"><code>{scope.name}</code></th>
+              <td>{scope.grants}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    No app gets approvals, webhooks or admin tools through OAuth. A person approves posts in
+    Looptake, and webhooks need an API key.
+  </p>
+  <ul>
+    <li>An access token lasts 1 hour. A refresh token lasts 30 days, and each use replaces it.</li>
+    <li>A refresh token used twice ends the connection. Connect the app again to continue.</li>
+    <li>
+      To disconnect an app, open <a href="/app/settings/developers#connected-apps">Settings, API
+      keys</a> and press Revoke under Connected apps. Its next call fails.
+    </li>
+  </ul>
+  <h3>For client developers</h3>
+  <ul>
+    <li>
+      Without a token, <code>initialize</code>, <code>ping</code> and <code>tools/list</code>{' '}
+      answer, so a client can connect and list every tool. Any other call without a valid token
+      answers 401. Its <code>WWW-Authenticate</code> header points to{' '}
+      <code>{SITE_ORIGIN}/.well-known/oauth-protected-resource/mcp</code>, which names the
+      authorization server <code>{SITE_ORIGIN}</code>.
+    </li>
+    <li>
+      Server metadata is at <code>{SITE_ORIGIN}/.well-known/oauth-authorization-server</code>.
+      Register at <code>/oauth/register</code>, or use the https URL of a client ID metadata
+      document as your <code>client_id</code>.
+    </li>
+    <li>
+      PKCE with <code>S256</code> and a <code>state</code> value are required. Send{' '}
+      <code>resource={MCP_URL}</code>.
+    </li>
+    <li>
+      Redirect URIs use https. A native app can use http on <code>127.0.0.1</code>,{' '}
+      <code>[::1]</code> or <code>localhost</code>, on any port, or a private-use scheme such as{' '}
+      <code>com.example.app:/callback</code>.
+    </li>
+    <li>A token missing a scope a tool needs gets 403 with <code>error="insufficient_scope"</code>.</li>
+  </ul>
+
+  <h2 id="hosted">Hosted with a key</h2>
+  <p>
+    <code>POST {MCP_URL}</code> speaks Streamable HTTP with JSON responses. Send your API key as{' '}
+    <code>Authorization: Bearer {key}</code>. For Claude Code and Cursor, see the commands below.
+    For a client that reads <code>mcpServers</code> JSON:
+  </p>
+  <Code code={claudeHosted} lang="json" title="Hosted, Claude" />
+  <p>
+    Platform operators use <code>{MCP_URL}/admin</code> with a key that has the{' '}
+    <code>admin</code> scope. Locally, <code>npx -y {MCP_PACKAGE} --admin</code> serves the same
+    admin tools over stdio.
+  </p>
+
+  <h2 id="claude-code">Claude Code</h2>
+  <Code code={claudeCode} lang="bash" title="Terminal" />
+
+  <h2 id="claude-desktop">Claude Desktop</h2>
+  <p>Add to <code>claude_desktop_config.json</code>, then restart Claude Desktop.</p>
+  <Code code={desktopLocal} lang="json" title="Local" />
+  <Code code={desktopHosted} lang="json" title="Hosted, through an npx bridge" />
+
+  <h2 id="cursor">Cursor</h2>
+  <p>Add to <code>~/.cursor/mcp.json</code> or <code>.cursor/mcp.json</code> in a project.</p>
+  <Code code={cursorOAuth} lang="json" title="Hosted, OAuth" />
+  <Code code={cursorHosted} lang="json" title="Hosted, API key" />
+  <Code code={desktopLocal} lang="json" title="Local" />
+
+  <h2 id="env">Local options</h2>
+  <p>
+    Environment variables for the local server. If you use the CLI,{' '}
+    <code>looptake mcp</code> starts the same server with the stored key.
+  </p>
+  <Code code={env} lang="text" title="Environment" />
+
+  <h2 id="tools">Tools</h2>
+  <p>
+    {MCP_TOOL_COUNT} tools. Tools marked below need <code>confirm: true</code> in the call, so an
+    agent cannot publish, spend or delete by accident.
+  </p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="MCP tools">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Tool</th>
+          <th scope="col">Scope</th>
+          <th scope="col">Does</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          MCP_TOOLS.map((tool) => (
+            <tr>
+              <th scope="row"><code>{tool.name}</code></th>
+              <td><code>{tool.scope}</code></td>
+              <td>
+                {clean(tool.does)}
+                {tool.confirm && <span class="lt-pill lt-mcp-confirm">{CONFIRM_LABEL[tool.confirm]}</span>}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="safety">Limits for agents</h2>
+  <ul>
+    <li>Start with an <code>lt_test_</code> key. It runs every tool and never posts.</li>
+    <li>Scopes are the agent's permissions. A read-only key: <code>{readOnlyScopes.join(', ')}</code>.</li>
+    <li>Approving posts and attesting avatar consent are not available as tools. A person does those.</li>
+    <li>Use an automation for volume: it publishes nothing until launch.</li>
+  </ul>
+  <Callout tone="note" label="For agents">
+    <p>
+      Read <a href="/llms-full.txt">/llms-full.txt</a> for the whole API in one file, and see{' '}
+      <a href="/agents">Looptake for AI agents</a>.
+    </p>
+  </Callout>
+</Docs>
+
+<style>
+  .lt-mcp-confirm {
+    margin-left: var(--lt-space-2);
+    vertical-align: middle;
+  }
+</style>

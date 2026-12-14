@@ -1,0 +1,265 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import FaqList from '../components/FaqList.astro';
+import LinkCard from '../components/LinkCard.astro';
+import CaptionFit from '../components/app/CaptionFit';
+import { PLATFORM_INFO, units } from '../data/platforms';
+import { TIGHTEST_CAPTION_UNITS } from '../data/tools';
+import { toolSchema, howToSchema, faqSchema, type FaqEntry } from '../lib/schema';
+
+const tightestHashtags = Math.min(...PLATFORM_INFO.map((p) => p.constraints.maxHashtags));
+const names = PLATFORM_INFO.map((p) => p.name).join(', ');
+
+const steps = [
+  { title: 'Paste the caption', body: 'Exactly as you will post it, with line breaks and emoji.' },
+  { title: 'Add the hashtags', body: 'Tags count against the length limit and against the tag cap.' },
+  { title: 'Read each platform row', body: 'Clear the tightest row and the caption fits everywhere.' },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Why is my count higher than in other counters?',
+    a: 'The platforms count UTF-16 code units, not characters. An emoji is two units, a flag is four.',
+  },
+  {
+    q: 'Do hashtags count against the length?',
+    a: 'Yes. The platform gets one body: caption, a blank line, then the tags.',
+  },
+  {
+    q: 'Is my caption stored?',
+    a: 'No. The check runs in your browser. Nothing is sent.',
+  },
+];
+
+const more = [
+  { href: '/hook-analyzer', title: 'Hook analyzer', blurb: 'Score the first line of a video.' },
+  { href: '/stat-video-maker', title: 'Stat video maker', blurb: 'One number, counted up, in 9:16.' },
+  { href: '/auto-post-to-tiktok', title: 'Auto-post to TikTok', blurb: 'Schedule and publish from Looptake.' },
+  { href: '/resources', title: 'All free tools', blurb: 'Every free tool in one place.' },
+];
+---
+
+<Base
+  title="Caption length checker for TikTok, Reels and Shorts"
+  description="Free caption length checker. See if a caption and its hashtags fit TikTok, Instagram Reels and YouTube Shorts, counted in UTF-16 units like the platforms count."
+  crumbs={[]}
+  schema={[
+    toolSchema(
+      'Caption length checker',
+      'A free checker that measures a caption and its hashtags against the limits of TikTok, Instagram Reels and YouTube Shorts.',
+      '/caption-length-checker',
+    ),
+    howToSchema(
+      'How to check a caption against a platform limit',
+      'Paste the caption, add the hashtags, and read the row for each platform.',
+      steps.map((step) => ({ name: step.title, text: step.body })),
+    ),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    title="Caption length checker"
+    lede={`See if a caption fits ${names}. Counted the way the platforms count.`}
+  />
+
+  <Section tight title="Check a caption" id="tool">
+    <div class="lt-tool-panel lt-fit-panel">
+      <CaptionFit client:idle />
+    </div>
+    <p class="lt-tool-note lt-label lt-faint">
+      Safe everywhere: {units(TIGHTEST_CAPTION_UNITS)} units and {tightestHashtags} hashtags. Nothing leaves this tab.
+    </p>
+  </Section>
+
+  <Section title="How to use it" raised id="how">
+    <Steps steps={steps} />
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section title="More free tools" id="more">
+    <div class="lt-grid" data-stagger>
+      {
+        more.map((m) => (
+          <div class="lt-lift">
+            <LinkCard href={m.href} title={m.title} blurb={m.blurb} />
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section title="Let Looptake post it" narrow centered id="cta">
+    <div class="lt-cluster" style="justify-content:center" data-reveal>
+      <p class="lt-lede">Looptake writes the caption, checks it, and auto-posts the video.</p>
+      <a class="lt-btn lt-btn-primary" href="/ai-video-generator">Try the AI video generator</a>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-tool-note {
+    margin-top: var(--lt-space-4);
+    max-width: 52rem;
+  }
+
+  .lt-product-links {
+    margin-top: var(--lt-space-8);
+  }
+
+  .lt-fit-panel {
+    max-width: 64rem;
+  }
+
+  .lt-fit-panel :global(.lt-fit) {
+    display: grid;
+    gap: var(--lt-space-8);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    align-items: start;
+  }
+
+  .lt-fit-panel :global(.lt-fit-form) {
+    display: grid;
+    gap: var(--lt-space-5);
+  }
+
+  .lt-fit-panel :global(.lt-fit-caption) {
+    min-height: 9rem;
+    line-height: 1.5;
+  }
+
+  .lt-fit-panel :global(.lt-fit-hint) {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .lt-fit-panel :global(.lt-fit-preset) {
+    min-height: 2.25rem;
+    padding-block: var(--lt-space-2);
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-fit-panel :global(.lt-fit-results) {
+    display: grid;
+    gap: var(--lt-space-5);
+  }
+
+  .lt-fit-panel :global(.lt-fit-list) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-fit-panel :global(.lt-fit-row) {
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    padding: var(--lt-space-4);
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-fit-panel :global(.lt-fit-row-over) {
+    border-color: color-mix(in oklab, var(--lt-alert) 45%, var(--lt-line));
+  }
+
+  .lt-fit-panel :global(.lt-fit-row-head) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-fit-panel :global(.lt-fit-row-head h3) {
+    font-size: var(--lt-step-body);
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-fit-panel :global(.lt-fit-count) {
+    margin: 0;
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    white-space: nowrap;
+  }
+
+  .lt-fit-panel :global(.lt-fit-bar) {
+    height: 0.25rem;
+    background: color-mix(in oklab, var(--lt-mark) 40%, transparent);
+  }
+
+  .lt-fit-panel :global(.lt-fit-verdict),
+  .lt-fit-panel :global(.lt-fit-tags),
+  .lt-fit-panel :global(.lt-fit-note) {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+  }
+
+  .lt-fit-panel :global(.lt-fit-row-over .lt-fit-verdict) {
+    color: var(--lt-alert);
+  }
+
+  .lt-fit-panel :global(.lt-fit-measure) {
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    padding: var(--lt-space-4);
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-fit-panel :global(.lt-fit-summary) {
+    margin: 0;
+    font-family: var(--lt-font-display);
+    font-size: var(--lt-step-body);
+    font-weight: 650;
+    line-height: 1.35;
+    color: var(--lt-ink);
+  }
+
+  /* The three measurements. Mono, because these are the readings the page is about. */
+  .lt-fit-panel :global(.lt-fit-units) {
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-fit-panel :global(.lt-fit-units > div) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--lt-space-3);
+    border-top: 1px solid var(--lt-line);
+    padding-top: var(--lt-space-2);
+  }
+
+  .lt-fit-panel :global(.lt-fit-units dt) {
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-fit-panel :global(.lt-fit-units dd) {
+    margin: 0;
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink);
+  }
+
+  @media (max-width: 60rem) {
+    .lt-fit-panel :global(.lt-fit) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

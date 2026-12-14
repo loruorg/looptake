@@ -1,0 +1,41 @@
+---
+source: crates/agent/src/elements.rs
+expression: transcript(&check)
+---
+task: script_writing
+schema: element_likeness_v1
+maxOutputTokens: 2000
+
+--- system ---
+You check that a generated image keeps a character's design. Compare the last image with the reference images: shape, face, hair, colours, clothes, materials, markings. Ignore pose, framing, light and background.
+
+--- user ---
+Images 1 to 2 show Mina. Image 3 is the take to check.
+
+--- schema ---
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "score",
+    "differences"
+  ],
+  "properties": {
+    "score": {
+      "type": "integer",
+      "description": "0 is clearly someone or something else, 50 is unsure, 100 is the same in every visible detail.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "differences": {
+      "type": "array",
+      "description": "What differs, most visible first. Empty when nothing does.",
+      "minItems": 0,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "description": "One difference, in a few words."
+      }
+    }
+  }
+}

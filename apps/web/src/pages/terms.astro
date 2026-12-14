@@ -1,0 +1,557 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Callout from '../components/Callout.astro';
+import LinkCard from '../components/LinkCard.astro';
+import {
+  SITE_NAME,
+  SITE_ORIGIN,
+  PLATFORMS,
+  SUPPORT_CONTACT_EMAIL,
+  PRIVACY_CONTACT_EMAIL,
+  SECURITY_CONTACT_EMAIL,
+  MEDIA_RETENTION,
+  POLICY_LAST_UPDATED,
+  POLICY_LAST_UPDATED_LABEL,
+  POLICY_CHANGE_NOTICE_DAYS,
+} from '../lib/site';
+import { FAIR_USE_TEXT, PAST_DUE_GRACE_DAYS } from '../data/plans';
+import { ESTIMATE_RESERVE } from '../lib/spend';
+import { webPageSchema } from '../lib/schema';
+
+
+// A string is a paragraph, an array is a list.
+type Block = string | readonly string[];
+
+interface Clause {
+  readonly id: string;
+  readonly title: string;
+  readonly body: readonly Block[];
+  readonly see?: readonly { readonly href: string; readonly label: string }[];
+}
+
+const PLATFORM_LIST = `${PLATFORMS[0]}, ${PLATFORMS[1]} and ${PLATFORMS[2]}`;
+
+const SUMMARY: readonly { readonly lead: string; readonly body: string }[] = [
+  {
+    lead: 'You own the output.',
+    body: `Video, images, voice-over and captions ${SITE_NAME} generates for you are yours, commercially, including in paid ads and including after you leave.`,
+  },
+  {
+    lead: 'You are the publisher.',
+    body: 'Posts go out to your own accounts because you scheduled them or launched an automation that did. Review a batch before you launch it.',
+  },
+  {
+    lead: 'Nobody gets impersonated.',
+    body: 'A generated presenter may not carry a real person’s name, and may not be presented as one of your customers, employees or founders.',
+  },
+  {
+    lead: 'Platform rules are your rules.',
+    body: `You publish to ${PLATFORM_LIST}, and each platform holds you responsible for what appears on your account. So do we, and content that breaks their rules breaks these terms.`,
+  },
+  {
+    lead: 'A plan pays for model calls.',
+    body: `AI media and the writing features use the plan's monthly usage, and each run shows its share first. Editing, scheduling and posting use nothing. A failed generation uses nothing.`,
+  },
+  {
+    lead: 'Cancel any time.',
+    body: 'A plan renews each month or year until you cancel. When you cancel, it runs to the end of the period you paid for, then stops.',
+  },
+  {
+    lead: 'Liability is capped.',
+    body: 'Our total liability is limited to what you paid us in the twelve months before a claim, and we are not answerable for a platform’s decision about your account.',
+  },
+];
+
+const CLAUSES: readonly Clause[] = [
+  {
+    id: 'agreement',
+    title: 'This agreement',
+    body: [
+      `These terms are the agreement between you and ${SITE_NAME} for use of ${SITE_ORIGIN}, the ${SITE_NAME} application, client review pages, the REST API, the command line tool (CLI) and the MCP server. They apply from the moment an account is created and for as long as it exists.`,
+      'A team is the billing entity. It holds the seats, the plan, the usage and the invoices, and the person who created it is its owner. A workspace is one brand or one client inside a team. Anyone the team invites, as admin, editor or client, acts for the team, and the team is responsible for what they do with it, including what they publish and what they spend.',
+      '“You” means the person accepting these terms and the team they accept them for. If you are accepting for a company, you confirm you are authorised to bind it.',
+      'You must be old enough to enter a contract where you live, and at least 16 years old. This is a business tool and it is not offered to children.',
+    ],
+  },
+  {
+    id: 'service',
+    title: 'What the service does',
+    body: [
+      `${SITE_NAME} is an AI short-form video generator. From a prompt, a website, a link to a video, a long video or a CSV, it writes hooks and scripts, builds visuals with AI clips, images and AI avatars, adds voiceover, captions and music, renders the video, schedules it, posts it through ViceVox to the social accounts you connect there, and reads the results back into the next batch. Teams and agencies can run client workspaces with brand kits, approvals, client review links and white-label pages and reports.`,
+      'Every part of that runs on your instruction. A generation happens because you, an automation you launched, or your own code through the API, CLI or MCP asked for one. A post publishes because you scheduled it. Nothing is created or published on a judgement of ours about what your brand should say.',
+      `The product changes. Formats, models and providers are replaced as better ones appear, and an individual format can be retired. We will not remove a material feature without telling you at least ${POLICY_CHANGE_NOTICE_DAYS} days ahead.`,
+    ],
+  },
+  {
+    id: 'ownership',
+    title: 'Your content and who owns the output',
+    body: [
+      'You keep everything you bring: your prompts, your website, your uploads, your scripts, your logos, your brand kits and your published posts. None of it becomes ours by being processed here.',
+      'You own the output. Video, scripts, images, voice-over and captions generated for you are yours to use, including commercially, including in paid advertising, and including after your account closes. We charge for the work of generating them, not for permission to use them.',
+      'To run the service we need a limited licence to your content: to store it, process it, render it, transmit it and publish it to the accounts you connect, together with the right to keep the copies described in the privacy notice. That licence is non-exclusive, exists only to operate the service for you, and ends when you delete the content or close the account, apart from copies inside encrypted backups until those rotate out.',
+      'We do not use your content, your uploads or your brand context to train models, and our model providers are contracted not to train on them either.',
+      'Generated output is not unique. The same format and a similar brand can produce a similar result for somebody else, and neither we nor any model provider can promise otherwise. Nothing here grants you a trademark or an exclusive right in what a model produced.',
+      'You are responsible for holding the rights to everything you upload, including footage, music, product imagery, logos, and any person’s face or voice. If you do not hold them, do not upload it.',
+      'AI avatars and influencers are licensed for commercial use in content you make with the service. You may not resell one, extract one for use elsewhere, or present one as a real person.',
+    ],
+  },
+  {
+    id: 'acceptable-use',
+    title: 'Acceptable use',
+    body: [
+      'The platforms hold you responsible for what appears on your account, and so do we. You must not use the service to create or publish:',
+      [
+        'Content that presents a generated presenter as a real, named person. A synthetic face may not be given the name of someone who exists, and may not be captioned as your founder, your employee or your customer.',
+        'Content that impersonates anyone: a person, a brand, a public figure, a public authority, or us. This includes cloning a face or a voice you have no written permission to use.',
+        'A testimonial, review or case study presented as genuine when it was generated. A generated presenter may read a claim you can stand behind. It may not be presented as a customer who said it.',
+        'Content that breaks the rules of the platform it is posted to, including their rules on synthetic media, disclosure, spam, engagement bait, restricted advertising categories and repetitive posting.',
+        'Content that is unlawful where it is published, or that is defamatory, harassing or hateful, and any sexual content involving a person who is or appears to be a minor.',
+        'Claims you cannot evidence, in particular medical, financial, legal and earnings claims, and anything a regulator requires you to substantiate before you publish it.',
+        'Marketing that derives its brand context from a website you have no authority over, in order to post as that brand.',
+        'Political or election content where the platform or the law requires an authorisation you do not hold.',
+        'Malware, phishing, or links to anything that does what the platform’s own rules forbid.',
+      ],
+      'You must also not resell raw model access, present the output as another vendor’s product, work around usage accounting, fair use or rate limits, or share an API key outside your team.',
+      `Security research is welcome inside limits: test only accounts and workspaces you own, do not touch anyone else’s data, do not run denial-of-service or load tests against the API, and give us a reasonable chance to fix what you find before you publish it. Report it to ${SECURITY_CONTACT_EMAIL}, which is also the address in /.well-known/security.txt. Research inside those limits is not a breach of these terms and we will not bring a claim over it.`,
+      'Where a platform or the law requires content to be disclosed as AI-generated, making that disclosure is your job. The product can add a label or a watermark to a video, and it cannot know what your jurisdiction requires of you.',
+      'If you are not sure whether something is allowed, ask before you publish it. We would rather answer the question than suspend the account.',
+      'If you run the service for clients, you confirm you have their authority to publish for them and to use their brand material. White-label pages and reports carry your brand, and you are responsible for what they say to your clients.',
+    ],
+  },
+  {
+    id: 'connected-accounts',
+    title: 'Connected accounts and what you publish',
+    body: [
+      'You are the publisher. A post that appears on your account is your post, whether you scheduled it by hand, accepted a suggestion, or launched an automation that filled a month of slots. Review a batch before you launch it and save a post as a draft if you would rather press the button yourself.',
+      'Looptake publishes only through ViceVox (vicevox.com). You connect your accounts in ViceVox, then connect ViceVox to Looptake once for your team: you approve Looptake in ViceVox, or you give us one ViceVox API key with the content_read, content_write and content_publish scopes. We store the token or the key encrypted. We send ViceVox the video, caption and settings of each post you schedule, and read its performance back. ViceVox’s own terms apply to your use of ViceVox. You can disconnect an account here at any time, or revoke the key in ViceVox. Either stops future posts. Neither removes posts already published, because those belong to your account on that platform.',
+      'Your relationship with each platform is yours and their terms apply to you directly. They may remove content, restrict a feature or suspend an account, and we cannot appeal on your behalf or restore anything they take down.',
+      'A schedule is an instruction. Cancel a scheduled post before it starts publishing; once publishing has begun the platform holds the copy and we cannot recall it.',
+      'Publishing can fail for reasons outside our control: a revoked ViceVox key, a ViceVox or platform outage, a rejected caption, a rate limit. We report which account failed and why, and you can retry without regenerating the video. We do not credit or compensate for a post a platform declined.',
+    ],
+    see: [
+      { href: '/auto-post-to-tiktok', label: 'Auto-post to TikTok' },
+      { href: '/auto-post-to-instagram', label: 'Auto-post to Instagram' },
+      { href: '/auto-post-to-youtube', label: 'Auto-post to YouTube' },
+    ],
+  },
+  {
+    id: 'billing',
+    title: 'Plans, billing and tax',
+    body: [
+      'Looptake Cloud is sold as a plan, billed each month or each year in advance through our payment processor, Stripe. Business plans are billed per seat. A plan renews at the end of each period until you cancel it. We never receive or store your full card number.',
+      'An upgrade applies at once, and Stripe charges the difference for the rest of the period. A downgrade or a cancel applies at the end of the period you paid for.',
+      'Prices exclude tax unless we state otherwise. Where we are required to charge VAT or a sales tax we add it at the rate that applies to you, using the billing details you enter.',
+      `We may change prices. A change applies from your next period, and we will tell the team owner at least ${POLICY_CHANGE_NOTICE_DAYS} days before.`,
+      `If a payment fails, the plan keeps working for ${PAST_DUE_GRACE_DAYS} days and we tell you. If it is not paid by then, the team moves to the free plan.`,
+      'Stripe stores the card, and only its brand, last 4 digits and expiry date reach us. Change the card, the plan or the seats, cancel, and read invoices in the billing portal.',
+    ],
+    see: [{ href: '/pricing', label: 'Plans and limits' }],
+  },
+  {
+    id: 'usage',
+    title: 'Usage and unlimited models',
+    body: [
+      'Each plan includes a monthly amount of model usage: AI media, voice, transcription and the writing features (Brief, hooks and scripts, brand analysis and automations). Text and slideshow formats, editing, scheduling, posting and analytics use nothing. Usage resets each period and does not carry over, except where a plan says so.',
+      `Each job shows its share of the month before it runs. While it runs, it holds its quote × ${ESTIMATE_RESERVE}. When it finishes, it counts at the provider's final price, never more than the hold, and the rest is released.`,
+      'When the month is used up, jobs stop until the next period. You can run unlimited models, use your own provider keys, or upgrade. There is no overage charge.',
+      `Unlimited models are unlimited under fair use. ${FAIR_USE_TEXT} We may slow or stop use that looks automated to resell or to harm the service.`,
+      'Jobs that run on your own provider keys never count against the plan. You pay that provider directly.',
+      'A generation that fails uses nothing: the worker that detects the failure releases what it held.',
+      'Teams that held a prepaid credit balance when plans started received a plan for a time in its place, and the balance was closed. Their past top-up receipts stay readable in billing.',
+    ],
+    see: [{ href: '/pricing', label: 'Plans and unlimited models' }],
+  },
+  {
+    id: 'cancellation',
+    title: 'Refunds and closing',
+    body: [
+      'Cancel the plan at any time in the billing portal. It stays active to the end of the period you paid for, then the team moves to the free plan. Scheduled posts keep publishing and your library stays available for as long as the account exists.',
+      'A period already paid is not refunded. Two things override that. Where local consumer law gives you a right of withdrawal or a statutory refund, that right stands and we will honour it. Where a fault on our side made the service unusable, write to us and we will refund what it cost you.',
+      'Closing removes you: your address is released, your password hash, name, avatar and two-factor secret are cleared, and your sessions stop working. It does not remove the team or what the team holds, because a team outlives any one of its members. The privacy notice sets out what closing removes and what has to be asked for, so export anything you want to keep first.',
+    ],
+    see: [{ href: '/privacy', label: 'What deletion actually removes' }],
+  },
+  {
+    id: 'suspension',
+    title: 'Suspension and termination',
+    body: [
+      'We can suspend a connected account, a workspace or a team where payment fails and stays unpaid, where a credible report or our own review finds content that breaks the acceptable use section, where a platform requires it, where there is a security incident involving the account, or where continuing would put us in breach of the law.',
+      'Suspension is the narrowest one that fixes the problem: a single connected account before a workspace, a workspace before a team. We tell you what happened, what triggered it and what you can do about it, unless the law prevents us.',
+      'You can appeal by replying to that notice and a person will read it. A platform’s decision about its own service is not something we can reverse, whatever the outcome of the appeal.',
+      'We may end this agreement on notice if you breach it materially and do not put it right, and immediately for a serious or repeated breach of the acceptable use section. You may end it at any time by closing the account.',
+      `Termination does not extend any retention period. Generated media is kept ${MEDIA_RETENTION} and nothing expires on a timer; everything else is deleted on the schedule in the privacy notice.`,
+    ],
+  },
+  {
+    id: 'availability',
+    title: 'Availability and changes to the service',
+    body: [
+      'We do not publish an uptime commitment. Where one exists it is in a separate written agreement, and nothing on the marketing site creates one.',
+      'We carry out maintenance. Anything we expect to be disruptive is scheduled away from the posting windows we can see, and a post that misses its slot because of us is reported rather than dropped silently.',
+      `We may change, add or retire features. Where a change removes a material feature, we tell the team owner at least ${POLICY_CHANGE_NOTICE_DAYS} days ahead and you may cancel and ask for a refund of the unused part of the period.`,
+    ],
+  },
+  {
+    id: 'third-parties',
+    title: 'Third parties',
+    body: [
+      'The service runs on infrastructure and models operated by other companies: object storage, a language model provider, a media generation provider, a payment processor, an email provider, ViceVox, and the social platforms you publish to through it. They are listed by role in the privacy notice, together with what each one handles.',
+      'The ViceVox API or a platform can change or close, and one has to be able to. If that happens, the part of the product that depends on it changes with it and we will tell you what it means for you.',
+      'Links from this site to a third party are not an endorsement, and their terms are between you and them.',
+    ],
+    see: [
+      { href: '/privacy', label: 'Sub-processors and what they handle' },
+      { href: '/integrations', label: 'What Looptake connects to' },
+    ],
+  },
+  {
+    id: 'warranties',
+    title: 'Warranties, and what we do not promise',
+    body: [
+      'The service is provided as it is and as available. To the fullest extent the law allows, we exclude implied warranties of merchantability, fitness for a particular purpose and non-infringement.',
+      'We do not promise that generated content will perform, that it will be accurate, that it will be unlike anyone else’s, or that a post will reach an audience. Views, followers and revenue depend on platforms and audiences that nobody in this agreement controls.',
+      'A brand context or script is produced by an automated system from your prompt or the pages of your website. It can be wrong, out of date, or miss something that matters. It is a draft for you to correct before you publish from it, not a statement of fact about your business.',
+      'Nothing in these terms excludes or limits liability that cannot lawfully be excluded or limited, including liability for fraud or fraudulent misrepresentation, and for death or personal injury caused by negligence.',
+    ],
+  },
+  {
+    id: 'liability',
+    title: 'Limitation of liability',
+    body: [
+      'Neither party is liable to the other for indirect, incidental, special or consequential loss, or for lost profits, lost revenue, lost data, lost views, lost followers or reputational harm, even where the possibility was known.',
+      'Our total aggregate liability for all claims arising in any twelve-month period is limited to the fees you paid us for the service in the twelve months before the event that gave rise to the claim.',
+      'We are not liable for a decision by a platform about your account or your content, for what you choose to publish, or for content generated on your instruction.',
+      'These limits apply however a claim arises, in contract, in tort, under statute or otherwise, and they survive termination of this agreement.',
+    ],
+  },
+  {
+    id: 'indemnity',
+    title: 'Indemnity',
+    body: [
+      'You will defend and indemnify us against third-party claims, damages, losses and reasonable legal costs arising from content you upload or publish through the service, from a breach by you of the acceptable use section, from your use of a person’s name, face or voice, and from your breach of a platform’s terms.',
+      'We will tell you about such a claim promptly, let you conduct the defence of it, and not settle it without your agreement.',
+    ],
+  },
+  {
+    id: 'law',
+    title: 'Law, disputes and the rest',
+    body: [
+      `Talk to us first. Most disputes are a support conversation, and ${SUPPORT_CONTACT_EMAIL} reaches a person.`,
+      'These terms are governed by the law stated in your order form. Where no order form states one, they are governed by the law of the place in which we are established, whose courts have non-exclusive jurisdiction.',
+      'If you are a consumer, none of that removes the protection of the mandatory law of the country you live in, or your right to bring proceedings there.',
+      'If a clause is held unenforceable, the rest of the agreement stands. A right we do not enforce straight away is not a right we have given up. You may not transfer this agreement without our consent, and we may transfer it to a company that takes over the business, on notice to you.',
+      'These terms, the privacy notice and any order form are the whole agreement between us about the service, and they replace anything said before.',
+    ],
+  },
+  {
+    id: 'changes',
+    title: 'Changes to these terms',
+    body: [
+      `This page is the current agreement. The date at the top of it is the date it last changed, and there is no other version in force.`,
+      `We can change these terms. A material change, meaning one that affects your rights, your content, your money or what you may publish, is announced at least ${POLICY_CHANGE_NOTICE_DAYS} days before it takes effect, by email to the team owner and on this page. A clarification or a corrected reference takes effect when it is published.`,
+      'If you do not accept a material change, close the account before it takes effect and we refund the unused part of the period.',
+      'Continuing to use the service after a change takes effect means you accept it.',
+    ],
+  },
+  {
+    id: 'contact',
+    title: 'Contact',
+    body: [
+      `Questions about these terms, about billing, or about whether something is allowed: ${SUPPORT_CONTACT_EMAIL}.`,
+      `Privacy requests, including access and deletion: ${PRIVACY_CONTACT_EMAIL}.`,
+      `Security reports: ${SECURITY_CONTACT_EMAIL}, and the disclosure policy is published at /.well-known/security.txt.`,
+    ],
+  },
+];
+
+const description =
+  'The agreement behind a Looptake account: you own the video it generates, what you may publish with it, and how plans, billing, refunds and liability work.';
+---
+
+<Base
+  title="Looptake terms of service: content, use and billing"
+  description={description}
+  crumbs={[]}
+  schema={[webPageSchema('Looptake terms of service', description, '/terms')]}
+>
+  <PageHero
+    title="Terms of service"
+    lede="The rules for using Looptake, the AI short-form video generator. You own what it makes. You are the publisher of what it posts."
+  >
+    <p class="lt-legal-meta">
+      <span class="lt-pill lt-num">
+        Last updated <time datetime={POLICY_LAST_UPDATED}>{POLICY_LAST_UPDATED_LABEL}</time>
+      </span>
+      <span class="lt-label lt-faint">
+        Applies to {SITE_ORIGIN}, the {SITE_NAME} app, the REST API, the CLI and the MCP server.
+      </span>
+    </p>
+  </PageHero>
+
+  <Section
+    title="The short version"
+    lede="Seven things to know. The clauses below are the agreement."
+    tight
+    id="summary"
+  >
+    <div class="lt-tldr">
+      <ul class="lt-tldr-list">
+        {
+          SUMMARY.map((item) => (
+            <li>
+              <strong>{item.lead}</strong> <span class="lt-dim">{item.body}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <Callout tone="warn" label="Not the agreement">
+      <p>
+        The summary above is a map of this document. The numbered clauses below are the
+        agreement, and where the two read differently, the clauses are what applies.
+      </p>
+    </Callout>
+  </Section>
+
+  <Section id="document" wide>
+    <div class="lt-legal">
+      <nav class="lt-legal-toc" aria-label="Sections of these terms">
+        <ol>
+          {
+            CLAUSES.map((clause, i) => (
+              <li>
+                <a href={`#${clause.id}`}>
+                  <span class="lt-num lt-faint">{i + 1}</span>
+                  {clause.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="lt-legal-body">
+        {
+          CLAUSES.map((clause, i) => (
+            <section class="lt-clause" id={clause.id}>
+              <h2>
+                <span class="lt-clause-n lt-num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                {clause.title}
+              </h2>
+              <div class="lt-prose lt-clause-body">
+                {clause.body.map((block) =>
+                  typeof block === 'string' ? (
+                    <p>{block}</p>
+                  ) : (
+                    <ul>
+                      {block.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  ),
+                )}
+                {clause.see && (
+                  <p class="lt-clause-see lt-label">
+                    See:{' '}
+                    {clause.see.map((ref, j) => (
+                      <>
+                        {j > 0 && <span aria-hidden="true"> · </span>}
+                        <a href={ref.href}>{ref.label}</a>
+                      </>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </Section>
+
+  <Section
+    title="The two documents that go with this one"
+    lede="What we do with data is in the privacy notice. What each plan includes and what each model costs is on the pricing page."
+    tight
+  >
+    <div class="lt-grid">
+      <LinkCard
+        href="/privacy"
+        title="Privacy notice"
+        blurb="What is processed, why, who else touches it, how long it is kept, and how to get a copy or have it deleted."
+        meta="Legal"
+      />
+      <LinkCard
+        href="/pricing"
+        title="Plans"
+        blurb="Every plan side by side, its unlimited models, and which actions use nothing at all."
+        meta="Pricing"
+      />
+      <LinkCard
+        href="/faq"
+        title="Common questions"
+        blurb="Ownership, disclosure, drafts, refunds and the other things people ask before signing up."
+        meta="FAQ"
+      />
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-legal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-3);
+    margin: 0;
+  }
+
+  .lt-legal-meta .lt-label {
+    max-width: 32rem;
+  }
+
+  .lt-tldr {
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-surface);
+    padding: var(--lt-space-8);
+    margin-bottom: var(--lt-space-6);
+  }
+
+  .lt-tldr-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  }
+
+  .lt-tldr-list li {
+    padding-left: var(--lt-space-6);
+    position: relative;
+    line-height: var(--lt-leading-body);
+  }
+
+  .lt-tldr-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: var(--lt-space-3);
+    height: 1px;
+    background: var(--lt-accent);
+  }
+
+  /* ── the document ─────────────────────────────────────────────────── */
+
+  .lt-legal {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: var(--lt-space-12);
+    align-items: start;
+  }
+
+  .lt-legal-toc {
+    position: sticky;
+    top: var(--lt-space-24);
+    max-height: calc(100svh - var(--lt-space-32));
+    overflow-y: auto;
+  }
+
+  .lt-legal-toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-legal-toc a {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: var(--lt-space-2);
+    padding: var(--lt-space-1) 0;
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-label);
+    color: var(--lt-ink-faint);
+    text-decoration: none;
+  }
+
+  .lt-legal-toc a:hover {
+    color: var(--lt-ink);
+  }
+
+  .lt-clause {
+    /* The anchor target must not land under the sticky header. */
+    scroll-margin-top: var(--lt-space-24);
+  }
+
+  .lt-clause + .lt-clause {
+    margin-top: var(--lt-space-16);
+    padding-top: var(--lt-space-16);
+    border-top: 1px solid var(--lt-line);
+  }
+
+  .lt-clause h2 {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: baseline;
+    font-size: var(--lt-step-title);
+    margin-bottom: var(--lt-space-6);
+  }
+
+  .lt-clause-n {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    font-weight: 500;
+    color: var(--lt-accent-text);
+  }
+
+  .lt-clause-body {
+    padding-left: 2.5rem;
+  }
+
+  .lt-clause-body :global(p),
+  .lt-clause-body :global(li) {
+    font-size: var(--lt-step-body);
+  }
+
+  .lt-clause-see {
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-clause-see :global(a) {
+    color: var(--lt-accent-text);
+  }
+
+  @media (max-width: 60rem) {
+    .lt-legal {
+      grid-template-columns: 1fr;
+      gap: var(--lt-space-8);
+    }
+
+    .lt-legal-toc {
+      position: static;
+      max-height: none;
+      padding-bottom: var(--lt-space-6);
+      border-bottom: 1px solid var(--lt-line);
+    }
+
+    .lt-legal-toc ol {
+      grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    }
+
+    .lt-clause h2 {
+      grid-template-columns: 1.75rem 1fr;
+    }
+
+    .lt-clause-body {
+      padding-left: 0;
+    }
+  }
+</style>

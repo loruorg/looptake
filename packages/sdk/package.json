@@ -1,0 +1,42 @@
+{
+  "name": "@looptake/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript client for the Looptake API: every endpoint typed, with retries, idempotency keys and a poller for lab runs.",
+  "keywords": [
+    "looptake",
+    "sdk",
+    "api-client",
+    "short-form-video",
+    "ai-video"
+  ],
+  "homepage": "https://looptake.com/developers/docs/sdk",
+  "license": "MIT",
+  "author": "Looptake",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test",
+    "check": "tsrs --noEmit",
+    "generate": "node scripts/generate.mjs",
+    "check:generated": "node scripts/generate.mjs --check"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "tsrs": "^7.1.0-rc.4"
+  }
+}

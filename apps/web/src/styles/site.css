@@ -1,0 +1,631 @@
+/*
+  The marketing site's design system: cinema at night. Loaded by `Base.astro` only, after
+  global.css, so `/app` is untouched. Every value is a token from theme.css.
+
+  Rules: video is the material, type is the poster, colour blocks (night, bone, REC) separate
+  sections. No borders on containers, no rules between sections, no pills, no italics.
+*/
+
+/* ── base ──────────────────────────────────────────────────────────────────── */
+
+.lt-site :where(h1, h2, h3) {
+  font-weight: 800;
+}
+
+.lt-site .lt-lede {
+  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.lt-site ::selection {
+  background: var(--lt-accent);
+  color: var(--lt-accent-ink);
+}
+
+/* The accent, as text: a word in a headline, a figure. */
+.lt-rec {
+  color: var(--lt-accent-text);
+}
+
+/* ── buttons ───────────────────────────────────────────────────────────────── */
+
+.lt-site .lt-btn {
+  min-height: 3rem;
+  padding: 0.75rem 1.375rem;
+  border: 0;
+  border-radius: 0.625rem;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.lt-site .lt-btn-primary {
+  background: var(--lt-accent);
+  color: var(--lt-accent-ink);
+  box-shadow: none;
+}
+
+.lt-site .lt-btn-primary:hover {
+  background: var(--lt-ink);
+  color: var(--lt-bg);
+}
+
+.lt-site .lt-btn-quiet {
+  background: var(--lt-surface);
+  color: var(--lt-ink);
+  box-shadow: none;
+}
+
+.lt-site .lt-btn-quiet:hover {
+  background: var(--lt-ink);
+  color: var(--lt-bg);
+}
+
+/* A large call to action: the hero and the closing band. */
+.lt-btn-xl {
+  min-height: 3.5rem;
+  padding-inline: 1.75rem;
+  font-size: 1.125rem;
+}
+
+.lt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lt-space-3);
+  align-items: center;
+}
+
+/* ── band: a full-bleed section, told apart from its neighbours by tone and scale ── */
+
+.lt-band {
+  position: relative;
+  padding-block: clamp(4.5rem, 3rem + 7vw, 10rem);
+  overflow: clip;
+}
+
+.lt-band-tight {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.lt-band-head {
+  display: grid;
+  gap: var(--lt-space-5);
+  max-width: 68rem;
+  margin-bottom: clamp(2.5rem, 1.5rem + 3.5vw, 5rem);
+}
+
+.lt-band-head h2 {
+  margin: 0;
+  font-size: var(--lt-step-display);
+  line-height: var(--lt-leading-display);
+}
+
+.lt-band-head p {
+  margin: 0;
+  max-width: 42rem;
+  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--lt-ink-dim);
+}
+
+.lt-band-head .lt-actions,
+.lt-band-head > .lt-btn {
+  margin-top: var(--lt-space-2);
+  justify-self: start;
+}
+
+/* Text left, media right, from a tablet up. */
+.lt-split {
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+}
+
+@media (min-width: 60rem) {
+  .lt-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .lt-split-flip > :first-child {
+    order: 2;
+  }
+}
+
+.lt-split .lt-band-head {
+  margin-bottom: 0;
+}
+
+/* ── tile: one clip, poster first, video when it nears the screen ─────────── */
+
+.lt-tile {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--lt-radius);
+  background: var(--lt-surface);
+  isolation: isolate;
+}
+
+.lt-tile[data-aspect='16:9'] {
+  aspect-ratio: 16 / 9;
+}
+
+.lt-tile[data-aspect='1:1'] {
+  aspect-ratio: 1;
+}
+
+.lt-tile > img,
+.lt-tile > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lt-tile > video {
+  opacity: 0;
+  transition: opacity var(--lt-dur-ui) var(--lt-ease-move);
+}
+
+.lt-tile > video[data-on] {
+  opacity: 1;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lt-tile > img,
+  .lt-tile > video {
+    transition:
+      opacity var(--lt-dur-ui) var(--lt-ease-move),
+      scale var(--lt-dur-slow) var(--lt-ease-enter);
+  }
+  .lt-tile:hover > img,
+  .lt-tile:hover > video {
+    scale: 1.04;
+  }
+}
+
+.lt-tile figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: grid;
+  gap: 0.125rem;
+  padding: 2.5rem 0.875rem 0.75rem;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.78), transparent);
+  color: #f4f1ea;
+}
+
+.lt-tile-title {
+  font-family: var(--lt-font-display);
+  font-weight: 700;
+  font-size: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem);
+  line-height: 1.15;
+  font-variation-settings: 'wdth' var(--lt-wdth-tight);
+}
+
+.lt-tile-meta {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: #c9c5bd;
+}
+
+/* A label that names what the tile shows: a camera move, a step. Sits top left. */
+.lt-tile-label {
+  position: absolute;
+  inset: 0.75rem auto auto 0.875rem;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--lt-font-display);
+  font-weight: 800;
+  font-size: clamp(1.125rem, 0.9rem + 1vw, 1.75rem);
+  line-height: 1;
+  color: #f4f1ea;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.6);
+  font-variation-settings: 'wdth' var(--lt-wdth-tight);
+}
+
+/* The whole tile is the link when it has one. */
+.lt-tile-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* ── tiles: a grid that scrolls sideways on a phone ───────────────────────── */
+
+.lt-tiles {
+  --lt-cols: 4;
+  display: grid;
+  gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+  grid-template-columns: repeat(var(--lt-cols), minmax(0, 1fr));
+}
+
+.lt-tiles[data-cols='3'] {
+  --lt-cols: 3;
+}
+
+.lt-tiles[data-cols='5'] {
+  --lt-cols: 5;
+}
+
+@media (max-width: 47.99rem) {
+  .lt-tiles {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--lt-gutter));
+    padding-inline: var(--lt-gutter);
+    scroll-padding-inline: var(--lt-gutter);
+  }
+  .lt-tiles::-webkit-scrollbar {
+    display: none;
+  }
+  .lt-tiles > * {
+    scroll-snap-align: start;
+  }
+  .lt-tiles[data-aspect='16:9'] {
+    grid-auto-columns: 86%;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .lt-tiles {
+    --lt-cols: 3;
+  }
+  .lt-tiles[data-cols='5'] > :nth-child(n + 4),
+  .lt-tiles:not([data-cols]) > :nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* ── wall: rows of clips drifting sideways, in opposite directions ────────── */
+
+.lt-wall {
+  display: grid;
+  gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+  overflow: hidden;
+}
+
+.lt-wall-row {
+  display: flex;
+  gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+  width: max-content;
+}
+
+.lt-wall-row > .lt-tile {
+  flex: none;
+  width: clamp(8.5rem, 5rem + 12vw, 16rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lt-wall-row {
+    animation: lt-drift var(--lt-wall-speed, 90s) linear infinite;
+  }
+  .lt-wall-row[data-reverse] {
+    animation-direction: reverse;
+  }
+  .lt-wall:hover .lt-wall-row,
+  .lt-wall:focus-within .lt-wall-row {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-wall {
+    overflow-x: auto;
+  }
+  .lt-wall-row [data-copy] {
+    display: none;
+  }
+}
+
+@keyframes lt-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── marquee: a line of words that never stops ────────────────────────────── */
+
+.lt-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--lt-font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 1.2rem + 6vw, 7.5rem);
+  line-height: 1.05;
+  font-variation-settings: 'wdth' var(--lt-wdth-tight);
+}
+
+.lt-marquee-row {
+  display: flex;
+  width: max-content;
+  gap: 0.5em;
+}
+
+.lt-marquee-row + .lt-marquee-row {
+  color: var(--lt-ink-faint);
+}
+
+.lt-marquee-row span::after {
+  content: '/';
+  margin-left: 0.5em;
+  color: var(--lt-accent-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lt-marquee-row {
+    animation: lt-drift var(--lt-wall-speed, 60s) linear infinite;
+  }
+  .lt-marquee-row[data-reverse] {
+    animation-direction: reverse;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-marquee {
+    white-space: normal;
+  }
+  .lt-marquee-row {
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .lt-marquee-row [data-copy] {
+    display: none;
+  }
+}
+
+/* ── figures: big numbers that count up once ──────────────────────────────── */
+
+.lt-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lt-space-8) clamp(2rem, 1rem + 4vw, 5rem);
+  margin: 0 0 clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  padding: 0;
+  list-style: none;
+}
+
+.lt-figure {
+  display: grid;
+  gap: var(--lt-space-1);
+}
+
+.lt-figure b {
+  font-family: var(--lt-font-display);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 2rem + 6vw, 8rem);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  color: var(--lt-accent-text);
+  font-variation-settings: 'wdth' var(--lt-wdth-tight);
+}
+
+.lt-figure span {
+  font-size: var(--lt-step-ui);
+  color: var(--lt-ink-dim);
+}
+
+/* ── points: short claims, a bold line and a body ─────────────────────────── */
+
+.lt-points {
+  display: grid;
+  gap: var(--lt-space-8) var(--lt-space-12);
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lt-points h3 {
+  margin: 0 0 var(--lt-space-2);
+  font-size: var(--lt-step-title);
+  line-height: 1.1;
+}
+
+.lt-points p {
+  margin: 0;
+  color: var(--lt-ink-dim);
+  max-width: 34rem;
+}
+
+/* ── FAQ ───────────────────────────────────────────────────────────────────── */
+
+.lt-site .lt-faq-list {
+  border-top: 0;
+  max-width: 60rem;
+  display: grid;
+  gap: var(--lt-space-2);
+}
+
+.lt-site .lt-faq {
+  border-bottom: 0;
+  border-radius: var(--lt-radius);
+  background: var(--lt-surface);
+  padding-inline: clamp(1rem, 0.6rem + 1.5vw, 1.75rem);
+}
+
+.lt-site .lt-faq summary {
+  padding-block: var(--lt-space-5);
+  font-family: var(--lt-font-display);
+  font-weight: 700;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  line-height: 1.2;
+  font-variation-settings: 'wdth' var(--lt-wdth-tight);
+}
+
+.lt-site .lt-faq-mark {
+  color: var(--lt-accent-text);
+}
+
+.lt-site .lt-faq > *:not(summary) {
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+}
+
+/* ── steps: how to make it, in order ──────────────────────────────────────── */
+
+.lt-howto {
+  display: grid;
+  gap: var(--lt-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.lt-howto li {
+  display: grid;
+  align-content: start;
+  gap: var(--lt-space-3);
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border-radius: var(--lt-radius-lg);
+  background: var(--lt-surface);
+}
+
+.lt-howto h3 {
+  margin: 0;
+  font-size: var(--lt-step-title);
+  line-height: 1.1;
+}
+
+.lt-howto p {
+  margin: 0;
+  color: var(--lt-ink-dim);
+}
+
+/* ── table: plans and comparisons on the ground, no grid lines ────────────── */
+
+.lt-site .lt-table-wrap {
+  border: 0;
+  border-radius: var(--lt-radius-lg);
+  background: var(--lt-surface);
+}
+
+.lt-site .lt-table th,
+.lt-site .lt-table td {
+  border-bottom: 0;
+  padding: var(--lt-space-4) var(--lt-space-5);
+  vertical-align: top;
+}
+
+.lt-site .lt-table thead th {
+  background: transparent;
+  font-family: var(--lt-font-display);
+  font-size: var(--lt-step-ui);
+  font-weight: 800;
+  color: var(--lt-ink);
+}
+
+.lt-site .lt-table tbody tr:nth-child(odd) {
+  background: var(--lt-bg);
+}
+
+.lt-site .lt-table tbody th {
+  font-weight: 650;
+  text-align: left;
+}
+
+/* ── links: a list of internal links as big type ──────────────────────────── */
+
+.lt-links {
+  display: grid;
+  gap: var(--lt-space-2) var(--lt-space-8);
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lt-links a {
+  display: grid;
+  gap: var(--lt-space-1);
+  padding: var(--lt-space-4) 0;
+  text-decoration: none;
+}
+
+.lt-links a b {
+  font-family: var(--lt-font-display);
+  font-weight: 800;
+  font-size: var(--lt-step-title);
+  line-height: 1.1;
+  font-variation-settings: 'wdth' var(--lt-wdth-tight);
+  transition: color var(--lt-dur-fast) var(--lt-ease-move);
+}
+
+.lt-links a span {
+  color: var(--lt-ink-dim);
+  font-size: var(--lt-step-ui);
+}
+
+.lt-links a:hover b {
+  color: var(--lt-accent-text);
+}
+
+/* ── the closing band ─────────────────────────────────────────────────────── */
+
+.lt-close-band {
+  padding-block: clamp(5rem, 3rem + 9vw, 12rem);
+}
+
+.lt-close-band h2 {
+  margin: 0 0 var(--lt-space-8);
+  font-size: var(--lt-step-hero);
+  line-height: var(--lt-leading-hero);
+  max-width: 14ch;
+}
+
+.lt-close-band p {
+  margin: 0 0 var(--lt-space-8);
+  max-width: 38rem;
+  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+  color: var(--lt-ink-dim);
+}
+
+/* ── older pages: the same poster type and no pills ───────────────────────── */
+
+.lt-site .lt-hero-inner h1 {
+  font-size: clamp(2.75rem, 1.2rem + 5.5vw, 6.5rem);
+  line-height: 0.92;
+}
+
+/* A pill is a label, so it is set as one: accent text, no capsule. */
+.lt-site .lt-pill {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lt-accent-text);
+  font-weight: 700;
+}
+
+.lt-site .lt-tone-dot {
+  display: none;
+}
+
+/* Cards on the night ground are a step of grey, never a bordered box. */
+.lt-site .lt-card {
+  border: 0;
+  background: var(--lt-surface);
+}
+
+.lt-site .lt-frame,
+.lt-site .lt-media {
+  border: 0;
+}
+
+/* Labels over media are text with a shadow, not chips. */
+.lt-site .lt-chip-light,
+.lt-site .lt-chip-over {
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: #f4f1ea;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.7);
+}

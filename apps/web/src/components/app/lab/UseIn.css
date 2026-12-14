@@ -1,0 +1,23 @@
+/*
+  The "Use in" menu. A popover in the top layer, placed under its button by `UseIn.tsx`; the
+  look is `.lt-nav-pop`'s.
+*/
+.lt-use-in-pop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  max-height: min(24rem, calc(100vh - 1rem));
+  overflow: auto;
+  color: var(--lt-ink);
+}
+
+.lt-use-in-pop:popover-open {
+  animation: lt-pop-in var(--lt-dur-ui) var(--lt-ease-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-use-in-pop:popover-open {
+    animation: none;
+  }
+}

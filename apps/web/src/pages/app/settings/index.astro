@@ -1,0 +1,253 @@
+---
+/**
+ * Settings: the team. `client:load`, because it opens on a text field.
+ */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import TeamSettings from '../../../components/app/TeamSettings.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="Team and members"
+  description="Rename the team, invite people by email, set each role and the workspaces it can reach, and remove a member."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Settings</h1>
+      <p>The team holds the plan and the people. Brands live in workspaces.</p>
+    </div>
+  </div>
+
+  <SettingsNav current="team" />
+
+  <TeamSettings client:load />
+</App>
+
+<style is:global>
+  /*
+    Global, because React creates this markup at runtime. Shared chrome is in `app-screen.css`;
+    the shared settings pieces (`lt-settings-*`) are in `SettingsNav.astro`.
+  */
+
+  .lt-team-lede {
+    margin: 0 0 var(--lt-space-3);
+    font-size: var(--lt-step-label);
+  }
+
+  /* The role select is narrower than a text field: it holds one of six words. */
+  .lt-role-field {
+    flex: none;
+  }
+
+  .lt-team-screen .lt-row-actions .lt-select {
+    min-width: 8.5rem;
+    min-height: var(--lt-control-h-sm);
+    padding-block: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .lt-team-screen .lt-row-actions .lt-select {
+      font-size: var(--lt-step-label);
+    }
+  }
+
+  /* An invite has no person behind it yet: a dashed ring instead of a colour. */
+  .lt-mono-mark.lt-mono-pending {
+    border: 1px dashed var(--lt-mark);
+    background: var(--lt-bg);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-role-badge {
+    font-weight: 600;
+  }
+
+  /* The team as read by somebody who cannot rename it. */
+  .lt-team-card {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-team-card .lt-mono-mark {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-team-card p {
+    margin: 0;
+  }
+
+  .lt-team-card-name {
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  /* The invite: email, role and reach side by side, the button in the card's footer. */
+  .lt-team-invite-row {
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  @media (max-width: 56rem) {
+    .lt-team-invite-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .lt-team-invite-row > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .lt-team-invite-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .lt-team-invite-owner {
+    padding-top: 1.625rem;
+  }
+
+  .lt-team-invite .lt-error,
+  .lt-team-invite > .lt-error {
+    margin-top: var(--lt-space-4);
+  }
+
+  /* The workspace picker under an invite or a member row. */
+  .lt-scope {
+    gap: var(--lt-space-2);
+  }
+
+  .lt-scope > legend {
+    margin-bottom: var(--lt-space-1);
+  }
+
+  .lt-scope .lt-choice {
+    align-items: center;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-scope .lt-choice input {
+    margin: 0;
+    accent-color: var(--lt-ink);
+  }
+
+  .lt-scope-list {
+    display: grid;
+    gap: var(--lt-space-2);
+    padding: var(--lt-space-2) 0 0 var(--lt-space-6);
+  }
+
+  /* What each role grants: a row of small tiles under the invite, each with its pastel. */
+  .lt-roles {
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: var(--lt-space-2);
+    margin-top: var(--lt-space-3);
+  }
+
+  .lt-roles > div {
+    gap: var(--lt-space-1);
+    padding: var(--lt-space-3);
+    border: 1px solid var(--lt-line-soft);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-surface);
+  }
+
+  .lt-roles dt {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  .lt-roles dt::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--tone-strong, var(--lt-mark));
+  }
+
+  .lt-roles dd {
+    color: var(--lt-ink-dim);
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+  }
+
+  /* A note that belongs to one row rather than to the list. It takes the full width of the row
+     so it reads as a sentence about the person above it. */
+  .lt-note-inline {
+    flex: 1 1 100%;
+    color: var(--lt-ink-dim);
+  }
+
+  @media (min-width: 40rem) {
+    .lt-team-screen .lt-row > .lt-note-inline {
+      margin-left: calc(2rem + var(--lt-space-3));
+    }
+  }
+
+  /*
+    The last owner's row: the role and the reason in the controls' slot, with a capped width so
+    rows stay aligned.
+  */
+  .lt-role-fixed {
+    flex: 0 1 22rem;
+    max-width: 22rem;
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-role-fixed strong {
+    color: var(--lt-ink);
+  }
+
+  @media (min-width: 56rem) {
+    .lt-role-fixed {
+      text-align: right;
+    }
+  }
+
+  /* Two-factor: a mark, the sentence and the button on one line while there is room. */
+  .lt-team-2fa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-3) var(--lt-space-4);
+  }
+
+  .lt-team-2fa > p {
+    margin: 0;
+  }
+
+  .lt-team-2fa > .lt-dim {
+    flex: 1 1 18rem;
+  }
+
+  .lt-team-2fa-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--lt-radius-sm);
+    background: linear-gradient(135deg, var(--lt-pastel-lavender), var(--lt-pastel-sky));
+    color: var(--lt-ink);
+  }
+
+  .lt-access {
+    display: grid;
+    gap: var(--lt-space-3);
+    padding: var(--lt-space-3);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-surface);
+  }
+</style>

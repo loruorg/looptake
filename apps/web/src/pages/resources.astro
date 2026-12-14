@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import LinkCard from '../components/LinkCard.astro';
+import { itemListSchema, webPageSchema, type ListItemEntry } from '../lib/schema';
+import { SITE_NAME } from '../lib/site';
+
+interface Entry extends ListItemEntry {
+  readonly meta: string;
+}
+
+const TOOLS: readonly Entry[] = [
+  {
+    name: 'Hook analyzer',
+    href: '/hook-analyzer',
+    meta: 'Analyzer',
+    description: 'Score the first line of a video and see which words help or hurt.',
+  },
+  {
+    name: 'Caption length checker',
+    href: '/caption-length-checker',
+    meta: 'Checker',
+    description: 'Check that a caption and its hashtags fit TikTok, Instagram and YouTube.',
+  },
+  {
+    name: 'Stat video maker',
+    href: '/stat-video-maker',
+    meta: 'Generator',
+    description: 'One number, counted up, in a vertical video.',
+  },
+  {
+    name: 'Free AI UGC generator',
+    href: '/free-ai-ugc-generator',
+    meta: 'Generator',
+    description: 'Write a short script, pick a presenter, get a UGC-style video.',
+  },
+  {
+    name: 'TikTok to MP3',
+    href: '/tiktok-to-mp3',
+    meta: 'Extractor',
+    description: 'Get the audio from a public TikTok as a file.',
+  },
+  {
+    name: 'Reel to MP3',
+    href: '/reel-to-mp3',
+    meta: 'Extractor',
+    description: 'Get the audio from a public Instagram Reel.',
+  },
+  {
+    name: 'Shorts to MP3',
+    href: '/shorts-to-mp3',
+    meta: 'Extractor',
+    description: 'Get the audio from a public YouTube Short.',
+  },
+];
+
+const GUIDES: readonly Entry[] = [
+  {
+    name: 'Viral content principles',
+    href: '/viral-content-principles',
+    meta: 'Guide',
+    description: 'Hooks, retention, loops and captions, in one short page.',
+  },
+  {
+    name: 'Blog',
+    href: '/blog',
+    meta: 'Articles',
+    description: 'Posts on hooks, formats, faceless video and posting cadence.',
+  },
+];
+
+const ALL: readonly Entry[] = [...TOOLS, ...GUIDES];
+---
+
+<Base
+  title="Free TikTok, Reels and Shorts tools | Looptake"
+  description="Free short-form video tools from Looptake: a hook analyzer, caption length checker, stat video maker, AI UGC generator and TikTok, Reel and Shorts to MP3."
+  crumbs={[]}
+  schema={[
+    itemListSchema(ALL, `Free tools and guides from ${SITE_NAME}`),
+    webPageSchema('Free tools and guides', 'Free short-form video tools and guides from Looptake.', '/resources'),
+  ]}
+>
+  <PageHero
+    title="Free short-form video tools"
+    lede="Small tools for TikTok, Reels and Shorts. No card needed."
+    mood="happy"
+  />
+
+  <Section title="Tools" id="tools">
+    <ul class="lt-res-grid" role="list" data-stagger>
+      {
+        TOOLS.map((tool) => (
+          <li class="lt-lift">
+            <LinkCard href={tool.href} title={tool.name} blurb={tool.description} meta={tool.meta} />
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="Guides" raised id="guides">
+    <ul class="lt-res-grid" role="list" data-stagger>
+      {
+        GUIDES.map((guide) => (
+          <li class="lt-lift">
+            <LinkCard href={guide.href} title={guide.name} blurb={guide.description} meta={guide.meta} />
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section narrow centered tight>
+    <div class="lt-res-close" data-reveal>
+      <h2>Want the whole video?</h2>
+      <p class="lt-lede">Describe it in one sentence. Looptake writes, renders and posts it.</p>
+      <p class="lt-cluster" style="justify-content:center">
+        <a class="lt-btn lt-btn-primary" href="/ai-video-generator">AI video generator</a>
+        <a class="lt-btn lt-btn-quiet" href="/pricing">Pricing</a>
+      </p>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-res-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+  .lt-res-close {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--lt-space-6);
+  }
+  .lt-res-close .lt-lede {
+    margin: 0;
+  }
+</style>

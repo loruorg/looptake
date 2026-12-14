@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import LinkCard from '../components/LinkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import Code from '../components/Code.astro';
+import { ENDPOINT_COUNT, KEY_SCOPES, MCP_TOOL_COUNT, MCP_TOOLS } from '../data/api-spec';
+import { API_KEY_PREFIX, MCP_PACKAGE, MCP_URL, SITE_NAME } from '../lib/site';
+import { webPageSchema, faqSchema, type FaqEntry } from '../lib/schema';
+
+const TITLE = 'Looptake for AI agents: MCP, llms.txt and OpenAPI';
+const DESCRIPTION = `Let an AI agent make and post viral short-form videos with ${SITE_NAME}: a hosted or local MCP server, llms.txt, llms-full.txt and an OpenAPI 3.1 document.`;
+
+const key = `${API_KEY_PREFIX}…`;
+const guarded = MCP_TOOLS.filter((t) => t.confirm).length;
+const readOnly = KEY_SCOPES.filter((s) => s.name.endsWith(':read')).map((s) => s.name);
+
+const FILES = [
+  { href: '/llms.txt', title: '/llms.txt', blurb: 'Short index: what Looptake is, API essentials and a map of the site.' },
+  { href: '/llms-full.txt', title: '/llms-full.txt', blurb: `Everything in one file: all ${ENDPOINT_COUNT} endpoints with examples, the guides and every page.` },
+  { href: '/openapi/v1.json', title: '/openapi/v1.json', blurb: 'OpenAPI 3.1, for generating a client or tool definitions.' },
+  { href: '/developers/docs/mcp', title: 'MCP setup', blurb: 'Config for Claude Code, Claude Desktop and Cursor.' },
+];
+
+const hosted = `{
+  "mcpServers": {
+    "looptake": {
+      "url": "${MCP_URL}",
+      "headers": { "Authorization": "Bearer ${key}" }
+    }
+  }
+}`;
+
+const local = `{
+  "mcpServers": {
+    "looptake": {
+      "command": "npx",
+      "args": ["-y", "${MCP_PACKAGE}"],
+      "env": { "LOOPTAKE_API_KEY": "${key}" }
+    }
+  }
+}`;
+
+const TIPS = [
+  'Call looptake_get_me first. It shows the team, the plan, the month’s usage and the scopes on the key.',
+  'Read the workspace brand before generating, so ideas fit the brand.',
+  'Generate wide and keep one. Ideas use little; AI media uses the most of the plan.',
+  'Preview with looptake_preview_post before you create a post.',
+  'Ask a person before you publish. Offer a Looptake draft for the first post: it stays in Looptake until a person publishes it.',
+  'Send an Idempotency-Key on every write over HTTP. The MCP server and CLI do this for you.',
+  'Use an lt_test_ key while you build. It never posts.',
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Hosted or local MCP?',
+    a: `Hosted: point a client at ${MCP_URL} with your API key as a Bearer token, nothing to install. Local: run npx ${MCP_PACKAGE} with LOOPTAKE_API_KEY set, and the key stays on your machine. Same tools.`,
+  },
+  {
+    q: 'Can an agent publish without a person?',
+    a: `Only if its key has posts:write. Publishing, spending and destructive tools also need confirm: true in the call. ${guarded} of ${MCP_TOOL_COUNT} tools are guarded this way.`,
+  },
+  {
+    q: 'Is agent access on every account?',
+    a: 'Yes. The API, CLI and MCP server are on every account, with no extra fee.',
+  },
+];
+---
+
+<Base
+  title={TITLE}
+  description={DESCRIPTION}
+  ogImage="/og/developers.png"
+  crumbs={[]}
+  schema={[webPageSchema(TITLE, DESCRIPTION, '/agents'), faqSchema(faq)]}
+>
+  <PageHero
+    title="Looptake for AI agents"
+    lede="Give an agent a sentence and an API key. It can generate, edit, schedule and post viral short-form videos through MCP or plain HTTP."
+    cta={{ href: '/developers/docs/mcp', label: 'Connect MCP' }}
+    secondary={{ href: '/llms-full.txt', label: 'Read llms-full.txt' }}
+    mood="think"
+  />
+
+  <Section title="Machine-readable files" id="files">
+    <div class="lt-grid lt-grid-2" data-stagger>
+      {FILES.map((f) => <LinkCard href={f.href} title={f.title} blurb={f.blurb} />)}
+    </div>
+  </Section>
+
+  <Section
+    title={`MCP server, ${MCP_TOOL_COUNT} tools`}
+    lede={`Hosted over Streamable HTTP at ${MCP_URL}, or local over stdio. Tools match the REST API and only appear when the key has their scope.`}
+    raised
+    id="mcp"
+  >
+    <div class="lt-grid lt-grid-2" data-reveal>
+      <Code code={hosted} lang="json" title="Hosted" />
+      <Code code={local} lang="json" title="Local" />
+    </div>
+    <p class="lt-dim lt-agents-note">
+      Read-only key for a safe start: <code>{readOnly.join(', ')}</code>. Full setup per client in{' '}
+      <a href="/developers/docs/mcp">the MCP docs</a>.
+    </p>
+  </Section>
+
+  <Section title="Tips for agents" narrow id="tips">
+    <ol class="lt-agents-tips" data-stagger>
+      {TIPS.map((t) => <li>{t}</li>)}
+    </ol>
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section title="More" id="more">
+    <div class="lt-grid" data-stagger>
+      <LinkCard href="/developers" title="Developers" blurb="REST API, CLI and MCP overview." />
+      <LinkCard href="/developers/reference" title="API reference" blurb={`All ${ENDPOINT_COUNT} endpoints with examples.`} />
+      <LinkCard href="/developers/docs/cli" title="CLI" blurb="npx looptake, for scripts and CI." />
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-agents-note {
+    margin-top: var(--lt-space-6);
+    font-size: var(--lt-step-label);
+    overflow-wrap: anywhere;
+  }
+
+  .lt-agents-tips {
+    display: grid;
+    gap: var(--lt-space-3);
+    padding-left: var(--lt-space-6);
+    margin: 0;
+  }
+</style>

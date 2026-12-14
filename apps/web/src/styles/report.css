@@ -1,0 +1,36 @@
+/*
+  The shared analytics report page (`src/pages/report/index.astro`), on top of `global.css`,
+  `app-screen.css` and `review.css`. Uses the reviewer frame and the product's `.lt-stats` and
+  `.lt-table`. Adds section stacking and the post cell (caption plus provenance, no link: the
+  report carries no `postId`).
+*/
+
+/* The island's sections, spaced like the review list they sit in place of. */
+.lt-rp {
+  display: grid;
+  gap: var(--lt-space-8);
+  align-content: start;
+}
+
+.lt-rp-head {
+  display: grid;
+  gap: var(--lt-space-2);
+}
+
+/*
+  Who the link was made for, at reading size, so the recipient sees it is meant for them.
+*/
+.lt-rp-for {
+  margin: 0;
+  font-size: var(--lt-step-body);
+  color: var(--lt-ink);
+}
+
+/*
+  The caption cell gets its own measure, so a long caption does not push the counters off screen.
+*/
+.lt-rp-post {
+  font-weight: 400;
+  min-width: 16rem;
+  max-width: 28rem;
+}

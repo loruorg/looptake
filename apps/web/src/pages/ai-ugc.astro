@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import LinkCard from '../components/LinkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import Prose from '../components/Prose.astro';
+import PhoneDemo from '../components/motion/PhoneDemo.astro';
+import { UGC_CHARACTERS } from '../data/characters';
+import { unitUsd } from '../data/plans';
+import { formatUsd } from '../lib/catalog';
+import { webPageSchema, faqSchema, type FaqEntry } from '../lib/schema';
+
+const studio = formatUsd(unitUsd('studio_render'));
+const perSecond = formatUsd(unitUsd('influencer_video_per_second'));
+
+const features = [
+  { title: 'Creator-style hooks', body: 'Hooks written the way creators talk, scored before you spend on media.' },
+  { title: 'AI presenters', body: 'Hand-held, room-lit delivery to camera. Use a preset or your own [AI avatar](/ai-influencers).' },
+  { title: 'Product from a URL', body: 'Paste a product page. Looptake reads it and writes about your product.' },
+  { title: 'Variants for testing', body: 'Several hooks and presenters per product, so you can test before you scale.' },
+];
+
+const steps = [
+  { title: 'Paste the product URL', body: 'Or describe the product in one sentence.' },
+  { title: 'Pick a presenter and an angle', body: 'Problem and solution, unboxing, review or before and after.' },
+  { title: 'Generate variants', body: 'Compare viral scores. Edit any line in the scene editor.' },
+  { title: 'Run them', body: 'Download for TikTok and Meta ads, or [auto-post](/auto-post-to-instagram) as organic posts.' },
+];
+
+const scenes = [
+  { hook: 'I did not expect this to work', caption: 'Two weeks in and my skin actually looks different', hue: 330 },
+  { hook: 'Things I wish I bought sooner', caption: 'This one replaced three apps on my phone', hue: 200 },
+  { hook: 'Honest review after 30 days', caption: 'Here is what nobody tells you about it', hue: 40 },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Can I use AI UGC in paid ads?',
+    a: 'Yes. You own the output, including for TikTok and Meta ads. Do not present an AI presenter as a real customer or a real named person.',
+  },
+  {
+    q: 'What does one AI UGC video cost?',
+    a: `Renders use your plan at the provider’s price: ${perSecond} per second of talking-head video, ${studio} per studio render. Editing and posting are free, and a script uses a little. See [pricing](/pricing).`,
+  },
+  {
+    q: 'Do I have to disclose that it is AI?',
+    a: 'Where the platform or ad network requires it, yes. Treat disclosure as the default.',
+  },
+  {
+    q: 'Can I try it without an account?',
+    a: 'Yes. The [free AI UGC generator](/free-ai-ugc-generator) writes a UGC script with no sign-up.',
+  },
+];
+---
+
+<Base
+  title="AI UGC ads for TikTok and Meta | Looptake"
+  description="Make AI UGC ads for TikTok and Meta from a product URL: creator-style hooks, AI presenters and several variants to test, without filming or hiring creators."
+  crumbs={[]}
+  schema={[
+    webPageSchema(
+      'AI UGC ads with Looptake',
+      'Creator-style AI UGC video ads for TikTok and Meta, made from a product URL, with variants for testing.',
+      '/ai-ugc',
+    ),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    kicker="AI UGC"
+    title="AI UGC ads for TikTok and Meta"
+    lede="Creator-style video ads from a product link. No creators to brief, no shipping samples, no waiting."
+    cta={{ href: '/app/sign-up', label: 'Make a UGC ad free' }}
+    secondary={{ href: '/free-ai-ugc-generator', label: 'Free UGC script' }}
+    mood="happy"
+  />
+
+  <Section title="Ads that look filmed on a phone" id="features">
+    <div class="ugc-split">
+      <ul class="ugc-list" role="list" data-stagger>
+        {
+          features.map((f) => (
+            <li class="lt-card lt-lift">
+              <h3 class="ugc-h">{f.title}</h3>
+              <p class="lt-dim"><Prose text={f.body} /></p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="ugc-phone" data-reveal>
+        <PhoneDemo scenes={scenes} />
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Presenter presets" lede="Start from a preset, or describe your own presenter." raised id="presenters">
+    <ul class="lt-grid ugc-list" role="list" data-stagger>
+      {
+        UGC_CHARACTERS.map((c) => (
+          <li class="lt-card lt-lift">
+            <h3 class="ugc-h">{c.name}</h3>
+            <p class="lt-dim">{c.blurb}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="How to make an AI UGC ad" id="how">
+    <div data-reveal>
+      <Steps steps={steps} horizontal />
+    </div>
+  </Section>
+
+  <Section title="Related" raised id="next">
+    <div class="lt-grid" data-stagger>
+      <LinkCard href="/ai-influencers" title="AI avatars" blurb="One presenter across a campaign." />
+      <LinkCard href="/viral-video-remix" title="Viral video remix" blurb="Remake an ad that already works." />
+      <LinkCard href="/ai-video-generator" title="AI video generator" blurb="Any short from one sentence." />
+      <LinkCard href="/for/agencies" title="For agencies" blurb="UGC for every client, with approvals." />
+    </div>
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+</Base>
+
+<style>
+  .ugc-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: var(--lt-space-12);
+    align-items: center;
+  }
+  .ugc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+  .ugc-split .ugc-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  }
+  .ugc-h {
+    font-size: var(--lt-step-body);
+    margin: 0 0 var(--lt-space-2);
+  }
+  .ugc-list p {
+    margin: 0;
+  }
+  .ugc-phone {
+    display: grid;
+    place-items: center;
+  }
+  @media (max-width: 52rem) {
+    .ugc-split {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+source: crates/agent/src/lab.rs
+expression: transcript(&request)
+---
+task: script_writing
+schema: lab_look_v1
+maxOutputTokens: 2000
+
+--- system ---
+You describe the visual style of an image so it can be applied to other shots. Describe only the style: camera, lens, film stock, grade, light and colour. Never the subject, the place or what happens. Plain physical terms a cinematographer uses; no sales words.
+
+--- user ---
+Describe the look of this image.
+[image: https://cdn.looptake.com/ref/night.jpg]
+
+--- schema ---
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "summary",
+    "camera",
+    "lens",
+    "stock",
+    "grade",
+    "light",
+    "palette"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "A two to four word name for the look."
+    },
+    "summary": {
+      "type": "string",
+      "description": "One line a person reads to recognise it."
+    },
+    "camera": {
+      "type": "string",
+      "description": "The camera or device it looks shot on."
+    },
+    "lens": {
+      "type": "string",
+      "description": "Focal length, aperture feel, distortion."
+    },
+    "stock": {
+      "type": "string",
+      "description": "Film stock or sensor character: grain, halation, noise."
+    },
+    "grade": {
+      "type": "string",
+      "description": "The colour grade: contrast, saturation, colour cast."
+    },
+    "light": {
+      "type": "string",
+      "description": "The light: source, direction, hardness, colour."
+    },
+    "palette": {
+      "type": "array",
+      "description": "The dominant colours, as hex codes like #1a1a2e.",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      }
+    }
+  }
+}

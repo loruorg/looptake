@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import LinkCard from '../components/LinkCard.astro';
+import { PLATFORM_INFO, WEBHOOK_EVENTS, secondsLabel, units } from '../data/platforms';
+import { IMPORT_MAX_ROWS } from '../data/importLimits';
+import { SITE_NAME, CLI_PACKAGE, API_BASE, API_KEY_PREFIX, MCP_URL, MCP_PACKAGE } from '../lib/site';
+import { itemListSchema, webPageSchema, type ListItemEntry } from '../lib/schema';
+
+const CONNECTIONS: readonly ListItemEntry[] = [
+  { name: 'ViceVox', href: '/integrations#vicevox', description: 'Publish to the accounts you connected in ViceVox.' },
+  ...PLATFORM_INFO.map((p) => ({ name: p.name, href: p.page, description: p.blurb })),
+  { name: 'REST API', href: '/developers/reference', description: `Everything in the app, at ${API_BASE}.` },
+  { name: 'CLI', href: '/developers/docs/cli', description: `npx ${CLI_PACKAGE}: make, schedule and post from a terminal.` },
+  { name: 'MCP server', href: '/developers/docs/mcp', description: 'Hosted or local. Let an AI agent make and post videos.' },
+  { name: 'Webhooks', href: '/developers/reference', description: 'Events sent to your endpoint when a post or render changes.' },
+  { name: 'CSV import', href: '/developers/reference', description: `Up to ${IMPORT_MAX_ROWS} videos from one spreadsheet.` },
+];
+
+const mcpConfig = `{
+  "mcpServers": {
+    "looptake": {
+      "url": "${MCP_URL}",
+      "headers": { "Authorization": "Bearer ${API_KEY_PREFIX}..." }
+    }
+  }
+}`;
+---
+
+<Base
+  title="Looptake integrations | ViceVox and APIs"
+  description="Schedule videos for TikTok, Instagram, YouTube and nine more networks through ViceVox. Use the Looptake app, REST API, CLI, MCP server or webhooks."
+  crumbs={[]}
+  schema={[
+    webPageSchema(
+      'Looptake integrations',
+      'ViceVox publishing, REST API, CLI, MCP server, webhooks and CSV import.',
+      '/integrations',
+    ),
+    itemListSchema(CONNECTIONS, `${SITE_NAME} integrations`),
+  ]}
+>
+  <PageHero
+    kicker="Integrations"
+    title="Integrations"
+    lede="Looptake publishes through ViceVox. Connect your accounts in ViceVox, then schedule videos for them from Looptake."
+    cta={{ href: '/app/sign-up', label: 'Connect an account' }}
+    secondary={{ href: '/developers', label: 'Developer docs' }}
+    mood="think"
+  />
+
+  <Section title="ViceVox" narrow id="vicevox">
+    <p>On the Accounts page in Looptake, select Connect ViceVox and approve Looptake in ViceVox. Or paste a ViceVox API key with permission to read content, upload media and publish. Then choose the accounts to use. Looptake stores the tokens encrypted.</p>
+    <p>Looptake sends each video, its caption and its settings to ViceVox at the time you set, and reads the view, like, comment and share counts of the posts it published. It reads no messages.</p>
+    <p>ViceVox publishes to TikTok, Instagram Reels and YouTube Shorts, and to Facebook, LinkedIn, Pinterest, Reddit, X, Threads, Bluesky, Mastodon and Discord.</p>
+    <p><a href="/app/accounts">Connect through ViceVox</a></p>
+  </Section>
+
+  <Section title="TikTok, Instagram and YouTube" lede="Looptake checks each video against the network's limits before it renders." raised id="platforms">
+    <div class="lt-grid" data-stagger>
+      {PLATFORM_INFO.map((p) => <LinkCard href={p.page} title={p.name} blurb={p.blurb} />)}
+    </div>
+    <div class="lt-table-wrap in-table" tabindex="0" role="region" aria-label="Platform limits" data-reveal>
+      <table class="lt-table">
+        <thead>
+          <tr>
+            <th scope="col">Limit</th>
+            {PLATFORM_INFO.map((p) => <th scope="col">{p.short}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Caption or description</th>
+            {PLATFORM_INFO.map((p) => <td class="lt-num">{units(p.constraints.maxCaptionUnits)}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Hashtags</th>
+            {PLATFORM_INFO.map((p) => <td class="lt-num">{p.constraints.maxHashtags}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Longest video</th>
+            {PLATFORM_INFO.map((p) => <td class="lt-num">{secondsLabel(p.constraints.maxVideoSeconds)}</td>)}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section title="For developers and AI agents" lede="Anything you can click in the app, you can do from code." id="developers">
+    <div class="lt-grid" data-stagger>
+      <LinkCard href="/developers/reference" title="REST API" blurb={`Scoped keys starting ${API_KEY_PREFIX}, idempotent writes, OpenAPI 3.1.`} meta="HTTP" />
+      <LinkCard href="/developers/docs/cli" title="CLI" blurb={`npx ${CLI_PACKAGE}. --json for scripts, --wait for CI.`} meta="npm" />
+      <LinkCard href="/developers/docs/mcp" title="MCP server" blurb={`Hosted at ${MCP_URL}, or local with npx ${MCP_PACKAGE}.`} meta="MCP" />
+      <LinkCard href="/agents" title="For AI agents" blurb="llms.txt and tool schemas for agents that use Looptake." meta="Agents" />
+    </div>
+  </Section>
+
+  <Section title="Connect an AI agent over MCP" lede="Works with Claude, Cursor and any MCP client." raised id="mcp">
+    <div class="in-mcp" data-reveal>
+      <div>
+        <h3 class="in-h">Hosted</h3>
+        <pre><code>{mcpConfig}</code></pre>
+      </div>
+      <div>
+        <h3 class="in-h">Local (stdio)</h3>
+        <pre><code>{`npx ${MCP_PACKAGE}`}</code></pre>
+        <p class="lt-dim">Set your API key in the environment. See the <a href="/developers/docs/mcp">MCP guide</a>.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Webhooks" lede="Get a call when something changes. No polling." narrow id="webhooks">
+    <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Webhook events" data-reveal>
+      <table class="lt-table">
+        <thead>
+          <tr><th scope="col">Event</th><th scope="col">Sent when</th></tr>
+        </thead>
+        <tbody>
+          {
+            WEBHOOK_EVENTS.map((e) => (
+              <tr>
+                <th scope="row" class="lt-mono">{e.name}</th>
+                <td class="lt-dim">{e.when}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section title="CSV import" raised narrow id="csv">
+    <p data-reveal>
+      One row per video, up to {IMPORT_MAX_ROWS} rows per file. Make videos in bulk in the app, or schedule finished
+      ones (caption, video URL, time, hashtags) through the <a href="/developers/reference">API</a>. Good for
+      <a href="/for/agencies">agencies</a> planning a month per client.
+    </p>
+  </Section>
+</Base>
+
+<style>
+  .in-table {
+    margin-top: var(--lt-space-8);
+  }
+  .in-h {
+    font-size: var(--lt-step-body);
+    margin: 0 0 var(--lt-space-2);
+  }
+  .in-mcp {
+    display: grid;
+    gap: var(--lt-space-8);
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    align-items: start;
+  }
+  .in-mcp pre {
+    margin: 0 0 var(--lt-space-3);
+  }
+</style>

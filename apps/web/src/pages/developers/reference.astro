@@ -1,0 +1,553 @@
+---
+/** Every endpoint on one page, rendered from src/data/api-spec.ts. */
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Callout from '../../components/Callout.astro';
+import Code from '../../components/Code.astro';
+import {
+  RESOURCES,
+  ENDPOINT_COUNT,
+  ERROR_TYPES,
+  RATE_LIMIT_GROUPS,
+  endpointsFor,
+  signature,
+  curlFor,
+  producesFor,
+  responseFenceFor,
+  responseFor,
+  typeLabel,
+  type Endpoint,
+  type Field,
+} from '../../data/api-spec';
+import { DOCS, docHref } from '../../data/docs';
+import { API_BASE, API_KEY_PREFIX } from '../../lib/site';
+import { webPageSchema, itemListSchema } from '../../lib/schema';
+
+/** The pills under a signature. Order is fixed: cost, then permission, then throttle. */
+function pillsFor(endpoint: Endpoint): readonly { label: string; tone: 'plain' | 'accent' | 'signal' }[] {
+  const limit = RATE_LIMIT_GROUPS[endpoint.rateLimit];
+  const pills: { label: string; tone: 'plain' | 'accent' | 'signal' }[] = [];
+  if (endpoint.status === 202) pills.push({ label: '202, poll to finish', tone: 'accent' });
+  pills.push({
+    label: endpoint.usage ? `Uses the plan per ${endpoint.usage.per}` : 'Free',
+    tone: endpoint.usage ? 'plain' : 'signal',
+  });
+  pills.push({ label: endpoint.scope === 'any' ? 'Any scope' : endpoint.scope, tone: 'plain' });
+  pills.push({ label: `${limit.limit} per ${limit.windowSeconds}s`, tone: 'plain' });
+  if (endpoint.idempotent) pills.push({ label: 'Idempotency-Key', tone: 'plain' });
+  if (endpoint.paginated) pills.push({ label: 'Paginated', tone: 'plain' });
+  return pills;
+}
+
+/** Registry prose may carry em dashes; the site style uses commas. */
+const tidy = (text: string): string => text.replace(/\s*\u2014\s*/g, ', ');
+
+/** The extra sentence a field table cell carries: default first, then the accepted set. */
+function constraintOf(field: Field): string {
+  const parts: string[] = [];
+  if (field.default !== undefined) parts.push(`Default ${String(field.default)}.`);
+  if (field.values?.length) parts.push(`One of: ${field.values.join(', ')}.`);
+  if (field.format) parts.push(`Format: ${field.format}.`);
+  return parts.join(' ');
+}
+
+const tocItems = RESOURCES.map((resource) => ({
+  name: resource.name,
+  href: `/developers/reference#${resource.id}`,
+  description: resource.blurb,
+}));
+
+const authSample = `curl "${API_BASE}/me" -H "Authorization: Bearer ${API_KEY_PREFIX}…"
+curl "${API_BASE}/me" -H "X-API-Key: ${API_KEY_PREFIX}…"`;
+
+const errorSample = `{
+  "success": false,
+  "error": {
+    "type": "forbidden_scope",
+    "message": "This key does not carry posts:write."
+  }
+}`;
+---
+
+<Base
+  title="Looptake REST API v1 reference"
+  description={`All ${ENDPOINT_COUNT} Looptake REST API v1 endpoints for AI video: scopes, plan usage, rate limits, typed parameters and a curl example for each one.`}
+  ogImage="/og/developers.png"
+  crumbs={[{ name: 'Developers', href: '/developers' }]}
+  schema={[
+    webPageSchema(
+      'Looptake REST API v1 reference',
+      `Every endpoint in the Looptake REST API v1, grouped by resource, with scopes, plan usage, rate limits and examples.`,
+      '/developers/reference',
+    ),
+    itemListSchema(tocItems, 'Looptake API resources'),
+  ]}
+>
+  <PageHero
+    title="REST API v1"
+    lede={`${ENDPOINT_COUNT} endpoints in ${RESOURCES.length} groups. Base URL, auth, envelope and errors are shared, so the rest is parameters.`}
+  />
+
+  <Section title="Base URL, auth and the envelope" id="basics" tight>
+    <div class="lt-ref-basics">
+      <div>
+        <h3>Base URL</h3>
+        <p class="lt-dim">
+          Every path is relative to <code>{API_BASE}</code>. The version is in the path.
+        </p>
+
+        <h3>Authentication</h3>
+        <p class="lt-dim">
+          Keys start with <code>{API_KEY_PREFIX}</code> and carry scopes, checked first. See
+          {' '}<a href="/developers/docs/authentication">authentication and scopes</a>.
+        </p>
+        <Code code={authSample} lang="bash" title="Auth" />
+      </div>
+
+      <div>
+        <h3>Errors</h3>
+        <p class="lt-dim">
+          {ERROR_TYPES.length} types, one status each. See
+          {' '}<a href="/developers/docs/errors-and-rate-limits">errors and rate limits</a>.
+        </p>
+        <Code code={errorSample} lang="json" title="Error body" />
+
+        <div class="lt-table-wrap lt-ref-errtable" tabindex="0" role="region" aria-label="Error types">
+          <table class="lt-table">
+            <thead>
+              <tr>
+                <th scope="col">Type</th>
+                <th scope="col" class="lt-num">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                ERROR_TYPES.map((error) => (
+                  <tr>
+                    <th scope="row"><code>{error.type}</code></th>
+                    <td class="lt-num">{error.status}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <Callout tone="note" label="Machine readable">
+      <p>
+        This page, <a href="/openapi/v1.json">OpenAPI 3.1</a> and{' '}
+        <a href="/llms-full.txt">llms-full.txt</a> come from one registry. Use OpenAPI for code
+        generation and <a href="/developers/docs/mcp">MCP</a> for agents.
+      </p>
+    </Callout>
+  </Section>
+
+  <Section title={`${ENDPOINT_COUNT} endpoints, ${RESOURCES.length} resources`} id="contents" tight>
+    <nav class="lt-ref-toc" aria-label="Endpoints">
+      {
+        RESOURCES.map((resource) => (
+          <div class="lt-ref-toc-group">
+            <h3 class="lt-column-label">
+              <a href={`#${resource.id}`}>{resource.name}</a>
+            </h3>
+            <ul>
+              {endpointsFor(resource.id).map((endpoint) => (
+                <li>
+                  <a href={`#${endpoint.id}`}>
+                    <span class="lt-ref-method" data-method={endpoint.method}>
+                      {endpoint.method}
+                    </span>
+                    <span class="lt-mono">{endpoint.path}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </Section>
+
+  {
+    RESOURCES.map((resource) => (
+      <Section title={resource.name} lede={resource.blurb} id={resource.id}>
+        <div class="lt-ref-endpoints">
+          {endpointsFor(resource.id).map((endpoint) => (
+            <article class="lt-ref-ep" id={endpoint.id}>
+              <header class="lt-ref-ep-head">
+                <h3>
+                  <span class="lt-ref-method" data-method={endpoint.method}>
+                    {endpoint.method}
+                  </span>
+                  <span class="lt-mono">{endpoint.path}</span>
+                </h3>
+                <p class="lt-ref-ep-summary">{tidy(endpoint.summary)}</p>
+                <ul class="lt-ref-pills">
+                  {pillsFor(endpoint).map((pill) => (
+                    <li
+                      class:list={[
+                        'lt-pill',
+                        pill.tone === 'accent' && 'lt-pill-accent',
+                        pill.tone === 'signal' && 'lt-pill-signal',
+                      ]}
+                    >
+                      {pill.label}
+                    </li>
+                  ))}
+                </ul>
+              </header>
+
+              <p class="lt-dim lt-ref-ep-body">{tidy(endpoint.description)}</p>
+
+              {endpoint.notes && (
+                <ul class="lt-ref-notes">
+                  {endpoint.notes.map((note) => (
+                    <li>{tidy(note)}</li>
+                  ))}
+                </ul>
+              )}
+
+              {endpoint.pathParams && (
+                <div class="lt-ref-params">
+                  <h4 class="lt-column-label">Path parameters</h4>
+                  <div class="lt-table-wrap" tabindex="0" role="region" aria-label={`Path parameters for ${signature(endpoint)}`}>
+                    <table class="lt-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Name</th>
+                          <th scope="col">Type</th>
+                          <th scope="col">Description</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {endpoint.pathParams.map((field) => (
+                          <tr>
+                            <th scope="row"><code>{field.name}</code></th>
+                            <td class="lt-faint lt-mono">{typeLabel(field)}</td>
+                            <td>{tidy(field.description)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {endpoint.query && (
+                <div class="lt-ref-params">
+                  <h4 class="lt-column-label">Query parameters</h4>
+                  <div class="lt-table-wrap" tabindex="0" role="region" aria-label={`Query parameters for ${signature(endpoint)}`}>
+                    <table class="lt-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Name</th>
+                          <th scope="col">Type</th>
+                          <th scope="col">Required</th>
+                          <th scope="col">Description</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {endpoint.query.map((field) => (
+                          <tr>
+                            <th scope="row"><code>{field.name}</code></th>
+                            <td class="lt-faint lt-mono">{typeLabel(field)}</td>
+                            <td class="lt-faint">{field.required ? 'Required' : 'Optional'}</td>
+                            <td>
+                              {tidy(field.description)}
+                              {constraintOf(field) && (
+                                <span class="lt-ref-constraint"> {constraintOf(field)}</span>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {endpoint.body && (
+                <div class="lt-ref-params">
+                  <h4 class="lt-column-label">Body fields</h4>
+                  <div class="lt-table-wrap" tabindex="0" role="region" aria-label={`Body fields for ${signature(endpoint)}`}>
+                    <table class="lt-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Name</th>
+                          <th scope="col">Type</th>
+                          <th scope="col">Required</th>
+                          <th scope="col">Description</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {endpoint.body.map((field) => (
+                          <tr>
+                            <th scope="row"><code>{field.name}</code></th>
+                            <td class="lt-faint lt-mono">{typeLabel(field)}</td>
+                            <td class="lt-faint">{field.required ? 'Required' : 'Optional'}</td>
+                            <td>
+                              {tidy(field.description)}
+                              {constraintOf(field) && (
+                                <span class="lt-ref-constraint"> {constraintOf(field)}</span>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              <div class="lt-ref-example">
+                <Code code={curlFor(endpoint)} lang="bash" title="Request" />
+                <Code
+                  code={responseFor(endpoint)}
+                  lang={responseFenceFor(endpoint) === 'json' ? 'json' : 'text'}
+                  title={`Response ${endpoint.status} (${producesFor(endpoint)})`}
+                />
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
+    ))
+  }
+
+  <Section title="Guides" raised id="next">
+    <ul class="lt-ref-next">
+      {
+        DOCS.map((doc) => (
+          <li>
+            <a href={docHref(doc.slug)}>{doc.title}</a>
+            <span class="lt-faint">{doc.lede}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="lt-cluster lt-ref-next-actions">
+      <a class="lt-btn lt-btn-quiet" href="/developers">Developer overview</a>
+      <a class="lt-btn lt-btn-ghost" href="/agents">For AI agents</a>
+      <a class="lt-btn lt-btn-ghost" href="/pricing">Pricing</a>
+    </p>
+  </Section>
+</Base>
+
+<style>
+  .lt-ref-basics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    gap: var(--lt-space-12);
+    margin-bottom: var(--lt-space-8);
+  }
+
+  .lt-ref-basics h3 {
+    font-size: var(--lt-step-body);
+    font-weight: 650;
+    margin-bottom: var(--lt-space-2);
+  }
+
+  .lt-ref-basics h3 + p {
+    margin-bottom: var(--lt-space-4);
+  }
+
+  .lt-ref-basics > div > * + h3 {
+    margin-top: var(--lt-space-8);
+  }
+
+  .lt-ref-errtable {
+    margin-top: var(--lt-space-4);
+  }
+
+  /* ── contents ─────────────────────────────────────────────────────── */
+
+  .lt-ref-toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: var(--lt-space-8);
+  }
+
+  .lt-ref-toc-group h3,
+  .lt-ref-params h4 {
+    margin-bottom: var(--lt-space-3);
+  }
+
+  .lt-ref-toc-group h3 a {
+    text-decoration: none;
+  }
+
+  .lt-ref-toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-ref-toc li a {
+    display: flex;
+    gap: var(--lt-space-2);
+    align-items: baseline;
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+    text-decoration: none;
+    padding: 0.1rem 0;
+  }
+
+  .lt-ref-toc li a:hover {
+    color: var(--lt-accent-text);
+  }
+
+  /* ── the method badge ─────────────────────────────────────────────── */
+
+  /* Reads use ink; only writes get a colour. */
+  .lt-ref-method {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--lt-ink-faint);
+    flex: none;
+    min-width: 4.25rem;
+  }
+
+  /* Long paths must wrap on small screens. */
+  .lt-ref-toc li a .lt-mono,
+  .lt-ref-ep-head h3 .lt-mono {
+    min-width: 0;
+    word-break: break-word;
+  }
+
+  .lt-ref-method[data-method='POST'] {
+    color: var(--lt-signal);
+  }
+
+  .lt-ref-method[data-method='PATCH'] {
+    color: var(--lt-accent-text);
+  }
+
+  .lt-ref-method[data-method='DELETE'] {
+    color: var(--lt-alert);
+  }
+
+  /* ── an endpoint ──────────────────────────────────────────────────── */
+
+  .lt-ref-endpoints {
+    display: grid;
+    gap: var(--lt-space-16);
+  }
+
+  .lt-ref-ep {
+    /* Clear the sticky header when jumping to an anchor. */
+    scroll-margin-top: var(--lt-space-24);
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+
+  .lt-ref-ep-head {
+    display: grid;
+    gap: var(--lt-space-3);
+    padding-bottom: var(--lt-space-4);
+    border-bottom: 1px solid var(--lt-line);
+  }
+
+  .lt-ref-ep-head h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--lt-space-3);
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-body);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--lt-ink);
+  }
+
+  .lt-ref-ep-summary {
+    margin: 0;
+    color: var(--lt-ink);
+    font-weight: 600;
+  }
+
+  .lt-ref-pills {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-ref-ep-body {
+    margin: 0;
+    max-width: var(--lt-measure);
+  }
+
+  .lt-ref-notes {
+    margin: 0;
+    padding-left: var(--lt-space-6);
+    max-width: var(--lt-measure);
+    color: var(--lt-ink-dim);
+    font-size: var(--lt-step-label);
+    line-height: 1.6;
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-ref-notes li::marker {
+    color: var(--lt-accent);
+  }
+
+  .lt-ref-params .lt-table {
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-ref-constraint {
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-ref-example {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--lt-space-4);
+    align-items: start;
+    margin-top: var(--lt-space-2);
+  }
+
+  /* ── next ─────────────────────────────────────────────────────────── */
+
+  .lt-ref-next {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--lt-space-8);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--lt-space-4) var(--lt-space-8);
+  }
+
+  .lt-ref-next li {
+    display: grid;
+    gap: var(--lt-space-1);
+    font-size: var(--lt-step-label);
+    line-height: 1.55;
+    padding-bottom: var(--lt-space-3);
+    border-bottom: 1px solid var(--lt-line);
+  }
+
+  .lt-ref-next a {
+    color: var(--lt-ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .lt-ref-next a:hover {
+    color: var(--lt-accent-text);
+  }
+
+  .lt-ref-next-actions {
+    margin-top: var(--lt-space-4);
+  }
+</style>

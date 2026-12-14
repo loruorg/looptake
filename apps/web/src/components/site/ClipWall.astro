@@ -1,0 +1,35 @@
+---
+/**
+ * Rows of clips that drift sideways, alternate rows the other way. Each row is drawn twice so the
+ * loop has no seam; the second copy is hidden from assistive tech and under reduced motion, where
+ * the wall becomes a row you scroll.
+ */
+import ClipTile from './ClipTile.astro';
+import type { ShowcaseClip } from '../../data/showcase';
+
+interface Props {
+  rows: readonly (readonly ShowcaseClip[])[];
+  /** Seconds for one full loop of a row. */
+  speed?: number;
+  label: string;
+}
+
+const { rows, speed = 90, label } = Astro.props;
+---
+
+<div class="lt-wall" role="region" aria-label={label} style={`--lt-wall-speed: ${speed}s`}>
+  {
+    rows
+      .filter((row) => row.length)
+      .map((row, i) => (
+        <div class="lt-wall-row" data-reverse={i % 2 ? '' : undefined}>
+          {row.map((clip) => (
+            <ClipTile clip={clip} />
+          ))}
+          {row.map((clip) => (
+            <ClipTile clip={clip} copy />
+          ))}
+        </div>
+      ))
+  }
+</div>

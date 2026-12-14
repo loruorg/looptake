@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import { INDUSTRIES } from '../../data/industries';
+import { formatById } from '../../data/formats';
+import { itemListSchema, webPageSchema } from '../../lib/schema';
+
+const title = 'AI Video Generator by Industry | Looptake';
+const description =
+  'Example prompts and viral formats for SaaS, ecommerce, apps, creators, beauty, fitness, real estate, food, coaches, music, podcasts and agencies. Pick your industry.';
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const agencies = {
+  href: '/for/agencies',
+  name: 'Agencies',
+  blurb: 'Run every client from one login: workspaces, brand kits, approvals on a review link, and white-label reports.',
+};
+
+const items = [
+  { name: agencies.name, href: agencies.href, description: agencies.blurb },
+  ...INDUSTRIES.map((i) => ({ name: cap(i.noun), href: `/for/${i.slug}`, description: i.lede })),
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={[]}
+  schema={[itemListSchema(items, 'Looptake by industry'), webPageSchema(title, description, '/for')]}
+>
+  <PageHero
+    title="AI video for your industry"
+    lede="Same engine, different prompts. See what to type, which formats work, and what comes out for your kind of business."
+    kicker="Industries"
+    mood="happy"
+    cta={{ href: '/app/sign-up', label: 'Make a video free' }}
+    secondary={{ href: '/ai-video-generator', label: 'How it works' }}
+  />
+
+  <Section title="Agencies and teams" lede="Make videos for many brands, with clients in the loop." id="agencies">
+    <article class="lt-feature lt-card lt-linkbox lt-lift" data-reveal>
+      <div>
+        <span class="lt-pill lt-pill-accent">Featured</span>
+        <h3 class="lt-card-title"><a href={agencies.href}>Looptake for agencies</a></h3>
+        <p class="lt-dim">{agencies.blurb}</p>
+      </div>
+      <ul class="lt-feature-tags" role="list" aria-label="Agency features">
+        <li>Client workspaces</li>
+        <li>Brand kits</li>
+        <li>Approvals</li>
+        <li>White label</li>
+        <li>Roles and seats</li>
+        <li>Bulk and automations</li>
+      </ul>
+    </article>
+  </Section>
+
+  <Section title="Pick your industry" lede="Each page has example prompts, the formats that work, and answers to common questions." raised id="industries">
+    <ul class="lt-ind-grid" role="list" data-stagger>
+      {
+        INDUSTRIES.map((industry) => (
+          <li class="lt-card lt-linkbox lt-lift lt-ind">
+            <span class="lt-label lt-faint">{formatById(industry.formats[0]).name}</span>
+            <h3 class="lt-card-title">
+              <a href={`/for/${industry.slug}`}>{cap(industry.noun)}</a>
+            </h3>
+            <p class="lt-ind-prompt">{industry.prompts[0]}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="Not listed?" lede="Looptake works for any topic. Describe your video in one sentence and it picks the format." narrow centered tight>
+    <p class="lt-cluster lt-center" data-reveal>
+      <a class="lt-btn lt-btn-primary" href="/app/sign-up">Make a video free</a>
+      <a class="lt-btn lt-btn-quiet" href="/use-cases">Browse use cases</a>
+      <a class="lt-btn lt-btn-ghost" href="/pricing">See pricing</a>
+    </p>
+  </Section>
+</Base>
+
+<style>
+  .lt-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--lt-space-8);
+    align-items: center;
+    padding: var(--lt-space-8);
+    background:
+      radial-gradient(30rem 14rem at 100% 0%, color-mix(in oklab, var(--lt-pastel-lavender-strong) 45%, transparent), transparent 70%),
+      var(--lt-surface);
+  }
+  .lt-feature .lt-card-title {
+    margin-block: var(--lt-space-3) var(--lt-space-2);
+  }
+  .lt-feature-tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+  }
+  .lt-feature-tags li {
+    padding: var(--lt-space-1) var(--lt-space-3);
+    border-radius: 999px;
+    box-shadow: 0 0 0 1px var(--lt-line);
+    font-size: var(--lt-step-label);
+  }
+  .lt-ind-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+  .lt-ind-prompt {
+    margin: var(--lt-space-2) 0 0;
+    padding: var(--lt-space-3);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    box-shadow: 0 0 0 1px var(--lt-line);
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+  }
+  .lt-ind-prompt::before {
+    content: '› ';
+    color: var(--lt-accent-text);
+  }
+  .lt-center {
+    justify-content: center;
+  }
+  @media (max-width: 52rem) {
+    .lt-feature {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

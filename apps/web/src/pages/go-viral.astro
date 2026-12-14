@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import LinkCard from '../components/LinkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import Blob from '../components/Blob.astro';
+import Pipeline from '../components/motion/Pipeline.astro';
+import { FORMAT_COUNT } from '../data/formats';
+import { CLAIMS, FREE_ACTIONS } from '../data/plans';
+import { howToSchema, faqSchema, type FaqEntry } from '../lib/schema';
+
+const inputs = [
+  { title: 'A sentence', body: 'Topic, audience and vibe in plain words. The main way in.', href: '/ai-video-generator' },
+  { title: 'A website URL', body: 'Looptake reads the site and makes videos about your product, in your brand.', href: '/ai-video-generator' },
+  { title: 'A viral video link', body: 'Keep the structure that worked. Remake it for your topic.', href: '/viral-video-remix' },
+  { title: 'A long video', body: 'Podcasts, webinars and streams, cut into captioned shorts.', href: '/clip-long-videos' },
+  { title: 'A CSV', body: 'One row per video. A month of content in one upload.', href: '/for/agencies' },
+];
+
+const steps = [
+  {
+    title: 'Describe the video',
+    body: 'Type one sentence, or paste a URL, a viral link or a long video. Pick the platform and the length.',
+  },
+  {
+    title: 'Hook and script',
+    body: 'Looptake writes several hooks, scores them, keeps the best, and writes a script paced for watch time. Current trends feed the hooks.',
+  },
+  {
+    title: 'Format and visuals',
+    body: `It picks one of ${FORMAT_COUNT} viral formats, then builds the scenes from AI clips, AI images or an [AI avatar](/ai-influencers).`,
+  },
+  {
+    title: 'Voice, captions and music',
+    body: 'A voiceover, word-timed animated captions and a music track under the voice, rendered in 9:16.',
+  },
+  {
+    title: 'Viral score and edits',
+    body: 'Each video gets a viral score before it posts. Change any scene, line or caption in the scene editor.',
+  },
+  {
+    title: 'Post and learn',
+    body: 'Schedule or [auto-post to TikTok](/auto-post-to-tiktok), Instagram and YouTube. Analytics show which hooks worked, and the next batch uses them.',
+  },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'How long does one video take?',
+    a: 'Usually under a minute from sentence to rendered video. Videos with a lot of AI clips take longer.',
+  },
+  {
+    q: 'What is the viral score?',
+    a: 'A score out of 100 that rates the hook, pacing and captions before you post. Use it to choose between variants.',
+  },
+  {
+    q: 'Can I run it without touching it?',
+    a: 'Yes. An [automation](/tiktok-automation) makes videos on a cadence, sends them for approval if you want, and posts them on schedule.',
+  },
+];
+---
+
+<Base
+  title="How Looptake works: one sentence to a viral video"
+  description="How Looptake works, step by step: your idea becomes a hook, script, visuals, voice, captions and music, gets a viral score, then posts and learns from analytics."
+  crumbs={[]}
+  noCta
+  schema={[
+    howToSchema(
+      'How to make a viral short-form video with Looptake',
+      'Describe the video, let Looptake write and build it, check the viral score, then post it and let analytics shape the next batch.',
+      steps.map((s) => ({ name: s.title, text: s.body })),
+    ),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    kicker="How it works"
+    title="How Looptake works"
+    lede="One sentence in. A finished short out, scored, posted, and measured. Here is every step."
+    cta={{ href: '/app/sign-up', label: 'Make a video free' }}
+    secondary={{ href: '/product-demo', label: 'See a walkthrough' }}
+  />
+
+  <Section title="Five ways in" lede="Start from whatever you have. The output is the same finished video." id="inputs">
+    <ul class="lt-grid gv-list" role="list" data-stagger>
+      {
+        inputs.map((i) => (
+          <li class="lt-card lt-lift">
+            <h3 class="gv-h">
+              <a href={i.href}>{i.title}</a>
+            </h3>
+            <p class="lt-dim">{i.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="The pipeline" lede="Every stage is tuned for the first three seconds and for watch time." raised id="pipeline">
+    <Pipeline />
+  </Section>
+
+  <Section title="Step by step" id="steps">
+    <div data-reveal>
+      <Steps steps={steps} />
+    </div>
+  </Section>
+
+  <Section title="What uses the plan" lede="Model calls use the plan. Editing, scheduling and posting are free for every account." raised id="credits">
+    <ul class="lt-cluster gv-list" role="list" data-stagger>
+      {FREE_ACTIONS.map((a) => <li class="lt-pill">{a}: free</li>)}
+    </ul>
+    <p class="lt-dim">{CLAIMS.plans} <a href="/pricing">See plans</a>.</p>
+  </Section>
+
+  <Section title="Go deeper" id="next">
+    <div class="lt-grid" data-stagger>
+      <LinkCard href="/ai-video-generator" title="AI video generator" blurb="Prompt to finished short." />
+      <LinkCard href="/viral-video-remix" title="Viral video remix" blurb="Remake what already works." />
+      <LinkCard href="/clip-long-videos" title="Clip long videos" blurb="Long video to shorts." />
+      <LinkCard href="/ai-influencers" title="AI avatars" blurb="One presenter in every video." />
+      <LinkCard href="/tiktok-automation" title="Automations" blurb="Videos on a cadence, posted for you." />
+      <LinkCard href="/for/agencies" title="For agencies" blurb="Workspaces, brand kits and approvals." />
+    </div>
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section narrow centered tight>
+    <div class="gv-close" data-reveal>
+      <Blob mood="happy" size={120} track />
+      <h2>Try the whole pipeline on one sentence.</h2>
+      <div class="lt-cluster" style="justify-content:center">
+        <a class="lt-btn lt-btn-primary" href="/app/sign-up">Make a video free</a>
+        <a class="lt-btn lt-btn-quiet" href="/pricing">See pricing</a>
+      </div>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .gv-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--lt-space-6);
+  }
+  .gv-h {
+    font-size: var(--lt-step-body);
+    margin: 0 0 var(--lt-space-2);
+  }
+  .gv-h a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .gv-list p {
+    margin: 0;
+  }
+  .gv-close {
+    display: grid;
+    justify-items: center;
+    gap: var(--lt-space-6);
+  }
+</style>

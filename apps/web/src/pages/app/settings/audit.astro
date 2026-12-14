@@ -1,0 +1,30 @@
+---
+/**
+ * Settings: the activity log (`audit_log`). `client:load`, because the first action is a filter
+ * or opening one object's history.
+ */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import AuditLog from '../../../components/app/AuditLog.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="Activity and audit log"
+  description="Every likeness created or deleted and every consent decision taken about one, with who took it, when, and from what address. Filter by action, or open one object and read its whole history."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Activity</h1>
+      <p>
+        The record of the actions that need one afterwards. Entries are written in the same
+        transaction as the action they describe, so nothing here happened without the change
+        beside it, and nothing in this product can edit or remove one once it is written.
+      </p>
+    </div>
+  </div>
+
+  <SettingsNav current="audit" />
+
+  <AuditLog client:load />
+</App>

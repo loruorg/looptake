@@ -1,0 +1,180 @@
+---
+/**
+ * One real production, "Not a diamond", as a strip: idea, script, cast, storyboard, shots, cut,
+ * post. No diagram: each step shows what it made (its sheets, its first frames, one frame per
+ * shot, the finished cut). Scrolls sideways on a phone.
+ */
+import ClipTile from '../site/ClipTile.astro';
+import { PRODUCTION, CAST_SHEETS } from '../../data/home';
+import { t, type Locale } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const k = t(lang).home.productions;
+const [idea, script, cast, boardStep, shots, cut, post] = k.steps;
+const board = [1, 2, 3, 4].map((n) => `/media/not-a-diamond-board-${n}.jpg`);
+const shotFrames = [1, 2, 3, 4, 5, 6].map((n) => `/media/not-a-diamond-shot-${n}.jpg`);
+---
+
+<ol class="lt-strip" role="list">
+  <li>
+    <div class="lt-strip-frame lt-tone-rec lt-strip-text">
+      <p class="lt-strip-big">{k.idea}</p>
+    </div>
+    <h3>{idea.name}</h3>
+    <p>{idea.body}</p>
+  </li>
+  <li>
+    <div class="lt-strip-frame lt-strip-text lt-strip-script">
+      <p>{k.script}</p>
+    </div>
+    <h3>{script.name}</h3>
+    <p>{script.body}</p>
+  </li>
+  <li>
+    <div class="lt-strip-frame lt-strip-stack">
+      {CAST_SHEETS.map((sheet) => <img src={sheet.thumb} alt={sheet.title} width="512" height="288" loading="lazy" decoding="async" />)}
+    </div>
+    <h3>{cast.name}</h3>
+    <p>{cast.body}</p>
+  </li>
+  <li>
+    <div class="lt-strip-frame lt-strip-grid">
+      {board.map((src) => <img src={src} alt="" width="240" height="427" loading="lazy" decoding="async" />)}
+    </div>
+    <h3>{boardStep.name}</h3>
+    <p>{boardStep.body}</p>
+  </li>
+  <li>
+    <div class="lt-strip-frame lt-strip-grid lt-strip-six">
+      {shotFrames.map((src) => <img src={src} alt="" width="240" height="427" loading="lazy" decoding="async" />)}
+    </div>
+    <h3>{shots.name}</h3>
+    <p>{shots.body}</p>
+  </li>
+  <li>
+    {PRODUCTION && <ClipTile clip={PRODUCTION} />}
+    <h3>{cut.name}</h3>
+    <p>{cut.body}</p>
+  </li>
+  <li>
+    <div class="lt-strip-frame lt-strip-text lt-tone-bone">
+      <p class="lt-strip-big">{k.exports}</p>
+    </div>
+    <h3>{post.name}</h3>
+    <p>{post.body}</p>
+  </li>
+</ol>
+
+<style>
+  .lt-strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 58%;
+    gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+    margin: 0 calc(-1 * var(--lt-gutter));
+    padding: 0 var(--lt-gutter) var(--lt-space-2);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--lt-gutter);
+    scrollbar-width: none;
+  }
+
+  .lt-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lt-strip > li {
+    display: grid;
+    align-content: start;
+    gap: var(--lt-space-2);
+    scroll-snap-align: start;
+  }
+
+  .lt-strip h3 {
+    margin: var(--lt-space-2) 0 0;
+    font-size: var(--lt-step-title);
+    line-height: 1;
+  }
+
+  .lt-strip li > p {
+    margin: 0;
+    font-size: var(--lt-step-ui);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-strip-frame {
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
+  }
+
+  .lt-strip-text {
+    display: grid;
+    align-content: end;
+    padding: clamp(0.875rem, 0.6rem + 0.8vw, 1.25rem);
+  }
+
+  .lt-strip-text p {
+    margin: 0;
+  }
+
+  .lt-strip-big {
+    font-family: var(--lt-font-display);
+    font-weight: 800;
+    font-size: clamp(1.0625rem, 0.85rem + 0.6vw, 1.375rem);
+    line-height: 1.05;
+    font-variation-settings: 'wdth' var(--lt-wdth-tight);
+  }
+
+  .lt-strip-script p {
+    font-family: var(--lt-font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-strip-stack {
+    display: grid;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .lt-strip-six {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .lt-strip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .lt-strip-stack img,
+  .lt-strip-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 40rem) {
+    .lt-strip {
+      grid-auto-columns: 36%;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lt-strip {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+/**
+ * A share page: one take or asset, its title, its model and, when the owner chose, its prompt.
+ * See `components/share/ShareShell.astro`.
+ */
+import ShareShell from '../../components/share/ShareShell.astro';
+import { SHARE_SLOTS } from '../../lib/share';
+
+const slot = (name: keyof typeof SHARE_SLOTS) => ({ [SHARE_SLOTS[name]]: '' });
+---
+
+<ShareShell
+  path="/s"
+  title="An image, video or audio take shared from Looptake"
+  description="Somebody shared a file made or kept in Looptake. This page shows the file, its title and the model that made it, and the prompt when the owner chose to show it."
+>
+  <main id="main" class="lt-share-main">
+    <div class="lt-share-media" {...slot('media')}></div>
+    <h1 class="lt-share-title" {...slot('title')}>A shared take</h1>
+    <p class="lt-share-model" {...slot('model')}>Model</p>
+    <p class="lt-share-prompt" {...slot('prompt')}></p>
+    <a class="lt-share-made" href="/">Made with Looptake</a>
+  </main>
+</ShareShell>

@@ -1,0 +1,14 @@
+---
+/** Confirm an email address from the emailed link. The island reads `?token=` after mount. */
+import App from '../../layouts/App.astro';
+import VerifyEmail from '../../components/app/VerifyEmail.tsx';
+import '../../styles/app-auth.css';
+---
+
+<App
+  title="Verify your Looptake email"
+  description="Confirm the email address on your Looptake account so invites, approvals and resets reach you."
+  frame="auth"
+>
+  <VerifyEmail client:load />
+</App>

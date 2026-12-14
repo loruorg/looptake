@@ -1,0 +1,9 @@
+/* A liked take's heart is filled. */
+.lt-take-like[aria-pressed='true'] .lt-icon {
+  fill: var(--lt-alert);
+  stroke: var(--lt-alert);
+}
+
+.lt-take-like:active {
+  transform: scale(0.88);
+}

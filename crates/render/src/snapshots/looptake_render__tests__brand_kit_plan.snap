@@ -1,0 +1,147 @@
+---
+source: crates/render/src/lib.rs
+expression: "serde_json::json!({\n    \"durationMs\": deck.duration_ms, \"frameCount\": plan.frame_count(),\n    \"captions\": deck.captions, \"captionDesign\":\n    { \"base\": design.base, \"active\": design.active }, \"watermark\":\n    deck.watermark, \"overlays\": deck.overlays, \"outroSlide\":\n    deck.slides.last(), \"outroFrame\": outro, \"sources\":\n    crate::assets::referenced_sources(&deck),\n})"
+---
+{
+  "durationMs": 5000,
+  "frameCount": 150,
+  "captions": {
+    "enabled": true,
+    "style": "karaoke",
+    "position": 0.5,
+    "fill": "#fff4cc",
+    "stroke": "#101010",
+    "highlight": "#ff0066",
+    "font": "body"
+  },
+  "captionDesign": {
+    "base": {
+      "font": "body",
+      "sizePt": 52.0,
+      "weight": 800,
+      "lineHeight": 1.12,
+      "align": "center",
+      "color": "#fff4cc",
+      "stroke": "#101010",
+      "strokeWidth": 3.0,
+      "background": "#0a0a0ce0",
+      "padPx": 22.0,
+      "radiusPx": 18.0,
+      "transform": "none",
+      "shadow": {
+        "dx": 0.0,
+        "dy": 4.0,
+        "blur": 14.0,
+        "color": "#00000099"
+      }
+    },
+    "active": {
+      "font": "body",
+      "sizePt": 52.0,
+      "weight": 800,
+      "lineHeight": 1.12,
+      "align": "center",
+      "color": "#ff0066",
+      "stroke": "#101010",
+      "strokeWidth": 3.0,
+      "padPx": 0.0,
+      "radiusPx": 0.0,
+      "transform": "none",
+      "shadow": {
+        "dx": 0.0,
+        "dy": 4.0,
+        "blur": 14.0,
+        "color": "#00000099"
+      }
+    }
+  },
+  "watermark": {
+    "enabled": true,
+    "text": "acme",
+    "logo": "logo"
+  },
+  "overlays": [
+    {
+      "src": "logo",
+      "rect": {
+        "x": 0.25,
+        "y": 0.28,
+        "w": 0.5,
+        "h": 0.24
+      },
+      "startMs": 3000,
+      "endMs": 5000
+    }
+  ],
+  "outroSlide": {
+    "startMs": 3000,
+    "endMs": 5000,
+    "media": {
+      "kind": "none"
+    },
+    "boxes": [
+      {
+        "id": "outro",
+        "text": "Follow @acme",
+        "rect": {
+          "x": 0.08,
+          "y": 0.56,
+          "w": 0.84,
+          "h": 0.2
+        },
+        "style": {
+          "font": "body",
+          "sizePt": 60.0,
+          "weight": 800,
+          "lineHeight": 1.05,
+          "align": "center",
+          "color": "#ffffff",
+          "strokeWidth": 0.0,
+          "background": "#ff0066",
+          "padPx": 28.0,
+          "radiusPx": 24.0,
+          "transform": "none"
+        },
+        "enter": {
+          "kind": "none",
+          "durMs": 240
+        },
+        "exit": {
+          "kind": "none",
+          "durMs": 160
+        }
+      }
+    ],
+    "transition": {
+      "kind": "cut",
+      "durMs": 200
+    }
+  },
+  "outroFrame": {
+    "index": 149,
+    "time_us": 4966666,
+    "layers": [
+      {
+        "slide": 2,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  "sources": [
+    "logo",
+    "shot"
+  ]
+}

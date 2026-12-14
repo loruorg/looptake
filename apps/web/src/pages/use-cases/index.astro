@@ -1,0 +1,96 @@
+---
+/** The use-case hub: every kind of video, each with its lead clip. */
+import Base from '../../layouts/Base.astro';
+import Band from '../../components/site/Band.astro';
+import ClipTile from '../../components/site/ClipTile.astro';
+import { USE_CASES } from '../../data/usecases';
+import { itemListSchema, webPageSchema } from '../../lib/schema';
+
+const title = 'AI Video Use Cases: Dramas, Series, Ads | Looptake';
+const description =
+  'What to make with Looptake: AI micro-dramas, series, anime characters in real life, music videos, UGC ads, product videos and explainers, each with real clips.';
+const items = USE_CASES.map((u) => ({ name: u.title, href: `/use-cases/${u.slug}`, description: u.lede }));
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={[]}
+  schema={[itemListSchema(items, 'Looptake use cases'), webPageSchema(title, description, '/use-cases')]}
+>
+  <Band wide>
+    <header class="lt-band-head">
+      <h1 class="lt-uc-title">What will you make?</h1>
+      <p>Seven kinds of video with more than one shot. Each page shows real clips, the prompts behind them and the steps.</p>
+    </header>
+    <ul class="lt-uc" role="list">
+      {
+        USE_CASES.map((u) => (
+          <li>
+            {u.hero[0] && <ClipTile clip={u.hero[0]} title="" play="hover" />}
+            <h2>
+              <a href={`/use-cases/${u.slug}`}>{u.title}</a>
+            </h2>
+            <p>{u.lede}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Band>
+</Base>
+
+<script>
+  import { startMedia } from '../../lib/landing/media';
+  startMedia();
+</script>
+
+<style>
+  .lt-uc-title {
+    margin: 0;
+    font-size: var(--lt-step-hero);
+    line-height: var(--lt-leading-hero);
+  }
+
+  .lt-uc {
+    display: grid;
+    gap: var(--lt-space-12) clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-uc li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-uc h2 {
+    margin: var(--lt-space-2) 0 0;
+    font-size: var(--lt-step-title);
+    line-height: 1.05;
+  }
+
+  .lt-uc h2 a {
+    text-decoration: none;
+  }
+
+  .lt-uc h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+
+  .lt-uc li:hover h2 {
+    color: var(--lt-accent-text);
+  }
+
+  .lt-uc p {
+    margin: 0;
+    color: var(--lt-ink-dim);
+    font-size: var(--lt-step-ui);
+  }
+</style>

@@ -1,0 +1,512 @@
+---
+/**
+ * The home page: "Make the whole video." A reel of real clips, then each part of the studio as a
+ * band of its own tone: the trend, productions, one featured clip, models, cast, presets, ads,
+ * agents, where it runs, plans and questions. Clip lists come from `data/home.ts`.
+ */
+import Base from '../../layouts/Base.astro';
+import Reel from '../site/Reel.astro';
+import Band from '../site/Band.astro';
+import ClipTile from '../site/ClipTile.astro';
+import ClipWall from '../site/ClipWall.astro';
+import Marquee from '../site/Marquee.astro';
+import Figures from '../site/Figures.astro';
+import FaqList from '../FaqList.astro';
+import Filmstrip from '../home/Filmstrip.astro';
+import {
+  REEL,
+  TREND,
+  CHARACTER_SHEET,
+  MODEL_ROW,
+  STILL_ROW,
+  CAST_CLIP,
+  PRESETS,
+  ADS,
+  WALL,
+  COUNTDOWN,
+  START_HREF,
+} from '../../data/home';
+import { CATALOG } from '../../data/catalog.gen';
+import { cloudPlan, FROM_USD } from '../../data/cloudPlans';
+import { remakeHref } from '../../data/landing';
+import { API_BASE } from '../../lib/site';
+import { softwareApplicationSchema, faqSchema, type FaqEntry } from '../../lib/schema';
+import { t, fmt, localizeHref, num, tokens, type Locale } from '../../i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const dict = t(lang);
+const k = dict.home;
+const href = (path: string) => localizeHref(path, lang);
+
+const modelCount = CATALOG.models.length;
+const labCount = new Set(CATALOG.models.map((m) => m.lab)).size;
+
+const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
+  q: entry.q,
+  a: fmt(entry.a, {
+    count: modelCount,
+    labs: labCount,
+    pricingHref: href('/pricing'),
+    modelsHref: href('/models'),
+    openSourceHref: '/open-source',
+  }),
+}));
+
+/** Featured model names for the marquee: video first, then image, never a model we do not serve. */
+const UNSERVED = /kling|wan-/;
+const featured = CATALOG.models.filter((m) => m.featured && !UNSERVED.test(m.id));
+const names = [
+  featured.filter((m) => m.kind === 'video' || m.kind === 'edit').map((m) => m.name),
+  featured.filter((m) => m.kind !== 'video' && m.kind !== 'edit').map((m) => m.name),
+];
+
+const plus = cloudPlan('plus');
+const plusClips = plus.about.find((a) => a.job.id === 'seedance-25')?.count ?? 0;
+const money = (usd: number) => `$${num(usd, lang)}`;
+
+const [mentionA, mentionB] = [k.cast.a, k.cast.b];
+
+const code = `$ curl ${API_BASE}/lab/chains \\
+    -H "Authorization: Bearer $LOOPTAKE_KEY" \\
+    -d '{"title": "Bottle ad",
+         "steps": [
+           {"tool": "video", "from": [], "settings": {
+              "prompt": "An orange bottle sweats on a hot bench.",
+              "models": ["bytedance/seedance-2.5"], "seconds": 5}},
+           {"tool": "caption", "from": [1], "settings": {}},
+           {"tool": "reframe", "from": [2],
+              "settings": {"aspectRatio": "9:16"}}]}'`;
+---
+
+<Base title={k.title} description={k.description} schema={[softwareApplicationSchema(), faqSchema(faq)]}>
+  <Reel clips={REEL} label={k.hero.reel}>
+    <h1 class="lt-home-title">{k.hero.title}</h1>
+    <div class="lt-home-intro">
+      <p class="lt-lede">{k.hero.lede}</p>
+      <div class="lt-actions">
+        <a class="lt-btn lt-btn-primary lt-btn-xl" href={START_HREF}>
+          {k.hero.start} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="lt-btn lt-btn-quiet lt-btn-xl" href="/open-source">{k.hero.selfHost}</a>
+      </div>
+    </div>
+    <p class="lt-label lt-faint">{k.hero.note}</p>
+  </Reel>
+
+  <Band tone="bone" id="trend" title={k.trend.title} lede={k.trend.lede} wide>
+    <a slot="head" class="lt-btn lt-btn-primary" href="/use-cases/anime-character-in-real-life">
+      {k.trend.cta} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+    </a>
+    {
+      TREND.length ? (
+        <div class="lt-tiles">
+          {TREND.map((clip) => (
+            <ClipTile clip={clip} meta={k.trend.label} />
+          ))}
+        </div>
+      ) : (
+        CHARACTER_SHEET && (
+          <figure class="lt-home-sheet" data-reveal>
+            <img src={CHARACTER_SHEET.image} alt={k.trend.sheet} width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption class="lt-label lt-faint">{k.trend.sheet}</figcaption>
+          </figure>
+        )
+      )
+    }
+  </Band>
+
+  <Band id="productions" title={k.productions.title} lede={k.productions.lede} wide>
+    <Filmstrip lang={lang} />
+    <p class="lt-actions lt-home-more">
+      <a class="lt-btn lt-btn-quiet" href="/productions">{k.productions.more}</a>
+    </p>
+  </Band>
+
+  {
+    COUNTDOWN && (
+      <Band tone="ink" id="countdown" wide>
+        <div class="lt-split">
+          <div class="lt-band-head">
+            <h2 class="lt-home-quote">{k.countdown.title}</h2>
+            <p>{k.countdown.lede}</p>
+            <div class="lt-actions">
+              <a class="lt-btn lt-btn-quiet" href={remakeHref(COUNTDOWN)}>
+                {k.countdown.remake} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+          <div class="lt-home-feature">
+            <ClipTile clip={COUNTDOWN} title="" />
+          </div>
+        </div>
+      </Band>
+    )
+  }
+
+  <Band id="models" title={k.models.title} lede={k.models.lede} wide>
+    <Figures
+      lang={lang}
+      items={[
+        { value: modelCount, label: k.models.models },
+        { value: labCount, label: k.models.labs },
+      ]}
+    />
+  </Band>
+  <div class="lt-tone-night lt-home-marquee">
+    <Marquee rows={names} label={k.models.names} />
+  </div>
+  <Band tight wide>
+    <h3 class="lt-home-sub">{k.models.compare}</h3>
+    <div class="lt-tiles" data-cols="5">
+      {MODEL_ROW.map((clip) => <ClipTile clip={clip} title={CATALOG.models.find((m) => m.id === clip.model)?.name ?? clip.model} meta={clip.title} play="hover" />)}
+    </div>
+    {
+      STILL_ROW.length > 0 && (
+        <ul class="lt-home-stills" role="list">
+          {STILL_ROW.map((still) => (
+            <li class="lt-tile">
+              <img src={still.thumb} alt={still.title} width="512" height="910" loading="lazy" decoding="async" />
+              <span class="lt-tile-label">{CATALOG.models.find((m) => m.id === still.model)?.name ?? still.model}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <p class="lt-actions lt-home-more">
+      <a class="lt-btn lt-btn-quiet" href={href('/models')}>{fmt(k.models.all, { count: modelCount })}</a>
+      <a class="lt-btn lt-btn-quiet" href="/providers">{k.models.providers}</a>
+    </p>
+  </Band>
+
+  <Band tone="bone" id="cast" wide>
+    <div class="lt-split">
+      <div class="lt-band-head">
+        <h2>{k.cast.title}</h2>
+        <p>{k.cast.lede}</p>
+        <p class="lt-home-prompt">
+          {tokens(k.cast.prompt).map((part) => ('key' in part ? <b class="lt-rec">{part.key === 'a' ? mentionA : mentionB}</b> : part.text))}
+        </p>
+      </div>
+      {CAST_CLIP && (
+        <div class="lt-home-feature">
+          <ClipTile clip={CAST_CLIP} />
+        </div>
+      )}
+    </div>
+  </Band>
+
+  <Band id="presets" title={k.presets.title} lede={k.presets.lede} wide>
+    <div class="lt-tiles" data-cols="5">
+      {PRESETS.map((preset) => preset.clip && <ClipTile clip={preset.clip} label={preset.name} title="" href={preset.href} play="hover" />)}
+    </div>
+    <p class="lt-actions lt-home-more">
+      <a class="lt-btn lt-btn-primary" href="/camera-moves">{k.presets.moves}</a>
+      <a class="lt-btn lt-btn-quiet" href="/effects">{k.presets.effects}</a>
+      <a class="lt-btn lt-btn-quiet" href="/apps">{k.presets.apps}</a>
+    </p>
+  </Band>
+
+  <Band tone="bone" id="ads" title={k.ads.title} lede={k.ads.lede} wide>
+    <div slot="head" class="lt-actions">
+      <a class="lt-btn lt-btn-primary" href="/use-cases/ai-ugc-ads">{k.ads.cta}</a>
+      <a class="lt-btn lt-btn-quiet" href="/use-cases/ai-product-video">{k.ads.product}</a>
+    </div>
+    <div class="lt-tiles">
+      {ADS.map((clip) => <ClipTile clip={clip} />)}
+    </div>
+  </Band>
+
+  <section class="lt-tone-night lt-home-wall" aria-label={k.hero.reel}>
+    <ClipWall rows={WALL} label={k.hero.reel} />
+  </section>
+
+  <Band id="agents" title={k.agents.title} lede={k.agents.lede} wide>
+    <div class="lt-split">
+      <pre class="lt-home-code"><code>{code}</code></pre>
+      <ul class="lt-points" role="list">
+        {
+          k.agents.items.map((item) => (
+            <li>
+              <h3>{item.name}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <p class="lt-actions lt-home-more">
+      <a class="lt-btn lt-btn-quiet" href="/developers">{k.agents.docs}</a>
+    </p>
+  </Band>
+
+  <Band tone="ink" id="self-host" title={k.host.title} lede={k.host.lede} wide>
+    <div class="lt-home-host">
+      {
+        [
+          { ...k.host.self, href: '/open-source', tone: 'bone' },
+          { ...k.host.cloud, price: fmt(k.host.cloud.price, { price: money(FROM_USD) }), href: href('/pricing'), tone: 'night' },
+        ].map((side) => (
+          <article class:list={['lt-home-side', `lt-tone-${side.tone}`]}>
+            <h3>{side.name}</h3>
+            <p class="lt-home-price">{side.price}</p>
+            <p class="lt-home-body">{side.body}</p>
+            <ul role="list">
+              {side.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <a class="lt-btn lt-btn-primary" href={side.href}>
+              {side.cta} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </Band>
+
+  <Band tone="rec" id="plans" wide>
+    <div class="lt-split">
+      <div class="lt-band-head">
+        <h2 class="lt-home-quote">{k.plans.title}</h2>
+        <p>{k.plans.lede}</p>
+        <div class="lt-actions">
+          <a class="lt-btn lt-btn-primary" href={href('/pricing')}>
+            {k.plans.cta} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <ul class="lt-home-plan" role="list">
+        <li>
+          <b>{money(plus.yearly ?? 0)}</b>
+          <span>
+            {plus.name} {k.plans.perMonth}, {k.plans.yearly}
+          </span>
+        </li>
+        <li>
+          <b>{num(plusClips, lang)}</b>
+          <span>{fmt(k.plans.about, { n: num(plusClips, lang) })}</span>
+        </li>
+        <li>
+          <b>{money(0)}</b>
+          <span>{k.plans.free}</span>
+        </li>
+      </ul>
+    </div>
+  </Band>
+
+  <Band id="faq" title={k.faqTitle} wide>
+    <FaqList entries={faq} />
+  </Band>
+</Base>
+
+<script>
+  import { startMedia } from '../../lib/landing/media';
+  import { startCounts } from '../../lib/landing/count';
+
+  startMedia();
+  startCounts();
+</script>
+
+<style>
+  .lt-home-title {
+    margin: 0;
+    max-width: 11ch;
+    font-size: var(--lt-step-hero);
+    line-height: var(--lt-leading-hero);
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.5);
+  }
+
+  /* One line from a laptop up, so the whole call to action sits above the fold. */
+  @media (min-width: 64rem) {
+    .lt-home-title {
+      max-width: none;
+      font-size: min(7vw, 7rem);
+      white-space: nowrap;
+    }
+  }
+
+  .lt-home-intro {
+    display: grid;
+    gap: var(--lt-space-6);
+  }
+
+  .lt-home-intro .lt-lede {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--lt-ink);
+  }
+
+  @media (min-width: 64rem) {
+    .lt-home-intro {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: var(--lt-space-12);
+    }
+  }
+
+  .lt-home-sheet {
+    max-width: 52rem;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-home-sheet img {
+    width: 100%;
+    border-radius: var(--lt-radius-lg);
+  }
+
+  .lt-home-quote {
+    font-size: var(--lt-step-display);
+  }
+
+  .lt-home-feature {
+    justify-self: center;
+    width: min(80%, 24rem);
+  }
+
+  .lt-home-marquee {
+    padding-block: var(--lt-space-4);
+  }
+
+  .lt-home-sub {
+    margin: 0 0 var(--lt-space-6);
+    font-size: var(--lt-step-title);
+  }
+
+  .lt-home-stills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+    margin: clamp(0.5rem, 0.3rem + 0.8vw, 1rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-home-stills .lt-tile-label {
+    inset: auto auto 0.75rem 0.875rem;
+    font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.125rem);
+  }
+
+  @media (min-width: 64rem) {
+    .lt-home-stills {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .lt-home-more {
+    margin-top: var(--lt-space-8);
+  }
+
+  .lt-home-prompt {
+    font-family: var(--lt-font-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    line-height: 1.1;
+    color: var(--lt-ink);
+    font-variation-settings: 'wdth' var(--lt-wdth-tight);
+  }
+
+  .lt-home-wall {
+    padding-block: var(--lt-space-4);
+  }
+
+  .lt-home-code {
+    margin: 0;
+    padding: clamp(1rem, 0.6rem + 1.5vw, 2rem);
+    border: 0;
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-surface);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+
+  .lt-home-host {
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+
+  @media (min-width: 52rem) {
+    .lt-home-host {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .lt-home-side {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--lt-space-4);
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+    border-radius: var(--lt-radius-xl);
+  }
+
+  .lt-home-side.lt-tone-night {
+    background: var(--lt-surface);
+  }
+
+  .lt-home-side h3,
+  .lt-home-side p {
+    margin: 0;
+  }
+
+  .lt-home-side h3 {
+    font-size: var(--lt-step-title);
+  }
+
+  .lt-home-price {
+    font-family: var(--lt-font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+    line-height: 0.95;
+    font-variation-settings: 'wdth' var(--lt-wdth-tight);
+  }
+
+  .lt-home-body {
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-home-side ul {
+    margin: 0 0 var(--lt-space-4);
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-home-side li::before {
+    content: '+ ';
+    color: var(--lt-accent-text);
+    font-weight: 700;
+  }
+
+  .lt-home-plan {
+    display: grid;
+    gap: var(--lt-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-home-plan li {
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-home-plan b {
+    font-family: var(--lt-font-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 2rem + 4vw, 6rem);
+    line-height: 0.9;
+    font-variation-settings: 'wdth' var(--lt-wdth-tight);
+  }
+
+  .lt-home-plan span {
+    color: var(--lt-ink-dim);
+  }
+</style>

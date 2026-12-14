@@ -1,0 +1,9 @@
+{
+  "name": "looptake-email",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": { "FROM": "Looptake <hello@mail.looptake.com>" },
+  "observability": { "enabled": false }
+}

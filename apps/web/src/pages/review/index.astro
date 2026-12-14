@@ -1,0 +1,155 @@
+---
+/**
+ * The external reviewer's page: one prerendered document at `/review` for every token.
+ *
+ * Tokens are minted at runtime, so `public/_redirects` rewrites `/review/*` onto this page with a
+ * 200 (a 301 would drop the token) and `components/review/ReviewScreen.tsx` reads it after mount.
+ * `noindex, nofollow` and out of the sitemap, because the URL is the credential. No layout: the
+ * reader has no account, so the header holds only the wordmark.
+ */
+import Wordmark from '../../components/Wordmark.astro';
+import ReviewScreen from '../../components/review/ReviewScreen.tsx';
+import { SITE_NAME, SITE_ORIGIN, SUPPORT_CONTACT_EMAIL } from '../../lib/site';
+import { graph, organizationSchema, websiteSchema } from '../../lib/schema';
+import '../../styles/global.css';
+import '../../styles/app-screen.css';
+import '../../styles/review.css';
+
+const title = 'Approve or reject the posts you were sent';
+const description =
+  'Somebody using Looptake sent you a link to approve or reject a batch of scheduled posts. No account is needed, and the link covers only those posts.';
+
+/*
+  Strips `.html` as `Base.astro` does. The canonical is the tokenless address, so no token is
+  published.
+*/
+const canonicalPath = Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+const canonical = `${SITE_ORIGIN}${canonicalPath.replace(/\/$/, '')}`;
+
+const jsonLd = graph([organizationSchema(), websiteSchema()]);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+
+    {/* Both faces, matching the other two shells: display and body are the two in the first
+        viewport and a swap after paint is a visible reflow. Mono is not preloaded because
+        nothing on this page is set in it. */}
+    <link rel="preload" href="/fonts/bricolage.180843e2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted.002189f2.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    {/* No card image: the URL carries a credential, and unfurls fetch it. */}
+
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+  </head>
+
+  <body>
+    <a class="lt-skip-link" href="#main">Skip to the main content</a>
+
+    <header class="lt-rv-bar">
+      <div class="lt-rv-bar-inner">
+        {/* Hidden by the island when the team is white-labelled. */}
+        <a href="/" class="lt-rv-brand-mark" aria-label={`${SITE_NAME} home`}><Wordmark /></a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="lt-rv-main">
+      <div class="lt-rv-intro">
+        <h1>Posts sent to you for review</h1>
+        <p class="lt-lede lt-rv-brand-mark">
+          Somebody who uses Looptake to schedule short videos sent you this link so you can say yes
+          or no to a batch of posts before they go out. You need no account and there is nothing
+          to sign up for. This page is the whole job.
+        </p>
+      </div>
+
+      {/* Ahead of the island rather than after it, so a reader with scripting off meets the
+          explanation before the placeholder rows that will never fill in for them. */}
+      <noscript>
+        <div class="lt-error">
+          <p class="lt-error-title">This page needs JavaScript to open your link</p>
+          <p>
+            The posts are fetched by the browser using the code at the end of the address, so with
+            scripting turned off there is nothing here to read or decide. Open the same address in
+            a browser with JavaScript on, or reply to whoever sent it and ask them to send the
+            posts another way.
+          </p>
+        </div>
+      </noscript>
+
+      <ReviewScreen client:load />
+
+      <section class="lt-prose lt-rv-about lt-rv-brand-mark" aria-labelledby="lt-rv-about">
+        <h2 id="lt-rv-about">What a review link is</h2>
+        <p>
+          Looptake is a tool for planning and publishing short videos. When somebody schedules a
+          batch of them and wants a second pair of eyes before they go out, they can create a link
+          like this one and send it to whoever has to sign the work off. That person gets no
+          account, no password and no seat. They get one page, covering one batch, for a limited
+          time.
+        </p>
+
+        <h3>What this page can and cannot show you</h3>
+        <p>
+          The link carries those posts and nothing else. There is no account list, no analytics
+          and no other posts here, and that is deliberate rather than missing: a link
+          that gets forwarded around must never turn into a read-only seat on somebody's business.
+          The same rule is why this page cannot tell you who sent it. Reply to the person whose
+          message the link arrived in.
+        </p>
+
+        <h3>What each decision does</h3>
+        <p>
+          Approving releases a post. It publishes at the time already set on it, or straight away
+          if that time has passed. Nothing in the product un-approves a post, and you cannot take
+          a decision back from this page. One thing does return a post to the queue: if somebody
+          moves it to a different time, the approval it was holding is withdrawn and it has to be
+          approved again, because a decision is about a post at a time. Rejecting
+          is the opposite and is not final: the post keeps its slot, never publishes, and goes
+          back to the people who sent it, who can put it up for another look after a change. Anything
+          you write with a rejection is stored against the name the link was made for, so they can
+          see whose words they are reading.
+        </p>
+
+        <h3>If this page says the link is not working</h3>
+        <p>
+          Every reason a review link can stop working answers in one identical way, so that nobody
+          testing addresses at random can learn which guess was close. That is why this page will
+          not name a reason. It does not have one to name. Ask whoever sent the link for a fresh
+          one. Making another and sending it is the whole fix, and it is theirs to do.
+        </p>
+      </section>
+    </main>
+
+    <footer class="lt-rv-foot" role="contentinfo">
+      <p class="lt-label lt-faint">
+        <a href="/terms">Terms</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/privacy">Privacy</a>
+        <span aria-hidden="true"> · </span>
+        <a href={`mailto:${SUPPORT_CONTACT_EMAIL}`}>{SUPPORT_CONTACT_EMAIL}</a>
+      </p>
+    </footer>
+  </body>
+</html>

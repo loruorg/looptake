@@ -1,0 +1,38 @@
+---
+source: crates/render/src/sfx/cues.rs
+expression: "cue_map(&listicle_with_cta(), &[])"
+---
+[
+  {
+    "atMs": 0,
+    "sound": "impact"
+  },
+  {
+    "atMs": 2310,
+    "sound": "whoosh"
+  },
+  {
+    "atMs": 2670,
+    "sound": "tick"
+  },
+  {
+    "atMs": 4595,
+    "sound": "whoosh"
+  },
+  {
+    "atMs": 4955,
+    "sound": "tick"
+  },
+  {
+    "atMs": 7265,
+    "sound": "whoosh"
+  },
+  {
+    "atMs": 7625,
+    "sound": "tick"
+  },
+  {
+    "atMs": 9550,
+    "sound": "ding"
+  }
+]

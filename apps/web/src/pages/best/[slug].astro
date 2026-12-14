@@ -1,0 +1,228 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import FaqList from '../../components/FaqList.astro';
+import LinkCard from '../../components/LinkCard.astro';
+import Prose from '../../components/Prose.astro';
+import { ROUNDUPS } from '../../data/best';
+import type { Roundup } from '../../data/types';
+import { itemListSchema, faqSchema, webPageSchema, type ListItemEntry } from '../../lib/schema';
+import { SITE_NAME } from '../../lib/site';
+
+export function getStaticPaths() {
+  return ROUNDUPS.map((roundup) => ({ params: { slug: roundup.slug }, props: { roundup } }));
+}
+
+interface Props {
+  readonly roundup: Roundup;
+}
+
+const { roundup } = Astro.props;
+const pagePath = `/best/${roundup.slug}`;
+
+const anchorOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+const isOurs = (name: string) => name === SITE_NAME;
+
+const ourIndex = roundup.items.findIndex((item) => isOurs(item.name));
+const ourRank = ourIndex >= 0 ? ourIndex + 1 : null;
+
+const listItems: readonly ListItemEntry[] = roundup.items.map((item) => ({
+  name: item.name,
+  href: item.url ?? `${pagePath}#${anchorOf(item.name)}`,
+  description: item.bestFor,
+}));
+
+const bySlug = new Map(ROUNDUPS.map((r) => [r.slug, r]));
+const related = roundup.related.flatMap((slug) => {
+  const sibling = bySlug.get(slug);
+  return sibling ? [sibling] : [];
+});
+---
+
+<Base
+  title={roundup.metaTitle}
+  description={roundup.metaDescription}
+  crumbs={[{ name: 'Best-of guides', href: '/best' }]}
+  schema={[
+    webPageSchema(roundup.metaTitle, roundup.metaDescription, pagePath),
+    itemListSchema(listItems, roundup.title),
+    faqSchema(roundup.faq),
+  ]}
+>
+  <PageHero title={roundup.title} lede={roundup.lede} kicker={`${roundup.items.length} tools ranked`}>
+    {
+      ourRank && (
+        <p class="lt-label lt-faint lt-disclosure">
+          We make {SITE_NAME}. It is number {ourRank} here, and its limitation is stated like every other.
+        </p>
+      )
+    }
+  </PageHero>
+
+  <Section title="How we ranked them" narrow id="criteria">
+    <ol class="lt-criteria" data-stagger>
+      {
+        roundup.criteria.map((criterion, i) => (
+          <li>
+            <span class="lt-criteria-num lt-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span><Prose text={criterion} /></span>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section title={`The best ${roundup.category}`} raised id="list">
+    <ol class="lt-rank" data-stagger>
+      {
+        roundup.items.map((item, i) => (
+          <li class="lt-cell" id={anchorOf(item.name)}>
+            <article class:list={['lt-card', 'lt-lift', 'lt-item', isOurs(item.name) && 'lt-item-ours']}>
+              <div class="lt-item-head">
+                <span class="lt-item-rank lt-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{item.name}</h3>
+                {isOurs(item.name) && <span class="lt-pill lt-pill-accent">Our product</span>}
+              </div>
+              <dl class="lt-item-facts">
+                <div>
+                  <dt>Strength</dt>
+                  <dd><Prose text={item.bestFor} /></dd>
+                </div>
+                <div>
+                  <dt>Limitation</dt>
+                  <dd><Prose text={item.limitation} /></dd>
+                </div>
+              </dl>
+              {
+                isOurs(item.name) ? (
+                  <a class="lt-out" href="/ai-video-generator">How {SITE_NAME} works</a>
+                ) : item.url ? (
+                  <a class="lt-out" href={item.url} target="_blank" rel="nofollow noopener">
+                    {hostOf(item.url)}
+                    <span class="lt-sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : null
+              }
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="lt-dim lt-note">Prices change often, so check each tool's pricing page. Ours is on <a href="/pricing">pricing</a>.</p>
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={roundup.faq} />
+  </Section>
+
+  <Section title="Related guides" id="related">
+    <div class="lt-grid" data-stagger>
+      {
+        related.map((sibling) => (
+          <div class="lt-cell">
+            <LinkCard href={`/best/${sibling.slug}`} title={sibling.title} blurb={sibling.lede} meta={`${sibling.items.length} tools`} />
+          </div>
+        ))
+      }
+    </div>
+    <p class="lt-cluster lt-related-links">
+      <a class="lt-btn lt-btn-quiet" href="/best">All guides</a>
+      <a class="lt-btn lt-btn-ghost" href="/compare">Comparisons</a>
+      <a class="lt-btn lt-btn-ghost" href="/ai-video-generator">AI video generator</a>
+      <a class="lt-btn lt-btn-ghost" href="/pricing">Pricing</a>
+    </p>
+  </Section>
+</Base>
+
+<style>
+  .lt-cell {
+    display: grid;
+  }
+  .lt-disclosure {
+    margin: 0;
+  }
+  .lt-criteria {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+  .lt-criteria li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--lt-space-4);
+    align-items: baseline;
+    color: var(--lt-ink-dim);
+  }
+  .lt-criteria-num,
+  .lt-item-rank {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    color: var(--lt-accent-text);
+  }
+  .lt-rank {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+  .lt-rank > li {
+    scroll-margin-top: var(--lt-space-24);
+  }
+  .lt-item {
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+  .lt-item-ours {
+    border-color: var(--lt-pastel-lavender-strong);
+    background: color-mix(in oklab, var(--lt-pastel-lavender) 60%, var(--lt-bg));
+  }
+  .lt-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-3);
+  }
+  .lt-item-head h3 {
+    margin: 0;
+  }
+  .lt-item-facts {
+    display: grid;
+    gap: var(--lt-space-4);
+    margin: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  }
+  .lt-item-facts dt {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    text-transform: uppercase;
+    letter-spacing: var(--lt-tracking-caps);
+    color: var(--lt-ink-faint);
+    margin-bottom: var(--lt-space-1);
+  }
+  .lt-item-facts dd {
+    margin: 0;
+    color: var(--lt-ink-dim);
+    line-height: 1.55;
+  }
+  .lt-out {
+    justify-self: start;
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-faint);
+  }
+  .lt-out:hover {
+    color: var(--lt-accent-text);
+  }
+  .lt-note {
+    margin: var(--lt-space-6) 0 0;
+    font-size: var(--lt-step-label);
+  }
+  .lt-related-links {
+    margin-top: var(--lt-space-8);
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+/** Looptake against one studio, through the shared family template. */
+import FamilyPage from '../../components/site/FamilyPage.astro';
+import VsTable from '../../components/site/VsTable.astro';
+import { COMPARE_PAGES, type Competitor } from '../../data/competitors';
+import { compareFamily } from '../../data/rivalPages';
+
+export function getStaticPaths() {
+  return COMPARE_PAGES.map((rival) => ({ params: { slug: rival.slug }, props: { rival } }));
+}
+
+interface Props {
+  readonly rival: Competitor;
+}
+
+const { rival } = Astro.props;
+const page = compareFamily(rival);
+---
+
+<FamilyPage page={page} path={`/compare/${page.slug}`} crumbs={[{ name: 'Compare', href: '/compare' }]}>
+  <VsTable rival={rival} />
+</FamilyPage>

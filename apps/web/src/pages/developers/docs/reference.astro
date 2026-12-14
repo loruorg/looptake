@@ -1,0 +1,85 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import { RESOURCES, ENDPOINT_COUNT, IDEMPOTENT_ENDPOINTS, endpointsFor } from '../../../data/api-spec';
+import { API_BASE } from '../../../lib/site';
+
+const toc = [
+  { id: 'envelope', label: 'Envelope' },
+  { id: 'pagination', label: 'Pagination' },
+  { id: 'ids', label: 'Ids and time' },
+  { id: 'async', label: '202 and polling' },
+  { id: 'idempotency', label: 'Idempotency' },
+  { id: 'resources', label: 'Resources' },
+];
+
+const success = `{
+  "success": true,
+  "data": [{ "id": "973821cf-5cc7-44f7-8795-e68da31c59ef" }],
+  "pagination": { "total": 128, "page": 1, "limit": 20, "pages": 7 }
+}`;
+
+const failure = `{
+  "success": false,
+  "error": { "type": "not_found", "message": "No post with that id." }
+}`;
+
+const polling = `delay=2
+while : ; do
+  status=$(curl -sS "${API_BASE}/content/c02119cb-ed7a-40ed-87fe-c18edc1fa1a2" \\
+    -H "Authorization: Bearer $LOOPTAKE_API_KEY" | jq -r '.data.renderStatus')
+  case "$status" in ready|failed) echo "$status"; break ;; esac
+  sleep "$delay"; delay=$((delay * 2))
+done`;
+---
+
+<Docs slug="reference" toc={toc}>
+  <h2 id="envelope">Envelope</h2>
+  <p>
+    Base URL <code>{API_BASE}</code>. Every response is one of two shapes. <code>pagination</code>{' '}
+    appears only on lists.
+  </p>
+  <Code code={success} lang="json" title="Success" />
+  <Code code={failure} lang="json" title="Failure" />
+
+  <h2 id="pagination">Pagination</h2>
+  <p>
+    Query <code>page</code> and <code>limit</code> (max 100). The response gives <code>total</code>,{' '}
+    <code>page</code>, <code>limit</code> and <code>pages</code>.
+  </p>
+
+  <h2 id="ids">Ids and time</h2>
+  <ul>
+    <li>Ids are lower-case UUIDs. Store them as strings. A malformed id is <code>400 invalid_input</code>.</li>
+    <li>Timestamps are ISO 8601 UTC. Schedules also take an IANA <code>timezone</code>.</li>
+    <li>Most calls take <code>workspaceId</code>; without it the key's default workspace is used.</li>
+    <li>Usage is a share of the month. On Looptake Cloud the API never sends a budget.</li>
+  </ul>
+
+  <h2 id="async">202 and polling</h2>
+  <p>
+    Renders, deck posts, brand analysis and automation generation return <code>202</code> with a{' '}
+    <code>statusUrl</code>. Poll it with backoff until the status is final, or use{' '}
+    <a href="/developers/docs/webhooks">webhooks</a>.
+  </p>
+  <Code code={polling} lang="bash" title="Poll with backoff" />
+
+  <h2 id="idempotency">Idempotency</h2>
+  <p>
+    {IDEMPOTENT_ENDPOINTS.length} endpoints read <code>Idempotency-Key</code>: every call that
+    publishes or uses the plan. Same key and body: the stored response is replayed. Same key, other
+    body: <code>409 conflict</code>.
+  </p>
+
+  <h2 id="resources">Resources</h2>
+  <p>{ENDPOINT_COUNT} endpoints in {RESOURCES.length} groups.</p>
+  <ul>
+    {
+      RESOURCES.map((r) => (
+        <li>
+          <a href={`/developers/reference#${r.id}`}>{r.name}</a> ({endpointsFor(r.id).length}): {r.blurb}
+        </li>
+      ))
+    }
+  </ul>
+</Docs>

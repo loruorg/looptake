@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import LinkCard from '../components/LinkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import Blob from '../components/Blob.astro';
+import { platformById, otherPlatforms, units } from '../data/platforms';
+import { faqSchema, howToSchema, type FaqEntry } from '../lib/schema';
+
+const ig = platformById('instagram');
+const c = ig.constraints;
+
+const steps = [
+  { title: 'Use a Business or Creator account', body: 'Instagram allows automated publishing only from these. Switching is free in the Instagram app.' },
+  { title: 'Connect it through ViceVox', body: 'Connect the account in [ViceVox](/integrations#vicevox), then connect ViceVox once in Looptake: approve Looptake in ViceVox, or add one ViceVox API key for the team.' },
+  { title: 'Approve in Looptake', body: 'Review each Reel here, or on a client review link, before it publishes.' },
+  { title: 'Schedule the Reel', body: 'Drag it onto the calendar, or let Looptake pick the best time for the account.' },
+];
+
+const captions = [
+  { account: '@studio.main', text: 'The 3-minute stretch I do before every run. Save this for tomorrow.', tags: '#running #mobility' },
+  { account: '@studio.coach', text: 'Clients ask me this every week, so here it is in 30 seconds.', tags: '#coaching #fitness' },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Can I auto-post to a personal Instagram account?',
+    a: 'No. Instagram allows automated publishing only from Business and Creator accounts. Switching is free and keeps your followers.',
+  },
+  {
+    q: 'Can I post Reels to drafts?',
+    a: 'No. Save the post as a draft in Looptake, or use approvals or a client review link. Nothing reaches Instagram until you publish.',
+  },
+  {
+    q: 'What Reels does Instagram accept?',
+    a: `Vertical ${c.acceptedRatios.join(', ')} video from ${c.minVideoSeconds} to ${c.maxVideoSeconds} seconds, with up to ${units(c.maxCaptionUnits)} caption characters and ${c.maxHashtags} hashtags. Looptake checks this before it renders.`,
+  },
+  {
+    q: 'Can the same video go to TikTok and YouTube too?',
+    a: 'Yes. Pick all three on one post. Each account gets its own caption and time.',
+  },
+];
+---
+
+<Base
+  title="Auto-post to Instagram Reels on a schedule"
+  description="Schedule and auto-post Instagram Reels through ViceVox: Business or Creator accounts, a caption per account, approvals before posting and best-time slots."
+  crumbs={[]}
+  schema={[
+    howToSchema(
+      'How to auto-post Instagram Reels with Looptake',
+      'Use a Business or Creator account, connect it through ViceVox, approve the Reel in Looptake, and schedule it.',
+      steps.map((s) => ({ name: s.title, text: s.body })),
+    ),
+    faqSchema(faq),
+  ]}
+  noCta
+>
+  <PageHero
+    kicker="Instagram Reels"
+    title="Auto-post to Instagram Reels"
+    lede="Make Reels from one sentence and schedule them for every account you run. Each account gets its own caption."
+    cta={{ href: '/app/sign-up', label: 'Connect Instagram free' }}
+    secondary={{ href: '/ai-video-generator', label: 'Make a Reel' }}
+  />
+
+  <Section title="One Reel, a caption per account" lede="Same video, written for each audience. Edit any caption before it posts." id="captions">
+    <ul class="lt-grid lt-grid-2 ig-list" role="list" data-stagger>
+      {
+        captions.map((cap) => (
+          <li class="lt-card lt-lift ig-cap">
+            <h3 class="ig-h lt-mono">{cap.account}</h3>
+            <p>{cap.text}</p>
+            <p class="lt-faint lt-label">{cap.tags}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="How to schedule Instagram Reels" raised id="how">
+    <div data-reveal>
+      <Steps steps={steps} />
+    </div>
+  </Section>
+
+  <Section title="Built for Reels" id="reels">
+    <ul class="lt-grid ig-list" role="list" data-stagger>
+      <li class="lt-card lt-lift">
+        <h3 class="ig-h">Vertical by default</h3>
+        <p class="lt-dim">Every video renders in 9:16, the frame Reels expects.</p>
+      </li>
+      <li class="lt-card lt-lift">
+        <h3 class="ig-h">Calendar</h3>
+        <p class="lt-dim">Drag to reschedule. See Reels, TikToks and Shorts in one view.</p>
+      </li>
+      <li class="lt-card lt-lift">
+        <h3 class="ig-h">Reel analytics</h3>
+        <p class="lt-dim">Views, likes, comments and saves per Reel and per account.</p>
+      </li>
+    </ul>
+  </Section>
+
+  <Section title="Other platforms" raised id="siblings">
+    <div class="lt-grid" data-stagger>
+      {otherPlatforms('instagram').map((p) => <LinkCard href={p.page} title={`Auto-post to ${p.short}`} blurb={p.blurb} />)}
+      <LinkCard href="/for/agencies" title="For agencies" blurb="Client approvals before every Reel." />
+    </div>
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section narrow centered tight>
+    <div class="ig-close" data-reveal>
+      <Blob mood="wow" size={120} track />
+      <h2>Fill a month of Reels this afternoon.</h2>
+      <div class="lt-cluster" style="justify-content:center">
+        <a class="lt-btn lt-btn-primary" href="/app/sign-up">Get started</a>
+        <a class="lt-btn lt-btn-quiet" href="/tiktok-automation">See automations</a>
+      </div>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .ig-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ig-h {
+    font-size: var(--lt-step-body);
+    margin: 0 0 var(--lt-space-2);
+  }
+  .ig-list p {
+    margin: 0;
+  }
+  .ig-cap {
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+  .ig-close {
+    display: grid;
+    justify-items: center;
+    gap: var(--lt-space-6);
+  }
+</style>

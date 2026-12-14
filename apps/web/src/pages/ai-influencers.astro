@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import LinkCard from '../components/LinkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import { formatById } from '../data/formats';
+import { LANGUAGE_COUNT } from '../data/languages';
+import { CLAIMS, USAGE_COSTS, MAX_INFLUENCERS } from '../data/plans';
+import { formatUsd } from '../lib/catalog';
+import { webPageSchema, faqSchema, type FaqEntry } from '../lib/schema';
+
+const cost = (kind: string) => USAGE_COSTS.find((c) => c.kind === kind);
+const perSecond = cost('influencer_video_per_second');
+const preview = cost('influencer_preview');
+const voice = cost('tts_per_15s');
+const costRows = [preview, perSecond, voice].filter((c) => c !== undefined);
+
+const formats = (['talkinghead', 'ugc', 'productspokesperson', 'greenscreenmobile', 'askmeanything'] as const).map(
+  formatById,
+);
+
+const features = [
+  { title: 'Same face every time', body: 'Save the avatar once. Every video uses the same face, voice and name.' },
+  { title: 'Talking-head video', body: `Lip-synced delivery to camera in ${LANGUAGE_COUNT} languages.` },
+  { title: 'From a photo or a description', body: 'Upload a photo of yourself, or describe gender, age and look.' },
+  { title: 'Works in any format', body: 'Put the presenter in UGC ads, demos, explainers and Q&A videos.' },
+];
+
+const steps = [
+  { title: 'Create the avatar', body: 'Upload a photo or describe the presenter. Check the preview.' },
+  { title: 'Give it a script', body: 'Type a sentence and Looptake writes the hook and script, or paste your own.' },
+  { title: 'Render and post', body: 'Captions and music are added. [Auto-post](/auto-post-to-tiktok) or schedule it.' },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'How many AI avatars can I save?',
+    a: `Up to ${MAX_INFLUENCERS} per team. The limit is the same for every team. See [pricing](/pricing).`,
+  },
+  {
+    q: 'Can I make an avatar of myself?',
+    a: 'Yes, from your own photo. Do not use a photo of anyone who has not agreed, a public figure or a stock image.',
+  },
+  {
+    q: 'Do I have to say it is AI?',
+    a: 'Yes, where the platform requires it. TikTok, Instagram and YouTube all have rules for realistic AI people. Never present an avatar as a real customer.',
+  },
+  {
+    q: 'Can one avatar speak several languages?',
+    a: `Yes. Language is set per video, and the lip-sync follows the audio. ${LANGUAGE_COUNT} languages are available.`,
+  },
+];
+---
+
+<Base
+  title="AI avatars and AI influencers for TikTok and Reels"
+  description="Make an AI avatar once and use it in every video: a consistent presenter for lip-synced talking-head shorts on TikTok, Reels and Shorts, in any format and language."
+  crumbs={[]}
+  schema={[
+    webPageSchema(
+      'AI avatars and AI influencers with Looptake',
+      'Create a consistent AI presenter and use it in talking-head and UGC-style short videos.',
+      '/ai-influencers',
+    ),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    kicker="AI avatars"
+    title="AI avatars and AI influencers"
+    lede="One presenter for your brand, in every video. No camera, no actor, no reshoots."
+    cta={{ href: '/app/sign-up', label: 'Create an avatar' }}
+    secondary={{ href: '/ai-ugc', label: 'AI UGC ads' }}
+    mood="wow"
+  />
+
+  <Section title="A presenter that stays the same" id="features">
+    <ul class="lt-grid ai-list" role="list" data-stagger>
+      {
+        features.map((f) => (
+          <li class="lt-card lt-lift">
+            <h3 class="ai-h">{f.title}</h3>
+            <p class="lt-dim">{f.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="Formats that use an avatar" lede="Pick one, or let Looptake choose for your topic." raised id="formats">
+    <ul class="lt-grid ai-list" role="list" data-stagger>
+      {
+        formats.map((f) => (
+          <li class="lt-card lt-lift">
+            <h3 class="ai-h">{f.name}</h3>
+            <p class="lt-dim">{f.blurb}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="How to make an AI influencer video" id="how">
+    <div data-reveal>
+      <Steps steps={steps} horizontal />
+    </div>
+  </Section>
+
+  <Section title="What it costs" lede="Avatars and scripts use your plan at the provider’s price. Editing and posting are free." raised narrow id="cost">
+    <div class="lt-table-wrap" data-reveal>
+      <table class="lt-table">
+        <thead>
+          <tr><th scope="col">Action</th><th scope="col">Provider price</th></tr>
+        </thead>
+        <tbody>
+          {
+            costRows.map((c) => (
+              <tr>
+                <td>{c.action}</td>
+                <td class="lt-num">{formatUsd(c.usd)} {c.unit}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="lt-dim">{CLAIMS.billing} {CLAIMS.plans} <a href="/pricing">See pricing</a>.</p>
+  </Section>
+
+  <Section title="Use your avatar with" id="next">
+    <div class="lt-grid" data-stagger>
+      <LinkCard href="/ai-ugc" title="AI UGC ads" blurb="Creator-style ads for TikTok and Meta." />
+      <LinkCard href="/ai-video-generator" title="AI video generator" blurb="Any video from one sentence." />
+      <LinkCard href="/tiktok-automation" title="Automations" blurb="Your avatar posts every day." />
+      <LinkCard href="/for/agencies" title="For agencies" blurb="One avatar per client brand." />
+    </div>
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+</Base>
+
+<style>
+  .ai-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ai-h {
+    font-size: var(--lt-step-body);
+    margin: 0 0 var(--lt-space-2);
+  }
+  .ai-list p {
+    margin: 0;
+  }
+</style>

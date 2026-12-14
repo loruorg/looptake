@@ -1,0 +1,17 @@
+---
+/**
+ * Create an account. `?prompt=` and `?length=` are read in the island, since the page is
+ * prerendered.
+ */
+import App from '../../layouts/App.astro';
+import SignUpIsland from '../../components/app/SignUpIsland.tsx';
+import '../../styles/app-auth.css';
+---
+
+<App
+  title="Create your Looptake account"
+  description="Create a Looptake account and add your website. Looptake reads it into the brand voice every suggestion and caption is written from. The free plan runs small jobs."
+  frame="auth"
+>
+  <SignUpIsland client:load />
+</App>

@@ -1,0 +1,13 @@
+/target
+**/target
+node_modules
+dist
+.astro
+.env
+.env.local
+*.log
+.DS_Store
+
+# Local tooling
+.claude/
+.wrangler

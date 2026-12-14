@@ -1,0 +1,254 @@
+---
+/**
+ * The art for a model with no showcase media: its kind's pastel and a motif of what the kind
+ * makes (a film strip, a stack of prints, a waveform...). `seed` (the model id) varies the motif,
+ * so cards of one kind differ. Decorative; the card names the kind in text. On hover the motif
+ * moves; under reduced motion it is still.
+ */
+interface Props {
+  kind: string;
+  seed?: string;
+}
+
+const { kind, seed = kind } = Astro.props;
+
+/** A small deterministic generator, so a model's art is the same on every build. */
+let state = [...seed].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) || 1;
+const rand = () => {
+  state ^= state << 13;
+  state ^= state >>> 17;
+  state ^= state << 5;
+  return ((state >>> 0) % 1000) / 1000;
+};
+
+const bars = (n: number, min: number, max: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const envelope = Math.sin((Math.PI * (i + 0.5)) / n);
+    return Math.round(min + (max - min) * envelope * (0.35 + 0.65 * rand()));
+  });
+
+const wave = bars(34, 6, 64);
+const eq = bars(12, 14, 62);
+const tilt = Math.round((rand() - 0.5) * 10);
+const lines = Array.from({ length: 4 }, () => 50 + Math.round(rand() * 70));
+---
+
+<span class="lt-kind-art lt-grain" data-kind={kind}>
+  <svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    {
+      kind === 'video' ? (
+        <g class="lt-ka-strip">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <rect x={-30 + i * 54} y="28" width="46" height="52" rx="6" class:list={['lt-ka-frame', i === 2 && 'lt-ka-hero']} />
+          ))}
+          {Array.from({ length: 16 }, (_, i) => (
+            <rect x={-4 + i * 14} y="86" width="7" height="4" rx="1.5" class="lt-ka-hole" />
+          ))}
+          <path d="M96 47l11 7-11 7z" class="lt-ka-ink" />
+        </g>
+      ) : kind === 'image' ? (
+        <g class="lt-ka-prints">
+          <rect x="62" y="16" width="56" height="66" rx="5" class="lt-ka-frame" transform={`rotate(${-10 + tilt} 90 49)`} />
+          <rect x="84" y="14" width="56" height="66" rx="5" class="lt-ka-frame" transform={`rotate(${8 - tilt} 112 47)`} />
+          <g class="lt-ka-top">
+            <g transform={`rotate(${tilt / 2} 100 50)`}>
+              <rect x="72" y="16" width="56" height="68" rx="5" class="lt-ka-paper" />
+              <rect x="77" y="21" width="46" height="46" rx="3" class="lt-ka-fill" />
+              <circle cx="111" cy="33" r="5" class="lt-ka-sun" />
+              <path d="M77 62l13-14 10 9 8-6 15 12v4H77z" class="lt-ka-ink" />
+            </g>
+          </g>
+        </g>
+      ) : kind === 'speech' || kind === 'avatar' ? (
+        <g class="lt-ka-wave">
+          {kind === 'avatar' && (
+            <g class="lt-ka-face">
+              <circle cx="100" cy="50" r="30" class="lt-ka-paper" />
+              <circle cx="100" cy="44" r="10" class="lt-ka-ink" />
+              <path d="M82 72c4-9 10-13 18-13s14 4 18 13" class="lt-ka-ink" />
+            </g>
+          )}
+          {wave.map((h, i) =>
+            kind === 'avatar' && i > 9 && i < 24 ? null : (
+              <rect x={14 + i * 5.2} y={50 - h / 2} width="2.6" height={h} rx="1.3" class="lt-ka-bar" style={`--i:${i}`} />
+            ),
+          )}
+        </g>
+      ) : kind === 'music' ? (
+        <g class="lt-ka-eq">
+          {eq.map((h, i) => (
+            <rect x={34 + i * 11} y={82 - h} width="7" height={h} rx="3.5" class="lt-ka-bar" style={`--i:${i}`} />
+          ))}
+          <path d="M150 22v26a7 7 0 1 1-4-6.3V26l18-4v20a7 7 0 1 1-4-6.3V18z" class="lt-ka-ink" />
+        </g>
+      ) : kind === 'edit' ? (
+        <g class="lt-ka-split">
+          <rect x="52" y="16" width="96" height="68" rx="6" class="lt-ka-paper" />
+          <rect x="52" y="16" width="48" height="68" rx="6" class="lt-ka-fill" />
+          <path d="M70 66l12-14 9 8" class="lt-ka-line" />
+          <circle cx="124" cy="44" r="12" class="lt-ka-sun" />
+          <g class="lt-ka-handle">
+            <path d="M100 10v80" class="lt-ka-line" />
+            <circle cx="100" cy="50" r="7" class="lt-ka-paper lt-ka-ring" />
+          </g>
+        </g>
+      ) : kind === 'upscale' ? (
+        <g class="lt-ka-up">
+          {Array.from({ length: 16 }, (_, i) => (
+            <rect x={44 + (i % 4) * 11} y={28 + Math.floor(i / 4) * 11} width="10" height="10" rx="1.5" class="lt-ka-px" style={`--o:${0.3 + rand() * 0.6}`} />
+          ))}
+          <path d="M98 50h16m-5-5l5 5-5 5" class="lt-ka-line" />
+          <g class="lt-ka-sharp">
+            <rect x="122" y="26" width="46" height="48" rx="5" class="lt-ka-paper" />
+            <circle cx="152" cy="40" r="5" class="lt-ka-sun" />
+            <path d="M126 70l12-14 9 8 7-5 10 11z" class="lt-ka-ink" />
+          </g>
+        </g>
+      ) : (
+        <g class="lt-ka-caption">
+          <rect x="40" y="18" width="120" height="64" rx="6" class="lt-ka-paper" />
+          {lines.map((w, i) => (
+            <rect x={52} y={30 + i * 12} width={w} height="5" rx="2.5" class:list={['lt-ka-bar', i === 1 && 'lt-ka-mark']} style={`--i:${i}`} />
+          ))}
+        </g>
+      )
+    }
+  </svg>
+</span>
+
+<style>
+  .lt-kind-art {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--lt-ink);
+    background:
+      radial-gradient(60% 90% at 78% 12%, color-mix(in oklab, var(--lt-bg) 70%, transparent), transparent 70%),
+      radial-gradient(70% 100% at 10% 100%, var(--tone-strong, var(--lt-pastel-lavender-strong)), transparent 75%),
+      var(--tone, var(--lt-pastel-lavender));
+  }
+
+  .lt-kind-art svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .lt-ka-frame {
+    fill: color-mix(in oklab, var(--lt-bg) 55%, transparent);
+    stroke: color-mix(in oklab, var(--lt-ink) 10%, transparent);
+  }
+
+  .lt-ka-hero {
+    fill: var(--lt-bg);
+  }
+
+  .lt-ka-hole {
+    fill: color-mix(in oklab, var(--lt-ink) 22%, transparent);
+  }
+
+  .lt-ka-paper {
+    fill: var(--lt-bg);
+    filter: drop-shadow(0 4px 6px rgb(9 9 11 / 0.08));
+  }
+
+  .lt-ka-fill {
+    fill: var(--tone-strong, var(--lt-pastel-lavender-strong));
+  }
+
+  .lt-ka-sun {
+    fill: var(--lt-pastel-butter-strong);
+  }
+
+  .lt-ka-ink {
+    fill: color-mix(in oklab, var(--lt-ink) 78%, transparent);
+  }
+
+  .lt-ka-line {
+    fill: none;
+    stroke: color-mix(in oklab, var(--lt-ink) 78%, transparent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .lt-ka-ring {
+    stroke: color-mix(in oklab, var(--lt-ink) 78%, transparent);
+    stroke-width: 2;
+  }
+
+  .lt-ka-bar {
+    fill: color-mix(in oklab, var(--lt-ink) 70%, transparent);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .lt-ka-eq .lt-ka-bar {
+    transform-origin: bottom;
+  }
+
+  .lt-ka-caption .lt-ka-bar {
+    fill: color-mix(in oklab, var(--lt-ink) 18%, transparent);
+    transform-origin: left;
+  }
+
+  .lt-ka-caption .lt-ka-mark {
+    fill: var(--tone-strong, var(--lt-pastel-lavender-strong));
+  }
+
+  .lt-ka-px {
+    fill: color-mix(in oklab, var(--lt-ink) calc(var(--o) * 60%), var(--lt-bg));
+  }
+
+  .lt-ka-strip,
+  .lt-ka-top,
+  .lt-ka-handle,
+  .lt-ka-sharp {
+    transition: transform var(--lt-dur-spring) var(--lt-ease-spring);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :global(.lt-mc:hover) .lt-ka-strip {
+      transform: translateX(-12px);
+    }
+    :global(.lt-mc:hover) .lt-ka-top {
+      transform: translateY(-4px) rotate(-3deg);
+      transform-origin: 100px 50px;
+    }
+    :global(.lt-mc:hover) .lt-ka-handle {
+      transform: translateX(14px);
+    }
+    :global(.lt-mc:hover) .lt-ka-sharp {
+      transform: scale(1.06);
+      transform-origin: 145px 50px;
+    }
+    :global(.lt-mc:hover) .lt-ka-wave .lt-ka-bar,
+    :global(.lt-mc:hover) .lt-ka-eq .lt-ka-bar {
+      animation: lt-ka-pulse 900ms ease-in-out calc(var(--i) * -70ms) infinite alternate;
+    }
+    :global(.lt-mc:hover) .lt-ka-caption .lt-ka-bar {
+      animation: lt-ka-type 900ms ease-in-out calc(var(--i) * -200ms) infinite alternate;
+    }
+  }
+
+  @keyframes lt-ka-pulse {
+    from {
+      transform: scaleY(1);
+    }
+    to {
+      transform: scaleY(0.45);
+    }
+  }
+
+  @keyframes lt-ka-type {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0.6);
+    }
+  }
+</style>

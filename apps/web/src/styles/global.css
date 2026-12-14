@@ -1,0 +1,1658 @@
+/*
+  The site's one stylesheet, in order: tokens, fonts, reset, element defaults, layout, components,
+  motion. Every value resolves from the tokens.
+
+  Tailwind is for utilities only. Anything on more than two pages is a class here.
+*/
+
+@import './theme.css';
+@import './fonts.css';
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Reset
+   Only the parts that matter. A full reset would also flatten the form controls that
+   `color-scheme: light` already styles.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  /* Not `scroll-behavior: smooth` unconditionally: a smooth scroll that a visitor did not ask
+     for is the single most common accessibility complaint about marketing sites, and it also
+     breaks anchor navigation for screen readers. It is opted into below, under the reduced-
+     motion guard. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  tab-size: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--lt-bg);
+  color: var(--lt-ink);
+  font-family: var(--lt-font-body);
+  font-size: var(--lt-step-body);
+  line-height: var(--lt-leading-body);
+  letter-spacing: var(--lt-tracking-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  /* The page never scrolls sideways. A single wide table or code block that forgot its own
+     scroll container would otherwise shift every section on the page by its overflow. */
+  overflow-x: clip;
+}
+
+img,
+video,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* An image without dimensions is a layout shift waiting for a slow connection. This makes the
+   omission visible in review rather than in the field. */
+::selection {
+  background: var(--lt-pastel-lavender-strong);
+  color: var(--lt-ink);
+}
+
+img:not([width]):not([height]) {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Focus
+   One indicator for the whole site. `:focus-visible` rather than `:focus` so a mouse click
+   on a button does not leave a ring behind, but every keyboard path does.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: var(--lt-focus-width) solid var(--lt-focus-color);
+  outline-offset: var(--lt-focus-offset);
+  border-radius: var(--lt-radius-sm);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lt-skip-link {
+  position: absolute;
+  left: var(--lt-space-4);
+  top: var(--lt-space-4);
+  z-index: 100;
+  padding: var(--lt-space-2) var(--lt-space-4);
+  background: var(--lt-accent);
+  color: var(--lt-accent-ink);
+  border-radius: var(--lt-radius-sm);
+  font-weight: 600;
+  /* Off-screen rather than `display: none`, because a hidden element is not focusable and a
+     skip link that cannot be focused is not a skip link. */
+  transform: translateY(calc(-100% - var(--lt-space-8)));
+  transition: transform var(--lt-dur-fast) var(--lt-ease-move);
+}
+
+.lt-skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Type
+   Headings take a step and a face. A heading never takes a size.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--lt-font-display);
+  font-weight: 680;
+  text-wrap: balance;
+  /* The display width the subset is instanced at, so this is a no-op on the woff2 but keeps working
+     if the axis is unpinned. Kept explicit because setting `font-variation-settings` elsewhere
+     resets unnamed axes. Optical size is left to the browser. */
+  font-variation-settings: 'wdth' var(--lt-wdth-tight);
+}
+
+h1 {
+  font-size: var(--lt-step-hero);
+  line-height: var(--lt-leading-hero);
+  letter-spacing: var(--lt-tracking-hero);
+}
+
+h2 {
+  font-size: var(--lt-step-display);
+  line-height: var(--lt-leading-display);
+  letter-spacing: var(--lt-tracking-display);
+}
+
+h3 {
+  font-size: var(--lt-step-title);
+  line-height: var(--lt-leading-title);
+  letter-spacing: var(--lt-tracking-title);
+}
+
+h4 {
+  font-size: var(--lt-step-body);
+  line-height: var(--lt-leading-title);
+  font-weight: 700;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: from-font;
+  transition: color var(--lt-dur-fast) var(--lt-ease-move),
+              text-decoration-color var(--lt-dur-fast) var(--lt-ease-move);
+}
+
+a:hover {
+  color: var(--lt-ink);
+  text-decoration-color: currentColor;
+}
+
+strong,
+b {
+  font-weight: 650;
+  color: var(--lt-ink);
+}
+
+small,
+.lt-label {
+  font-size: var(--lt-step-label);
+  line-height: var(--lt-leading-label);
+  letter-spacing: var(--lt-tracking-label);
+}
+
+/*
+  No eyebrow class, on purpose: a kicker above a heading repeats it. `.lt-column-label` below is a
+  real label for a group of links.
+*/
+.lt-column-label {
+  /* Set in full: the class is on an `h2` in the footer and a `<p>` in the mobile sheet, so nothing
+     is inherited from either. */
+  font-family: var(--lt-font-body);
+  font-size: var(--lt-step-label);
+  line-height: var(--lt-leading-label);
+  letter-spacing: var(--lt-tracking-body);
+  font-variation-settings: normal;
+  font-weight: 600;
+  color: var(--lt-ink-faint);
+  margin-bottom: var(--lt-space-3);
+}
+
+.lt-lede {
+  font-size: clamp(1.0625rem, 1rem + 0.45vw, 1.3125rem);
+  line-height: 1.5;
+  color: var(--lt-ink-dim);
+  max-width: var(--lt-measure);
+  text-wrap: pretty;
+}
+
+.lt-dim {
+  color: var(--lt-ink-dim);
+}
+
+.lt-faint {
+  color: var(--lt-ink-faint);
+}
+
+.lt-mono {
+  font-family: var(--lt-font-mono);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Numbers that a reader compares down a column must not jitter as digits change width. */
+.lt-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Layout primitives
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.lt-rail {
+  width: 100%;
+  max-width: var(--lt-rail);
+  margin-inline: auto;
+  padding-inline: var(--lt-gutter);
+}
+
+.lt-rail-narrow {
+  max-width: 48rem;
+}
+
+.lt-rail-wide {
+  max-width: var(--lt-rail-wide);
+}
+
+.lt-section {
+  padding-block: clamp(var(--lt-space-16), 9vw, var(--lt-space-32));
+}
+
+.lt-section-tight {
+  padding-block: clamp(var(--lt-space-12), 6vw, var(--lt-space-24));
+}
+
+/* A hairline that separates two sections without drawing a full-bleed rule across a wide
+   viewport. It fades at both ends so it reads as a seam, not a border. */
+.lt-seam {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--lt-line) 12%,
+    var(--lt-line) 88%,
+    transparent
+  );
+}
+
+.lt-stack > * + * {
+  margin-top: var(--lt-space-4);
+}
+
+.lt-stack-lg > * + * {
+  margin-top: var(--lt-space-8);
+}
+
+.lt-grid {
+  display: grid;
+  gap: var(--lt-space-6);
+  /* `auto-fit` with a floor, so a three-column grid becomes two and then one without a single
+     media query, and a lone survivor in the last row still fills the width. */
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+.lt-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+}
+
+.lt-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lt-space-3);
+  align-items: center;
+}
+
+/*
+  A band of short arguments, each a heading and a paragraph, on the page ground. Not a card grid:
+  cards are for objects (a format, a plan, a link). The column gap is wider than the row gap so
+  claims read across.
+*/
+.lt-claims {
+  display: grid;
+  gap: var(--lt-space-8) var(--lt-space-12);
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* `:where()` keeps this at zero specificity of its own, so a page that needs a different
+   rhythm for one band overrides it with a plain class rather than with `!important`. */
+.lt-claims :where(h3, h4) {
+  font-size: var(--lt-step-body);
+  font-weight: 650;
+  margin-bottom: var(--lt-space-2);
+}
+
+.lt-claims :where(p) {
+  font-size: var(--lt-step-label);
+  line-height: 1.55;
+  max-width: var(--lt-measure);
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Prose
+   The class a documentation or blog body takes, so other sections do not inherit article rhythm.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.lt-prose {
+  max-width: var(--lt-measure);
+  color: var(--lt-ink-dim);
+}
+
+.lt-prose > * + * {
+  margin-top: var(--lt-space-6);
+}
+
+.lt-prose h2 {
+  margin-top: var(--lt-space-16);
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  color: var(--lt-ink);
+  /* Enough room that a linked heading's anchor does not land under a sticky nav. */
+  scroll-margin-top: var(--lt-space-24);
+}
+
+.lt-prose h3 {
+  margin-top: var(--lt-space-12);
+  color: var(--lt-ink);
+  scroll-margin-top: var(--lt-space-24);
+}
+
+.lt-prose h2 + *,
+.lt-prose h3 + * {
+  margin-top: var(--lt-space-4);
+}
+
+.lt-prose ul,
+.lt-prose ol {
+  padding-left: var(--lt-space-6);
+}
+
+.lt-prose li + li {
+  margin-top: var(--lt-space-2);
+}
+
+.lt-prose li::marker {
+  color: var(--lt-mark);
+}
+
+.lt-prose a {
+  color: var(--lt-accent-text);
+  text-decoration: underline;
+}
+
+.lt-prose strong {
+  color: var(--lt-ink);
+}
+
+.lt-prose blockquote {
+  border-left: 2px solid var(--lt-pastel-lavender-strong);
+  background: color-mix(in oklab, var(--lt-pastel-lavender) 55%, transparent);
+  border-radius: 0 var(--lt-radius-sm) var(--lt-radius-sm) 0;
+  padding: var(--lt-space-3) var(--lt-space-6);
+  color: var(--lt-ink);
+  font-size: 1.0625em;
+}
+
+.lt-prose :where(h2, h3) .lt-anchor {
+  opacity: 0;
+  margin-left: var(--lt-space-2);
+  color: var(--lt-ink-faint);
+  text-decoration: none;
+  transition: opacity var(--lt-dur-fast) var(--lt-ease-move);
+}
+
+/* `:target` is state, not entrance: after a contents link jumps the page, the heading it
+   landed on is the one wearing its anchor, which is how the eye confirms it arrived at the
+   section it asked for rather than the one above it. */
+.lt-prose :where(h2, h3):hover .lt-anchor,
+.lt-prose :where(h2, h3):target .lt-anchor,
+.lt-prose .lt-anchor:focus-visible {
+  opacity: 1;
+}
+
+/* Showcase figures in a post, from `src/lib/embeds.ts`: clips, images and price tables. */
+.lt-prose .lt-embed {
+  margin-block: var(--lt-space-8);
+}
+
+.lt-embed-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: var(--lt-space-3);
+}
+
+.lt-embed:has(.lt-embed-item:only-child) .lt-embed-grid {
+  grid-template-columns: minmax(0, 18rem);
+}
+
+.lt-embed-wide .lt-embed-grid,
+.lt-embed-wide:has(.lt-embed-item:only-child) .lt-embed-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+}
+
+.lt-embed-item video,
+.lt-embed-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: var(--lt-radius);
+  background: var(--lt-muted);
+  box-shadow: 0 0 0 1px var(--lt-line), var(--lt-shadow-sm);
+}
+
+.lt-embed-item img {
+  aspect-ratio: 3 / 4;
+}
+
+.lt-embed-wide .lt-embed-item img {
+  aspect-ratio: 16 / 9;
+}
+
+.lt-prose .lt-embed-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--lt-space-2);
+  margin: var(--lt-space-2) 0 0;
+  font-size: var(--lt-step-label);
+  line-height: 1.4;
+}
+
+.lt-embed-meta span {
+  color: var(--lt-ink-faint);
+}
+
+.lt-embed figcaption {
+  margin-top: var(--lt-space-3);
+  font-size: var(--lt-step-label);
+  color: var(--lt-ink-faint);
+}
+
+@media (max-width: 30rem) {
+  .lt-embed-grid {
+    grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr));
+  }
+}
+
+/* On-page contents rail and the two-column reading layout. */
+.lt-guide {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--lt-space-16);
+  align-items: start;
+}
+
+.lt-toc {
+  position: sticky;
+  /* Clear of the sticky header rather than flush against it. */
+  top: calc(var(--lt-space-16) + var(--lt-space-4));
+}
+
+.lt-toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--lt-space-3);
+  border-left: 1px solid var(--lt-line);
+}
+
+.lt-toc-list li {
+  padding-left: var(--lt-space-4);
+}
+
+.lt-toc-list a {
+  font-size: var(--lt-step-label);
+  line-height: var(--lt-leading-label);
+  color: var(--lt-ink-faint);
+  text-decoration: none;
+}
+
+.lt-toc-list a:hover {
+  color: var(--lt-ink);
+}
+
+.lt-toc-list a[aria-current='true'],
+.lt-toc-list a[aria-current='location'] {
+  color: var(--lt-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 60rem) {
+  .lt-guide {
+    grid-template-columns: 1fr;
+    gap: var(--lt-space-8);
+  }
+
+  .lt-toc {
+    position: static;
+    padding-bottom: var(--lt-space-4);
+    border-bottom: 1px solid var(--lt-line);
+  }
+
+  .lt-toc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2) var(--lt-space-4);
+    border-left: 0;
+  }
+
+  .lt-toc-list li {
+    padding-left: 0;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Components
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.lt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lt-space-2);
+  padding: 0.625rem var(--lt-space-5);
+  border-radius: var(--lt-radius-sm);
+  border: 1px solid transparent;
+  font-weight: 560;
+  font-size: var(--lt-step-ui);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  /* 44px is the pointer-target floor in WCAG 2.2 AA (2.5.8). */
+  min-height: var(--lt-control-h-lg);
+  transition: background-color var(--lt-dur-fast) var(--lt-ease-move),
+              border-color var(--lt-dur-fast) var(--lt-ease-move),
+              box-shadow var(--lt-dur-ui) var(--lt-ease-move),
+              color var(--lt-dur-fast) var(--lt-ease-move),
+              transform var(--lt-dur-fast) var(--lt-ease-move);
+}
+
+.lt-btn:active {
+  /* A press is a small scale from the centre: fast in, so it reads as contact. */
+  transform: scale(0.97);
+}
+
+.lt-btn svg {
+  flex: none;
+}
+
+/* The arrow in a call to action travels a little on hover. */
+.lt-btn-arrow {
+  display: inline-block;
+  transition: transform var(--lt-dur-ui) var(--lt-ease-enter);
+}
+
+@media (hover: hover) {
+  .lt-btn:hover .lt-btn-arrow {
+    transform: translateX(3px);
+  }
+}
+
+.lt-btn-primary {
+  background: var(--lt-accent);
+  color: var(--lt-accent-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), var(--lt-shadow-sm);
+}
+
+.lt-btn-primary:hover {
+  background: color-mix(in oklab, var(--lt-accent) 86%, var(--lt-bg));
+  color: var(--lt-accent-ink);
+}
+
+.lt-btn-quiet {
+  border-color: var(--lt-line);
+  color: var(--lt-ink);
+  background: var(--lt-bg);
+  box-shadow: var(--lt-shadow-xs);
+}
+
+.lt-btn-quiet:hover {
+  border-color: color-mix(in oklab, var(--lt-line) 60%, var(--lt-mark));
+  background: var(--lt-surface);
+  color: var(--lt-ink);
+}
+
+.lt-btn-ghost {
+  color: var(--lt-ink-dim);
+  padding-inline: var(--lt-space-3);
+}
+
+.lt-btn-ghost:hover {
+  color: var(--lt-ink);
+  background: var(--lt-muted);
+}
+
+.lt-btn[aria-disabled='true'],
+.lt-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* A keyboard hint beside a label: `⌘K`, `Enter`. */
+.lt-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.3rem;
+  border: 1px solid var(--lt-line);
+  border-bottom-width: 2px;
+  border-radius: var(--lt-radius-xs);
+  background: var(--lt-bg);
+  font-family: var(--lt-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--lt-ink-dim);
+}
+
+/*
+  Form controls shared by the free tools and every /app screen: a labelled field, a text control
+  and a small button, with one focus ring. `min-height` is 44px, the WCAG 2.2 target floor.
+*/
+.lt-field {
+  display: grid;
+  gap: var(--lt-space-2);
+}
+
+.lt-field > label {
+  font-size: var(--lt-step-label);
+  letter-spacing: var(--lt-tracking-label);
+  color: var(--lt-ink);
+  font-weight: 600;
+}
+
+.lt-field > p {
+  margin: 0;
+}
+
+/* A `.lt-field` that is a `fieldset`: one question, as a group of radios. The default box is
+ * removed; the legend and `name` carry the grouping. */
+fieldset.lt-field {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+fieldset.lt-field > legend {
+  /* Matches `.lt-field > label` exactly. A legend that looked different from every other field
+     label would read as a section heading, and the question would stop looking like a field. */
+  padding: 0;
+  font-size: var(--lt-step-label);
+  letter-spacing: var(--lt-tracking-label);
+  color: var(--lt-ink);
+  font-weight: 600;
+}
+
+/* One answer in a group: the control, then its explanation. `align-items: start` because the text
+ * wraps; the whole row is the label, so the sentence is part of the target. */
+.lt-choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--lt-space-3);
+  align-items: start;
+  font-size: var(--lt-step-label);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.lt-choice > input {
+  /* Nudged onto the first line's optical centre; `line-height: 1.5` on the text beside it puts
+     the cap height slightly below the top of the row. */
+  margin-top: 0.2em;
+  accent-color: var(--lt-accent);
+}
+
+.lt-choice > span > strong {
+  /* The answer first and the consequence after it, on one line where there is room. `display:
+     inline` is the default and is not restated; this only stops the two running together. */
+  margin-inline-end: 0.25em;
+}
+
+.lt-input {
+  width: 100%;
+  min-height: var(--lt-control-h-lg);
+  padding: 0.625rem var(--lt-space-3);
+  border-radius: var(--lt-radius-sm);
+  border: 1px solid var(--lt-mark);
+  background: var(--lt-bg);
+  color: var(--lt-ink);
+  box-shadow: var(--lt-shadow-xs);
+  transition:
+    border-color var(--lt-dur-fast) var(--lt-ease-move),
+    box-shadow var(--lt-dur-fast) var(--lt-ease-move),
+    background-color var(--lt-dur-fast) var(--lt-ease-move);
+}
+
+.lt-input:focus-visible {
+  border-color: var(--lt-ink);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--lt-ink) 12%, transparent);
+}
+
+.lt-input::placeholder {
+  color: var(--lt-ink-faint);
+}
+
+.lt-input:hover {
+  border-color: var(--lt-ink-faint);
+}
+
+textarea.lt-input {
+  min-height: 8rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.lt-input[aria-invalid='true'] {
+  border-color: var(--lt-alert);
+}
+
+.lt-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* The small button. Used inside a form, next to a field, never as a page's primary action. */
+.lt-btn-sm {
+  min-height: var(--lt-control-h-sm);
+  padding: 0.3rem var(--lt-space-3);
+  font-size: var(--lt-step-label);
+}
+
+.lt-card {
+  background: var(--lt-bg);
+  border: 1px solid var(--lt-line);
+  border-radius: var(--lt-radius);
+  padding: var(--lt-space-6);
+  box-shadow: var(--lt-shadow-sm);
+}
+
+.lt-card-title {
+  font-family: var(--lt-font-display);
+  font-size: var(--lt-step-title);
+  line-height: var(--lt-leading-title);
+  letter-spacing: var(--lt-tracking-title);
+  font-weight: 680;
+  transition: color var(--lt-dur-fast) var(--lt-ease-move);
+}
+
+/*
+  Tones. One attribute sets a pastel pair that any child reads as `--tone` (the fill) and
+  `--tone-strong` (a border, a dot, a gradient stop). Kinds map to tones so colour carries meaning.
+*/
+[data-tone='lavender'], [data-tone='language'] { --tone: var(--lt-pastel-lavender); --tone-strong: var(--lt-pastel-lavender-strong); }
+[data-tone='mint'], [data-tone='audio'] { --tone: var(--lt-pastel-mint); --tone-strong: var(--lt-pastel-mint-strong); }
+[data-tone='peach'], [data-tone='lipsync'] { --tone: var(--lt-pastel-peach); --tone-strong: var(--lt-pastel-peach-strong); }
+[data-tone='sky'], [data-tone='video'] { --tone: var(--lt-pastel-sky); --tone-strong: var(--lt-pastel-sky-strong); }
+[data-tone='butter'], [data-tone='music'] { --tone: var(--lt-pastel-butter); --tone-strong: var(--lt-pastel-butter-strong); }
+[data-tone='rose'], [data-tone='image'] { --tone: var(--lt-pastel-rose); --tone-strong: var(--lt-pastel-rose-strong); }
+
+.lt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lt-space-2);
+  min-height: 1.75rem;
+  padding: 0.1875rem var(--lt-space-3);
+  border-radius: var(--lt-radius-pill);
+  border: 1px solid var(--lt-line);
+  background: var(--lt-bg);
+  font-size: var(--lt-step-label);
+  font-weight: 500;
+  letter-spacing: var(--lt-tracking-label);
+  color: var(--lt-ink-dim);
+  white-space: nowrap;
+  box-shadow: var(--lt-shadow-xs);
+}
+
+/* A pill with a pastel fill: the tone of the element it sits in, lavender by default. */
+.lt-pill-accent,
+.lt-pill[data-tone] {
+  border-color: color-mix(in oklab, var(--tone-strong, var(--lt-pastel-lavender-strong)) 70%, transparent);
+  background: var(--tone, var(--lt-pastel-lavender));
+  color: var(--lt-ink);
+  box-shadow: none;
+}
+
+.lt-pill-signal {
+  border-color: var(--lt-pastel-mint-strong);
+  background: var(--lt-pastel-mint);
+  color: #065f46; /* 6.57:1 on mint */
+  box-shadow: none;
+}
+
+/* The dot a pill or a label leads with: a tone made solid. */
+.lt-tone-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  flex: none;
+  background: var(--tone-strong, var(--lt-pastel-lavender-strong));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--lt-ink) 10%, transparent);
+}
+
+/*
+  The meter: one ratio against one limit, drawn as a bar. Owns only the mechanism; height and
+  colour are set at the call site.
+
+  The fill is full width and clipped to the ratio, so animating it never touches layout.
+  `--lt-meter-value` is unitless 0..1, not a percentage.
+*/
+.lt-meter-track {
+  border-radius: 999px;
+  background: var(--lt-muted);
+  /* Belt as well as braces: the clip already bounds the fill, but a call site that puts
+     anything else in the track gets the same rounded box. */
+  overflow: hidden;
+}
+
+.lt-meter-fill {
+  display: block;
+  block-size: 100%;
+  /* Accent by default because a ratio against a limit is the ordinary case and five of the seven
+     wanted it. The two that mean something else — a finished setup step, an inert score — say so
+     with one declaration at the call site. */
+  background: var(--lt-accent);
+  clip-path: inset(0 calc(100% - var(--lt-meter-value, 0) * 100%) 0 0 round 999px);
+  transition: clip-path var(--lt-dur-enter) var(--lt-ease-move),
+              background-color var(--lt-dur-fast) var(--lt-ease-move);
+}
+
+/* A wide table must scroll inside its own container, never move the page. The wrapper is
+   focusable so a keyboard user can scroll it, and it is announced as a region so a screen
+   reader user is told it scrolls. */
+.lt-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--lt-line);
+  border-radius: var(--lt-radius);
+  /* Fades at the edges say "there is more this way" without a scrollbar being visible. */
+  background:
+    linear-gradient(to right, var(--lt-bg) 30%, transparent),
+    linear-gradient(to left, var(--lt-bg) 30%, transparent) 100% 0,
+    linear-gradient(to right, color-mix(in oklab, var(--lt-ink) 18%, transparent), transparent 24px),
+    linear-gradient(to left, color-mix(in oklab, var(--lt-ink) 18%, transparent), transparent 24px) 100% 0;
+  background-repeat: no-repeat;
+  background-size: 48px 100%, 48px 100%, 16px 100%, 16px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+.lt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--lt-step-body);
+}
+
+.lt-table th,
+.lt-table td {
+  padding: var(--lt-space-3) var(--lt-space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--lt-line);
+  vertical-align: top;
+}
+
+/* A column header is prose, not data: it names the column in words a person reads. The cells
+   below it may be mono because they hold measurements; the header never is. */
+.lt-table thead th {
+  background: var(--lt-surface);
+  font-size: var(--lt-step-label);
+  color: var(--lt-ink-dim);
+  font-weight: 550;
+  position: sticky;
+  top: 0;
+}
+
+.lt-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.lt-table tbody tr {
+  transition: background-color var(--lt-dur-fast) var(--lt-ease-move);
+}
+
+@media (hover: hover) {
+  .lt-table tbody tr:hover {
+    background: var(--lt-surface);
+  }
+}
+
+.lt-table td.lt-num,
+.lt-table th.lt-num {
+  text-align: right;
+}
+
+code {
+  font-family: var(--lt-font-mono);
+  font-size: 0.875em;
+}
+
+:not(pre) > code {
+  background: var(--lt-surface);
+  border: 1px solid var(--lt-line);
+  border-radius: var(--lt-radius-sm);
+  padding: 0.1em 0.35em;
+  /* An inline code span that breaks mid-token across a line is unreadable; one that never
+     breaks overflows a phone. Break only where a path or a dotted name allows it. */
+  word-break: break-word;
+}
+
+pre {
+  border: 1px solid var(--lt-line);
+  border-radius: var(--lt-radius);
+  padding: var(--lt-space-4) var(--lt-space-6);
+  overflow-x: auto;
+  line-height: 1.6;
+  font-size: 0.875rem;
+  /* Tab characters inside a fenced block are almost always four columns of intent. */
+  tab-size: 2;
+  /*
+    The base code colour is set here, so code inside `.lt-prose` is not dimmed.
+  */
+  color: var(--lt-ink);
+  /*
+    Scroll-edge shadows, as on `.lt-table-wrap`: `local` layers cover the shadow at an end with
+    nothing beyond it, so a block that scrolls shows it.
+  */
+  background:
+    linear-gradient(to right, var(--lt-surface) 30%, transparent),
+    linear-gradient(to left, var(--lt-surface) 30%, transparent) 100% 0,
+    linear-gradient(to right, color-mix(in oklab, var(--lt-ink) 16%, transparent), transparent 24px),
+    linear-gradient(to left, color-mix(in oklab, var(--lt-ink) 16%, transparent), transparent 24px) 100% 0,
+    var(--lt-surface);
+  background-repeat: no-repeat;
+  background-size: 48px 100%, 48px 100%, 16px 100%, 16px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+/*
+  Prism token colours: five, from the palette. Comments are the dimmest.
+*/
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--lt-ink-faint);
+}
+
+.token.punctuation,
+.token.operator {
+  color: var(--lt-ink-dim);
+}
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.inserted {
+  color: var(--lt-signal);
+}
+
+.token.keyword,
+.token.selector,
+.token.important,
+.token.atrule,
+.token.rule {
+  color: #6d28d9; /* 6.81:1 on surface */
+}
+
+.token.function,
+.token.class-name,
+.token.tag,
+.token.attr-name,
+.token.property,
+.token.constant,
+.token.symbol {
+  color: var(--lt-ink);
+}
+
+.token.number,
+.token.boolean,
+.token.deleted,
+.token.regex {
+  color: #c2410c; /* 4.96:1 on surface */
+}
+
+.token.bold {
+  font-weight: 650;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+/*
+  The callout: a hairline and a pastel wash. The label ("Note", "Careful") names the tone.
+*/
+.lt-callout {
+  border: 1px solid var(--lt-line);
+  border-radius: var(--lt-radius);
+  background: var(--lt-surface);
+  padding: var(--lt-space-4) var(--lt-space-5);
+  color: var(--lt-ink-dim);
+}
+
+.lt-callout-note {
+  border-color: var(--lt-pastel-sky-strong);
+  background: color-mix(in oklab, var(--lt-pastel-sky) 70%, var(--lt-bg));
+}
+
+.lt-callout-warn {
+  border-color: var(--lt-pastel-peach-strong);
+  background: color-mix(in oklab, var(--lt-pastel-peach) 70%, var(--lt-bg));
+}
+
+.lt-breadcrumb {
+  font-size: var(--lt-step-label);
+  color: var(--lt-ink-faint);
+}
+
+.lt-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lt-space-2);
+  list-style: none;
+  padding: 0;
+}
+
+/* The separator is a drawn chevron in `Breadcrumbs.astro`, not a typed slash: a keyboard glyph
+   standing in for an icon inherits the body face's stroke and sits on its baseline, and it is
+   the one mark on the page that no icon set drew. */
+.lt-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: var(--lt-space-2);
+}
+
+.lt-breadcrumb-sep {
+  color: var(--lt-mark);
+  flex: none;
+}
+
+.lt-breadcrumb a {
+  text-decoration: none;
+}
+
+/* Details/summary, used for FAQ entries. The marker is replaced with a mark that rotates,
+   because the native triangle is not stylable consistently and its size is not a token. */
+.lt-faq {
+  border-bottom: 1px solid var(--lt-line);
+}
+
+.lt-faq summary {
+  display: flex;
+  gap: var(--lt-space-4);
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: var(--lt-space-5);
+  cursor: pointer;
+  font-weight: 560;
+  color: var(--lt-ink);
+  list-style: none;
+}
+
+.lt-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The disclosure mark is a drawn cross in `FaqList.astro` that turns 45 degrees into an x when
+   the answer is open. Same 1.5 stroke and round caps as every other mark on the site. */
+.lt-faq-mark {
+  color: var(--lt-ink-faint);
+  transition: transform var(--lt-dur-enter) var(--lt-ease-enter),
+              color var(--lt-dur-fast) var(--lt-ease-move);
+  flex: none;
+  align-self: center;
+}
+
+/* The answer rises in when the row opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .lt-faq[open] > *:not(summary) {
+    animation: lt-faq-in var(--lt-dur-enter) var(--lt-ease-enter);
+  }
+}
+
+@keyframes lt-faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.lt-faq summary:hover .lt-faq-mark {
+  color: var(--lt-ink);
+}
+
+.lt-faq[open] .lt-faq-mark {
+  transform: rotate(45deg);
+}
+
+.lt-faq > *:not(summary) {
+  padding-bottom: var(--lt-space-6);
+  color: var(--lt-ink-dim);
+  max-width: var(--lt-measure);
+}
+
+/* The 9:16 frame the product's own output lives in. Used anywhere the site shows a video or a
+   deck preview, so every phone-shaped thing on the site is the same shape. */
+.lt-frame {
+  aspect-ratio: 9 / 16;
+  border-radius: var(--lt-radius-lg);
+  border: 1px solid var(--lt-line);
+  background: var(--lt-muted);
+  box-shadow: var(--lt-shadow);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Platform safe area — the region TikTok's own UI covers. Drawn on previews so a customer can
+   see that the caption clears it, which is the single most common reason generated video
+   underperforms. */
+.lt-frame-safe::after {
+  content: '';
+  position: absolute;
+  inset: 0 14% 18% 0;
+  pointer-events: none;
+  border: 1px dashed color-mix(in oklab, var(--lt-ink) 35%, transparent);
+  border-radius: var(--lt-radius-sm);
+}
+
+/*
+  The audio extractor island, shared by /tiktok-to-mp3, /reel-to-mp3 and /shorts-to-mp3.
+*/
+
+/* The raised panel a free tool sits in, so the one interactive thing on the page is also the
+   only raised thing on it. */
+.lt-tool-panel {
+  max-width: 52rem;
+  padding: clamp(var(--lt-space-6), 4vw, var(--lt-space-12));
+  border: 1px solid var(--lt-line);
+  border-radius: var(--lt-radius-xl);
+  background: var(--lt-bg);
+  box-shadow: var(--lt-shadow);
+}
+
+.lt-extract {
+  display: grid;
+  gap: var(--lt-space-6);
+}
+
+/*
+  The field and its button share a line until there is no room. `min-width: 0` lets the input
+  shrink below its placeholder width.
+*/
+.lt-extract-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lt-space-3);
+}
+
+.lt-extract-row .lt-input {
+  flex: 1 1 22rem;
+  min-width: 0;
+  /* The URL is data, so it is set in mono; the size step is stated because 16px is the floor
+     below which iOS zooms a focused field and never zooms back out. */
+  font-size: var(--lt-step-body);
+}
+
+/* The status region is empty at rest and must not push the page when it fills. A grid row
+   that only exists when it has content, plus the container's own gap, keeps the jump to the
+   height of the message rather than the height of the tallest possible message. */
+.lt-extract-status:empty {
+  display: none;
+}
+
+.lt-extract-working {
+  display: flex;
+  align-items: center;
+  gap: var(--lt-space-3);
+  margin: 0;
+  color: var(--lt-ink-dim);
+  font-size: var(--lt-step-label);
+  line-height: var(--lt-leading-body);
+}
+
+/* Outcome panels. The tone is a hairline in the tone's colour plus a wash of the same hue, and
+   the heading inside each one says which outcome this is in words. */
+.lt-extract-done,
+.lt-extract-error {
+  display: grid;
+  gap: var(--lt-space-3);
+  padding: var(--lt-space-4) var(--lt-space-6);
+  border: 1px solid var(--lt-pastel-mint-strong);
+  border-radius: var(--lt-radius);
+  background: color-mix(in oklab, var(--lt-pastel-mint) 70%, var(--lt-bg));
+}
+
+.lt-extract-error {
+  border-color: var(--lt-pastel-rose-strong);
+  background: color-mix(in oklab, var(--lt-pastel-rose) 70%, var(--lt-bg));
+}
+
+.lt-extract-done-head,
+.lt-extract-error-head {
+  margin: 0;
+  font-family: var(--lt-font-display);
+  font-size: var(--lt-step-body);
+  font-weight: 700;
+  color: var(--lt-ink);
+}
+
+.lt-extract-done p,
+.lt-extract-error p {
+  margin: 0;
+}
+
+.lt-extract-meta {
+  word-break: break-word;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Motion
+   Inert under reduced motion because their tokens collapse there: the loop's travel, the live
+   dot, the scroll reveal and the hover lift.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/*
+  1. The loop: a dash travels the path once per `--lt-loop-cycle`, shared by the hero and the
+  app's progress mark. Animates `stroke-dashoffset`, which is compositor-friendly.
+*/
+.lt-loop-path {
+  stroke-dasharray: 8 260;
+  animation: lt-loop var(--lt-loop-cycle) linear infinite;
+}
+
+@keyframes lt-loop {
+  to {
+    stroke-dashoffset: -268;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-loop-path {
+    animation: none;
+    /* Still legible as a path with a mark on it — the diagram survives, the travel does not. */
+    stroke-dasharray: none;
+    opacity: 0.5;
+  }
+}
+
+/*
+  2. A live status dot, for "posting now" and connected accounts: a state is current.
+*/
+.lt-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--lt-signal);
+  flex: none;
+  position: relative;
+}
+
+.lt-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  /* A third of the loop's cycle, not the 2.4s literal that was here. It was the last repeating
+     animation on the site to state its own period, so the one mark that says "this is live"
+     drifted against the loop the rest of the product beats to — three pulses to a lap now,
+     landing on the same frame every time round. */
+  animation: lt-pulse calc(var(--lt-loop-cycle) / 3) var(--lt-ease-exit) infinite;
+}
+
+@keyframes lt-pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-dot::after {
+    animation: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Utility
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.lt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Applied to a wrapper whose whole area should activate its one link. The link keeps the
+   accessible name and the focus ring; the wrapper only extends the hit area. */
+.lt-linkbox {
+  position: relative;
+}
+
+.lt-linkbox a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* ── scroll reveal (lib/reveal.ts) ───────────────────────────────────────────
+   An animation on `opacity` and `translate`, so it never fights a hover `transform` or a
+   component's own `transition`. Staggered children wait `--lt-stagger`. */
+@media (prefers-reduced-motion: no-preference) {
+  .lt-js [data-reveal]:not([data-in]) {
+    opacity: 0;
+  }
+  .lt-js [data-reveal][data-in] {
+    animation: lt-reveal 720ms var(--lt-ease-enter) var(--lt-stagger, 0ms) both;
+  }
+}
+
+@keyframes lt-reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--lt-reveal-rise, 16px);
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* ── hover lift for cards and tiles (opt in with .lt-lift) ── */
+.lt-lift {
+  transition:
+    transform var(--lt-dur-spring) var(--lt-ease-spring),
+    box-shadow var(--lt-dur-enter) var(--lt-ease-move),
+    border-color var(--lt-dur-fast) var(--lt-ease-move);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lt-lift:hover {
+    transform: translateY(var(--lt-lift));
+    box-shadow: var(--lt-shadow-lift);
+    border-color: color-mix(in oklab, var(--lt-line) 50%, var(--lt-mark));
+  }
+}
+
+/* ── live captions (lib/landing/phones.ts) ──────────────────────────────────
+ The Caption tool's look over a clip: heavy white words with an ink outline, the word being said
+ on butter. The host is positioned and is a size container, so the type scales with the clip. */
+.lt-cap {
+  position: absolute;
+  inset: 62% 6% auto;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1em 0.04em;
+  font-family: var(--lt-font-display);
+  font-weight: 800;
+  font-size: clamp(0.8125rem, 8cqi, 2rem);
+  line-height: 1.12;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+.lt-cap > span {
+  padding: 0.04em 0.16em;
+  border-radius: 0.22em;
+  -webkit-text-stroke: 0.14em var(--lt-ink);
+  paint-order: stroke fill;
+}
+.lt-cap > span[data-said] {
+  background: var(--lt-pastel-butter-strong);
+  color: var(--lt-ink);
+  -webkit-text-stroke: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Surfaces with colour
+   The pastel mesh behind heroes and empty states, film grain, the gradient ring of a selected
+   card, the skeleton shimmer and the media frame. Each moves only `transform` or `opacity`.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* A drifting pastel mesh. The layer is blurred once and only translated, so it stays on the
+   compositor. The host clips it. */
+.lt-mesh {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.lt-mesh::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--lt-gradient-mesh);
+  filter: blur(56px);
+  opacity: var(--lt-mesh-opacity, 0.7);
+  animation: lt-mesh-drift calc(var(--lt-loop-cycle) * 4) var(--lt-ease-in-out) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes lt-mesh-drift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 3%, 0) rotate(7deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(3%, -3%, 0) rotate(-5deg) scale(1.02);
+  }
+}
+
+/* Film grain: a tiled noise at 5% ink, over whatever the host paints. */
+.lt-grain {
+  position: relative;
+}
+
+.lt-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  border-radius: inherit;
+}
+
+/* The selected card: a pastel gradient border. `.lt-ring-live` turns it slowly. */
+.lt-ring {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--lt-ring-fill, var(--lt-bg)), var(--lt-ring-fill, var(--lt-bg))) padding-box,
+    var(--lt-gradient-ring) border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lt-ring-live {
+    animation: lt-ring-turn calc(var(--lt-loop-cycle) * 0.75) linear infinite;
+  }
+}
+
+@keyframes lt-ring-turn {
+  to {
+    --lt-ring-angle: 360deg;
+  }
+}
+
+/* A skeleton for something that is still being made. */
+.lt-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--lt-muted);
+}
+
+.lt-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: var(--lt-gradient-shimmer);
+  animation: lt-shimmer 1.4s var(--lt-ease-in-out) infinite;
+}
+
+@keyframes lt-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-mesh::before,
+  .lt-shimmer::after {
+    animation: none;
+  }
+}
+
+/* Media in a frame: a hairline ring inside the edge, so a white frame of video still has one. */
+.lt-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--lt-radius-lg);
+  background: var(--lt-muted);
+  box-shadow: var(--lt-shadow);
+}
+
+.lt-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(9 9 11 / 0.08);
+  pointer-events: none;
+}
+
+/* A label over media: a frosted dark chip, legible on any frame. */
+.lt-chip-over {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lt-space-1);
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--lt-radius-pill);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: rgb(9 9 11 / 0.62); /* white text passes 4.5:1 even over a white frame */
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+/* A white chip over media, for a price or a model name on a light frame. */
+.lt-chip-light {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lt-space-1);
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--lt-radius-pill);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--lt-ink);
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--lt-shadow-xs);
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Languages
+   The translated pages set `<html lang>`. CJK headings lose the negative tracking and get more
+   leading, because the Latin values crush kana, hanzi and Hangul. Korean breaks between words
+   (keep-all), Japanese by phrase where the browser can, Chinese with strict line-break rules.
+   German hyphenates, because its compounds do not fit a phone column otherwise.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+html:lang(ja),
+html:lang(ko),
+html:lang(zh-CN),
+html:lang(zh-TW) {
+  --lt-tracking-hero: 0em;
+  --lt-tracking-display: 0em;
+  --lt-tracking-title: 0em;
+  --lt-leading-hero: 1.15;
+  --lt-leading-display: 1.25;
+  --lt-leading-title: 1.35;
+  --lt-leading-body: 1.8;
+}
+
+html:lang(ja) {
+  --lt-font-display: 'Bricolage Grotesque', 'Bricolage Fallback', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
+  --lt-font-body: 'Schibsted Grotesk', 'Schibsted Fallback', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
+  line-break: strict;
+  word-break: auto-phrase;
+}
+
+html:lang(ko) {
+  --lt-font-display: 'Bricolage Grotesque', 'Bricolage Fallback', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  --lt-font-body: 'Schibsted Grotesk', 'Schibsted Fallback', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+html:lang(zh-CN) {
+  --lt-font-display: 'Bricolage Grotesque', 'Bricolage Fallback', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --lt-font-body: 'Schibsted Grotesk', 'Schibsted Fallback', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  line-break: strict;
+}
+
+html:lang(zh-TW) {
+  --lt-font-display: 'Bricolage Grotesque', 'Bricolage Fallback', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --lt-font-body: 'Schibsted Grotesk', 'Schibsted Fallback', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  line-break: strict;
+}
+
+/* Chinese has no spaces, so a balanced heading can split a word across lines. Headings break at
+   punctuation instead, and anywhere only when a clause is wider than the line. */
+html:lang(zh-CN) :where(h1, h2, h3),
+html:lang(zh-TW) :where(h1, h2, h3) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* The hero line in CJK: a clause of ten characters fits a 375px phone. */
+html:lang(ja),
+html:lang(ko),
+html:lang(zh-CN),
+html:lang(zh-TW) {
+  --lt-h1-size: clamp(2rem, 1rem + 4.2vw, 4rem);
+}
+
+html:lang(de) main :where(h1, h2, h3, .lt-lede, p, li, dt, dd) {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}

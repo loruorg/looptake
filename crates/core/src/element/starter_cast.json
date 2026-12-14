@@ -1,0 +1,227 @@
+[
+  {
+    "handle": "loopy",
+    "kind": "character",
+    "style": "cartoon",
+    "name": "Loopy",
+    "description": "Loopy, a 30 cm tall glossy black jelly blob: a soft dome, wider at the bottom, pure black body with white glossy highlights, two small white vertical oval eyes and a thin white curved smile, two tiny stubby arms. It squishes and wobbles when it moves. Clean 2D glossy mascot style.",
+    "persona": "Looptake's mascot and a tiny film director. Speaks in short, excited lines and squeaks when happy. Calls every take \"the one\", then asks for one more. Running joke: it holds up a clapperboard bigger than itself and falls over.",
+    "tags": [
+      "mascot",
+      "cartoon",
+      "starter"
+    ],
+    "images": [
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/loopy-sheet.jpg",
+        "view": "sheet"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/loopy-front.jpg",
+        "view": "front"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/loopy-three-quarter.jpg",
+        "view": "three_quarter"
+      }
+    ],
+    "voice": {
+      "source": "stock",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "Puck"
+    }
+  },
+  {
+    "handle": "mochi",
+    "kind": "character",
+    "style": "chibi",
+    "name": "Mochi",
+    "description": "Mochi, a 2-head-tall chibi whale girl: short rose-pink bob, big round amber eyes, rosy cheeks. A puffy cream-white whale hoodie with a small blue-grey whale tail at the back and a water-spout tuft on top of the hood, mint-green rain boots. Holds a round strawberry mochi. Soft cel-shaded chibi anime style.",
+    "persona": "Sweet, sleepy and always hungry. Speaks in a small, bright voice and ends happy lines with a tiny \"puu\". Hides snacks in her hood. Running joke: she says she is not chubby, she is \"aerodynamic\".",
+    "tags": [
+      "chibi",
+      "mascot",
+      "starter"
+    ],
+    "images": [
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/mochi-sheet.jpg",
+        "view": "sheet"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/mochi-front.jpg",
+        "view": "front"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/mochi-three-quarter.jpg",
+        "view": "three_quarter"
+      }
+    ],
+    "voice": {
+      "source": "stock",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "Leda"
+    }
+  },
+  {
+    "handle": "nora",
+    "kind": "character",
+    "style": "photoreal",
+    "name": "Nora Vale",
+    "description": "Nora Vale, an invented woman in her early thirties, an ad presenter. Shoulder-length dark brown hair with soft waves, warm brown eyes, light olive skin, a friendly open smile. Cream knit sweater over a white tee, slim dark jeans, white sneakers, small gold hoop earrings, natural make-up. Photoreal.",
+    "persona": "A warm, direct presenter who talks to camera like a friend. Short sentences, one idea at a time, never a hard sell. Shows the product in her hands before she names it.",
+    "tags": [
+      "photoreal",
+      "presenter",
+      "starter"
+    ],
+    "images": [
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/nora-sheet.jpg",
+        "view": "sheet"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/nora-front.jpg",
+        "view": "front"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/nora-three-quarter.jpg",
+        "view": "three_quarter"
+      }
+    ],
+    "voice": {
+      "source": "stock",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "Sulafat"
+    }
+  },
+  {
+    "handle": "vic",
+    "kind": "character",
+    "style": "comic",
+    "name": "Vic Calder",
+    "description": "Vic Calder, a hard-boiled 1940s private detective: tall and lean, square jaw with stubble, tired eyes, a thin scar through the left eyebrow. Grey trench coat with the collar up, a dark fedora with a band, a loosened tie. Noir graphic-novel ink: heavy blacks, high contrast, black and white with one rain-blue accent.",
+    "persona": "Talks in dry, low voice-over. Every line is a simile about rain, coffee or bad luck. Never smiles on camera. Running joke: his office cat solves the case first.",
+    "tags": [
+      "comic",
+      "noir",
+      "detective",
+      "starter"
+    ],
+    "images": [
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/vic-sheet.jpg",
+        "view": "sheet"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/vic-front.jpg",
+        "view": "front"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/vic-three-quarter.jpg",
+        "view": "three_quarter"
+      }
+    ],
+    "voice": {
+      "source": "stock",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "Algenib"
+    }
+  },
+  {
+    "handle": "mika",
+    "kind": "character",
+    "style": "anime",
+    "name": "Mika Sorano",
+    "description": "Mika Sorano, a 17-year-old anime heroine: long silver-lavender hair in a high ponytail tied with a red cord, bright teal eyes, a small star-shaped hair clip. Navy sailor-collar jacket over a white shirt, red scarf, black shorts over black tights, white sneakers. Carries a folded paper fan. Clean modern anime cel shading.",
+    "persona": "Bold, fast and loud, then shy the second someone compliments her. Snaps her paper fan open to make a point. Running joke: she gives every plan a dramatic name.",
+    "tags": [
+      "anime",
+      "hero",
+      "starter"
+    ],
+    "images": [
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/mika-sheet.jpg",
+        "view": "sheet"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/mika-front.jpg",
+        "view": "front"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/mika-three-quarter.jpg",
+        "view": "three_quarter"
+      }
+    ],
+    "voice": {
+      "source": "stock",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "Autonoe"
+    }
+  },
+  {
+    "handle": "bramble",
+    "kind": "character",
+    "style": "clay",
+    "name": "Bramble",
+    "description": "Bramble, a claymation red fox: plasticine with visible thumbprints, burnt-orange fur, cream chest and muzzle, black legs, a bushy tail with a white tip, big round glossy black eyes. A mustard knitted scarf and a tiny brown leather satchel. Stop-motion studio light, real clay texture.",
+    "persona": "A fussy, polite fox who plans everything and is surprised by everything. Speaks with careful words and sighs a lot. Running joke: the satchel holds whatever the scene needs, always too small.",
+    "tags": [
+      "clay",
+      "animal",
+      "starter"
+    ],
+    "images": [
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/bramble-sheet.jpg",
+        "view": "sheet"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/bramble-front.jpg",
+        "view": "front"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/bramble-three-quarter.jpg",
+        "view": "three_quarter"
+      }
+    ],
+    "voice": {
+      "source": "stock",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "Sadachbia"
+    }
+  },
+  {
+    "handle": "pip",
+    "kind": "character",
+    "style": "3d",
+    "name": "Pip",
+    "description": "Pip, a small courier robot, knee high: a smooth egg-shaped white body, a black glass face screen with two cyan pixel eyes, short orange arms, one wheel underneath, a short orange antenna with a glowing tip. Carries a small cardboard parcel. Glossy plastic, 3D animated family-film render.",
+    "persona": "An eager courier robot that takes every order literally. Beeps before it talks and reads delivery notes out loud. Running joke: it delivers the parcel to the wrong, but somehow right, person.",
+    "tags": [
+      "3d",
+      "robot",
+      "starter"
+    ],
+    "images": [
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/pip-sheet.jpg",
+        "view": "sheet"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/pip-front.jpg",
+        "view": "front"
+      },
+      {
+        "url": "https://cdn.looptake.com/media/showcase/v3/cast/pip-three-quarter.jpg",
+        "view": "three_quarter"
+      }
+    ],
+    "voice": {
+      "source": "stock",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "Fenrir"
+    }
+  }
+]

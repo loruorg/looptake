@@ -1,0 +1,13 @@
+# Looptake security contact, per RFC 9116.
+#
+# Expires is a hard requirement of the RFC and a stale file is treated as no file at all, so
+# this date is one year from the last edit and moving it is part of the annual review that
+# also re-checks the address below. The privacy notice points here, and so does the
+# acceptable use section of the Terms: this is the route for a vulnerability report, and
+# reporting one this way is not a breach of those Terms.
+
+Contact: mailto:security@looptake.com
+Expires: 2027-08-12T00:00:00Z
+Preferred-Languages: en
+Policy: https://looptake.com/terms#acceptable-use
+Canonical: https://looptake.com/.well-known/security.txt

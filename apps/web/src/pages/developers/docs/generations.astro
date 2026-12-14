@@ -1,0 +1,130 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import { TURBO_FORMATS, STUDIO_FORMATS, FORMAT_COUNT } from '../../../data/formats';
+import { RATE_LIMIT_GROUPS, endpointsFor } from '../../../data/api-spec';
+import { API_BASE } from '../../../lib/site';
+
+const toc = [
+  { id: 'shape', label: 'Fields' },
+  { id: 'generate', label: 'Generate' },
+  { id: 'formats', label: 'Formats' },
+  { id: 'deck', label: 'Deck' },
+  { id: 'accept', label: 'Accept' },
+  { id: 'variants', label: 'Variants' },
+];
+
+const limit = RATE_LIMIT_GROUPS.generations;
+
+const generate = `curl -X POST "${API_BASE}/generations" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "count": 5,
+    "format": "slideshow",
+    "prompt": "the September restock, for owners of one or two shops"
+  }'`;
+
+const generateResponse = `{
+  "success": true,
+  "data": [
+    {
+      "id": "6522d1ec-2c11-4d3a-b078-6f6cfe9f217b",
+      "format": "slideshow",
+      "caption": "One stockout costs more than a year of forecasting",
+      "postCaption": "The maths nobody runs before they run out.",
+      "hashtags": ["#retail", "#inventory"],
+      "why": "Answers the price objection with the cost of the alternative.",
+      "angle": "The cost of one stockout",
+      "score": 78,
+      "status": "pending"
+    }
+  ]
+}`;
+
+const deck = `{
+  "version": 1,
+  "ratio": "9:16",
+  "durationMs": 8000,
+  "fps": 30,
+  "background": { "kind": "clip", "src": "a7273471-d932-4f9a-958e-79abdd1f3fd7" },
+  "slides": [
+    {
+      "startMs": 0,
+      "endMs": 8000,
+      "boxes": [
+        {
+          "id": "hook",
+          "text": "One stockout costs more than a year of forecasting",
+          "rect": { "x": 0.08, "y": 0.18, "w": 0.84, "h": 0.34 }
+        }
+      ]
+    }
+  ],
+  "captions": { "enabled": true, "style": "karaoke" }
+}`;
+
+const accept = `curl -X POST "${API_BASE}/generations/6522d1ec-2c11-4d3a-b078-6f6cfe9f217b/accept" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const variants = `curl -X POST "${API_BASE}/generations/6522d1ec-2c11-4d3a-b078-6f6cfe9f217b/variants" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"count": 3}'`;
+---
+
+<Docs slug="generations" toc={toc}>
+  <h2 id="shape">Fields</h2>
+  <ul>
+    <li><code>caption</code>: the on-screen hook.</li>
+    <li><code>postCaption</code> and <code>hashtags</code>: the platform caption.</li>
+    <li><code>why</code> and <code>angle</code>: the rationale and the brand angle it came from.</li>
+    <li><code>score</code>: hook score, 0 to 100. A model estimate, not a view forecast.</li>
+    <li><code>status</code>: <code>pending</code>, <code>accepted</code>, <code>scheduled</code> or <code>discarded</code>.</li>
+    <li><code>deck</code>: for template formats, returned by <code>GET /generations/{'{id}'}</code>.</li>
+  </ul>
+
+  <h2 id="generate">Generate</h2>
+  <p>
+    <code>POST /generations</code> is synchronous and free. <code>count</code> is 1 to 10.{' '}
+    <code>prompt</code> steers the batch. <code>format</code> pins one format; leave it out and the
+    mix comes from your brand. <code>influencerId</code> writes for one AI avatar. Limit:{' '}
+    {limit.limit} requests per {limit.windowSeconds} seconds per key.
+  </p>
+  <Code code={generate} lang="bash" title="Request" />
+  <Code code={generateResponse} lang="json" title="Response 201" />
+  <p>
+    <code>GET /generations</code> lists the pending queue. Ideas that belong to an automation are
+    listed under <a href="/developers/docs/automations">that automation</a>.
+  </p>
+
+  <h2 id="formats">Formats</h2>
+  <p>
+    {FORMAT_COUNT} formats. {TURBO_FORMATS.length} template formats ({TURBO_FORMATS.map((f) => f.id).join(', ')})
+    render from a deck and use nothing of the plan. The other {STUDIO_FORMATS.length} generate AI media
+    and use the plan on each render,
+    refunded if the render fails.
+  </p>
+
+  <h2 id="deck">Deck</h2>
+  <p>
+    A deck is deterministic JSON for one video. Geometry is normalised to the frame. Edit it and
+    send it to <code>POST /posts</code> with a <code>format</code>; that post returns{' '}
+    <code>202</code> because it renders first.
+  </p>
+  <Code code={deck} lang="json" title="Deck (shortened)" />
+
+  <h2 id="accept">Accept</h2>
+  <p>
+    Accepting turns an idea into a content piece and returns a <code>contentId</code>. This counts
+    against the team’s quota. Accepting twice returns the same piece. You can skip this step: pass{' '}
+    <code>suggestionId</code> to <a href="/developers/docs/posts-and-scheduling">POST /posts</a>.
+  </p>
+  <Code code={accept} lang="bash" title="Request" />
+
+  <h2 id="variants">Variants</h2>
+  <p>
+    Rewrites only the hook, for A/B tests. Each variant is a new idea with its own id and score.
+  </p>
+  <Code code={variants} lang="bash" title="Request" />
+</Docs>

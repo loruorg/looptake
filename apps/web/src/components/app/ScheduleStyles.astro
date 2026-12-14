@@ -1,0 +1,1053 @@
+---
+/**
+ * Styles only the calendar and post list use: the month grid, the agenda, the post table with its
+ * row disclosure, and the composer dialog. Shared screen styles are in `src/styles/app-screen.css`.
+ *
+ * `<style is:global>` because React creates these elements at runtime, out of reach of Astro's
+ * scoped attribute. Every value comes from `src/styles/theme.css`.
+ */
+---
+
+<style is:global>
+  /* ─────────────────────────────── the two screen titles ─────────────────────────────── */
+
+  .lt-month {
+    margin: 0;
+    font-size: var(--lt-step-title);
+    line-height: var(--lt-leading-title);
+    letter-spacing: var(--lt-tracking-title);
+  }
+
+  .lt-results {
+    margin: 0;
+    font-size: var(--lt-step-body);
+    line-height: var(--lt-leading-title);
+  }
+
+  /* A floor under the date and status controls, so a `type="date"` field does not collapse.
+     The rest of the row comes from `.lt-toolbar` in `app-screen.css`. */
+  .lt-toolbar .lt-input {
+    min-width: 9rem;
+  }
+
+  /* The note under the post list's filter row: its own line, below every control. */
+  .lt-toolbar-note {
+    flex-basis: 100%;
+    margin: 0;
+  }
+
+  /* ─────────────────────────────── skeleton shapes ─────────────────────────────── */
+
+  /*
+    Skeleton shapes for these two screens. `.lt-skel` itself is in `app-screen.css`.
+  */
+  .lt-skel-line {
+    display: block;
+    height: var(--lt-space-4);
+    width: min(24rem, 100%);
+  }
+
+  .lt-skel-row {
+    height: var(--lt-space-16);
+  }
+
+  /* Compound selector: `.lt-skel` sets its own `min-height` and loads later, so a single class
+     would tie on specificity and lose. */
+  .lt-skel.lt-skel-cell {
+    min-height: 6rem;
+  }
+
+  .lt-cal-skeleton {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--lt-space-1);
+  }
+
+  @media (max-width: 61.99rem) {
+    .lt-cal-skeleton {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ─────────────────────────────── platforms and thumbnails ─────────────────────────────── */
+
+  .lt-plats {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-thumb {
+    display: block;
+    flex: none;
+    width: 2.25rem;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--lt-radius-sm);
+    border: 1px solid var(--lt-line);
+    background: var(--lt-bg);
+    overflow: hidden;
+  }
+
+  .lt-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* No thumbnail yet: a hatched vertical frame, so the row still shows the shape the output
+     will be rather than collapsing and re-expanding when the render lands. */
+  .lt-thumb-empty {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent var(--lt-space-2),
+      color-mix(in oklab, var(--lt-ink) 7%, transparent) var(--lt-space-2),
+      color-mix(in oklab, var(--lt-ink) 7%, transparent) var(--lt-space-3)
+    );
+  }
+
+  /* ─────────────────────────────── a scheduled post ─────────────────────────────── */
+
+  .lt-entry {
+    display: flex;
+    gap: var(--lt-space-2);
+    padding: var(--lt-space-2);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-surface);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--lt-dur-fast) var(--lt-ease-move),
+                background-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-entry:hover {
+    border-color: var(--lt-mark);
+    color: inherit;
+    background: var(--lt-bg);
+  }
+
+  .lt-entry-body {
+    display: grid;
+    gap: var(--lt-space-1);
+    min-width: 0;
+  }
+
+  .lt-entry-top {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-entry-time {
+    font-size: var(--lt-step-label);
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  .lt-entry-wide {
+    padding: var(--lt-space-3);
+    gap: var(--lt-space-4);
+    align-items: center;
+  }
+
+  .lt-entry-wide .lt-thumb {
+    width: 3rem;
+  }
+
+  /* ─────────────────────────────── the month grid ─────────────────────────────── */
+
+  /*
+    Grid above 62rem, agenda below it; both are in the DOM and the hidden one is `display: none`.
+  */
+  .lt-cal-grid {
+    display: none;
+  }
+
+  .lt-agenda {
+    display: grid;
+    gap: var(--lt-space-4);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (min-width: 62rem) {
+    .lt-cal-grid {
+      display: block;
+      overflow-x: auto;
+    }
+
+    .lt-agenda {
+      display: none;
+    }
+  }
+
+  .lt-cal-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  /*
+    Weekday heads, set like `.lt-table thead th` in `global.css`. The `<abbr>` carries the full name.
+  */
+  .lt-cal-table th {
+    padding: var(--lt-space-2) var(--lt-space-3);
+    text-align: left;
+    font-size: var(--lt-step-label);
+    font-weight: 600;
+    color: var(--lt-ink-dim);
+    border-bottom: 1px solid var(--lt-line);
+  }
+
+  .lt-cal-table th abbr {
+    text-decoration: none;
+  }
+
+  .lt-cal-cell,
+  .lt-cal-blank {
+    vertical-align: top;
+    padding: var(--lt-space-2);
+    border: 1px solid var(--lt-line);
+    height: 7rem;
+  }
+
+  .lt-cal-blank {
+    background: color-mix(in oklab, var(--lt-ink) 3%, transparent);
+  }
+
+  .lt-cal-today {
+    /* Not the accent: the accent on this screen belongs to New post. An inset rule in ink
+       reads as "here" without competing with the one thing that is meant to be clicked. */
+    box-shadow: inset 0 2px 0 0 var(--lt-mark);
+  }
+
+  /* A day under a dragged post. */
+  .lt-cal-drop {
+    background: color-mix(in oklab, var(--lt-accent) 14%, transparent);
+    box-shadow: inset 0 0 0 2px var(--lt-accent);
+    transition: background var(--lt-dur-fast);
+  }
+
+  .lt-entry[draggable='true'] {
+    cursor: grab;
+  }
+
+  .lt-alert-ok {
+    border-color: var(--lt-signal);
+  }
+
+  .lt-cal-daytop {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    margin-bottom: var(--lt-space-2);
+  }
+
+  .lt-cal-daynum {
+    font-size: var(--lt-step-label);
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  /* The word beside today's number. Uppercase because it is a one-word marker rather than a
+     label over anything, and the body face because "today" is not a measurement. */
+  .lt-cal-todaymark {
+    color: var(--lt-ink-faint);
+    text-transform: uppercase;
+    letter-spacing: var(--lt-tracking-caps);
+  }
+
+  /*
+    The per-day add button: smaller than `.lt-btn` so 35 cells are not a wall of buttons, but above
+    the WCAG 2.2 24px target floor. The same action is full size in the toolbar and agenda.
+  */
+  .lt-cal-add {
+    margin-left: auto;
+    min-height: 1.75rem;
+    min-width: 2.5rem;
+    padding: 0 var(--lt-space-2);
+    border: 1px solid transparent;
+    border-radius: var(--lt-radius-sm);
+    background: transparent;
+    color: var(--lt-ink-faint);
+    font-family: var(--lt-font-body);
+    font-size: var(--lt-step-label);
+    cursor: pointer;
+    transition: color var(--lt-dur-fast) var(--lt-ease-move),
+                border-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-cal-add:hover {
+    color: var(--lt-ink);
+    border-color: var(--lt-mark);
+  }
+
+  .lt-cal-entries {
+    display: grid;
+    gap: var(--lt-space-1);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /*
+    The rest of a busy day: a `<details>` with no marker (the count is the affordance). The summary
+    keeps the global focus ring.
+  */
+  .lt-cal-more {
+    margin-top: var(--lt-space-1);
+  }
+
+  .lt-cal-more summary {
+    display: block;
+    padding: var(--lt-space-1) var(--lt-space-2);
+    border-radius: var(--lt-radius-sm);
+    color: var(--lt-ink-dim);
+    font-size: var(--lt-step-label);
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--lt-dur-fast) var(--lt-ease-move),
+                background-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-cal-more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lt-cal-more summary:hover {
+    color: var(--lt-ink);
+    background: var(--lt-bg);
+  }
+
+  .lt-cal-more[open] summary {
+    color: var(--lt-ink);
+  }
+
+  .lt-cal-more .lt-cal-entries {
+    margin-top: var(--lt-space-1);
+    padding-top: var(--lt-space-1);
+    border-top: 1px solid var(--lt-line);
+  }
+
+  /* ─────────────────────────────── the agenda ─────────────────────────────── */
+
+  .lt-agenda-day {
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
+    padding: var(--lt-space-4);
+  }
+
+  .lt-agenda-today {
+    box-shadow: inset 0 2px 0 0 var(--lt-mark);
+  }
+
+  .lt-agenda-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lt-space-4);
+    margin-bottom: var(--lt-space-3);
+  }
+
+  .lt-agenda-date {
+    display: flex;
+    align-items: baseline;
+    gap: var(--lt-space-2);
+    margin: 0;
+    font-size: var(--lt-step-body);
+    line-height: var(--lt-leading-title);
+  }
+
+  .lt-agenda-entries {
+    display: grid;
+    gap: var(--lt-space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* ─────────────────────────────── the post table ─────────────────────────────── */
+
+  .lt-posts-table td {
+    vertical-align: top;
+  }
+
+  .lt-post-row-open > td {
+    border-bottom-color: transparent;
+    background: var(--lt-surface);
+  }
+
+  /* The row disclosure. */
+  .lt-toggle {
+    min-width: 2.5rem;
+  }
+
+  .lt-toggle-mark {
+    flex: none;
+    color: var(--lt-ink-faint);
+    transition: transform var(--lt-dur-enter) var(--lt-ease-move),
+      color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-toggle:hover .lt-toggle-mark {
+    color: var(--lt-ink);
+  }
+
+  .lt-toggle[aria-expanded='true'] .lt-toggle-mark {
+    transform: rotate(45deg);
+    color: var(--lt-ink);
+  }
+
+  .lt-post-cell {
+    display: flex;
+    gap: var(--lt-space-3);
+    align-items: flex-start;
+    min-width: 14rem;
+  }
+
+  .lt-post-caption {
+    display: block;
+    max-width: 32ch;
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+    color: var(--lt-ink);
+  }
+
+  .lt-post-id,
+  .lt-post-asap {
+    display: block;
+    margin-top: var(--lt-space-1);
+  }
+
+  .lt-posts-table td.lt-num {
+    text-align: left;
+    white-space: nowrap;
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-cancel-reason {
+    display: block;
+    max-width: 26ch;
+    margin-top: var(--lt-space-2);
+    line-height: var(--lt-leading-label);
+  }
+
+  /* The inline cancel confirmation. It is `.lt-alert` in the markup — the same tinted box as
+     every other failure and refusal in the app — and this is the one thing about it that is the
+     post table's: a measure, so the question does not run the width of the widest column. */
+  .lt-confirm {
+    max-width: 26rem;
+  }
+
+  .lt-detail-row > td {
+    background: var(--lt-surface);
+    padding-top: 0;
+  }
+
+  .lt-detail {
+    display: grid;
+    gap: var(--lt-space-4);
+    padding-bottom: var(--lt-space-2);
+  }
+
+  .lt-detail-words {
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  /*
+    One network's words inside the row editor, indented under its tick box.
+  */
+  .lt-post-copy {
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-post-copy-fields {
+    display: grid;
+    gap: var(--lt-space-2);
+    padding-left: var(--lt-space-3);
+    border-left: 2px solid var(--lt-line);
+  }
+
+  .lt-detail-caption {
+    margin: 0;
+    max-width: var(--lt-measure);
+    line-height: var(--lt-leading-body);
+    color: var(--lt-ink);
+  }
+
+  .lt-target-list {
+    display: grid;
+    gap: var(--lt-space-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lt-target {
+    display: grid;
+    gap: var(--lt-space-2);
+    justify-items: start;
+    padding: var(--lt-space-4);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-target p,
+  .lt-counts p,
+  .lt-detail-words p {
+    margin: 0;
+  }
+
+  .lt-target-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  .lt-target-error {
+    margin: 0;
+    color: var(--lt-alert);
+    line-height: var(--lt-leading-label);
+  }
+
+  .lt-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+    gap: var(--lt-space-3);
+    width: 100%;
+    margin: 0;
+  }
+
+  .lt-metrics dt {
+    font-size: var(--lt-step-label);
+    letter-spacing: var(--lt-tracking-label);
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-metrics dd {
+    margin: 0;
+    font-size: var(--lt-step-body);
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  /* ─────────────────────────────── the composer ─────────────────────────────── */
+
+  .lt-modal {
+    width: min(48rem, calc(100vw - var(--lt-space-8)));
+    max-height: min(88svh, 56rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-surface);
+    color: var(--lt-ink);
+    box-shadow: var(--lt-shadow-lift);
+    overflow: hidden;
+  }
+
+  .lt-modal[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lt-modal::backdrop {
+    background: color-mix(in oklab, var(--lt-bg) 78%, transparent);
+  }
+
+  .lt-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lt-space-4);
+    padding: var(--lt-space-4) var(--lt-space-6);
+    border-bottom: 1px solid var(--lt-line);
+  }
+
+  .lt-modal-title {
+    margin: 0;
+    font-size: var(--lt-step-title);
+    line-height: var(--lt-leading-title);
+    letter-spacing: var(--lt-tracking-title);
+  }
+
+  .lt-modal-body {
+    overflow-y: auto;
+    padding: 0 var(--lt-space-6) var(--lt-space-6);
+    display: grid;
+    align-content: start;
+    gap: var(--lt-space-4);
+  }
+
+  .lt-modal-foot {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-3);
+    justify-content: space-between;
+    padding-top: var(--lt-space-4);
+    margin-top: var(--lt-space-2);
+    border-top: 1px solid var(--lt-line);
+    background: var(--lt-surface);
+  }
+
+  .lt-comp-foot-note {
+    margin: 0;
+    text-align: right;
+  }
+
+  .lt-comp-section {
+    display: grid;
+    gap: var(--lt-space-3);
+    padding-top: var(--lt-space-6);
+    border-top: 1px solid var(--lt-line);
+  }
+
+  .lt-comp-section:first-of-type {
+    border-top: 0;
+    padding-top: var(--lt-space-4);
+  }
+
+  .lt-comp-heading {
+    margin: 0;
+    font-size: var(--lt-step-body);
+    line-height: var(--lt-leading-title);
+    color: var(--lt-ink);
+  }
+
+  .lt-comp-note {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+  }
+
+  /*
+    The box inside the dialog, shared by the composer's panels, caption count and poll readout.
+    `--lt-bg`, because the dialog is already the raised surface.
+  */
+  .lt-comp-panel,
+  .lt-counts,
+  .lt-poll {
+    display: grid;
+    gap: var(--lt-space-3);
+    padding: var(--lt-space-3);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+  }
+
+  .lt-comp-panel {
+    padding: var(--lt-space-4);
+  }
+
+  .lt-comp-loading {
+    display: grid;
+    gap: var(--lt-space-2);
+    margin: 0;
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-comp-empty {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+  }
+
+  .lt-comp-caption {
+    min-height: 7rem;
+  }
+
+  .lt-comp-images {
+    min-height: 5rem;
+  }
+
+  /*
+    Per-network words: one block per selected platform, collapsed to its tick box until opened.
+    Uses `.lt-counts`' ground and indents the open fields.
+  */
+  .lt-comp-perplatform {
+    display: grid;
+    gap: var(--lt-space-3);
+    padding: var(--lt-space-3);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+  }
+
+  .lt-comp-perplatform-row {
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-comp-perplatform-fields {
+    display: grid;
+    gap: var(--lt-space-3);
+    padding-left: var(--lt-space-4);
+    border-left: 2px solid var(--lt-line);
+  }
+
+  .lt-comp-perplatform-fields .lt-comp-caption {
+    min-height: 5rem;
+  }
+
+  /* Radio and checkbox rows. The whole row is the label, so the target is the sentence and not
+     the twelve-pixel circle beside it. */
+  .lt-choices {
+    display: grid;
+    gap: var(--lt-space-2);
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lt-choices-row {
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+
+  .lt-choice,
+  .lt-acc,
+  .lt-pick {
+    display: flex;
+    gap: var(--lt-space-3);
+    align-items: start;
+    padding: var(--lt-space-3);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+    cursor: pointer;
+  }
+
+  .lt-choice:hover,
+  .lt-acc:hover,
+  .lt-pick:hover {
+    border-color: var(--lt-mark);
+  }
+
+  .lt-choice input,
+  .lt-acc input,
+  .lt-pick input {
+    margin-top: 0.2rem;
+    accent-color: var(--lt-accent);
+    flex: none;
+  }
+
+  .lt-choice > span:last-child,
+  .lt-acc-body,
+  .lt-pick-body {
+    display: grid;
+    gap: var(--lt-space-1);
+    min-width: 0;
+  }
+
+  .lt-choice-label,
+  .lt-acc-handle,
+  .lt-pick-caption {
+    font-size: var(--lt-step-label);
+    font-weight: 600;
+    color: var(--lt-ink);
+    line-height: var(--lt-leading-body);
+  }
+
+  .lt-choice-hint,
+  .lt-acc-meta,
+  .lt-pick-meta {
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-label);
+  }
+
+  .lt-pick-list {
+    display: grid;
+    gap: var(--lt-space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lt-acc-group {
+    display: grid;
+    gap: var(--lt-space-2);
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lt-acc-legend {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    padding: 0;
+    font-size: var(--lt-step-label);
+    letter-spacing: var(--lt-tracking-label);
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  .lt-when-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-when-zone {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+
+  /* ── the live caption count ── */
+
+  .lt-count-list {
+    display: grid;
+    gap: var(--lt-space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lt-count {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-count-name {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .lt-count-value {
+    color: var(--lt-ink);
+  }
+
+  .lt-count-word {
+    min-width: 6rem;
+    text-align: right;
+  }
+
+  /* Over the limit is a colour AND the words that say by how much. */
+  .lt-count-over,
+  .lt-count-over .lt-count-value {
+    color: var(--lt-alert);
+    font-weight: 600;
+  }
+
+  /* ── review ── */
+
+  .lt-review {
+    display: grid;
+    gap: var(--lt-space-3);
+    margin: 0;
+  }
+
+  .lt-review > div {
+    display: grid;
+    grid-template-columns: minmax(6rem, 8rem) 1fr;
+    gap: var(--lt-space-4);
+    align-items: start;
+    padding-bottom: var(--lt-space-3);
+    border-bottom: 1px solid var(--lt-line);
+  }
+
+  .lt-review dt {
+    font-size: var(--lt-step-label);
+    letter-spacing: var(--lt-tracking-label);
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-review dd {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+    color: var(--lt-ink);
+    min-width: 0;
+  }
+
+  .lt-review-accounts {
+    display: grid;
+    gap: var(--lt-space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lt-review-accounts li {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-review-caption {
+    display: block;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /*
+    The per-platform preview in the review panel: one card per target, since each platform
+    receives something different.
+  */
+  .lt-preview-list {
+    display: grid;
+    gap: var(--lt-space-3);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lt-preview {
+    display: grid;
+    gap: var(--lt-space-2);
+    padding: var(--lt-space-3);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    min-width: 0;
+  }
+
+  .lt-preview-head {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    margin: 0;
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-preview-note {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+    color: var(--lt-ink-dim);
+    word-break: break-word;
+  }
+
+  /* A refusal is the publisher's own sentence, and it is the one line here nobody may skim. */
+  .lt-preview-refusal {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+    color: var(--lt-ink);
+    border-left: 2px solid var(--lt-alert);
+    padding-left: var(--lt-space-2);
+  }
+
+  /* ── progress ── */
+
+  /*
+    The loop, as progress. Shares `--lt-loop-cycle` with the home page hero. `aria-hidden`; the
+    stage list carries the meaning.
+  */
+  .lt-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-4);
+  }
+
+  .lt-progress-loop {
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .lt-progress-track {
+    stroke: var(--lt-line);
+  }
+
+  .lt-progress-mark {
+    stroke: var(--lt-accent);
+  }
+
+  .lt-progress-words {
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-progress-words p {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+  }
+
+  .lt-stages {
+    display: grid;
+    gap: var(--lt-space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lt-stage {
+    display: grid;
+    grid-template-columns: minmax(6rem, 8rem) 1fr;
+    gap: var(--lt-space-4);
+    padding: var(--lt-space-2) var(--lt-space-3);
+    border-left: 1px solid var(--lt-line);
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-stage-done {
+    border-left-color: var(--lt-signal);
+  }
+
+  .lt-stage-name {
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  .lt-stage-detail {
+    min-width: 0;
+    word-break: break-word;
+  }
+
+  .lt-poll p {
+    margin: 0;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-poll-error {
+    color: var(--lt-alert);
+  }
+
+  /* ─────────────────────────────── narrow viewports ─────────────────────────────── */
+
+  @media (max-width: 48rem) {
+    .lt-modal {
+      width: 100vw;
+      max-width: 100vw;
+      max-height: 100svh;
+      border-radius: 0;
+      border: 0;
+    }
+
+    .lt-review > div,
+    .lt-stage {
+      grid-template-columns: 1fr;
+      gap: var(--lt-space-1);
+    }
+
+    .lt-comp-foot-note {
+      text-align: left;
+    }
+  }
+</style>

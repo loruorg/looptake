@@ -1,0 +1,74 @@
+# Deploy Looptake Cloud
+
+This is how looptake.com runs. To run Looptake on your own server, use `docker-compose.yml` at the
+repository root, as the [Quick start](../README.md#quick-start) says.
+
+Deploy in this order:
+
+1. The API, the worker and the migrations, on Dokploy.
+2. The site worker, `workers/web`. A new site can call API routes that only the new API has, so it
+   goes after the API.
+3. The other workers, `workers/cdn`, `workers/email` and `workers/status`, when they change.
+
+## API, worker and migrations
+
+One image, built from the [Dockerfile](../Dockerfile), runs three services from
+[docker-compose.cloud.yml](docker-compose.cloud.yml) on Dokploy:
+
+| Service | Command | Does |
+|---|---|---|
+| `migrate` | `looptake-server migrate` | Applies the migrations, then stops. |
+| `api` | `looptake-server api` | Serves the web app and the API on port 8080. Starts after `migrate`. |
+| `worker` | `looptake-server worker` | Runs the queued jobs: model calls, renders and posts. Starts after `migrate`. Add workers to render more at the same time. |
+
+The variables come from the Dokploy environment. [.env.example](../.env.example) lists each one
+with a note. `api` and `worker` must have the same `LOOPTAKE_APP_KEY_V1`. The Cloud also sets:
+
+- `LOOPTAKE_STRIPE_SECRET_KEY` and `LOOPTAKE_STRIPE_WEBHOOK_SECRET`, which turn billing on.
+- `LOOPTAKE_EMAIL_URL` and `LOOPTAKE_EMAIL_TOKEN`, for the email worker.
+- `LOOPTAKE_CDN_BASE`, for public media through `workers/cdn`.
+
+## Cloudflare Workers
+
+Run `npx wrangler deploy` in the folder of each worker.
+
+| Worker | Address | Before you deploy |
+|---|---|---|
+| `workers/web` | looptake.com | Build the site: `cd apps/web && npm ci && npm run build`. The worker serves `apps/web/dist` and sends `/api`, `/go`, `/mcp` and the OAuth paths to the API. |
+| `workers/cdn` | cdn.looptake.com | Set the secrets `S3_KEY_ID` and `S3_SECRET`: a key that can read the media bucket. |
+| `workers/email` | its workers.dev address | Set the secret `EMAIL_TOKEN` to the value of `LOOPTAKE_EMAIL_TOKEN`. Mail goes out from mail.looptake.com. |
+| `workers/status` | status.looptake.com | Nothing. It checks the services every 5 minutes. |
+
+Set a secret with `npx wrangler secret put NAME` in the worker's folder.
+
+## Stripe
+
+`scripts/stripe-plans.mjs` creates or updates the plan products, the prices and the Customer Portal
+configuration from the plan table in `crates/core/src/plan.rs`. Each price has the lookup key
+`looptake_<plan>_<monthly|yearly>`, for the plans starter, plus, ultra, team and scale. The script
+is idempotent. A changed amount makes a new price and moves the lookup key to it.
+
+Set `STRIPE_LOOPTAKE_API_KEY` to the Looptake Stripe secret key, then:
+
+```sh
+node scripts/stripe-plans.mjs --dry-run   # prints the changes, writes nothing
+node scripts/stripe-plans.mjs --live      # writes the live prices
+```
+
+With a live-mode key, the script writes only with `--live`.
+
+In the Stripe dashboard, send the webhook to `https://looptake.com/api/billing/webhook` with these
+events:
+
+- `checkout.session.completed`
+- `customer.subscription.created`
+- `customer.subscription.updated`
+- `customer.subscription.deleted`
+- `invoice.paid`
+- `invoice.payment_failed`
+
+Put its signing secret in `LOOPTAKE_STRIPE_WEBHOOK_SECRET`.
+
+Without `LOOPTAKE_STRIPE_SECRET_KEY`, billing is off: the server has no plans and no limits. It
+records the provider cost of each job, and owners can set spend caps. This is the self-hosted
+default.

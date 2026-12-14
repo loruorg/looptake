@@ -1,0 +1,129 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import Callout from '../../../components/Callout.astro';
+import { API_BASE, API_KEY_PREFIX, CLI_PACKAGE } from '../../../lib/site';
+import { RATE_LIMIT_GROUPS } from '../../../data/api-spec';
+import { howToSchema } from '../../../lib/schema';
+
+const toc = [
+  { id: 'key', label: 'Get a key' },
+  { id: 'check', label: 'Check the key' },
+  { id: 'generate', label: 'Generate' },
+  { id: 'schedule', label: 'Schedule' },
+  { id: 'poll', label: 'Poll' },
+  { id: 'cli', label: 'From the CLI' },
+];
+
+const howTo = howToSchema(
+  'Schedule your first video with the Looptake API',
+  'Create an API key, generate video ideas, and schedule one to an account connected through ViceVox.',
+  [
+    { name: 'Create an API key', text: 'In the dashboard, create a key with generations:write, posts:write and accounts:read. It is shown once.' },
+    { name: 'Check the key', text: 'Call GET /me. It needs no scope.' },
+    { name: 'Generate ideas', text: 'POST /generations with a count and a format. Generation uses a little of the plan.' },
+    { name: 'Schedule a post', text: 'POST /posts with the suggestion id, the target accounts and a future time.' },
+    { name: 'Poll the post', text: 'GET /posts/{id} until the status is posted, partial, failed or cancelled.' },
+  ],
+);
+
+const gen = RATE_LIMIT_GROUPS.generations;
+
+const setup = `export LOOPTAKE_API_KEY="${API_KEY_PREFIX}…"`;
+
+const check = `curl "${API_BASE}/me" -H "Authorization: Bearer $LOOPTAKE_API_KEY"
+
+# Account ids to post to
+curl "${API_BASE}/accounts" -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const generate = `curl -X POST "${API_BASE}/generations" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"count": 3, "prompt": "Why most small shops run out of stock in September"}'`;
+
+const schedule = `curl -X POST "${API_BASE}/posts" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "suggestionId": "6522d1ec-2c11-4d3a-b078-6f6cfe9f217b",
+    "selectedAccounts": {"vicevox": ["ff9d429b-07c5-4320-a98c-ac6e1791b828"]},
+    "schedule": "scheduled",
+    "scheduledTime": "2026-09-01T15:00:00Z",
+    "timezone": "Europe/Lisbon"
+  }'`;
+
+const poll = `curl "${API_BASE}/posts/973821cf-5cc7-44f7-8795-e68da31c59ef" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const cli = `npx ${CLI_PACKAGE} login
+npx ${CLI_PACKAGE} generate --count 3 --prompt "Why most small shops run out of stock in September" --json
+npx ${CLI_PACKAGE} posts create \\
+  --suggestion-id 6522d1ec-2c11-4d3a-b078-6f6cfe9f217b \\
+  --vicevox ff9d429b-07c5-4320-a98c-ac6e1791b828 \\
+  --at 2026-09-01T15:00:00Z --wait`;
+---
+
+<Docs slug="getting-started" toc={toc} schema={[howTo]}>
+  <h2 id="key">Get a key</h2>
+  <p>
+    Create a key in the dashboard under Settings, Developers. For this guide, give it{' '}
+    <code>generations:write</code>, <code>posts:write</code> and <code>accounts:read</code>. The
+    key is shown once. Live keys start with <code>{API_KEY_PREFIX}</code>; test keys start with{' '}
+    <code>lt_test_</code> and never post.
+  </p>
+  <Code code={setup} lang="bash" title="Shell" />
+
+  <h2 id="check">Check the key</h2>
+  <p>
+    <code>GET /me</code> needs no scope. It returns the team, plan, the month's usage, default
+    workspace and the scopes on the key. Connect accounts through ViceVox on the Accounts page in
+    the dashboard, then read their ids from <code>GET /accounts</code>.
+  </p>
+  <Code code={check} lang="bash" title="Requests" />
+
+  <h2 id="generate">Generate ideas</h2>
+  <p>
+    <code>POST /generations</code> returns finished ideas: hook, caption, hashtags and a hook score.
+    It uses a little of the plan. It is limited to {gen.limit} requests per {gen.windowSeconds} seconds, and
+    one batch counts as one request.
+  </p>
+  <Code code={generate} lang="bash" title="Request" />
+
+  <h2 id="schedule">Schedule a post</h2>
+  <p>
+    Pass the <code>suggestionId</code> you want. This accepts the idea and schedules it in one call.
+    Every account is a ViceVox account, so <code>selectedAccounts</code> takes the{' '}
+    <code>vicevox</code> key. To check the post first, send <code>"schedule": "draft"</code>: it
+    stays in Looptake until <code>POST /posts/&#123;id&#125;/publish</code> releases it.
+  </p>
+  <Code code={schedule} lang="bash" title="Request" />
+  <Callout tone="warn" label="Idempotency">
+    <p>
+      Send <code>Idempotency-Key</code> on every create. A retry with the same key and body
+      replays the first response instead of posting twice.
+    </p>
+  </Callout>
+
+  <h2 id="poll">Poll the post</h2>
+  <p>
+    Poll until the status is <code>posted</code>, <code>partial</code>, <code>failed</code> or{' '}
+    <code>cancelled</code>. Also stop on <code>draft</code> and on a <code>renderStatus</code> of{' '}
+    <code>failed</code>. Each target account has its own status, URL and error. To skip polling,
+    use <a href="/developers/docs/webhooks">webhooks</a>.
+  </p>
+  <Code code={poll} lang="bash" title="Request" />
+
+  <h2 id="cli">From the CLI</h2>
+  <p>
+    The same steps with <a href="/developers/docs/cli">the CLI</a>. <code>--wait</code> blocks
+    until the post is live.
+  </p>
+  <Code code={cli} lang="bash" title="CLI" />
+  <p>
+    Next: <a href="/developers/docs/authentication">scopes</a>,{' '}
+    <a href="/developers/docs/posts-and-scheduling">posts and scheduling</a>,{' '}
+    <a href="/developers/docs/mcp">MCP for agents</a>, or the{' '}
+    <a href="/developers/reference">full reference</a>.
+  </p>
+</Docs>

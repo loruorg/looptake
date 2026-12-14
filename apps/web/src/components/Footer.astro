@@ -1,0 +1,175 @@
+---
+/**
+ * Site footer, rendered from nav.ts: the closing call to action (a block of REC), the link
+ * columns, and the name in poster type across the bottom, like the last card of the credits.
+ */
+import { FOOTER_SECTIONS } from '../data/nav';
+import { START_HREF } from '../data/home';
+import { SITE_NAME, SUPPORT_CONTACT_EMAIL, FOUNDED_YEAR } from '../lib/site';
+import Wordmark from './Wordmark.astro';
+import LangSwitch from './LangSwitch.astro';
+import CloseBand from './site/CloseBand.astro';
+import { fmt, localizeHref, splitPath, t } from '../i18n';
+
+interface Props {
+  noCta?: boolean;
+}
+
+const { noCta = false } = Astro.props;
+
+const year = new Date().getFullYear();
+const yearRange = year > FOUNDED_YEAR ? `${FOUNDED_YEAR}–${year}` : String(FOUNDED_YEAR);
+
+// The footer in the page's language. Links to translated pages go to their twin; the rest stay English.
+const { lang } = splitPath(Astro.url.pathname);
+const dict = t(lang);
+const words = dict.footer;
+const href = (path: string) => localizeHref(path, lang);
+const sections = FOOTER_SECTIONS.map((section, i) => ({
+  label: words.sections[i]?.label ?? section.label,
+  links: section.links.map((link, j) => ({ href: href(link.href), label: words.sections[i]?.links[j] ?? link.label })),
+}));
+---
+
+{
+  !noCta && (
+    <CloseBand
+      title={words.ctaTitle}
+      lede={words.ctaLede}
+      primary={{ href: START_HREF, label: words.start }}
+      secondary={{ href: '/open-source', label: words.selfHost }}
+    />
+  )
+}
+
+<footer class="lt-footer" role="contentinfo">
+  <div class="lt-rail lt-rail-wide">
+    <div class="lt-footer-top">
+      <div class="lt-footer-brand">
+        <a href={href('/')} aria-label={fmt(dict.nav.brand, { site: SITE_NAME })}><Wordmark /></a>
+        <p class="lt-faint lt-label">{words.promise}</p>
+      </div>
+
+      <nav class="lt-footer-nav" aria-label={words.nav}>
+        {
+          sections.map((section) => (
+            <section>
+              {/* A column label, not a kicker: it names a group of links. */}
+              <h2 class="lt-column-label">{section.label}</h2>
+              <ul>
+                {section.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="lt-footer-bottom">
+      <p class="lt-label lt-faint">{fmt(words.rights, { years: yearRange, site: SITE_NAME })}</p>
+      <LangSwitch variant="footer" />
+      <p class="lt-label lt-faint">
+        <a href={`mailto:${SUPPORT_CONTACT_EMAIL}`}>{SUPPORT_CONTACT_EMAIL}</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/terms">{words.terms}</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/privacy">{words.privacy}</a>
+      </p>
+    </div>
+  </div>
+  <p class="lt-footer-name" aria-hidden="true">{SITE_NAME}</p>
+</footer>
+
+<style>
+  .lt-footer {
+    padding-top: var(--lt-space-16);
+    margin-top: auto;
+    background: var(--lt-bg);
+    overflow: clip;
+  }
+
+  .lt-footer-top {
+    display: grid;
+    gap: var(--lt-space-12);
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 4fr);
+    align-items: start;
+  }
+
+  .lt-footer-brand {
+    display: grid;
+    gap: var(--lt-space-3);
+    justify-items: start;
+  }
+
+  .lt-footer-brand a {
+    text-decoration: none;
+  }
+
+  .lt-footer-brand p {
+    max-width: 14rem;
+  }
+
+  .lt-footer-nav {
+    display: grid;
+    gap: var(--lt-space-8);
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+
+  .lt-footer-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-footer-nav a {
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+    text-decoration: none;
+  }
+
+  .lt-footer-nav a:hover {
+    color: var(--lt-accent-text);
+  }
+
+  .lt-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-4);
+    justify-content: space-between;
+    padding-top: var(--lt-space-12);
+  }
+
+  .lt-footer-bottom p {
+    margin: 0;
+  }
+
+  .lt-footer-bottom a {
+    text-decoration: none;
+  }
+
+  /* The name across the full width, cut off by the bottom edge. */
+  .lt-footer-name {
+    margin: var(--lt-space-8) 0 -0.22em;
+    font-family: var(--lt-font-display);
+    font-weight: 800;
+    font-size: 23.5vw;
+    line-height: 0.8;
+    text-align: center;
+    color: var(--lt-surface);
+    font-variation-settings: 'wdth' var(--lt-wdth-tight);
+    user-select: none;
+  }
+
+  @media (max-width: 60rem) {
+    .lt-footer-top {
+      grid-template-columns: 1fr;
+      gap: var(--lt-space-8);
+    }
+  }
+</style>

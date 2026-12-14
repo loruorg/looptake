@@ -1,0 +1,13 @@
+{
+  "name": "looptake-cdn",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "cdn.looptake.com", "custom_domain": true }],
+  "vars": {
+    "S3_ENDPOINT": "https://s3.eu-central-003.backblazeb2.com",
+    "S3_REGION": "eu-central-003",
+    "S3_BUCKET": "looptake-media"
+  },
+  "observability": { "enabled": false }
+}

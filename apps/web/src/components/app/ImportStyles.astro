@@ -1,0 +1,106 @@
+---
+/**
+ * Styles only the import screen uses: the four-step form, the account checkboxes and the mode
+ * radios. Shared styles are in `src/styles/app-screen.css`.
+ *
+ * `<style is:global>` because React creates these elements. Every value comes from
+ * `src/styles/theme.css`.
+ */
+---
+
+<style is:global>
+  .lt-import {
+    /* A reading column: label and control stay close on a wide monitor. */
+    max-width: var(--lt-rail);
+  }
+
+  .lt-import-step {
+    margin-block-start: var(--lt-space-6);
+  }
+
+  .lt-import-step > h2 {
+    font-size: var(--lt-step-label);
+    letter-spacing: var(--lt-tracking-caps);
+    text-transform: uppercase;
+    color: var(--lt-ink-faint);
+    margin-block-end: var(--lt-space-3);
+  }
+
+  .lt-import-paste {
+    margin-block-start: var(--lt-space-4);
+  }
+
+  .lt-import-paste > summary {
+    cursor: pointer;
+    color: var(--lt-ink-dim);
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-import-paste textarea {
+    inline-size: 100%;
+    margin-block-start: var(--lt-space-3);
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+    /* A file is wide and a wrapped CSV row is unreadable, so this scrolls sideways rather than
+       folding every row into three. */
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .lt-import-accounts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-3);
+    list-style: none;
+    padding: 0;
+  }
+
+  .lt-import-accounts label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    padding: var(--lt-space-2) var(--lt-space-3);
+    border: 1px solid var(--lt-mark);
+    border-radius: var(--lt-radius-sm);
+    cursor: pointer;
+  }
+
+  /* `:has` rather than a class toggled in the component, so the drawn state cannot disagree with
+     the checkbox a screen reader announces. */
+  .lt-import-accounts label:has(input:checked) {
+    border-color: var(--lt-accent);
+    color: var(--lt-ink);
+  }
+
+  .lt-import-mode {
+    display: grid;
+    gap: var(--lt-space-3);
+    margin-block-start: var(--lt-space-4);
+  }
+
+  .lt-import-mode label {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--lt-space-3);
+    align-items: start;
+  }
+
+  .lt-import-actions {
+    margin-block-start: var(--lt-space-8);
+  }
+
+  .lt-import-result {
+    margin-block-start: var(--lt-space-8);
+  }
+
+  /* The refusal is bordered in the alert colour and says so in words as well: the border is the
+     fast read and the heading is the one a person who cannot see it gets. */
+  .lt-import-refused {
+    border-color: var(--lt-alert);
+  }
+
+  .lt-import-result table {
+    margin-block-start: var(--lt-space-4);
+  }
+</style>

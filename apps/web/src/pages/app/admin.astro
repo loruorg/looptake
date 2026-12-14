@@ -1,0 +1,68 @@
+---
+/** Platform admin console. The API refuses non-admins; the island shows "Not available". */
+import App from '../../layouts/App.astro';
+import Admin from '../../components/app/Admin.tsx';
+import '../../styles/app-screen.css';
+---
+
+<App title="Looptake platform admin" description="Platform admin: users, teams, jobs, logs and flags.">
+  <div class="lt-screen-head">
+    <div>
+      <h1>Admin</h1>
+      <p>Platform operations. Every change asks for a reason and is logged.</p>
+    </div>
+  </div>
+
+  <Admin client:load />
+</App>
+
+<style is:global>
+  /* React renders these, so the rules are global. */
+  .lt-admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-admin-state {
+    display: grid;
+    gap: var(--lt-space-3);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .lt-admin-state > :not(lt-blob) {
+    width: 100%;
+  }
+
+  .lt-admin-state.lt-state > :not(lt-blob) {
+    width: auto;
+  }
+
+  .lt-admin-detail {
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+
+  .lt-admin-kv {
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  }
+
+  .lt-admin-flash {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-admin-flash p {
+    margin: 0;
+    flex: 1;
+  }
+
+  .lt-admin-clip {
+    max-width: 22rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>

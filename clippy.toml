@@ -1,0 +1,58 @@
+# Determinism and safety rules, enforced as `deny` by the workspace lint table.
+#
+# Renders are cached by deck hash across workers, so anything non-deterministic must go through a
+# named wrapper.
+
+disallowed-methods = [
+  # ---- floating point transcendentals ----
+  # libm results differ by platform in the last ulp, which changes pixels and frame hashes.
+  # `looptake_render::num` has fixed-point replacements.
+  { path = "f32::powf", reason = "not correctly rounded; use looptake_render::num::powf_det" },
+  { path = "f64::powf", reason = "not correctly rounded; use looptake_render::num::powf_det" },
+  { path = "f32::sin", reason = "libm differs across platforms; use looptake_render::num::sin_det" },
+  { path = "f64::sin", reason = "libm differs across platforms; use looptake_render::num::sin_det" },
+  { path = "f32::cos", reason = "libm differs across platforms; use looptake_render::num::cos_det" },
+  { path = "f64::cos", reason = "libm differs across platforms; use looptake_render::num::cos_det" },
+  { path = "f32::exp", reason = "libm differs across platforms; use looptake_render::num::exp_det" },
+  { path = "f64::exp", reason = "libm differs across platforms; use looptake_render::num::exp_det" },
+  { path = "f32::ln", reason = "libm differs across platforms; use looptake_render::num::ln_det" },
+  { path = "f64::ln", reason = "libm differs across platforms; use looptake_render::num::ln_det" },
+
+  # ---- ambient time ----
+  # Time enters through `looptake_core::Clock`, so boundaries can be tested and replayed.
+  { path = "std::time::SystemTime::now", reason = "inject looptake_core::Clock instead" },
+  { path = "chrono::Utc::now", reason = "inject looptake_core::Clock instead" },
+
+  # ---- ambient randomness ----
+  # Randomness enters through `looptake_core::Entropy`, so tests can assert on values.
+  { path = "rand::random", reason = "inject looptake_core::Entropy instead" },
+  { path = "rand::rng", reason = "inject looptake_core::Entropy instead" },
+
+  # ---- iteration order ----
+  # Per-process order. Use BTreeMap or sort for anything rendered, signed or hashed.
+  { path = "std::collections::HashMap::iter", reason = "iteration order is per-process; use BTreeMap where order is observable" },
+
+  # `unwrap` and `expect` are denied by the `unwrap_used` / `expect_used` lints instead, so
+  # `allow-unwrap-in-tests` below applies.
+]
+
+disallowed-types = [
+  # `f32` is not banned: this file is workspace-wide and `crates/render` uses `f32` coordinates.
+  # Money stays off floats by type: balances, credits and prices are `i64` with no float
+  # constructor.
+]
+
+# Tests may unwrap, expect and panic.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+
+# Camel-case names that are prose, not code, for `clippy::doc_markdown`. `".."` keeps the defaults.
+doc-valid-idents = [
+  "TikTok", "YouTube", "ViceVox", "ChaCha", "ChaCha20", "OpenAI", "OpenRouter", "ComfyUI",
+  "ElevenLabs", "BytePlus", "ModelArk", "MiniMax", "DashScope", "..",
+]
+
+# Request bodies mirror external APIs, so these limits are high.
+too-many-arguments-threshold = 12
+type-complexity-threshold = 500

@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import LinkCard from '../components/LinkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import { platformById, otherPlatforms, units } from '../data/platforms';
+import { faqSchema, webPageSchema, type FaqEntry } from '../lib/schema';
+
+const yt = platformById('youtube');
+const c = yt.constraints;
+
+const fields = [
+  { name: 'Title', limit: `${units(c.maxTitleUnits ?? 0)} characters`, sample: 'Why your sourdough is flat (3 fixes)' },
+  { name: 'Description', limit: `${units(c.maxCaptionUnits)} characters`, sample: 'Fix 1 is the one most people skip.' },
+  { name: 'Hashtags', limit: `up to ${c.maxHashtags}`, sample: '#sourdough #baking #shorts' },
+  { name: 'Made for kids', limit: 'your answer', sample: 'No' },
+];
+
+const steps = [
+  { title: 'Connect a channel through ViceVox', body: 'Connect the channel in [ViceVox](/integrations#vicevox), then connect ViceVox once in Looptake: approve Looptake in ViceVox, or add one ViceVox API key for the team.' },
+  { title: 'Make the Short', body: `Generate it from [one sentence](/ai-video-generator) or [clip a long video](/clip-long-videos). Up to ${c.maxVideoSeconds} seconds, 9:16.` },
+  { title: 'Check title and description', body: 'Looptake writes both for search. Edit them, and answer the made-for-kids question.' },
+  { title: 'Publish or schedule', body: 'Post now, at a set time, or at the best time for the channel.' },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Does a Short have a caption?',
+    a: `No. A Short has a title of up to ${units(c.maxTitleUnits ?? 0)} characters and a description of up to ${units(c.maxCaptionUnits)}. Looptake writes both from your script.`,
+  },
+  {
+    q: 'How long can a Short be?',
+    a: `Up to ${c.maxVideoSeconds} seconds in 9:16. Looptake checks the length before it renders.`,
+  },
+  {
+    q: 'Why does Looptake ask if a Short is made for kids?',
+    a: 'YouTube asks it on every upload, and the answer is yours to give. The composer asks it for each post to a YouTube account and sends your answer through ViceVox.',
+  },
+  {
+    q: 'Can I schedule a Short?',
+    a: 'Yes. It stays in Looptake, where you can edit or cancel it, until the time you set. Then Looptake sends it to YouTube through ViceVox.',
+  },
+];
+---
+
+<Base
+  title="Auto-post YouTube Shorts on a schedule | Looptake"
+  description="Auto-post YouTube Shorts through ViceVox: titles and descriptions written for search, made-for-kids answers and scheduled publishing."
+  crumbs={[]}
+  schema={[
+    webPageSchema(
+      'Auto-post YouTube Shorts with Looptake',
+      'Connect a YouTube channel through ViceVox, let Looptake write the Short title and description, and publish on a schedule.',
+      '/auto-post-to-youtube',
+    ),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    kicker="YouTube Shorts"
+    title="Auto-post YouTube Shorts"
+    lede="Shorts keep getting found in search for months. Looptake makes them, writes the title and description, and publishes them through ViceVox on schedule."
+    cta={{ href: '/app/sign-up', label: 'Connect YouTube free' }}
+    secondary={{ href: '/clip-long-videos', label: 'Clip a long video' }}
+    mood="work"
+  />
+
+  <Section title="Written for YouTube search" lede="A Short needs more than a caption. Looptake fills every field." id="fields">
+    <dl class="yt-fields lt-card" data-stagger>
+      {
+        fields.map((f) => (
+          <div class="yt-field">
+            <dt>
+              <span class="yt-name">{f.name}</span>
+              <span class="lt-label lt-faint">{f.limit}</span>
+            </dt>
+            <dd>{f.sample}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section title="How to schedule YouTube Shorts" raised id="how">
+    <div data-reveal>
+      <Steps steps={steps} />
+    </div>
+  </Section>
+
+  <Section title="Other platforms" id="siblings">
+    <div class="lt-grid" data-stagger>
+      {otherPlatforms('youtube').map((p) => <LinkCard href={p.page} title={`Auto-post to ${p.short}`} blurb={p.blurb} />)}
+      <LinkCard href="/tiktok-automation" title="Automations" blurb="Shorts every day on a cadence." />
+      <LinkCard href="/shorts-to-mp3" title="Shorts to MP3" blurb="Free tool: save the audio of a Short." />
+    </div>
+  </Section>
+
+  <Section title="Questions" narrow raised id="faq">
+    <FaqList entries={faq} />
+  </Section>
+</Base>
+
+<style>
+  .yt-fields {
+    margin: 0;
+    max-width: 44rem;
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+  .yt-field {
+    display: grid;
+    gap: var(--lt-space-1);
+    padding-bottom: var(--lt-space-4);
+    border-bottom: 1px solid var(--lt-line);
+  }
+  .yt-field:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .yt-field dt {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--lt-space-4);
+  }
+  .yt-name {
+    font-weight: 650;
+  }
+  .yt-field dd {
+    margin: 0;
+    color: var(--lt-ink-dim);
+  }
+</style>

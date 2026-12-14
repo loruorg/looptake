@@ -1,0 +1,19 @@
+---
+/**
+ * The bulk import screen. `client:load`, because it opens on a file picker. Linked from the post
+ * list, not the main nav; `AppNav`'s `covers` keeps Posts lit.
+ */
+import App from '../../layouts/App.astro';
+import Import from '../../components/app/Import.tsx';
+import ImportStyles from '../../components/app/ImportStyles.astro';
+import '../../styles/app-screen.css';
+---
+
+<App
+  title="Import posts from a spreadsheet"
+  description="Upload a CSV of captions, video URLs and times and Looptake creates the posts, all of the file or none of it. Imported posts are held as drafts until you release them."
+>
+  <Import client:load />
+</App>
+
+<ImportStyles />

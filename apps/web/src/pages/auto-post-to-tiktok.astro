@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import LinkCard from '../components/LinkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import Blob from '../components/Blob.astro';
+import { platformById, otherPlatforms, units } from '../data/platforms';
+import { TEAM_LIMITS } from '../data/plans';
+import { faqSchema, howToSchema, type FaqEntry } from '../lib/schema';
+
+const tiktok = platformById('tiktok');
+const c = tiktok.constraints;
+
+const tiles = [
+  { value: units(c.maxCaptionUnits), label: 'caption characters' },
+  { value: String(c.maxHashtags), label: 'hashtags' },
+  { value: `${c.minVideoSeconds} to ${c.maxVideoSeconds}s`, label: 'video length' },
+  { value: c.acceptedRatios.join(', '), label: 'aspect ratios' },
+];
+
+const steps = [
+  { title: 'Connect TikTok through ViceVox', body: 'Connect the account in [ViceVox](/integrations#vicevox), then connect ViceVox once in Looptake: approve Looptake in ViceVox, or add one ViceVox API key for the team.' },
+  { title: 'Make or upload a video', body: 'Generate it from [one sentence](/ai-video-generator), or upload your own.' },
+  { title: 'Check the caption', body: 'Looptake writes the caption and hashtags. Edit them before the post goes out.' },
+  { title: 'Pick a time', body: 'Drop it on the calendar, or let Looptake pick the best time for the account.' },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Does Looptake really publish to TikTok?',
+    a: 'Yes, through ViceVox, at the time you set. It is not a reminder app.',
+  },
+  {
+    q: 'Can I post to several TikTok accounts?',
+    a: `Yes. Each account gets its own caption, time and analytics. Every team can connect up to ${TEAM_LIMITS.accounts} accounts. See [pricing](/pricing).`,
+  },
+  {
+    q: 'What if a TikTok post fails?',
+    a: 'The post shows the account and the reason. Retry it without making the video again. Nothing is posted twice.',
+  },
+  {
+    q: 'What stats come back?',
+    a: 'Views, likes, comments, shares and saves per post and per account, read through ViceVox. Add a tracked link to see which post brought signups.',
+  },
+];
+---
+
+<Base
+  title="Auto-post to TikTok on a schedule"
+  description="Schedule and auto-post TikTok videos through ViceVox: a caption per account, a calendar, approvals before posting and best-time slots for each account."
+  crumbs={[]}
+  schema={[
+    howToSchema(
+      'How to auto-post to TikTok with Looptake',
+      'Connect TikTok through ViceVox, make or upload a video, check the caption, and pick a time.',
+      steps.map((s) => ({ name: s.title, text: s.body })),
+    ),
+    faqSchema(faq),
+  ]}
+  noCta
+>
+  <PageHero
+    kicker="TikTok"
+    title="Auto-post to TikTok"
+    lede="Schedule TikTok videos from one calendar. Looptake publishes them through ViceVox at the time you set."
+    cta={{ href: '/app/sign-up', label: 'Connect TikTok free' }}
+    secondary={{ href: '/tiktok-automation', label: 'Automate it' }}
+  />
+
+  <Section title="How to schedule TikTok posts" raised id="how">
+    <div data-reveal>
+      <Steps steps={steps} horizontal />
+    </div>
+  </Section>
+
+  <Section title="Checked before it posts" lede="Looptake checks each video against TikTok's limits before it renders, so nothing fails at post time." id="limits">
+    <ul class="tt-tiles" role="list" data-stagger>
+      {
+        tiles.map((t) => (
+          <li class="lt-card lt-lift">
+            <span class="tt-value lt-num">{t.value}</span>
+            <span class="lt-label lt-faint">{t.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="Post everywhere from one calendar" raised id="siblings">
+    <div class="lt-grid" data-stagger>
+      {otherPlatforms('tiktok').map((p) => <LinkCard href={p.page} title={`Auto-post to ${p.short}`} blurb={p.blurb} />)}
+      <LinkCard href="/integrations" title="All integrations" blurb="API, CLI, MCP, webhooks and CSV." />
+    </div>
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section narrow centered tight>
+    <div class="tt-close" data-reveal>
+      <Blob mood="happy" size={120} track />
+      <h2>Your TikTok, posting on time.</h2>
+      <div class="lt-cluster" style="justify-content:center">
+        <a class="lt-btn lt-btn-primary" href="/app/sign-up">Get started</a>
+        <a class="lt-btn lt-btn-quiet" href="/pricing">See pricing</a>
+      </div>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .tt-tiles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tt-tiles {
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  }
+  .tt-tiles li {
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+  .tt-value {
+    font-family: var(--lt-font-display);
+    font-size: var(--lt-step-title);
+  }
+  .tt-close {
+    display: grid;
+    justify-items: center;
+    gap: var(--lt-space-6);
+  }
+</style>

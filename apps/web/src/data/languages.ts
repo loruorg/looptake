@@ -1,0 +1,55 @@
+/** Languages for scripts, voices and captions. Mirrors `Language::ALL` in `crates/core/src/language.rs`. */
+export const LANGUAGES: readonly { readonly tag: string; readonly name: string }[] = [
+  { tag: 'ar', name: 'Arabic' },
+  { tag: 'bg', name: 'Bulgarian' },
+  { tag: 'bn', name: 'Bengali' },
+  { tag: 'cs', name: 'Czech' },
+  { tag: 'da', name: 'Danish' },
+  { tag: 'de', name: 'German' },
+  { tag: 'el', name: 'Greek' },
+  { tag: 'en', name: 'English' },
+  { tag: 'en-GB', name: 'English (United Kingdom)' },
+  { tag: 'es-419', name: 'Spanish (Latin America)' },
+  { tag: 'es-ES', name: 'Spanish (Spain)' },
+  { tag: 'et', name: 'Estonian' },
+  { tag: 'fi', name: 'Finnish' },
+  { tag: 'fil', name: 'Filipino' },
+  { tag: 'fr-CA', name: 'French (Canada)' },
+  { tag: 'fr-FR', name: 'French (France)' },
+  { tag: 'he', name: 'Hebrew' },
+  { tag: 'hi', name: 'Hindi' },
+  { tag: 'hr', name: 'Croatian' },
+  { tag: 'hu', name: 'Hungarian' },
+  { tag: 'id', name: 'Indonesian' },
+  { tag: 'it', name: 'Italian' },
+  { tag: 'ja', name: 'Japanese' },
+  { tag: 'ko', name: 'Korean' },
+  { tag: 'lt', name: 'Lithuanian' },
+  { tag: 'lv', name: 'Latvian' },
+  { tag: 'ms', name: 'Malay' },
+  { tag: 'nl', name: 'Dutch' },
+  { tag: 'no', name: 'Norwegian' },
+  { tag: 'pl', name: 'Polish' },
+  { tag: 'pt-BR', name: 'Portuguese (Brazil)' },
+  { tag: 'pt-PT', name: 'Portuguese (Portugal)' },
+  { tag: 'ro', name: 'Romanian' },
+  { tag: 'ru', name: 'Russian' },
+  { tag: 'sk', name: 'Slovak' },
+  { tag: 'sl', name: 'Slovenian' },
+  { tag: 'sv', name: 'Swedish' },
+  { tag: 'ta', name: 'Tamil' },
+  { tag: 'th', name: 'Thai' },
+  { tag: 'tr', name: 'Turkish' },
+  { tag: 'uk', name: 'Ukrainian' },
+  { tag: 'ur', name: 'Urdu' },
+  { tag: 'vi', name: 'Vietnamese' },
+  { tag: 'zh-Hans', name: 'Chinese (Simplified)' },
+];
+
+/** Language tag count. */
+export const LANGUAGE_COUNT = LANGUAGES.length;
+
+/** Distinct languages once regional variants (en-GB, es-419, fr-CA, pt-PT) collapse. */
+export const DISTINCT_LANGUAGE_COUNT = new Set(
+  LANGUAGES.map((l) => l.tag.split('-')[0]),
+).size;

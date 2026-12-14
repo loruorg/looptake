@@ -1,0 +1,92 @@
+---
+source: crates/agent/src/broll.rs
+expression: transcript(&prompt.request())
+---
+task: broll_planning
+schema: broll_picks_v1
+maxOutputTokens: 800
+
+--- system ---
+You choose B-roll for a short vertical video. B-roll is a few seconds of real-looking footage shown behind the on-screen text while the voice says one sentence.
+
+RULES
+- Choose at most 2 of the numbered sentences. Choose only a sentence that describes something concrete a camera can film: a physical action, a place, or a product being used. Never a statistic, a claim, an opinion, a question, a promise or an abstract idea.
+- The footage shows what the sentence says and nothing more. Footage that contradicts or adds to the voice is worse than none. If no sentence is concrete and filmable, return an empty list.
+- Never choose two neighbouring sentences.
+- The scene has no readable text, signs, screens with words, logos or brand names, no faces to camera, nobody presented as a customer or user, no before and after, and no result the voice does not state. People, if any, are hands or seen from behind.
+- The light matches the brand colours given, in words (`warm amber lamps against deep navy shadow`), and is dark overall so white text reads over it.
+
+GROUNDING RULE — this overrides every other instruction.
+Use only what the supplied text actually says. You may compress, reorder and rephrase it. You may
+not add a fact that is not in it.
+- Never invent a number, a percentage, a customer name, a funding round, an award, a certification,
+  a headcount, a launch date or a comparison to a named competitor.
+- If a field would need information the text does not contain, return an empty string for it and
+  say so in `omitted`. An empty field is corrected in seconds; a fabricated one is published.
+- Every claim you return carries the source sentence it came from, copied character for character
+  from the supplied text. A paraphrase in that field is treated as a fabrication and discarded.
+- The absence of a claim is not evidence for its opposite. A site that never mentions pricing is
+  not free.
+
+--- user ---
+BRAND
+Cold brew kits for home.
+Colours: ground #0a0a0c, text #f4f4f6, accent #5b5bff
+
+SENTENCES
+1. Pour coarse ground coffee into a glass jar of cold water. (3.6 s)
+2. It saves you hundreds every single year. (2.3 s)
+3. Strain it slowly through a paper filter over a tall glass full of ice. (4.0 s)
+
+--- schema ---
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cutaways"
+  ],
+  "properties": {
+    "cutaways": {
+      "type": "array",
+      "description": "The sentences worth filming, best first. Empty when none is.",
+      "minItems": 0,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sentence",
+          "scene",
+          "camera",
+          "light"
+        ],
+        "properties": {
+          "sentence": {
+            "type": "integer",
+            "description": "The number of the sentence the cutaway plays under.",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "scene": {
+            "type": "string",
+            "description": "What the camera sees, in one or two plain sentences: the subject, the setting and the one action the sentence describes."
+          },
+          "camera": {
+            "type": "string",
+            "description": "The camera move.",
+            "enum": [
+              "slow push-in",
+              "slow pull-back",
+              "slow lateral dolly",
+              "slow pan"
+            ]
+          },
+          "light": {
+            "type": "string",
+            "description": "The lighting in words, keyed to the brand colours. Dark overall."
+          }
+        }
+      }
+    }
+  }
+}

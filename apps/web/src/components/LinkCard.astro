@@ -1,0 +1,109 @@
+---
+/** A card linking to another page. Only the title is the link. */
+interface Props {
+  href: string;
+  title: string;
+  /** One line. What the reader gets from following it. */
+  blurb?: string;
+  /** A short label above the title: a category, a count, a read time. */
+  meta?: string;
+  /** Renders the arrow affordance. Off for dense grids where 40 arrows is noise. */
+  arrow?: boolean;
+}
+
+const { href, title, blurb, meta, arrow = true } = Astro.props;
+---
+
+<article class="lt-card lt-card-link-wrap lt-linkbox lt-lift">
+  {meta && <span class="lt-label lt-faint lt-card-meta">{meta}</span>}
+  <h3 class="lt-card-title">
+    <a href={href}>{title}</a>
+  </h3>
+  {blurb && <p class="lt-dim">{blurb}</p>}
+  {
+    arrow && (
+      <span class="lt-card-arrow" aria-hidden="true">
+        <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
+          <path
+            d="M1 5h13M10 1l4 4-4 4"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+    )
+  }
+</article>
+
+<style>
+  .lt-card-link-wrap {
+    display: grid;
+    gap: var(--lt-space-2);
+    align-content: start;
+    padding: var(--lt-space-5);
+  }
+
+  .lt-card-title {
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .lt-card-title a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .lt-card-title a:hover {
+    color: inherit;
+  }
+
+  .lt-card-meta {
+    justify-self: start;
+    padding: 0.0625rem 0.5rem;
+    border-radius: 999px;
+    background: var(--lt-muted);
+    font-size: 0.75rem;
+    font-weight: 550;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-card-link-wrap p {
+    font-size: var(--lt-step-label);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .lt-card-arrow {
+    justify-self: start;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-top: var(--lt-space-2);
+    border-radius: 999px;
+    border: 1px solid var(--lt-line);
+    color: var(--lt-ink-dim);
+    transition:
+      transform var(--lt-dur-ui) var(--lt-ease-enter),
+      background-color var(--lt-dur-fast) var(--lt-ease-move),
+      border-color var(--lt-dur-fast) var(--lt-ease-move),
+      color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-card-arrow svg {
+    width: 12px;
+    height: auto;
+  }
+
+  @media (hover: hover) {
+    .lt-card-link-wrap:hover .lt-card-arrow {
+      color: var(--lt-accent-ink);
+      background: var(--lt-accent);
+      border-color: var(--lt-accent);
+      transform: translateX(4px);
+    }
+  }
+</style>

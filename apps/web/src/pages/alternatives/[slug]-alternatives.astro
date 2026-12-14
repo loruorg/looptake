@@ -1,0 +1,98 @@
+---
+/** Alternatives to one studio: Looptake first, then the others with their published prices. */
+import FamilyPage from '../../components/site/FamilyPage.astro';
+import Band from '../../components/site/Band.astro';
+import { ALTERNATIVES_PAGES, COMPETITORS, type Competitor } from '../../data/competitors';
+import { alternativesFamily, LOOPTAKE_ROW } from '../../data/rivalPages';
+import { itemListSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return ALTERNATIVES_PAGES.map((rival) => ({ params: { slug: rival.slug }, props: { rival } }));
+}
+
+interface Props {
+  readonly rival: Competitor;
+}
+
+const { rival } = Astro.props;
+const page = alternativesFamily(rival);
+const others = COMPETITORS.filter((c) => c !== rival);
+const items = [
+  { name: 'Looptake', href: '/', description: LOOPTAKE_ROW.strength },
+  ...others.map((c) => ({ name: c.name, href: `/compare/${c.compare.slug}`, description: c.bestFor })),
+];
+---
+
+<FamilyPage
+  page={page}
+  path={`/alternatives/${page.slug}`}
+  crumbs={[{ name: 'Alternatives', href: '/alternatives' }]}
+  schema={[itemListSchema(items, page.title)]}
+>
+  <Band tone="night" title={`${others.length + 1} ${rival.name} alternatives`} wide>
+    <ol class="lt-alts" role="list">
+      <li>
+        <h3><a href="/">Looptake</a></h3>
+        <p>{LOOPTAKE_ROW.strength}</p>
+        <p class="lt-faint">{LOOPTAKE_ROW.prices} {LOOPTAKE_ROW.hosting}</p>
+      </li>
+      {
+        others.map((c) => (
+          <li>
+            <h3>
+              <a href={`/compare/${c.compare.slug}`}>{c.name}</a>
+            </h3>
+            <p>{c.bestFor} {c.strength}</p>
+            <p class="lt-faint">
+              {c.prices} Unlimited: {c.unlimited} <a href={c.source} rel="nofollow noopener">Source, {c.checked}</a>.
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </Band>
+</FamilyPage>
+
+<style>
+  .lt-alts {
+    display: grid;
+    gap: var(--lt-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-alts li {
+    display: grid;
+    gap: var(--lt-space-2);
+    padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-surface);
+  }
+
+  .lt-alts li:first-child {
+    background: var(--lt-accent);
+    color: var(--lt-accent-ink);
+  }
+
+  .lt-alts li:first-child .lt-faint {
+    color: inherit;
+  }
+
+  .lt-alts h3,
+  .lt-alts p {
+    margin: 0;
+  }
+
+  .lt-alts h3 {
+    font-size: var(--lt-step-title);
+  }
+
+  .lt-alts h3 a {
+    text-decoration: none;
+  }
+
+  .lt-alts p {
+    max-width: 52rem;
+  }
+</style>

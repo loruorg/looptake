@@ -1,0 +1,73 @@
+---
+/**
+ * The suggestion queue. `client:idle`: the screen opens on a table. Status values and page size
+ * come from the API registry at build time.
+ */
+import App from '../../layouts/App.astro';
+import Generations from '../../components/app/Generations.tsx';
+import { ENDPOINTS } from '../../data/api-spec';
+import '../../styles/app-screen.css';
+
+const list = ENDPOINTS.find((endpoint) => endpoint.id === 'get-generations');
+if (!list) throw new Error('api-spec: the get-generations endpoint is missing');
+
+const statusField = list.query?.find((entry) => entry.name === 'status');
+if (!statusField?.values) throw new Error('api-spec: GET /generations no longer declares status values');
+
+const limitField = list.query?.find((entry) => entry.name === 'limit');
+const pageSize = typeof limitField?.default === 'number' ? limitField.default : 20;
+---
+
+<App
+  title="Suggestion queue"
+  description="Every suggestion Looptake has written for this brand, filtered by status and format, with the hook, the score and the deck behind each one."
+>
+  <Generations client:idle statuses={statusField.values} pageSize={pageSize} />
+</App>
+
+<style is:global>
+  /*
+    The queue's own styles. Global, because React creates this markup at runtime. Shared pieces
+    come from `styles/app-screen.css`.
+  */
+
+  .lt-gen-hint {
+    margin-top: var(--lt-space-2);
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+    max-width: var(--lt-measure);
+  }
+
+  /* The expanded row. It sits inside a table cell, so it takes its own reading width rather than
+     stretching a paragraph across a wide monitor. */
+  .lt-gen-detail {
+    max-width: var(--lt-measure);
+    padding-block: var(--lt-space-2);
+  }
+
+  /* An expanded row reads as part of the row that opened it, not as a second row that happens
+     to follow. One tint, no second border: the table already has a hairline per row. */
+  .lt-gen-detail-row > td {
+    background: color-mix(in oklab, var(--lt-ink) 3%, transparent);
+  }
+
+  /* The brand-safety findings, one per phrase. */
+  .lt-gen-findings {
+    margin: var(--lt-space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  /* Laid out as on the Turbo card: rule name, quoted phrase in italic, reason. */
+  .lt-gen-findings > li {
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-gen-quote {
+    display: block;
+    font-style: italic;
+  }
+</style>

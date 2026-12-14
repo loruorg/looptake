@@ -1,0 +1,77 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import { endpointById } from '../../../data/api-spec';
+import { MAX_INFLUENCERS } from '../../../data/plans';
+import { API_BASE } from '../../../lib/site';
+
+const toc = [
+  { id: 'create', label: 'Create' },
+  { id: 'consent', label: 'Consent' },
+  { id: 'render', label: 'Render' },
+  { id: 'poll', label: 'Poll' },
+  { id: 'publish', label: 'Publish' },
+];
+
+
+const create = `curl -X POST "${API_BASE}/influencers" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "name": "Mara",
+    "imageUrl": "https://cdn.example.com/mara.png",
+    "subject": "synthetic",
+    "niche": "retail operations"
+  }'`;
+
+const render = `curl -X POST "${API_BASE}/influencers/d076f17e-4529-48a3-b5fe-860bc329c5b4/videos" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{"script": "Three numbers decide your reorder point.", "duration": 12}'`;
+
+const poll = `curl "${API_BASE}/videos/08363fcd-f524-4126-b68d-fd64f2f9c09e" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+---
+
+<Docs slug="influencers" toc={toc}>
+  <h2 id="create">Create</h2>
+  <p>
+    <code>POST /influencers</code> takes <code>name</code> and a reference <code>imageUrl</code>,
+    plus optional attributes. It renders a preview, which uses the plan.
+    A team keeps up to {MAX_INFLUENCERS} avatars; over the limit is{' '}
+    <code>429 usage_limit_reached</code>.
+  </p>
+  <Code code={create} lang="bash" title="Request" />
+
+  <h2 id="consent">Consent</h2>
+  <p>
+    Set <code>subject: "synthetic"</code> for an invented character. Without it the image is
+    treated as a real person, and a real person needs a <code>consent</code> block with a release
+    uploaded through <code>POST /influencers/consent-artefacts</code>. Otherwise the call returns{' '}
+    <code>400</code> and charges nothing. Consent cannot be attested over MCP.
+  </p>
+
+  <h2 id="render">Render a talking head</h2>
+  <p>
+    <code>POST /influencers/{'{id}'}/videos</code> queues a lip-synced video from a script and
+    returns <code>202</code>. It uses the plan per second of finished video.{' '}
+    <code>duration</code> paces the script; it does not cut it.
+  </p>
+  <Code code={render} lang="bash" title="Request" />
+
+  <h2 id="poll">Poll</h2>
+  <p>
+    Poll <code>GET /videos/{'{id}'}</code>. <code>ready</code> and <code>failed</code> are final. A
+    failed render uses nothing.
+  </p>
+  <Code code={poll} lang="bash" title="Request" />
+
+  <h2 id="publish">Publish as the avatar</h2>
+  <p>
+    An avatar can own its own social accounts. Set <code>ownerType: "influencer"</code> and{' '}
+    <code>influencerId</code> on a post or automation. Deleting an avatar deletes its videos and
+    refunds nothing. See <a href="/ai-influencers">AI avatars and influencers</a>.
+  </p>
+</Docs>

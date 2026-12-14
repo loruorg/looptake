@@ -1,0 +1,61 @@
+# Cloudflare Pages response headers.
+#
+# Pages serves this file rather than shipping it, so it never reaches the browser as an asset.
+# Order matters only in that a later rule for a narrower path wins.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  # This site uses no camera, microphone or geolocation, and loads no third-party scripts.
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()
+  # HSTS for two years. No `preload`: it is hard to reverse and needs a deliberate decision.
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  #
+  # Content Security Policy, static half. No `script-src` and no `default-src`: Astro emits a
+  # per-page meta policy with `script-src 'self'` and inline-block hashes, and header and meta
+  # policies intersect, so either directive here would block every island (and `astro preview`
+  # does not apply this file). Every other fetch directive is listed, because an omission is
+  # permissive. `scripts/check-csp.mjs` checks both halves at build time. `blob:` in img-src and
+  # media-src lets the upload drop zone preview a file before it is sent.
+  Content-Security-Policy: base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: blob: https://cdn.looptake.com; font-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.backblazeb2.com; media-src 'self' blob: https://cdn.looptake.com; manifest-src 'self'; worker-src 'none'; frame-src 'none'; child-src 'none'; object-src 'none'
+
+# The OAuth consent screen shows the connecting app's logo, which can be on any https host. The
+# same policy as above with a wider img-src, on this page only. `!` detaches the inherited header,
+# so the two policies do not intersect.
+/app/authorize
+  ! Content-Security-Policy
+  Content-Security-Policy: base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: blob: https:; font-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.backblazeb2.com; media-src 'self' blob: https://cdn.looptake.com; manifest-src 'self'; worker-src 'none'; frame-src 'none'; child-src 'none'; object-src 'none'
+
+# The share page and its player (the API serves them for every token). The media can be on
+# the customer's own https host, so img-src and media-src take any https URL; neither page runs a
+# script. The player is the one page another site may frame.
+/s
+  ! Content-Security-Policy
+  Content-Security-Policy: base-uri 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; media-src 'self' https:; manifest-src 'self'; worker-src 'none'; frame-src 'none'; child-src 'none'; object-src 'none'
+
+/embed
+  ! Content-Security-Policy
+  Content-Security-Policy: base-uri 'self'; form-action 'self'; frame-ancestors *; img-src 'self' data: https:; font-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; media-src 'self' https:; manifest-src 'self'; worker-src 'none'; frame-src 'none'; child-src 'none'; object-src 'none'
+
+# Hashed build output is immutable by construction.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The fonts are subset from files committed under scripts/fonts/ and change only when
+# `npm run fonts` is run, which is a deliberate, reviewed event.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/og/*
+  Cache-Control: public, max-age=604800
+
+# The agent-readable descriptions are generated from the same spec registry as the OpenAPI
+# document. They are text, they change with each release, and an agent should not be served a
+# stale copy for a week.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600

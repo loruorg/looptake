@@ -1,0 +1,31 @@
+[package]
+name = "looptake-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+# A library plus a thin binary, so tests drive the dispatcher directly and `unreachable_pub`
+# has a library target.
+[lib]
+name = "looptake_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "looptake"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+looptake-core = { workspace = true }
+
+async-trait = { workspace = true }
+chrono = { workspace = true }
+clap = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }

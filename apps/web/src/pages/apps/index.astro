@@ -1,0 +1,16 @@
+---
+/** Every one-click app. */
+import PresetHub from '../../components/site/PresetHub.astro';
+import { APP_PAGES, GROUP_ORDER } from '../../data/presetPages';
+---
+
+<PresetHub
+  metaTitle="One-Click AI Video and Photo Apps | Looptake"
+  metaDescription={`${APP_PAGES.length} one-click AI apps: product ads, character videos, photo edits, voice and fun formats. Each one is a small pipeline that runs as one job.`}
+  path="/apps"
+  title="Apps."
+  lede="Small pipelines that run as one job: a product ad from a link, a character in a scene, a voice on a photo. Add your inputs, press Run."
+  pages={APP_PAGES}
+  order={GROUP_ORDER.app}
+  cta={{ href: `/app/sign-up?next=${encodeURIComponent('/app/apps')}`, label: 'Open Apps free' }}
+/>

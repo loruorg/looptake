@@ -1,0 +1,14 @@
+---
+/** Accept a team invite. The island reads `?token=` after mount; this page is static. */
+import App from '../../layouts/App.astro';
+import InviteJoin from '../../components/app/InviteJoin.tsx';
+import '../../styles/app-auth.css';
+---
+
+<App
+  title="Join a team on Looptake"
+  description="Accept an invite to a Looptake team. Sign in, or create an account with the invited email address."
+  frame="auth"
+>
+  <InviteJoin client:load />
+</App>

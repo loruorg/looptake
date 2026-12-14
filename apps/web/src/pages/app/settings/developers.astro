@@ -1,0 +1,234 @@
+---
+/**
+ * Settings: API keys, and the apps connected through OAuth.
+ *
+ * `client:load` rather than `client:idle`. The consequential control on this screen is one
+ * checkbox per scope plus a name field, and an idle hydration means a form that looks ready and
+ * silently drops the first tick.
+ */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import ApiKeys from '../../../components/app/ApiKeys.tsx';
+import ConnectedApps from '../../../components/app/ConnectedApps.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="API keys and connected apps"
+  description="Create a key with exactly the scopes it needs, read what each scope grants before you tick it, revoke a key, and disconnect an app you approved."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>API keys</h1>
+      <p>
+        A key authenticates the API, the CLI and the MCP server. It carries the scopes you give
+        it and no others, and scopes cannot be added to a key later, so the narrow key you create
+        for one job stays narrow for the rest of its life.
+      </p>
+    </div>
+  </div>
+
+  <SettingsNav current="developers" />
+
+  <ApiKeys client:load />
+
+  <!-- Its own island: any member sees the apps they approved, while the keys are the owner's. -->
+  <ConnectedApps client:idle />
+</App>
+
+<style is:global>
+  /*
+    Global rather than scoped: React creates this markup at runtime, which Astro's scoped
+    attribute never reaches. Shared settings pieces (`lt-settings-*`) are in `SettingsNav.astro`.
+  */
+
+  /* The reveal panel itself is in `app-screen.css`: the TOTP screen shows recovery codes in the
+     same shape, and two copies of the loudest panel in the app is two panels that drift. */
+
+  .lt-key-prefix {
+    color: var(--lt-ink-faint);
+    font-size: var(--lt-step-label);
+    font-weight: 400;
+  }
+
+  .lt-key-name {
+    max-width: 26rem;
+  }
+
+  /* The key's mark: a key on a pastel tile, dashed and colourless once revoked. */
+  .lt-key-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--lt-radius-sm);
+    background: linear-gradient(135deg, var(--lt-pastel-lavender), var(--lt-pastel-sky));
+    color: var(--lt-ink);
+  }
+
+  .lt-row-muted .lt-key-mark {
+    border: 1px dashed var(--lt-mark);
+    background: var(--lt-bg);
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-keys-screen .lt-settings-list .lt-row {
+    align-items: flex-start;
+  }
+
+  .lt-keys-screen .lt-settings-list .lt-row-actions {
+    align-self: center;
+  }
+
+  .lt-keys-screen .lt-row-main .lt-chips {
+    margin-top: var(--lt-space-2);
+  }
+
+  .lt-keys-screen .lt-chip.lt-mono {
+    border: 1px solid var(--lt-line);
+    background: var(--lt-surface);
+    color: var(--lt-ink-dim);
+    font-size: 0.75rem;
+  }
+
+  /* A second island after the keys, so it brings its own space above. */
+  .lt-connected-apps {
+    margin-top: var(--lt-space-8);
+  }
+
+  /* The scope picker. A fieldset because every one of these boxes is part of one question, and a
+     legend because that question needs a name a screen reader announces once. */
+  .lt-scopes {
+    margin: var(--lt-space-5) 0 0;
+    padding: var(--lt-space-5) 0 0;
+    border: 0;
+    border-top: 1px solid var(--lt-line);
+    min-inline-size: 0;
+  }
+
+  .lt-scopes legend {
+    float: left;
+    width: 100%;
+    margin-bottom: var(--lt-space-2);
+    padding: 0;
+    font-size: var(--lt-step-ui);
+    font-weight: 650;
+    color: var(--lt-ink);
+  }
+
+  .lt-scopes legend + * {
+    clear: both;
+  }
+
+  .lt-scopes-lede {
+    max-width: var(--lt-measure);
+    margin-bottom: var(--lt-space-3);
+  }
+
+  .lt-scopes-presets {
+    margin: var(--lt-space-4) 0;
+  }
+
+  /* Live and Test as two cards side by side; the chosen one takes an ink edge. */
+  .lt-key-env .lt-scope-group {
+    display: grid;
+    gap: var(--lt-space-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    max-width: 48rem;
+  }
+
+  .lt-key-env .lt-scope {
+    border: 1px solid var(--lt-line);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-xs);
+  }
+
+  .lt-key-env .lt-scope:has(input:checked) {
+    border-color: var(--lt-ink);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--lt-pastel-lavender-strong) 60%, transparent);
+  }
+
+  /* The scope groups: one small card per resource, in columns while there is room. */
+  .lt-scope-groups {
+    display: grid;
+    gap: var(--lt-space-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+    align-items: start;
+  }
+
+  .lt-scope-groups .lt-scope-group {
+    padding: var(--lt-space-2);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
+  }
+
+  /* The resource name over each group of scopes. `humanise()` returns "Posts", "Accounts":
+     prose, and a label over the checkboxes it groups. The scopes themselves are mono below it,
+     because `posts:write` is data. */
+  .lt-scope-resource {
+    margin: var(--lt-space-1) var(--lt-space-2) var(--lt-space-2);
+    font-size: var(--lt-step-label);
+    font-weight: 650;
+    color: var(--lt-ink);
+  }
+
+  /* Checkbox, then a label that is three things stacked: the scope, any warning it carries, and
+     the sentence saying what it grants. The whole label is the hit target. */
+  .lt-scope {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--lt-space-3);
+    align-items: start;
+    padding: var(--lt-space-2) var(--lt-space-3);
+    border-radius: var(--lt-radius-sm);
+    transition: background-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-scope-groups .lt-scope:hover {
+    background: var(--lt-bg);
+  }
+
+  /* A ticked scope sits on a lavender wash. Only ink and the dim ink are read on it. */
+  .lt-scope-groups .lt-scope:has(input:checked) {
+    background: color-mix(in oklab, var(--lt-pastel-lavender) 70%, var(--lt-bg));
+  }
+
+  .lt-scope input {
+    /* 1rem rather than the default 13px; the label beside it is also a target, so the real
+       area is much larger. */
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.15rem;
+    accent-color: var(--lt-ink);
+  }
+
+  .lt-scope label {
+    display: grid;
+    gap: var(--lt-space-1);
+    cursor: pointer;
+  }
+
+  .lt-scope-name {
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  .lt-scope-grants {
+    color: var(--lt-ink-dim);
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+    max-width: var(--lt-measure);
+  }
+
+  /* A badge inside a label sits on its own line rather than in the flow of the text, so the
+     warning is scannable down the column. */
+  .lt-scope label .lt-badge {
+    justify-self: start;
+  }
+
+  .lt-key-submit p {
+    margin: 0;
+  }
+</style>

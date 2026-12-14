@@ -1,0 +1,29 @@
+[package]
+name = "looptake-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "The Looptake server: the API, the worker and the migrations in one binary."
+
+[[bin]]
+name = "looptake-server"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+looptake-core = { workspace = true }
+looptake-db = { workspace = true }
+looptake-providers = { workspace = true }
+looptake-api = { path = "../api" }
+looptake-worker = { path = "../worker" }
+
+tokio = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+# `.env` for local development only; it never overrides an orchestrator's environment.
+dotenvy = { workspace = true }

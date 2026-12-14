@@ -1,0 +1,535 @@
+---
+source: crates/agent/src/brief.rs
+expression: "serde_json::to_string_pretty(&schemas).expect(\"json\")"
+---
+{
+  "tools": [
+    {
+      "name": "search_models",
+      "description": "Find catalog models by kind, tag or words in their name and strengths. Gives each model's lengths, aspect ratios, tiers, its draft tier, and the price of one job at the draft tier and at the default tier.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "video",
+              "image",
+              "music",
+              "speech",
+              "upscale",
+              "avatar"
+            ],
+            "description": "Default: video. Music and speech models serve a plan's music and voice-over steps."
+          },
+          "tag": {
+            "type": "string",
+            "description": "A catalog tag, such as realism, audio, text, portrait, lipsync or budget."
+          },
+          "text": {
+            "type": "string",
+            "description": "Words to match in the name, lab, tags and strengths."
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Clip length to price and to require."
+          },
+          "maxUsd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Leave out models whose draft job costs more."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "quote",
+      "description": "What one job on one model takes of the team's month (`usage`: its lane, its share of the budget and how many more fit), or its cost with billing off. A run holds 1.5 times it until the receipt.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "A catalog model id."
+          },
+          "tier": {
+            "type": "string",
+            "description": "A tier the model offers. Default: its default tier."
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120,
+            "description": "Clip length, for video."
+          },
+          "audio": {
+            "type": "boolean",
+            "description": "Sound on, for video models that price it."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Images, for image models."
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "advise",
+      "description": "Rank the models that can make one shot. Models that cannot meet the length, tier, reference count or sound are left out with the reason. Gives the cheapest model inside the budget too.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The shot, in plain words."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "video",
+              "image"
+            ],
+            "description": "Video or image. Default: video."
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "tier": {
+            "type": "string",
+            "description": "A resolution or quality the shot needs."
+          },
+          "references": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10,
+            "description": "How many reference images the shot attaches."
+          },
+          "audio": {
+            "type": "boolean",
+            "description": "True when the shot needs sound."
+          },
+          "budgetUsd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The most one job may cost."
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "compose",
+      "description": "Write one concept as Director fields and render them into the final prompt, with a Look, and score it on the Twist meter (0 Expected, 1 Out of place, 2 Out of place with attitude, 3 Out of place with feeling). Gives the prompt to put in a run card, the twist level and one way to raise it.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "idea": {
+            "type": "string",
+            "description": "The concept in one or two sentences, with the twist in it."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "video",
+              "image"
+            ],
+            "description": "Video or image. Default: video."
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Clip length, for video."
+          },
+          "look": {
+            "type": "string",
+            "description": "A look id from list_library: a built-in id, or saved:<id> for one of the team's looks."
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "description": "Ids of the team's character, set and prop references from list_library, in the order they are labelled A, B, C, D. The concept keeps them, and a card or step that names the concept attaches their pictures."
+          },
+          "moves": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "description": "Camera move ids from list_library, for video."
+          }
+        },
+        "required": [
+          "idea"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_recipes",
+      "description": "Proven formats the Lab can load: what each makes, its slots, its models, and the price to run it as a draft and at full quality.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "video",
+              "image",
+              "avatar"
+            ],
+            "description": "Only recipes of this kind."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_library",
+      "description": "The built-in Looks and camera moves, and the team's saved Looks and references (cast, sets, props and voices) in this workspace.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "usage",
+      "description": "How much of the team's month is used, when it resets, and which models its plan runs unlimited.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "recent_runs",
+      "description": "The workspace's latest Lab runs and their items: model, tier, status and item id. A finish card needs the id of a succeeded item.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Runs to read. Default: 5."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "trends",
+      "description": "What is working on TikTok, Instagram and YouTube now: sounds, formats, topics and hashtags, newest first, each with a source id to cite.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "tiktok",
+              "instagram",
+              "youtube"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sound",
+              "format",
+              "topic",
+              "hashtag"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Trends to read. Default: 8."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "top_posts",
+      "description": "The workspace's own posts with the most views in the last days: caption, the account's network, views, likes, comments, shares and saves, each with a source id to cite.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90,
+            "description": "How far back. Default: 30."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "tiktok",
+              "instagram",
+              "youtube",
+              "facebook",
+              "linkedin",
+              "pinterest",
+              "reddit",
+              "x",
+              "threads",
+              "bluesky",
+              "mastodon",
+              "discord"
+            ],
+            "description": "The account's network."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Posts to read. Default: 5."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "accounts",
+      "description": "The workspace's connected accounts a post step can publish to, the time now, the workspace's time zone, whether its posts wait for approval, and whether this key may post.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_plan",
+      "description": "Check and price a plan as Run would: each step's title and price and the total, or the first step that is wrong and why. Keeps a good plan, with what it cites, as p1, p2... for the plan card.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "maxItems": 8,
+            "description": "The steps in order: {\"tool\", \"from\": [step numbers], \"settings\": {…}}.",
+            "items": {
+              "type": "object"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "string"
+            },
+            "description": "What the plan builds on: source ids trends, top_posts and post_results gave."
+          }
+        },
+        "required": [
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "recent_plans",
+      "description": "The workspace's latest plans that ran: title, status, the failed step and why, each step's status, and the post id a post step made.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Plans to read. Default: 5."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "post_results",
+      "description": "One post's results: its status, when it went out, and per account the views, likes, comments, shares and saves, with the workspace's median views over 30 days to compare. Gives a source id to cite.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "postId": {
+            "type": "string",
+            "description": "The post's id, from recent_plans."
+          }
+        },
+        "required": [
+          "postId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "step": {
+    "type": "object",
+    "properties": {
+      "calls": {
+        "type": "array",
+        "maxItems": 6,
+        "description": "Tools to run before you answer. Leave it empty to answer now.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "enum": [
+                "search_models",
+                "quote",
+                "advise",
+                "compose",
+                "list_recipes",
+                "list_library",
+                "usage",
+                "recent_runs",
+                "trends",
+                "top_posts",
+                "accounts",
+                "check_plan",
+                "recent_plans",
+                "post_results"
+              ]
+            },
+            "arguments": {
+              "type": "string",
+              "description": "The tool's arguments as one JSON object, named as its parameters in TOOLS, such as {\"idea\": \"…\", \"seconds\": 8}. Fill every one the tool needs."
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ]
+        }
+      },
+      "reply": {
+        "type": "string",
+        "description": "What the customer reads, when calls is empty: a few short plain sentences."
+      },
+      "budgetUsd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The total budget the customer stated in this conversation, in USD, or null."
+      },
+      "actions": {
+        "type": "array",
+        "maxItems": 8,
+        "description": "The cards to propose, when calls is empty.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "run",
+                "recipe",
+                "finish",
+                "plan"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "description": "The concept in at most 8 words."
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "video",
+                "image"
+              ],
+              "description": "run: video or image."
+            },
+            "concept": {
+              "type": "string",
+              "description": "run: the concept id compose gave, such as c1. The Lab fills in its prompt."
+            },
+            "prompt": {
+              "type": "string",
+              "description": "run: the final prompt, only for a concept compose did not write."
+            },
+            "models": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 6,
+              "description": "run: catalog model ids, 1 to 3 is usual."
+            },
+            "draft": {
+              "type": "boolean",
+              "description": "run and recipe: true runs each model at its cheapest tier."
+            },
+            "seconds": {
+              "type": "integer",
+              "description": "run: clip length, for video."
+            },
+            "aspectRatio": {
+              "type": "string",
+              "description": "run: such as 9:16."
+            },
+            "audio": {
+              "type": "boolean",
+              "description": "run: sound on, for video."
+            },
+            "tier": {
+              "type": "string",
+              "description": "run: one tier for every model, when not a draft."
+            },
+            "twist": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3,
+              "description": "run: the concept's Twist level from compose."
+            },
+            "id": {
+              "type": "string",
+              "description": "recipe: the recipe id. plan: the plan id check_plan gave, such as p1."
+            },
+            "slots": {
+              "type": "object",
+              "description": "recipe: slot key to text."
+            },
+            "itemId": {
+              "type": "string",
+              "description": "finish: a succeeded item's id."
+            },
+            "upscale": {
+              "type": "boolean",
+              "description": "finish: send the clip to the upscale model instead."
+            }
+          },
+          "required": [
+            "type",
+            "title"
+          ]
+        }
+      }
+    },
+    "required": [
+      "calls",
+      "reply",
+      "budgetUsd",
+      "actions"
+    ]
+  }
+}

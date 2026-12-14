@@ -1,0 +1,180 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import LinkCard from '../../components/LinkCard.astro';
+import FaqList from '../../components/FaqList.astro';
+import Code from '../../components/Code.astro';
+import { DOCS, DOC_GROUPS, REFERENCE, docHref } from '../../data/docs';
+import { ENDPOINT_COUNT, RESOURCES, MCP_TOOL_COUNT } from '../../data/api-spec';
+import { FREE_ACTIONS } from '../../data/plans';
+import { API_BASE, API_KEY_PREFIX, CLI_PACKAGE, MCP_PACKAGE, MCP_URL } from '../../lib/site';
+import { webPageSchema, itemListSchema, faqSchema, type FaqEntry } from '../../lib/schema';
+
+const TITLE = 'Looptake API, CLI and MCP for AI video';
+const DESCRIPTION =
+  'Generate, schedule and auto-post viral short-form videos from code. Looptake REST API, the npx looptake CLI and a hosted or local MCP server, on every account.';
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Is the API on every account?',
+    a: 'Yes. The REST API, CLI and MCP server are on every account, with no extra fee.',
+  },
+  {
+    q: 'What uses the plan?',
+    a: `Model calls: AI media and the writing features. Free: ${FREE_ACTIONS.join(', ').toLowerCase()}. See [plans and limits](/developers/docs/plans-and-limits).`,
+  },
+  {
+    q: 'Hosted or local MCP?',
+    a: `Hosted needs no install: point the client at ${MCP_URL} with your key as a Bearer token. Local runs npx ${MCP_PACKAGE} so the key never leaves your machine.`,
+  },
+  {
+    q: 'Is there an OpenAPI document?',
+    a: 'Yes, at /openapi/v1.json. It, this documentation and /llms-full.txt are generated from one registry.',
+  },
+];
+
+const quickstart = `export LOOPTAKE_API_KEY="${API_KEY_PREFIX}…"
+
+# Video ideas with hooks, scripts and captions. Free.
+curl -X POST "${API_BASE}/generations" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"count": 3, "prompt": "Why most small shops run out of stock in September"}'
+
+# Or from a terminal
+npx ${CLI_PACKAGE} generate --count 3 --prompt "Why most small shops run out of stock in September"`;
+
+const SURFACES = [
+  {
+    title: 'REST API',
+    body: `${ENDPOINT_COUNT} endpoints under ${API_BASE}. Scoped keys, one envelope, idempotent writes.`,
+    href: '/developers/reference',
+    link: 'API reference',
+  },
+  {
+    title: 'CLI',
+    body: `npx ${CLI_PACKAGE}. One command per endpoint, with --json, --wait and stable exit codes.`,
+    href: '/developers/docs/cli',
+    link: 'CLI docs',
+  },
+  {
+    title: 'Hosted MCP',
+    body: `Streamable HTTP at ${MCP_URL}. Authorization: Bearer with your API key. ${MCP_TOOL_COUNT} tools.`,
+    href: '/developers/docs/mcp',
+    link: 'Connect a client',
+  },
+  {
+    title: 'Local MCP',
+    body: `npx ${MCP_PACKAGE} over stdio, key in LOOPTAKE_API_KEY. Same tools, key stays local.`,
+    href: '/developers/docs/mcp',
+    link: 'Local setup',
+  },
+];
+
+const docList = DOCS.map((d) => ({ name: d.title, href: docHref(d.slug), description: d.metaDescription }));
+---
+
+<Base
+  title={TITLE}
+  description={DESCRIPTION}
+  ogImage="/og/developers.png"
+  crumbs={[]}
+  schema={[
+    webPageSchema(TITLE, DESCRIPTION, '/developers'),
+    itemListSchema(docList, 'Looptake developer documentation'),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    title="Build viral videos from code"
+    lede="Everything in the app is in the API: generate, edit, schedule and auto-post short-form video to TikTok, Reels and Shorts. Use REST, the CLI or MCP."
+    cta={{ href: '/developers/docs/getting-started', label: 'Get started' }}
+    secondary={{ href: '/developers/reference', label: 'API reference' }}
+    mood="work"
+  />
+
+  <Section title="First request" id="first-request">
+    <div data-reveal>
+      <Code code={quickstart} lang="bash" title="Generate three video ideas" />
+    </div>
+  </Section>
+
+  <Section title="Four ways in" lede="Same API, same scopes, same errors." raised id="surfaces">
+    <div class="lt-grid lt-grid-2" data-stagger>
+      {
+        SURFACES.map((s) => (
+          <article class="lt-card lt-lift">
+            <h3 class="lt-card-title">{s.title}</h3>
+            <p class="lt-dim lt-mono lt-dev-surface">{s.body}</p>
+            <a class="lt-dev-link" href={s.href}>{s.link}</a>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section title="Documentation" id="docs">
+    {
+      DOC_GROUPS.map((group) => (
+        <div class="lt-dev-docgroup">
+          <h3 class="lt-column-label">{group.label}</h3>
+          <div class="lt-grid" data-stagger>
+            {DOCS.filter((d) => d.group === group.id).map((d) => (
+              <LinkCard href={docHref(d.slug)} title={d.title} blurb={d.lede} arrow={false} />
+            ))}
+          </div>
+        </div>
+      ))
+    }
+    <div class="lt-dev-docgroup">
+      <h3 class="lt-column-label">Reference</h3>
+      <div class="lt-grid" data-stagger>
+        <LinkCard
+          href={REFERENCE.href}
+          title={REFERENCE.label}
+          blurb={`All ${ENDPOINT_COUNT} endpoints in ${RESOURCES.length} groups, with scopes, costs, parameters and examples.`}
+          arrow={false}
+        />
+        <LinkCard
+          href="/agents"
+          title="For AI agents"
+          blurb="llms.txt, llms-full.txt, OpenAPI and MCP in one place."
+          arrow={false}
+        />
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Developer questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+</Base>
+
+<style>
+  .lt-dev-surface {
+    font-size: var(--lt-step-label);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .lt-dev-link {
+    display: inline-block;
+    margin-top: var(--lt-space-4);
+    font-size: var(--lt-step-label);
+    color: var(--lt-accent-text);
+    text-decoration: none;
+  }
+
+  .lt-dev-link:hover {
+    text-decoration: underline;
+  }
+
+  .lt-dev-docgroup {
+    margin-bottom: var(--lt-space-12);
+  }
+
+  .lt-dev-docgroup h3 {
+    margin-bottom: var(--lt-space-6);
+  }
+</style>

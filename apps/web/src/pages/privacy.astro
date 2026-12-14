@@ -1,0 +1,675 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Callout from '../components/Callout.astro';
+import LinkCard from '../components/LinkCard.astro';
+import {
+  SITE_NAME,
+  SITE_ORIGIN,
+  PLATFORMS,
+  PRIVACY_CONTACT_EMAIL,
+  SUPPORT_CONTACT_EMAIL,
+  SECURITY_CONTACT_EMAIL,
+  INVOICE_RETENTION_YEARS,
+  MEDIA_RETENTION,
+  LOG_RETENTION_DAYS,
+  DSR_ACK_DAYS,
+  DSR_RESPOND_DAYS,
+  DSR_GDPR_LIMIT,
+  DSR_CCPA_LIMIT_DAYS,
+  POLICY_LAST_UPDATED,
+  POLICY_LAST_UPDATED_LABEL,
+  POLICY_CHANGE_NOTICE_DAYS,
+} from '../lib/site';
+import { webPageSchema } from '../lib/schema';
+
+type Block = string | readonly string[];
+
+interface DataTable {
+  readonly label: string;
+  readonly head: readonly string[];
+  readonly rows: readonly (readonly string[])[];
+}
+
+interface Clause {
+  readonly id: string;
+  readonly title: string;
+  readonly body: readonly Block[];
+  readonly table?: DataTable;
+  /** Paragraphs that belong under the table rather than above it. */
+  readonly after?: readonly Block[];
+  readonly see?: readonly { readonly href: string; readonly label: string }[];
+}
+
+const PLATFORM_LIST = `${PLATFORMS[0]}, ${PLATFORMS[1]} and ${PLATFORMS[2]}`;
+
+const SUMMARY: readonly { readonly lead: string; readonly body: string }[] = [
+  {
+    lead: 'We process what the product needs.',
+    body: 'Your account and billing, your prompts and uploads, any website or video link you give us, your brand kits, the media generated for you, and the performance the platforms report back.',
+  },
+  {
+    lead: 'Publishing goes through ViceVox.',
+    body: 'Your team’s ViceVox connection, an OAuth token or an API key, is encrypted at rest. We use it for two things: publishing what you scheduled, and reading back how it did.',
+  },
+  {
+    lead: 'Nothing is sold or shared.',
+    body: 'No advertising, no data brokers, no third-party tracking script anywhere on this site or in the app. The content security policy blocks them outright.',
+  },
+  {
+    lead: 'No model is trained on your content.',
+    body: 'Not by us, and not by the language model or media providers we use, who are contracted not to.',
+  },
+  {
+    lead: 'Closing your account is a button. Exporting is a request.',
+    body: `Account settings closes your account and you do not have to ask us. That removes you and not the team, so removing what a team holds is a request. For that, or for a copy of it, write to ${PRIVACY_CONTACT_EMAIL} and a person does it. Invoices are the one thing an erasure request cannot remove, because tax law requires ${INVOICE_RETENTION_YEARS} years of them.`,
+  },
+  {
+    lead: 'Requests get answered quickly.',
+    body: `An acknowledgement within ${DSR_ACK_DAYS} days, an answer inside ${DSR_RESPOND_DAYS}, and never later than the statutory deadline that applies to you.`,
+  },
+];
+
+const CLAUSES: readonly Clause[] = [
+  {
+    id: 'scope',
+    title: 'Who this covers, and in what role',
+    body: [
+      `This notice covers ${SITE_ORIGIN}, the ${SITE_NAME} application for AI short-form video generation and auto-posting, client review pages and reports, the REST API, the command line tool (CLI) and the MCP server. It explains what personal data is processed, why, who else handles it, how long it is kept, and what you can ask us to do about it.`,
+      'For your account, your team and your billing we are the controller: we decide what is collected and for what purpose. For the content inside a workspace, including prompts, uploads, a crawl of your website, brand kits, client feedback and the media generated from them, we are the processor and you are the controller. An agency that runs workspaces for its clients is the controller toward those clients. If personal data about somebody else ends up in a workspace because you put it there, it stays yours and we act on your instructions with it.',
+      `If you need a data processing agreement, or a copy of ours, write to ${PRIVACY_CONTACT_EMAIL} and we will put one in place.`,
+    ],
+  },
+  {
+    id: 'what-we-process',
+    title: 'What we process, why, and how long we keep it',
+    body: [
+      'Each row is a category of data, the reason it exists, the lawful basis we rely on under the UK GDPR and the EU GDPR, and the point at which it is deleted. Where a basis is legitimate interests, the interest is named so you can weigh it and object.',
+    ],
+    table: {
+      label: 'Categories of personal data, purpose, lawful basis and retention',
+      head: ['Data', 'Why we have it', 'Lawful basis', 'Kept until'],
+      rows: [
+        [
+          'Account and team: name, email address, an Argon2id hash of your password, a two-factor secret if you enable it, session records, and your role in the team.',
+          'To give you an account, keep other people out of it, and tell you about things that affect the service.',
+          'Performance of the contract.',
+          'Closing the account, which rewrites the address to a tombstone and clears the password hash, the name, the avatar and the two-factor secret. Session records expire long before that. Entries already in the activity log keep the address they were written with: they are the team’s record of who did what, so nothing rewrites them after the fact.',
+        ],
+        [
+          'Billing: the plan, invoices, the tax details you enter, and a token from the payment processor that stands in for your card. We never receive your full card number.',
+          'To charge for a plan and to issue an invoice that is valid where you are.',
+          'Contract, and legal obligation for the invoices themselves.',
+          `${INVOICE_RETENTION_YEARS} years after the account closes for invoices, because tax law requires it. An erasure request cannot shorten this.`,
+        ],
+        [
+          `Connected accounts: your team’s ViceVox OAuth token or API key, and for each ViceVox account you choose, its ViceVox id, network, handle and display name. You connect ${PLATFORM_LIST} and other networks in ViceVox. The key is encrypted at rest and is never displayed back to anyone, including us.`,
+          'To publish the posts you schedule through ViceVox and to read the performance of posts we published.',
+          'Performance of the contract.',
+          'You disconnect the account here, or you ask us to remove the workspace.',
+        ],
+        [
+          'Your website: the public pages at the URL you nominate, when you start a video from a website, fetched by our crawler at the rate the site allows.',
+          'To derive a brand context: what you sell, who buys it, how you write, and which angles are worth making video about.',
+          'Performance of the contract.',
+          'The next refresh replaces it, or you ask us to remove the workspace.',
+        ],
+        [
+          'Brand kits and brand context: logo, colours, fonts, voice, caption style and outro, plus what you sell, who buys it and how you write, taken from your site or entered by you.',
+          'To write content that matches your brand instead of inventing one for you.',
+          'Performance of the contract.',
+          'You edit or refresh it, or you ask us to remove the workspace.',
+        ],
+        [
+          'Content you create: prompts, scripts, uploads, CSV files, links to public videos you remix or clip, generated images, video, AI avatars, voice-over, captions and hashtags.',
+          'To render and publish what you asked for, and to let you reuse it.',
+          'Performance of the contract.',
+          `Kept ${MEDIA_RETENTION}. Cancelling a post leaves its media alone: the piece stays in your library and another post can use the same render. Deleting a presenter deletes the videos rendered from it. Closing your own account does not remove any of it, because closing closes a person and the content belongs to the team. Nothing expires on a timer, so a video you published stays available until you say otherwise.`,
+        ],
+        [
+          'Performance data: views, likes, comments, shares and saves for posts we published, read back through ViceVox, plus clicks on the attribution link attached to a post.',
+          'To report how a post did, and to write the next batch knowing which angles worked.',
+          'Performance of the contract.',
+          'You ask us to remove the workspace.',
+        ],
+        [
+          'Client reviews: the name or email a reviewer gives, and the approvals and comments left on a client review link.',
+          'To let a client approve or comment on a video without an account, and to show the team who decided what.',
+          'Performance of the contract with the team that sent the link.',
+          'You delete the comment, or you ask us to remove the workspace.',
+        ],
+        [
+          'Support messages: what you write to us and what we write back, including anything you attach.',
+          'To answer you, and to see whether the same thing keeps breaking for everybody.',
+          'Legitimate interests in running a support desk that remembers the last conversation.',
+          'You ask us to delete it, or the account closes.',
+        ],
+        [
+          'Technical logs: IP address, user agent, request identifiers, the public identifier of the API key used, and the outcome of each request.',
+          'To keep the service up, enforce rate limits, and investigate abuse and security incidents.',
+          'Legitimate interests in keeping the service available and secure.',
+          `${LOG_RETENTION_DAYS} days, then deleted.`,
+        ],
+      ],
+    },
+    after: [
+      'Three rows above end at a workspace, so it is worth being exact about what happens to one. A workspace can be archived, which hides it and stops it being used, and archiving deletes nothing and can be undone. There is no workspace delete in the product, so removing what a workspace holds is a request under Your rights rather than a button, and it is one we act on.',
+      'We do not run advertising, we do not sell or share personal information, and there is no third-party analytics or advertising script anywhere on this site or in the application.',
+      'We do not use your content, your uploads or your brand context to train models, and our providers are contracted not to train on them either.',
+      'No decision producing a legal or similarly significant effect on a person is made about anyone by automated means. Generating a video is not such a decision; suspending an account is, and a person makes that one.',
+    ],
+    see: [{ href: '/terms', label: 'The agreement these obligations sit under' }],
+  },
+  {
+    id: 'connected-accounts',
+    title: 'Connected accounts and ViceVox',
+    body: [
+      'We do not connect to TikTok, Instagram, YouTube or any other network directly. You connect your accounts in ViceVox (vicevox.com), then approve Looptake in ViceVox or enter one ViceVox API key for your team here. We never see your network passwords. ViceVox handles your accounts under its own terms and privacy policy.',
+    ],
+    table: {
+      label: 'What we send to ViceVox and what we read back',
+      head: ['When', 'What we send or read', 'Why'],
+      rows: [
+        ['You connect ViceVox', 'Reads the list of accounts the connection can publish to: id, network, handle and display name.', 'So you can choose the accounts to use here.'],
+        ['A post is due', 'Sends the video, the caption, the hashtags, the title and the settings you chose for each account, such as visibility and declarations.', 'To publish the post you scheduled.'],
+        ['After a post is published', 'Reads the view, like, comment and share counts of that post.', 'To report how the post did.'],
+      ],
+    },
+    after: [
+      'We read no messages, comments or followers’ data, and no posts we did not publish. Looptake asks ViceVox only for the permissions to read accounts and post counts, upload media and post.',
+      'You can stop it at any time, by disconnecting ViceVox here or by revoking Looptake (or its API key) in ViceVox. Either stops future posts. Neither deletes posts already published, because those live on your account at the network and belong to you.',
+      'If ViceVox refuses a post, the post shows the account and the reason. We do not retry silently.',
+    ],
+    see: [
+      { href: '/auto-post-to-tiktok', label: 'How TikTok publishing works' },
+      { href: '/auto-post-to-instagram', label: 'How Instagram publishing works' },
+      { href: '/auto-post-to-youtube', label: 'How YouTube publishing works' },
+    ],
+  },
+  {
+    id: 'sub-processors',
+    title: 'Who else processes it',
+    body: [
+      'The architecture implies a small number of processors, listed here by the role they play. Each is under a written contract that limits it to our documented instructions, requires confidentiality and appropriate technical measures, and forbids training on customer content.',
+    ],
+    table: {
+      label: 'Sub-processors by role, what each does and what it sees',
+      head: ['Role', 'What it does', 'What it sees'],
+      rows: [
+        [
+          'Cloud hosting and object storage',
+          'Runs the API and the workers, and stores uploads and rendered media.',
+          'Everything held in a workspace, encrypted at rest and in transit.',
+        ],
+        [
+          'Language model provider',
+          'Writes hooks, scripts, captions and posting copy from your prompt and brand kit.',
+          'The prompt, the brand kit and brand context for a generation. No account, billing or platform credentials.',
+        ],
+        [
+          'Media generation provider',
+          'Generates images, video, avatars and voice-over.',
+          'The prompt, the script, and any reference image you supplied for that generation.',
+        ],
+        [
+          'Payment processor',
+          'Takes payment and holds the card on file.',
+          'Your name, email address, billing address and card details. We receive a token and the last four digits.',
+        ],
+        [
+          'Transactional email provider',
+          'Sends sign-in, publishing-failure, usage and billing email.',
+          'Your email address and the contents of that message.',
+        ],
+        [
+          'ViceVox (vicevox.com)',
+          'Publishes the post you scheduled to the accounts you connected there, and reports its performance back.',
+          'Your team’s ViceVox OAuth token or API key, and the video, caption, hashtags and settings of each post you scheduled.',
+        ],
+        [
+          'Social networks',
+          'Receive and host the post you scheduled, through ViceVox.',
+          'The video, caption and hashtags you approved. Once published they are independent controllers of what happens next, under their own privacy policies.',
+        ],
+      ],
+    },
+    after: [
+      `The current list, with each processor’s name and the country it operates from, is available from ${PRIVACY_CONTACT_EMAIL} on request. We announce a new processor that will handle customer content at least ${POLICY_CHANGE_NOTICE_DAYS} days before it starts, so there is time to object.`,
+      'We disclose personal data outside this list only where the law requires it, and where we are allowed to tell you that we have, we will.',
+    ],
+    see: [{ href: '/integrations', label: 'What Looptake connects to' }],
+  },
+  {
+    id: 'transfers',
+    title: 'Where the data goes',
+    body: [
+      'Some of these processors operate outside the country you are in, including in the United States.',
+      `Where personal data leaves the UK or the EEA, the transfer is covered by an adequacy decision where one applies, and otherwise by the European Commission’s standard contractual clauses together with the UK international data transfer addendum, plus whatever supplementary measures the transfer risk assessment calls for. A copy of the clauses we rely on is available from ${PRIVACY_CONTACT_EMAIL}.`,
+    ],
+  },
+  {
+    id: 'cookies',
+    title: 'Cookies and what the browser stores',
+    body: [
+      'One cookie does real work: the session cookie set when you sign in. It carries an opaque random token, it is HttpOnly, Secure and SameSite=Lax, and it exists so the application knows you are signed in. It is strictly necessary, which is why there is no consent banner: there is nothing here to consent to.',
+      'A theme preference may be stored in your browser. It never leaves it and it is not personal data to us.',
+      'There are no advertising cookies, no cross-site tracking, no tag manager and no third-party analytics. The site’s content security policy blocks third-party script outright, so this is enforced by the server rather than promised by a page.',
+    ],
+  },
+  {
+    id: 'security',
+    title: 'How it is protected',
+    body: [
+      'Security is a design decision here rather than a policy document, so this section names the mechanisms:',
+      [
+        'Passwords are hashed with Argon2id. Nobody at this company can read yours.',
+        'Sessions are opaque random tokens, stored hashed, in an HttpOnly, Secure, SameSite=Lax cookie.',
+        'Two-factor authentication is available on every account and uses time-based one-time codes.',
+        'API keys are shown once and stored as a SHA-256 hash, and each key carries scopes so it can only do the job it was made for.',
+        'Apps you connect through OAuth, such as an AI assistant that uses the MCP server, get tokens stored as a hash that expire after an hour and carry only the access you approved. Settings lists each connected app with its access and last use, and Revoke ends its access at once.',
+        'ViceVox tokens and API keys are encrypted at rest.',
+        'Every tenant table enforces row-level security keyed to your team. A query that arrives without a team scope fails rather than returning somebody else’s rows.',
+        'Traffic is TLS only, and the site sends HTTP Strict Transport Security.',
+      ],
+      `If you find a vulnerability, report it to ${SECURITY_CONTACT_EMAIL}. The disclosure policy and contact are also published at /.well-known/security.txt.`,
+      'If a breach affects personal data we hold, we notify the supervisory authority within 72 hours where the law requires it, and we tell affected people without undue delay where the risk to them is high. If you are the controller and it happened in your workspace, we tell you first so you can meet your own deadline.',
+    ],
+    see: [{ href: '/developers/docs/authentication', label: 'How keys and scopes work' }],
+  },
+  {
+    id: 'rights',
+    title: 'Your rights, and how to use them',
+    body: [
+      'Depending on where you live, you have some or all of these rights: to get a copy of your data, to have it corrected, to have it deleted, to restrict or object to processing, to receive it in a portable format, and to withdraw consent where consent is what we relied on.',
+      `One of them is a button rather than a request: account settings closes your account, and you do not need our permission for it. What it removes is you, in the terms the first row of the table above sets out, and not the team or what the team holds. The billing screen shows your plan, the month's usage and your invoices. There is no workspace export either. The one file this product hands over by itself is a CSV of how your posts performed, which the analytics screen, the API and the command line tool all serve, and the rest of a workspace is readable through the API a resource at a time. For a copy of anything else, including your brand context, your decks and your generated media, write to ${PRIVACY_CONTACT_EMAIL} and a person assembles it inside the deadlines below.`,
+      `For anything else, write to ${PRIVACY_CONTACT_EMAIL} from the address on the account. We acknowledge a request within ${DSR_ACK_DAYS} days and aim to complete it within ${DSR_RESPOND_DAYS} days. Those are our targets, and they sit inside the statutory limits: ${DSR_GDPR_LIMIT} where the GDPR applies, and ${DSR_CCPA_LIMIT_DAYS} days where the CCPA applies. Where a request is complex enough to need an extension the law allows, we tell you before the deadline rather than after it.`,
+      'We may ask you to confirm who you are before we act, because handing an export to the wrong person is the exact failure this process exists to prevent. We do not charge for a request unless it is manifestly unfounded or excessive, and we would tell you that before doing anything.',
+      'Where we are the processor rather than the controller, for example when the request is about a person whose data sits in your workspace because you put it there, we pass it to you and help you answer it.',
+      'If you are in California: we do not sell or share personal information, and we have not done so in the preceding twelve months. You have the right to know, to delete, to correct, to limit the use of sensitive information, and not to be treated differently for exercising any of them.',
+      'You can complain to a supervisory authority at any time. In the UK that is the Information Commissioner’s Office; in the EEA it is the authority where you live or work. We would rather you told us first, and we will still tell you where to go if we cannot resolve it.',
+    ],
+  },
+  {
+    id: 'children',
+    title: 'Children',
+    body: [
+      'This is a business tool. It is not directed at children, we do not knowingly collect data from anyone below the minimum age set out in the Terms, and we do not build profiles of anyone under that age.',
+      `If you believe a child has an account here, write to ${PRIVACY_CONTACT_EMAIL} and we will close it and delete the data.`,
+    ],
+    see: [{ href: '/terms', label: 'Eligibility and minimum age' }],
+  },
+  {
+    id: 'changes',
+    title: 'Changes to this notice',
+    body: [
+      'This page is the current notice. The date at the top is the date it last changed, and there is no other version in force.',
+      `A material change, meaning one that changes what we process, why, who else handles it or how long it is kept, is announced at least ${POLICY_CHANGE_NOTICE_DAYS} days before it takes effect, by email to the team owner and on this page. A clarification or a corrected address takes effect when it is published.`,
+      'Where a change requires your consent, we ask for it rather than assuming it from continued use.',
+    ],
+  },
+  {
+    id: 'contact',
+    title: 'Contact',
+    body: [
+      `Privacy requests, data processing agreements, sub-processor lists and transfer documentation: ${PRIVACY_CONTACT_EMAIL}.`,
+      `Everything else, including billing and account questions: ${SUPPORT_CONTACT_EMAIL}.`,
+      `Vulnerability reports: ${SECURITY_CONTACT_EMAIL}, with the policy published at /.well-known/security.txt.`,
+      'A postal address for formal correspondence is provided on request, and appears on every invoice.',
+    ],
+  },
+];
+
+const description =
+  'What Looptake does with your data: account details, your ViceVox connection, the crawl of your site, generated media and analytics, plus retention and rights.';
+---
+
+<Base
+  title="Looptake privacy notice: what we process and why"
+  description={description}
+  crumbs={[]}
+  schema={[webPageSchema('Looptake privacy notice', description, '/privacy')]}
+>
+  <PageHero
+    title="Privacy notice"
+    lede="What Looptake collects, why, who else handles it, how long it is kept, and how to get a copy or have it deleted."
+  >
+    <p class="lt-legal-meta">
+      <span class="lt-pill lt-num">
+        Last updated <time datetime={POLICY_LAST_UPDATED}>{POLICY_LAST_UPDATED_LABEL}</time>
+      </span>
+      <span class="lt-label lt-faint">
+        Applies to {SITE_ORIGIN}, the {SITE_NAME} app, the REST API, the CLI and the MCP server.
+      </span>
+    </p>
+  </PageHero>
+
+  <Section
+    title="The short version"
+    lede="Six things to know. The clauses below are what applies."
+    tight
+    id="summary"
+  >
+    <div class="lt-tldr">
+      <ul class="lt-tldr-list">
+        {
+          SUMMARY.map((item) => (
+            <li>
+              <strong>{item.lead}</strong> <span class="lt-dim">{item.body}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <Callout tone="note" label="Reading order">
+      <p>
+        Where the summary and the numbered sections read differently, the numbered sections are
+        the notice. The retention table in section 2 is the part most people are actually
+        looking for.
+      </p>
+    </Callout>
+  </Section>
+
+  <Section id="document" wide>
+    <div class="lt-legal">
+      <nav class="lt-legal-toc" aria-label="Sections of this notice">
+        <ol>
+          {
+            CLAUSES.map((clause, i) => (
+              <li>
+                <a href={`#${clause.id}`}>
+                  <span class="lt-num lt-faint">{i + 1}</span>
+                  {clause.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="lt-legal-body">
+        {
+          CLAUSES.map((clause, i) => (
+            <section class="lt-clause" id={clause.id}>
+              <h2>
+                <span class="lt-clause-n lt-num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                {clause.title}
+              </h2>
+              <div class="lt-prose lt-clause-body">
+                {clause.body.map((block) =>
+                  typeof block === 'string' ? (
+                    <p>{block}</p>
+                  ) : (
+                    <ul>
+                      {block.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  ),
+                )}
+              </div>
+
+              {clause.table && (
+                <div class="lt-clause-table">
+                  <div class="lt-table-wrap" tabindex="0" role="region" aria-label={clause.table.label}>
+                    <table class="lt-table">
+                      <thead>
+                        <tr>
+                          {clause.table.head.map((cell) => (
+                            <th scope="col">{cell}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {clause.table.rows.map((row) => (
+                          <tr>
+                            {row.map((cell, c) =>
+                              c === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {(clause.after || clause.see) && (
+                <div class="lt-prose lt-clause-body">
+                  {(clause.after ?? []).map((block) =>
+                    typeof block === 'string' ? (
+                      <p>{block}</p>
+                    ) : (
+                      <ul>
+                        {block.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    ),
+                  )}
+                  {clause.see && (
+                    <p class="lt-clause-see lt-label">
+                      See:{' '}
+                      {clause.see.map((ref, j) => (
+                        <>
+                          {j > 0 && <span aria-hidden="true"> · </span>}
+                          <a href={ref.href}>{ref.label}</a>
+                        </>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              )}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </Section>
+
+  <Section
+    title="The documents that go with this one"
+    lede="The Terms are the agreement this notice sits under. The pricing page explains the billing data described in section 2."
+    tight
+  >
+    <div class="lt-grid">
+      <LinkCard
+        href="/terms"
+        title="Terms of service"
+        blurb="Ownership of the output, acceptable use, plans, cancellation, suspension and liability."
+        meta="Legal"
+      />
+      <LinkCard
+        href="/pricing"
+        title="Plans"
+        blurb="What each plan includes, what each model costs, and which actions use nothing at all."
+        meta="Pricing"
+      />
+      <LinkCard
+        href="/developers/docs/authentication"
+        title="Keys and scopes"
+        blurb="How API keys are issued, hashed and scoped, and what each scope permits."
+        meta="Developers"
+      />
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-legal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-3);
+    margin: 0;
+  }
+
+  .lt-legal-meta .lt-label {
+    max-width: 32rem;
+  }
+
+  .lt-tldr {
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-surface);
+    padding: var(--lt-space-8);
+    margin-bottom: var(--lt-space-6);
+  }
+
+  .lt-tldr-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  }
+
+  .lt-tldr-list li {
+    padding-left: var(--lt-space-6);
+    position: relative;
+    line-height: var(--lt-leading-body);
+  }
+
+  .lt-tldr-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: var(--lt-space-3);
+    height: 1px;
+    background: var(--lt-accent);
+  }
+
+  /* ── the document ─────────────────────────────────────────────────── */
+
+  .lt-legal {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: var(--lt-space-12);
+    align-items: start;
+  }
+
+  .lt-legal-toc {
+    position: sticky;
+    top: var(--lt-space-24);
+    max-height: calc(100svh - var(--lt-space-32));
+    overflow-y: auto;
+  }
+
+  .lt-legal-toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-legal-toc a {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: var(--lt-space-2);
+    padding: var(--lt-space-1) 0;
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-label);
+    color: var(--lt-ink-faint);
+    text-decoration: none;
+  }
+
+  .lt-legal-toc a:hover {
+    color: var(--lt-ink);
+  }
+
+  .lt-clause {
+    scroll-margin-top: var(--lt-space-24);
+  }
+
+  .lt-clause + .lt-clause {
+    margin-top: var(--lt-space-16);
+    padding-top: var(--lt-space-16);
+    border-top: 1px solid var(--lt-line);
+  }
+
+  .lt-clause h2 {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: baseline;
+    font-size: var(--lt-step-title);
+    margin-bottom: var(--lt-space-6);
+  }
+
+  .lt-clause-n {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    font-weight: 500;
+    color: var(--lt-accent-text);
+  }
+
+  .lt-clause-body {
+    padding-left: 2.5rem;
+  }
+
+  .lt-clause-body :global(p),
+  .lt-clause-body :global(li) {
+    font-size: var(--lt-step-body);
+  }
+
+  .lt-clause-table {
+    padding-left: 2.5rem;
+    margin-top: var(--lt-space-6);
+  }
+
+  .lt-clause-table :global(.lt-table th),
+  .lt-clause-table :global(.lt-table td) {
+    font-size: var(--lt-step-label);
+    line-height: 1.55;
+  }
+
+  .lt-clause-table :global(.lt-table tbody th) {
+    font-weight: 500;
+    color: var(--lt-ink);
+    min-width: 16rem;
+  }
+
+  .lt-clause-table :global(.lt-table td) {
+    color: var(--lt-ink-dim);
+    min-width: 12rem;
+  }
+
+  .lt-clause-see {
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-clause-see :global(a) {
+    color: var(--lt-accent-text);
+  }
+
+  @media (max-width: 60rem) {
+    .lt-legal {
+      grid-template-columns: 1fr;
+      gap: var(--lt-space-8);
+    }
+
+    .lt-legal-toc {
+      position: static;
+      max-height: none;
+      padding-bottom: var(--lt-space-6);
+      border-bottom: 1px solid var(--lt-line);
+    }
+
+    .lt-legal-toc ol {
+      grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    }
+
+    .lt-clause h2 {
+      grid-template-columns: 1.75rem 1fr;
+    }
+
+    .lt-clause-body,
+    .lt-clause-table {
+      padding-left: 0;
+    }
+  }
+</style>

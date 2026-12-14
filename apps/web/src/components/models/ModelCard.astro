@@ -1,0 +1,300 @@
+---
+/**
+ * One model in the /models browser: media made with it (or its kind's art), name, price per tier,
+ * best use and capabilities. The card wears its kind's pastel tone.
+ */
+import type { CatalogModel } from '../../lib/catalog';
+import { formatUsd } from '../../lib/catalog';
+import { durationRange, jobUsd, labHref, maxResolution, modelPath, runsInLab, tierRates, typicalInput } from '../../lib/spend';
+import { fromUsd } from '../../lib/catalog';
+import { clipFor, imageFor, toneOf } from './media';
+import KindArt from './KindArt.astro';
+import { t, fmt, type Locale } from '../../i18n';
+
+interface Props {
+  model: CatalogModel;
+  lang?: Locale;
+  /** Position in the list, for the entrance stagger. */
+  index?: number;
+}
+
+const { model, lang = 'en', index = 0 } = Astro.props;
+const dict = t(lang);
+const k = dict.models;
+const tiers = tierRates(model);
+const typical = typicalInput(model);
+// Speech, transcription and music are priced at one rate per unit, which the "from" price says.
+const sound = model.kind === 'speech' || model.kind === 'transcription' || model.kind === 'music';
+const oneRate = sound && tiers.length === 1;
+const job = model.price.unit === 'image' ? k.oneImage : fmt(dict.common.seconds, { n: typical.seconds ?? 0 });
+const best = dict.bestFor[model.id] ?? model.bestFor;
+const stop = { ja: '。', 'zh-cn': '。', 'zh-tw': '。' }[lang as string] ?? '.';
+const bestLine = best && (/[.。!?]$/.test(best) ? best : `${best}${stop}`);
+const search = [model.name, model.lab, model.id, model.bestFor ?? '', best ?? '', ...model.tags].join(' ').toLowerCase();
+const clip = clipFor(model.id);
+const image = clip ? undefined : imageFor(model.id);
+
+/** The capability labels of `lib/spend.ts`, in the reader's language. */
+const caps: string[] = [];
+const size = maxResolution(model);
+if (size) caps.push(fmt(dict.caps.upTo, { size }));
+if (durationRange(model)) {
+  const lo = Math.min(...model.durations);
+  const hi = Math.max(...model.durations);
+  caps.push(lo === hi ? fmt(dict.common.seconds, { n: lo }) : fmt(dict.common.secondsRange, { lo, hi }));
+}
+if (model.audio) caps.push(dict.caps.sound);
+const voices = model.voices?.length ?? 0;
+if (voices > 0) caps.push(fmt(voices === 1 ? dict.caps.voiceOne : dict.caps.voiceMany, { n: voices }));
+if (model.voiceCloning) caps.push(dict.caps.cloning);
+if (model.multiSpeaker) caps.push(dict.caps.multiSpeaker);
+if (sound && model.params.includes('instructions')) caps.push(dict.caps.instructions);
+if (model.params.includes('timestamp_granularities')) caps.push(dict.caps.timestamps);
+if (model.tags.includes('diarization')) caps.push(dict.caps.diarization);
+if (sound && model.tags.includes('multilingual')) caps.push(dict.caps.multilingual);
+if (model.inputs.includes('first_frame')) caps.push(dict.caps.firstFrame);
+if (model.inputs.includes('last_frame')) caps.push(dict.caps.lastFrame);
+if (model.maxReferences > 0) {
+  caps.push(fmt(model.maxReferences === 1 ? dict.caps.referenceOne : dict.caps.referenceMany, { n: model.maxReferences }));
+}
+if (model.price.estimate) caps.push(sound ? dict.caps.estimated : dict.caps.byToken);
+---
+
+<li
+  class="lt-mc lt-lift"
+  data-model
+  data-tone={toneOf(model.kind)}
+  data-kind={model.kind}
+  data-tags={model.tags.join(' ')}
+  data-search={search}
+  data-price={fromUsd(model)}
+  data-name={model.name.toLowerCase()}
+  data-featured={model.featured ? '1' : '0'}
+  data-reveal
+  style={`--lt-stagger:${(index % 4) * 50}ms`}
+>
+  <div class="lt-mc-media" aria-hidden="true">
+    {
+      clip ? (
+        <video
+          class="lt-mc-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster={clip.thumb}
+          data-src={clip.preview}
+          data-hover-video
+          tabindex="-1"
+        />
+      ) : image ? (
+        <img src={image.thumb} alt="" width="512" height="682" loading="lazy" decoding="async" />
+      ) : (
+        <KindArt kind={model.kind} seed={model.id} />
+      )
+    }
+    <span class="lt-chip-light lt-mc-kind">
+      <span class="lt-tone-dot"></span>
+      {dict.kinds[model.kind] ?? model.kind}
+    </span>
+  </div>
+  <div class="lt-mc-body">
+    <header class="lt-mc-head">
+      <h3><a href={modelPath(model)}>{model.name}</a></h3>
+      <p class="lt-faint">{model.lab}</p>
+    </header>
+    <p class="lt-mc-from">
+      <span class="lt-faint">{k.from}</span>
+      <strong class="lt-num">{formatUsd(fromUsd(model))}</strong>
+      <span class="lt-faint">{dict.units[model.price.unit]}</span>
+    </p>
+    {bestLine && <p class="lt-mc-best">{bestLine}</p>}
+    {
+      !oneRate && (
+        <ul class="lt-mc-tiers" role="list" aria-label={k.tiers}>
+          {tiers.map((tier) => (
+            <li>
+              <span>{tier.tier === '*' ? dict.common.anySize : tier.tier}</span>
+              <span class="lt-num">{formatUsd(tier.usd)}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <ul class="lt-mc-caps" role="list" aria-label={k.capabilities}>
+      {caps.map((c) => <li>{c}</li>)}
+    </ul>
+    <footer class="lt-mc-foot">
+      {oneRate ? <span /> : <span class="lt-faint lt-num">{fmt(k.job, { job, price: formatUsd(jobUsd(model, tiers[0]?.tier)) })}</span>}
+      {
+        runsInLab(model) ? (
+          <a href={labHref(model)} class="lt-mc-lab" aria-label={fmt(k.runLabel, { model: model.name })}>
+            {k.run} <span class="lt-mc-arrow" aria-hidden="true">→</span>
+          </a>
+        ) : (
+          <a href={modelPath(model)} class="lt-mc-lab" aria-label={fmt(k.detailsLabel, { model: model.name })}>
+            {k.details} <span class="lt-mc-arrow" aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </footer>
+  </div>
+</li>
+
+<style>
+  .lt-mc {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: 5px;
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    border: 1px solid var(--lt-line);
+    box-shadow: var(--lt-shadow-xs);
+  }
+  .lt-mc[hidden] {
+    display: none;
+  }
+
+  /* The media strip: a 2:1 crop of the clip or image, or the kind's art. */
+  .lt-mc-media {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    border-radius: calc(var(--lt-radius) - 4px);
+    background: var(--tone, var(--lt-muted));
+  }
+  .lt-mc-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(9 9 11 / 0.06);
+    pointer-events: none;
+  }
+  .lt-mc-media video,
+  .lt-mc-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 38%;
+    transition: transform var(--lt-dur-slow) var(--lt-ease-enter);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lt-mc:hover .lt-mc-media video,
+    .lt-mc:hover .lt-mc-media img {
+      transform: scale(1.04);
+    }
+  }
+  .lt-mc-kind {
+    position: absolute;
+    left: var(--lt-space-2);
+    top: var(--lt-space-2);
+  }
+
+  .lt-mc-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lt-space-3);
+    padding: var(--lt-space-3) var(--lt-space-3) var(--lt-space-2);
+  }
+  .lt-mc-head {
+    display: grid;
+    gap: 1px;
+  }
+  .lt-mc h3 {
+    margin: 0;
+    font-size: var(--lt-step-body);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .lt-mc h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .lt-mc h3 a:hover {
+    text-decoration: underline;
+  }
+  .lt-mc-head p,
+  .lt-mc-from,
+  .lt-mc-best {
+    margin: 0;
+    font-size: var(--lt-step-label);
+  }
+  .lt-mc-from {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.3rem;
+  }
+  .lt-mc-from strong {
+    font-family: var(--lt-font-display);
+    font-size: var(--lt-step-title);
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    color: var(--lt-ink);
+  }
+  .lt-mc-best {
+    color: var(--lt-ink-dim);
+    line-height: 1.5;
+  }
+  .lt-mc-tiers,
+  .lt-mc-caps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-1);
+  }
+  .lt-mc-tiers li {
+    display: inline-flex;
+    gap: var(--lt-space-2);
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--lt-radius-xs);
+    background: var(--lt-surface);
+    border: 1px solid var(--lt-line-soft);
+    font-size: 0.75rem;
+    color: var(--lt-ink-dim);
+  }
+  .lt-mc-tiers li > :last-child {
+    color: var(--lt-ink);
+    font-weight: 550;
+  }
+  .lt-mc-caps li {
+    padding: 0.0625rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--tone, var(--lt-muted)) 60%, var(--lt-bg));
+    font-size: 0.6875rem;
+    color: var(--lt-ink-dim);
+  }
+  .lt-mc-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--lt-space-2);
+    margin-top: auto;
+    padding-top: var(--lt-space-3);
+    border-top: 1px solid var(--lt-line-soft);
+    font-size: 0.75rem;
+  }
+  .lt-mc-lab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+    color: var(--lt-ink);
+    text-decoration: none;
+  }
+  .lt-mc-arrow {
+    display: inline-block;
+    transition: transform var(--lt-dur-ui) var(--lt-ease-enter);
+  }
+  @media (hover: hover) {
+    .lt-mc-lab:hover .lt-mc-arrow {
+      transform: translateX(3px);
+    }
+  }
+</style>

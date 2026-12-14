@@ -1,0 +1,17 @@
+---
+/** One preset page, through the shared family template. */
+import FamilyPage from '../../components/site/FamilyPage.astro';
+import { EFFECT_PAGES, type PresetPage } from '../../data/presetPages';
+
+export function getStaticPaths() {
+  return EFFECT_PAGES.map((preset) => ({ params: { slug: preset.page.slug }, props: { preset } }));
+}
+
+interface Props {
+  readonly preset: PresetPage;
+}
+
+const { preset } = Astro.props;
+---
+
+<FamilyPage page={preset.page} path={preset.href} crumbs={[{ name: 'Effects', href: '/effects' }]} />

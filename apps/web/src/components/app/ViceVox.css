@@ -1,0 +1,167 @@
+/*
+  The ViceVox prompt (`ViceVoxPrompt.tsx`) and connection card (`ViceVoxConnection.tsx`).
+  Imported by both components, so any page that renders one gets these rules.
+*/
+
+/* The prompt and the note above it. */
+.lt-vv {
+  display: grid;
+  gap: var(--lt-space-3);
+}
+
+/* The prompt: one lavender fill, no border. */
+.lt-vv-prompt {
+  display: grid;
+  gap: var(--lt-space-3);
+  justify-items: start;
+  padding: var(--lt-space-4) var(--lt-space-5);
+  border-radius: var(--lt-radius);
+  background: color-mix(in oklab, var(--lt-pastel-lavender) 70%, var(--lt-bg));
+}
+
+.lt-vv-pitch {
+  display: grid;
+  gap: var(--lt-space-1);
+}
+
+.lt-vv-pitch p {
+  margin: 0;
+}
+
+.lt-vv-line {
+  font-size: var(--lt-step-body);
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--lt-ink);
+}
+
+.lt-vv-sub {
+  font-size: var(--lt-step-label);
+  line-height: 1.5;
+  color: var(--lt-ink-dim);
+}
+
+.lt-vv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lt-space-2) var(--lt-space-4);
+  align-items: center;
+}
+
+.lt-vv-get {
+  font-size: var(--lt-step-ui);
+  font-weight: 560;
+  color: var(--lt-ink);
+}
+
+/* The connection card on the Accounts screen. */
+.lt-vv-card {
+  display: grid;
+  gap: var(--lt-space-4);
+  justify-items: start;
+  max-width: var(--lt-measure);
+}
+
+.lt-vv-card > * {
+  margin: 0;
+}
+
+.lt-vv-card h3 {
+  font-size: var(--lt-step-body);
+}
+
+.lt-vv-card .lt-dim {
+  font-size: var(--lt-step-label);
+  line-height: 1.55;
+}
+
+.lt-vv-card .lt-alert,
+.lt-vv-card .lt-note,
+.lt-vv-card form,
+.lt-vv-card .lt-vv-prompt {
+  justify-self: stretch;
+}
+
+.lt-vv-form {
+  display: grid;
+  gap: var(--lt-space-3);
+  justify-items: start;
+}
+
+.lt-vv-form > * {
+  margin: 0;
+}
+
+.lt-vv-form .lt-field {
+  justify-self: stretch;
+  max-width: 28rem;
+}
+
+.lt-vv-form ul {
+  margin: 0;
+  padding-left: var(--lt-space-5);
+  font-size: var(--lt-step-label);
+  line-height: 1.6;
+}
+
+/* A plain-text button: the quiet path. */
+.lt-vv-textbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--lt-step-ui);
+  color: var(--lt-ink-dim);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.lt-vv-textbtn:hover {
+  color: var(--lt-ink);
+}
+
+/* The ViceVox accounts, one checkbox each. */
+.lt-vv-accounts {
+  display: grid;
+  gap: var(--lt-space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lt-vv-accounts legend {
+  padding: 0;
+  margin-bottom: var(--lt-space-2);
+  font-size: var(--lt-step-label);
+  font-weight: 600;
+}
+
+.lt-vv-account {
+  display: flex;
+  gap: var(--lt-space-3);
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.lt-vv-account input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--lt-accent);
+  flex: none;
+}
+
+.lt-vv-account span {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.lt-vv-account small {
+  font-size: var(--lt-step-label);
+  color: var(--lt-ink-dim);
+}
+
+.lt-vv-account:has(input:disabled) {
+  cursor: default;
+}

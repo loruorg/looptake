@@ -1,0 +1,105 @@
+# Looptake, self-hosted: `docker compose up -d`, then open http://localhost:8080.
+# Settings go in a `.env` file next to this one: https://looptake.com/developers/docs/self-host
+name: looptake
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: looptake
+      # Read on the first start only. Use letters and digits: it goes into URLs below.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-looptake}
+      POSTGRES_DB: looptake
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U looptake -d looptake"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # S3-compatible storage for media. Browsers upload to it and fetch from it at
+  # minio.localhost:9000, which reaches this container from the browser on this machine and from
+  # Looptake on the compose network. Cloud models cannot reach it: for them, use a bucket the
+  # internet can reach (see the docs) and set LOOPTAKE_S3_* in .env.
+  # The MinIO community images are archived; pgsty/minio is a maintained build, pinned by digest.
+  minio:
+    image: docker.io/pgsty/minio@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
+    restart: unless-stopped
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: looptake
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-looptake-minio}
+      MINIO_BROWSER: "off"
+      MINIO_CALLHOME_ENABLE: "off"
+      MINIO_UPDATE: "off"
+    ports:
+      - "127.0.0.1:9000:9000"
+    networks:
+      default:
+        aliases: [minio.localhost]
+    volumes:
+      - minio:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Makes the bucket once, with public reads on media/ only, then stops.
+  minio-init:
+    image: docker.io/pgsty/minio@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-looptake-minio}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - >-
+        mc alias set local http://minio:9000 looptake "$$MINIO_ROOT_PASSWORD" &&
+        mc mb --ignore-existing local/looptake &&
+        mc anonymous set download local/looptake/media
+    restart: "no"
+
+  looptake:
+    image: loruorg/looptake:${LOOPTAKE_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # The schema owner runs the migrations and makes the app's login role, which has no DDL.
+      LOOPTAKE_MIGRATE_DATABASE_URL: ${LOOPTAKE_MIGRATE_DATABASE_URL:-postgres://looptake:${POSTGRES_PASSWORD:-looptake}@db:5432/looptake}
+      DATABASE_URL: ${DATABASE_URL:-postgres://looptake_server:${POSTGRES_PASSWORD:-looptake}@db:5432/looptake}
+      LOOPTAKE_PUBLIC_URL: ${LOOPTAKE_PUBLIC_URL:-http://localhost:8080}
+      # The bundled MinIO. Set your own bucket's values in .env to replace it.
+      LOOPTAKE_S3_ENDPOINT: ${LOOPTAKE_S3_ENDPOINT:-http://minio.localhost:9000}
+      LOOPTAKE_S3_REGION: ${LOOPTAKE_S3_REGION:-us-east-1}
+      LOOPTAKE_S3_BUCKET: ${LOOPTAKE_S3_BUCKET:-looptake}
+      LOOPTAKE_S3_KEY_ID: ${LOOPTAKE_S3_KEY_ID:-looptake}
+      LOOPTAKE_S3_SECRET: ${LOOPTAKE_S3_SECRET:-${MINIO_ROOT_PASSWORD:-looptake-minio}}
+      LOOPTAKE_S3_PATH_STYLE: ${LOOPTAKE_S3_PATH_STYLE:-1}
+    volumes:
+      # The application key.
+      - data:/var/lib/looptake
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ok <&3"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  db:
+  minio:
+  data:

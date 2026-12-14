@@ -1,0 +1,106 @@
+---
+/** Self-host: the whole studio on your server, free, with your keys. */
+import FamilyPage from '../components/site/FamilyPage.astro';
+import Band from '../components/site/Band.astro';
+import { clipsOf } from '../data/showcase';
+import { examplesOf, type FamilyPage as Page } from '../data/family';
+import { GITHUB_URL } from '../data/nav';
+import { GUIDE_HREF, IMAGE, LICENSE, QUICK_START } from '../data/openSource';
+import { softwareApplicationSchema } from '../lib/schema';
+
+const page: Page = {
+  slug: 'open-source',
+  title: 'Self-host the whole studio.',
+  metaTitle: 'Self-Hosted Open-Source AI Video Studio | Looptake',
+  metaDescription:
+    'Self-host Looptake, the open-source AI video studio: one Docker image, your own provider keys, every feature, no limits and no billing. AGPL-3.0 on GitHub.',
+  lede: `Looptake is open source under ${LICENSE}. Run it on your server with your own provider keys: every feature, no limits, no billing and unlimited seats.`,
+  hero: clipsOf(['rooftop-cutscene', 'dragon-night-market', 'kaiju-cat']),
+  note: 'The same app as Looptake Cloud. Every clip here is AI-made.',
+  cta: { href: GUIDE_HREF, label: 'Self-host guide' },
+  secondary: { href: GITHUB_URL, label: 'Code on GitHub' },
+  sections: [
+    {
+      title: 'Everything, on your server.',
+      body: ['The self-hosted app is the Cloud app with billing off. Nothing is held back for a paid tier.'],
+      points: [
+        { title: 'Every feature', body: 'Productions, Elements, camera presets, the Edit Room, the API, MCP and the CLI.' },
+        { title: 'Any provider', body: 'OpenRouter, fal, Replicate, direct model APIs, a local ComfyUI or GPU, any OpenAI-compatible LLM.' },
+        { title: 'No limits', body: 'No plan, no usage bar, no billing. You pay your providers directly.' },
+        { title: 'Unlimited seats', body: 'Invite the whole team. The first account is the admin.' },
+      ],
+      tone: 'ink',
+    },
+    {
+      title: 'Cloud Connect, when you want more.',
+      body: [
+        'Add a Looptake Cloud key from any paid plan to your server. Generations then run on your Cloud plan, and everything else stays on your machine.',
+      ],
+      points: [
+        { title: 'No provider keys', body: 'Every top model on the plan, at pooled prices.' },
+        { title: 'Unlimited relaxed queue', body: 'Cheap models with no usage counted, also through the API and MCP.' },
+        { title: 'One bill', body: 'A monthly or yearly plan, no credits.' },
+      ],
+    },
+    {
+      title: `What ${LICENSE} means for you`,
+      body: [
+        'Use it, change it and run it for your business, for free. If you offer a changed version to other people over a network, share your changes under the same licence.',
+        'Posting runs through ViceVox. Connect your own ViceVox account to post from your server.',
+      ],
+    },
+  ],
+  examples: examplesOf(clipsOf(['pug-courier', 'grandma-getaway', 'office-safari', 'goat-news'])),
+  examplesTitle: 'Made with the same app',
+  howToTitle: 'How to self-host Looptake',
+  steps: [
+    { title: 'Get the compose file', body: `It runs Postgres and the ${IMAGE} image, which holds the web app, the API and the worker.` },
+    { title: 'Start it', body: 'Run docker compose up -d. It applies the migrations.' },
+    { title: 'Sign up', body: 'Open http://localhost:8080. The first account becomes the admin.' },
+    { title: 'Add your keys', body: 'Add a provider key in Settings, or connect a Looptake Cloud key.' },
+  ],
+  faq: [
+    { q: 'Is self-hosting really free?', a: `Yes. Looptake is ${LICENSE}. There is no plan and no limit; you pay only your providers.` },
+    { q: 'What do I need to run it?', a: 'A machine that runs Docker. A GPU only if you run models on it.' },
+    { q: 'Which providers can I use?', a: 'OpenRouter, fal, Replicate, direct model APIs, a local ComfyUI or GPU, and any OpenAI-compatible LLM.' },
+    { q: 'What is Cloud Connect?', a: 'A Looptake Cloud key from any paid plan. With it, your server runs generations on your Cloud plan: every top model at pooled prices and the unlimited relaxed queue, with no provider keys.' },
+    { q: 'Can I use it for my business?', a: `Yes. ${LICENSE} lets you run it commercially. Share your changes if you offer a changed version to others over a network.` },
+    { q: 'Can I export my projects?', a: 'Yes: MP4, audio stems, the project as JSON and the timeline, on your server and in the Cloud.' },
+  ],
+  related: [
+    { href: '/pricing', title: 'Looptake Cloud plans', blurb: 'No credits. A free plan to start.' },
+    { href: '/higgsfield-alternative', title: 'Higgsfield alternative', blurb: 'The open-source way.' },
+    { href: '/developers', title: 'Developers', blurb: 'API, CLI and MCP.' },
+    { href: '/models', title: 'All models', blurb: 'Every model and what it does best.' },
+  ],
+  close: 'Your server. Your keys. Tonight.',
+};
+---
+
+<FamilyPage page={page} path="/open-source" crumbs={[]} schema={[softwareApplicationSchema()]}>
+  <Band tone="bone" title="One command." lede={`One image, ${IMAGE}, and Postgres beside it. Read the guide for a domain, storage and backups.`} wide>
+    <pre class="lt-os-code"><code>{QUICK_START}</code></pre>
+    <p class="lt-actions lt-os-more">
+      <a class="lt-btn lt-btn-primary" href={GUIDE_HREF}>Self-host guide</a>
+      <a class="lt-btn lt-btn-quiet" href={GITHUB_URL}>Code on GitHub</a>
+    </p>
+  </Band>
+</FamilyPage>
+
+<style>
+  .lt-os-code {
+    margin: 0;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+    border: 0;
+    border-radius: var(--lt-radius-lg);
+    background: #0b0b0c;
+    color: #f4f1ea;
+    font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 1.0625rem);
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+
+  .lt-os-more {
+    margin-top: var(--lt-space-6);
+  }
+</style>

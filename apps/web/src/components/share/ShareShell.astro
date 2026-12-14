@@ -1,0 +1,53 @@
+---
+/**
+ * The head and frame of a share page and its player. One prerendered document each, at `/s` and
+ * `/embed`. The API (`apps/api/src/web/share.rs`) serves them for every token, with the title, the
+ * tags and the elements marked by `SHARE_SLOTS` filled in. `noindex, nofollow` and out of the
+ * sitemap: a share is for the people sent the link.
+ */
+import { SITE_NAME, SITE_ORIGIN } from '../../lib/site';
+import { graph, organizationSchema, websiteSchema } from '../../lib/schema';
+import '../../styles/global.css';
+import '../../styles/share.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: '/s' | '/embed';
+}
+
+const { title, description, path } = Astro.props;
+const canonical = `${SITE_ORIGIN}${path}`;
+const jsonLd = graph([organizationSchema(), websiteSchema()]);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+  </head>
+
+  <body class={path === '/embed' ? 'lt-embed' : 'lt-share'}>
+    <slot />
+  </body>
+</html>

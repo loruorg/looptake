@@ -1,0 +1,450 @@
+---
+/**
+ * Turbo, the batch review screen. `client:load`, because the first action is the batch form.
+ * Batch size bounds and the rate limit come from the API registry at build time.
+ */
+import App from '../../layouts/App.astro';
+import Turbo from '../../components/app/Turbo.tsx';
+import { ENDPOINTS, RATE_LIMIT_GROUPS } from '../../data/api-spec';
+import '../../styles/app-screen.css';
+
+const generate = ENDPOINTS.find((endpoint) => endpoint.id === 'post-generations');
+if (!generate) throw new Error('api-spec: the post-generations endpoint is missing');
+
+const countField = generate.body?.find((entry) => entry.name === 'count');
+if (!countField) throw new Error('api-spec: POST /generations no longer declares a count field');
+
+const countMin = countField.min ?? 1;
+const countMax = countField.max ?? 10;
+const countDefault = typeof countField.default === 'number' ? countField.default : countMin;
+
+const limit = RATE_LIMIT_GROUPS[generate.rateLimit];
+---
+
+<App
+  title="Turbo review queue"
+  description="Review a batch of generated suggestions one card at a time. Keep what is worth posting, skip the rest. Generating uses little of the plan."
+>
+  <Turbo
+    client:load
+    countMin={countMin}
+    countMax={countMax}
+    countDefault={countDefault}
+    batchLimit={limit.limit}
+    batchWindowSeconds={limit.windowSeconds}
+  />
+</App>
+
+<style is:global>
+  /*
+    Turbo's own styles: the card deck and its 9:16 preview. Global, because React creates this markup at runtime (see `sign-in.astro`). Shared pieces come
+    from `styles/app-screen.css`.
+    Geometry inside the frame is set inline from the deck.
+  */
+
+  .lt-turbo-layout {
+    display: grid;
+    gap: var(--lt-space-8);
+    align-items: start;
+  }
+
+  /* Controls beside the deck when there is room, above it otherwise. The rail has a fixed width so
+     the card does not reflow. */
+  @media (min-width: 64rem) {
+    .lt-turbo-layout {
+      grid-template-columns: 19rem minmax(0, 1fr);
+    }
+  }
+
+  .lt-turbo-rail {
+    display: grid;
+    gap: var(--lt-space-6);
+    align-content: start;
+  }
+
+  .lt-turbo-form,
+  .lt-turbo-econ {
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+
+  /*
+    Panel headings, matching `.lt-comp-heading`.
+  */
+  .lt-turbo-rail-title {
+    margin: 0;
+    font-size: var(--lt-step-body);
+    line-height: var(--lt-leading-title);
+    color: var(--lt-ink);
+  }
+
+  .lt-turbo-generate {
+    width: 100%;
+  }
+
+  .lt-turbo-stage {
+    min-width: 0;
+  }
+
+  .lt-turbo-empty-list {
+    margin: 0;
+    padding-left: var(--lt-space-6);
+    display: grid;
+    gap: var(--lt-space-2);
+    color: var(--lt-ink-dim);
+    line-height: var(--lt-leading-body);
+    max-width: var(--lt-measure);
+  }
+
+  .lt-turbo-empty-list li::marker {
+    color: var(--lt-mark);
+  }
+
+  /* ── the card ─────────────────────────────────────────────────────────── */
+
+  .lt-turbo-card {
+    position: relative;
+    display: grid;
+    gap: var(--lt-space-6);
+    padding: clamp(var(--lt-space-4), 3vw, var(--lt-space-8));
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
+  }
+
+  @media (min-width: 44rem) {
+    .lt-turbo-card {
+      grid-template-columns: 16rem minmax(0, 1fr);
+    }
+  }
+
+  /*
+    The pile behind the card: two hairlines while cards remain. Decorative; the card says
+    "Card 3 of 5".
+  */
+  .lt-turbo-card[data-stack='1']::before,
+  .lt-turbo-card[data-stack='2']::before,
+  .lt-turbo-card[data-stack='2']::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: var(--lt-space-3);
+    right: var(--lt-space-3);
+    top: var(--lt-space-4);
+    bottom: calc(-1 * var(--lt-space-2));
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
+  }
+
+  .lt-turbo-card[data-stack='2']::after {
+    left: var(--lt-space-6);
+    right: var(--lt-space-6);
+    bottom: calc(-1 * var(--lt-space-4));
+  }
+
+  .lt-turbo-preview {
+    display: grid;
+    gap: var(--lt-space-3);
+    align-content: start;
+  }
+
+  /*
+    The frame is a container, so lengths inside it scale with the preview, not the viewport.
+  */
+  .lt-turbo-frame {
+    container-type: inline-size;
+    width: 100%;
+    max-width: 16rem;
+    margin-inline: auto;
+    background: var(--lt-bg);
+  }
+
+  .lt-turbo-box {
+    position: absolute;
+    margin: 0;
+    overflow: hidden;
+    text-wrap: balance;
+  }
+
+  .lt-turbo-fallback {
+    position: absolute;
+    left: 8%;
+    top: 18%;
+    width: 76%;
+    margin: 0;
+    font-family: var(--lt-font-display);
+    font-weight: 800;
+    font-size: 8cqw;
+    line-height: 1.05;
+    letter-spacing: var(--lt-tracking-title);
+    color: var(--lt-ink);
+  }
+
+  /* A background the deck names but the page may not fetch: `img-src 'self' data:` in
+     public/_headers is the reason, and the label says what the renderer will use instead. */
+  .lt-turbo-media {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: repeating-linear-gradient(
+      135deg,
+      var(--lt-surface),
+      var(--lt-surface) var(--lt-space-2),
+      var(--lt-bg) var(--lt-space-2),
+      var(--lt-bg) var(--lt-space-4)
+    );
+    color: var(--lt-ink-faint);
+    font-size: 4cqw;
+  }
+
+  .lt-turbo-captions {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    border-top: 1px dashed var(--lt-mark);
+    color: var(--lt-ink-faint);
+    font-size: 4cqw;
+    padding-top: 1cqw;
+  }
+
+  .lt-turbo-watermark {
+    position: absolute;
+    right: 4%;
+    bottom: 3%;
+    font-size: 3.5cqw;
+    color: var(--lt-ink-faint);
+  }
+
+  /* The skeleton blocks take their look from `.lt-skel`; only where they sit is Turbo's. */
+  .lt-turbo-frame .lt-turbo-skel {
+    position: absolute;
+    height: 5%;
+  }
+
+  .lt-turbo-skel-a {
+    left: 8%;
+    top: 18%;
+    width: 74%;
+  }
+
+  .lt-turbo-skel-b {
+    left: 8%;
+    top: 26%;
+    width: 60%;
+  }
+
+  .lt-turbo-skel-c {
+    left: 8%;
+    top: 34%;
+    width: 40%;
+  }
+
+  .lt-turbo-skel-line {
+    display: block;
+    height: 1rem;
+    width: 100%;
+  }
+
+  .lt-turbo-skel-line + .lt-turbo-skel-line {
+    width: 70%;
+  }
+
+  .lt-turbo-slides {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-turbo-preview-note {
+    margin: 0;
+    line-height: var(--lt-leading-body);
+  }
+
+  .lt-turbo-body {
+    display: grid;
+    gap: var(--lt-space-4);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .lt-turbo-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-3);
+    flex-wrap: wrap;
+    margin: 0;
+  }
+
+  /* ── the loop, as determinate progress ────────────────────────────────── */
+
+  .lt-turbo-loop {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    fill: none;
+  }
+
+  .lt-state .lt-turbo-loop {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .lt-turbo-loop-track {
+    stroke: var(--lt-line);
+    stroke-width: 8;
+  }
+
+  .lt-turbo-loop-arc {
+    stroke: var(--lt-ink);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dasharray var(--lt-dur-enter) var(--lt-ease-move);
+  }
+
+  /* ── card content ─────────────────────────────────────────────────────── */
+
+  .lt-turbo-hook {
+    font-family: var(--lt-font-display);
+    font-size: var(--lt-step-title);
+    line-height: var(--lt-leading-title);
+    letter-spacing: var(--lt-tracking-title);
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .lt-turbo-hook + p {
+    margin-top: calc(-1 * var(--lt-space-2));
+  }
+
+  .lt-turbo-score {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    flex-wrap: wrap;
+    margin: 0;
+  }
+
+  .lt-turbo-score-value {
+    font-family: var(--lt-font-mono);
+    font-weight: 600;
+  }
+
+  /* Shape and travel come from `.lt-meter-track` / `.lt-meter-fill` in `global.css`. */
+  .lt-turbo-score-bar {
+    flex: 1 1 6rem;
+    min-width: 4rem;
+    height: 0.375rem;
+    background: var(--lt-line);
+  }
+
+  /* A hook score is a reading, not a limit being consumed, so this one bar keeps the quiet
+     mark colour rather than the meter's accent: the number beside it is the answer, and an
+     accent bar would make the comparison louder than the value. */
+  .lt-turbo-score-fill {
+    background: var(--lt-mark);
+  }
+
+  /* ── decisions ────────────────────────────────────────────────────────── */
+
+  .lt-turbo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-turbo-actions .lt-btn {
+    flex: 1 1 10rem;
+  }
+
+  .lt-turbo-kbd {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    border: 1px solid currentColor;
+    border-radius: var(--lt-radius-sm);
+    padding-inline: var(--lt-space-1);
+    opacity: 0.75;
+  }
+
+  /* Busy dims and blocks the pointer without setting `disabled`, so focus is not thrown to the
+     top of the document mid-request. Same rule, same reason, as the auth form. */
+  .lt-turbo .lt-btn[aria-busy='true'] {
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  /* ── warnings on the card ─────────────────────────────────────────────── */
+
+  .lt-turbo-warn,
+  .lt-turbo-error {
+    margin: 0;
+    padding: var(--lt-space-3) var(--lt-space-4);
+    border: 1px solid color-mix(in oklab, var(--lt-alert) 45%, transparent);
+    border-left: 1px solid color-mix(in oklab, var(--lt-alert) 55%, transparent);
+    border-radius: var(--lt-radius-sm);
+    background: color-mix(in oklab, var(--lt-alert) 10%, transparent);
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+    color: var(--lt-ink);
+  }
+
+  .lt-turbo-warn-mark {
+    font-weight: 650;
+  }
+
+  /* A withheld card. Same family as the safe-area warning, one step louder, because the two are
+     different kinds of statement: one says the words might be covered, the other says this will
+     not be published. A single tone for both would make the first look like a refusal and the
+     second look optional. */
+  .lt-turbo-blocked {
+    margin: 0;
+    padding: var(--lt-space-3) var(--lt-space-4);
+    /* A 1px border in the tone plus a tint of it, NOT a thick coloured left edge. The site swept
+       25 of those out earlier: the detector calls the side tab the most recognisable tell of a
+       generated interface, and this one crept back in a later pass. The tone still reads, and
+       the block still carries its own words, so nothing is communicated by colour alone. */
+    border: 1px solid color-mix(in oklab, var(--lt-alert) 70%, transparent);
+    background: color-mix(in oklab, var(--lt-alert) 14%, transparent);
+    border-radius: var(--lt-radius-sm);
+    font-size: var(--lt-step-label);
+    line-height: var(--lt-leading-body);
+    color: var(--lt-ink);
+  }
+
+  .lt-turbo-blocked > p {
+    margin: 0;
+  }
+
+  /* The findings, in both tones, with one list style. */
+  .lt-turbo-findings {
+    margin: var(--lt-space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-turbo-findings > li {
+    display: grid;
+    /* A step from the scale, not the 2px that was here. It is the same gap the queue screen's
+       copy of this list takes, which is the point. */
+    gap: var(--lt-space-1);
+  }
+
+  .lt-turbo-quote {
+    font-style: italic;
+  }
+
+  .lt-turbo-done-count {
+    font-family: var(--lt-font-display);
+    font-size: var(--lt-step-title);
+    letter-spacing: var(--lt-tracking-title);
+    color: var(--lt-ink);
+  }
+</style>

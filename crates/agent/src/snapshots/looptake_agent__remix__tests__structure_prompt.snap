@@ -1,0 +1,86 @@
+---
+source: crates/agent/src/remix.rs
+expression: rendered
+---
+task: script_writing
+schema: video_structure_v1
+maxOutputTokens: 2000
+
+--- system ---
+You study short-form videos that went viral and describe their STRUCTURE so it can be reused on a different topic.
+
+RULES
+- Describe the shape only: the hook pattern, the beats, the pacing and the on-screen text style.
+- Take every topic word, name, number and claim out. The structure must fit any topic.
+- You see only the title, caption and author. Infer the common structure for this kind of video; do not invent details about its footage.
+- Never quote the source's lines.
+
+--- user ---
+PLATFORM: tiktok
+URL: https://www.tiktok.com/@runcoach/video/1
+CAPTION: I ran every day for 30 days and this happened #running
+AUTHOR: runcoach
+
+--- schema ---
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "hookPattern",
+    "beats",
+    "pacing",
+    "format",
+    "onScreenText",
+    "lengthS",
+    "whyItWorks"
+  ],
+  "properties": {
+    "hookPattern": {
+      "type": "string",
+      "description": "The hook as a fill-in pattern with the topic taken out."
+    },
+    "beats": {
+      "type": "array",
+      "description": "What each beat does, in order, with no topic words.",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "description": "One beat."
+      }
+    },
+    "pacing": {
+      "type": "string",
+      "description": "How fast it moves and where it cuts."
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "walloftext",
+        "slideshow",
+        "greenscreen",
+        "listicle",
+        "ranking",
+        "splitscreen",
+        "askmeanything",
+        "statvideo",
+        "fadein"
+      ],
+      "description": "The closest format."
+    },
+    "onScreenText": {
+      "type": "string",
+      "description": "How on-screen text looks and when it appears."
+    },
+    "lengthS": {
+      "type": "integer",
+      "description": "Best guess at its length in seconds.",
+      "minimum": 5,
+      "maximum": 180
+    },
+    "whyItWorks": {
+      "type": "string",
+      "description": "Why the shape holds viewers, in one sentence."
+    }
+  }
+}

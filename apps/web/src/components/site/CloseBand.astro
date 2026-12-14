@@ -1,0 +1,24 @@
+---
+/** The closing call to action: a block of REC with the line in poster type. */
+interface Props {
+  title: string;
+  lede?: string;
+  primary: { href: string; label: string };
+  secondary?: { href: string; label: string };
+}
+
+const { title, lede, primary, secondary } = Astro.props;
+---
+
+<section class="lt-band lt-tone-rec lt-close-band" aria-labelledby="close-title">
+  <div class="lt-rail lt-rail-wide">
+    <h2 id="close-title" data-reveal>{title}</h2>
+    {lede && <p>{lede}</p>}
+    <div class="lt-actions">
+      <a class="lt-btn lt-btn-primary lt-btn-xl" href={primary.href}>
+        {primary.label} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+      </a>
+      {secondary && <a class="lt-btn lt-btn-quiet lt-btn-xl" href={secondary.href}>{secondary.label}</a>}
+    </div>
+  </div>
+</section>

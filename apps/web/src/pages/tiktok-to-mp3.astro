@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import LinkCard from '../components/LinkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import AudioExtract, { AUDIO_PLATFORMS } from '../components/app/AudioExtract';
+import { toolSchema, howToSchema, faqSchema, type FaqEntry } from '../lib/schema';
+
+const profile = AUDIO_PLATFORMS.tiktok;
+
+const steps = [
+  { title: 'Copy the link', body: "Open the video, tap Share, then Copy link. Short vm.tiktok.com links work too." },
+  { title: 'Paste it and press Extract', body: 'Looptake fetches the public page, as a signed-out browser would, and pulls out the audio.' },
+  { title: 'Download the file', body: 'The download link expires soon and the file is not kept, so save it now.' },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Does it work on private accounts?',
+    a: 'No. Looptake signs in to nothing. Private, deleted or region-blocked posts return nothing.',
+  },
+  {
+    q: 'Can I reuse the audio?',
+    a: "A TikTok sound is usually licensed for use on TikTok only. Using it elsewhere needs your own licence. Looptake grants no rights to it.",
+  },
+  {
+    q: 'Do you keep the file?',
+    a: 'No. You get a short-lived download link. Nothing is stored.',
+  },
+  {
+    q: 'Why does it say I am going too fast?',
+    a: 'Free tools are rate-limited per address. The message says how long to wait.',
+  },
+];
+
+const more = [
+  { href: "/reel-to-mp3", title: "Reel to MP3", blurb: "Audio from a public Instagram Reel." },
+  { href: "/shorts-to-mp3", title: "Shorts to MP3", blurb: "Audio from a public YouTube Short." },
+  { href: "/hook-analyzer", title: "Hook analyzer", blurb: "Score the first line of a video." },
+  { href: "/resources", title: "All free tools", blurb: "Every free tool in one place." },
+];
+---
+
+<Base
+  title="TikTok to MP3: get the audio from a video"
+  description="Free TikTok to MP3 converter. Paste a public TikTok link and get the audio as an MP3. No account and no credits. Looptake reads public posts only."
+  crumbs={[]}
+  schema={[
+    toolSchema(
+      "TikTok to MP3",
+      'A free extractor that takes the link to a public TikTok and returns its audio as an MP3 file.',
+      '/tiktok-to-mp3',
+    ),
+    howToSchema(
+      'How to get the audio from a TikTok',
+      'Copy the link to a public TikTok, paste it into the extractor, and download the MP3.',
+      steps.map((step) => ({ name: step.title, text: step.body })),
+    ),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    title="TikTok to MP3"
+    lede="Paste the link to a public TikTok. Get the audio as an MP3. Free, no account."
+  />
+
+  <Section tight title="Extract the audio" id="tool">
+    <div class="lt-tool-panel">
+      <AudioExtract platform="tiktok" client:idle />
+    </div>
+    <p class="lt-tool-note lt-label lt-faint">Works on {profile.hosts.join(', ')}. Public posts only.</p>
+  </Section>
+
+  <Section title="How it works" raised id="how">
+    <Steps steps={steps} />
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section title="More free tools" raised id="more">
+    <div class="lt-grid" data-stagger>
+      {
+        more.map((m) => (
+          <div class="lt-lift">
+            <LinkCard href={m.href} title={m.title} blurb={m.blurb} />
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section title="Make your own videos" narrow centered id="cta">
+    <div class="lt-cluster" style="justify-content:center" data-reveal>
+      <p class="lt-lede">Looptake makes TikTok videos from one sentence and posts them for you.</p>
+      <a class="lt-btn lt-btn-primary" href="/ai-video-generator">Try the AI video generator</a>
+      <a class="lt-btn lt-btn-quiet" href="/tiktok-automation">TikTok automation</a>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-tool-note {
+    margin-top: var(--lt-space-4);
+    max-width: 52rem;
+  }
+</style>

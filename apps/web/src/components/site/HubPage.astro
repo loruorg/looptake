@@ -1,0 +1,56 @@
+---
+/** A hub of one page family: a poster headline and every child as a big link. */
+import Base from '../../layouts/Base.astro';
+import Band from './Band.astro';
+import { itemListSchema, webPageSchema } from '../../lib/schema';
+import type { FamilyLink } from '../../data/family';
+
+interface Props {
+  metaTitle: string;
+  metaDescription: string;
+  path: string;
+  title: string;
+  lede: string;
+  items: readonly FamilyLink[];
+  /** Links shown after the children, outside the family. */
+  more?: readonly FamilyLink[];
+}
+
+const { metaTitle, metaDescription, path, title, lede, items, more = [] } = Astro.props;
+const list = items.map((i) => ({ name: i.title, href: i.href, description: i.blurb }));
+---
+
+<Base
+  title={metaTitle}
+  description={metaDescription}
+  crumbs={[]}
+  schema={[itemListSchema(list, title), webPageSchema(metaTitle, metaDescription, path)]}
+>
+  <Band wide>
+    <header class="lt-band-head">
+      <h1 class="lt-hub-title">{title}</h1>
+      <p>{lede}</p>
+    </header>
+    <ul class="lt-links" role="list">
+      {
+        [...items, ...more].map((link) => (
+          <li>
+            <a href={link.href}>
+              <b>{link.title}</b>
+              <span>{link.blurb}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <slot />
+  </Band>
+</Base>
+
+<style>
+  .lt-hub-title {
+    margin: 0;
+    font-size: var(--lt-step-hero);
+    line-height: var(--lt-leading-hero);
+  }
+</style>

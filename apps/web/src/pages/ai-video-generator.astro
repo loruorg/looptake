@@ -1,0 +1,361 @@
+---
+/** Primary money page: prompt-to-video. */
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import FaqList from '../components/FaqList.astro';
+import Blob from '../components/Blob.astro';
+import PromptBox from '../components/motion/PromptBox.astro';
+import PhoneDemo from '../components/motion/PhoneDemo.astro';
+import Pipeline from '../components/motion/Pipeline.astro';
+import { FORMATS, FORMAT_COUNT } from '../data/formats';
+import { CLAIMS } from '../data/plans';
+import { softwareApplicationSchema, faqSchema, howToSchema, type FaqEntry } from '../lib/schema';
+
+const outputs = [
+  { title: 'Hook', body: 'Ten hooks written and scored. The strongest opens the video.' },
+  { title: 'Script', body: 'Paced for retention, sized to the length you pick.' },
+  { title: 'Visuals', body: 'AI clips and images or an AI avatar, scene by scene.' },
+  { title: 'Voiceover', body: 'Natural AI voices, matched to the tone of the prompt.' },
+  { title: 'Captions', body: 'Word-timed and animated, in your brand style.' },
+  { title: 'Music', body: 'A track that fits the mood, with cuts on the beat.' },
+  { title: '9:16 render', body: 'Ready for TikTok, Reels and Shorts. No reformatting.' },
+  { title: 'Viral score', body: 'A score and fixes before you post, not after.' },
+];
+
+const examples = [
+  { prompt: 'A 30s TikTok on why most people quit the gym in February, funny', hook: 'You did not quit the gym. February did.', format: 'Talking points with B-roll' },
+  { prompt: 'Explain compound interest to a 20 year old, story style', hook: 'This 19 year old beat a millionaire by doing nothing.', format: 'Story with captions' },
+  { prompt: 'Launch video for our pumpkin dog treats, cute, 15s', hook: 'Your dog has been waiting all year for this.', format: 'Product reveal' },
+  { prompt: 'Top 5 hidden beaches in Portugal, travel vibe', hook: 'Number 3 has no road. Only a staircase.', format: 'Ranked list' },
+];
+
+const steps = [
+  { name: 'Describe the video', text: 'Type one sentence: topic, audience and tone. Add length and platform if you want.' },
+  { name: 'Pick or accept a format', text: `Looptake suggests one of ${FORMAT_COUNT} viral formats for the topic. Change it with one click.` },
+  { name: 'Review the render', text: 'Check the viral score, swap a scene, edit a caption or regenerate the hook.' },
+  { name: 'Post or schedule', text: 'Publish to TikTok, Instagram and YouTube now, or put it on the calendar.' },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'How is this different from a text-to-video model?',
+    a: 'A model gives you a clip. Looptake gives you a finished short: hook, script, scenes, voice, captions, music and a 9:16 render, scored and ready to post.',
+  },
+  {
+    q: 'How long does one video take?',
+    a: 'Most renders finish in about a minute. Videos with many AI clips or an avatar take longer.',
+  },
+  {
+    q: 'Can I make faceless videos?',
+    a: 'Yes. Most formats need no face at all. Add an [AI avatar](/ai-influencers) when you want a presenter.',
+  },
+  {
+    q: 'Can it use my brand?',
+    a: 'Yes. Paste your website and Looptake learns the product, voice and colours. Brand kits apply your logo, fonts, caption style and outro to every render.',
+  },
+  {
+    q: 'What does a video cost?',
+    a: `${CLAIMS.billing} ${CLAIMS.plans} See [pricing](/pricing).`,
+  },
+];
+---
+
+<Base
+  title="AI video generator: viral shorts from one prompt"
+  description="Type one sentence and get a finished short: hook, script, AI visuals, voice, captions and music in 9:16, scored for virality and ready for TikTok, Reels and Shorts."
+  schema={[
+    softwareApplicationSchema(),
+    howToSchema('How to make a viral short with an AI video generator', 'From one prompt to a posted short-form video.', steps),
+    faqSchema(faq),
+  ]}
+  noCta
+>
+  <section class="lt-gen-hero">
+    <div class="lt-rail lt-gen-grid">
+      <div class="lt-gen-copy">
+        <p class="lt-pill lt-pill-accent lt-gen-kicker">Prompt to video</p>
+        <h1>The AI video generator for <span class="lt-gen-swap">viral shorts</span></h1>
+        <p class="lt-lede">
+          Type one sentence. Looptake writes the hook, picks a format that already works, builds the scenes, adds
+          voice, captions and music, then scores the video before you post it.
+        </p>
+        <PromptBox />
+        <p class="lt-label lt-faint">{CLAIMS.plans} No camera.</p>
+      </div>
+      <div class="lt-gen-phone">
+        <PhoneDemo />
+      </div>
+    </div>
+  </section>
+
+  <Section title="Everything a short needs, from one prompt" lede="You describe it. Looptake makes every part." id="outputs">
+    <ol class="lt-outputs" role="list" data-stagger>
+      {
+        outputs.map((o, i) => (
+          <li class="lt-card lt-lift">
+            <span class="lt-output-n lt-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{o.title}</h3>
+            <p class="lt-dim">{o.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section title="How the AI video generator works" lede="Seven stages, tuned for the first three seconds and for watch time." raised id="how">
+    <Pipeline />
+    <p class="lt-cluster lt-after"><a class="lt-btn lt-btn-quiet" href="/go-viral">See each step in detail</a></p>
+  </Section>
+
+  <Section title="From prompt to posted in four steps" id="steps">
+    <ol class="lt-steps4" role="list" data-stagger>
+      {
+        steps.map((st, i) => (
+          <li>
+            <span class="lt-step-n lt-num" aria-hidden="true">{i + 1}</span>
+            <h3>{st.name}</h3>
+            <p class="lt-dim">{st.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section title="Prompts in, hooks out" raised lede="Real prompt styles and the kind of opening line they produce." id="examples">
+    <ul class="lt-examples" role="list" data-stagger>
+      {
+        examples.map((e) => (
+          <li class="lt-example lt-lift">
+            <p class="lt-example-prompt"><span aria-hidden="true">›</span> {e.prompt}</p>
+            <p class="lt-example-hook">“{e.hook}”</p>
+            <p class="lt-label lt-faint">{e.format}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title={`${FORMAT_COUNT} viral formats built in`} lede="Formats that already hold attention on short-form feeds. Looptake picks one, or you do." id="formats">
+    <ul class="lt-chips" role="list" data-stagger>
+      {FORMATS.map((f) => <li>{f.name}</li>)}
+    </ul>
+  </Section>
+
+  <Section title="More ways to start" lede="A prompt is the fastest. These cover the rest." raised id="inputs">
+    <div class="lt-grid lt-inputs" data-stagger>
+      <a class="lt-card lt-lift lt-input-card" href="/viral-video-remix"><h3>Remix a viral video</h3><p class="lt-dim">Paste a link. Keep the structure, make it yours.</p></a>
+      <a class="lt-card lt-lift lt-input-card" href="/clip-long-videos"><h3>Clip a long video</h3><p class="lt-dim">Podcasts and webinars into captioned shorts.</p></a>
+      <a class="lt-card lt-lift lt-input-card" href="/ai-ugc"><h3>Make AI UGC ads</h3><p class="lt-dim">Creator-style ads from a product URL.</p></a>
+      <a class="lt-card lt-lift lt-input-card" href="/tiktok-automation"><h3>Automate a channel</h3><p class="lt-dim">Videos made and posted on a cadence.</p></a>
+    </div>
+  </Section>
+
+  <Section title="Edit, then post" lede="Change anything before it goes out." id="edit">
+    <ul class="lt-edit" role="list" data-stagger>
+      <li><strong>Scene editor.</strong> Swap a visual, reorder scenes, trim, or regenerate one scene without redoing the video.</li>
+      <li><strong>Captions and voice.</strong> Fix a word, change the caption style, or pick another voice.</li>
+      <li><strong>Viral score.</strong> See what drags the score down and fix it in one click.</li>
+      <li><strong>Auto-post.</strong> Publish to <a href="/auto-post-to-tiktok">TikTok</a>, <a href="/auto-post-to-instagram">Instagram</a> and <a href="/auto-post-to-youtube">YouTube</a>, now or on a schedule.</li>
+    </ul>
+  </Section>
+
+  <Section title="AI video generator questions" narrow raised id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section narrow centered tight>
+    <div class="lt-close" data-reveal>
+      <Blob mood="happy" size={130} track />
+      <h2>Your first video takes one sentence.</h2>
+      <p class="lt-dim">{CLAIMS.plans}</p>
+      <div class="lt-cluster" style="justify-content:center">
+        <a class="lt-btn lt-btn-primary" href="/app/sign-up">Make a video</a>
+        <a class="lt-btn lt-btn-quiet" href="/pricing">See pricing</a>
+      </div>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-gen-hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(var(--lt-space-12), 6vw, var(--lt-space-20, 5rem)) var(--lt-space-16);
+    background:
+      radial-gradient(56rem 28rem at 85% 0%, color-mix(in oklab, var(--lt-pastel-lavender-strong) 55%, transparent), transparent 65%),
+      radial-gradient(40rem 22rem at 55% 0%, color-mix(in oklab, var(--lt-pastel-sky) 70%, transparent), transparent 70%),
+      radial-gradient(36rem 20rem at 0% 100%, color-mix(in oklab, var(--lt-pastel-mint) 80%, transparent), transparent 70%),
+      var(--lt-bg);
+  }
+  .lt-gen-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: var(--lt-space-12);
+    align-items: center;
+  }
+  .lt-gen-copy {
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+  .lt-gen-kicker {
+    justify-self: start;
+  }
+  .lt-gen-swap {
+    color: var(--lt-accent-text);
+  }
+  .lt-gen-phone {
+    display: grid;
+    place-items: center;
+  }
+  @media (max-width: 60rem) {
+    .lt-gen-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .lt-outputs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  }
+  .lt-outputs h3,
+  .lt-inputs h3 {
+    font-size: var(--lt-step-body);
+    margin: 0 0 var(--lt-space-1);
+  }
+  .lt-outputs p,
+  .lt-inputs p {
+    margin: 0;
+    font-size: var(--lt-step-label);
+  }
+  .lt-output-n {
+    display: block;
+    color: var(--lt-accent-text);
+    font-weight: 700;
+    margin-bottom: var(--lt-space-2);
+  }
+
+  .lt-steps4 {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  }
+  .lt-steps4 h3 {
+    font-size: var(--lt-step-body);
+    margin: 0 0 var(--lt-space-1);
+  }
+  .lt-steps4 p {
+    margin: 0;
+    font-size: var(--lt-step-label);
+  }
+  .lt-step-n {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: var(--lt-space-3);
+    border-radius: 50%;
+    background: var(--lt-accent);
+    color: var(--lt-accent-ink);
+    font-weight: 700;
+  }
+
+  .lt-after {
+    margin-top: var(--lt-space-8);
+  }
+
+  .lt-examples {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  }
+  .lt-example {
+    display: grid;
+    gap: var(--lt-space-3);
+    padding: var(--lt-space-6);
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-surface);
+    border: 1px solid var(--lt-line);
+  }
+  .lt-example p {
+    margin: 0;
+  }
+  .lt-example-prompt {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+  }
+  .lt-example-prompt span {
+    color: var(--lt-accent-text);
+  }
+  .lt-example-hook {
+    font-family: var(--lt-font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .lt-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+  }
+  .lt-chips li {
+    padding: 0.4rem var(--lt-space-4);
+    border-radius: 999px;
+    background: var(--lt-bg);
+    box-shadow: 0 0 0 1px var(--lt-line);
+    font-size: var(--lt-step-label);
+    transition: transform var(--lt-dur-fast) var(--lt-ease-move), box-shadow var(--lt-dur-fast) var(--lt-ease-move);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lt-chips li:hover {
+      transform: translateY(-2px) rotate(-1.5deg);
+      box-shadow: 0 0 0 1px var(--lt-accent);
+    }
+  }
+
+  .lt-inputs {
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  }
+  .lt-input-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .lt-edit {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  }
+  .lt-edit li {
+    padding-left: var(--lt-space-4);
+    border-left: 3px solid var(--lt-accent);
+  }
+
+  .lt-close {
+    display: grid;
+    justify-items: center;
+    gap: var(--lt-space-4);
+    text-align: center;
+  }
+  .lt-close p {
+    margin: 0;
+  }
+</style>

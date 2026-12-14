@@ -1,0 +1,153 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import { API_BASE, API_KEY_PREFIX } from '../../../lib/site';
+import { ENDPOINT_COUNT, IDEMPOTENT_ENDPOINTS } from '../../../data/api-spec';
+
+const SDK_PACKAGE = '@looptake/sdk';
+
+const toc = [
+  { id: 'install', label: 'Install' },
+  { id: 'quick-start', label: 'Quick start' },
+  { id: 'methods', label: 'Methods' },
+  { id: 'errors', label: 'Errors' },
+  { id: 'retries', label: 'Retries and idempotency' },
+  { id: 'wait', label: 'Wait for a run' },
+  { id: 'options', label: 'Options' },
+];
+
+const install = `npm i ${SDK_PACKAGE}`;
+
+const quickStart = `import Looptake from '${SDK_PACKAGE}';
+
+const looptake = new Looptake({ apiKey: process.env.LOOPTAKE_API_KEY });
+
+const quote = await looptake.models.quote({ model: 'bytedance/seedance-2.5', seconds: 4 });
+console.log(\`\${quote.usage.percentOfBudget}% of the month\`);
+
+const run = await looptake.lab.runs.create({
+  kind: 'video',
+  models: ['bytedance/seedance-2.5'],
+  prompt: 'Phone footage at night: a raccoon wipes the steam wand and sighs at the camera.',
+});
+const done = await looptake.waitFor(run);
+console.log(done.items.map((item) => item.outputs[0]?.url));`;
+
+const errors = `import { LooptakeError } from '${SDK_PACKAGE}';
+
+try {
+  await looptake.lab.runs.create({ kind: 'video', models: ['bytedance/seedance-2.5'], prompt });
+} catch (err) {
+  if (err instanceof LooptakeError && err.type === 'usage_limit_reached') {
+    // Nothing ran. Use an unlimited model, upgrade, or wait for the reset.
+  }
+  throw err;
+}`;
+
+const idempotency = `await looptake.posts.create(post, { idempotencyKey: \`launch-\${post.suggestionId}\` });`;
+
+const wait = `const done = await looptake.waitFor(run.id, {
+  timeoutMs: 15 * 60_000,
+  onPoll: (current) => console.error(current.status),
+});`;
+
+const options = `const looptake = new Looptake({
+  apiKey: '${API_KEY_PREFIX}…',
+  baseUrl: '${API_BASE}', // the default
+  timeoutMs: 60_000,      // per attempt
+  maxRetries: 2,
+});`;
+
+const METHODS = [
+  { method: 'models.list(params?)', endpoint: 'GET /models' },
+  { method: 'models.quote(params)', endpoint: 'POST /models/quote' },
+  { method: 'lab.runs.create(params)', endpoint: 'POST /lab/runs' },
+  { method: 'lab.runs.get(id)', endpoint: 'GET /lab/runs/{id}' },
+  { method: 'lab.runs.list(params?)', endpoint: 'GET /lab/runs' },
+  { method: 'posts.create(params)', endpoint: 'POST /posts' },
+  { method: 'workspaces.archive(id)', endpoint: 'POST /workspaces/{id}/archive' },
+];
+---
+
+<Docs slug="sdk" toc={toc}>
+  <h2 id="install">Install</h2>
+  <p>
+    Package <code>{SDK_PACKAGE}</code> on npm. ESM, no dependencies, types included. Runs on Node 20
+    and later and in browsers. In a browser, call it from your own backend or with a key that only
+    you hold: a key in a public page can be read by anyone.
+  </p>
+  <Code code={install} lang="bash" title="Install" />
+
+  <h2 id="quick-start">Quick start</h2>
+  <Code code={quickStart} lang="text" title="Quote, run and wait" />
+
+  <h2 id="methods">Methods</h2>
+  <p>
+    {ENDPOINT_COUNT} endpoints, one method each, grouped by resource. Path ids come first, then the
+    parameters, then the request options. A method returns the response's <code>data</code>. A
+    paginated method returns <code>{'{ data, pagination }'}</code>.
+  </p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="SDK methods">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Method</th>
+          <th scope="col">Endpoint</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          METHODS.map((m) => (
+            <tr>
+              <th scope="row"><code>{m.method}</code></th>
+              <td><code>{m.endpoint}</code></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Every method has its own parameter and response types, such as <code>LabRunsCreateParams</code>{' '}
+    and <code>LabRunsCreateResponse</code>. They are generated from the same registry as the{' '}
+    <a href="/developers/reference">API reference</a>.
+  </p>
+
+  <h2 id="errors">Errors</h2>
+  <p>
+    A non-2xx answer throws <code>LooptakeError</code>. <code>err.type</code> is the API's{' '}
+    <code>error.type</code>; branch on it, never on the message. <code>err.status</code> is the HTTP
+    status. The types are in <a href="/developers/docs/errors-and-rate-limits">Errors and rate limits</a>.
+  </p>
+  <Code code={errors} lang="text" title="Branch on the type" />
+
+  <h2 id="retries">Retries and idempotency</h2>
+  <ul>
+    <li><code>429 rate_limited</code>: waits for <code>Retry-After</code>, then retries. A wait longer than five minutes throws.</li>
+    <li><code>429 usage_limit_reached</code>: throws at once.</li>
+    <li>A 5xx or a network error: retried for reads, deletes and calls with an <code>Idempotency-Key</code>.</li>
+    <li>
+      The {IDEMPOTENT_ENDPOINTS.length} endpoints that use the plan or publish get a random{' '}
+      <code>Idempotency-Key</code>, the same on every retry.
+    </li>
+  </ul>
+  <p>Set the key yourself to keep it across process restarts.</p>
+  <Code code={idempotency} lang="text" title="Your own key" />
+
+  <h2 id="wait">Wait for a run</h2>
+  <p>
+    <code>waitFor(run)</code> takes a lab run or its id and polls <code>lab.runs.get</code> until the
+    status is <code>succeeded</code> or <code>failed</code>. The first poll is after 2 seconds and the
+    interval grows to 15 seconds. After <code>timeoutMs</code> (default 10 minutes) it throws{' '}
+    <code>LooptakeTimeoutError</code> with the last state. The run keeps going.
+  </p>
+  <Code code={wait} lang="text" title="Wait" />
+
+  <h2 id="options">Options</h2>
+  <p>
+    A method's last argument takes <code>idempotencyKey</code>, <code>signal</code>,{' '}
+    <code>headers</code>, <code>timeoutMs</code> and <code>maxRetries</code>. Pass{' '}
+    <code>fetch</code> to the client to use your own.
+  </p>
+  <Code code={options} lang="text" title="Client options" />
+</Docs>

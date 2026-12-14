@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import FaqList from '../../components/FaqList.astro';
+import PromptBox from '../../components/motion/PromptBox.astro';
+import Pipeline from '../../components/motion/Pipeline.astro';
+import { INDUSTRIES, relatedIndustries, type Industry } from '../../data/industries';
+import { formatById } from '../../data/formats';
+import { faqSchema, webPageSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return INDUSTRIES.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }));
+}
+
+interface Props {
+  readonly industry: Industry;
+}
+
+const { industry } = Astro.props;
+const path = `/for/${industry.slug}`;
+const formats = industry.formats.map(formatById);
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const tryHref = (prompt: string) => `/app/sign-up?prompt=${encodeURIComponent(prompt)}`;
+
+const more = [
+  ...relatedIndustries(industry).map((i) => ({ href: `/for/${i.slug}`, title: cap(i.noun), blurb: i.lede, meta: 'Industry' })),
+  {
+    href: '/for/agencies',
+    title: 'Agencies',
+    blurb: 'Client workspaces, brand kits, approvals and white-label reports.',
+    meta: 'Teams',
+  },
+  {
+    href: '/use-cases',
+    title: 'Use cases',
+    blurb: 'Faceless channels, AI UGC ads, slideshows, story videos and more.',
+    meta: 'By job',
+  },
+];
+---
+
+<Base
+  title={industry.metaTitle}
+  description={industry.metaDescription}
+  crumbs={[{ name: 'Industries', href: '/for' }]}
+  schema={[webPageSchema(industry.metaTitle, industry.metaDescription, path), faqSchema(industry.faq)]}
+>
+  <PageHero title={industry.title} lede={industry.lede} kicker={`For ${industry.noun}`}>
+    <PromptBox examples={[...industry.prompts]} />
+    <p class="lt-label lt-faint">Free to try. No card. <a href="/pricing">See pricing</a>.</p>
+  </PageHero>
+
+  <Section
+    title={`Example prompts for ${industry.noun}`}
+    lede="Use one as is or change it. Each one becomes a finished 9:16 video."
+    id="prompts"
+  >
+    <ul class="lt-ex-grid" role="list" data-stagger>
+      {
+        industry.prompts.map((prompt) => (
+          <li class="lt-ex lt-lift">
+            <span class="lt-ex-bar" aria-hidden="true"><i /><i /><i /></span>
+            <p class="lt-ex-text">{prompt}</p>
+            <a class="lt-ex-go lt-label" href={tryHref(prompt)} aria-label={`Try this prompt: ${prompt}`}>
+              Try this prompt <span aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section
+    title={`Formats that work for ${industry.noun}`}
+    lede="Pick one in the prompt, or let Looptake pick for your topic."
+    raised
+    id="formats"
+  >
+    <ul class="lt-fmt-grid" role="list" data-stagger>
+      {
+        formats.map((format, i) => (
+          <li class="lt-fmt lt-lift" style={`--h:${(i * 67 + 20) % 360}`}>
+            <span class="lt-fmt-swatch" aria-hidden="true" />
+            <h3>{format.name}</h3>
+            <p class="lt-dim">{format.blurb}</p>
+            <span class:list={['lt-pill', format.tier === 'turbo' && 'lt-pill-accent']}>
+              {format.tier === 'turbo' ? 'Free to render' : 'Uses the plan'}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section
+    title="From prompt to posted"
+    lede="Every video goes through the same pipeline, then the scene editor, then your calendar."
+    id="how"
+  >
+    <Pipeline />
+    <p class="lt-cluster lt-after">
+      <a class="lt-btn lt-btn-quiet" href="/ai-video-generator">How the generator works</a>
+      <a class="lt-btn lt-btn-ghost" href="/pricing">Plans</a>
+    </p>
+  </Section>
+
+  <Section title={`Questions from ${industry.noun}`} narrow raised id="faq">
+    <FaqList entries={industry.faq} />
+  </Section>
+
+  <Section title="Related pages" id="related">
+    <ul class="lt-more" role="list" data-stagger>
+      {
+        more.map((m) => (
+          <li class="lt-card lt-linkbox lt-lift">
+            <span class="lt-label lt-faint">{m.meta}</span>
+            <h3 class="lt-card-title"><a href={m.href}>{m.title}</a></h3>
+            <p class="lt-dim">{m.blurb}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="lt-after lt-dim">
+      See <a href="/for">all industries</a>, or start with the <a href="/ai-video-generator">AI video generator</a>.
+    </p>
+  </Section>
+</Base>
+
+<style>
+  .lt-ex-grid,
+  .lt-fmt-grid,
+  .lt-more {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+  .lt-ex {
+    display: grid;
+    gap: var(--lt-space-3);
+    align-content: start;
+    padding: var(--lt-space-4) var(--lt-space-6) var(--lt-space-6);
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-surface);
+    box-shadow: 0 0 0 1px var(--lt-line);
+  }
+  .lt-ex-bar {
+    display: flex;
+    gap: 6px;
+  }
+  .lt-ex-bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lt-line);
+  }
+  .lt-ex-bar i:first-child {
+    background: var(--lt-accent);
+  }
+  .lt-ex-text {
+    margin: 0;
+    font-family: var(--lt-font-display);
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+  .lt-ex-text::before {
+    content: '› ';
+    color: var(--lt-accent-text);
+  }
+  .lt-ex-go {
+    justify-self: start;
+    color: var(--lt-accent-text);
+    text-decoration: none;
+  }
+  .lt-ex-go span {
+    display: inline-block;
+    transition: transform var(--lt-dur-enter) var(--lt-ease-enter);
+  }
+  .lt-ex:hover .lt-ex-go span {
+    transform: translateX(4px);
+  }
+  .lt-fmt {
+    display: grid;
+    gap: var(--lt-space-2);
+    align-content: start;
+    justify-items: start;
+    padding: var(--lt-space-4) var(--lt-space-6) var(--lt-space-6);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    box-shadow: 0 0 0 1px var(--lt-line);
+  }
+  .lt-fmt h3 {
+    margin: 0;
+    font-size: var(--lt-step-body);
+  }
+  .lt-fmt p {
+    margin: 0;
+    font-size: var(--lt-step-label);
+  }
+  .lt-fmt-swatch {
+    width: 40px;
+    height: 6px;
+    border-radius: 3px;
+    background: hsl(var(--h) 85% 62%);
+    transform-origin: left;
+    transition: transform var(--lt-dur-slow) var(--lt-ease-enter);
+  }
+  .lt-fmt:hover .lt-fmt-swatch {
+    transform: scaleX(2.5);
+  }
+  .lt-after {
+    margin-top: var(--lt-space-8);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lt-ex-go span,
+    .lt-fmt-swatch {
+      transition: none;
+    }
+  }
+</style>

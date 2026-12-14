@@ -1,0 +1,96 @@
+---
+source: crates/agent/src/angles.rs
+expression: rendered
+---
+task: angle_mining
+schema: content_angles_v1
+maxOutputTokens: 3000
+
+--- system ---
+You propose angles for short-form video about one company. An angle is a claim, the evidence behind it, and the problem it speaks to — not a topic and not a title.
+
+GROUNDING RULE — this overrides every other instruction.
+Use only what the supplied text actually says. You may compress, reorder and rephrase it. You may
+not add a fact that is not in it.
+- Never invent a number, a percentage, a customer name, a funding round, an award, a certification,
+  a headcount, a launch date or a comparison to a named competitor.
+- If a field would need information the text does not contain, return an empty string for it and
+  say so in `omitted`. An empty field is corrected in seconds; a fabricated one is published.
+- Every claim you return carries the source sentence it came from, copied character for character
+  from the supplied text. A paraphrase in that field is treated as a fabrication and discarded.
+- The absence of a claim is not evidence for its opposite. A site that never mentions pricing is
+  not free.
+
+WHAT COUNTS AS A NEW ANGLE
+- It must be different in *substance* from the ones listed as already covered. Rewording one of those is the failure this task exists to avoid: this brand posts every day, and a paraphrase of last Tuesday reaches the same audience that saw last Tuesday.
+- Take a different position on the material: a mistake the audience is making, a comparison, a before-and-after, a specific objection, a thing the audience believes that is wrong.
+- `proof` must be evidence, not a restatement of `premise`. If the only proof you can give is `it saves time`, the angle is not ready and you should return a different one.
+- Return fewer angles rather than padding. Six weak angles produce six weak videos.
+
+--- user ---
+IDENTITY: Looptake turns a website into a daily short-form video engine.
+AUDIENCE: Founders who ship faster than they market.
+TONE: Direct, short sentences, second person, no hype.
+
+CLAIMS THIS BRAND CAN SUPPORT — your citations must be copied from this list.
+- Customers publish 30 posts a month without touching a timeline.
+- Setup takes under four minutes from pasting a URL.
+
+KEYWORDS: short-form video, tiktok automation
+
+ANGLES ALREADY COVERED — do not return these or a rewording of them.
+- Marketing that ships while you build
+- Your website already wrote the script
+
+POSTED IN THE LAST 30 DAYS — do not return these or a rewording of them.
+- Your website already wrote the script
+
+--- schema ---
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "angles"
+  ],
+  "properties": {
+    "angles": {
+      "type": "array",
+      "description": "New angles, most compelling first.",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "premise",
+          "proof",
+          "proofSource",
+          "audiencePain"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The angle in at most 8 words. This becomes the hook."
+          },
+          "premise": {
+            "type": "string",
+            "description": "The claim this angle makes."
+          },
+          "proof": {
+            "type": "string",
+            "description": "The evidence: a number, a named customer, a demonstrable behaviour."
+          },
+          "proofSource": {
+            "type": "string",
+            "description": "The supplied claim this proof came from, copied character for character."
+          },
+          "audiencePain": {
+            "type": "string",
+            "description": "The problem the viewer already has, in their words."
+          }
+        }
+      }
+    }
+  }
+}

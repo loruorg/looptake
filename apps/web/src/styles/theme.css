@@ -1,0 +1,357 @@
+/*
+  The theme: every colour, size, duration and easing on the site is a token here.
+
+  One palette, light. White ground, near-black ink, black as the action colour and pastels as
+  fills. Text pairings are at least 4.5:1 and meaningful non-text marks at least 3:1 (WCAG 2.1);
+  ratios are annotated.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* ── palette ──────────────────────────────────────────────────────────────
+     Two grounds. `bg` is the page; `surface` is anything raised off it: a card, a table head,
+     a code block, the nav when it has scrolled. */
+  --lt-bg: #ffffff;
+  --lt-surface: #fafafa;
+  --lt-ink: #09090b;       /* 19.90:1 on bg, 19.06:1 on surface */
+  --lt-ink-dim: #52525b;   /* 7.73:1 on bg,  7.41:1 on surface, 6.2:1 on any pastel */
+  --lt-ink-faint: #71717a; /* 4.83:1 on bg,  4.63:1 on surface. Not on a pastel fill. */
+
+  /* The action colour is black. White on it is 19.90:1. Accent text is ink, so a link reads
+     by its underline, not its hue. */
+  --lt-accent: #09090b;
+  --lt-accent-ink: #ffffff;
+  --lt-accent-text: #09090b;
+  --lt-blob: #09090b; /* Loopy, the mascot: a black body */
+
+  /* Two status colours. Signal is "this went up / this worked"; alert is "this failed / this is
+     expiring". Both carry white ink. */
+  --lt-signal: #047857;    /* 5.48:1 on bg; white on signal 5.48:1 */
+  --lt-alert: #c62348;     /* 5.62:1 on bg; white on alert 5.62:1 */
+  --lt-status-ink: #ffffff;
+
+  --lt-mark: #8e8e96;      /* 3.25:1 on bg: field outlines, quiet button borders, chart marks */
+  --lt-line: #e4e4e7;      /* hairline rules and card borders. Nothing is read from these. */
+  --lt-line-soft: #ececef; /* inner dividers inside a card */
+  --lt-muted: #f4f4f5;     /* hover wash, track of a meter, skeleton base */
+
+  /* ── pastels ──────────────────────────────────────────────────────────────
+     Fills, tints, gradients and illustration only, never text on white. Ink and ink-dim
+     both pass on every one of them, light and strong. */
+  --lt-pastel-lavender: #e9e3ff;
+  --lt-pastel-lavender-strong: #c8b6ff;
+  --lt-pastel-mint: #d3f5e4;
+  --lt-pastel-mint-strong: #9fe5c2;
+  --lt-pastel-peach: #ffe3d1;
+  --lt-pastel-peach-strong: #ffc4a3;
+  --lt-pastel-sky: #dcecff;
+  --lt-pastel-sky-strong: #a9cdff;
+  --lt-pastel-butter: #fff3bf;
+  --lt-pastel-butter-strong: #ffe27a;
+  --lt-pastel-rose: #ffe0ec;
+  --lt-pastel-rose-strong: #ffb3cf;
+
+  /* One pastel per kind of output, so colour carries meaning across the site and the app. */
+  --lt-kind-video: var(--lt-pastel-sky);
+  --lt-kind-video-strong: var(--lt-pastel-sky-strong);
+  --lt-kind-image: var(--lt-pastel-rose);
+  --lt-kind-image-strong: var(--lt-pastel-rose-strong);
+  --lt-kind-audio: var(--lt-pastel-mint);
+  --lt-kind-audio-strong: var(--lt-pastel-mint-strong);
+  --lt-kind-music: var(--lt-pastel-butter);
+  --lt-kind-music-strong: var(--lt-pastel-butter-strong);
+  --lt-kind-lipsync: var(--lt-pastel-peach);
+  --lt-kind-lipsync-strong: var(--lt-pastel-peach-strong);
+  --lt-kind-language: var(--lt-pastel-lavender);
+  --lt-kind-language-strong: var(--lt-pastel-lavender-strong);
+
+  /* ── gradients ────────────────────────────────────────────────────────────
+     The mesh sits behind heroes and empty states. The ring is the border of a selected card:
+     set it as a background on a padding-box/border-box pair, or rotate `--lt-ring-angle`. */
+  --lt-gradient-mesh:
+    radial-gradient(40% 50% at 18% 28%, var(--lt-pastel-lavender-strong) 0%, transparent 70%),
+    radial-gradient(36% 46% at 82% 22%, var(--lt-pastel-sky-strong) 0%, transparent 70%),
+    radial-gradient(40% 50% at 70% 82%, var(--lt-pastel-peach-strong) 0%, transparent 70%),
+    radial-gradient(34% 44% at 24% 86%, var(--lt-pastel-mint-strong) 0%, transparent 70%),
+    var(--lt-bg);
+  --lt-ring-angle: 0deg;
+  --lt-gradient-ring: conic-gradient(
+    from var(--lt-ring-angle),
+    var(--lt-pastel-lavender-strong),
+    var(--lt-pastel-sky-strong),
+    var(--lt-pastel-mint-strong),
+    var(--lt-pastel-butter-strong),
+    var(--lt-pastel-peach-strong),
+    var(--lt-pastel-rose-strong),
+    var(--lt-pastel-lavender-strong)
+  );
+  --lt-gradient-shimmer: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in oklab, var(--lt-bg) 70%, transparent) 50%,
+    transparent 80%
+  );
+
+  /* ── fonts ────────────────────────────────────────────────────────────────
+     Display: Bricolage Grotesque (variable: optical size, width, weight). Body: Schibsted
+     Grotesk, built for long text at small sizes. Mono: JetBrains Mono, only where characters
+     are data (keys, counts, JSON, curl).
+
+     Each stack names its metric-overridden fallback from fonts.css first; generic families are
+     the last resort. */
+  --lt-font-display: 'Bricolage Grotesque', 'Bricolage Fallback', system-ui, sans-serif;
+  --lt-font-body: 'Schibsted Grotesk', 'Schibsted Fallback', system-ui, sans-serif;
+  --lt-font-mono: 'JetBrains Mono', 'JetBrains Fallback', ui-monospace, 'SF Mono', 'Cascadia Mono', monospace;
+
+  /* ── scale ────────────────────────────────────────────────────────────────
+     Five steps. Elements take a step, not a size. Every step is a clamp, so no breakpoint jumps.
+     `--lt-step-body` has a 1rem floor so iOS does not zoom focused inputs. `--lt-step-ui` is the
+     compact control text (14px). */
+  --lt-step-hero: clamp(2.5rem, 1.2rem + 5.6vw, 5rem);
+  --lt-step-display: clamp(1.875rem, 1.3rem + 2.5vw, 3rem);
+  --lt-step-title: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);
+  --lt-step-body: clamp(1rem, 0.97rem + 0.14vw, 1.0625rem);
+  --lt-step-ui: 0.875rem;
+  --lt-step-label: 0.8125rem;
+
+  --lt-leading-hero: 0.98;
+  --lt-leading-display: 1.06;
+  --lt-leading-title: 1.2;
+  --lt-leading-body: 1.6;
+  --lt-leading-label: 1.4;
+
+  /* Headings keep the font's own spacing: no negative tracking at any size. */
+  --lt-tracking-hero: 0em;
+  --lt-tracking-display: 0em;
+  --lt-tracking-title: 0em;
+  --lt-tracking-body: 0em;
+  --lt-tracking-label: 0.01em;
+
+  /* Tracking for uppercase text. Use it only for a term that names a value beside it (a `<dt>`,
+     a column head) or a one-word badge, never for a kicker above a heading. */
+  --lt-tracking-caps: 0.08em;
+
+  /* Bricolage's width axis: display headings run slightly narrow. One value, because the subset
+     pins `wdth` (see scripts/subset-fonts.py). */
+  --lt-wdth-tight: 92;
+
+  /* ── space ────────────────────────────────────────────────────────────────
+     A closed set named by quarter-rem multiples (`space-4` is 1rem). Gaps take a step. */
+  --lt-space-1: 0.25rem;
+  --lt-space-2: 0.5rem;
+  --lt-space-3: 0.75rem;
+  --lt-space-4: 1rem;
+  --lt-space-5: 1.25rem;
+  --lt-space-6: 1.5rem;
+  --lt-space-8: 2rem;
+  --lt-space-12: 3rem;
+  --lt-space-16: 4rem;
+  --lt-space-20: 5rem;
+  --lt-space-24: 6rem;
+  --lt-space-32: 8rem;
+
+  /* ── measure and gutter ─────────────────────────────────────────────────── */
+  --lt-gutter: clamp(1.25rem, 5vw, 4rem);
+  --lt-rail: 76rem;
+  /* The wide rail: reference tables, the comparison grid and the application frame. */
+  --lt-rail-wide: 88rem;
+  --lt-measure: 66ch;
+
+  /* ── controls ─────────────────────────────────────────────────────────────
+     Compact sizes for the app and dense site widgets. Site buttons keep the 44px target. */
+  --lt-control-h: 2.25rem;    /* 36px input */
+  --lt-control-h-sm: 2rem;    /* 32px small button */
+  --lt-control-h-lg: 2.75rem; /* 44px page action */
+
+  /* ── surfaces ─────────────────────────────────────────────────────────────
+     Depth is a hairline plus a soft, cool shadow. `shadow-sm` on raised cards, `shadow` on
+     panels, `shadow-lift` on a hovered card, `shadow-pop` on popovers, menus and dialogs. */
+  --lt-radius-xs: 0.375rem;
+  --lt-radius-sm: 0.625rem;
+  --lt-radius: 0.75rem;
+  --lt-radius-lg: 1rem;
+  --lt-radius-xl: 1.5rem;
+  --lt-radius-pill: 999px;
+
+  --lt-shadow-xs: 0 1px 2px 0 rgb(9 9 11 / 0.05);
+  --lt-shadow-sm: 0 1px 3px 0 rgb(9 9 11 / 0.07), 0 1px 2px -1px rgb(9 9 11 / 0.06);
+  --lt-shadow: 0 1px 2px rgb(9 9 11 / 0.05), 0 8px 24px -12px rgb(9 9 11 / 0.12);
+  --lt-shadow-lift: 0 2px 4px rgb(9 9 11 / 0.05), 0 18px 40px -18px rgb(9 9 11 / 0.22);
+  --lt-shadow-pop: 0 0 0 1px rgb(9 9 11 / 0.06), 0 12px 32px -8px rgb(9 9 11 / 0.18),
+                   0 4px 8px -4px rgb(9 9 11 / 0.08);
+
+  /* Focus: black 2px with an offset, 19.90:1 against the ground. */
+  --lt-focus-width: 2px;
+  --lt-focus-offset: 2px;
+  --lt-focus-color: var(--lt-ink);
+
+  /* ── motion ───────────────────────────────────────────────────────────────
+     UI motion is 120-240ms. `enter` is ease-out for things that arrive, `exit` is ease-in for
+     things that leave, `move` is for an element that changes place, `spring` overshoots a
+     little and is for panels, palettes and sheets. Animate transform and opacity only. */
+  --lt-dur-fast: 120ms;
+  --lt-dur-ui: 180ms;
+  --lt-dur-enter: 240ms;
+  --lt-dur-slow: 640ms;
+
+  --lt-ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --lt-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --lt-ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+  --lt-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --lt-ease-spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067,
+    1.09 24.5%, 1.093 26.1%, 1.082 28.3%, 1.019 35.9%, 1.002 40.2%, 0.993 45.7%, 1.001 63.6%, 1
+  );
+  --lt-dur-spring: 480ms;
+
+  /* The delay between two items of a staggered list. */
+  --lt-stagger-step: 40ms;
+
+  /* The travel distance of an entrance and the lift of a hovered card. */
+  --lt-rise: 0.75rem;
+  --lt-lift: -3px;
+
+  /* The loop motif's cycle length. Everything that repeats derives from it so nothing drifts. */
+  --lt-loop-cycle: 8s;
+}
+
+/*
+  Night: the marketing site's palette. `Base.astro` puts `lt-site` on `<html>`, so the site is dark
+  by default and `/app` keeps the light palette above. `data-theme="light"` on `<html>` brings the
+  light palette back on the site.
+
+  Cinema at night: black ground, bone ink, one loud accent. The accent is REC, the red-orange of a
+  camera's record light: 5.8:1 on the ground, so it works as text, and black ink on it is 5.8:1, so
+  it works as a fill. It stays warm against cold night footage and does not fight skin tones in a
+  clip the way an acid green does. There is no second accent. Pastels collapse to the raised ground:
+  a fill is a step of grey, never a new hue.
+*/
+html.lt-site:not([data-theme='light']) {
+  color-scheme: dark;
+
+  --lt-bg: #0b0b0c;
+  --lt-surface: #161618;
+  --lt-ink: #f4f1ea;       /* 17.3:1 on bg, 15.9:1 on surface */
+  --lt-ink-dim: #b4b0a8;   /* 8.9:1 on bg,  8.2:1 on surface */
+  --lt-ink-faint: #8c8880; /* 5.5:1 on bg,  5.1:1 on surface */
+
+  --lt-accent: #ff4a1c;      /* REC. 5.8:1 on bg */
+  --lt-accent-ink: #0b0b0c;  /* 5.8:1 on the accent */
+  --lt-accent-text: #ff4a1c;
+  --lt-blob: #f4f1ea;
+
+  --lt-signal: #3ddc97;    /* 10.6:1 on bg; bg ink on it */
+  --lt-alert: #ff4a1c;
+  --lt-status-ink: #0b0b0c;
+
+  --lt-mark: #6f6c66;      /* 3.6:1 on bg */
+  --lt-line: #2a2a2d;
+  --lt-line-soft: #1f1f22;
+  --lt-muted: #1f1f22;
+
+  --lt-pastel-lavender: var(--lt-surface);
+  --lt-pastel-lavender-strong: #26262a;
+  --lt-pastel-mint: var(--lt-surface);
+  --lt-pastel-mint-strong: #26262a;
+  --lt-pastel-peach: var(--lt-surface);
+  --lt-pastel-peach-strong: #26262a;
+  --lt-pastel-sky: var(--lt-surface);
+  --lt-pastel-sky-strong: #26262a;
+  --lt-pastel-butter: var(--lt-surface);
+  --lt-pastel-butter-strong: var(--lt-accent);
+  --lt-pastel-rose: var(--lt-surface);
+  --lt-pastel-rose-strong: #26262a;
+
+  --lt-gradient-mesh: var(--lt-bg);
+  --lt-gradient-ring: conic-gradient(from var(--lt-ring-angle), var(--lt-accent), var(--lt-ink), var(--lt-accent));
+
+  --lt-shadow-xs: none;
+  --lt-shadow-sm: none;
+  --lt-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.8);
+  --lt-shadow-lift: 0 28px 56px -24px rgb(0 0 0 / 0.9);
+  --lt-shadow-pop: 0 16px 40px -8px rgb(0 0 0 / 0.8);
+
+  --lt-focus-color: var(--lt-accent);
+
+  /* Display type runs big on the site: the headline is the poster. */
+  --lt-step-hero: clamp(3.25rem, 1.2rem + 8vw, 9rem);
+  --lt-step-display: clamp(2.25rem, 1.1rem + 4.6vw, 5.5rem);
+  --lt-step-title: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
+  --lt-leading-hero: 0.9;
+  --lt-leading-display: 0.95;
+}
+
+/*
+  Tones: a section paints itself a block of colour and every component inside follows, because the
+  tone sets the same tokens the components read. Sections are told apart by these blocks and by
+  scale, never by a rule or a border.
+*/
+.lt-tone-bone {
+  --lt-bg: #f4f1ea;
+  --lt-surface: #e8e4da;
+  --lt-ink: #0b0b0c;       /* 17.3:1 */
+  --lt-ink-dim: #46433d;   /* 9.0:1 */
+  --lt-ink-faint: #5f5b54; /* 6.0:1 */
+  --lt-accent: #0b0b0c;
+  --lt-accent-ink: #f4f1ea;
+  --lt-accent-text: #b82e0c; /* REC darkened for text on bone: 5.6:1 */
+  --lt-line: #d6d1c5;
+  --lt-muted: #e8e4da;
+  --lt-focus-color: #0b0b0c;
+  color-scheme: light;
+  background: var(--lt-bg);
+  color: var(--lt-ink);
+}
+
+.lt-tone-rec {
+  --lt-bg: #ff4a1c;
+  --lt-surface: #e8400f;
+  --lt-ink: #0b0b0c;       /* 5.8:1 */
+  --lt-ink-dim: #2b0e05;   /* 5.3:1 */
+  --lt-ink-faint: #2b0e05;
+  --lt-accent: #0b0b0c;
+  --lt-accent-ink: #f4f1ea;
+  --lt-accent-text: #0b0b0c;
+  --lt-line: #0b0b0c;
+  --lt-muted: #e8400f;
+  --lt-focus-color: #0b0b0c;
+  background: var(--lt-bg);
+  color: var(--lt-ink);
+}
+
+.lt-tone-night {
+  background: var(--lt-bg);
+  color: var(--lt-ink);
+}
+
+.lt-tone-ink {
+  --lt-bg: #000000;
+  background: var(--lt-bg);
+  color: var(--lt-ink);
+}
+
+/* `--lt-ring-angle` is typed so a selected card's gradient border can rotate. */
+@property --lt-ring-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+/*
+  Reduced motion: state still changes (colour, opacity) but nothing travels. Durations collapse
+  to near zero so `transitionend` still fires.
+*/
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lt-dur-fast: 1ms;
+    --lt-dur-ui: 1ms;
+    --lt-dur-enter: 1ms;
+    --lt-dur-slow: 1ms;
+    --lt-dur-spring: 1ms;
+    --lt-stagger-step: 0ms;
+    --lt-rise: 0rem;
+    --lt-lift: 0px;
+    --lt-loop-cycle: 0s;
+  }
+}

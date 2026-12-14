@@ -1,0 +1,798 @@
+---
+source: crates/render/src/timeline.rs
+assertion_line: 1168
+expression: frames
+---
+[
+  {
+    "index": 0,
+    "time_us": 0,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 1,
+    "time_us": 41666,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 111,
+            "offset_y_px": 45,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 142,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 65893
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 2,
+    "time_us": 83333,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 184,
+            "offset_y_px": 22,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 284,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 66251
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 3,
+    "time_us": 125000,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 227,
+            "offset_y_px": 9,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 426,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 66608
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 4,
+    "time_us": 166666,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 248,
+            "offset_y_px": 2,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 568,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 66966
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 5,
+    "time_us": 208333,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 711,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 67323
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 6,
+    "time_us": 250000,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 853,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 67681
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 7,
+    "time_us": 291666,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 995,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 68038
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 8,
+    "time_us": 333333,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 252,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 68396
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 9,
+    "time_us": 375000,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 227,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 68753
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 10,
+    "time_us": 416666,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 152,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 69111
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 11,
+    "time_us": 458333,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 69468
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 12,
+    "time_us": 500000,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 69468
+      },
+      {
+        "slide": 1,
+        "alpha": 0,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 0
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 13,
+    "time_us": 541666,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 69468
+      },
+      {
+        "slide": 1,
+        "alpha": 53,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 87,
+            "offset_y_px": 0,
+            "scale_q": 954,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 286
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 14,
+    "time_us": 583333,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 69468
+      },
+      {
+        "slide": 1,
+        "alpha": 106,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 152,
+            "offset_y_px": 0,
+            "scale_q": 1001,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 515
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 15,
+    "time_us": 625000,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 69468
+      },
+      {
+        "slide": 1,
+        "alpha": 159,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 197,
+            "offset_y_px": 0,
+            "scale_q": 1027,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 691
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 16,
+    "time_us": 666666,
+    "layers": [
+      {
+        "slide": 0,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 69468
+      },
+      {
+        "slide": 1,
+        "alpha": 212,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 227,
+            "offset_y_px": 0,
+            "scale_q": 1037,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 820
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 17,
+    "time_us": 708333,
+    "layers": [
+      {
+        "slide": 1,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 244,
+            "offset_y_px": 0,
+            "scale_q": 1037,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 911
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 18,
+    "time_us": 750000,
+    "layers": [
+      {
+        "slide": 1,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 252,
+            "offset_y_px": 0,
+            "scale_q": 1032,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 970
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 19,
+    "time_us": 791666,
+    "layers": [
+      {
+        "slide": 1,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1026,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1004
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 20,
+    "time_us": 833333,
+    "layers": [
+      {
+        "slide": 1,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1019
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 21,
+    "time_us": 875000,
+    "layers": [
+      {
+        "slide": 1,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 22,
+    "time_us": 916666,
+    "layers": [
+      {
+        "slide": 1,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  },
+  {
+    "index": 23,
+    "time_us": 958333,
+    "layers": [
+      {
+        "slide": 1,
+        "alpha": 255,
+        "offset_x_px": 0,
+        "boxes": [
+          {
+            "index": 0,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          },
+          {
+            "index": 1,
+            "alpha": 255,
+            "offset_y_px": 0,
+            "scale_q": 1024,
+            "reveal_q": 1024,
+            "count_q": 1024
+          }
+        ],
+        "media_zoom": 65536
+      }
+    ],
+    "background_zoom": 65536
+  }
+]

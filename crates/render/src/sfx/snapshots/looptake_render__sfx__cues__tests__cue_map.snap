@@ -1,0 +1,46 @@
+---
+source: crates/render/src/sfx/cues.rs
+expression: "cue_map(&every_hit(), &[])"
+---
+[
+  {
+    "atMs": 0,
+    "sound": "impact"
+  },
+  {
+    "atMs": 2000,
+    "sound": "whoosh"
+  },
+  {
+    "atMs": 3200,
+    "sound": "pop"
+  },
+  {
+    "atMs": 4500,
+    "sound": "whoosh"
+  },
+  {
+    "atMs": 5000,
+    "sound": "pop"
+  },
+  {
+    "atMs": 6000,
+    "sound": "whoosh"
+  },
+  {
+    "atMs": 6600,
+    "sound": "tick"
+  },
+  {
+    "atMs": 7200,
+    "sound": "tick"
+  },
+  {
+    "atMs": 8400,
+    "sound": "tick"
+  },
+  {
+    "atMs": 9000,
+    "sound": "ding"
+  }
+]

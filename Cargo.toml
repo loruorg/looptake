@@ -1,0 +1,177 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/core",
+  "crates/db",
+  "crates/storage",
+  "crates/providers",
+  "crates/render",
+  "crates/agent",
+  "apps/api",
+  "apps/worker",
+  "apps/server",
+  "apps/cli",
+  "tests/e2e",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "AGPL-3.0-only"
+authors = ["Looptake"]
+repository = "https://github.com/loruorg/looptake"
+
+[workspace.dependencies]
+# ---- internal ----
+looptake-core = { path = "crates/core" }
+looptake-db = { path = "crates/db" }
+looptake-storage = { path = "crates/storage" }
+looptake-providers = { path = "crates/providers" }
+looptake-render = { path = "crates/render" }
+looptake-agent = { path = "crates/agent" }
+
+# ---- async runtime ----
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal", "fs", "process", "time", "sync", "io-util"] }
+tokio-util = { version = "0.7", features = ["io", "rt"] }
+futures = "0.3"
+async-trait = "0.1"
+
+# ---- http server ----
+axum = { version = "0.8", features = ["macros", "multipart"] }
+axum-extra = { version = "0.12", features = ["typed-header", "cookie"] }
+tower = { version = "0.5", features = ["util", "limit", "timeout"] }
+tower-http = { version = "0.7", features = ["trace", "cors", "compression-full", "limit", "timeout", "catch-panic", "request-id", "sensitive-headers", "normalize-path", "fs"] }
+
+# ---- http client ----
+# No `system-proxy`: an ambient HTTP_PROXY must not route provider traffic (brand context, OAuth
+# tokens) through an unconfigured host.
+reqwest = { version = "0.13", default-features = false, features = ["json", "query", "stream", "rustls", "charset", "http2", "multipart"] }
+
+# Mail for self-hosted installs (`LOOPTAKE_SMTP_URL`). rustls with ring, as the other clients.
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "pool", "hostname", "tokio1-rustls-tls"] }
+
+# ---- data ----
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "postgres", "uuid", "chrono", "json", "macros", "migrate"] }
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+# `serde` is on workspace-wide: `Tz` in `Cadence` is serialised (as the IANA name) by several
+# crates that must agree.
+chrono-tz = { version = "0.10", features = ["serde"] }
+
+# ---- storage ----
+aws-sdk-s3 = { version = "1", default-features = false, features = ["rt-tokio", "behavior-version-latest", "sigv4a"] }
+aws-config = { version = "1", default-features = false, features = ["rt-tokio", "behavior-version-latest"] }
+aws-credential-types = "1"
+
+# ---- auth & crypto ----
+argon2 = "0.6"
+# The RustCrypto crates move together: all of these must share one `digest` / `crypto-common`
+# generation (today 0.11 / 0.2), or a `sha2::Sha256` from one cannot be another's type parameter.
+hkdf = "0.13"
+chacha20poly1305 = "0.11"
+sha2 = "0.11"
+# TOTP uses HMAC-SHA-1: several authenticator apps ignore the `algorithm` parameter.
+sha1 = "0.11"
+hmac = "0.13"
+base64 = "0.23"
+rand = "0.10"
+subtle = "2"
+zeroize = { version = "1", features = ["derive"] }
+
+# ---- rendering ----
+# Pure-Rust raster and glyph rasterisation. The deck model is already a box tree, so no SVG stack.
+tiny-skia = "0.12"
+fontdue = "0.9"
+png = "0.18"
+
+# ---- observability ----
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
+
+# ---- errors ----
+thiserror = "2"
+anyhow = "1"
+
+# ---- utility ----
+dotenvy = "0.15"
+governor = "0.10"
+moka = { version = "0.12", features = ["future"] }
+mime_guess = "2"
+bytes = "1"
+itertools = "0.15"
+strum = { version = "0.28", features = ["derive"] }
+regex = "1"
+once_cell = "1"
+parking_lot = "0.13"
+url = { version = "2", features = ["serde"] }
+percent-encoding = "2"
+# Cloudflare's streaming HTML rewriter. Fills the share page shells by CSS selector
+# (`apps/api/src/web/share.rs`).
+lol_html = "3"
+clap = { version = "4", features = ["derive", "env"] }
+
+# ---- testing ----
+insta = { version = "1", features = ["json", "redactions"] }
+wiremock = "0.6"
+pretty_assertions = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+# Deny. The lists are in clippy.toml. Renders are cached by content hash, so they must be
+# byte-identical across machines.
+disallowed_methods = "deny"
+disallowed_types = "deny"
+
+# No panics in handlers or workers. Lints rather than `disallowed-methods`, so
+# `allow-unwrap-in-tests` in clippy.toml still applies.
+unwrap_used = "deny"
+expect_used = "deny"
+
+# Noise we accept in an application (as opposed to a library) codebase.
+module_name_repetitions = "allow"
+similar_names = "allow"
+many_single_char_names = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+too_many_lines = "allow"
+struct_excessive_bools = "allow"
+# `assert!(x.is_empty())` reads as the claim the test makes; `assert_eq!(x, [] as [T; 0])` does not.
+assert_is_empty = "allow"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+panic = "unwind"
+
+# Overflow checks in release for render and core: renders are cached by deck hash, so a silent
+# wrap would cache wrong pixels. A panic is retriable.
+[profile.release.package.looptake-render]
+overflow-checks = true
+[profile.release.package.looptake-core]
+overflow-checks = true
+
+# Fast iteration: the dependency graph is large, so keep deps optimised while leaving our own
+# crates cheap to rebuild.
+[profile.dev.package."*"]
+opt-level = 2
+
+# No debug info in dev and test: it is about two thirds of `target/`. Backtraces still have frame
+# names. Set `debug = 1` locally to use a debugger.
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0

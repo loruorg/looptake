@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import LinkCard from '../../components/LinkCard.astro';
+import { ROUNDUPS } from '../../data/best';
+import { itemListSchema, webPageSchema, type ListItemEntry } from '../../lib/schema';
+import { SITE_NAME } from '../../lib/site';
+
+const TITLE = 'Best AI video tools for short-form, ranked';
+const DESCRIPTION =
+  'Ranked guides to the best AI video generators, faceless and UGC tools, clippers, agency tools and TikTok automation, each with a fair strength and limit per tool.';
+
+const items: readonly ListItemEntry[] = ROUNDUPS.map((r) => ({
+  name: r.title,
+  href: `/best/${r.slug}`,
+  description: r.lede,
+}));
+
+const withUs = ROUNDUPS.filter((r) => r.items.some((i) => i.name === SITE_NAME)).length;
+const firstPlace = ROUNDUPS.filter((r) => r.items[0]?.name === SITE_NAME).length;
+
+const RULES = [
+  { title: 'Criteria first', body: 'Every guide states what it ranks on before it lists a tool.' },
+  { title: 'A limit for every tool', body: 'Each row has a real weakness, ours included.' },
+  {
+    title: 'Ours is marked',
+    body: `${SITE_NAME} is on ${withUs} of ${ROUNDUPS.length} lists and first on ${firstPlace}. Every guide says who should pick something else.`,
+  },
+];
+---
+
+<Base
+  title={TITLE}
+  description={DESCRIPTION}
+  crumbs={[]}
+  schema={[itemListSchema(items, `Best-of guides from ${SITE_NAME}`), webPageSchema(TITLE, DESCRIPTION, '/best')]}
+>
+  <PageHero
+    title="Best AI video tools, ranked"
+    lede={`${ROUNDUPS.length} short guides for the tools that make and post TikToks, Reels and Shorts.`}
+    kicker="Best-of guides"
+    mood="happy"
+    cta={{ href: '/app/sign-up', label: 'Try Looptake free' }}
+    secondary={{ href: '/compare', label: 'Comparisons' }}
+  />
+
+  <Section title="All guides" id="all">
+    <div class="lt-grid" data-stagger>
+      {
+        ROUNDUPS.map((r) => (
+          <div class="lt-cell">
+            <LinkCard href={`/best/${r.slug}`} title={r.title} blurb={r.lede} meta={`${r.items.length} tools`} />
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section title="How we rank" narrow raised id="method">
+    <ul class="lt-rules" role="list" data-stagger>
+      {
+        RULES.map((r) => (
+          <li class="lt-card">
+            <h3>{r.title}</h3>
+            <p class="lt-dim">{r.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="Related" id="next">
+    <div class="lt-grid" data-stagger>
+      <div class="lt-cell">
+        <LinkCard href="/compare" title="Comparisons" blurb="Looptake against one tool: verdict, feature table and a clear pick." />
+      </div>
+      <div class="lt-cell">
+        <LinkCard href="/alternatives" title="Alternatives" blurb="Other options for each popular AI video tool." />
+      </div>
+      <div class="lt-cell">
+        <LinkCard href="/ai-video-generator" title="AI video generator" blurb="One sentence in, a finished viral short out." />
+      </div>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-cell {
+    display: grid;
+  }
+  .lt-rules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+  .lt-rules li {
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+  .lt-rules h3,
+  .lt-rules p {
+    margin: 0;
+  }
+</style>

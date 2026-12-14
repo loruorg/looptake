@@ -1,0 +1,17 @@
+---
+/** One preset page, through the shared family template. */
+import FamilyPage from '../../components/site/FamilyPage.astro';
+import { MOVE_PAGES, type PresetPage } from '../../data/presetPages';
+
+export function getStaticPaths() {
+  return MOVE_PAGES.map((preset) => ({ params: { slug: preset.page.slug }, props: { preset } }));
+}
+
+interface Props {
+  readonly preset: PresetPage;
+}
+
+const { preset } = Astro.props;
+---
+
+<FamilyPage page={preset.page} path={preset.href} crumbs={[{ name: 'Camera moves', href: '/camera-moves' }]} />

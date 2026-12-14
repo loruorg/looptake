@@ -1,0 +1,280 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import FaqList from '../components/FaqList.astro';
+import LinkCard from '../components/LinkCard.astro';
+import ContentScore from '../components/app/ContentScore';
+import { CRITERIA, WEIGHT_TOTAL } from '../lib/score';
+import { toolSchema, howToSchema, faqSchema, type FaqEntry } from '../lib/schema';
+
+const criterionCount = CRITERIA.length;
+
+const steps = [
+  {
+    title: 'Paste the first line',
+    body: 'The first text on screen, or the first sentence spoken. Not the caption.',
+  },
+  {
+    title: 'Read the weakest row',
+    body: `The total ranks a batch. The ${criterionCount} rows tell you what to fix, with the words that earned or cost points.`,
+  },
+  {
+    title: 'Rewrite and score again',
+    body: 'Fix one row at a time. Watch what the change costs in the other rows.',
+  },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Is my text uploaded?',
+    a: 'No. The score runs in this tab. Nothing is sent or stored.',
+  },
+  {
+    q: 'Does a high score mean views?',
+    a: 'No. It ranks hooks against each other. Visuals, sound, pacing and the account also decide views.',
+  },
+  {
+    q: 'Does Looptake use this score?',
+    a: 'Yes. Every hook Looptake writes gets the same score, so the strongest ideas come first.',
+  },
+];
+
+const more = [
+  { href: '/caption-length-checker', title: 'Caption length checker', blurb: 'Check a caption against every platform limit.' },
+  { href: '/free-ai-ugc-generator', title: 'Free AI UGC generator', blurb: 'Turn a hook into a UGC-style video.' },
+  { href: '/viral-content-principles', title: 'Viral content principles', blurb: 'Why hooks, loops and captions work.' },
+  { href: '/resources', title: 'All free tools', blurb: 'Every free tool in one place.' },
+];
+---
+
+<Base
+  title={`Hook analyzer: score a video hook out of ${WEIGHT_TOTAL}`}
+  description={`Free hook analyzer for TikTok, Reels and Shorts. Paste a hook, get a score out of ${WEIGHT_TOTAL} per criterion and the exact words that earned or cost points.`}
+  crumbs={[]}
+  schema={[
+    toolSchema(
+      'Hook analyzer',
+      `A free scorer that grades a short-form video hook out of ${WEIGHT_TOTAL} across weighted criteria.`,
+      '/hook-analyzer',
+    ),
+    howToSchema(
+      'How to score a video hook',
+      'Paste the first line of a short-form video, read the weakest criterion, and rewrite for it.',
+      steps.map((step) => ({ name: step.title, text: step.body })),
+    ),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    title="Hook analyzer"
+    lede={`Paste the first line of a video. Get a score out of ${WEIGHT_TOTAL}, row by row. Free, and it runs in your browser.`}
+  />
+
+  <Section tight title="Score a hook" id="tool">
+    <div class="lt-tool-panel lt-scorer">
+      <ContentScore client:idle />
+    </div>
+    <p class="lt-tool-note lt-label lt-faint">No account. Nothing leaves this tab.</p>
+  </Section>
+
+  <Section title="How to use it" raised id="how">
+    <Steps steps={steps} />
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section title="More free tools" id="more">
+    <ul class="lt-more" role="list" data-stagger>
+      {
+        more.map((m) => (
+          <li class="lt-lift">
+            <LinkCard href={m.href} title={m.title} blurb={m.blurb} />
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+  <Section title="Get the whole video" narrow centered id="cta">
+    <div class="lt-cluster" style="justify-content:center" data-reveal>
+      <p class="lt-lede">Looptake writes scored hooks, then builds and posts the video.</p>
+      <a class="lt-btn lt-btn-primary" href="/ai-video-generator">Try the AI video generator</a>
+    </div>
+  </Section>
+
+</Base>
+
+<style>
+  .lt-tool-note {
+    margin-top: var(--lt-space-4);
+    max-width: 52rem;
+  }
+
+  .lt-more {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+
+  /* The island renders its own DOM, so its rules are :global. */
+  .lt-scorer {
+    max-width: 64rem;
+  }
+
+  .lt-scorer :global(.lt-score) {
+    display: grid;
+    gap: var(--lt-space-6);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+    align-items: start;
+  }
+
+  .lt-scorer :global(.lt-score-panel) {
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-scorer :global(.lt-score-input) {
+    min-height: 6rem;
+    padding: var(--lt-space-4);
+    font-family: var(--lt-font-display);
+    font-size: var(--lt-step-title);
+    line-height: 1.3;
+    font-weight: 650;
+  }
+
+  .lt-scorer :global(.lt-score-input::placeholder) {
+    font-weight: 400;
+  }
+
+  .lt-scorer :global(.lt-score-count) {
+    margin: 0;
+  }
+
+  .lt-scorer :global(.lt-score-preset) {
+    min-height: 2.25rem;
+    padding-block: var(--lt-space-2);
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-scorer :global(.lt-score-verdict) {
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    padding: var(--lt-space-6);
+    display: grid;
+    gap: var(--lt-space-3);
+    justify-items: start;
+  }
+
+  .lt-scorer :global(.lt-score-total) {
+    font-family: var(--lt-font-display);
+    font-size: var(--lt-step-hero);
+    line-height: 0.9;
+    font-weight: 700;
+    letter-spacing: var(--lt-tracking-hero);
+    display: flex;
+    align-items: baseline;
+    gap: var(--lt-space-2);
+    margin: 0;
+  }
+
+  .lt-scorer :global(.lt-score-advice),
+  .lt-scorer :global(.lt-score-weakest) {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+  }
+
+  .lt-scorer :global(.lt-score-rows) {
+    grid-column: 1 / -1;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  }
+
+  .lt-scorer :global(.lt-score-row) {
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    padding: var(--lt-space-4);
+    display: grid;
+    gap: var(--lt-space-2);
+    align-content: start;
+  }
+
+  .lt-scorer :global(.lt-score-row-head) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-scorer :global(.lt-score-row-head h3) {
+    font-size: var(--lt-step-body);
+    font-weight: 650;
+  }
+
+  .lt-scorer :global(.lt-score-points) {
+    margin: 0;
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-scorer :global(.lt-score-bar) {
+    height: 0.25rem;
+    background: color-mix(in oklab, var(--lt-mark) 40%, transparent);
+  }
+
+  .lt-scorer :global(.lt-score-note) {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+  }
+
+  .lt-scorer :global(.lt-score-chips) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-scorer :global(.lt-score-chip) {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-step-label);
+    border-radius: var(--lt-radius-sm);
+    padding: 0.1rem var(--lt-space-2);
+    border: 1px solid var(--lt-line);
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-scorer :global(.lt-score-chip-hit) {
+    color: var(--lt-signal);
+    border-color: color-mix(in oklab, var(--lt-signal) 40%, transparent);
+  }
+
+  .lt-scorer :global(.lt-score-chip-miss) {
+    color: var(--lt-alert);
+    border-color: color-mix(in oklab, var(--lt-alert) 40%, transparent);
+  }
+
+  /* Cards sit on the page ground inside the surface panel. */
+  .lt-scorer :global(.lt-score-verdict),
+  .lt-scorer :global(.lt-score-row) {
+    background: var(--lt-bg);
+  }
+
+  @media (max-width: 60rem) {
+    .lt-scorer :global(.lt-score) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

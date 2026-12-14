@@ -1,0 +1,322 @@
+---
+/**
+ * The logo: Loopy and the name. SVG and CSS only, so it runs in the script-free header.
+ *
+ * The body loops every 8s: it breathes twice, its top sways and lags the middle like jelly, and
+ * a slow wave runs round the outline. Body and face are SMIL on one clock, so the face rides the
+ * body exactly. The eyes run on their own 10s CSS cycle: blinks, and a glance at the name where
+ * the eyes lead and the face follows. Hover stretches it up, hover and keyboard focus make it
+ * smile, press squashes it, and reduced motion shows the rest pose.
+ *
+ * The keyframes are computed here at build time and ship as static markup.
+ */
+type Pt = readonly [number, number];
+
+/** The rest outline: a move, then four cubics as control, control, anchor. */
+const REST: readonly Pt[] = [
+  [18.4, 3.8],
+  [26.2, 3.8], [30.9, 9], [30.9, 17.2],
+  [30.9, 25.4], [29.4, 28.1], [16, 28.1],
+  [2.8, 28.1], [1.1, 25.9], [1.1, 20.4],
+  [1.1, 13.4], [9.6, 3.8], [18.4, 3.8],
+];
+const FLOOR = 28.1;
+const MID: Pt = [16, 16.6];
+const HEIGHT = FLOOR - 3.8;
+/** Where the face sits on the body. */
+const FACE: Pt = [19.4, 14.6];
+
+const LOOP_S = 8;
+/** Sampled phases per loop; the morph is linear between them. */
+const FRAMES = 24;
+/** Squash and stretch, as a fraction of height, twice per loop. */
+const BREATH = 0.03;
+/** Sway of the top in viewBox units, and how far behind the middle it runs, in loops. */
+const SWAY = 1.1;
+const LAG = 0.1;
+/** The wave round the outline, as a fraction of radius. */
+const WAVE = 0.035;
+
+const TAU = Math.PI * 2;
+const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+const num = (n: number) => String(Math.round(n * 10) / 10).replace(/^(-?)0\./, '$1.');
+const pt = ([x, y]: Pt) => `${num(x)} ${num(y)}`;
+
+/** Where a point of the rest body is at loop phase `th`. The floor stays put. */
+function deform([x, y]: Pt, th: number, wave = true): Pt {
+  const up = clamp((FLOOR - y) / HEIGHT, 0, 1);
+  if (wave) {
+    const w = Math.sin(2 * Math.atan2(y - MID[1], x - MID[0]) - th) * WAVE * clamp((FLOOR - y) / 5, 0, 1);
+    x = MID[0] + (x - MID[0]) * (1 + w);
+    y = MID[1] + (y - MID[1]) * (1 + w);
+  }
+  const b = Math.sin(2 * th) * BREATH;
+  x = MID[0] + (x - MID[0]) * (1 - 0.6 * b);
+  y = FLOOR - (FLOOR - y) * (1 + b);
+  return [x + SWAY * up * up * Math.cos(th - TAU * LAG * up), y];
+}
+
+/** The body at phase `th`. Each anchor's handles move with the anchor's local Jacobian, so the outline stays smooth. */
+function body(th: number): string {
+  const e = 0.01;
+  const out: Pt[] = [...REST];
+  for (let i = 0; i < 12; i += 3) {
+    const [ax, ay] = REST[i];
+    const [x, y] = deform(REST[i], th);
+    const [xr, yr] = deform([ax + e, ay], th);
+    const [xl, yl] = deform([ax - e, ay], th);
+    const [xd, yd] = deform([ax, ay + e], th);
+    const [xu, yu] = deform([ax, ay - e], th);
+    const move = ([hx, hy]: Pt): Pt => [
+      x + ((xr - xl) * (hx - ax) + (xd - xu) * (hy - ay)) / (2 * e),
+      y + ((yr - yl) * (hx - ax) + (yd - yu) * (hy - ay)) / (2 * e),
+    ];
+    out[i] = [x, y];
+    out[i + 1] = move(REST[i + 1]);
+    out[(i + 11) % 12] = move(REST[(i + 11) % 12]);
+  }
+  out[12] = out[0];
+  return outline(out);
+}
+
+function outline(p: readonly Pt[]): string {
+  let d = `M${pt(p[0])}`;
+  for (let i = 1; i < p.length; i += 3) d += `C${pt(p[i])} ${pt(p[i + 1])} ${pt(p[i + 2])}`;
+  return `${d}Z`;
+}
+
+/** The face's offset at phase `th`: it rides the breath and the sway. */
+function ride(th: number): string {
+  const [x, y] = deform(FACE, th, false);
+  return pt([x - FACE[0], y - FACE[1]]);
+}
+
+const phases = Array.from({ length: FRAMES + 1 }, (_, k) => (TAU * k) / FRAMES);
+const bodyFrames = phases.map(body);
+const rideFrames = phases.map(ride);
+const dur = `${LOOP_S}s`;
+---
+
+<span class="lt-wordmark">
+  <svg class="lt-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+    <g class="lt-mark-pose">
+      <path class="lt-mark-body lt-mark-still" d={outline(REST)}></path>
+      <path class="lt-mark-body lt-mark-live" d={bodyFrames[0]}>
+        <animate attributeName="d" dur={dur} repeatCount="indefinite" values={bodyFrames.join(';')}></animate>
+      </path>
+      <g class="lt-mark-ride" transform={`translate(${rideFrames[0]})`}>
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          dur={dur}
+          repeatCount="indefinite"
+          values={rideFrames.join(';')}></animateTransform>
+        <g transform="translate(19.4 14.6) rotate(-10)">
+          <g class="lt-mark-look">
+            <path class="lt-mark-mouth" d="M-4 2.6Q.6 7.4 5.2 2.6"></path>
+            <g class="lt-mark-eyes">
+              <g class="lt-mark-open">
+                <g class="lt-mark-blink">
+                  <ellipse cx="-4.3" cy="-3.2" rx="1.7" ry="2.6"></ellipse>
+                  <ellipse cx="4.3" cy="-3.2" rx="1.7" ry="2.6"></ellipse>
+                </g>
+              </g>
+              <path class="lt-mark-happy" d="M-5.9-2.4Q-4.3-5.4-2.7-2.4M2.7-2.4Q4.3-5.4 5.9-2.4"></path>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <span class="lt-wordmark-text">Looptake</span>
+</span>
+
+<style>
+  .lt-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    color: var(--lt-ink);
+  }
+  .lt-wordmark-text {
+    font-family: var(--lt-font-display);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .lt-mark {
+    overflow: visible;
+  }
+  .lt-mark-body {
+    fill: var(--lt-blob, #09090b);
+  }
+  .lt-mark-still {
+    display: none;
+  }
+  .lt-mark-ride {
+    fill: var(--lt-blob-face, #fff);
+    stroke: var(--lt-blob-face, #fff);
+    stroke-linecap: round;
+  }
+  .lt-mark-mouth,
+  .lt-mark-happy {
+    fill: none;
+  }
+  .lt-mark-mouth {
+    stroke-width: 2.2;
+  }
+  .lt-mark-happy {
+    stroke-width: 1.7;
+  }
+  .lt-mark-open {
+    stroke: none;
+  }
+
+  /* Hover and press move the whole body, anchored on the floor. */
+  .lt-mark-pose {
+    transform-origin: 16px 28.1px;
+    transition: transform var(--lt-dur-spring) var(--lt-ease-spring);
+  }
+  .lt-mark-mouth,
+  .lt-mark-open,
+  .lt-mark-happy {
+    transform-box: fill-box;
+    transition:
+      transform var(--lt-dur-ui) var(--lt-ease-enter),
+      opacity var(--lt-dur-fast) var(--lt-ease-enter);
+  }
+  .lt-mark-mouth {
+    transform-origin: 50% 0;
+  }
+  .lt-mark-open,
+  .lt-mark-happy {
+    transform-origin: 50% 70%;
+  }
+  .lt-mark-happy {
+    opacity: 0;
+    transform: scaleY(0.3);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :global(a:hover) .lt-mark-pose {
+      transform: scale(0.95, 1.07);
+    }
+  }
+  :global(a:active) .lt-mark-pose {
+    transform: scale(1.07, 0.9);
+    transition-duration: var(--lt-dur-fast);
+    transition-timing-function: var(--lt-ease-enter);
+  }
+  :global(a:is(:hover, :focus-visible)) .lt-mark-open {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  :global(a:is(:hover, :focus-visible)) .lt-mark-happy {
+    opacity: 1;
+    transform: none;
+  }
+  :global(a:is(:hover, :focus-visible)) .lt-mark-mouth {
+    transform: scale(1.12, 1.3);
+  }
+
+  /*
+    The eyes: blink at 1.8s; at 3.6s blink and glance at the name, the eyes first and the face
+    after; look back at 5.8s; blink twice at 7.8s. The curves are the theme's exit, enter and move
+    curves written out, because var() does not resolve inside @keyframes.
+  */
+  .lt-mark-blink {
+    transform-box: fill-box;
+    transform-origin: 50% 65%;
+    animation: lt-mark-blink 10s infinite;
+  }
+  .lt-mark-eyes {
+    animation: lt-mark-saccade 10s infinite;
+  }
+  .lt-mark-look {
+    animation: lt-mark-glance 10s infinite;
+  }
+  @keyframes lt-mark-blink {
+    0%,
+    18%,
+    36%,
+    78%,
+    81% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+    }
+    18.6%,
+    36.6%,
+    78.6%,
+    81.6% {
+      transform: scaleY(0.1);
+      animation-timing-function: linear;
+    }
+    18.9%,
+    36.9%,
+    78.9%,
+    81.9% {
+      transform: scaleY(0.1);
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    20.2%,
+    38.2%,
+    80%,
+    83%,
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes lt-mark-saccade {
+    0%,
+    36% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    37%,
+    57.6% {
+      transform: translate(0.6px, -0.15px);
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    58.4%,
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes lt-mark-glance {
+    0%,
+    36.4% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    39.6%,
+    58.4% {
+      transform: translate(0.5px, 0);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    61.6%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lt-mark-live {
+      display: none;
+    }
+    .lt-mark-still {
+      display: inline;
+    }
+    .lt-mark-ride {
+      transform: none;
+    }
+    .lt-mark-blink,
+    .lt-mark-eyes,
+    .lt-mark-look {
+      animation: none;
+    }
+    .lt-mark-pose,
+    :global(a:hover) .lt-mark-pose,
+    :global(a:active) .lt-mark-pose {
+      transform: none;
+    }
+  }
+</style>

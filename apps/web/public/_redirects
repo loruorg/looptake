@@ -1,0 +1,41 @@
+# Token-in-path app pages served by one static shell each.
+/review/*  /review  200
+/report/*  /report  200
+
+# Pages retired in the studio relaunch, sent to their nearest new page.
+/use-cases/faceless-videos  /use-cases/explainer-videos  301
+/use-cases/ai-influencer-for-your-brand  /use-cases/ai-ugc-ads  301
+/use-cases/product-demo-videos  /use-cases/ai-product-video  301
+/use-cases/tiktok-slideshows  /use-cases/explainer-videos  301
+/use-cases/reddit-story-videos  /use-cases/ai-series  301
+/use-cases/green-screen-memes  /use-cases  301
+/use-cases/ranking-videos  /use-cases/explainer-videos  301
+/use-cases/repurpose-blog-to-shorts  /use-cases/explainer-videos  301
+/use-cases/product-launch-content  /use-cases/ai-product-video  301
+/use-cases/recruiting-videos  /use-cases  301
+/compare/looptake-vs-revid  /compare  301
+/compare/looptake-vs-opusclip  /compare  301
+/compare/looptake-vs-heygen  /compare  301
+/compare/looptake-vs-captions  /compare  301
+/compare/looptake-vs-arcads  /compare  301
+/compare/looptake-vs-creatify  /compare  301
+/compare/looptake-vs-synthesia  /compare  301
+/compare/looptake-vs-pictory  /compare  301
+/compare/looptake-vs-capcut  /compare  301
+/compare/looptake-vs-crayo  /compare  301
+/compare/looptake-vs-autoshorts  /compare  301
+/alternatives/revid-alternatives  /alternatives  301
+/alternatives/opusclip-alternatives  /alternatives  301
+/alternatives/heygen-alternatives  /alternatives  301
+/alternatives/captions-alternatives  /alternatives  301
+/alternatives/arcads-alternatives  /alternatives  301
+/alternatives/creatify-alternatives  /alternatives  301
+/alternatives/synthesia-alternatives  /alternatives  301
+/alternatives/pictory-alternatives  /alternatives  301
+/alternatives/capcut-alternatives  /alternatives  301
+/alternatives/crayo-alternatives  /alternatives  301
+/alternatives/autoshorts-alternatives  /alternatives  301
+
+# Plans replaced credits.
+/developers/docs/credits-and-limits  /developers/docs/plans-and-limits  301
+/blog/pay-as-you-go-or-a-plan  /pricing  301

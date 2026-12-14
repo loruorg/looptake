@@ -1,0 +1,352 @@
+---
+/**
+ * A 9:16 phone that plays a fake generated video: hook slam, word-by-word captions, ticking
+ * counters and a virality score. Pure CSS/JS so it costs no video bytes. The body is black, the
+ * scenes are pastel washes with ink type, and a pastel bloom sits behind the phone.
+ */
+interface Scene {
+  hook: string;
+  caption: string;
+  hue: number;
+}
+interface Props {
+  scenes?: Scene[];
+  class?: string;
+}
+const {
+  scenes = [
+    { hook: '3 habits that doubled my sleep', caption: 'Number one sounds stupid but it works every single night', hue: 258 },
+    { hook: 'Stop scrolling if you run a café', caption: 'This one menu trick made people order twice', hue: 22 },
+    { hook: 'POV: your AI made this in 40s', caption: 'Hook, script, voice, captions and music, done for you', hue: 150 },
+  ],
+  class: className,
+} = Astro.props;
+---
+
+<figure class:list={['lt-phone', className]} aria-label="Example of a generated short video" data-phone>
+  <div class="lt-phone-screen">
+    {
+      scenes.map((s, i) => (
+        <div class="lt-phone-scene" style={`--h:${s.hue}`} data-scene={i} data-caption={s.caption}>
+          <span class="lt-phone-orb lt-phone-orb-a" />
+          <span class="lt-phone-orb lt-phone-orb-b" />
+          <p class="lt-phone-hook">{s.hook}</p>
+          <p class="lt-phone-caption" aria-hidden="true" />
+        </div>
+      ))
+    }
+    <div class="lt-phone-bars" aria-hidden="true">
+      {scenes.map(() => <span><i /></span>)}
+    </div>
+    <ul class="lt-phone-rail" aria-hidden="true">
+      <li><span>♥</span><b data-count="48200">0</b></li>
+      <li><span>💬</span><b data-count="1290">0</b></li>
+      <li><span>↗</span><b data-count="9870">0</b></li>
+    </ul>
+    <div class="lt-phone-score" aria-hidden="true">
+      <span>Viral score</span><b data-score>0</b>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .lt-phone {
+    position: relative;
+    width: min(300px, 70vw);
+    aspect-ratio: 9 / 18.5;
+    margin: 0;
+    padding: 10px;
+    border-radius: 42px;
+    background: var(--lt-ink);
+    box-shadow:
+      0 0 0 1.5px #27272a,
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      0 40px 80px -28px rgb(9 9 11 / 0.35),
+      0 12px 24px -12px rgb(9 9 11 / 0.2);
+    transform: rotate(-3deg);
+    animation: lt-phone-float 7s ease-in-out infinite;
+  }
+  /* The bloom behind the phone. */
+  .lt-phone::before {
+    content: '';
+    position: absolute;
+    inset: 8% -30% 4%;
+    z-index: -1;
+    background:
+      radial-gradient(45% 40% at 30% 35%, var(--lt-pastel-lavender-strong), transparent 70%),
+      radial-gradient(45% 40% at 70% 55%, var(--lt-pastel-sky-strong), transparent 70%),
+      radial-gradient(40% 35% at 40% 80%, var(--lt-pastel-peach-strong), transparent 70%);
+    filter: blur(44px);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .lt-phone-screen {
+    position: relative;
+    height: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--lt-bg);
+    isolation: isolate;
+  }
+  .lt-phone-scene {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    padding: 22px;
+    opacity: 0;
+    background: radial-gradient(120% 80% at 30% 20%, hsl(var(--h) 100% 93%), hsl(calc(var(--h) + 40) 90% 82%) 75%);
+    transition: opacity 400ms ease;
+  }
+  .lt-phone-scene[data-on] {
+    opacity: 1;
+  }
+  .lt-phone-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(18px);
+    opacity: 0.8;
+  }
+  .lt-phone-orb-a {
+    width: 60%;
+    aspect-ratio: 1;
+    left: -10%;
+    top: 55%;
+    background: hsl(calc(var(--h) + 80) 95% 82%);
+    animation: lt-orb 6s ease-in-out infinite;
+  }
+  .lt-phone-orb-b {
+    width: 45%;
+    aspect-ratio: 1;
+    right: -12%;
+    top: 8%;
+    background: hsl(calc(var(--h) - 60) 95% 85%);
+    animation: lt-orb 5s ease-in-out infinite reverse;
+  }
+  .lt-phone-hook {
+    position: relative;
+    margin: 0;
+    font-family: var(--lt-font-display);
+    font-weight: 800;
+    font-size: 1.7rem;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--lt-ink);
+    transform: scale(1.6) rotate(-4deg);
+    opacity: 0;
+  }
+  .lt-phone-scene[data-on] .lt-phone-hook {
+    animation: lt-slam 520ms cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+  }
+  .lt-phone-caption {
+    position: absolute;
+    left: 18px;
+    right: 56px;
+    bottom: 64px;
+    margin: 0;
+    font-family: var(--lt-font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.15;
+    color: #fff;
+    text-transform: uppercase;
+    -webkit-text-stroke: 5px var(--lt-ink);
+    paint-order: stroke fill;
+  }
+  .lt-phone-caption :global(span) {
+    display: inline-block;
+    margin-right: 0.28em;
+    animation: lt-word 260ms cubic-bezier(0.2, 1.8, 0.4, 1) both;
+  }
+  .lt-phone-caption :global(span.is-hot) {
+    color: var(--lt-pastel-butter-strong);
+  }
+  .lt-phone-bars {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    gap: 4px;
+  }
+  .lt-phone-bars span {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: rgb(9 9 11 / 0.15);
+    overflow: hidden;
+  }
+  .lt-phone-bars i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--lt-ink);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .lt-phone-rail {
+    position: absolute;
+    right: 10px;
+    bottom: 70px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    text-align: center;
+    color: var(--lt-ink);
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+  .lt-phone-rail span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.75);
+    box-shadow: var(--lt-shadow-sm);
+    backdrop-filter: blur(6px);
+    font-size: 1rem;
+    animation: lt-pop 2.4s ease-in-out infinite;
+  }
+  .lt-phone-rail li:nth-child(2) span {
+    animation-delay: 0.3s;
+  }
+  .lt-phone-rail li:nth-child(3) span {
+    animation-delay: 0.6s;
+  }
+  .lt-phone-score {
+    position: absolute;
+    left: 14px;
+    top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.85);
+    box-shadow: var(--lt-shadow-sm);
+    backdrop-filter: blur(6px);
+    color: var(--lt-ink-dim);
+    font-size: 0.68rem;
+    font-weight: 500;
+  }
+  .lt-phone-score b {
+    font-family: var(--lt-font-mono);
+    color: var(--lt-signal);
+    min-width: 2ch;
+  }
+  @keyframes lt-phone-float {
+    50% {
+      transform: rotate(-1deg) translateY(-12px);
+    }
+  }
+  @keyframes lt-orb {
+    50% {
+      transform: translate(20%, -15%) scale(1.2);
+    }
+  }
+  @keyframes lt-slam {
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes lt-word {
+    from {
+      transform: translateY(8px) scale(0.6);
+      opacity: 0;
+    }
+  }
+  @keyframes lt-pop {
+    0%,
+    80%,
+    100% {
+      transform: scale(1);
+    }
+    88% {
+      transform: scale(1.25);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lt-phone,
+    .lt-phone-orb,
+    .lt-phone-rail span {
+      animation: none;
+    }
+    .lt-phone-hook {
+      transform: none;
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  const SCENE_MS = 4200;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function countUp(el: HTMLElement, to: number, ms: number): void {
+    const start = performance.now();
+    const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}K` : String(Math.round(n)));
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / ms);
+      el.textContent = fmt(to * (1 - (1 - p) ** 3));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  for (const phone of document.querySelectorAll<HTMLElement>('[data-phone]')) {
+    const scenes = Array.from(phone.querySelectorAll<HTMLElement>('[data-scene]'));
+    const bars = Array.from(phone.querySelectorAll<HTMLElement>('.lt-phone-bars i'));
+    const score = phone.querySelector<HTMLElement>('[data-score]')!;
+    const counts = Array.from(phone.querySelectorAll<HTMLElement>('[data-count]'));
+    let index = 0;
+    let timers: number[] = [];
+
+    const play = (i: number) => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      scenes.forEach((s, j) => s.toggleAttribute('data-on', i === j));
+      bars.forEach((b, j) => {
+        b.getAnimations().forEach((a) => a.cancel());
+        b.style.transform = j < i ? 'none' : 'scaleX(0)';
+        if (j === i && !reduce) b.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: SCENE_MS, fill: 'forwards' });
+      });
+      const scene = scenes[i];
+      const caption = scene.querySelector<HTMLElement>('.lt-phone-caption')!;
+      caption.textContent = '';
+      const words = (scene.dataset.caption ?? '').split(' ');
+      const hot = Math.floor(words.length / 2);
+      words.forEach((word, w) => {
+        timers.push(
+          window.setTimeout(
+            () => {
+              if (w % 4 === 0) caption.textContent = '';
+              const span = document.createElement('span');
+              span.textContent = word;
+              if (w === hot) span.className = 'is-hot';
+              caption.append(span);
+            },
+            reduce ? 0 : 500 + w * 260,
+          ),
+        );
+      });
+      countUp(score, 84 + ((i * 5) % 14), 1400);
+      counts.forEach((c) => countUp(c, Number(c.dataset.count) * (0.6 + i * 0.2), 1800));
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      play(0);
+      if (reduce) return;
+      setInterval(() => {
+        index = (index + 1) % scenes.length;
+        play(index);
+      }, SCENE_MS);
+    });
+    io.observe(phone);
+  }
+</script>

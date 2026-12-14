@@ -1,0 +1,317 @@
+---
+/** Looptake for agencies. A dedicated page; 'agencies' is not in the industries data. */
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqList from '../../components/FaqList.astro';
+import Blob from '../../components/Blob.astro';
+import { CLAIMS, TEAM_LIMITS, quotaLabel } from '../../data/plans';
+import { cloudPlan } from '../../data/cloudPlans';
+import { softwareApplicationSchema, faqSchema, type FaqEntry } from '../../lib/schema';
+
+const flow = [
+  { col: 'Draft', items: ['Gym hooks x5', 'Menu reveal'] },
+  { col: 'Client review', items: ['Spring launch', 'Founder story'] },
+  { col: 'Approved', items: ['Top 3 tips'] },
+  { col: 'Scheduled', items: ['Mon 9:00', 'Tue 18:30', 'Wed 12:00'] },
+];
+
+const features = [
+  { icon: '▦', title: 'Client workspaces', body: 'Each client gets its own brand, social accounts, calendar, spend and analytics. Nothing leaks between them.' },
+  { icon: '◐', title: 'Brand kits', body: 'Logo, colours, fonts, voice, caption style and outro per client, applied to every render.' },
+  { icon: '✓', title: 'Approvals', body: 'Send a review link. Clients approve, reject or comment on each video without an account.' },
+  { icon: '◎', title: 'White label', body: 'Review pages and reports under your agency name, logo and colours. Every team has it.' },
+  { icon: '♟', title: 'Roles and seats', body: 'Owner, admin, editor and client roles. Invite by email. Every action goes to the audit log.' },
+  { icon: '▤', title: 'Bulk and automations', body: 'Make a month of videos from a CSV, or let an automation fill each client calendar.' },
+  { icon: '↗', title: 'Reports clients read', body: 'Per-client analytics by post, account and hook, shared as a white-label link.' },
+  { icon: '⌘', title: 'API, CLI and MCP', body: 'Wire Looptake into your own tools, or let an AI agent run the routine work.' },
+];
+
+const steps = [
+  { title: 'Set up the client', body: 'Create a workspace, add the brand kit, and connect their TikTok, Instagram and YouTube through ViceVox.' },
+  { title: 'Make the batch', body: 'Prompt, remix, clip or upload a CSV. Looptake renders and scores every video.' },
+  { title: 'Get approval', body: 'Send one review link. The client approves on their phone, no login.' },
+  { title: 'Post and report', body: 'Approved videos post on schedule. The monthly report goes out under your logo.' },
+];
+
+const LIMIT_ROWS = [
+  { label: 'Client workspaces', value: quotaLabel(TEAM_LIMITS.workspaces) },
+  { label: 'Seats', value: `${cloudPlan('team').seats?.min} to ${cloudPlan('scale').seats?.max}, on Team and Scale` },
+  { label: 'Social accounts', value: quotaLabel(TEAM_LIMITS.accounts) },
+  { label: 'Automations per month', value: quotaLabel(TEAM_LIMITS.automationsPerMonth) },
+  { label: 'White label and client portal', value: 'Yes' },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Do clients need a Looptake account?',
+    a: 'No. Clients review through a link. If you want them inside the workspace, invite them with the client role, which can view and approve but not edit or spend.',
+  },
+  {
+    q: 'What does white label cover?',
+    a: 'Client review pages and shared reports show your agency name, logo and colours instead of Looptake. Every team has it.',
+  },
+  {
+    q: 'Is usage shared across clients?',
+    a: 'Yes. The plan belongs to your team, and Team and Scale pool every seat’s usage. You can see usage per workspace.',
+  },
+  {
+    q: 'How many clients can I run?',
+    a: `A team has up to ${quotaLabel(TEAM_LIMITS.workspaces)} client workspaces. Team takes ${cloudPlan('team').seats?.min} to ${cloudPlan('team').seats?.max} seats and Scale up to ${cloudPlan('scale').seats?.max}, billed per seat. Workspaces cost nothing.`,
+  },
+  {
+    q: 'Can I see who changed what?',
+    a: 'Yes. The audit log records invites, approvals, edits, posts and billing changes with the person and the time.',
+  },
+];
+---
+
+<Base
+  title="Looptake for agencies: short-form video for clients"
+  description="Run every client's TikTok, Reels and Shorts from one login: client workspaces, brand kits, approval links, white-label reports, seats and bulk video creation."
+  schema={[softwareApplicationSchema(), faqSchema(faq)]}
+  crumbs={[{ name: 'Industries', href: '/for' }]}
+  noCta
+>
+  <PageHero
+    kicker="For agencies"
+    title="Short-form video for every client, from one login"
+    lede="Make, approve and post viral shorts for twenty brands without twenty logins, twenty editors or twenty email threads."
+    cta={{ href: '/app/sign-up', label: 'Create an account' }}
+    secondary={{ href: '#pricing', label: 'Agency pricing' }}
+    mood="work"
+  />
+
+  <Section title="From brief to posted, with the client in the loop" raised id="flow">
+    <div class="lt-board" data-reveal aria-hidden="true">
+      {
+        flow.map((c, ci) => (
+          <div class="lt-board-col">
+            <p class="lt-label lt-faint">{c.col}</p>
+            {c.items.map((item, ii) => (
+              <span class="lt-board-card" style={`--d:${ci * 3 + ii}`}>{item}</span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <ol class="lt-steps" role="list" data-stagger>
+      {
+        steps.map((st, i) => (
+          <li>
+            <span class="lt-step-n lt-num" aria-hidden="true">{i + 1}</span>
+            <h3>{st.title}</h3>
+            <p class="lt-dim">{st.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section title="Everything an agency needs" lede="Built in, not bolted on." id="features">
+    <ul class="lt-feats" role="list" data-stagger>
+      {
+        features.map((f) => (
+          <li class="lt-card lt-lift">
+            <span class="lt-feat-icon" aria-hidden="true">{f.icon}</span>
+            <h3>{f.title}</h3>
+            <p class="lt-dim">{f.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="Make every kind of client video" raised id="make">
+    <ul class="lt-make" role="list" data-stagger>
+      <li><a href="/ai-video-generator">AI video generator</a><span class="lt-dim">Videos from one sentence, on brand.</span></li>
+      <li><a href="/viral-video-remix">Viral video remix</a><span class="lt-dim">Trends adapted for each client.</span></li>
+      <li><a href="/clip-long-videos">Clip long videos</a><span class="lt-dim">Client podcasts and webinars into shorts.</span></li>
+      <li><a href="/ai-ugc">AI UGC</a><span class="lt-dim">Ad creatives with AI presenters.</span></li>
+      <li><a href="/tiktok-automation">Automations</a><span class="lt-dim">Calendars that fill themselves.</span></li>
+    </ul>
+  </Section>
+
+  <Section title="Agency pricing" lede={`${CLAIMS.billing} ${CLAIMS.plans}`} id="pricing">
+    <div class="lt-table-wrap" data-reveal>
+      <table class="lt-table">
+        <caption class="lt-sr-only">Limits for every team</caption>
+        <thead>
+          <tr>
+            <th scope="col">Limit</th>
+            <th scope="col">Every team</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            LIMIT_ROWS.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td class="lt-num">{row.value}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="lt-more">
+      One balance pays for every client. Seats and workspaces cost nothing. Parallel jobs depend on
+      seats: {cloudPlan('team').parallel} a seat on Team, {cloudPlan('scale').parallel} a seat on Scale. <a href="/pricing">Full pricing</a>.
+    </p>
+  </Section>
+
+  <Section title="Agency questions" narrow raised id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section narrow centered tight>
+    <div class="lt-close" data-reveal>
+      <Blob mood="happy" size={130} track />
+      <h2>Bring your first client over this week.</h2>
+      <div class="lt-cluster" style="justify-content:center">
+        <a class="lt-btn lt-btn-primary" href="/app/sign-up">Create an account</a>
+        <a class="lt-btn lt-btn-quiet" href="/for">Other industries</a>
+      </div>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--lt-space-3);
+    margin-bottom: var(--lt-space-12);
+  }
+  .lt-board-col {
+    display: grid;
+    align-content: start;
+    gap: var(--lt-space-2);
+    min-height: 10rem;
+    padding: var(--lt-space-3);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    box-shadow: 0 0 0 1px var(--lt-line);
+  }
+  .lt-board-col p {
+    margin: 0 0 var(--lt-space-1);
+  }
+  .lt-board-card {
+    padding: var(--lt-space-2) var(--lt-space-3);
+    border-radius: 10px;
+    background: var(--lt-surface);
+    box-shadow: 0 0 0 1px var(--lt-line);
+    font-size: var(--lt-step-label);
+    font-weight: 600;
+  }
+  .lt-board-col:last-child .lt-board-card {
+    background: var(--lt-pastel-mint);
+    box-shadow: 0 0 0 1px var(--lt-pastel-mint-strong);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-board-card {
+      animation: lt-card-in 560ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
+      animation-delay: calc(var(--d) * 80ms);
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+  @keyframes lt-card-in {
+    from {
+      opacity: 0;
+      transform: translateX(-16px) rotate(-3deg);
+    }
+  }
+  @media (max-width: 44rem) {
+    .lt-board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .lt-steps,
+  .lt-feats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  }
+  .lt-feats {
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  }
+  .lt-steps h3,
+  .lt-feats h3 {
+    font-size: var(--lt-step-body);
+    margin: 0 0 var(--lt-space-2);
+  }
+  .lt-steps p,
+  .lt-feats p {
+    margin: 0;
+    font-size: var(--lt-step-label);
+  }
+  .lt-step-n {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: var(--lt-space-3);
+    border-radius: 50%;
+    background: var(--lt-accent);
+    color: var(--lt-accent-ink);
+    font-weight: 700;
+  }
+  .lt-feat-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--lt-space-3);
+    border-radius: 12px;
+    background: var(--lt-accent);
+    color: var(--lt-accent-ink);
+    font-size: 1.15rem;
+    transition: transform var(--lt-dur-slow) cubic-bezier(0.2, 1.8, 0.4, 1);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lt-feats li:hover .lt-feat-icon {
+      transform: rotate(-10deg) scale(1.12);
+    }
+  }
+
+  .lt-make {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  }
+  .lt-make li {
+    display: grid;
+    gap: var(--lt-space-1);
+    padding-left: var(--lt-space-4);
+    border-left: 3px solid var(--lt-accent);
+  }
+  .lt-make a {
+    font-weight: 650;
+  }
+  .lt-make span {
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-row-pick th,
+  .lt-row-pick td {
+    background: color-mix(in oklab, var(--lt-pastel-lavender) 60%, transparent);
+  }
+  .lt-more {
+    margin-top: var(--lt-space-6);
+  }
+  .lt-close {
+    display: grid;
+    justify-items: center;
+    gap: var(--lt-space-4);
+    text-align: center;
+  }
+</style>

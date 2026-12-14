@@ -1,0 +1,724 @@
+---
+/**
+ * The publishing dashboard: setup steps for a new team, then what publishes next, what is
+ * rendering and what worked last week. `client:load`, because a first run starts with a text
+ * field. The island renders the `h1` (`App.astro` emits none). Explore is `/app`.
+ */
+import App from '../../layouts/App.astro';
+import Dashboard from '../../components/app/Dashboard.tsx';
+import '../../styles/app-screen.css';
+---
+
+<App
+  title="Looptake dashboard"
+  description="The Looptake dashboard: the four setup steps a new team works through, and for a running one what publishes next, what is rendering, and what worked last week."
+>
+  <Dashboard client:load />
+</App>
+
+<style is:global>
+  /*
+    The checklist and board layout. Global, because React creates this markup at runtime (see
+    `sign-in.astro`). Every rule is scoped under `.lt-dash-screen`. Shared pieces come from
+    `styles/app-screen.css`.
+  */
+
+  /* A grid item's floor is its content's width; zero it, so a wide table scrolls inside its
+     frame instead of widening the screen on a phone. */
+  .lt-dash-screen > * {
+    min-width: 0;
+  }
+
+  /* ── the setup head: text, progress and a fan of the calendar it leads to ── */
+
+  .lt-dash-screen .lt-dash-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    align-items: center;
+    flex-wrap: nowrap;
+    padding: var(--lt-space-6) var(--lt-space-8);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-sm);
+  }
+
+  .lt-dash-screen .lt-dash-hero::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    background: var(--lt-gradient-mesh);
+    opacity: 0.4;
+    filter: blur(28px);
+  }
+
+  .lt-dash-hero-text {
+    display: grid;
+    gap: var(--lt-space-1);
+    min-width: 0;
+  }
+
+  .lt-dash-screen .lt-dash-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-3);
+    margin: var(--lt-space-3) 0 0;
+  }
+
+  /* The progress track: a bar (`aria-hidden`) plus the count in words. Mechanism from
+     `.lt-meter-track` / `.lt-meter-fill` in `global.css`. */
+  .lt-dash-screen .lt-dash-track {
+    display: block;
+    width: min(12rem, 50%);
+    height: 0.375rem;
+    background: color-mix(in oklab, var(--lt-ink) 8%, transparent);
+  }
+
+  .lt-dash-screen .lt-dash-done {
+    background: linear-gradient(90deg, var(--lt-pastel-mint-strong), var(--lt-pastel-sky-strong), var(--lt-pastel-lavender-strong));
+  }
+
+  .lt-dash-count {
+    font-weight: 550;
+    color: var(--lt-ink-dim);
+    white-space: nowrap;
+  }
+
+  /* Three cards fanned: the middle one plays while on screen. */
+  .lt-dash-fan {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 14rem;
+    height: 9.5rem;
+    margin-right: var(--lt-space-4);
+  }
+
+  .lt-dash-card {
+    position: absolute;
+    width: 5rem;
+    aspect-ratio: 9 / 16;
+    margin: 0;
+    overflow: hidden;
+    border: 3px solid var(--lt-bg);
+    border-radius: var(--lt-radius);
+    background: var(--lt-muted);
+    box-shadow: var(--lt-shadow-lift);
+    transform: translateX(calc(var(--i) * 3.75rem)) rotate(calc(var(--i) * 8deg)) translateY(calc(var(--i) * var(--i) * 0.5rem));
+    z-index: calc(2 - var(--i) * var(--i));
+  }
+
+  .lt-dash-card img,
+  .lt-dash-card video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lt-dash-card figcaption {
+    position: absolute;
+    left: 50%;
+    bottom: var(--lt-space-2);
+    transform: translateX(-50%);
+    font-size: 0.625rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-dash-screen .lt-dash-hero::before {
+      animation: lt-state-drift 18s var(--lt-ease-in-out) infinite alternate;
+    }
+
+    .lt-dash-card {
+      animation: lt-fan-in var(--lt-dur-slow) var(--lt-ease-spring) both;
+      animation-delay: calc(160ms + (var(--i) + 1) * 70ms);
+    }
+
+    @media (hover: hover) {
+      .lt-dash-card {
+        transition: transform var(--lt-dur-enter) var(--lt-ease-spring);
+      }
+
+      .lt-dash-hero:hover .lt-dash-card {
+        transform: translateX(calc(var(--i) * 4.375rem)) rotate(calc(var(--i) * 11deg)) translateY(calc(var(--i) * var(--i) * 0.75rem - 0.25rem));
+      }
+    }
+  }
+
+  /* ── the checklist ──────────────────────────────────────────────────── */
+
+  /* The list marker is off because the step's own mark replaces it: a number until the step is
+     done, a tick afterwards. `<ol>` still carries the order to a screen reader. The variables
+     place the line that joins the marks. */
+  .lt-dash-screen .lt-dash-steps {
+    --lt-dash-pad-x: var(--lt-space-5);
+    --lt-dash-pad-y: var(--lt-space-4);
+    --lt-dash-mark: 1.75rem;
+    --lt-dash-gap: var(--lt-space-2);
+    display: grid;
+    gap: var(--lt-dash-gap);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lt-dash-screen .lt-dash-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--lt-dash-mark) minmax(0, 1fr);
+    gap: var(--lt-space-1) var(--lt-space-4);
+    align-items: start;
+    padding: var(--lt-dash-pad-y) var(--lt-dash-pad-x);
+    transition: border-color var(--lt-dur-ui) var(--lt-ease-move);
+  }
+
+  /* The line between two marks: the lower half of one step and the upper half of the next. */
+  .lt-dash-screen .lt-dash-step::before,
+  .lt-dash-screen .lt-dash-step::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--lt-dash-pad-x) + var(--lt-dash-mark) / 2 - 0.5px);
+    width: 1px;
+    background: var(--lt-line);
+  }
+
+  .lt-dash-screen .lt-dash-step::before {
+    top: calc(var(--lt-dash-gap) / -2 - 1px);
+    height: calc(var(--lt-dash-pad-y) + var(--lt-dash-gap) / 2 + 1px);
+  }
+
+  .lt-dash-screen .lt-dash-step::after {
+    top: calc(var(--lt-dash-pad-y) + var(--lt-dash-mark));
+    bottom: calc(var(--lt-dash-gap) / -2 - 1px);
+  }
+
+  .lt-dash-screen .lt-dash-step:first-child::before,
+  .lt-dash-screen .lt-dash-step:last-child::after {
+    display: none;
+  }
+
+  .lt-dash-screen .lt-dash-step[data-done='true']::after,
+  .lt-dash-screen .lt-dash-step[data-done='true'] + .lt-dash-step::before {
+    background: var(--lt-pastel-mint-strong);
+  }
+
+  /* The next step is the one thing raised off the page: a soft lavender ring and a wash. */
+  .lt-dash-screen .lt-dash-step[data-next='true'] {
+    border-color: color-mix(in oklab, var(--lt-pastel-lavender-strong) 75%, var(--lt-line));
+    background: linear-gradient(180deg, color-mix(in oklab, var(--lt-pastel-lavender) 40%, var(--lt-bg)), var(--lt-bg) 70%);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--lt-pastel-lavender) 70%, transparent), var(--lt-shadow-sm);
+  }
+
+  /* Done steps step back: no lift, the raised ground, a smaller line of text. */
+  .lt-dash-screen .lt-dash-step[data-done='true'] {
+    border-color: var(--lt-line-soft);
+    background: var(--lt-surface);
+    box-shadow: none;
+  }
+
+  .lt-dash-screen .lt-dash-step[data-done='true'] h2 {
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-dash-screen .lt-dash-step[data-done='true'] .lt-dash-step-body > .lt-dim {
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-dash-screen .lt-dash-step-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--lt-dash-mark);
+    height: var(--lt-dash-mark);
+    margin: 0;
+    border-radius: 999px;
+    border: 1px solid var(--lt-line);
+    background: var(--lt-bg);
+    font-family: var(--lt-font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-dash-screen .lt-dash-step[data-done='true'] .lt-dash-step-mark {
+    border-color: transparent;
+    background: var(--lt-pastel-mint-strong);
+    color: var(--lt-ink);
+  }
+
+  .lt-dash-screen .lt-dash-step[data-next='true'] .lt-dash-step-mark {
+    border-color: transparent;
+    background: var(--lt-ink);
+    color: var(--lt-bg);
+  }
+
+  /* A ring that leaves the next step's mark, once every few seconds. */
+  .lt-dash-screen .lt-dash-step[data-next='true'] .lt-dash-step-mark::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    border: 2px solid var(--lt-pastel-lavender-strong);
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-dash-screen .lt-dash-step[data-next='true'] .lt-dash-step-mark::after {
+      animation: lt-dash-pulse 2.4s var(--lt-ease-enter) infinite;
+    }
+  }
+
+  @keyframes lt-dash-pulse {
+    0% {
+      opacity: 0.9;
+      transform: scale(0.85);
+    }
+
+    70%,
+    100% {
+      opacity: 0;
+      transform: scale(1.45);
+    }
+  }
+
+  .lt-dash-screen .lt-dash-step-body {
+    display: grid;
+    gap: var(--lt-space-2);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .lt-dash-screen .lt-dash-step-body > .lt-section-head {
+    min-height: var(--lt-dash-mark);
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .lt-dash-screen .lt-dash-step-body h2 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .lt-dash-screen .lt-dash-step-body p {
+    margin: 0;
+    max-width: 68ch;
+    line-height: 1.55;
+  }
+
+  .lt-dash-screen .lt-dash-cta {
+    margin-top: var(--lt-space-1);
+  }
+
+  /* ── the website step ───────────────────────────────────────────────── */
+
+  .lt-dash-screen .lt-dash-website {
+    display: grid;
+    gap: var(--lt-space-3);
+    max-width: 40rem;
+    margin-top: var(--lt-space-1);
+    padding: var(--lt-space-3) var(--lt-space-4);
+    border: 1px solid var(--lt-line-soft);
+    border-radius: var(--lt-radius-sm);
+    background: color-mix(in oklab, var(--lt-surface) 70%, transparent);
+  }
+
+  .lt-dash-screen .lt-dash-website-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+  }
+
+  /* `min-width: 0` lets the input shrink below its placeholder width. */
+  .lt-dash-screen .lt-dash-website-row .lt-input {
+    flex: 0 1 26rem;
+    min-width: 0;
+  }
+
+  /* Busy dims and blocks the pointer but does NOT disable: a disabled button loses focus, and
+     losing focus mid-submit drops a keyboard user at the top of the document. */
+  .lt-dash-screen .lt-dash-website button[aria-busy='true'] {
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  /* ── loading: the shape of the steps ────────────────────────────────── */
+
+  .lt-dash-skel {
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-dash-skel > div:first-child {
+    display: contents;
+  }
+
+  .lt-dash-skel .lt-skel-rows {
+    display: none;
+  }
+
+  .lt-dash-skel-step {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: var(--lt-space-4);
+    padding: var(--lt-space-4) var(--lt-space-5);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+  }
+
+  .lt-dash-skel .lt-dash-skel-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+    min-height: 0;
+    border-radius: 999px;
+  }
+
+  .lt-dash-skel-lines {
+    display: grid;
+    gap: var(--lt-space-2);
+    padding-top: 0.375rem;
+  }
+
+  .lt-dash-skel .lt-dash-skel-title {
+    width: min(12rem, 45%);
+    height: 0.875rem;
+    min-height: 0;
+  }
+
+  .lt-dash-skel .lt-dash-skel-text {
+    width: min(36rem, 85%);
+    height: 0.75rem;
+    min-height: 0;
+  }
+
+  /* ── the board ──────────────────────────────────────────────────────── */
+
+  .lt-dash-screen .lt-dash-board {
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .lt-dash-card-next {
+    grid-column: span 4;
+  }
+
+  .lt-dash-card-credits {
+    grid-column: span 2;
+  }
+
+  .lt-dash-card-render,
+  .lt-dash-card-best {
+    grid-column: span 3;
+  }
+
+  .lt-dash-card-lab {
+    grid-column: 1 / -1;
+  }
+
+  .lt-dash-screen .lt-dash-board .lt-panel {
+    display: grid;
+    gap: var(--lt-space-3);
+    align-content: start;
+    padding: var(--lt-space-4) var(--lt-space-5);
+  }
+
+  .lt-dash-screen .lt-dash-board .lt-section-head {
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .lt-dash-screen .lt-dash-board .lt-section-head h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    font-size: var(--lt-step-ui);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .lt-dash-screen .lt-dash-board .lt-panel p {
+    margin: 0;
+    max-width: var(--lt-measure);
+  }
+
+  .lt-dash-screen .lt-dash-link {
+    color: var(--lt-ink-dim);
+    font-weight: 550;
+    text-decoration: none;
+    transition: color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-dash-screen .lt-dash-link:hover {
+    color: var(--lt-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .lt-dash-screen .lt-dash-board .lt-stat-value {
+    /* A timestamp is longer than a number and must not run off the panel. */
+    text-wrap: balance;
+  }
+
+  .lt-dash-sub {
+    color: var(--lt-ink-dim);
+  }
+
+  /* Next up, once there is a next: the hero of the board, on a sky wash. Text on it is ink or
+     the secondary ink only. */
+  .lt-dash-screen .lt-dash-card-next[data-filled='true'] {
+    border-color: color-mix(in oklab, var(--lt-pastel-sky-strong) 45%, var(--lt-line));
+    background:
+      radial-gradient(60% 120% at 100% 0%, color-mix(in oklab, var(--lt-pastel-lavender) 80%, transparent), transparent 70%),
+      linear-gradient(135deg, var(--lt-pastel-sky), color-mix(in oklab, var(--lt-pastel-sky) 30%, var(--lt-bg)) 70%);
+  }
+
+  /* The month's usage: a faint mint wash, and the figure held to the foot of the card when its row is
+     taller than it. */
+  .lt-dash-screen .lt-dash-board .lt-dash-card-credits {
+    align-content: space-between;
+    background: linear-gradient(160deg, color-mix(in oklab, var(--lt-pastel-mint) 45%, var(--lt-bg)), var(--lt-bg) 60%);
+  }
+
+  .lt-dash-credit-body {
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-dash-screen .lt-dash-when {
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+    margin-top: var(--lt-space-2);
+  }
+
+  .lt-dash-screen .lt-dash-lead {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-dash-screen .lt-dash-lead .lt-loop-mark {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .lt-dash-screen .lt-dash-figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--lt-space-1) var(--lt-space-2);
+  }
+
+  .lt-dash-screen .lt-dash-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-2) var(--lt-space-3);
+    font-size: var(--lt-step-label);
+  }
+
+  /* A panel's rows sit on the raised ground, flat, so they read as items inside the panel
+     rather than a second stack of cards. */
+  .lt-dash-screen .lt-dash-rows {
+    gap: 0.375rem;
+  }
+
+  .lt-dash-screen .lt-dash-rows .lt-row {
+    flex-wrap: nowrap;
+    padding: var(--lt-space-2) var(--lt-space-3);
+    border-color: var(--lt-line-soft);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-surface);
+    box-shadow: none;
+  }
+
+  .lt-dash-screen .lt-dash-rows .lt-row-main {
+    min-width: 0;
+  }
+
+  .lt-dash-screen .lt-dash-rows .lt-row-title {
+    font-size: var(--lt-step-label);
+    font-weight: 550;
+  }
+
+  .lt-dash-screen .lt-dash-rows .lt-row-meta {
+    font-size: 0.75rem;
+  }
+
+  /* A note under a panel's main answer, tinted by what it is about. */
+  .lt-dash-screen .lt-dash-note {
+    padding: var(--lt-space-2) var(--lt-space-3);
+    border-radius: var(--lt-radius-sm);
+    background: color-mix(in oklab, var(--tone) 70%, var(--lt-bg));
+    color: var(--lt-ink);
+  }
+
+  .lt-dash-screen .lt-dash-note a {
+    color: var(--lt-ink);
+    font-weight: 600;
+  }
+
+  .lt-dash-screen .lt-dash-angle {
+    display: grid;
+    gap: 2px;
+    padding: var(--lt-space-2) var(--lt-space-3);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-pastel-lavender);
+    color: var(--lt-ink);
+  }
+
+  /* The Lab: a wide card, words on the left and a loop on the right. */
+  .lt-dash-screen .lt-dash-board .lt-dash-card-lab {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--lt-space-6);
+    overflow: hidden;
+    background: linear-gradient(100deg, var(--lt-bg) 45%, color-mix(in oklab, var(--lt-pastel-lavender) 55%, var(--lt-bg)));
+  }
+
+  .lt-dash-lab-text {
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-dash-lab-media {
+    width: 15rem;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 3px solid var(--lt-bg);
+    border-radius: var(--lt-radius);
+    background: var(--lt-pastel-lavender);
+    box-shadow: var(--lt-shadow-lift);
+    transform: rotate(-2deg);
+  }
+
+  .lt-dash-lab-media img,
+  .lt-dash-lab-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* An empty state inside a panel: no second border, a tighter frame, a smaller fan. */
+  .lt-dash-screen .lt-dash-board .lt-state {
+    border: 0;
+    padding: var(--lt-space-6) var(--lt-space-4);
+    border-radius: var(--lt-radius-sm);
+  }
+
+  .lt-dash-screen .lt-dash-board .lt-state[data-media='true'] {
+    padding-top: var(--lt-space-4);
+  }
+
+  .lt-dash-screen .lt-dash-board .lt-state p {
+    font-size: var(--lt-step-label);
+  }
+
+  /* A smaller fan, with room under it: the side cards hang below the fan's own box. */
+  .lt-dash-screen .lt-dash-board .lt-state-fan {
+    transform: scale(0.8);
+    transform-origin: 50% 35%;
+    margin: calc(-1 * var(--lt-space-2)) 0 var(--lt-space-2);
+  }
+
+  .lt-dash-screen .lt-dash-expired {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--lt-space-2) var(--lt-space-4);
+  }
+
+  .lt-dash-screen .lt-dash-expired > div {
+    display: grid;
+    gap: 2px;
+  }
+
+  .lt-dash-failure {
+    display: grid;
+    gap: var(--lt-space-4);
+    justify-items: start;
+  }
+
+  .lt-dash-screen .lt-dash-foot {
+    padding-top: var(--lt-space-4);
+    border-top: 1px solid var(--lt-line);
+    max-width: var(--lt-measure);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 64rem) {
+    .lt-dash-card-next,
+    .lt-dash-card-credits,
+    .lt-dash-card-render,
+    .lt-dash-card-best {
+      grid-column: span 3;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .lt-dash-screen .lt-dash-board {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lt-dash-card-next,
+    .lt-dash-card-credits,
+    .lt-dash-card-render,
+    .lt-dash-card-best,
+    .lt-dash-card-lab {
+      grid-column: 1 / -1;
+    }
+
+    .lt-dash-screen .lt-dash-hero {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      padding: var(--lt-space-5);
+    }
+
+    .lt-dash-fan {
+      align-self: center;
+      height: 8rem;
+      margin: 0;
+    }
+
+    .lt-dash-card {
+      width: 4.25rem;
+    }
+
+    .lt-dash-screen .lt-dash-board .lt-dash-card-lab {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lt-dash-lab-media {
+      width: 100%;
+      transform: none;
+    }
+
+    .lt-dash-screen .lt-dash-expired {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .lt-dash-screen .lt-dash-steps {
+      --lt-dash-pad-x: var(--lt-space-4);
+      --lt-dash-mark: 1.5rem;
+    }
+
+    .lt-dash-screen .lt-dash-step {
+      column-gap: var(--lt-space-3);
+    }
+
+    .lt-dash-screen .lt-dash-step-mark {
+      font-size: 0.6875rem;
+    }
+
+    .lt-dash-screen .lt-dash-website-row .lt-input {
+      flex: 1 1 100%;
+    }
+  }
+</style>

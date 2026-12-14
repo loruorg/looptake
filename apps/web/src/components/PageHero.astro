@@ -1,0 +1,179 @@
+---
+/**
+ * Opening block of a non-home page. Emits the page's only h1. Pass `mood` to show the mascot, or
+ * fill the `aside` slot with media; the aside wins.
+ */
+import Blob from './Blob.astro';
+
+interface Props {
+  title: string;
+  lede?: string;
+  cta?: { href: string; label: string };
+  /** Only rendered with a primary cta. */
+  secondary?: { href: string; label: string };
+  centered?: boolean;
+  /** Mascot mood. Omit for no mascot. */
+  mood?: 'idle' | 'happy' | 'think' | 'work' | 'sleep' | 'wow' | 'sad';
+  /** Short label above the h1. */
+  kicker?: string;
+}
+
+const { title, lede, cta, secondary, centered = false, mood, kicker } = Astro.props;
+const aside = Astro.slots.has('aside');
+---
+
+<section class:list={['lt-hero', 'lt-mesh', centered && 'lt-hero-centered', (mood || aside) && 'lt-hero-has-blob']}>
+  <div class="lt-rail lt-hero-grid">
+    <div class="lt-hero-inner">
+      {kicker && <p class="lt-pill lt-pill-accent lt-hero-kicker">{kicker}</p>}
+      <h1>{title}</h1>
+      {lede && <p class="lt-lede">{lede}</p>}
+      {
+        cta && (
+          <div class="lt-cluster">
+            <a class="lt-btn lt-btn-primary" href={cta.href}>
+              {cta.label} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+            </a>
+            {secondary && (
+              <a class="lt-btn lt-btn-quiet" href={secondary.href}>
+                {secondary.label}
+              </a>
+            )}
+          </div>
+        )
+      }
+      <slot />
+    </div>
+    {
+      aside ? (
+        <div class="lt-hero-aside">
+          <slot name="aside" />
+        </div>
+      ) : mood && (
+        <div class="lt-hero-blob" aria-hidden="true">
+          <Blob mood={mood} size={168} track />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  /* The pastel mesh sits in the top corner and fades out before the content below it. */
+  .lt-hero {
+    --lt-mesh-opacity: 0.8;
+    padding-block: clamp(var(--lt-space-12), 7vw, var(--lt-space-24)) var(--lt-space-12);
+  }
+
+  .lt-hero::before {
+    mask-image: radial-gradient(70% 90% at 80% 0%, #000 30%, transparent 75%);
+  }
+
+  .lt-hero-inner :global(h1) {
+    font-size: clamp(2.25rem, 1.2rem + 3.6vw, 4rem);
+  }
+
+  .lt-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--lt-space-8);
+    align-items: center;
+  }
+
+  .lt-hero-has-blob .lt-hero-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .lt-hero-inner {
+    display: grid;
+    gap: var(--lt-space-6);
+    max-width: 52rem;
+  }
+
+  .lt-hero-kicker {
+    justify-self: start;
+  }
+
+  .lt-hero-inner :global(h1) {
+    text-wrap: balance;
+  }
+
+  .lt-hero-blob {
+    display: grid;
+    place-items: center;
+    padding-inline: var(--lt-space-8);
+  }
+
+  .lt-hero-aside {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+  }
+
+  .lt-hero-centered .lt-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .lt-hero-centered .lt-hero-inner {
+    justify-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .lt-hero-centered .lt-hero-kicker {
+    justify-self: center;
+  }
+
+  .lt-hero-centered .lt-hero-blob {
+    order: -1;
+  }
+
+  .lt-hero-centered .lt-lede {
+    margin-inline: auto;
+  }
+
+  @media (max-width: 48rem) {
+    .lt-hero-has-blob .lt-hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lt-hero-blob {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-hero-inner > :global(*) {
+      animation: lt-hero-in 640ms var(--lt-ease-enter) both;
+    }
+    .lt-hero-inner > :global(*:nth-child(2)) {
+      animation-delay: 60ms;
+    }
+    .lt-hero-inner > :global(*:nth-child(3)) {
+      animation-delay: 120ms;
+    }
+    .lt-hero-inner > :global(*:nth-child(n + 4)) {
+      animation-delay: 180ms;
+    }
+    .lt-hero-aside {
+      animation: lt-hero-in 800ms var(--lt-ease-enter) 160ms both;
+    }
+    .lt-hero-blob {
+      animation: lt-hero-pop 700ms cubic-bezier(0.2, 1.6, 0.4, 1) 200ms both;
+    }
+  }
+
+  @keyframes lt-hero-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+
+  @keyframes lt-hero-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6) rotate(-8deg);
+    }
+  }
+</style>

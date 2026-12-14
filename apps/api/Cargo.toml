@@ -1,0 +1,76 @@
+[package]
+name = "looptake-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+# A library only: `apps/server` (`looptake-server api` or `serve`) runs it.
+[lib]
+name = "looptake_api"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+looptake-core = { workspace = true }
+looptake-db = { workspace = true }
+looptake-storage = { workspace = true }
+looptake-providers = { workspace = true }
+looptake-agent = { workspace = true }
+
+axum = { workspace = true }
+axum-extra = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+http = "1"
+# `Bytes` is what an axum body collects into, and the idempotency layer has to read a POST body
+# before the handler does and then hand the same bytes on.
+bytes = { workspace = true }
+# The panic layer's signature wants a `Full<Bytes>` body rather than an `axum::Body`, so the
+# 500 it renders has to be built with this directly. Already in the tree through axum.
+http-body-util = "0.1"
+tokio = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+chrono-tz = { workspace = true }
+uuid = { workspace = true }
+url = { workspace = true }
+reqwest = { workspace = true }
+# The attribution redirect appends UTM parameters to a customer's own URL. Ours are ASCII today;
+# this is what keeps a campaign name with a space in it a URL rather than a header a proxy rejects.
+percent-encoding = { workspace = true }
+lol_html = { workspace = true }
+# The type a stored file is served under (`ServeFile` takes a `Mime`).
+mime_guess = { workspace = true }
+governor = { workspace = true }
+argon2 = { workspace = true }
+# No `hkdf`, `chacha20poly1305` or `zeroize` here: sealing the secrets this API mints lives in
+# `looptake-providers` (see `crypto::Sealer`), because `apps/worker` opens a webhook signing secret
+# once per delivery and one ciphertext read by two binaries needs exactly one framing.
+sha2 = { workspace = true }
+sha1 = { workspace = true }
+hmac = { workspace = true }
+base64 = { workspace = true }
+subtle = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+parking_lot = { workspace = true }
+sqlx = { workspace = true }
+
+[features]
+# Compiles the in-memory store and the fake ports. Off by default so neither can reach a
+# production binary; the test harness turns it on for itself.
+testing = []
+
+
+[dev-dependencies]
+# `start_paused` for the tests that wait on the Brief's pings.
+tokio = { workspace = true, features = ["test-util"] }
+# A mock ViceVox for the connection routes.
+wiremock = { workspace = true }

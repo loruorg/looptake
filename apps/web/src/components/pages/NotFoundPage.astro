@@ -1,0 +1,55 @@
+---
+/** The page for any unknown path, in any language. noindex, but links stay followable. */
+import Base from '../../layouts/Base.astro';
+import Section from '../Section.astro';
+import LinkCard from '../LinkCard.astro';
+import Blob from '../Blob.astro';
+import { t, localizeHref, type Locale } from '../../i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const k = t(lang).notFound;
+const HREFS = ['/ai-video-generator', '/go-viral', '/pricing', '/for/agencies', '/resources', '/blog', '/developers', '/faq'];
+const links = HREFS.map((href, i) => ({ href: localizeHref(href, lang), ...k.links[i] }));
+---
+
+<Base title={k.title} description={k.description} noindex crumbs={[]}>
+  <section class="lt-404 lt-rail">
+    <Blob mood="sad" size={160} track />
+    <h1>{k.heading}</h1>
+    <p class="lt-lede">{k.lede}</p>
+    <p class="lt-cluster" style="justify-content:center">
+      <a class="lt-btn lt-btn-primary" href={localizeHref('/', lang)}>{t(lang).common.home}</a>
+      <a class="lt-btn lt-btn-quiet" href="/ai-video-generator">{k.make}</a>
+    </p>
+  </section>
+
+  <Section title={k.try}>
+    <div class="lt-grid" data-stagger>
+      {
+        links.map((l) => (
+          <div class="lt-lift">
+            <LinkCard href={l.href} title={l.title} blurb={l.blurb} />
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-404 {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--lt-space-4);
+    padding-block: clamp(var(--lt-space-12), 7vw, var(--lt-space-24)) var(--lt-space-8);
+  }
+  .lt-404 h1,
+  .lt-404 p {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+/**
+ * Security: the password and every signed-in device. The second-factor screen stays at
+ * `/app/security/totp`. `client:load`, because the first thing is a password field.
+ */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import AccountSecurity from '../../../components/app/AccountSecurity.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="Password and devices"
+  description="Change the password on your Looptake account, see every browser and device it is currently signed in on, and sign the other ones out without touching the work they left running."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Security</h1>
+      <p>
+        Set up per person rather than per team. What is here protects your own sign-in; each member
+        of the team looks after theirs.
+      </p>
+    </div>
+  </div>
+
+  <SettingsNav current="security" />
+
+  <AccountSecurity client:load />
+</App>
+
+<style is:global>
+  /*
+    Global, because React creates this markup at runtime. Shared chrome is in `app-screen.css`.
+  */
+
+  /* One narrow column: each panel is a short instruction and one control. */
+  .lt-security {
+    max-width: 46rem;
+  }
+
+  .lt-security .lt-panel > * + * {
+    margin-top: var(--lt-space-4);
+  }
+
+  .lt-security h2 {
+    font-size: var(--lt-step-title);
+    line-height: var(--lt-leading-title);
+    letter-spacing: var(--lt-tracking-title);
+  }
+
+  .lt-security h3 {
+    font-size: var(--lt-step-body);
+    font-weight: 700;
+  }
+
+  .lt-security p {
+    max-width: var(--lt-measure);
+    line-height: 1.6;
+  }
+
+  /* Three password fields, stacked. Not `.lt-form-row`: that lays a field out beside the button
+     that acts on it, and a row of three password boxes on one line gives each of them a third of
+     a phone. */
+  .lt-security-form {
+    display: grid;
+    gap: var(--lt-space-4);
+    max-width: 26rem;
+  }
+
+  .lt-security-form .lt-row-actions {
+    max-width: none;
+  }
+
+  /*
+    The raw user agent under its readable name: small, monospaced, wraps anywhere. It is the
+    evidence; the name is a guess.
+  */
+  .lt-security .lt-row-agent {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  /* The pills that mark a row: which device this is, and whether the session is over. They sit
+     inline with the title rather than in their own column, so a narrow screen wraps them under
+     the name instead of squeezing the name. */
+  .lt-security .lt-row-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-2);
+  }
+</style>

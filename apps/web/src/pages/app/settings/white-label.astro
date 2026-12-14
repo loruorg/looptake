@@ -1,0 +1,23 @@
+---
+/** Settings: white label. The team's own name, logo and colour on client-facing pages and email. */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import WhiteLabel from '../../../components/app/WhiteLabel.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="White label settings"
+  description="Put your agency name, logo and accent colour on review links, shared reports and invite emails instead of Looptake."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>White label</h1>
+      <p>Your name and colours on review links, reports and invite emails.</p>
+    </div>
+  </div>
+
+  <SettingsNav current="white-label" />
+
+  <WhiteLabel client:load />
+</App>

@@ -1,0 +1,35 @@
+---
+/** Loopy, the mascot. See `lib/blob.ts` for moods, reactions and attributes. */
+import type { Mood, Reaction } from '../lib/blob';
+
+interface Props {
+  mood?: Mood;
+  size?: number;
+  color?: string;
+  /** Rainbow party mode on top of the mood. */
+  party?: boolean;
+  track?: boolean;
+  still?: boolean;
+  /** Plays once when the blob loads. */
+  reaction?: Reaction;
+  class?: string;
+  id?: string;
+}
+const { mood = 'idle', size = 120, color, party = false, track = false, still = false, reaction, class: className, id } = Astro.props;
+---
+
+<lt-blob
+  id={id}
+  class={className}
+  mood={mood}
+  size={size}
+  color={color}
+  party={party ? '' : undefined}
+  track={track ? '' : undefined}
+  still={still ? '' : undefined}
+  reaction={reaction}
+  style={`width:${size}px;height:${size}px`}></lt-blob>
+
+<script>
+  import '../lib/blob';
+</script>

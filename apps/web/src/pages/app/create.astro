@@ -1,0 +1,359 @@
+---
+/** Create: prompt, website, remix, clip or bulk. Accepts `?prompt=`, `?length=` and `?tab=`. */
+import App from '../../layouts/App.astro';
+import Create from '../../components/app/Create.tsx';
+import '../../styles/app-screen.css';
+---
+
+<App
+  title="Create a video from a prompt, link or CSV"
+  description="Make a short for TikTok, Reels and Shorts from a sentence, your website, a viral video, a long video or a CSV."
+>
+  <Create client:load />
+</App>
+
+<style is:global>
+  /* Global: React renders this markup, so scoped styles would not reach it. */
+  .lt-create {
+    display: grid;
+    gap: var(--lt-space-6);
+  }
+
+  .lt-create-form {
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+
+  .lt-create-prompt {
+    font-size: var(--lt-step-title);
+    line-height: var(--lt-leading-title);
+    resize: vertical;
+    min-height: 6rem;
+  }
+
+  .lt-create-form .lt-field-hint {
+    margin: calc(-1 * var(--lt-space-2)) 0 0;
+    justify-self: end;
+  }
+
+  .lt-create-row {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-create-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-create-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--lt-space-2) var(--lt-space-4);
+    border: 1px solid var(--lt-line);
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: var(--lt-font-mono);
+  }
+
+  .lt-create-chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .lt-create-chip[data-on='true'] {
+    border-color: var(--lt-mark);
+    color: var(--lt-ink);
+    background: color-mix(in oklab, var(--lt-mark) 14%, transparent);
+  }
+
+  .lt-create-chip:has(input:focus-visible) {
+    outline: 2px solid var(--lt-mark);
+    outline-offset: 2px;
+  }
+
+  .lt-create-selects {
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  }
+
+  .lt-create-selects .lt-field {
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-create-cost {
+    margin: 0;
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-create-form .lt-btn[aria-busy='true'] {
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  .lt-create-empty,
+  .lt-create-progress {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-6);
+  }
+
+  .lt-create-progress h2 {
+    margin: 0 0 var(--lt-space-3);
+  }
+
+  .lt-create-stages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+    list-style: none;
+    margin: 0 0 var(--lt-space-3);
+    padding: 0;
+  }
+
+  .lt-create-stages li {
+    padding: var(--lt-space-1) var(--lt-space-3);
+    border: 1px solid var(--lt-line);
+    border-radius: 999px;
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-create-stages li[data-state='done'] {
+    color: var(--lt-signal);
+    border-color: color-mix(in oklab, var(--lt-signal) 45%, transparent);
+  }
+
+  .lt-create-stages li[data-state='now'] {
+    color: var(--lt-ink);
+    border-color: var(--lt-mark);
+  }
+
+  .lt-create-meter {
+    display: block;
+    height: 0.375rem;
+    background: var(--lt-line);
+  }
+
+  .lt-create-result {
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    align-items: start;
+  }
+
+  .lt-create-player,
+  .lt-create-details {
+    display: grid;
+    gap: var(--lt-space-4);
+    justify-items: start;
+  }
+
+  .lt-create-details {
+    justify-items: stretch;
+  }
+
+  .lt-create-details h2 {
+    margin: 0;
+  }
+
+  .lt-create-video {
+    width: 100%;
+    max-width: 18rem;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+  }
+
+  .lt-create-dial {
+    position: relative;
+    width: 8rem;
+    margin: 0;
+  }
+
+  .lt-create-dial svg {
+    display: block;
+    width: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .lt-create-dial circle {
+    fill: none;
+    stroke-width: 8;
+  }
+
+  .lt-create-dial-track {
+    stroke: var(--lt-line);
+  }
+
+  .lt-create-dial-fill {
+    stroke: var(--lt-signal);
+    stroke-linecap: round;
+  }
+
+  .lt-create-dial figcaption {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-create-dial-value {
+    font-family: var(--lt-font-display);
+    font-size: var(--lt-step-title);
+    color: var(--lt-ink);
+  }
+
+  .lt-create-hooks {
+    margin: 0;
+    padding-left: var(--lt-space-6);
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-create-hooks li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--lt-space-3);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-create-hooks li[data-chosen='true'] {
+    color: var(--lt-ink);
+    font-weight: 600;
+  }
+
+  .lt-create-scenes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-create-scenes li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--lt-space-1) var(--lt-space-2);
+    align-items: start;
+  }
+
+  .lt-create-scenes .lt-label {
+    grid-column: 1 / -1;
+  }
+
+  .lt-create-scenes textarea {
+    resize: vertical;
+  }
+
+  .lt-create-scene-tools {
+    display: flex;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-create-add {
+    justify-self: start;
+  }
+
+  .lt-create-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-create-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-create-inline {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-create-inline p {
+    margin: 0;
+  }
+
+  .lt-create-clips {
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    align-items: start;
+  }
+
+  .lt-create-clips h2 {
+    margin: 0;
+    font-size: var(--lt-step-body);
+  }
+
+  .lt-create-bulk {
+    display: grid;
+    gap: var(--lt-space-6);
+  }
+
+  .lt-create-drop {
+    display: grid;
+    justify-items: center;
+    gap: var(--lt-space-2);
+    padding: var(--lt-space-6);
+    border: 1px dashed var(--lt-line);
+    border-radius: var(--lt-radius);
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .lt-create-drop[data-dragging='true'],
+  .lt-create-drop:has(input:focus-visible) {
+    border-color: var(--lt-mark);
+    background: color-mix(in oklab, var(--lt-mark) 8%, transparent);
+  }
+
+  .lt-create-columns {
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-create-table-wrap {
+    overflow-x: auto;
+  }
+
+  .lt-create-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-create-table th,
+  .lt-create-table td {
+    text-align: left;
+    padding: var(--lt-space-2) var(--lt-space-3);
+    border-bottom: 1px solid var(--lt-line);
+    vertical-align: top;
+  }
+
+  .lt-create-table td:nth-child(2) {
+    min-width: 16rem;
+  }
+
+  .lt-create-table tr[data-state='error'] td:last-child,
+  .lt-create-table tr[data-state='failed'] td:last-child {
+    color: var(--lt-alert);
+  }
+
+  .lt-create-table tr[data-state='ready'] td:last-child,
+  .lt-create-table tr[data-state='ok'] td:last-child {
+    color: var(--lt-signal);
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+/** One use case, through the shared family template. */
+import FamilyPage from '../../components/site/FamilyPage.astro';
+import { USE_CASES } from '../../data/usecases';
+import type { FamilyPage as Page } from '../../data/family';
+
+export function getStaticPaths() {
+  return USE_CASES.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+interface Props {
+  readonly page: Page;
+}
+
+const { page } = Astro.props;
+---
+
+<FamilyPage page={page} path={`/use-cases/${page.slug}`} crumbs={[{ name: 'Use cases', href: '/use-cases' }]} />

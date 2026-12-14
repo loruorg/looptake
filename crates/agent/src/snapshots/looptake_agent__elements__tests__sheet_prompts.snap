@@ -1,0 +1,13 @@
+---
+source: crates/agent/src/elements.rs
+expression: rendered
+---
+A professional character model sheet, as an animation studio makes one. Top row: four full-body views on one shared ground line, at the same scale: front, three-quarter, side profile, back. Bottom row: four head-and-shoulders expressions: happy, surprised, angry, sad. The same design in every view: same face, hair, clothes, colours and proportions. At the top, the name "Mina" in clean bold lettering, spelled exactly. Flat light-grey background, even studio light, soft floor shadows. No other text, no labels, no watermark, no logos. Character: a tall woman in a yellow raincoat. Style: photoreal studio photography. Match the attached reference images exactly.
+
+A location design sheet. Top: one wide establishing view of the empty place at eye level. Bottom row: three more views of the same place: the reverse angle, a close-up of one telling detail, and a top-down plan. No people. The same place, light and time of day in every view. At the top, the name "The laundromat" in clean bold lettering, spelled exactly. Flat light-grey background, even studio light, soft floor shadows. No other text, no labels, no watermark, no logos. Location: a 24-hour laundromat at 3am.
+
+A product model sheet. Top row: front, three-quarter, side and back views at the same scale. Bottom row: a top-down view and two close-ups of details: the label or print, and the material. The exact shape, materials, colours and printed text in every view. At the top, the name "Thermos" in clean bold lettering, spelled exactly. Flat light-grey background, even studio light, soft floor shadows. No other text, no labels, no watermark, no logos. Product: a matte black thermos. Match the attached reference image exactly.
+
+A costume design sheet. Top row: the outfit on a plain grey mannequin from the front, side and back. Bottom row: three close-ups: the fabric, the fastenings, and the accessories. The same outfit in every view. At the top, the name "Raincoat" in clean bold lettering, spelled exactly. Flat light-grey background, even studio light, soft floor shadows. No other text, no labels, no watermark, no logos. Outfit: a yellow raincoat.
+
+A mood board: a grid of nine frames of different subjects, all in this one visual style, with a strip of its five main colours along the bottom. At the top, the name "Noir ink" in clean bold lettering, spelled exactly. Flat light-grey background, even studio light, soft floor shadows. No other text, no labels, no watermark, no logos. Style: heavy blacks.

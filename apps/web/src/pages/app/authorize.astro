@@ -1,0 +1,87 @@
+---
+/**
+ * The OAuth consent screen for MCP clients. The island reads `?request=` or `?error=` after mount;
+ * this page is static. `public/_headers` widens `img-src` here only, for the client's logo.
+ */
+import App from '../../layouts/App.astro';
+import Authorize from '../../components/app/Authorize.tsx';
+import '../../styles/app-auth.css';
+---
+
+<App
+  title="Connect an app to Looptake"
+  description="Approve or deny an app that asks to use your Looptake account through the MCP server."
+  frame="auth"
+>
+  <Authorize client:load />
+</App>
+
+<style is:global>
+  /* Global: React creates this markup at runtime, which Astro's scoped attribute never reaches. */
+  .lt-consent-head {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-consent-logo {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--lt-radius-sm);
+    border: 1px solid var(--lt-line);
+    background: var(--lt-bg);
+    object-fit: contain;
+  }
+
+  .lt-consent-initial {
+    display: grid;
+    place-items: center;
+    font-weight: 650;
+    font-size: var(--lt-step-body);
+    color: var(--lt-ink-dim);
+  }
+
+  /* The host is the one part of the request the client cannot dress up, so it reads as data. */
+  .lt-consent-host {
+    overflow-wrap: anywhere;
+    color: var(--lt-ink);
+  }
+
+  .lt-consent-label {
+    margin: 0 0 var(--lt-space-2);
+    font-size: var(--lt-step-label);
+    font-weight: 600;
+    letter-spacing: normal;
+  }
+
+  .lt-consent-scopes {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: var(--lt-space-2);
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+  }
+
+  .lt-consent-team {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+  }
+
+  .lt-consent .lt-label {
+    margin: 0;
+  }
+
+  .lt-consent-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--lt-space-3);
+    margin-top: var(--lt-space-2);
+  }
+
+  .lt-consent-actions .lt-btn[aria-busy='true'] {
+    opacity: 0.72;
+  }
+</style>

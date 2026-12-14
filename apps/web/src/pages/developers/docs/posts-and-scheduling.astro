@@ -1,0 +1,148 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import Callout from '../../../components/Callout.astro';
+import { API_BASE } from '../../../lib/site';
+import { RATE_LIMIT_GROUPS } from '../../../data/api-spec';
+
+const toc = [
+  { id: 'sources', label: 'Sources' },
+  { id: 'targets', label: 'Targets and timing' },
+  { id: 'vicevox', label: 'ViceVox' },
+  { id: 'preview', label: 'Preview' },
+  { id: 'status', label: 'Statuses' },
+  { id: 'change', label: 'Edit and cancel' },
+  { id: 'import', label: 'CSV import' },
+  { id: 'calendar', label: 'Calendar' },
+];
+
+const limit = RATE_LIMIT_GROUPS.posts;
+
+const create = `curl -X POST "${API_BASE}/posts" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "contentId": "c02119cb-ed7a-40ed-87fe-c18edc1fa1a2",
+    "selectedAccounts": {
+      "vicevox": ["ff9d429b-07c5-4320-a98c-ac6e1791b828", "1c74c860-000b-4136-88a7-a17f31019346"]
+    },
+    "schedule": "scheduled",
+    "scheduledTime": "2026-09-01T15:00:00Z",
+    "timezone": "Europe/Lisbon",
+    "declarations": { "madeForKids": false }
+  }'`;
+
+const preview = `curl -X POST "${API_BASE}/posts/preview" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "selectedAccounts": {"vicevox": ["ff9d429b-07c5-4320-a98c-ac6e1791b828"]},
+    "caption": "Your stockroom is lying to you",
+    "hashtags": ["retail"]
+  }'`;
+
+const importCsv = `curl -X POST "${API_BASE}/posts/import" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "csv": "caption,videoUrl,scheduledTime\\nYour stockroom is lying to you,https://cdn.example/a.mp4,2026-09-02 15:00\\n",
+    "selectedAccounts": {"vicevox": ["ff9d429b-07c5-4320-a98c-ac6e1791b828"]},
+    "timezone": "Europe/Lisbon",
+    "validateOnly": true
+  }'`;
+---
+
+<Docs slug="posts-and-scheduling" toc={toc}>
+  <h2 id="sources">Sources</h2>
+  <p>
+    <code>POST /posts</code> takes one content source. If you send more than one, the first in this
+    order wins:
+  </p>
+  <ol>
+    <li><code>suggestionId</code>: accepts the idea and posts it.</li>
+    <li><code>contentId</code>: an accepted or rendered piece.</li>
+    <li><code>deck</code> with <code>format</code>: renders first, so the call returns <code>202</code> and a <code>statusUrl</code>.</li>
+    <li><code>videoUrl</code> or <code>images</code>: your own media.</li>
+  </ol>
+  <Code code={create} lang="bash" title="Schedule to two ViceVox accounts" />
+  <Callout tone="warn" label="Idempotency">
+    <p>Send <code>Idempotency-Key</code> on every create. A retried timeout then cannot post twice.</p>
+  </Callout>
+
+  <h2 id="targets">Targets and timing</h2>
+  <ul>
+    <li><code>selectedAccounts</code> takes one key, <code>vicevox</code>, with account ids from <code>GET /accounts</code>. The list must not be empty. Any other key returns <code>400</code>.</li>
+    <li><code>schedule</code>: <code>asap</code> (after render), <code>scheduled</code> (at <code>scheduledTime</code>) or <code>draft</code> (held until <code>POST /posts/{'{id}'}/publish</code>).</li>
+    <li><code>timezone</code> is an IANA name. Default UTC.</li>
+    <li><code>perPlatform.vicevox</code> sets the caption, hashtags, title, <code>visibility</code> and <code>destination</code> for the post's accounts.</li>
+    <li><code>declarations</code> go to the networks that take them: <code>madeForKids</code> and <code>containsSyntheticMedia</code> to YouTube, <code>aiGenerated</code> to TikTok and Instagram, <code>brandedContent</code> and <code>brandOrganic</code> to TikTok. None is required.</li>
+    <li><code>tiktokOptions</code> turns comments, duets and stitches off on TikTok accounts.</li>
+  </ul>
+  <p>Posts endpoints share a limit of {limit.limit} requests per {limit.windowSeconds} seconds.</p>
+
+  <h2 id="vicevox">ViceVox</h2>
+  <p>
+    In <a href="/app/accounts">Accounts</a>, select Connect ViceVox and approve Looptake in
+    ViceVox, or paste a ViceVox API key with <code>content_read</code>, <code>content_write</code>
+    and <code>content_publish</code> in the workspace with your social accounts.
+    <code>content_read</code> also covers the view, like, comment and share counts of the posts
+    Looptake published. If the key limits action types, allow <code>post</code> and
+    <code>read_post</code>.
+  </p>
+  <p>
+    Call <code>GET /accounts</code> for Looptake account IDs. Put these IDs in{' '}
+    <code>selectedAccounts.vicevox</code>. The <code>vicevoxPlatform</code> field gives the
+    network. Set options in <code>perPlatform.vicevox</code>: they apply to each ViceVox account
+    of the post. For a private TikTok video or YouTube Short, set <code>visibility</code> to{' '}
+    <code>private</code>. On TikTok, <code>followers</code> selects Friends. Use{' '}
+    <code>destination</code> for a Reddit community or Discord channel.
+  </p>
+  <p>
+    Looptake sends the video to ViceVox when the post is due. Check the post details for the
+    result on each account.
+    ViceVox can require a person to approve the post or sign in again. Metrics come from one{' '}
+    <code>read_post</code> of each post every 6 hours, which uses ViceVox usage.
+  </p>
+
+  <h2 id="preview">Preview</h2>
+  <p>
+    <code>POST /posts/preview</code> takes the same body and returns what each account would get:
+    caption text, title, declarations and any per-account refusal. Nothing is created or
+    charged.
+  </p>
+  <Code code={preview} lang="bash" title="Request" />
+
+  <h2 id="status">Statuses</h2>
+  <p>
+    <code>GET /posts/{'{id}'}</code> returns one target per account, each with its own status,
+    platform post id, URL, error and analytics. Stop polling on <code>posted</code>,{' '}
+    <code>partial</code>, <code>failed</code>, <code>cancelled</code> or <code>draft</code>, or
+    when <code>renderStatus</code> is <code>failed</code>. <code>partial</code> means some targets
+    posted and some did not. Or subscribe to <a href="/developers/docs/webhooks">webhooks</a>.
+  </p>
+
+  <h2 id="change">Edit and cancel</h2>
+  <ul>
+    <li><code>PATCH /posts/{'{id}'}</code> replaces caption, hashtags, <code>perPlatform</code> or declarations before the post goes out.</li>
+    <li><code>POST /posts/{'{id}'}/reschedule</code> moves it. An approved post goes back to review.</li>
+    <li><code>DELETE /posts/{'{id}'}</code> cancels a draft, queued or scheduled post. Once publishing has started it returns <code>409</code>.</li>
+    <li><code>POST /posts/{'{id}'}/publish</code> releases a draft. Only this call moves a draft.</li>
+  </ul>
+
+  <h2 id="import">CSV import</h2>
+  <p>
+    <code>POST /posts/import</code> takes columns <code>caption</code>, <code>videoUrl</code>,
+    and optional <code>scheduledTime</code> and <code>hashtags</code>. All rows are checked first;
+    one bad row imports nothing and the error lists every bad row. Rows are saved as drafts unless
+    you send <code>schedule: "scheduled"</code>. Use <code>validateOnly</code> for a dry run.
+  </p>
+  <Code code={importCsv} lang="bash" title="Dry run" />
+
+  <h2 id="calendar">Calendar</h2>
+  <p>
+    <code>GET /calendar?from=…&to=…</code> groups posts by local day in the workspace timezone.
+    Both dates are required. Media is kept until you delete it; cancelling a post keeps its
+    media.
+  </p>
+</Docs>

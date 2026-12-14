@@ -1,0 +1,16 @@
+---
+/** Every effect. */
+import PresetHub from '../../components/site/PresetHub.astro';
+import { EFFECT_PAGES, GROUP_ORDER } from '../../data/presetPages';
+---
+
+<PresetHub
+  metaTitle="AI Video Effects: Melt, Inflate, Disintegrate | Looptake"
+  metaDescription={`${EFFECT_PAGES.length} AI video effects in one click: melt, inflate, disintegrate, tiny world, anime and more. One photo or clip in, one finished clip out, free to try.`}
+  path="/effects"
+  title="Effects."
+  lede="One photo or clip in, one result out. Melt it, inflate it, turn it to dust or into a tiny world. Each effect runs on the model that does it best."
+  pages={EFFECT_PAGES}
+  order={GROUP_ORDER.effect}
+  cta={{ href: `/app/sign-up?next=${encodeURIComponent('/app/apps')}`, label: 'Try one free' }}
+/>

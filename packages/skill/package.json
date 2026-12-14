@@ -1,0 +1,19 @@
+{
+  "name": "@looptake/skill",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude agent skill for the Looptake API: short-form video generation, scheduling and auto-posting through ViceVox to TikTok, Instagram, YouTube and other networks.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-reference.mjs",
+    "check": "node scripts/build-reference.mjs --check"
+  },
+  "files": [
+    "SKILL.md",
+    "reference"
+  ]
+}

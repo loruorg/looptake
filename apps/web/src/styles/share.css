@@ -1,0 +1,116 @@
+/*
+  The share page and its player (`components/share/ShareShell.astro`). Builds on `global.css`.
+  The media keeps its own shape and never grows past the window.
+*/
+
+.lt-share-main {
+  max-width: 58rem;
+  margin-inline: auto;
+  padding: var(--lt-space-8) var(--lt-gutter) var(--lt-space-12);
+}
+
+.lt-share-media {
+  display: grid;
+  gap: var(--lt-space-4);
+  justify-items: center;
+}
+
+.lt-share-media img,
+.lt-share-media video {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--lt-radius-lg);
+  background: var(--lt-surface);
+}
+
+.lt-share-media audio {
+  width: 100%;
+}
+
+.lt-share-title {
+  margin: var(--lt-space-6) 0 var(--lt-space-2);
+  font-size: var(--lt-step-title);
+  line-height: var(--lt-leading-title);
+  letter-spacing: var(--lt-tracking-title);
+}
+
+.lt-share-model,
+.lt-share-prompt {
+  margin: 0 0 var(--lt-space-2);
+  color: var(--lt-ink-dim);
+}
+
+.lt-share-prompt {
+  white-space: pre-line;
+  max-width: var(--lt-measure);
+}
+
+.lt-share-made {
+  display: inline-block;
+  margin-top: var(--lt-space-6);
+  font-size: var(--lt-step-label);
+  color: var(--lt-ink-dim);
+}
+
+/* ── the player ── */
+
+.lt-embed {
+  margin: 0;
+  overflow: hidden;
+}
+
+.lt-embed-main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.lt-embed-media {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lt-surface);
+}
+
+.lt-embed-media img,
+.lt-embed-media video {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+.lt-embed-media audio {
+  width: calc(100% - 2 * var(--lt-space-4));
+}
+
+.lt-embed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lt-space-3);
+  height: 40px;
+  padding-inline: var(--lt-space-3);
+}
+
+.lt-embed-title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--lt-step-ui);
+  line-height: 1.2;
+}
+
+.lt-embed-made {
+  flex: none;
+  font-size: var(--lt-step-label);
+  color: var(--lt-ink-dim);
+}

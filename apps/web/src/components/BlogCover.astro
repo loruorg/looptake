@@ -1,0 +1,141 @@
+---
+/**
+ * A blog post's cover: its own image when it has one. A post with no image gets a showcase clip as
+ * a still, tinted with the topic's pastel. In a card the clip plays while the card is hovered (the
+ * card is the `data-hover-host`); `hero` plays it in view instead. Both keep the still under
+ * reduced motion.
+ */
+import { blogCover } from '../lib/blogArt';
+
+interface Props {
+  id: string;
+  /** The post's `image`. */
+  image?: string;
+  hero?: boolean;
+}
+
+const { id, image, hero = false } = Astro.props;
+const { clip, topic, tone } = blogCover(id);
+---
+
+<div
+  class:list={['lt-cover', hero && 'lt-cover-hero']}
+  style={`--lt-cover-tone: var(--lt-pastel-${tone}); --lt-cover-tone-strong: var(--lt-pastel-${tone}-strong)`}
+>
+  {
+    image ? (
+      <img src={image} alt="" width="1600" height="894" loading={hero ? 'eager' : 'lazy'} decoding="async" />
+    ) : (
+      <>
+        <img src={clip.thumb} alt="" width="360" height="640" loading={hero ? 'eager' : 'lazy'} decoding="async" />
+        <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          crossorigin="anonymous"
+          aria-hidden="true"
+          tabindex="-1"
+          data-lazy-video
+          data-poster-only
+          data-hover-play={hero ? undefined : ''}
+          data-src={clip.preview}
+        />
+        <span class="lt-cover-topic">{topic}</span>
+      </>
+    )
+  }
+</div>
+
+<style>
+  .lt-cover {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: calc(var(--lt-radius) - 2px);
+    background:
+      radial-gradient(80% 90% at 20% 10%, var(--lt-cover-tone-strong), transparent 70%),
+      var(--lt-cover-tone);
+    isolation: isolate;
+  }
+
+  .lt-cover img,
+  .lt-cover video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+
+  /* The clip fades in over the still once it has a frame to show. */
+  .lt-cover video {
+    opacity: 0;
+    transition: opacity 240ms var(--lt-ease-out);
+  }
+
+  .lt-cover video[src] {
+    opacity: 1;
+  }
+
+  :global([data-hover-host]:not([data-playing])) .lt-cover video {
+    opacity: 0;
+  }
+
+  .lt-cover img {
+    transition: scale 480ms var(--lt-ease-out);
+  }
+
+  :global([data-hover-host]:hover) .lt-cover img {
+    scale: 1.04;
+  }
+
+  .lt-cover-topic {
+    position: absolute;
+    top: var(--lt-space-2);
+    left: var(--lt-space-2);
+    z-index: 1;
+    padding: 2px 10px;
+    border-radius: var(--lt-radius-pill);
+    background: var(--lt-cover-tone);
+    color: var(--lt-ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+    box-shadow: 0 0 0 1px rgb(9 9 11 / 0.06);
+  }
+
+  .lt-cover-hero {
+    aspect-ratio: 9 / 16;
+    width: min(13rem, 60vw);
+    border-radius: var(--lt-radius-xl);
+    box-shadow: var(--lt-shadow-lift), 0 0 0 6px var(--lt-bg), 0 0 0 7px var(--lt-line);
+    rotate: 3deg;
+  }
+
+  .lt-cover-hero .lt-cover-topic {
+    top: var(--lt-space-3);
+    left: var(--lt-space-3);
+  }
+
+  @media (max-width: 48rem) {
+    .lt-cover-hero {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: var(--lt-radius-lg);
+      box-shadow: var(--lt-shadow);
+      rotate: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lt-cover img,
+    .lt-cover video {
+      transition: none;
+    }
+    :global([data-hover-host]:hover) .lt-cover img {
+      scale: none;
+    }
+  }
+</style>

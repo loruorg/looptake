@@ -1,0 +1,60 @@
+---
+/** Looptake beside one studio, row by row, with the source of their side and its date. */
+import Band from './Band.astro';
+import { LOOPTAKE_ROW, ROW_LABELS, sourceNote } from '../../data/rivalPages';
+import type { Competitor } from '../../data/competitors';
+
+interface Props {
+  rival: Competitor;
+}
+
+const { rival } = Astro.props;
+const theirs = { prices: rival.prices, unlimited: rival.unlimited, strength: rival.strength, features: rival.features, hosting: 'A hosted service.' };
+const keys = Object.keys(ROW_LABELS) as (keyof typeof ROW_LABELS)[];
+---
+
+<Band tone="night" title={`Looptake and ${rival.name}, side by side`} wide>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label={`Looptake and ${rival.name}`}>
+    <table class="lt-table lt-vs">
+      <thead>
+        <tr>
+          <th scope="col"><span class="lt-sr-only">What</span></th>
+          <th scope="col">Looptake</th>
+          <th scope="col">{rival.name}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          keys.map((key) => (
+            <tr>
+              <th scope="row">{ROW_LABELS[key]}</th>
+              <td class="lt-vs-us">{LOOPTAKE_ROW[key]}</td>
+              <td>{theirs[key]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="lt-label lt-faint lt-vs-note">
+    {sourceNote(rival)} <a href={rival.source} rel="nofollow noopener">Source</a>.
+  </p>
+</Band>
+
+<style>
+  .lt-vs {
+    min-width: 40rem;
+  }
+
+  .lt-vs th[scope='row'] {
+    width: 16%;
+  }
+
+  .lt-vs-us {
+    font-weight: 650;
+  }
+
+  .lt-vs-note {
+    margin-top: var(--lt-space-4);
+  }
+</style>

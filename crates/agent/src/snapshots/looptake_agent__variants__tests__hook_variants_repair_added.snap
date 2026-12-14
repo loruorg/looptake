@@ -1,0 +1,19 @@
+---
+source: crates/agent/src/variants.rs
+expression: added
+---
+
+
+THE ARMS AS WRITTEN
+- arm 0: Your homepage is a goldmine of posts (tests: puts the number first)
+- arm 1: 30 posts a month with no editor open (tests: puts the number first)
+- arm 2: Stop retyping your homepage — today (tests: puts the number first)
+
+THE CHECK FOUND AI TELLS IN THESE ARMS
+ARM 0
+- hard: A metaphor in place of a fact: "goldmine". Say the plain fact. In: "Your homepage is a goldmine of posts"
+
+ARM 2
+- hard: An em dash. Nobody says one out loud: use a full stop or "and". In: "Stop retyping your homepage — today"
+
+Rewrite only these arms, each under its own arm number. Fix every finding and keep the bet the arm tests. Every arm must still differ from the original hook and from every other arm.

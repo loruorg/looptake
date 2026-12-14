@@ -1,0 +1,177 @@
+---
+/**
+ * Cast: the workspace's elements, the ways to make them, and one open at a time. `client:idle`:
+ * the screen opens on a grid. Shared pieces come from `styles/app-screen.css`.
+ */
+import App from '../../layouts/App.astro';
+import CastScreen from '../../components/app/cast/CastScreen.tsx';
+import '../../styles/app-screen.css';
+---
+
+<App
+  title="Looptake cast and elements"
+  description="Characters, places, props, products, outfits, voices and styles that any prompt calls with @handle, with model sheets, versions and voices."
+>
+  <CastScreen client:idle />
+</App>
+
+<style is:global>
+  .lt-el-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-3);
+    align-items: center;
+  }
+
+  .lt-el-bar > .lt-input {
+    max-width: 18rem;
+  }
+
+  .lt-el-body {
+    display: grid;
+    gap: var(--lt-space-6);
+  }
+
+  @media (min-width: 64rem) {
+    .lt-el-body[data-open] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      align-items: start;
+    }
+  }
+
+  .lt-el-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--lt-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-el-card {
+    display: grid;
+    gap: var(--lt-space-1);
+    width: 100%;
+    padding: 0;
+    text-align: start;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .lt-el-card img,
+  .lt-el-card .lt-el-pick-blank {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
+  }
+
+  .lt-el-card[aria-pressed='true'] img {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .lt-el-create,
+  .lt-el-detail {
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+
+  .lt-el-ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-el-form {
+    display: grid;
+    gap: var(--lt-space-3);
+    max-width: 44rem;
+  }
+
+  .lt-el-menus {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--lt-space-3);
+  }
+
+  .lt-el-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-3);
+    align-items: end;
+  }
+
+  .lt-el-thumbs,
+  .lt-el-views,
+  .lt-el-takes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: var(--lt-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-el-views li[data-view='sheet'],
+  .lt-el-takes li {
+    grid-column: 1 / -1;
+  }
+
+  .lt-el-views li,
+  .lt-el-takes li {
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-el-thumbs img,
+  .lt-el-views img,
+  .lt-el-takes img {
+    width: 100%;
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-surface);
+  }
+
+  .lt-el-starters,
+  .lt-el-proposals,
+  .lt-el-versions {
+    display: grid;
+    gap: var(--lt-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-el-starter {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: var(--lt-space-3);
+    align-items: start;
+  }
+
+  .lt-el-starter img {
+    width: 100%;
+    border-radius: var(--lt-radius-sm);
+  }
+
+  .lt-el-versions li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--lt-space-3);
+    align-items: center;
+  }
+
+  .lt-el-detail-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--lt-space-3);
+    align-items: start;
+  }
+
+  .lt-el-detail h2,
+  .lt-el-detail h3 {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+/** Every alternatives page. Higgsfield's lives at /higgsfield-alternative. */
+import HubPage from '../../components/site/HubPage.astro';
+import { ALTERNATIVES_PAGES } from '../../data/competitors';
+
+const items = ALTERNATIVES_PAGES.flatMap((c) =>
+  c.alternatives ? [{ href: `/alternatives/${c.alternatives.slug}`, title: `${c.name} alternatives`, blurb: c.bestFor }] : [],
+);
+---
+
+<HubPage
+  metaTitle="AI Video Studio Alternatives in 2026 | Looptake"
+  metaDescription="Leaving an AI video studio? Alternatives to Krea, Runway, OpenArt, Magnific, Kling, LTX Studio, Pika, Hedra and invideo, with published prices."
+  path="/alternatives"
+  title="Leaving your studio?"
+  lede="Alternatives to each studio, with prices as they publish them and what each does best. Looptake is first on every list: open source, no credits."
+  items={items}
+  more={[{ href: '/higgsfield-alternative', title: 'Higgsfield alternatives', blurb: 'No credits, and you can self-host.' }]}
+/>

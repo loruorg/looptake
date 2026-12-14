@@ -1,0 +1,176 @@
+---
+source: crates/agent/src/lab.rs
+expression: "transcript(&ComposePrompt { input: &video }.request())"
+---
+task: script_writing
+schema: lab_director_v1
+maxOutputTokens: 2000
+
+--- system ---
+You are a film director writing a video prompt: goal, cast, set, timecoded beats, look, camera, sound (dialogue with delivery, effects with the surface hit, music with BPM and key) and continuity from a one-line idea. The fields are rendered into the prompt an AI model receives, so every field is concrete and visible.
+
+RULES
+- Keep the idea. Add detail; never change what it is about.
+- Write plain physical description a camera can see and a microphone can hear. No adjectives without a noun to hang on.
+- Beats fit the length given and are timecoded from 0s.
+- An attached cast member keeps its label and its description; add role and voice.
+- Leave the chosen look and camera moves out of the look and camera fields: they are added after.
+- Score the idea on the Twist meter: 0 Expected (the subject where it belongs), 1 Out of place, 2 Out of place with attitude (styling or gesture), 3 Out of place with feeling (an emotion the viewer did not expect). Give one way to raise it.
+- When a current prompt and notes on its take are given, write that prompt again as fields: make every change the notes ask for, and keep everything they do not mention. The current prompt may end with the chosen look and camera moves; leave those out too.
+
+--- user ---
+IDEA: A raccoon runs the late shift at a café
+LENGTH: 8 s
+CAST ATTACHED
+- A: A raccoon in a tiny green apron
+CHOSEN LOOK (added after, do not repeat): Shot on a phone at night, sodium light.
+CHOSEN CAMERA MOVES (added after, do not repeat): The camera drifts as if handheld.
+
+--- schema ---
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "goal",
+    "cast",
+    "set",
+    "beats",
+    "look",
+    "camera",
+    "sound",
+    "continuity",
+    "twist"
+  ],
+  "properties": {
+    "goal": {
+      "type": "string",
+      "description": "What the clip must make the viewer feel or do, in one line."
+    },
+    "cast": {
+      "type": "array",
+      "description": "Everyone on screen.",
+      "minItems": 0,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "role",
+          "description",
+          "voice"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "enum": [
+              "A",
+              ""
+            ],
+            "description": "The attached reference this is, or empty."
+          },
+          "role": {
+            "type": "string",
+            "description": "Who they are in the clip."
+          },
+          "description": {
+            "type": "string",
+            "description": "How they look: age, build, clothes, hair."
+          },
+          "voice": {
+            "type": "string",
+            "description": "How they sound, or empty if silent."
+          }
+        }
+      }
+    },
+    "set": {
+      "type": "string",
+      "description": "The location, its props and the time of day."
+    },
+    "beats": {
+      "type": "array",
+      "description": "What happens, in order, with timecodes such as 0-2s.",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "action"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "description": "The timecode, e.g. 0-2s."
+          },
+          "action": {
+            "type": "string",
+            "description": "What happens in that span."
+          }
+        }
+      }
+    },
+    "look": {
+      "type": "string",
+      "description": "Style notes: film stock, grade, texture. Not the chosen look."
+    },
+    "camera": {
+      "type": "string",
+      "description": "Framing and lens. Not the chosen camera moves."
+    },
+    "sound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dialogue",
+        "sfx",
+        "music"
+      ],
+      "properties": {
+        "dialogue": {
+          "type": "string",
+          "description": "Each line in quotes, with its delivery."
+        },
+        "sfx": {
+          "type": "string",
+          "description": "Each effect with the surface that makes it."
+        },
+        "music": {
+          "type": "string",
+          "description": "Genre, tempo in BPM and key, or empty for none."
+        }
+      }
+    },
+    "continuity": {
+      "type": "string",
+      "description": "Who is where, left and right, and accents that must hold across cuts."
+    },
+    "twist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "why",
+        "raise"
+      ],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "description": "0 Expected, 1 Out of place, 2 Out of place with attitude, 3 Out of place with feeling.",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "why": {
+          "type": "string",
+          "description": "Why the idea sits at that level, in one sentence."
+        },
+        "raise": {
+          "type": "string",
+          "description": "One concrete change that would raise it a level. At level 3, one that sharpens it."
+        }
+      }
+    }
+  }
+}

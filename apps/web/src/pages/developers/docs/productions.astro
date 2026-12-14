@@ -1,0 +1,144 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import { API_BASE } from '../../../lib/site';
+
+const toc = [
+  { id: 'stages', label: 'Stages and gates' },
+  { id: 'start', label: 'Start one' },
+  { id: 'approve', label: 'Approve and revise' },
+  { id: 'takes', label: 'Takes' },
+  { id: 'edit', label: 'The edit' },
+  { id: 'post', label: 'Render, review and post' },
+  { id: 'series', label: 'Series' },
+  { id: 'mcp', label: 'With MCP' },
+];
+
+const start = `curl -X POST "${API_BASE}/productions" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "title": "The note in the dryer",
+    "template": "micro-drama",
+    "idea": "A night-shift nurse finds a note in a dryer at 3 a.m. It was meant for someone else.",
+    "seconds": 75,
+    "cast": ["5c1d2e3f-4a5b-4c6d-8e7f-8091a2b3c4d5"]
+  }'`;
+
+const poll = `curl "${API_BASE}/productions/$ID" -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const approve = `# Read the script, then let the production go on
+curl -X POST "${API_BASE}/productions/$ID/stages/script/approve" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY"
+
+# Or ask the Director to change it
+curl -X POST "${API_BASE}/productions/$ID/stages/script/run" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "notes": "Make the owner kinder, and end on the last line of the note." }'`;
+
+const takes = `# One more video of a shot, with a new motion prompt
+curl -X POST "${API_BASE}/productions/$ID/takes" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "owner": "'$SHOT'", "purpose": "video", "prompt": "She reads the note slowly, frowning." }'
+
+# When it succeeds, use it
+curl -X POST "${API_BASE}/productions/$ID/takes/$TAKE/pick" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const edit = `curl "${API_BASE}/productions/$ID/timeline" -H "Authorization: Bearer $LOOPTAKE_API_KEY" > timeline.json
+# change trims, transitions, captions or the music level, then send it back
+curl -X PATCH "${API_BASE}/productions/$ID/timeline" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d @timeline.json
+curl -X POST "${API_BASE}/productions/$ID/stages/render/run" -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const post = `curl -X POST "${API_BASE}/productions/$ID/publish" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "accounts": ["5b0e4f0a-2c1d-4e3f-9a8b-7c6d5e4f3a2b"], "caption": "Episode 1. Whose note is it?" }'`;
+
+const series = `curl -X POST "${API_BASE}/series" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "title": "Dryer Wars", "bible": {
+        "premise": "Two rival laundromats on one street.",
+        "runningJokes": ["The sock that is never found."],
+        "rules": ["Mira never takes off her scarf."] } }'`;
+---
+
+<Docs slug="productions" toc={toc}>
+  <h2 id="stages">Stages and gates</h2>
+  <p>
+    A production has ten stages, run in order: brief, script, cast, storyboard, shots, sound, edit, render,
+    review and publish. One stage runs at a time. Each stage has a gate: <code>auto</code> goes on to the next
+    stage, <code>approve</code> stops in <code>approval</code> until you approve it. The template sets the gates;
+    most stop after the script and after the storyboard frames.
+  </p>
+  <p>
+    The cast, storyboard, shots and sound stages start Lab takes: a cast sheet for each person the Director adds, a
+    first frame per shot, a video per shot from that frame, a voice per line and a music bed. Each take is a Lab run,
+    held and billed from its receipt; a failed take is not billed. <code>stages[].estimateUsd</code> is what a paid
+    stage costs to run now.
+  </p>
+
+  <h2 id="start">Start one</h2>
+  <p>
+    Pick a template from <code>GET /productions/templates</code>: series episode, micro-drama, character skit, UGC
+    ad, product film, music video, explainer, trailer, faceless story or documentary montage. Cast Elements from
+    <code>GET /elements</code> by id. The script stage starts at once.
+  </p>
+  <Code lang="bash" code={start} />
+  <p>Read it every few seconds while <code>status</code> is <code>running</code>:</p>
+  <Code lang="bash" code={poll} />
+
+  <h2 id="approve">Approve and revise</h2>
+  <p>
+    When a stage waits for you, approve it or run it again with notes. A stage run again marks every later stage
+    that ran <code>stale</code>. You can also edit the script or the storyboard with
+    <code>PATCH /productions/{'{id}'}</code> and the revision you read.
+  </p>
+  <Code lang="bash" code={approve} />
+
+  <h2 id="takes">Takes</h2>
+  <p>
+    Every shot keeps all its takes. Make one more with a new prompt, then pick it. Picking a new frame marks the
+    shots stale; a new video, voice or track marks the edit stale.
+  </p>
+  <Code lang="bash" code={takes} />
+
+  <h2 id="edit">The edit</h2>
+  <p>
+    The edit is a timeline: the shots with their trims, holds and transitions (cut, fade, whip, match), captions
+    from the voice, title cards, the voice clips, the music ducked under them, and sound effects. Change it and run
+    the render stage.
+  </p>
+  <Code lang="bash" code={edit} />
+
+  <h2 id="post">Render, review and post</h2>
+  <p>
+    The review checks the render: the file, black or frozen picture, silence, loudness, captions and the pace. A
+    failed check names its shot and a fix. <code>GET /productions/{'{id}'}/export</code> gives the MP4, the
+    captions as SRT and WebVTT, and the whole production as JSON. Posting goes through ViceVox.
+  </p>
+  <Code lang="bash" code={post} />
+
+  <h2 id="series">Series</h2>
+  <p>
+    A series keeps a bible: the premise, the tone, the recurring cast, running jokes and rules. Make an episode with
+    <code>seriesId</code>; it gets the next number and its Director writes from the bible.
+  </p>
+  <Code lang="bash" code={series} />
+
+  <h2 id="mcp">With MCP</h2>
+  <p>
+    An agent runs the same loop with <code>looptake_create_production</code>, <code>looptake_get_production</code>,
+    <code>looptake_approve_stage</code>, <code>looptake_run_stage</code>, <code>looptake_retake</code>,
+    <code>looptake_pick_take</code>, <code>looptake_update_timeline</code>,
+    <code>looptake_export_production</code> and <code>looptake_publish_production</code>. Tools that spend or post
+    ask the person first.
+  </p>
+</Docs>

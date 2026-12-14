@@ -1,0 +1,44 @@
+{
+  "name": "looptake",
+  "version": "1.0.0",
+  "description": "Command line interface for Looptake: turn a website into a daily short-form video engine. Generate, schedule and auto-post through ViceVox to TikTok, Instagram, YouTube and other networks.",
+  "keywords": [
+    "looptake",
+    "cli",
+    "short-form",
+    "tiktok",
+    "instagram-reels",
+    "youtube-shorts",
+    "video-automation",
+    "ugc",
+    "mcp"
+  ],
+  "homepage": "https://looptake.com/developers/docs/cli",
+  "bugs": {
+    "url": "https://looptake.com/developers"
+  },
+  "license": "MIT",
+  "author": "Looptake",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "looptake": "bin/looptake.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./spec": "./src/api-spec.gen.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "generate:spec": "node scripts/generate-api-spec.mjs"
+  },
+  "dependencies": {}
+}

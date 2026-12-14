@@ -1,0 +1,46 @@
+/* The public link panel (`SharePanel.tsx`), in the asset drawer and in the Share dialog. */
+
+.lt-share-panel {
+  display: grid;
+  gap: var(--lt-space-3);
+}
+
+.lt-share-panel p {
+  margin: 0;
+}
+
+.lt-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lt-space-2);
+  align-items: center;
+}
+
+.lt-share-row .lt-input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.lt-share-section h3 {
+  font-size: var(--lt-step-ui);
+  margin-bottom: var(--lt-space-2);
+}
+
+.lt-share-revoke {
+  justify-self: start;
+}
+
+.lt-share-dialog {
+  width: min(34rem, calc(100vw - 2 * var(--lt-space-4)));
+}
+
+.lt-share-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--lt-space-3);
+}
+
+.lt-share-dialog-head h2 {
+  margin: 0;
+}

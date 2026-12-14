@@ -1,0 +1,17 @@
+---
+/**
+ * Forgot password. Posts to `/password-reset`, which answers the same for every address, so the
+ * page never says whether an account exists.
+ */
+import App from '../../layouts/App.astro';
+import ForgotPassword from '../../components/app/ForgotPassword.tsx';
+import '../../styles/app-auth.css';
+---
+
+<App
+  title="Forgot your Looptake password"
+  description="Enter your email address and Looptake sends a link to set a new password. The link lasts 30 minutes."
+  frame="auth"
+>
+  <ForgotPassword client:load />
+</App>

@@ -1,0 +1,270 @@
+---
+/** Long video to shorts: podcasts, webinars and streams into captioned 9:16 clips. */
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import Blob from '../components/Blob.astro';
+import { softwareApplicationSchema, faqSchema, howToSchema, type FaqEntry } from '../lib/schema';
+
+const steps = [
+  { name: 'Add the long video', text: 'Upload a file or paste a YouTube link: a podcast, webinar, interview, talk or stream.' },
+  { name: 'Looptake finds the moments', text: 'It reads the transcript and picks the parts with a strong opening line, a clear point and a clean ending.' },
+  { name: 'Clips are cut and styled', text: 'Each moment becomes a 9:16 clip with word-timed captions, a hook title and your brand kit.' },
+  { name: 'Review, score, post', text: 'Every clip gets a viral score. Keep the best, edit the rest, and schedule them all at once.' },
+];
+
+const sources = ['Podcasts', 'Webinars', 'Interviews', 'Conference talks', 'Livestreams', 'Courses', 'Sales demos', 'YouTube videos'];
+
+const extras = [
+  { title: 'Hook titles', body: 'A short on-screen title over the first seconds, written to stop the scroll.' },
+  { title: 'Captions that move', body: 'Word-timed, animated captions in your caption style. Edit any word.' },
+  { title: 'B-roll on top', body: 'Add AI visuals or stock over talking parts when a clip needs more motion.' },
+  { title: 'One batch, one calendar', body: 'Spread a week of clips across TikTok, Reels and Shorts in one step.' },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'What kind of long video works best?',
+    a: 'Talk-led video: podcasts, interviews, webinars and talks. Clear speech and strong opinions make the best clips.',
+  },
+  {
+    q: 'How does Looptake pick the clips?',
+    a: 'It reads the transcript, scores each candidate moment for its opening line, payoff and length, and keeps the strongest. You can add or drop any clip.',
+  },
+  {
+    q: 'Can I add my own hook or captions?',
+    a: 'Yes. Change the hook title, edit captions word by word, or trim the start and end in the scene editor.',
+  },
+  {
+    q: 'Does clipping use my plan?',
+    a: 'Cutting, captions, editing and posting are free. The plan pays only for AI media you add, such as generated B-roll or a voiceover. See [pricing](/pricing).',
+  },
+  {
+    q: 'How is this different from a clipping-only tool?',
+    a: 'Clips land in the same place as your generated videos: one calendar, one viral score, one set of analytics, and [auto-post](/auto-post-to-tiktok) to all three platforms.',
+  },
+];
+---
+
+<Base
+  title="Clip long videos into viral shorts with AI"
+  description="Turn podcasts, webinars and YouTube videos into captioned 9:16 shorts. Looptake finds the best moments, adds hooks and captions, scores each clip and posts it."
+  schema={[
+    softwareApplicationSchema(),
+    howToSchema('How to clip a long video into shorts', 'Turn one long video into many captioned shorts.', steps),
+    faqSchema(faq),
+  ]}
+  noCta
+>
+  <PageHero
+    kicker="Long video to shorts"
+    title="Clip long videos into viral shorts"
+    lede="One podcast or webinar in. A week of captioned TikToks, Reels and Shorts out, each with a hook and a viral score."
+    cta={{ href: '/app/sign-up', label: 'Clip a video free' }}
+    secondary={{ href: '/ai-video-generator', label: 'Or start from a prompt' }}
+    mood="work"
+  />
+
+  <Section title="One long video, many shorts" raised id="split">
+    <div class="lt-split" data-reveal aria-hidden="true">
+      <div class="lt-long">
+        {Array.from({ length: 24 }, (_, i) => <span class:list={[[3, 4, 9, 10, 11, 16, 17, 21].includes(i) && 'lt-hit']} />)}
+      </div>
+      <div class="lt-shorts">
+        {['0:42', '0:31', '0:55', '0:28'].map((t, i) => (
+          <span class="lt-short" style={`--i:${i}`}><b>Clip {i + 1}</b><small>{t}</small></span>
+        ))}
+      </div>
+    </div>
+    <ul class="lt-sources" role="list" data-stagger>
+      {sources.map((s) => <li>{s}</li>)}
+    </ul>
+  </Section>
+
+  <Section title="How clipping works" id="how">
+    <ol class="lt-steps" role="list" data-stagger>
+      {
+        steps.map((st, i) => (
+          <li>
+            <span class="lt-step-n lt-num" aria-hidden="true">{i + 1}</span>
+            <h3>{st.name}</h3>
+            <p class="lt-dim">{st.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section title="More than a cut" lede="Every clip is finished like a generated video." raised id="extras">
+    <ul class="lt-extras" role="list" data-stagger>
+      {
+        extras.map((e) => (
+          <li class="lt-card lt-lift">
+            <h3>{e.title}</h3>
+            <p class="lt-dim">{e.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="lt-more">
+      Agencies clip for many clients from one login. See <a href="/for/agencies">Looptake for agencies</a> or
+      <a href="/use-cases">more use cases</a>.
+    </p>
+  </Section>
+
+  <Section title="Clipping questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+
+  <Section narrow centered tight>
+    <div class="lt-close" data-reveal>
+      <Blob mood="happy" size={120} track />
+      <h2>Your back catalogue is a month of shorts.</h2>
+      <div class="lt-cluster" style="justify-content:center">
+        <a class="lt-btn lt-btn-primary" href="/app/sign-up">Clip a video free</a>
+        <a class="lt-btn lt-btn-quiet" href="/pricing">See pricing</a>
+      </div>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .lt-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--lt-space-8);
+    align-items: center;
+    margin-bottom: var(--lt-space-8);
+  }
+  .lt-long {
+    display: flex;
+    align-items: end;
+    gap: 3px;
+    height: 96px;
+    padding: var(--lt-space-3);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    box-shadow: 0 0 0 1px var(--lt-line);
+  }
+  .lt-long span {
+    flex: 1;
+    height: 40%;
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--lt-ink) 14%, transparent);
+  }
+  .lt-long span:nth-child(3n) {
+    height: 65%;
+  }
+  .lt-long span:nth-child(4n + 1) {
+    height: 30%;
+  }
+  .lt-long .lt-hit {
+    height: 90%;
+    background: var(--lt-accent);
+  }
+  .lt-shorts {
+    display: flex;
+    gap: var(--lt-space-3);
+    justify-content: center;
+  }
+  .lt-short {
+    display: grid;
+    align-content: end;
+    width: 64px;
+    aspect-ratio: 9 / 16;
+    padding: var(--lt-space-2);
+    border-radius: 10px;
+    background: linear-gradient(160deg, var(--lt-accent), var(--lt-signal));
+    color: var(--lt-accent-ink);
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+  .lt-short small {
+    opacity: 0.8;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-long .lt-hit {
+      transform-origin: bottom;
+      animation: lt-hit 1.6s ease-in-out infinite alternate;
+    }
+    .lt-short {
+      animation: lt-short-in 700ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+      animation-delay: calc(var(--i) * 120ms);
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+  @keyframes lt-hit {
+    to {
+      transform: scaleY(0.75);
+    }
+  }
+  @keyframes lt-short-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px) rotate(-6deg);
+    }
+  }
+  @media (max-width: 44rem) {
+    .lt-split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .lt-sources {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+  }
+  .lt-sources li {
+    padding: 0.35rem var(--lt-space-4);
+    border-radius: 999px;
+    background: var(--lt-bg);
+    box-shadow: 0 0 0 1px var(--lt-line);
+    font-size: var(--lt-step-label);
+  }
+
+  .lt-steps,
+  .lt-extras {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--lt-space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  }
+  .lt-steps h3,
+  .lt-extras h3 {
+    font-size: var(--lt-step-body);
+    margin: 0 0 var(--lt-space-2);
+  }
+  .lt-steps p,
+  .lt-extras p {
+    margin: 0;
+    font-size: var(--lt-step-label);
+  }
+  .lt-step-n {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: var(--lt-space-3);
+    border-radius: 50%;
+    background: var(--lt-accent);
+    color: var(--lt-accent-ink);
+    font-weight: 700;
+  }
+  .lt-more {
+    margin-top: var(--lt-space-8);
+  }
+  .lt-close {
+    display: grid;
+    justify-items: center;
+    gap: var(--lt-space-4);
+    text-align: center;
+  }
+</style>

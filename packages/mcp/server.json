@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.looptake/looptake",
+  "title": "Looptake",
+  "description": "Generate short-form video and images, then schedule and publish them through ViceVox.",
+  "version": "0.1.0",
+  "websiteUrl": "https://looptake.com/developers/docs/mcp",
+  "icons": [
+    { "src": "https://looptake.com/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] },
+    { "src": "https://looptake.com/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://looptake.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@looptake/mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "LOOPTAKE_API_KEY",
+          "description": "A Looptake API key. Create one in Settings, API keys.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "LOOPTAKE_WORKSPACE",
+          "description": "Pin every call to one workspace id.",
+          "isRequired": false
+        },
+        {
+          "name": "LOOPTAKE_READ_ONLY",
+          "description": "Set to 1 to register read tools only.",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

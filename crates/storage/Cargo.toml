@@ -1,0 +1,36 @@
+[package]
+name = "looptake-storage"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "S3-compatible object storage: derived keys, retention classes, presigned URLs, and an in-memory fake."
+
+[lints]
+workspace = true
+
+[dependencies]
+looptake-core = { workspace = true }
+
+# Without an HTTP client feature the SDK panics on the first `send()`; no unit test reaches it.
+# `default-https-client` is rustls over aws-lc-rs, the same TLS stack `reqwest` uses here.
+aws-sdk-s3 = { workspace = true, features = ["default-https-client", "http-1x"] }
+
+async-trait = { workspace = true }
+bytes = { workspace = true }
+chrono = { workspace = true }
+parking_lot = { workspace = true }
+percent-encoding = { workspace = true }
+# `MemoryStore` stand-in etag. Not an S3 etag.
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+url = { workspace = true }
+# Key id segment is a bare `Uuid`: a key does not care which entity owns it.
+uuid = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt"] }

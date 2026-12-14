@@ -1,0 +1,591 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import Callout from '../../../components/Callout.astro';
+import { howToSchema } from '../../../lib/schema';
+
+const SOURCE = 'https://github.com/loruorg/looptake';
+const IMAGE = 'loruorg/looptake';
+const IMAGE_PAGE = `https://hub.docker.com/r/${IMAGE}`;
+const COMPOSE_URL = 'https://raw.githubusercontent.com/loruorg/looptake/main/docker-compose.yml';
+
+const toc = [
+  { id: 'requirements', label: 'Requirements' },
+  { id: 'start', label: 'Start' },
+  { id: 'configuration', label: 'Configuration' },
+  { id: 'database', label: 'Database' },
+  { id: 'providers', label: 'Providers' },
+  { id: 'storage', label: 'Storage' },
+  { id: 'email', label: 'Email' },
+  { id: 'upgrades', label: 'Upgrades' },
+  { id: 'backups', label: 'Backups' },
+  { id: 'proxy', label: 'Reverse proxy' },
+  { id: 'scale', label: 'Scale out' },
+  { id: 'cloud', label: 'Looptake Cloud' },
+];
+
+const howTo = howToSchema(
+  'Self-host Looptake with Docker Compose',
+  'Download the compose file, start it, and sign up as the instance admin.',
+  [
+    { name: 'Download the compose file', text: `curl -O ${COMPOSE_URL}` },
+    { name: 'Start Looptake', text: 'Run docker compose up -d. It starts Postgres and Looptake and applies the migrations.' },
+    { name: 'Sign up', text: 'Open http://localhost:8080 and sign up. The first account becomes the instance admin.' },
+  ],
+);
+
+const start = `mkdir looptake && cd looptake
+curl -O ${COMPOSE_URL}
+docker compose up -d`;
+
+const health = `curl http://localhost:8080/health    # ok
+docker compose logs -f looptake`;
+
+const SERVICES = [
+  { name: 'db', image: 'postgres:18-alpine', data: 'Volume db', does: 'Postgres. Not published outside the compose network.' },
+  { name: 'minio', image: 'pgsty/minio', data: 'Volume minio', does: 'S3-compatible storage for media, on 127.0.0.1:9000 as minio.localhost.' },
+  { name: 'minio-init', image: 'pgsty/minio', data: 'None', does: 'Makes the bucket once, with public reads on media/, then stops.' },
+  { name: 'looptake', image: IMAGE, data: 'Volume data at /var/lib/looptake', does: 'The web app, the API and the worker, on port 8080.' },
+];
+
+const env = `# .env, next to docker-compose.yml
+LOOPTAKE_PUBLIC_URL=https://studio.example.com
+LOOPTAKE_ADMIN_EMAILS=you@example.com
+LOOPTAKE_VERSION=1.4
+POSTGRES_PASSWORD=change-me-before-the-first-start`;
+
+type Fallback = { readonly code: string } | { readonly text: string };
+
+const VARIABLES: readonly { readonly name: string; readonly fallback: Fallback; readonly does: string }[] = [
+  {
+    name: 'LOOPTAKE_PUBLIC_URL',
+    fallback: { code: 'http://localhost:8080' },
+    does: 'The address users open. Links in mail, share pages and API status URLs use it. When it starts with https, the session cookie is Secure.',
+  },
+  {
+    name: 'LOOPTAKE_APP_KEY_V1',
+    fallback: { text: 'Made on first start' },
+    does: 'Encrypts stored provider keys, 2FA secrets and webhook secrets. 32 random bytes, base64url without padding.',
+  },
+  {
+    name: 'LOOPTAKE_ADMIN_EMAILS',
+    fallback: { text: 'Not set' },
+    does: 'Comma-separated emails. Each one becomes an instance admin at sign-in.',
+  },
+  {
+    name: 'LOOPTAKE_ALLOWED_ORIGINS',
+    fallback: { text: 'The public URL' },
+    does: 'Extra origins that may call the API from a browser with credentials, comma-separated.',
+  },
+  {
+    name: 'LOOPTAKE_DATA_DIR',
+    fallback: { code: '/var/lib/looptake' },
+    does: 'Where serve keeps the app key it made.',
+  },
+  {
+    name: 'LOOPTAKE_BIND',
+    fallback: { code: '0.0.0.0:8080' },
+    does: 'The address the server listens on in the container.',
+  },
+  {
+    name: 'LOOPTAKE_VERSION',
+    fallback: { code: 'latest' },
+    does: 'The image tag that compose runs.',
+  },
+  {
+    name: 'POSTGRES_PASSWORD',
+    fallback: { code: 'looptake' },
+    does: 'The password of the Postgres user looptake. Postgres reads it on the first start only.',
+  },
+  {
+    name: 'RUST_LOG',
+    fallback: { text: 'Not set' },
+    does: 'The log filter, for example info or looptake=debug.',
+  },
+];
+
+const appKey = `head -c 32 /dev/urandom | base64 | tr '+/' '-_' | tr -d '='`;
+
+const ownDatabase = `LOOPTAKE_MIGRATE_DATABASE_URL=postgres://looptake_owner:OWNER_PASSWORD@db.example.com:5432/looptake
+DATABASE_URL=postgres://looptake_server:NEW_PASSWORD@db.example.com:5432/looptake`;
+
+const hostServer = `# docker-compose.override.yml
+services:
+  looptake:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"`;
+
+const r2 = `# .env: Cloudflare R2
+LOOPTAKE_S3_ENDPOINT=https://ACCOUNT_ID.r2.cloudflarestorage.com
+LOOPTAKE_S3_REGION=auto
+LOOPTAKE_S3_BUCKET=looptake-media
+LOOPTAKE_S3_KEY_ID=ACCESS_KEY_ID
+LOOPTAKE_S3_SECRET=SECRET_ACCESS_KEY
+LOOPTAKE_S3_PATH_STYLE=1
+# Optional: the bucket's public domain, for public media
+LOOPTAKE_CDN_BASE=https://media.example.com`;
+
+const b2 = `# .env: Backblaze B2 (use your bucket's region)
+LOOPTAKE_S3_ENDPOINT=https://s3.us-west-004.backblazeb2.com
+LOOPTAKE_S3_REGION=us-west-004
+LOOPTAKE_S3_BUCKET=looptake-media
+LOOPTAKE_S3_KEY_ID=KEY_ID
+LOOPTAKE_S3_SECRET=APPLICATION_KEY
+LOOPTAKE_S3_PATH_STYLE=1`;
+
+const b2Cors = `b2 bucket update looptake-media --cors-rules '[{
+  "corsRuleName": "looptake",
+  "allowedOrigins": ["https://studio.example.com"],
+  "allowedOperations": ["s3_get", "s3_head", "s3_put"],
+  "allowedHeaders": ["*"],
+  "maxAgeSeconds": 3600
+}]'`;
+
+const cors = `[
+  {
+    "AllowedOrigins": ["https://studio.example.com"],
+    "AllowedMethods": ["GET", "PUT"],
+    "AllowedHeaders": ["*"],
+    "MaxAgeSeconds": 3600
+  }
+]`;
+
+const smtp = `# Implicit TLS on port 465
+LOOPTAKE_SMTP_URL=smtps://user:password@smtp.example.com:465
+# Or STARTTLS on port 587
+# LOOPTAKE_SMTP_URL=smtp://user:password@smtp.example.com:587
+LOOPTAKE_SMTP_FROM="Looptake <studio@example.com>"`;
+
+const TAGS = [
+  { tag: 'latest', means: 'The newest build of the main branch.' },
+  { tag: '1.4', means: 'Moves to each 1.4.x release. Use this in production.' },
+  { tag: '1.4.2', means: 'One release. It does not change.' },
+  { tag: 'sha-<commit>', means: 'The build of one commit.' },
+];
+
+const upgrade = `docker compose exec -T db pg_dump -U looptake -Fc looptake > looptake-before-upgrade.dump
+docker compose pull
+docker compose up -d`;
+
+const backupDb = `docker compose exec -T db pg_dump -U looptake -Fc looptake > looptake.dump`;
+
+const restoreDb = `docker compose stop looptake
+docker compose exec -T db pg_restore -U looptake -d looptake --clean --if-exists < looptake.dump
+docker compose start looptake`;
+
+const backupData = `docker run --rm -v looptake_data:/data -v "$PWD":/backup alpine \\
+  tar czf /backup/looptake-data.tgz -C /data .`;
+
+const restoreData = `docker compose stop looptake
+docker run --rm -v looptake_data:/data -v "$PWD":/backup alpine \\
+  tar xzf /backup/looptake-data.tgz -C /data
+docker compose start looptake`;
+
+const caddy = `studio.example.com
+reverse_proxy localhost:8080`;
+
+const traefik = `# docker-compose.override.yml
+services:
+  looptake:
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.looptake.rule=Host(\`studio.example.com\`)
+      - traefik.http.routers.looptake.entrypoints=websecure
+      - traefik.http.routers.looptake.tls.certresolver=letsencrypt
+      - traefik.http.services.looptake.loadbalancer.server.port=8080`;
+
+const traefikTimeout = `--entrypoints.websecure.transport.respondingTimeouts.readTimeout=3600s`;
+
+const nginx = `server {
+    listen 443 ssl;
+    server_name studio.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/studio.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/studio.example.com/privkey.pem;
+
+    client_max_body_size 512m;
+    client_body_timeout 600s;
+    proxy_request_buffering off;
+    proxy_send_timeout 600s;
+    proxy_read_timeout 600s;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}`;
+
+const COMMANDS = [
+  { command: 'serve', does: 'The image default. Applies the migrations, then runs the API and the worker in one process.' },
+  { command: 'migrate', does: 'Applies the migrations and stops. Run it first, and again after each upgrade.' },
+  { command: 'api', does: 'Serves the web app and the API on port 8080.' },
+  { command: 'worker', does: 'Runs the queued jobs: renders, model calls and posts. Run more workers to render more at the same time.' },
+];
+
+const readKey = `docker compose exec looptake cat /var/lib/looptake/app-key`;
+
+const CLOUD = [
+  'Plans with no setup: we run the servers, storage, updates and backups.',
+  'Every top model on the plan, at pooled prices, with no provider keys.',
+  'An unlimited relaxed queue on cheap models, also through the API and MCP.',
+  'A Looptake Cloud key that runs your self-hosted server’s generations on your plan.',
+];
+---
+
+<Docs slug="self-host" toc={toc} schema={[howTo]}>
+  <h2 id="requirements">Requirements</h2>
+  <ul>
+    <li>Docker with Compose v2 (the <code>docker compose</code> command).</li>
+    <li>
+      2 CPU cores and 4 GB of RAM at minimum. Looptake renders video with ffmpeg. More cores
+      render faster.
+    </li>
+    <li>
+      An S3-compatible bucket. The compose file brings MinIO. Cloud models need a bucket the
+      internet can reach.
+    </li>
+  </ul>
+  <p>
+    The image <a href={IMAGE_PAGE}><code>{IMAGE}</code></a> is for linux/amd64 and linux/arm64.
+    It has the API, the worker, the migrations, the web app and ffmpeg. It runs as a non-root
+    user (uid 10001).
+  </p>
+  <p>
+    Looptake is free software under AGPL-3.0. The source is at{' '}
+    <a href={SOURCE}>github.com/loruorg/looptake</a>. If you change the code and let other people
+    use your instance, you must offer them your changed source.
+  </p>
+
+  <h2 id="start">Start</h2>
+  <Code code={start} lang="bash" title="Shell" />
+  <p>
+    Open <code>http://localhost:8080</code>. It goes to <code>/app</code>. Sign up there. The first
+    account becomes the instance admin.
+  </p>
+  <p>
+    After the first account, sign-up is closed. Invite people from Settings, Team. To let anyone
+    sign up, or anyone with an email at your domains, change Settings, Sign-up.
+  </p>
+  <p>Compose starts two services. The migrations run before the server starts.</p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Compose services">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Service</th>
+          <th scope="col">Image</th>
+          <th scope="col">Data</th>
+          <th scope="col">Does</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          SERVICES.map((s) => (
+            <tr>
+              <th scope="row"><code>{s.name}</code></th>
+              <td><code>{s.image}</code></td>
+              <td>{s.data}</td>
+              <td>{s.does}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p><code>GET /health</code> answers <code>ok</code> when the server is ready.</p>
+  <Code code={health} lang="bash" title="Check" />
+
+  <h2 id="configuration">Configuration</h2>
+  <p>
+    Put variables in a <code>.env</code> file next to <code>docker-compose.yml</code>. Compose
+    reads it. All are optional. Set everything else in the app.
+  </p>
+  <Code code={env} lang="bash" title=".env" />
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Variables">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Variable</th>
+          <th scope="col">Default</th>
+          <th scope="col">Does</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          VARIABLES.map((v) => (
+            <tr>
+              <th scope="row"><code>{v.name}</code></th>
+              <td>{'code' in v.fallback ? <code>{v.fallback.code}</code> : v.fallback.text}</td>
+              <td>{v.does}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Without <code>LOOPTAKE_APP_KEY_V1</code>, the server makes a key on the first start and keeps
+    it in <code>/var/lib/looptake/app-key</code>. To set your own, make one with this command:
+  </p>
+  <Code code={appKey} lang="bash" title="Make an app key" />
+  <Callout tone="warn" label="Back up the app key">
+    <p>
+      Without the app key, Looptake cannot read the stored provider keys, 2FA secrets and webhook
+      secrets. Users must then enter them again.
+    </p>
+  </Callout>
+  <p>
+    Put your own compose changes in <code>docker-compose.override.yml</code>. Compose reads it with
+    the main file. A new download of <code>docker-compose.yml</code> does not overwrite it.
+  </p>
+
+  <h2 id="database">Database</h2>
+  <p>Compose sets two connection URLs. You do not have to set them.</p>
+  <ul>
+    <li>
+      <code>LOOPTAKE_MIGRATE_DATABASE_URL</code> uses the Postgres user <code>looptake</code>, which
+      owns the schema. Only the migrations use it.
+    </li>
+    <li>
+      <code>DATABASE_URL</code> uses the login role <code>looptake_server</code>. The app uses it.
+    </li>
+  </ul>
+  <p>
+    On start, the migrations make the login role when it does not exist, with the password in{' '}
+    <code>DATABASE_URL</code>, and grant it the app roles. Row-level security keeps teams apart.
+    For this reason, the app refuses to connect as a superuser, a role with{' '}
+    <code>BYPASSRLS</code> or the table owner.
+  </p>
+  <p>
+    To use your own Postgres, set both URLs in <code>.env</code>. The migrate URL needs a role
+    that owns the database and has <code>CREATEROLE</code>. Give <code>DATABASE_URL</code> a new
+    role name and password. Then remove the <code>db</code> service from the compose file.
+  </p>
+  <Code code={ownDatabase} lang="bash" title=".env" />
+
+  <h2 id="providers">Providers</h2>
+  <p>
+    Looptake has no model keys of its own. An admin adds them in the app under Settings,
+    Providers (<code>/app/settings/providers</code> on your instance). You use your own keys, with
+    no limits and no billing. The provider bills you directly.
+  </p>
+  <ul>
+    <li>OpenRouter, fal and Replicate.</li>
+    <li>Direct model APIs.</li>
+    <li>A local ComfyUI.</li>
+    <li>Any OpenAI-compatible LLM server.</li>
+  </ul>
+  <p>
+    Looptake runs in a container, so <code>localhost</code> is the container itself. To reach a
+    ComfyUI or LLM server on the Docker host, use <code>http://host.docker.internal:PORT</code>.
+    On Linux, add the host name in the override file:
+  </p>
+  <Code code={hostServer} lang="text" title="docker-compose.override.yml" />
+  <p>
+    A cloud model reads its inputs (first frames, references, uploads) by URL. It cannot reach
+    the bundled MinIO, <code>localhost</code> or a private address. For cloud models, use a bucket
+    the internet can reach: see <a href="#storage">Storage</a>.
+  </p>
+  <p>
+    Posting to social networks goes through ViceVox only. Connect ViceVox in the app with OAuth or
+    an API key. Posting needs a ViceVox subscription.
+  </p>
+
+  <h2 id="storage">Storage</h2>
+  <p>
+    Looptake keeps media in an S3-compatible bucket. It does not start without one: it writes and
+    deletes a test object at start-up, and stops with a message that names what to set.
+  </p>
+  <p>
+    The compose file brings MinIO, with the bucket <code>looptake</code>. Browsers upload to it
+    and read from it at <code>minio.localhost:9000</code>, so it works when the browser runs on
+    the same machine. Local models can use it. Cloud models cannot reach it.
+  </p>
+  <p>
+    For cloud models, and for a server that people open from other machines, use a bucket the
+    internet can reach: Cloudflare R2, Backblaze B2, AWS S3, or MinIO behind a public https
+    address. Put its values in <code>.env</code>. They replace the bundled MinIO's.
+  </p>
+  <h3 id="storage-r2">Cloudflare R2</h3>
+  <ol>
+    <li>In the Cloudflare dashboard, open R2 and make a bucket.</li>
+    <li>
+      Make an R2 API token with Object Read &amp; Write on that bucket. Copy the access key ID, the
+      secret access key and the S3 endpoint.
+    </li>
+    <li>In the bucket settings, add the CORS policy below.</li>
+    <li>
+      Optional: connect a custom domain to the bucket and set <code>LOOPTAKE_CDN_BASE</code> to it.
+    </li>
+  </ol>
+  <Code code={r2} lang="bash" title=".env" />
+  <h3 id="storage-b2">Backblaze B2</h3>
+  <ol>
+    <li>Make a private bucket. Note its endpoint, for example <code>s3.us-west-004.backblazeb2.com</code>.</li>
+    <li>Make an application key with read and write access to that bucket.</li>
+    <li>Set the CORS rules with the <code>b2</code> command below.</li>
+  </ol>
+  <Code code={b2} lang="bash" title=".env" />
+  <Code code={b2Cors} lang="bash" title="B2 CORS" />
+  <p>
+    Browsers upload straight to the bucket, so its CORS rules must allow <code>PUT</code> from
+    your public URL. This rule works in the AWS S3 and R2 consoles:
+  </p>
+  <Code code={cors} lang="json" title="Bucket CORS" />
+  <p>
+    Without <code>LOOPTAKE_CDN_BASE</code>, Looptake answers <code>/media/…</code> with a short
+    redirect to a signed bucket URL. Private files always go through signed URLs that expire.
+  </p>
+
+  <h2 id="email">Email</h2>
+  <p>
+    Email is optional. With SMTP set, Looptake sends verification, password reset, invite and
+    notification mail.
+  </p>
+  <Code code={smtp} lang="bash" title=".env" />
+  <p>
+    Encode special characters in the user name and password, for example <code>@</code> as{' '}
+    <code>%40</code>.
+  </p>
+  <p>Without SMTP:</p>
+  <ul>
+    <li>Sign-up needs no email verification.</li>
+    <li>Password reset by email is off.</li>
+    <li>Email notifications are off.</li>
+    <li>Team members join through invite links that an admin copies from the app.</li>
+  </ul>
+
+  <h2 id="upgrades">Upgrades</h2>
+  <p>Back up first. Then pull the new image and start it. The migrations run on start.</p>
+  <Code code={upgrade} lang="bash" title="Upgrade" />
+  <p>
+    In production, pin a version tag with <code>LOOPTAKE_VERSION</code> in <code>.env</code>. The
+    image has these tags:
+  </p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Image tags">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Tag</th>
+          <th scope="col">Means</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          TAGS.map((t) => (
+            <tr>
+              <th scope="row"><code>{t.tag}</code></th>
+              <td>{t.means}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <Callout tone="warn" label="No downgrades">
+    <p>
+      After a migration, an older version cannot run on the database. To go back, restore the
+      backup from before the upgrade.
+    </p>
+  </Callout>
+
+  <h2 id="backups">Backups</h2>
+  <p>
+    Back up three things: the database, the bucket (the <code>minio</code> volume with the bundled
+    MinIO), and the <code>data</code> volume with the app key.
+  </p>
+  <Code code={backupDb} lang="bash" title="Back up the database" />
+  <Code code={restoreDb} lang="bash" title="Restore the database" />
+  <p>
+    On a new server, run <code>docker compose up -d</code> once before you restore, so the roles
+    exist.
+  </p>
+  <p>
+    The compose project is named <code>looptake</code>, so the volumes are{' '}
+    <code>looptake_db</code>, <code>looptake_minio</code> and <code>looptake_data</code>. Back up{' '}
+    <code>looptake_minio</code> the same way as the data volume.
+  </p>
+  <Code code={backupData} lang="bash" title="Back up the data volume" />
+  <Code code={restoreData} lang="bash" title="Restore the data volume" />
+  <p>
+    If you set <code>LOOPTAKE_APP_KEY_V1</code> in <code>.env</code>, back up <code>.env</code>{' '}
+    too. A database backup needs the app key that was in use when you made it. Keep both, but in
+    different places: together they open the stored provider keys.
+  </p>
+
+  <h2 id="proxy">Reverse proxy</h2>
+  <p>Put a proxy with TLS in front of Looptake. It must:</p>
+  <ul>
+    <li>Forward to port 8080 over HTTP.</li>
+    <li>
+      Pass <code>Host</code>, <code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code>.
+    </li>
+    <li>
+      Allow request bodies up to 512 MB and long upload times. Video uploads are up to 500 MiB.
+    </li>
+    <li>Stream uploads without buffering them.</li>
+  </ul>
+  <p>
+    Set <code>LOOPTAKE_PUBLIC_URL</code> to the https address. If the proxy runs on the same host,
+    publish port 8080 on <code>127.0.0.1</code> only, so nobody can skip the proxy.
+  </p>
+  <p>
+    Caddy gets a certificate, passes the headers and streams uploads with no size limit by
+    default:
+  </p>
+  <Code code={caddy} lang="text" title="Caddyfile" />
+  <p>Traefik reads labels on the <code>looptake</code> service. Both must be on one Docker network.</p>
+  <Code code={traefik} lang="text" title="docker-compose.override.yml" />
+  <p>
+    Traefik 3 stops reading a request after 60 seconds. For long uploads, raise the limit on the
+    entry point:
+  </p>
+  <Code code={traefikTimeout} lang="text" title="Traefik static configuration" />
+  <p>nginx needs the body size, the buffering and the timeouts set:</p>
+  <Code code={nginx} lang="text" title="nginx" />
+
+  <h2 id="scale">Scale out</h2>
+  <p>
+    The default command is <code>looptake-server serve</code>. For bigger installs, run the parts
+    as separate containers from the same image:
+  </p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Server commands">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Command</th>
+          <th scope="col">Does</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          COMMANDS.map((c) => (
+            <tr>
+              <th scope="row"><code>looptake-server {c.command}</code></th>
+              <td>{c.does}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Start <code>api</code> and <code>worker</code> after <code>migrate</code> ends. Give all of
+    them the same environment. Only <code>serve</code> makes an app key, so set{' '}
+    <code>LOOPTAKE_APP_KEY_V1</code> yourself. To keep the key that <code>serve</code> made, read it
+    first:
+  </p>
+  <Code code={readKey} lang="bash" title="Read the app key" />
+
+  <h2 id="cloud">Looptake Cloud</h2>
+  <p>Looptake Cloud at <a href="/">looptake.com</a> runs the same app. It adds:</p>
+  <ul>
+    {CLOUD.map((item) => <li>{item}</li>)}
+  </ul>
+  <p>
+    A self-hosted instance can use these Cloud features with a Looptake Cloud key. The key needs
+    a subscription. See <a href="/pricing">pricing</a>.
+  </p>
+</Docs>

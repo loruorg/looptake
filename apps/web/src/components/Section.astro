@@ -1,0 +1,72 @@
+---
+/** A titled band of content. Owns vertical rhythm; the title is always an h2. */
+interface Props {
+  title?: string;
+  /** One or two sentences under the heading. */
+  lede?: string;
+  /** Widens the rail. For tables and wide card grids. */
+  wide?: boolean;
+  /** Narrows the rail to reading width. For prose sections inside a marketing page. */
+  narrow?: boolean;
+  /** Paints the section on the raised ground, to separate it from its neighbours. */
+  raised?: boolean;
+  /** Halves the vertical padding, for a section that continues the one above it. */
+  tight?: boolean;
+  /** Centres the heading block. The body slot is unaffected. */
+  centered?: boolean;
+  /** An id, so the section can be linked to and listed in an on-page table of contents. */
+  id?: string;
+}
+
+const {
+  title,
+  lede,
+  wide = false,
+  narrow = false,
+  raised = false,
+  tight = false,
+  centered = false,
+  id,
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={['lt-section', tight && 'lt-section-tight', raised && 'lt-section-raised']}
+>
+  <div class:list={['lt-rail', wide && 'lt-rail-wide', narrow && 'lt-rail-narrow']}>
+    {
+      (title || lede) && (
+        <header class:list={['lt-section-head', centered && 'lt-section-head-centered']} data-reveal>
+          {title && <h2>{title}</h2>}
+          {lede && <p class="lt-lede">{lede}</p>}
+        </header>
+      )
+    }
+    <slot />
+  </div>
+</section>
+
+<style>
+  .lt-section-raised {
+    background: var(--lt-surface);
+    border-block: 1px solid var(--lt-line-soft);
+  }
+
+  .lt-section-head {
+    display: grid;
+    gap: var(--lt-space-3);
+    max-width: 44rem;
+    margin-bottom: clamp(var(--lt-space-8), 4vw, var(--lt-space-12));
+  }
+
+  .lt-section-head-centered {
+    justify-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .lt-section-head :global(.lt-lede) {
+    margin: 0;
+  }
+</style>

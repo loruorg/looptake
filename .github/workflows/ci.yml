@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: looptake_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # A superuser URL: the Postgres tests migrate and create their own application role.
+      LOOPTAKE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/looptake_test
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust
+        run: |
+          toolchain=$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' Cargo.toml)
+          rustup toolchain install "$toolchain" --profile minimal --component rustfmt,clippy
+          rustup default "$toolchain"
+      - uses: Swatinem/rust-cache@v2
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      # Needs cargo: it reads the plan table from the CLI.
+      - run: node scripts/check-plans.mjs
+
+  web:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
+  packages:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Env docs
+        run: node scripts/check-env-docs.mjs
+      - name: Catalog
+        run: node scripts/sync-catalog.mjs --check
+      - name: Lab library
+        run: node scripts/sync-lab-library.mjs --check
+      - name: API registry copies
+        run: |
+          node packages/cli/scripts/generate-api-spec.mjs --check
+          node packages/mcp/scripts/generate-registry.mjs --check
+          node packages/sdk/scripts/generate.mjs --check
+          node packages/skill/scripts/build-reference.mjs --check
+      - name: CLI tests
+        working-directory: packages/cli
+        run: node --test
+      - name: MCP tests
+        working-directory: packages/mcp
+        run: node --test
+      - name: SDK tests
+        working-directory: packages/sdk
+        run: node --test
+      - name: Status worker tests
+        working-directory: workers/status
+        run: node --test

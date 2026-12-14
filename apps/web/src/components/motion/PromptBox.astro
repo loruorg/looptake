@@ -1,0 +1,239 @@
+---
+/**
+ * The prompt box: the product's front door. Types example prompts as a placeholder, lets the
+ * visitor pick platform and length, and hands the prompt to sign-up. Loopy sits on its edge
+ * and reacts: thinks while you type, gasps when you submit.
+ */
+import Blob from '../Blob.astro';
+
+interface Props {
+  examples?: string[];
+  action?: string;
+}
+const {
+  examples = [
+    'A 30s TikTok on why most people quit the gym in February',
+    'Funny Reel for my dog bakery, launching pumpkin treats',
+    '5 AI tools that save freelancers 10 hours a week',
+    'Explain compound interest like a gossip story',
+    'Ranking the best street foods in Bangkok',
+  ],
+  action = '/app/sign-up',
+} = Astro.props;
+---
+
+<form class="lt-prompt" action={action} method="get" data-prompt data-examples={JSON.stringify(examples)}>
+  <div class="lt-prompt-blob">
+    <Blob mood="idle" size={74} track id="lt-prompt-blob" />
+  </div>
+  <label class="lt-sr-only" for="lt-prompt-input">Describe your video</label>
+  <textarea id="lt-prompt-input" name="prompt" rows="3" maxlength="600" required placeholder=" "></textarea>
+  <span class="lt-prompt-ghost" aria-hidden="true"></span>
+  <div class="lt-prompt-bar">
+    <div class="lt-prompt-opts" role="group" aria-label="Video length">
+      {
+        ['15s', '30s', '60s'].map((len, i) => (
+          <label class="lt-chip">
+            <input type="radio" name="length" value={len} checked={i === 1} />
+            <span>{len}</span>
+          </label>
+        ))
+      }
+    </div>
+    <button class="lt-btn lt-btn-primary lt-prompt-go" type="submit">
+      Generate video <span class="lt-btn-arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+</form>
+
+<style>
+  /* A white card with a hairline. Focus swaps the hairline for a turning pastel ring. */
+  .lt-prompt {
+    position: relative;
+    display: grid;
+    gap: var(--lt-space-3);
+    margin-top: var(--lt-space-12);
+    padding: var(--lt-space-4);
+    border-radius: var(--lt-radius-xl);
+    border: 1px solid var(--lt-line);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-lift);
+  }
+  .lt-prompt:focus-within {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--lt-bg), var(--lt-bg)) padding-box,
+      var(--lt-gradient-ring) border-box;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-prompt:focus-within {
+      animation: lt-prompt-ring calc(var(--lt-loop-cycle) * 0.75) linear infinite;
+    }
+  }
+  @keyframes lt-prompt-ring {
+    to {
+      --lt-ring-angle: 360deg;
+    }
+  }
+  /* A pastel bloom under the card. */
+  .lt-prompt::before {
+    content: '';
+    position: absolute;
+    inset: 20% 6% -12%;
+    z-index: -1;
+    background:
+      radial-gradient(50% 60% at 25% 50%, var(--lt-pastel-lavender-strong), transparent 70%),
+      radial-gradient(50% 60% at 75% 50%, var(--lt-pastel-sky-strong), transparent 70%);
+    filter: blur(40px);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .lt-prompt-blob {
+    position: absolute;
+    right: 28px;
+    top: -58px;
+    pointer-events: auto;
+  }
+  .lt-prompt textarea {
+    width: 100%;
+    resize: none;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--lt-ink);
+    font: inherit;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    padding: var(--lt-space-2);
+  }
+  .lt-prompt-ghost {
+    position: absolute;
+    left: calc(var(--lt-space-4) + var(--lt-space-2));
+    top: calc(var(--lt-space-4) + var(--lt-space-2));
+    right: var(--lt-space-8);
+    color: var(--lt-ink-faint);
+    font-size: 1.125rem;
+    line-height: 1.5;
+    pointer-events: none;
+  }
+  .lt-prompt-ghost::after {
+    content: '';
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: var(--lt-accent-text);
+    animation: lt-caret 1s steps(1) infinite;
+  }
+  .lt-prompt textarea:not(:placeholder-shown) + .lt-prompt-ghost {
+    display: none;
+  }
+  .lt-prompt-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lt-space-3);
+  }
+  .lt-prompt-opts {
+    display: flex;
+    gap: var(--lt-space-2);
+  }
+  .lt-chip input {
+    position: absolute;
+    opacity: 0;
+  }
+  .lt-chip span {
+    display: inline-block;
+    padding: 0.375rem 0.875rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--lt-line);
+    background: var(--lt-bg);
+    color: var(--lt-ink-dim);
+    font-size: var(--lt-step-label);
+    cursor: pointer;
+    transition:
+      background var(--lt-dur-fast),
+      color var(--lt-dur-fast),
+      transform var(--lt-dur-fast);
+  }
+  .lt-chip input:checked + span {
+    background: var(--lt-accent);
+    color: var(--lt-accent-ink);
+    box-shadow: none;
+  }
+  .lt-chip input:focus-visible + span {
+    outline: var(--lt-focus-width) solid var(--lt-focus-color);
+    outline-offset: var(--lt-focus-offset);
+  }
+  .lt-chip span:active {
+    transform: scale(0.94);
+  }
+  @keyframes lt-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import type { LoopBlob } from '../../lib/blob';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-prompt]')) {
+    const input = form.querySelector('textarea')!;
+    const ghost = form.querySelector<HTMLElement>('.lt-prompt-ghost')!;
+    const blob = form.querySelector('lt-blob') as LoopBlob | null;
+    const examples: string[] = JSON.parse(form.dataset.examples ?? '[]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Typewriter placeholder: type, hold, delete, next.
+    let ex = 0;
+    let ch = 0;
+    let dir = 1;
+    const type = () => {
+      const text = examples[ex] ?? '';
+      if (reduce) {
+        ghost.textContent = text;
+        return;
+      }
+      ch += dir;
+      ghost.textContent = text.slice(0, ch);
+      let wait = dir > 0 ? 38 + Math.random() * 40 : 14;
+      if (ch >= text.length) {
+        dir = -1;
+        wait = 1800;
+      } else if (ch <= 0) {
+        dir = 1;
+        ex = (ex + 1) % examples.length;
+        wait = 300;
+      }
+      setTimeout(type, wait);
+    };
+    type();
+
+    let idle = 0;
+    input.addEventListener('input', () => {
+      blob?.setAttribute('mood', 'think');
+      clearTimeout(idle);
+      idle = window.setTimeout(() => blob?.setAttribute('mood', input.value ? 'happy' : 'idle'), 900);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    form.addEventListener('submit', (e) => {
+      if (!input.value.trim()) {
+        e.preventDefault();
+        input.value = examples[ex] ?? '';
+        blob?.setAttribute('mood', 'wow');
+        return;
+      }
+      blob?.setAttribute('mood', 'work');
+      blob?.jump();
+    });
+    form.addEventListener('focusin', () => blob?.poke(0.5));
+  }
+</script>

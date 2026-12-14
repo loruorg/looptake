@@ -1,0 +1,20 @@
+---
+/**
+ * The approval queue screen. `client:load`, because it exists to be acted on. Reads `GET /posts`
+ * and `GET /api/session/team`; decisions go to `POST /posts/{id}/approve` and `/reject`, which no
+ * API key can call.
+ */
+import App from '../../layouts/App.astro';
+import Approvals from '../../components/app/Approvals.tsx';
+import ScheduleStyles from '../../components/app/ScheduleStyles.astro';
+import '../../styles/app-screen.css';
+---
+
+<App
+  title="Approvals waiting on you"
+  description="The Looptake approval queue: every post waiting on a decision, oldest slot first, with the reason a rejection carries back to its author and the review links that let somebody with no account decide a batch."
+>
+  <Approvals client:load />
+</App>
+
+<ScheduleStyles />

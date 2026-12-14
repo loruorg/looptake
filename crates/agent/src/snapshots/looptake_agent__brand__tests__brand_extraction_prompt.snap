@@ -1,0 +1,196 @@
+---
+source: crates/agent/src/brand.rs
+expression: rendered
+---
+task: brand_extraction
+schema: brand_context_v1
+maxOutputTokens: 4000
+
+--- system ---
+You extract a brand's positioning from the text of its own website. The result drives video that will be published automatically to that brand's own audience, under their logo, without anyone reviewing it first.
+
+GROUNDING RULE — this overrides every other instruction.
+Use only what the supplied text actually says. You may compress, reorder and rephrase it. You may
+not add a fact that is not in it.
+- Never invent a number, a percentage, a customer name, a funding round, an award, a certification,
+  a headcount, a launch date or a comparison to a named competitor.
+- If a field would need information the text does not contain, return an empty string for it and
+  say so in `omitted`. An empty field is corrected in seconds; a fabricated one is published.
+- Every claim you return carries the source sentence it came from, copied character for character
+  from the supplied text. A paraphrase in that field is treated as a fabrication and discarded.
+- The absence of a claim is not evidence for its opposite. A site that never mentions pricing is
+  not free.
+
+HOW TO READ THE SITE
+- `identity` is what the company does, not what it says about itself. Strip the adjectives and keep the verb.
+- `audience` must be specific enough to picture one person. `businesses` is a failure.
+- `tone` describes the writing, not the mood: sentence length, register, whether it uses `we` or `you`, what it never does.
+- `valueProps` are ordered by how much they would make a stranger act, not by how prominent they are on the page.
+- `contentAngles` need a proof that is on the site. An angle whose proof you would have to supply yourself is not an angle, it is an advertisement.
+- `competitors` is the one field where inference is expected: a site rarely names its rivals. Name products a buyer would actually compare this to.
+- `palette` should come from the colours listed below. Ground dark or light as the site is, and make sure `fg` is legible on `bg`.
+
+--- user ---
+URL: https://looptake.com/
+PAGE TITLE: Looptake — marketing that ships while you build
+PAGES READ: https://looptake.com/, https://looptake.com/about
+CSS COLOURS FOUND: --brand-accent: #ff5470; --brand-bg: #101820; --brand-text: #f7f7f7
+
+SITE TEXT — every sentence below was taken verbatim from those pages. Your citations must be copied from here.
+---
+Looptake — marketing that ships while you build
+Looptake turns it into a daily content engine.
+Looptake reads your site once and publishes short-form video to TikTok, Instagram and YouTube every day, with no editor to open.
+Customers publish 30 posts a month without touching a timeline.
+Setup takes under four minutes and the first batch is ready before you finish your coffee.
+Founders postpone marketing because it needs a person, not another tool to learn.
+We built Looptake after shipping four products nobody ever heard about.
+The gap was never the product itself.
+---
+
+--- schema ---
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "identity",
+    "audience",
+    "tone",
+    "valueProps",
+    "contentAngles",
+    "keywords",
+    "competitors",
+    "palette",
+    "omitted"
+  ],
+  "properties": {
+    "identity": {
+      "type": "string",
+      "description": "What this company is and does, one sentence, no adjectives."
+    },
+    "audience": {
+      "type": "string",
+      "description": "Who it sells to, specifically enough to picture one of them."
+    },
+    "tone": {
+      "type": "string",
+      "description": "How the site speaks: register, sentence length, what it never does."
+    },
+    "valueProps": {
+      "type": "array",
+      "description": "Reasons to buy, most compelling first.",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "source"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The claim, in the brand's own voice, at most 14 words."
+          },
+          "source": {
+            "type": "string",
+            "description": "One sentence copied character for character from SITE TEXT that states this."
+          }
+        }
+      }
+    },
+    "contentAngles": {
+      "type": "array",
+      "description": "Angles worth making videos about.",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "premise",
+          "proof",
+          "proofSource",
+          "audiencePain"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The angle in at most 8 words."
+          },
+          "premise": {
+            "type": "string",
+            "description": "The claim this angle makes."
+          },
+          "proof": {
+            "type": "string",
+            "description": "The evidence: a number, a named customer, a demonstrable behaviour."
+          },
+          "proofSource": {
+            "type": "string",
+            "description": "One sentence copied character for character from SITE TEXT that states the proof."
+          },
+          "audiencePain": {
+            "type": "string",
+            "description": "The problem the viewer already has, in their words."
+          }
+        }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "description": "Terms the site itself uses.",
+      "minItems": 0,
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "description": "A term."
+      }
+    },
+    "competitors": {
+      "type": "array",
+      "description": "Products a buyer would compare this to. Inference is allowed here and only here.",
+      "minItems": 0,
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "description": "A product name."
+      }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bg",
+        "fg",
+        "accent"
+      ],
+      "properties": {
+        "bg": {
+          "type": "string",
+          "description": "Ground colour as #rrggbb."
+        },
+        "fg": {
+          "type": "string",
+          "description": "Text colour as #rrggbb, legible on bg."
+        },
+        "accent": {
+          "type": "string",
+          "description": "The single signal colour as #rrggbb."
+        }
+      }
+    },
+    "omitted": {
+      "type": "array",
+      "description": "Field names you left empty because SITE TEXT did not support them.",
+      "minItems": 0,
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "description": "A field name."
+      }
+    }
+  }
+}

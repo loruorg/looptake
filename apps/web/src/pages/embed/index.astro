@@ -1,0 +1,24 @@
+---
+/**
+ * A share's player, for an iframe on another site: the first file and its title. The only page
+ * another site may frame (see `public/_headers`). See `components/share/ShareShell.astro`.
+ */
+import ShareShell from '../../components/share/ShareShell.astro';
+import { SHARE_SLOTS } from '../../lib/share';
+
+const slot = (name: keyof typeof SHARE_SLOTS) => ({ [SHARE_SLOTS[name]]: '' });
+---
+
+<ShareShell
+  path="/embed"
+  title="A shared Looptake take, as a player for another site"
+  description="A player for an image, video or audio file shared from Looptake, made to sit in an iframe on another site. It shows the file and its title, with a link to Looptake."
+>
+  <main class="lt-embed-main">
+    <div class="lt-embed-media" {...slot('media')}></div>
+    <div class="lt-embed-bar">
+      <h1 class="lt-embed-title" {...slot('title')}>A shared take</h1>
+      <a class="lt-embed-made" href="/" target="_blank" rel="noopener">Made with Looptake</a>
+    </div>
+  </main>
+</ShareShell>

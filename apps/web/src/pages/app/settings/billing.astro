@@ -1,0 +1,192 @@
+---
+/**
+ * Settings: the plan, the month's usage, the unlimited models, the plans to choose, the billing
+ * portal and the invoices. With billing off: the provider cost and the spend caps.
+ *
+ * `client:idle`. Everything above the fold here is read; the island is hydrated by the time a
+ * hand reaches a button.
+ */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import Billing from '../../../components/app/Billing.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="Plan and billing"
+  description="The team's plan, the month's usage, the unlimited models, the billing portal and the invoices."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Plan and billing</h1>
+      <p>
+        The team holds one plan for every workspace. Scheduling, publishing and analytics use
+        nothing of it.
+      </p>
+    </div>
+  </div>
+
+  <SettingsNav current="billing" />
+
+  <Billing client:idle />
+</App>
+
+<style is:global>
+  /*
+    Global rather than scoped: React creates this markup at runtime, which Astro's scoped
+    attribute never reaches. Every rule is under `.lt-billing-screen`, the island's root.
+  */
+
+  /* A grid item's floor is its content's width; zero it, so a wide table scrolls inside its
+     frame instead of widening the screen on a phone. */
+  .lt-billing-screen > * {
+    min-width: 0;
+  }
+
+  .lt-billing-screen .lt-billing-balance p,
+  .lt-billing-screen .lt-billing-claims,
+  .lt-billing-screen .lt-billing-done p {
+    margin: 0;
+  }
+
+  /* ── the plan: one hero tile ─────────────────────────────────────── */
+
+  .lt-billing-screen .lt-billing-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--lt-space-4) var(--lt-space-12);
+    align-items: center;
+    padding: var(--lt-space-6) var(--lt-space-8);
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--lt-pastel-lavender), var(--lt-pastel-sky) 60%, var(--lt-pastel-mint));
+  }
+
+  /* A soft light in the top corner, so the tile reads as a surface rather than a flat fill. */
+  .lt-billing-screen .lt-billing-hero::after {
+    content: '';
+    position: absolute;
+    inset: -40% -10% auto auto;
+    z-index: -1;
+    width: 26rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.65), transparent);
+  }
+
+  .lt-billing-screen .lt-billing-balance {
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-billing-screen .lt-billing-figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-2) var(--lt-space-3);
+  }
+
+  .lt-billing-screen .lt-billing-figure .lt-stat-value {
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+    letter-spacing: -0.03em;
+  }
+
+  .lt-billing-screen .lt-billing-usd {
+    padding: 0.125rem var(--lt-space-3);
+    border-radius: var(--lt-radius-pill);
+    background: rgb(255 255 255 / 0.72);
+    box-shadow: var(--lt-shadow-xs);
+    font-size: var(--lt-step-label);
+    font-weight: 600;
+    color: var(--lt-ink);
+    white-space: nowrap;
+  }
+
+  .lt-billing-screen .lt-billing-side {
+    display: grid;
+    gap: var(--lt-space-2);
+    justify-self: end;
+    max-width: 46ch;
+  }
+
+  .lt-billing-screen .lt-billing-claims {
+    font-size: var(--lt-step-label);
+    line-height: 1.55;
+  }
+
+  /* ── what is left and the unlimited models, side by side ────────────────────────────────── */
+
+  .lt-billing-screen .lt-billing-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--lt-space-6);
+    align-items: start;
+  }
+
+  .lt-billing-screen .lt-billing-meters {
+    display: grid;
+    gap: var(--lt-space-4);
+    padding: var(--lt-space-4) var(--lt-space-5);
+  }
+
+  .lt-billing-screen .lt-billing-meters .lt-meter {
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-billing-screen .lt-billing-meters .lt-meter p {
+    margin: 0;
+  }
+
+  .lt-billing-screen .lt-billing-meter-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-billing-screen .lt-billing-meter-head .lt-stat-label {
+    color: var(--lt-ink);
+    font-weight: 550;
+  }
+
+  .lt-billing-screen .lt-billing-meter-head .lt-num {
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-billing-screen .lt-billing-meter {
+    height: 0.375rem;
+  }
+
+  /* A date never breaks across lines; on a phone the table scrolls instead. */
+  .lt-billing-screen .lt-table td:first-child {
+    white-space: nowrap;
+  }
+
+  .lt-billing-screen .lt-billing-done {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-4);
+    align-items: center;
+  }
+
+  @media (max-width: 64rem) {
+    .lt-billing-screen .lt-billing-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .lt-billing-screen .lt-billing-hero {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--lt-space-5);
+    }
+
+    .lt-billing-screen .lt-billing-side {
+      justify-self: start;
+    }
+  }
+</style>

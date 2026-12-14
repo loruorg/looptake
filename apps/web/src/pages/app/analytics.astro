@@ -1,0 +1,688 @@
+---
+/**
+ * Analytics. `client:idle`: the screen opens on figures. The `h1` belongs to the page, not the
+ * island, so every render branch has exactly one.
+ */
+import App from '../../layouts/App.astro';
+import Analytics from '../../components/app/Analytics.tsx';
+import '../../styles/app-screen.css';
+---
+
+<App
+  title="Performance analytics"
+  description="Views, likes, followers and clicks for a window, the trend by publishing day, the split by platform, and every post sorted by how it did."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Analytics</h1>
+      <p>
+        Read through ViceVox. Figures lag the networks by a few hours, which is why a post
+        published this morning can show zero and still be working.
+      </p>
+    </div>
+  </div>
+
+  <Analytics client:idle />
+</App>
+
+<style is:global>
+  /*
+    The screen's own styles. Global, because React creates this markup at runtime. Everything new
+    is under `.lt-an-screen`; the chart and platform classes exist only on this page. Marks take
+    classes, since `fill="var(...)"` as an attribute does not resolve.
+  */
+
+  /* One column that never grows past the viewport: a wide table scrolls in its own wrapper
+     instead of widening every block on the screen. */
+  .lt-an-screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The containing block for the hidden labels inside a table, so the wrapper clips them too and
+     they cannot widen the page. */
+  .lt-an-screen .lt-table-wrap {
+    position: relative;
+  }
+
+  /* ── the filter row ─────────────────────────────────────────────────── */
+
+  .lt-an-screen .lt-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-2) var(--lt-space-4);
+  }
+
+  .lt-an-screen .lt-toolbar .lt-field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-an-screen .lt-toolbar .lt-field > label,
+  .lt-an-field-label {
+    font-size: var(--lt-step-label);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--lt-ink-dim);
+    white-space: nowrap;
+  }
+
+  .lt-an-screen .lt-toolbar .lt-select,
+  .lt-an-screen .lt-toolbar .lt-input {
+    min-height: var(--lt-control-h-sm);
+    height: var(--lt-control-h-sm);
+    padding-block: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .lt-an-screen .lt-toolbar .lt-select,
+    .lt-an-screen .lt-toolbar .lt-input {
+      font-size: var(--lt-step-label);
+    }
+  }
+
+  /* The period: four radios drawn as a segmented control. The white pill slides under the
+     checked one; the radio itself is transparent and covers its label, so it keeps focus,
+     arrow keys and the click target. */
+  .lt-an-seg {
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    padding: 3px;
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-muted);
+  }
+
+  .lt-an-seg-option {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 1.625rem;
+    padding: 0 var(--lt-space-3);
+    border-radius: calc(var(--lt-radius-sm) - 3px);
+    font-size: var(--lt-step-label);
+    font-weight: 550;
+    color: var(--lt-ink-dim);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-an-seg-option input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .lt-an-seg-option:hover,
+  .lt-an-seg-option:has(input:checked) {
+    color: var(--lt-ink);
+  }
+
+  .lt-an-seg-option:has(input:focus-visible) {
+    outline: var(--lt-focus-width) solid var(--lt-focus-color);
+    outline-offset: 1px;
+  }
+
+  .lt-an-seg-pill {
+    position: absolute;
+    z-index: -1;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / var(--count, 4));
+    border-radius: calc(var(--lt-radius-sm) - 3px);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-sm);
+    transform: translateX(calc(var(--at, 0) * 100%));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-an-seg-pill {
+      transition: transform var(--lt-dur-enter) var(--lt-ease-enter);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .lt-an-screen .lt-toolbar .lt-field {
+      flex: 1 1 100%;
+    }
+
+    .lt-an-screen .lt-toolbar .lt-field > label,
+    .lt-an-field-label {
+      min-width: 4rem;
+    }
+
+    .lt-an-screen .lt-toolbar .lt-select,
+    .lt-an-screen .lt-toolbar .lt-input,
+    .lt-an-seg {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  /* The custom range: a short panel between the period control and the figures, applied only
+     on its button. */
+  .lt-range {
+    display: grid;
+    gap: var(--lt-space-2);
+    padding: var(--lt-space-3) var(--lt-space-4);
+  }
+
+  .lt-range input[type='date'] {
+    width: auto;
+    min-width: 9.5rem;
+  }
+
+  .lt-an-screen .lt-field-hint {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  /* ── the totals ─────────────────────────────────────────────────────── */
+
+  /* Two columns on a phone, three on a tablet, five on a desktop. The first tile is the hero:
+     a full row on the narrow grids, a two-by-two block on the wide one, so the six others fill
+     clean rows at every width. */
+  .lt-an-headline {
+    container-type: inline-size;
+  }
+
+  .lt-an-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--lt-space-3);
+  }
+
+  .lt-an-stats > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  @container (min-width: 36rem) {
+    .lt-an-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 60rem) {
+    .lt-an-stats {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .lt-an-stats > :first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+  }
+
+  .lt-an-stats .lt-stat {
+    padding: var(--lt-space-4);
+    gap: var(--lt-space-2);
+  }
+
+  .lt-an-stats .lt-stat-hero {
+    grid-template-rows: auto 1fr auto auto;
+    padding: var(--lt-space-5);
+  }
+
+  /* The views tile's sparkline, in the space the two-row tile leaves. */
+  .lt-an-spark {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 3.5rem;
+    max-height: 7rem;
+    align-self: center;
+    overflow: visible;
+  }
+
+  .lt-an-spark-area {
+    fill: rgb(255 255 255 / 0.55);
+  }
+
+  .lt-an-spark-line {
+    fill: none;
+    stroke: var(--lt-ink);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-an-spark {
+      animation: lt-an-fade var(--lt-dur-slow) var(--lt-ease-enter) both;
+    }
+  }
+
+  @keyframes lt-an-fade {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
+  .lt-an-stats .lt-stat-hero .lt-stat-value {
+    align-self: end;
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+  }
+
+  .lt-an-stats .lt-stat-delta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-1) 0.375rem;
+    font-size: 0.75rem;
+    color: var(--lt-ink-dim);
+  }
+
+  /* The change, as a chip. The sign carries the direction; the tint is a second channel. Ink
+     on every pastel. */
+  .lt-an-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    min-height: 1.25rem;
+    padding: 0 0.4375rem;
+    border-radius: var(--lt-radius-pill);
+    background: var(--lt-muted);
+    color: var(--lt-ink);
+    font-weight: 600;
+  }
+
+  .lt-delta-up .lt-an-delta {
+    background: var(--lt-pastel-mint);
+  }
+
+  .lt-delta-down .lt-an-delta {
+    background: var(--lt-pastel-rose);
+  }
+
+  /* On the hero's gradient a pastel chip disappears, so it turns white and leads with a dot. */
+  .lt-stat-hero .lt-an-delta {
+    background: rgb(255 255 255 / 0.8);
+  }
+
+  .lt-stat-hero .lt-delta-up .lt-an-delta::before,
+  .lt-stat-hero .lt-delta-down .lt-an-delta::before {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--lt-signal);
+  }
+
+  .lt-stat-hero .lt-delta-down .lt-an-delta::before {
+    background: var(--lt-alert);
+  }
+
+  .lt-an-skel-tile {
+    min-height: 6.75rem;
+    border-radius: var(--lt-radius);
+  }
+
+  /* ── the trend ──────────────────────────────────────────────────────── */
+
+  .lt-chart {
+    width: 100%;
+    /* The plot is sized to the container it measures, so the container is the only thing that
+       has to survive a narrow viewport. Below the minimum the axis stops being readable, so it
+       scrolls rather than compressing. */
+    overflow-x: auto;
+  }
+
+  .lt-chart svg {
+    display: block;
+  }
+
+  .lt-an-chart-panel {
+    padding: var(--lt-space-4) var(--lt-space-5) var(--lt-space-4);
+  }
+
+  /* The fill is a vertical pastel gradient (`<linearGradient>` in the island); the stops are set
+     here. A column dims under the pointer; its `<title>` names the day. */
+  .lt-chart-stop-top {
+    stop-color: var(--lt-pastel-lavender-strong);
+  }
+
+  .lt-chart-stop-base {
+    stop-color: var(--lt-pastel-sky-strong);
+  }
+
+  .lt-chart-bar {
+    transition: opacity var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-chart-bar:hover {
+    opacity: 0.7;
+  }
+
+  /* Columns grow from the baseline, one after the other. */
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-chart-bar {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: lt-an-grow var(--lt-dur-spring) var(--lt-ease-enter) both;
+      animation-delay: min(calc(var(--i, 0) * 14ms), 420ms);
+    }
+  }
+
+  @keyframes lt-an-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  /* Hairline, solid, one step off the surface. A dashed grid reads as a threshold that is not
+     there. */
+  .lt-chart-grid {
+    stroke: var(--lt-line-soft);
+    stroke-width: 1;
+  }
+
+  .lt-chart-axis {
+    stroke: var(--lt-line);
+    stroke-width: 1;
+  }
+
+  .lt-chart-tick {
+    fill: var(--lt-ink-faint);
+    font-family: var(--lt-font-body);
+    font-size: 0.75rem;
+  }
+
+  /* The one direct label on the plot: the tallest column. Ink, never the mark's colour. */
+  .lt-chart-peak {
+    fill: var(--lt-ink);
+    font-family: var(--lt-font-body);
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .lt-chart-caption {
+    margin: var(--lt-space-3) 0 0;
+    max-width: var(--lt-measure);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .lt-chart-table {
+    margin-top: var(--lt-space-3);
+    padding-top: var(--lt-space-3);
+    border-top: 1px solid var(--lt-line-soft);
+  }
+
+  .lt-chart-table summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    min-height: var(--lt-control-h-sm);
+    padding: 0 var(--lt-space-3);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-xs);
+    font-size: var(--lt-step-label);
+    font-weight: 550;
+    color: var(--lt-ink);
+    cursor: pointer;
+    list-style: none;
+    transition: background-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-chart-table summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lt-chart-table summary::before {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--lt-dur-ui) var(--lt-ease-move);
+  }
+
+  .lt-chart-table[open] summary::before {
+    transform: rotate(45deg);
+  }
+
+  .lt-chart-table summary:hover {
+    background: var(--lt-muted);
+  }
+
+  .lt-chart-table > .lt-table-wrap {
+    margin-top: var(--lt-space-3);
+    max-height: 22rem;
+    overflow-y: auto;
+  }
+
+  /* The chart's skeleton: columns of different heights on a baseline. */
+  .lt-an-skel-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--lt-space-2);
+    height: 17rem;
+    padding: var(--lt-space-8) var(--lt-space-5) var(--lt-space-6);
+  }
+
+  .lt-an-skel-chart .lt-skel {
+    flex: 1;
+    min-height: 0;
+    border-radius: var(--lt-radius-xs) var(--lt-radius-xs) 2px 2px;
+  }
+
+  /* ── by platform ────────────────────────────────────────────────────── */
+
+  /* A row per platform: name, a bar for the magnitude, and the number itself. The bar is never
+     the only place a figure exists, so nothing here is readable only by comparing lengths. */
+  .lt-plat-rows {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+  }
+
+  .lt-plat-row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 13rem) minmax(4rem, 1fr) minmax(4.5rem, auto);
+    align-items: center;
+    gap: 2px var(--lt-space-4);
+    padding: var(--lt-space-3) 0;
+    border-top: 1px solid var(--lt-line-soft);
+  }
+
+  .lt-plat-row:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .lt-plat-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .lt-plat-name {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    font-weight: 600;
+  }
+
+  /* Shape and travel come from `.lt-meter-track` / `.lt-meter-fill` in `global.css`. Each row
+     takes the next pastel pair. */
+  .lt-plat-bar {
+    height: 0.5rem;
+    background: var(--lt-muted);
+  }
+
+  .lt-plat-bar .lt-meter-fill {
+    background: linear-gradient(90deg, var(--lt-pastel-lavender-strong), var(--lt-pastel-sky-strong));
+  }
+
+  .lt-plat-row:nth-child(3n + 2) .lt-meter-fill {
+    background: linear-gradient(90deg, var(--lt-pastel-rose-strong), var(--lt-pastel-peach-strong));
+  }
+
+  .lt-plat-row:nth-child(3n + 3) .lt-meter-fill {
+    background: linear-gradient(90deg, var(--lt-pastel-mint-strong), var(--lt-pastel-sky-strong));
+  }
+
+  .lt-plat-value {
+    justify-self: end;
+    font-weight: 650;
+  }
+
+  .lt-plat-sub {
+    grid-column: 2 / -1;
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 32rem) {
+    .lt-plat-row {
+      grid-template-columns: 1fr auto;
+    }
+
+    .lt-plat-bar {
+      grid-column: 1 / -1;
+      order: 3;
+      margin-top: var(--lt-space-1);
+    }
+
+    .lt-plat-sub {
+      grid-column: 1 / -1;
+      order: 4;
+    }
+  }
+
+  /* ── posts ──────────────────────────────────────────────────────────── */
+
+  /* The sort sentence sits beside the heading; the download goes to the far end. */
+  .lt-an-screen .lt-section-head > h2 + p {
+    margin-right: auto;
+    color: var(--lt-ink-faint);
+  }
+
+  /* The platform name in a table cell, beside its mark. */
+  .lt-plat-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    white-space: nowrap;
+  }
+
+  .lt-an-screen .lt-table td {
+    white-space: nowrap;
+  }
+
+  .lt-an-screen .lt-table .lt-cell-strong {
+    font-size: var(--lt-step-label);
+  }
+
+  /* A section's empty state when the trend above already shows the big one: a quiet dashed box. */
+  .lt-an-quiet .lt-state {
+    gap: var(--lt-space-1);
+    padding: var(--lt-space-6) var(--lt-space-5);
+    border-style: dashed;
+    background: var(--lt-surface);
+  }
+
+  .lt-an-quiet .lt-state::before {
+    display: none;
+  }
+
+  .lt-an-quiet .lt-state h3 {
+    font-size: var(--lt-step-ui);
+  }
+
+  .lt-an-quiet .lt-state p {
+    font-size: var(--lt-step-label);
+  }
+
+  /* ── share ──────────────────────────────────────────────────────────── */
+
+  /* A heading's explaining sentence takes its own line under it. */
+  .lt-an-screen .lt-section-head:has(> h2 + p:last-child) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-an-screen .lt-section-head > h2 + p:last-child {
+    max-width: var(--lt-measure);
+  }
+
+  .lt-an-share {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+    gap: var(--lt-space-4) var(--lt-space-4);
+    align-items: start;
+    margin-bottom: var(--lt-space-3);
+  }
+
+  .lt-an-share > * {
+    grid-column: 1 / -1;
+  }
+
+  .lt-an-share > .lt-an-share-who {
+    grid-column: 1;
+  }
+
+  .lt-an-share > .lt-an-share-days {
+    grid-column: 2;
+  }
+
+  .lt-an-share .lt-field {
+    gap: 0.375rem;
+  }
+
+  /* What the link covers, beside the button that makes it. */
+  .lt-an-share > .lt-an-share-scope {
+    grid-column: 1;
+    align-self: center;
+    max-width: var(--lt-measure);
+  }
+
+  .lt-an-share > .lt-an-share-actions {
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 40rem) {
+    .lt-an-share {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lt-an-share > .lt-an-share-who,
+    .lt-an-share > .lt-an-share-days,
+    .lt-an-share > .lt-an-share-scope,
+    .lt-an-share > .lt-an-share-actions {
+      grid-column: 1;
+    }
+
+    .lt-an-share-actions {
+      justify-content: stretch;
+    }
+
+    .lt-an-share-actions .lt-btn {
+      flex: 1;
+    }
+  }
+
+  .lt-an-screen .lt-secret {
+    margin-bottom: var(--lt-space-3);
+  }
+
+  .lt-an-screen .lt-note + .lt-rows,
+  .lt-an-screen .lt-note + .lt-error {
+    margin-top: var(--lt-space-3);
+  }
+</style>

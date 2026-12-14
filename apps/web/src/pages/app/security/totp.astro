@@ -1,0 +1,136 @@
+---
+/**
+ * Two-factor authentication. `client:load`: `AuthForm.tsx` sends a half-signed-in visitor here on
+ * `totpRequired`, so the first thing may be a code field.
+ */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import TotpEnrol from '../../../components/app/TotpEnrol.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="Two-factor authentication"
+  description="Add a second factor to the account that can publish under your brand: a six-digit code every 30 seconds, plus recovery codes you save once."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Two-factor authentication</h1>
+      <p>
+        Set up per person rather than per team. Turning it on here protects your own sign-in; each
+        member of the team turns it on for themselves.
+      </p>
+    </div>
+  </div>
+
+  <SettingsNav current="security" />
+
+  <TotpEnrol client:load />
+</App>
+
+<style is:global>
+  /*
+    Global rather than scoped: React creates this markup at runtime, which Astro's scoped
+    attribute never reaches.
+  */
+
+  /* One narrow column: each step is one instruction and one control. */
+  .lt-totp {
+    max-width: 44rem;
+  }
+
+  .lt-totp .lt-panel > * + * {
+    margin-top: var(--lt-space-4);
+  }
+
+  .lt-totp h2 {
+    font-size: var(--lt-step-title);
+    line-height: var(--lt-leading-title);
+    letter-spacing: var(--lt-tracking-title);
+  }
+
+  .lt-totp h3 {
+    font-size: var(--lt-step-body);
+    font-weight: 700;
+  }
+
+  .lt-totp p {
+    max-width: var(--lt-measure);
+    line-height: 1.6;
+  }
+
+  .lt-totp-action {
+    margin-top: var(--lt-space-6);
+  }
+
+  .lt-totp-seam {
+    margin-block: var(--lt-space-6);
+  }
+
+  .lt-code-form {
+    align-items: start;
+  }
+
+  .lt-code-field {
+    flex: 0 0 auto;
+  }
+
+  /* Six digits, spaced out and set in the mono face, so a transposed pair is visible before it
+     is submitted rather than after. */
+  .lt-code-input {
+    width: 9rem;
+    font-family: var(--lt-font-mono);
+    font-size: 1.25rem;
+    letter-spacing: 0.28em;
+    text-align: center;
+  }
+
+  .lt-code-form .lt-btn {
+    margin-top: 1.6rem;
+  }
+
+  @media (max-width: 26rem) {
+    .lt-code-form .lt-btn {
+      margin-top: 0;
+    }
+  }
+
+  /* The recovery codes. Two columns of mono, wide enough that a code never wraps: a wrapped
+     recovery code is a code somebody types wrong at the worst possible moment. */
+  .lt-codes {
+    list-style: none;
+    margin: 0;
+    padding: var(--lt-space-4);
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    gap: var(--lt-space-2) var(--lt-space-6);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-bg);
+  }
+
+  .lt-codes li {
+    white-space: nowrap;
+  }
+
+  /* The acknowledgement. The finish button is inert until it is ticked, because the only way to
+     lose a set of recovery codes is to click past them. */
+  .lt-saved {
+    display: flex;
+    align-items: start;
+    gap: var(--lt-space-3);
+    max-width: var(--lt-measure);
+    font-size: var(--lt-step-label);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .lt-saved input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.1rem;
+    flex: none;
+    accent-color: var(--lt-accent);
+  }
+</style>

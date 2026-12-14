@@ -1,0 +1,169 @@
+---
+source: crates/agent/src/elements.rs
+expression: transcript(&cast)
+---
+task: script_writing
+schema: element_script_cast_v1
+maxOutputTokens: 2000
+
+--- system ---
+You read a script and list what must look the same in every shot: its characters, its locations and its key props. Use what the script says about each. Where it says nothing of looks, invent a plain look that fits, and keep it consistent. Use the script's own names.
+
+--- user ---
+Script:
+INT. KITCHEN - NIGHT
+MINA pours tea into the RED MUG.
+
+--- schema ---
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "characters",
+    "locations",
+    "props"
+  ],
+  "properties": {
+    "characters": {
+      "type": "array",
+      "description": "Every character who appears or speaks, once each.",
+      "minItems": 0,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "name",
+          "description",
+          "persona",
+          "tags"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "character"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "A short name, as the cast list would print it."
+          },
+          "description": {
+            "type": "string",
+            "description": "What it looks like, in two to four plain sentences a prompt can use: shape, colours, materials, clothes, hair, setting. No story."
+          },
+          "persona": {
+            "type": "string",
+            "description": "For a character: how they talk and behave, and one running joke, in two sentences. Empty for anything else."
+          },
+          "tags": {
+            "type": "array",
+            "description": "Up to five one-word tags.",
+            "minItems": 0,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "description": "A tag."
+            }
+          }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "description": "Every place a scene happens, once each.",
+      "minItems": 0,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "name",
+          "description",
+          "persona",
+          "tags"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "location"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "A short name, as the cast list would print it."
+          },
+          "description": {
+            "type": "string",
+            "description": "What it looks like, in two to four plain sentences a prompt can use: shape, colours, materials, clothes, hair, setting. No story."
+          },
+          "persona": {
+            "type": "string",
+            "description": "For a character: how they talk and behave, and one running joke, in two sentences. Empty for anything else."
+          },
+          "tags": {
+            "type": "array",
+            "description": "Up to five one-word tags.",
+            "minItems": 0,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "description": "A tag."
+            }
+          }
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "description": "Objects the story needs to look the same in every shot: things held, used or shown more than once. Not furniture or background.",
+      "minItems": 0,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "name",
+          "description",
+          "persona",
+          "tags"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "prop"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "A short name, as the cast list would print it."
+          },
+          "description": {
+            "type": "string",
+            "description": "What it looks like, in two to four plain sentences a prompt can use: shape, colours, materials, clothes, hair, setting. No story."
+          },
+          "persona": {
+            "type": "string",
+            "description": "For a character: how they talk and behave, and one running joke, in two sentences. Empty for anything else."
+          },
+          "tags": {
+            "type": "array",
+            "description": "Up to five one-word tags.",
+            "minItems": 0,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "description": "A tag."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "looptake-status",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  // Checks reach looptake.com the way a visitor does, through its Worker, not around it.
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": false,
+  "routes": [{ "pattern": "status.looptake.com", "custom_domain": true }],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "kv_namespaces": [{ "binding": "STATUS", "id": "4b0d161354c94481ac42862e8faf2f98" }],
+  "observability": { "enabled": false }
+}

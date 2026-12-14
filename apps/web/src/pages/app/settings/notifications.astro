@@ -1,0 +1,23 @@
+---
+/** Settings: which emails this person gets from this team. */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import Notifications from '../../../components/app/Notifications.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="Email notification settings"
+  description="Choose which emails you get from this team: approval requests, new comments and failed posts."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Notifications</h1>
+      <p>Emails for you, in this team only.</p>
+    </div>
+  </div>
+
+  <SettingsNav current="notifications" />
+
+  <Notifications client:load />
+</App>

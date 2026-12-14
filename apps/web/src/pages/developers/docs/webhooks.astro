@@ -1,0 +1,124 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import {
+  WEBHOOK_EVENTS,
+  WEBHOOK_DELIVERY,
+  WEBHOOK_HEADERS,
+  WEBHOOK_RETRY,
+} from '../../../data/api-spec';
+import { API_BASE } from '../../../lib/site';
+
+const toc = [
+  { id: 'events', label: 'Events' },
+  { id: 'subscribe', label: 'Subscribe' },
+  { id: 'verify', label: 'Verify' },
+  { id: 'delivery', label: 'Delivery' },
+];
+
+const subscribe = `curl -X POST "${API_BASE}/webhooks" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "url": "https://your-app.example/hooks/looptake",
+    "events": ["post.published", "post.failed"]
+  }'`;
+
+const python = `import hashlib, hmac, time
+
+TOLERANCE = ${WEBHOOK_DELIVERY.toleranceSeconds}
+
+def verify(raw_body: bytes, header: str, secret: str) -> bool:
+    parts = dict(p.split("=", 1) for p in header.split(",") if "=" in p)
+    t, v1 = parts.get("t"), parts.get("v1")
+    if not t or not v1 or abs(time.time() - int(t)) > TOLERANCE:
+        return False
+    expected = hmac.new(secret.encode(), f"{t}.".encode() + raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, v1)`;
+
+const node = `import { createHmac, timingSafeEqual } from 'node:crypto';
+
+const TOLERANCE = ${WEBHOOK_DELIVERY.toleranceSeconds};
+
+export function verify(rawBody, header, secret) {
+  const { t, v1 } = Object.fromEntries(header.split(',').map((p) => p.split('=', 2)));
+  if (!t || !v1 || Math.abs(Date.now() / 1000 - Number(t)) > TOLERANCE) return false;
+  const expected = createHmac('sha256', secret).update(\`\${t}.\`).update(rawBody).digest();
+  const received = Buffer.from(v1, 'hex');
+  return expected.length === received.length && timingSafeEqual(expected, received);
+}`;
+---
+
+<Docs slug="webhooks" toc={toc}>
+  <h2 id="events">Events</h2>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Webhook events">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Event</th>
+          <th scope="col">Fires when</th>
+          <th scope="col">data</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          WEBHOOK_EVENTS.map((e) => (
+            <tr>
+              <th scope="row"><code>{e.name}</code></th>
+              <td>{e.fires}</td>
+              <td>{e.data}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="subscribe">Subscribe</h2>
+  <p>
+    The response holds the signing <code>secret</code>. Store it; it is used to verify every
+    delivery.
+  </p>
+  <Code code={subscribe} lang="bash" title="Request" />
+
+  <h2 id="verify">Verify</h2>
+  <p>Every delivery carries these headers:</p>
+  <ul>
+    {WEBHOOK_HEADERS.map((h) => <li><code>{h.name}</code>: {h.meaning}</li>)}
+  </ul>
+  <p>
+    Compute the HMAC over the raw body bytes, not a re-serialised object. Reject timestamps older
+    than {WEBHOOK_DELIVERY.toleranceSeconds} seconds.
+  </p>
+  <Code code={python} lang="text" title="Python" />
+  <Code code={node} lang="text" title="Node" />
+
+  <h2 id="delivery">Delivery</h2>
+  <p>
+    At least once: deduplicate on <code>Looptake-Delivery</code>. Up to{' '}
+    {WEBHOOK_DELIVERY.maxAttempts} attempts, {WEBHOOK_DELIVERY.timeoutSeconds} seconds each.
+    After {WEBHOOK_DELIVERY.failureLimit} undelivered events in a row the endpoint is disabled.{' '}
+    <code>GET /webhooks</code> shows the last {WEBHOOK_DELIVERY.recentDeliveries} deliveries per
+    endpoint.
+  </p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Retry rules">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Your response</th>
+          <th scope="col">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          WEBHOOK_RETRY.map((r) => (
+            <tr>
+              <th scope="row">{r.answer}</th>
+              <td>{r.retried}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</Docs>

@@ -1,0 +1,185 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import LinkCard from '../components/LinkCard.astro';
+import FaqList from '../components/FaqList.astro';
+import { TEAM_LIMITS, quotaLabel } from '../data/plans';
+import { webPageSchema, faqSchema, type FaqEntry } from '../lib/schema';
+
+const config = [
+  { k: 'Cadence', v: '3 videos a day' },
+  { k: 'Topic', v: 'Home workouts for beginners' },
+  { k: 'Accounts', v: 'TikTok, Reels, Shorts' },
+  { k: 'Approval', v: 'Review each batch' },
+  { k: 'Times', v: 'Best time per account' },
+];
+
+const steps = [
+  { title: 'Set a cadence and a topic', body: 'For example "3 videos a day on home workouts". Pick the accounts and formats.' },
+  { title: 'Trends feed the hooks', body: 'Each batch draws on what is trending in your niche right now.' },
+  { title: 'Approve the batch', body: 'Review the videos, edit any scene, or send a review link to a client. Or let it run.' },
+  { title: 'It posts on schedule', body: 'Through [ViceVox](/integrations#vicevox), to [TikTok](/auto-post-to-tiktok), [Instagram](/auto-post-to-instagram), [YouTube](/auto-post-to-youtube) and the other networks you connected there.' },
+  { title: 'Analytics shape the next batch', body: 'Hooks and formats that held attention get used again. The ones that did not are dropped.' },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Does an automation post without me seeing it?',
+    a: 'Only if you let it. By default each batch waits for approval, so the last click is yours.',
+  },
+  {
+    q: 'Can one automation post to TikTok, Instagram and YouTube?',
+    a: 'Yes. Pick accounts on all three. If one platform fails, the others still post, and the failure shows the reason.',
+  },
+  {
+    q: 'What if a video fails to render?',
+    a: 'Nothing broken is posted. Failed AI media uses nothing, and the rest of the queue continues.',
+  },
+  {
+    q: 'Will automated posting get my account restricted?',
+    a: 'Looptake posts only through ViceVox, to the accounts you connected there. It does not follow, like, comment or buy views.',
+  },
+];
+---
+
+<Base
+  title="TikTok automation: daily videos made and posted"
+  description="Automate TikTok, Reels and Shorts: set a cadence like 3 videos a day on a topic. Looptake writes trend-fed hooks, makes the videos, gets approval and posts them."
+  crumbs={[]}
+  schema={[
+    webPageSchema(
+      'TikTok automation with Looptake',
+      'Automations make short videos on a cadence, use trending hooks, wait for approval and post to TikTok, Instagram and YouTube.',
+      '/tiktok-automation',
+    ),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    kicker="Automations"
+    title="TikTok automation that makes the videos too"
+    lede="Set a cadence and a topic once. Looptake makes the videos, posts them, and learns from the numbers."
+    cta={{ href: '/app/sign-up', label: 'Start an automation' }}
+    secondary={{ href: '/go-viral', label: 'How it works' }}
+    mood="sleep"
+  />
+
+  <Section title="One setup, a full calendar" lede="This is an automation. It runs until you stop it." id="setup">
+    <div class="au-card lt-card" data-reveal>
+      <p class="lt-label lt-faint">New automation</p>
+      <dl class="au-config" data-stagger>
+        {
+          config.map((c) => (
+            <div>
+              <dt class="lt-faint lt-label">{c.k}</dt>
+              <dd>{c.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="au-week" aria-hidden="true">
+        {Array.from({ length: 21 }, (_, i) => <span style={`--i:${i}`} />)}
+      </div>
+    </div>
+  </Section>
+
+  <Section title="How an automation runs" raised id="how">
+    <div data-reveal>
+      <Steps steps={steps} />
+    </div>
+  </Section>
+
+  <Section
+    title="What automations cost"
+    lede={`Every team can run automations. Each video uses the plan for the models it runs. Posting is free.`}
+    narrow
+    id="plans"
+  >
+    <div class="lt-table-wrap" data-reveal>
+      <table class="lt-table">
+        <thead>
+          <tr>
+            <th scope="col">Limit</th>
+            <th scope="col">Every team</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Automations a month</td>
+            <td class="lt-num">{quotaLabel(TEAM_LIMITS.automationsPerMonth)}</td>
+          </tr>
+          <tr>
+            <td>Connected accounts</td>
+            <td class="lt-num">{quotaLabel(TEAM_LIMITS.accounts)}</td>
+          </tr>
+          <tr>
+            <td>Content pieces a month</td>
+            <td class="lt-num">{quotaLabel(TEAM_LIMITS.contentPiecesPerMonth)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="/pricing">See pricing</a></p>
+  </Section>
+
+  <Section title="Related" raised id="next">
+    <div class="lt-grid" data-stagger>
+      <LinkCard href="/auto-post-to-tiktok" title="Auto-post to TikTok" blurb="Scheduled posts through ViceVox." />
+      <LinkCard href="/ai-influencers" title="AI avatars" blurb="One presenter for every automated video." />
+      <LinkCard href="/clip-long-videos" title="Clip long videos" blurb="Feed a podcast into the calendar." />
+      <LinkCard href="/for/agencies" title="For agencies" blurb="An automation per client, with approvals." />
+    </div>
+  </Section>
+
+  <Section title="Questions" narrow id="faq">
+    <FaqList entries={faq} />
+  </Section>
+</Base>
+
+<style>
+  .au-card {
+    max-width: 40rem;
+    display: grid;
+    gap: var(--lt-space-4);
+  }
+  .au-card > p {
+    margin: 0;
+  }
+  .au-config {
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  }
+  .au-config dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .au-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .au-week span {
+    height: 14px;
+    border-radius: 4px;
+    background: var(--lt-accent);
+    opacity: 0.25;
+    animation: au-fill 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 120ms);
+  }
+  @keyframes au-fill {
+    40%,
+    70% {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .au-week span {
+      animation: none;
+      opacity: 0.8;
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+/**
+ * Apps: one-click apps, effects and camera moves, and the runner of one app (`?id=`). The list
+ * comes from the API, which leaves out what no model on this instance can run.
+ */
+import App from '../../layouts/App.astro';
+import AppsScreen from '../../components/app/apps/AppsScreen.tsx';
+import '../../styles/app-screen.css';
+import '../../components/app/apps/apps.css';
+---
+
+<App
+  title="Apps: one-click apps, effects and camera moves"
+  description="Headshots, product ads, try-on, face swap, effects such as melt and tiny me, and camera moves such as dolly zoom and bullet time. Each one runs in one click."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Apps</h1>
+      <p>One-click apps, effects and camera moves. Add your photo or clip and press Run.</p>
+    </div>
+  </div>
+  <AppsScreen client:load />
+</App>

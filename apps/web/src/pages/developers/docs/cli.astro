@@ -1,0 +1,161 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import { API_BASE, API_KEY_PREFIX, CLI_PACKAGE } from '../../../lib/site';
+import { STUDIO_ENDPOINT_COUNT } from '../../../data/api-spec';
+
+const toc = [
+  { id: 'install', label: 'Install' },
+  { id: 'auth', label: 'Log in' },
+  { id: 'loop', label: 'Create and post' },
+  { id: 'commands', label: 'Commands' },
+  { id: 'scripting', label: 'Scripting' },
+  { id: 'exit', label: 'Exit codes' },
+  { id: 'config', label: 'Config' },
+];
+
+const install = `# No install
+npx ${CLI_PACKAGE} --help
+
+# Or install the looptake binary
+npm i -g ${CLI_PACKAGE}`;
+
+const auth = `looptake login            # prompts for the key, verifies it, stores it
+looptake whoami           # team, plan, usage, scopes
+looptake logout
+
+# CI: no login needed
+export LOOPTAKE_API_KEY="${API_KEY_PREFIX}…"`;
+
+const loop = `looptake generate --count 5 --prompt "September launch" --json
+looptake generations get 6522d1ec-2c11-4d3a-b078-6f6cfe9f217b --json
+looptake posts create \\
+  --suggestion-id 6522d1ec-2c11-4d3a-b078-6f6cfe9f217b \\
+  --vicevox ff9d429b-07c5-4320-a98c-ac6e1791b828 \\
+  --vicevox 1c74c860-000b-4136-88a7-a17f31019346 \\
+  --at 2026-09-01T15:00:00Z --timezone Europe/Lisbon \\
+  --wait`;
+
+const scripting = `# Pick the best hook from a fresh batch and post it now
+best=$(looptake generate --count 10 --json | jq -r 'max_by(.score).id')
+looptake posts create --suggestion-id "$best" \\
+  --vicevox ff9d429b-07c5-4320-a98c-ac6e1791b828 --schedule asap --wait
+
+# See the request without sending it
+looptake posts cancel 973821cf-5cc7-44f7-8795-e68da31c59ef --dry-run`;
+
+const COMMANDS = [
+  { command: 'login | logout | whoami', does: 'Store, remove and check the key.' },
+  { command: 'generate', does: 'Generate video ideas. Free.' },
+  { command: 'generations list | get | accept | variants', does: 'Read, accept and A/B ideas.' },
+  { command: 'posts create | preview | import | list | get | edit | reschedule | publish | cancel', does: 'Schedule, check and change posts.' },
+  { command: 'calendar', does: 'Posts grouped by local day.' },
+  { command: 'automations create | generate | posts | launch | extend | pause | resume | cancel', does: 'Run a month of posts.' },
+  { command: 'influencers list | create | get | render | videos | delete', does: 'AI avatars and talking-head videos.' },
+  { command: 'content <render> | status | download', does: `Start any of the ${STUDIO_ENDPOINT_COUNT} studio renders, poll and download.` },
+  { command: 'workspaces list | create | get | update | archive | restore | default', does: 'Brands and client workspaces.' },
+  { command: 'accounts list', does: 'Accounts connected through ViceVox.' },
+  { command: 'assets list | create | update | delete', does: 'The media library.' },
+  { command: 'analytics overview | posts | export | share | revoke', does: 'Performance and shared reports.' },
+  { command: 'usage | trends', does: 'The month’s usage and the daily trend library.' },
+  { command: 'webhooks list | create | update | delete', does: 'Webhook endpoints.' },
+  { command: 'brand analyze | clear', does: 'Rebuild the brand context from a website.' },
+  { command: 'mcp', does: 'Start the local MCP server with the stored key.' },
+];
+
+const EXITS = [
+  { code: 0, meaning: 'Success.' },
+  { code: 1, meaning: 'Server or network failure, or a job that ended failed.' },
+  { code: 2, meaning: 'Bad usage or invalid_input.' },
+  { code: 3, meaning: 'unauthorized or forbidden_scope.' },
+  { code: 4, meaning: 'not_found.' },
+  { code: 5, meaning: 'conflict.' },
+  { code: 6, meaning: 'usage_limit_reached. Nothing ran.' },
+  { code: 7, meaning: 'quota_exceeded. A monthly team limit.' },
+  { code: 7, meaning: 'usage_limit_reached. A team limit; retrying does not help.' },
+  { code: 8, meaning: 'rate_limited after Retry-After. Try later.' },
+  { code: 9, meaning: '--wait timed out. The job is still running: do not re-run, poll it.' },
+];
+
+const config = `# ~/.config/looptake/config.json (or $XDG_CONFIG_HOME/looptake), written by login, mode 0600
+# Precedence: flag > environment > config file
+export LOOPTAKE_API_KEY="${API_KEY_PREFIX}…"
+export LOOPTAKE_API_BASE="${API_BASE}"`;
+---
+
+<Docs slug="cli" toc={toc}>
+  <h2 id="install">Install</h2>
+  <p>Package <code>{CLI_PACKAGE}</code> on npm, binary <code>looptake</code>. Needs Node 22 or later.</p>
+  <Code code={install} lang="bash" title="Install" />
+
+  <h2 id="auth">Log in</h2>
+  <Code code={auth} lang="bash" title="Auth" />
+
+  <h2 id="loop">Create and post</h2>
+  <p>
+    <code>--vicevox</code> takes an account id from <code>looptake accounts list</code> and can be
+    repeated. <code>--wait</code> polls until the job ends.
+  </p>
+  <Code code={loop} lang="bash" title="Generate and schedule" />
+
+  <h2 id="commands">Commands</h2>
+  <p>One command per endpoint. Run <code>looptake &lt;command&gt; --help</code> for flags.</p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="CLI commands">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Command</th>
+          <th scope="col">Does</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          COMMANDS.map((c) => (
+            <tr>
+              <th scope="row"><code>looptake {c.command}</code></th>
+              <td>{c.does}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="scripting">Scripting</h2>
+  <ul>
+    <li><code>--json</code>: only data on stdout. Progress and warnings go to stderr.</li>
+    <li><code>--wait</code> and <code>--timeout</code>: block until a 202 job finishes.</li>
+    <li><code>--dry-run</code>: print the request and send nothing.</li>
+    <li>Writes that spend or publish get an <code>Idempotency-Key</code> automatically, kept across retries.</li>
+  </ul>
+  <Code code={scripting} lang="bash" title="Examples" />
+
+  <h2 id="exit">Exit codes</h2>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Exit codes">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col" class="lt-num">Code</th>
+          <th scope="col">Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          EXITS.map((e) => (
+            <tr>
+              <th scope="row" class="lt-num">{e.code}</th>
+              <td>{e.meaning}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="config">Config</h2>
+  <Code code={config} lang="bash" title="Config" />
+  <p>
+    For agents, see <a href="/developers/docs/mcp">MCP</a>. For raw HTTP, see the{' '}
+    <a href="/developers/reference">reference</a>.
+  </p>
+</Docs>

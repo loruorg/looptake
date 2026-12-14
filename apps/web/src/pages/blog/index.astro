@@ -1,0 +1,219 @@
+---
+// Blog hub: lists every published post from the collection, newest first.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import BlogCover from '../../components/BlogCover.astro';
+import { getCollection } from 'astro:content';
+import { itemListSchema } from '../../lib/schema';
+import { PLATFORMS } from '../../lib/site';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.published.getTime() - a.data.published.getTime(),
+);
+
+const CARD_DATE = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const entries = posts.map((post) => ({
+  id: post.id,
+  href: `/blog/${post.id}`,
+  title: post.data.title,
+  description: post.data.description,
+  image: post.data.image,
+  date: CARD_DATE.format(post.data.published),
+  iso: post.data.published.toISOString().slice(0, 10),
+}));
+
+const items = entries.map((entry) => ({
+  name: entry.title,
+  href: entry.href,
+  description: entry.description,
+}));
+
+const platforms = `${PLATFORMS[0]}, ${PLATFORMS[1]} and ${PLATFORMS[2]}`;
+---
+
+<Base
+  title="Looptake blog: guides to viral short-form video"
+  description="Guides to viral short-form video: hooks, scripts, faceless videos, AI UGC and avatars, captions, posting times and auto-posting for TikTok, Reels and Shorts."
+  crumbs={[]}
+  ogImage="/og/blog.png"
+  schema={[itemListSchema(items, 'The Looptake blog')]}
+>
+  <PageHero
+    title="Guides to short-form video that goes viral"
+    lede={`How to write hooks and scripts, pick a format, make faceless and AI avatar videos, and post on ${platforms} at a pace you can keep.`}
+    kicker="Blog"
+    cta={{ href: '/ai-video-generator', label: 'Make a video from one sentence' }}
+    secondary={{ href: '/go-viral', label: 'How it works' }}
+  >
+    <div slot="aside" class="lt-blog-fan" aria-hidden="true">
+      {entries.slice(0, 3).map((entry) => <BlogCover id={entry.id} image={entry.image} hero />)}
+    </div>
+  </PageHero>
+
+  <Section
+    title={`All ${posts.length} posts`}
+    lede="Newest first. Each post explains how something works and how to check it on your own account."
+    tight
+    id="index"
+  >
+    <ul class="lt-blog-grid" role="list" data-stagger>
+      {
+        entries.map((entry, i) => (
+          <li class:list={[i === 0 && 'lt-blog-lead']}>
+            <article class="lt-card lt-linkbox lt-lift lt-blog-card" data-hover-host>
+              <BlogCover id={entry.id} image={entry.image} />
+              <span class="lt-label lt-faint">
+                <time datetime={entry.iso}>{entry.date}</time>
+              </span>
+              <h3 class="lt-card-title">
+                <a href={entry.href}>{entry.title}</a>
+              </h3>
+              <p class="lt-dim">{entry.description}</p>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="Skip the reading, make the video" narrow centered id="next">
+    <div class="lt-blog-end" data-reveal>
+      <p class="lt-lede">
+        Describe the video you want in one sentence. Looptake writes the hook and script, picks a
+        viral format, adds visuals, voiceover and captions, and posts it for you.
+      </p>
+      <div class="lt-cluster lt-blog-end-actions">
+        <a class="lt-btn lt-btn-primary" href="/app/sign-up">Get started</a>
+        <a class="lt-btn lt-btn-quiet" href="/ai-video-generator">AI video generator</a>
+      </div>
+      <p class="lt-dim">
+        More: <a href="/resources">free tools</a>, <a href="/viral-content-principles"
+          >viral content principles</a
+        >, <a href="/faq">FAQ</a> and <a href="/pricing">pricing</a>.
+      </p>
+    </div>
+  </Section>
+</Base>
+
+<script>
+  import { startMedia } from '../../lib/landing/media';
+
+  startMedia();
+</script>
+
+<style>
+  .lt-blog-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--lt-space-4);
+  }
+
+  .lt-blog-grid > li {
+    display: flex;
+  }
+
+  .lt-blog-card {
+    display: grid;
+    gap: var(--lt-space-2);
+    align-content: start;
+    width: 100%;
+    padding: var(--lt-space-2) var(--lt-space-2) var(--lt-space-4);
+  }
+
+  .lt-blog-card > :not(:global(.lt-cover)) {
+    padding-inline: var(--lt-space-3);
+  }
+
+  .lt-blog-card > :global(.lt-cover) {
+    margin-bottom: var(--lt-space-2);
+  }
+
+  .lt-blog-card .lt-dim {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  /* The newest post spans two columns, its cover beside the text. */
+  @media (min-width: 52rem) {
+    .lt-blog-lead {
+      grid-column: span 2;
+    }
+    .lt-blog-lead .lt-blog-card {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--lt-space-4);
+      padding: var(--lt-space-2);
+    }
+    .lt-blog-lead .lt-blog-card > :global(.lt-cover) {
+      grid-row: 1 / -1;
+      margin: 0;
+      aspect-ratio: auto;
+      min-height: 16rem;
+    }
+    .lt-blog-lead .lt-blog-card > :first-of-type:not(:global(.lt-cover)) {
+      padding-top: var(--lt-space-4);
+    }
+    .lt-blog-lead .lt-card-title {
+      font-size: 1.5rem;
+    }
+  }
+
+  /* Three clips fanned behind each other. */
+  .lt-blog-fan {
+    display: grid;
+    padding: var(--lt-space-6) var(--lt-space-12) var(--lt-space-6) var(--lt-space-6);
+  }
+
+  .lt-blog-fan > :global(.lt-cover) {
+    grid-area: 1 / 1;
+    width: 11.5rem;
+  }
+
+  .lt-blog-fan > :global(:nth-child(1)) {
+    rotate: -9deg;
+    translate: -5.5rem 0.75rem;
+  }
+
+  .lt-blog-fan > :global(:nth-child(2)) {
+    rotate: 8deg;
+    translate: 5.5rem 0.75rem;
+  }
+
+  .lt-blog-fan > :global(:nth-child(3)) {
+    rotate: -1deg;
+    z-index: 1;
+  }
+
+  @media (max-width: 48rem) {
+    .lt-blog-fan {
+      display: none;
+    }
+  }
+
+  .lt-blog-card:hover .lt-card-title {
+    color: var(--lt-accent-text);
+  }
+
+  .lt-blog-end {
+    display: grid;
+    gap: var(--lt-space-4);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .lt-blog-end-actions {
+    justify-content: center;
+  }
+</style>

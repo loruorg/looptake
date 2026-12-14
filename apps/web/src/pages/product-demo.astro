@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import FaqList from '../components/FaqList.astro';
+import LinkCard from '../components/LinkCard.astro';
+import PromptBox from '../components/motion/PromptBox.astro';
+import PhoneDemo from '../components/motion/PhoneDemo.astro';
+import { faqSchema, howToSchema, webPageSchema, type FaqEntry } from '../lib/schema';
+import { FORMAT_COUNT } from '../data/formats';
+import { SITE_NAME } from '../lib/site';
+
+const PATH = '/product-demo';
+const TITLE = 'Looptake demo: make a viral video in one minute';
+const DESCRIPTION =
+  'A short walkthrough of Looptake: type one sentence, watch the hook, script, visuals, voice and captions come together, check the viral score, edit and post.';
+
+const chapters = [
+  { title: 'Type one sentence', body: 'Say the topic, who it is for and the vibe. Pick TikTok, Reels or Shorts and a length.' },
+  { title: 'Pick the best hook', body: 'Looptake writes several hooks and scores them. The top one leads, and you can swap it.' },
+  { title: 'Watch it build', body: `It picks one of ${FORMAT_COUNT} formats and adds visuals, voice, word-timed captions and music.` },
+  { title: 'Check the score and edit', body: 'See the viral score. Change any scene, line or caption in the scene editor.' },
+  { title: 'Post or schedule', body: 'Post now, schedule it, or add it to an [automation](/tiktok-automation).' },
+];
+
+const examples = [
+  'A 20s TikTok: 3 signs your houseplant is overwatered',
+  'Reel for my coffee cart: new oat latte, cozy vibe',
+  'Shorts explainer: why planes fly at 35,000 feet',
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'Is there a video demo?',
+    a: 'The fastest demo is the product. Sign up, top up from $5, type a sentence and watch your own video build.',
+  },
+  {
+    q: 'Do I need a card to try it?',
+    a: 'Signing up needs no card, and the free plan runs small jobs. Paid plans take a card. Editing, scheduling and posting are free. See [pricing](/pricing).',
+  },
+  {
+    q: 'Can I start from something other than a sentence?',
+    a: 'Yes. Paste a website, a [viral video to remix](/viral-video-remix) or a [long video to clip](/clip-long-videos).',
+  },
+];
+---
+
+<Base
+  title={TITLE}
+  description={DESCRIPTION}
+  crumbs={[]}
+  schema={[
+    webPageSchema(TITLE, DESCRIPTION, PATH),
+    howToSchema(
+      `How to make a video with ${SITE_NAME}`,
+      'From one sentence to a scored, edited and scheduled short-form video.',
+      chapters.map((c) => ({ name: c.title, text: c.body })),
+    ),
+    faqSchema(faq),
+  ]}
+>
+  <PageHero
+    kicker="Product demo"
+    title="See one video made, start to finish"
+    lede="Five steps, about a minute. Try the box below: it is the real starting point."
+  />
+
+  <Section title="Start with a sentence" lede="Type your own, or watch the examples." tight id="prompt">
+    <div class="pd-prompt" data-reveal>
+      <PromptBox examples={examples} />
+    </div>
+  </Section>
+
+  <Section title="What happens next" raised id="walkthrough">
+    <div class="pd-split">
+      <div data-reveal>
+        <Steps steps={chapters} />
+      </div>
+      <div class="pd-phone" data-reveal>
+        <PhoneDemo />
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Keep going" id="next">
+    <div class="lt-grid" data-stagger>
+      <LinkCard href="/go-viral" title="How it works" blurb="Every stage of the pipeline." />
+      <LinkCard href="/ai-video-generator" title="AI video generator" blurb="Prompt to finished short." />
+      <LinkCard href="/auto-post-to-tiktok" title="Auto-post to TikTok" blurb="Schedule or send to drafts." />
+      <LinkCard href="/pricing" title="Pricing" blurb="Every feature on every account." />
+    </div>
+  </Section>
+
+  <Section title="Questions" narrow raised id="faq">
+    <FaqList entries={faq} />
+  </Section>
+</Base>
+
+<style>
+  .pd-prompt {
+    max-width: 44rem;
+  }
+  .pd-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: var(--lt-space-12);
+    align-items: center;
+  }
+  .pd-phone {
+    display: grid;
+    place-items: center;
+  }
+  @media (max-width: 52rem) {
+    .pd-split {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

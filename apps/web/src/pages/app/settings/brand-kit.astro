@@ -1,0 +1,23 @@
+---
+/** Settings: the brand kit per workspace. Colours, font, captions, voice, outro and watermark. */
+import App from '../../../layouts/App.astro';
+import SettingsNav from '../../../components/app/SettingsNav.astro';
+import BrandKit from '../../../components/app/BrandKit.tsx';
+import '../../../styles/app-screen.css';
+---
+
+<App
+  title="Brand kit settings"
+  description="Set the logo, colours, font, caption style, voice, outro and watermark that every video in a workspace uses."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Brand kit</h1>
+      <p>One kit per workspace. Every video made there uses it.</p>
+    </div>
+  </div>
+
+  <SettingsNav current="brand-kit" />
+
+  <BrandKit client:load />
+</App>

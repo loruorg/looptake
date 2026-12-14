@@ -1,0 +1,316 @@
+---
+/**
+ * The page template every SEO family shares (use cases, comparisons, alternatives, trends, and the
+ * camera-move, effect and app pages to come): a hero with real clips, sections of real content,
+ * examples with their prompts, how-to steps (HowTo), questions (FAQPage), links onward, and the
+ * closing band. A page passes its own blocks (a comparison table) in the default slot, which sits
+ * after the sections.
+ */
+import Base from '../../layouts/Base.astro';
+import Band from './Band.astro';
+import ClipTile from './ClipTile.astro';
+import FaqList from '../FaqList.astro';
+import Prose from '../Prose.astro';
+import type { FamilyPage } from '../../data/family';
+import { faqSchema, howToSchema, webPageSchema, type Crumb } from '../../lib/schema';
+import { START_HREF } from '../../data/home';
+
+interface Props {
+  page: FamilyPage;
+  path: string;
+  crumbs: readonly Crumb[];
+  schema?: object[];
+}
+
+const { page, path, crumbs, schema = [] } = Astro.props;
+const cta = page.cta ?? { href: START_HREF, label: 'Start free' };
+/** One wide clip is the page's poster: it plays full width under the headline. */
+const wide = page.hero.length === 1 && page.hero[0].aspect === '16:9';
+const secondary = page.secondary ?? { href: '/open-source', label: 'Self-host free' };
+const howTo = page.steps.length
+  ? [howToSchema(page.howToTitle ?? page.title, page.lede, page.steps.map((s) => ({ name: s.title, text: s.body || s.title })))]
+  : [];
+---
+
+<Base
+  title={page.metaTitle}
+  description={page.metaDescription}
+  crumbs={crumbs}
+  schema={[webPageSchema(page.metaTitle, page.metaDescription, path), ...howTo, faqSchema(page.faq), ...schema]}
+  noCta
+>
+  <section class="lt-band lt-tone-night lt-family-hero">
+    <div class:list={['lt-rail lt-rail-wide', wide ? 'lt-family-stack' : 'lt-split']}>
+      <div class="lt-family-intro">
+        <h1>{page.title}</h1>
+        <p class="lt-lede"><Prose text={page.lede} /></p>
+        <div class="lt-actions">
+          <a class="lt-btn lt-btn-primary lt-btn-xl" href={cta.href}>
+            {cta.label} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="lt-btn lt-btn-quiet lt-btn-xl" href={secondary.href}>{secondary.label}</a>
+        </div>
+        {page.note && <p class="lt-label lt-faint">{page.note}</p>}
+      </div>
+      {
+        page.hero.length > 0 && (
+          <div class="lt-family-reel" data-n={Math.min(page.hero.length, 3)}>
+            {page.hero.slice(0, 3).map((clip, i) => (
+              <ClipTile clip={clip} eager={i === 0} title="" />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    page.sections.map((section, i) => (
+      <Band tone={section.tone ?? (i % 2 ? 'night' : 'bone')} title={section.clips?.length ? section.title : undefined} tight={!section.clips?.length} wide>
+        <div class:list={[section.clips?.length ? 'lt-split' : 'lt-family-row']}>
+          {!section.clips?.length && <h2 class="lt-family-h2">{section.title}</h2>}
+          <div class="lt-family-body">
+            {section.body.map((para) => (
+              <p>
+                <Prose text={para} />
+              </p>
+            ))}
+            {section.code && <pre class="lt-family-code"><code>{section.code}</code></pre>}
+            {section.points && (
+              <ul class="lt-points" role="list">
+                {section.points.map((point) => (
+                  <li>
+                    <h3>{point.title}</h3>
+                    <p>
+                      <Prose text={point.body} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {section.clips && section.clips.length > 0 && (
+            <div class="lt-tiles" data-cols="3">
+              {section.clips.slice(0, 3).map((clip) => (
+                <ClipTile clip={clip} play="hover" />
+              ))}
+            </div>
+          )}
+        </div>
+      </Band>
+    ))
+  }
+
+  <slot />
+
+  {
+    page.examples.length > 0 && (
+      <Band title={page.examplesTitle ?? 'Made with Looptake'} lede="Each one is a real run. The prompt under it is the one we used." wide>
+        <ul class="lt-family-examples" role="list">
+          {page.examples.map((ex) => (
+            <li>
+              <ClipTile clip={ex.clip} play="hover" />
+              <p class="lt-family-prompt">{ex.prompt}</p>
+            </li>
+          ))}
+        </ul>
+      </Band>
+    )
+  }
+
+  {
+    page.steps.length > 0 && (
+      <Band tone="bone" title={page.howToTitle ?? `How to make it`} wide>
+        <ol class="lt-howto" role="list">
+          {page.steps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              {step.body && (
+                <p>
+                  <Prose text={step.body} />
+                </p>
+              )}
+            </li>
+          ))}
+        </ol>
+      </Band>
+    )
+  }
+
+  <Band title="Questions" wide>
+    <FaqList entries={page.faq} />
+  </Band>
+
+  {
+    page.related.length > 0 && (
+      <Band tone="ink" title="Keep going" tight wide>
+        <ul class="lt-links" role="list">
+          {page.related.map((link) => (
+            <li>
+              <a href={link.href}>
+                <b>{link.title}</b>
+                <span>{link.blurb}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Band>
+    )
+  }
+
+  <section class="lt-band lt-tone-rec lt-close-band" aria-labelledby="close-title">
+    <div class="lt-rail lt-rail-wide">
+      <h2 id="close-title">{page.close ?? 'Make the whole video.'}</h2>
+      <div class="lt-actions">
+        <a class="lt-btn lt-btn-primary lt-btn-xl" href={cta.href}>
+          {cta.label} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="lt-btn lt-btn-quiet lt-btn-xl" href={secondary.href}>{secondary.label}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { startMedia } from '../../lib/landing/media';
+  startMedia();
+</script>
+
+<style>
+  .lt-family-hero {
+    padding-top: clamp(2.5rem, 1.5rem + 4vw, 6rem);
+  }
+
+  .lt-family-intro {
+    display: grid;
+    gap: var(--lt-space-6);
+  }
+
+  .lt-family-stack {
+    display: grid;
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+  }
+
+  .lt-family-stack .lt-family-intro {
+    max-width: 56rem;
+  }
+
+  .lt-family-stack .lt-family-reel {
+    width: 100%;
+  }
+
+  .lt-family-intro h1 {
+    margin: 0;
+    font-size: clamp(2.75rem, 1.2rem + 5.5vw, 6.5rem);
+    line-height: 0.92;
+  }
+
+  .lt-family-intro .lt-lede {
+    margin: 0;
+  }
+
+  .lt-family-reel {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+    align-items: center;
+  }
+
+  .lt-family-reel[data-n='1'] {
+    --n: 1;
+    width: min(100%, 22rem);
+    justify-self: center;
+  }
+
+  /* A section with one clip shows it large. */
+  .lt-split > .lt-tiles:has(> :only-child) {
+    grid-template-columns: minmax(0, 24rem);
+    justify-content: center;
+  }
+
+  /* One wide clip takes the whole column. */
+  .lt-family-reel[data-n='1']:has([data-aspect='16:9']) {
+    width: 100%;
+  }
+
+  .lt-family-code {
+    margin: 0;
+    padding: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+    border: 0;
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-surface);
+    font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.0625rem);
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  .lt-family-reel[data-n='2'] {
+    --n: 2;
+  }
+
+  /* The middle clip sits lower, like frames pinned to a board. */
+  .lt-family-reel > :nth-child(2) {
+    translate: 0 8%;
+  }
+
+  /* A section with no clips: the heading on the left, the text on the right. */
+  .lt-family-row {
+    display: grid;
+    gap: var(--lt-space-8) clamp(2rem, 1rem + 4vw, 5rem);
+  }
+
+  .lt-family-h2 {
+    margin: 0;
+    font-size: var(--lt-step-display);
+    line-height: var(--lt-leading-display);
+  }
+
+  @media (min-width: 60rem) {
+    .lt-family-row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+
+  .lt-family-body {
+    display: grid;
+    gap: var(--lt-space-5);
+    max-width: 44rem;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  }
+
+  .lt-family-body > p {
+    margin: 0;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-family-body .lt-points {
+    margin-top: var(--lt-space-4);
+  }
+
+  .lt-family-examples {
+    display: grid;
+    gap: var(--lt-space-8) clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+    grid-template-columns: repeat(auto-fill, minmax(min(13rem, 46%), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-family-examples li {
+    display: grid;
+    align-content: start;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-family-prompt {
+    margin: 0;
+    font-family: var(--lt-font-mono);
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--lt-ink-dim);
+    display: -webkit-box;
+    -webkit-line-clamp: 7;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

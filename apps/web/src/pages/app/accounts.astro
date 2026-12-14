@@ -1,0 +1,44 @@
+---
+/**
+ * Connected ViceVox accounts.
+ *
+ * `client:idle`: a person arrives here to read the state of their connections, and only then
+ * presses something. The island still fetches on hydration, so idle costs nothing a visitor
+ * notices and keeps the main thread free for the first paint.
+ */
+import App from '../../layouts/App.astro';
+import Accounts from '../../components/app/Accounts.tsx';
+import '../../styles/app-screen.css';
+---
+
+<App
+  title="Connected accounts"
+  description="Connect ViceVox, choose the accounts that post from this workspace, and disconnect an account."
+>
+  <div class="lt-screen-head">
+    <div>
+      <h1>Accounts</h1>
+      <p>
+        Looptake posts through ViceVox. Connect ViceVox once for the team, then choose the accounts
+        that post from this workspace.
+      </p>
+    </div>
+  </div>
+
+  <Accounts client:idle />
+</App>
+
+<style is:global>
+  /*
+    Global rather than scoped: every element below is created by React at runtime, and Astro's
+    scoped attribute only reaches the DOM Astro itself rendered.
+  */
+
+  /* A platform name beside its mark. The mark is decorative; the name is the label. */
+  .lt-plat-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    white-space: nowrap;
+  }
+</style>

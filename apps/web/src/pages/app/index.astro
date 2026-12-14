@@ -1,0 +1,993 @@
+---
+/**
+ * Explore, the signed-in home: a hero clip with sound on request, every tool as a card with a
+ * silent preview on hover, and a wall of real runs from the showcase. Static HTML plus one small
+ * script; no island. The publishing dashboard is `/app/dashboard`.
+ */
+import App from '../../layouts/App.astro';
+import Icon from '../../components/app/Icon.astro';
+import { TOOLS } from '../../data/appTools';
+import { TOOL_MEDIA } from '../../data/toolMedia';
+import { IMAGE_COMPARE, SHOWCASE, type ShowcaseGroup } from '../../data/showcase';
+import { CATALOG } from '../../data/catalog.gen';
+import { dollars } from '../../lib/catalog';
+import '../../styles/app-screen.css';
+
+const MODEL_NAMES = new Map(CATALOG.models.map((model) => [model.id, model.name]));
+const nameOf = (id: string) => MODEL_NAMES.get(id) ?? id;
+/** What a showcase run cost at the provider: what it used of a plan. */
+const priceOf = (usd: number) => dollars(Math.ceil(usd * 100) / 100);
+
+const bySlug = (slug: string) => {
+  const clip = SHOWCASE.find((entry) => entry.slug === slug);
+  if (!clip) throw new Error(`Explore: showcase clip "${slug}" is missing`);
+  return clip;
+};
+
+const HERO = bySlug('cat-grwm');
+const HERO_SIDES = [bySlug('doorbell-bear'), bySlug('penguin-reporter')];
+
+type WallGroup = Exclude<ShowcaseGroup, 'archive'> | 'image';
+
+const GROUP_LABELS: Record<WallGroup, string> = {
+  viral: 'Viral',
+  ads: 'Ads',
+  ugc: 'UGC',
+  studio: 'Studio',
+  compare: 'Compare',
+  draft: 'Draft and finish',
+  edit: 'Edits',
+  image: 'Images',
+  mascots: 'Characters',
+  hero: 'Showcase',
+  production: 'Productions',
+  'ugc-ads': 'UGC ads',
+  promos: 'Promos',
+  images: 'Stills',
+  explainers: 'Explainers',
+  presets: 'Presets',
+};
+
+interface Tile {
+  readonly key: string;
+  readonly group: WallGroup;
+  readonly title: string;
+  readonly model: string;
+  readonly price: string;
+  readonly poster: string;
+  readonly preview?: string;
+  readonly href: string;
+  readonly tall: boolean;
+}
+
+/** The archive stays off the wall. */
+const clipTiles: Tile[] = SHOWCASE.flatMap((clip) => {
+  if (clip.group === 'archive') return [];
+  return [
+    {
+      key: clip.slug,
+      group: clip.group,
+      title: clip.title,
+      model: nameOf(clip.model),
+      price: `${clip.seconds} s · ${priceOf(clip.usd)}`,
+      poster: clip.thumb,
+      preview: clip.preview,
+      href: clip.group === 'studio' ? '/app/studio' : `/app/lab?from=${clip.slug}`,
+      tall: true,
+    },
+  ];
+});
+
+const imageTiles: Tile[] = IMAGE_COMPARE.map((image) => ({
+  key: `img-${image.model}`,
+  group: 'image',
+  title: 'Ballerina at dawn',
+  model: nameOf(image.model),
+  price: priceOf(image.usd),
+  poster: image.thumb,
+  href: '/app/lab?mode=image',
+  tall: false,
+}));
+
+// Images woven into the clips, so the wall alternates shapes.
+const WALL: Tile[] = [];
+clipTiles.forEach((tile, index) => {
+  WALL.push(tile);
+  const image = imageTiles[Math.floor(index / 4)];
+  if (index % 4 === 3 && image) WALL.push(image);
+});
+
+/** The Lab leads the grid as a large card; the tools follow in their usual order. */
+const GRID = [...TOOLS.filter((tool) => tool.id === 'lab'), ...TOOLS.filter((tool) => tool.id !== 'lab')];
+
+const GROUPS = (['viral', 'ads', 'image', 'compare', 'draft', 'edit'] as const).filter((group) =>
+  WALL.some((tile) => tile.group === group),
+);
+---
+
+<App
+  title="Explore: Looptake"
+  description="Every image, video and audio model in one place. Pick a tool, compare models on one prompt, and see real runs with their prices."
+>
+  <div class="lt-explore">
+    <section class="lt-hero" aria-labelledby="lt-hero-title">
+      <div class="lt-hero-mesh" aria-hidden="true"></div>
+      <div class="lt-hero-copy">
+        <h1 id="lt-hero-title">Every image, video and audio model.</h1>
+        <p>One plan. Every price on the page. Unlimited models on every paid plan.</p>
+        <div class="lt-hero-actions">
+          <a class="lt-btn lt-btn-primary lt-hero-go" href="/app/lab">
+            Open the Lab
+            <Icon name="arrow" size={15} />
+          </a>
+          <a class="lt-btn lt-btn-quiet" href="/app/settings/billing">Plan and billing</a>
+        </div>
+        <ul class="lt-hero-kinds" aria-label="What you can make">
+          {
+            TOOLS.filter((tool) => ['image', 'video', 'speech', 'music', 'lipsync', 'dub'].includes(tool.id)).map(
+              (tool, index) => (
+                <li data-pastel={tool.pastel} style={`--i:${index}`}>
+                  <a href={tool.href}>
+                    <Icon name={tool.icon} size={13} />
+                    {tool.label}
+                  </a>
+                </li>
+              ),
+            )
+          }
+        </ul>
+      </div>
+
+      <div class="lt-hero-deck">
+        {
+          HERO_SIDES.map((clip, index) => (
+            <figure class="lt-hero-side" data-side={index === 0 ? 'left' : 'right'} aria-hidden="true">
+              <img src={clip.thumb} alt="" decoding="async" />
+              <video class="lt-hover-video" data-src={clip.preview} muted loop playsinline preload="none" />
+            </figure>
+          ))
+        }
+        <figure class="lt-hero-main">
+          <video
+            class="lt-hero-video"
+            src={HERO.video}
+            poster={HERO.poster}
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label={`${HERO.title}: ${HERO.hook}`}></video>
+          <figcaption class="lt-hero-cap">
+            <span class="lt-hero-chip">{nameOf(HERO.model)}</span>
+            <span class="lt-hero-chip lt-num">{HERO.seconds} s · {priceOf(HERO.usd)}</span>
+          </figcaption>
+          <button type="button" class="lt-hero-sound" aria-pressed="false" data-lt-sound>
+            <span class="lt-hero-sound-off"><Icon name="mute" size={16} /></span>
+            <span class="lt-hero-sound-on"><Icon name="volume" size={16} /></span>
+            <span class="lt-sr-only" data-lt-sound-label>Turn the sound on</span>
+          </button>
+          <a class="lt-hero-remake" href={`/app/lab?from=${HERO.slug}`}>
+            Remake this
+            <Icon name="arrow" size={13} />
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="lt-tools-sec" aria-labelledby="lt-tools-title">
+      <div class="lt-explore-head">
+        <h2 id="lt-tools-title">Tools</h2>
+        <button type="button" class="lt-explore-find" data-lt-palette>
+          <Icon name="search" size={14} />
+          Find a tool or model
+          <kbd class="lt-kbd" data-lt-modkey>Ctrl K</kbd>
+        </button>
+      </div>
+      <ul class="lt-tools">
+        {
+          GRID.map((tool, index) => {
+            const media = TOOL_MEDIA[tool.id];
+            const feature = tool.id === 'lab';
+            return (
+              <li style={`--i:${index}`} data-feature={feature ? 'true' : undefined}>
+                <a class="lt-tool" href={tool.href} data-pastel={tool.pastel}>
+                  <span class="lt-tool-media" aria-hidden="true">
+                    <img src={media.poster} alt="" loading={feature ? 'eager' : 'lazy'} decoding="async" width="360" height="270" />
+                    {media.preview && (
+                      <video class="lt-hover-video" data-src={media.preview} muted loop playsinline preload="none" />
+                    )}
+                    {feature && <span class="lt-chip-light lt-tool-flag">Up to six models, one prompt</span>}
+                  </span>
+                  <span class="lt-tool-body">
+                    <span class="lt-tool-glyph" aria-hidden="true">
+                      <Icon name={tool.icon} size={16} />
+                    </span>
+                    <span class="lt-tool-text">
+                      <span class="lt-tool-name">{tool.label}</span>
+                      <span class="lt-tool-line">{tool.line}</span>
+                    </span>
+                    <Icon name="arrow" size={15} class="lt-tool-go" />
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section class="lt-wall-sec" aria-labelledby="lt-wall-title">
+      <div class="lt-explore-head">
+        <div>
+          <h2 id="lt-wall-title">Made in the Lab</h2>
+          <p>Real runs. The model and the price are what each run reported. Open one to remake it.</p>
+        </div>
+        <div class="lt-wall-filter" role="group" aria-label="Show">
+          <button type="button" class="lt-filter-chip" aria-pressed="true" data-group="all">All</button>
+          {
+            GROUPS.map((group) => (
+              <button type="button" class="lt-filter-chip" aria-pressed="false" data-group={group}>
+                {GROUP_LABELS[group]}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <ul class="lt-wall">
+        {
+          WALL.map((tile, index) => (
+            <li class="lt-wall-item" data-group={tile.group} style={`--i:${Math.min(index, 12)}`}>
+              <a class="lt-wall-tile" href={tile.href} data-tall={tile.tall}>
+                <img src={tile.poster} alt="" loading="lazy" decoding="async" />
+                {tile.preview && <video class="lt-hover-video" data-src={tile.preview} muted loop playsinline preload="none" aria-hidden="true" />}
+                <span class="lt-wall-over">
+                  <span class="lt-wall-title">{tile.title}</span>
+                  <span class="lt-wall-meta">
+                    <span>{tile.model}</span>
+                    <span class="lt-num">{tile.price}</span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</App>
+
+<script>
+  /*
+    Previews play on hover (or while on screen on a touch screen), the hero plays muted with a
+    sound toggle, and the wall filters by group. Nothing plays under reduced motion.
+  */
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = window.matchMedia('(hover: none)').matches;
+
+  function start(video: HTMLVideoElement) {
+    if (still) return;
+    if (!video.src && video.dataset.src) video.src = video.dataset.src;
+    video.dataset.playing = 'true';
+    void video.play().catch(() => {
+      video.dataset.playing = 'false';
+    });
+  }
+
+  function stop(video: HTMLVideoElement) {
+    video.pause();
+    video.dataset.playing = 'false';
+  }
+
+  const hosts = document.querySelectorAll<HTMLElement>('.lt-tool, .lt-wall-tile, .lt-hero-deck');
+  if (touch) {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          for (const video of entry.target.querySelectorAll<HTMLVideoElement>('.lt-hover-video')) {
+            if (entry.isIntersecting) start(video);
+            else stop(video);
+          }
+        }
+      },
+      { threshold: 0.6 },
+    );
+    for (const host of hosts) seen.observe(host);
+  } else {
+    for (const host of hosts) {
+      const videos = () => host.querySelectorAll<HTMLVideoElement>('.lt-hover-video');
+      host.addEventListener('pointerenter', () => videos().forEach(start));
+      host.addEventListener('pointerleave', () => videos().forEach(stop));
+      host.addEventListener('focusin', () => videos().forEach(start));
+      host.addEventListener('focusout', () => videos().forEach(stop));
+    }
+  }
+
+  // The hero: muted autoplay while on screen, sound on request.
+  const hero = document.querySelector<HTMLVideoElement>('.lt-hero-video');
+  const sound = document.querySelector<HTMLButtonElement>('[data-lt-sound]');
+  const soundLabel = document.querySelector<HTMLElement>('[data-lt-sound-label]');
+  if (hero) {
+    if (!still) {
+      new IntersectionObserver(([entry]) => {
+        if (entry?.isIntersecting) void hero.play().catch(() => {});
+        else hero.pause();
+      }).observe(hero);
+    }
+    sound?.addEventListener('click', () => {
+      hero.muted = !hero.muted;
+      if (!hero.muted && hero.paused) void hero.play().catch(() => {});
+      sound.setAttribute('aria-pressed', String(!hero.muted));
+      if (soundLabel) soundLabel.textContent = hero.muted ? 'Turn the sound on' : 'Turn the sound off';
+    });
+  }
+
+  // The wall's filter, as a view transition where the browser has one.
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.lt-wall-filter [data-group]')];
+  const items = [...document.querySelectorAll<HTMLElement>('.lt-wall-item')];
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      const group = chip.dataset.group ?? 'all';
+      const apply = () => {
+        for (const other of chips) other.setAttribute('aria-pressed', String(other === chip));
+        for (const item of items) item.hidden = group !== 'all' && item.dataset.group !== group;
+      };
+      const doc = document as Document & {
+        startViewTransition?: (update: () => void) => { finished: Promise<void> };
+      };
+      if (still || typeof doc.startViewTransition !== 'function') return apply();
+      // Names only for the length of the transition, so page navigations stay one cross-fade.
+      items.forEach((item, index) => (item.style.viewTransitionName = `lt-wall-${index}`));
+      const transition = doc.startViewTransition(apply);
+      void transition.finished.finally(() => items.forEach((item) => (item.style.viewTransitionName = '')));
+    });
+  }
+
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+    for (const node of document.querySelectorAll<HTMLElement>('[data-lt-modkey]')) node.textContent = '⌘K';
+  }
+</script>
+
+<style>
+  .lt-explore {
+    display: grid;
+    gap: var(--lt-space-12);
+  }
+
+  /* ── hero ─────────────────────────────────────────────────────────────── */
+
+  .lt-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--lt-space-6);
+    padding: var(--lt-space-8) var(--lt-space-8) var(--lt-space-8) clamp(1.5rem, 4vw, 3.5rem);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-xl);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-sm);
+  }
+
+  .lt-hero-mesh {
+    position: absolute;
+    inset: -25%;
+    z-index: -1;
+    background: var(--lt-gradient-mesh);
+    filter: blur(30px) saturate(1.1);
+    opacity: 0.9;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-hero-mesh {
+      animation: lt-hero-drift 20s var(--lt-ease-in-out) infinite alternate;
+    }
+  }
+
+  @keyframes lt-hero-drift {
+    to {
+      transform: translate3d(-5%, 4%, 0) rotate(-6deg) scale(1.08);
+    }
+  }
+
+  .lt-hero-copy {
+    display: grid;
+    gap: var(--lt-space-4);
+    justify-items: start;
+    max-width: 34rem;
+  }
+
+  .lt-hero-copy h1 {
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .lt-hero-copy p {
+    margin: 0;
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+    margin-top: var(--lt-space-2);
+  }
+
+  .lt-hero-actions :global(.lt-btn) {
+    min-height: var(--lt-control-h-lg);
+    padding-inline: var(--lt-space-5);
+    border-radius: var(--lt-radius-pill);
+  }
+
+  .lt-hero-go :global(.lt-icon) {
+    transition: transform var(--lt-dur-ui) var(--lt-ease-spring);
+  }
+
+  .lt-hero-go:hover :global(.lt-icon) {
+    transform: translateX(3px);
+  }
+
+  .lt-hero-kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-1);
+    margin: var(--lt-space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-hero-kinds a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.75rem;
+    padding: 0 var(--lt-space-3) 0 var(--lt-space-2);
+    border-radius: var(--lt-radius-pill);
+    background: color-mix(in oklab, var(--tone) 80%, var(--lt-bg));
+    box-shadow: inset 0 0 0 1px rgb(9 9 11 / 0.05);
+    font-size: var(--lt-step-label);
+    font-weight: 550;
+    color: var(--lt-ink);
+    text-decoration: none;
+    transition: transform var(--lt-dur-ui) var(--lt-ease-spring), background-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-hero-kinds a:hover {
+    background: var(--tone-strong);
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-hero-kinds li {
+      animation: lt-rise var(--lt-dur-enter) var(--lt-ease-enter) both;
+      animation-delay: calc(200ms + var(--i) * var(--lt-stagger-step));
+    }
+  }
+
+  /* The deck: the hero clip in front, two takes fanned behind it. */
+  .lt-hero-deck {
+    position: relative;
+    height: 25rem;
+  }
+
+  .lt-hero-main,
+  .lt-hero-side {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-muted);
+    box-shadow: var(--lt-shadow-lift), 0 0 0 1px rgb(9 9 11 / 0.06);
+  }
+
+  .lt-hero-main {
+    z-index: 2;
+    height: 100%;
+    transform: translate(-50%, -50%);
+  }
+
+  .lt-hero-side {
+    height: 80%;
+    transition: transform var(--lt-dur-spring) var(--lt-ease-spring);
+  }
+
+  .lt-hero-side[data-side='left'] {
+    transform: translate(-50%, -50%) translateX(-68%) rotate(-7deg);
+  }
+
+  .lt-hero-side[data-side='right'] {
+    transform: translate(-50%, -50%) translateX(68%) rotate(7deg);
+  }
+
+  .lt-hero-deck:hover .lt-hero-side[data-side='left'] {
+    transform: translate(-50%, -50%) translateX(-80%) rotate(-10deg);
+  }
+
+  .lt-hero-deck:hover .lt-hero-side[data-side='right'] {
+    transform: translate(-50%, -50%) translateX(80%) rotate(10deg);
+  }
+
+  .lt-hero-main > video,
+  .lt-hero-side > img,
+  .lt-hero-side > video {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lt-hero-cap {
+    position: absolute;
+    top: var(--lt-space-2);
+    left: var(--lt-space-2);
+    right: var(--lt-space-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-hero-chip {
+    padding: 2px var(--lt-space-2);
+    border-radius: var(--lt-radius-pill);
+    background: rgb(9 9 11 / 0.55);
+    backdrop-filter: blur(8px);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .lt-hero-sound {
+    position: absolute;
+    right: var(--lt-space-2);
+    bottom: var(--lt-space-2);
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.88);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--lt-shadow-sm);
+    color: var(--lt-ink);
+    cursor: pointer;
+    transition: transform var(--lt-dur-ui) var(--lt-ease-spring);
+  }
+
+  .lt-hero-sound:hover {
+    transform: scale(1.08);
+  }
+
+  .lt-hero-sound:active {
+    transform: scale(0.94);
+  }
+
+  .lt-hero-sound-on,
+  .lt-hero-sound[aria-pressed='true'] .lt-hero-sound-off {
+    display: none;
+  }
+
+  .lt-hero-sound[aria-pressed='true'] .lt-hero-sound-on {
+    display: block;
+  }
+
+  .lt-hero-remake {
+    position: absolute;
+    left: var(--lt-space-2);
+    bottom: var(--lt-space-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.25rem;
+    padding: 0 var(--lt-space-3);
+    border-radius: var(--lt-radius-pill);
+    background: rgb(255 255 255 / 0.88);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--lt-shadow-sm);
+    font-size: var(--lt-step-label);
+    font-weight: 600;
+    color: var(--lt-ink);
+    text-decoration: none;
+  }
+
+  /* ── section heads ────────────────────────────────────────────────────── */
+
+  .lt-explore-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--lt-space-3);
+    margin-bottom: var(--lt-space-4);
+  }
+
+  .lt-explore-head h2 {
+    font-size: 1.375rem;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .lt-explore-head p {
+    margin: var(--lt-space-1) 0 0;
+    font-size: var(--lt-step-ui);
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-explore-find {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    min-height: 2rem;
+    padding: 0 0.375rem 0 var(--lt-space-3);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-pill);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-xs);
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+    cursor: pointer;
+  }
+
+  .lt-explore-find:hover {
+    border-color: var(--lt-mark);
+    color: var(--lt-ink);
+  }
+
+  /* ── tools ────────────────────────────────────────────────────────────── */
+
+  /* Four columns with the Lab as a 2 by 2 card; three or two columns with the Lab across a row,
+     so every row is full. */
+  .lt-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--lt-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-tools > [data-feature] {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 40rem) {
+    .lt-tools {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .lt-tools {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .lt-tools > [data-feature] {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .lt-tools > [data-feature] .lt-tool {
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    /* The picture fills the card without sizing it: the rows come from the cards beside it. */
+    .lt-tools > [data-feature] .lt-tool-media {
+      position: relative;
+      aspect-ratio: auto;
+    }
+
+    .lt-tools > [data-feature] .lt-tool-media > :is(img, video) {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .lt-tools > [data-feature] .lt-tool-name {
+    font-size: 1.0625rem;
+  }
+
+  .lt-tool-media > .lt-tool-flag {
+    grid-area: 1 / 1;
+    width: auto;
+    height: auto;
+    align-self: start;
+    justify-self: start;
+    margin: var(--lt-space-3);
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-tools > li {
+      animation: lt-rise var(--lt-dur-enter) var(--lt-ease-enter) both;
+      animation-delay: calc(var(--i) * var(--lt-stagger-step));
+    }
+  }
+
+  .lt-tool {
+    display: grid;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-xs);
+    color: var(--lt-ink);
+    text-decoration: none;
+    transition:
+      transform var(--lt-dur-ui) var(--lt-ease-spring),
+      box-shadow var(--lt-dur-ui) var(--lt-ease-move),
+      border-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-tool:hover {
+    transform: translateY(var(--lt-lift));
+    border-color: color-mix(in oklab, var(--tone-strong) 70%, var(--lt-line));
+    box-shadow: var(--lt-shadow-lift);
+    color: var(--lt-ink);
+  }
+
+  .lt-tool-media {
+    position: relative;
+    display: grid;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--tone);
+  }
+
+  .lt-tool-media > * {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  .lt-tool-media img {
+    transition: transform var(--lt-dur-slow) var(--lt-ease-enter);
+  }
+
+  .lt-tool:hover .lt-tool-media img {
+    transform: scale(1.04);
+  }
+
+  /* A pastel wash over the picture's foot, so each card reads as its tool. */
+  .lt-tool-media::after {
+    content: '';
+    grid-area: 1 / 1;
+    background: linear-gradient(to top, color-mix(in oklab, var(--tone) 85%, transparent), transparent 55%);
+    pointer-events: none;
+  }
+
+  .lt-hover-video {
+    opacity: 0;
+    transition: opacity var(--lt-dur-enter) var(--lt-ease-enter);
+  }
+
+  .lt-hover-video[data-playing='true'] {
+    opacity: 1;
+  }
+
+  .lt-tool-body {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-3);
+    padding: var(--lt-space-3);
+  }
+
+  .lt-tool-glyph {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--lt-radius-sm);
+    background: var(--tone-strong);
+    box-shadow: inset 0 0 0 1px rgb(9 9 11 / 0.05);
+    transition: transform var(--lt-dur-ui) var(--lt-ease-spring);
+  }
+
+  .lt-tool:hover .lt-tool-glyph {
+    transform: rotate(-6deg) scale(1.06);
+  }
+
+  .lt-tool-text {
+    flex: 1;
+    display: grid;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  .lt-tool-name {
+    font-size: var(--lt-step-ui);
+    font-weight: 650;
+  }
+
+  .lt-tool-line {
+    overflow: hidden;
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lt-tool :global(.lt-tool-go) {
+    color: var(--lt-ink-faint);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition:
+      opacity var(--lt-dur-ui) var(--lt-ease-move),
+      transform var(--lt-dur-ui) var(--lt-ease-spring);
+  }
+
+  .lt-tool:hover :global(.lt-tool-go),
+  .lt-tool:focus-visible :global(.lt-tool-go) {
+    opacity: 1;
+    transform: none;
+    color: var(--lt-ink);
+  }
+
+  /* ── the wall ─────────────────────────────────────────────────────────── */
+
+  .lt-wall-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-wall {
+    columns: 4 13rem;
+    column-gap: var(--lt-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-wall-item {
+    break-inside: avoid;
+    margin-bottom: var(--lt-space-3);
+  }
+
+  .lt-wall-item[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-wall-item {
+      animation: lt-rise var(--lt-dur-enter) var(--lt-ease-enter) both;
+      animation-delay: calc(var(--i) * var(--lt-stagger-step));
+    }
+  }
+
+  .lt-wall-tile {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-muted);
+    box-shadow: var(--lt-shadow-sm);
+    color: #fff;
+    text-decoration: none;
+    transition:
+      transform var(--lt-dur-ui) var(--lt-ease-spring),
+      box-shadow var(--lt-dur-ui) var(--lt-ease-move);
+  }
+
+  .lt-wall-tile[data-tall='false'] {
+    aspect-ratio: 1 / 1;
+  }
+
+  .lt-wall-tile:hover {
+    transform: translateY(var(--lt-lift));
+    box-shadow: var(--lt-shadow-lift);
+    color: #fff;
+  }
+
+  .lt-wall-tile > img,
+  .lt-wall-tile > video {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lt-wall-over {
+    grid-area: 1 / 1;
+    align-self: end;
+    display: grid;
+    gap: 2px;
+    padding: var(--lt-space-6) var(--lt-space-3) var(--lt-space-3);
+    background: linear-gradient(to top, rgb(9 9 11 / 0.72), transparent);
+  }
+
+  .lt-wall-title {
+    font-size: var(--lt-step-ui);
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .lt-wall-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--lt-space-2);
+    font-size: 0.75rem;
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  /* ── narrow ───────────────────────────────────────────────────────────── */
+
+  @media (max-width: 60rem) {
+    .lt-hero {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--lt-space-6) var(--lt-space-5);
+    }
+
+    .lt-hero-deck {
+      height: 22rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .lt-explore {
+      gap: var(--lt-space-8);
+    }
+
+    .lt-hero {
+      padding: var(--lt-space-5) var(--lt-space-4);
+      border-radius: var(--lt-radius-lg);
+    }
+
+    .lt-hero-deck {
+      height: 19rem;
+    }
+
+    .lt-hero-side[data-side='left'] {
+      transform: translate(-50%, -50%) translateX(-56%) rotate(-7deg);
+    }
+
+    .lt-hero-side[data-side='right'] {
+      transform: translate(-50%, -50%) translateX(56%) rotate(7deg);
+    }
+
+    .lt-tools {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--lt-space-2);
+    }
+
+    .lt-tool-body {
+      padding: var(--lt-space-2);
+      gap: var(--lt-space-2);
+    }
+
+    .lt-tool-glyph {
+      width: 1.625rem;
+      height: 1.625rem;
+    }
+
+    .lt-tool-line,
+    .lt-tool :global(.lt-tool-go) {
+      display: none;
+    }
+
+    .lt-wall {
+      columns: 2;
+      column-gap: var(--lt-space-2);
+    }
+
+    .lt-wall-item {
+      margin-bottom: var(--lt-space-2);
+    }
+
+    .lt-explore-find {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,221 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import { API_BASE } from '../../../lib/site';
+
+const toc = [
+  { id: 'routing', label: 'Routing and fallback' },
+  { id: 'add', label: 'Add a provider' },
+  { id: 'providers', label: 'Providers' },
+  { id: 'free', label: 'Free self-hosted setup' },
+  { id: 'models', label: 'Your own models' },
+  { id: 'comfyui', label: 'ComfyUI templates' },
+  { id: 'byok', label: 'Your team’s keys' },
+  { id: 'cloud', label: 'Looptake Cloud' },
+  { id: 'environment', label: 'Environment' },
+];
+
+const PROVIDERS = [
+  { name: 'OpenRouter', kind: 'openrouter', runs: 'Chat, images, video, speech, transcription, music. The catalog uses its model ids.', key: 'https://openrouter.ai/settings/keys', cost: 'The receipt in each answer.' },
+  { name: 'fal', kind: 'fal', runs: 'Video (Seedance, Veo, Kling, Wan, Hailuo, Grok), images (Nano Banana, FLUX.2, Seedream, GPT Image), ElevenLabs voices, Whisper, Lyria.', key: 'https://fal.ai/dashboard/keys', cost: 'Billable units times the endpoint price.' },
+  { name: 'Replicate', kind: 'replicate', runs: 'Video (Seedance, Veo, Kling, Wan, Runway, HeyGen), images, ElevenLabs, Lyria.', key: 'https://replicate.com/account/api-tokens', cost: 'The route’s list price.' },
+  { name: 'ElevenLabs', kind: 'elevenlabs', runs: 'Speech with word timings, cloned voices, Scribe transcription.', key: 'https://elevenlabs.io/app/settings/api-keys', cost: 'Characters billed times the rate.' },
+  { name: 'BytePlus ModelArk', kind: 'modelark', runs: 'Seedance video and Seedream images at ByteDance’s price.', key: 'https://console.byteplus.com/ark', cost: 'Output tokens times the rate.' },
+  { name: 'Google Gemini API', kind: 'gemini', runs: 'Nano Banana images, Veo video, Lyria music, Gemini speech and chat.', key: 'https://aistudio.google.com/apikey', cost: 'The route’s list price.' },
+  { name: 'Anthropic', kind: 'anthropic', runs: 'Claude chat.', key: 'https://platform.claude.com/settings/keys', cost: 'Tokens only.' },
+  { name: 'OpenAI-compatible', kind: 'openai_compatible', runs: 'OpenAI, xAI, Ollama, vLLM, LM Studio, or a local speech server: chat, speech, transcription, images.', key: null, cost: 'None: free on your hardware.' },
+  { name: 'ComfyUI', kind: 'comfyui', runs: 'Your workflows on your GPU, as image or video models.', key: null, cost: 'None, or the price you set.' },
+  { name: 'Looptake Cloud', kind: 'looptake_cloud', runs: 'Every model the Cloud serves, on your Cloud plan.', key: 'https://looptake.com/app/settings/developers', cost: 'Your Cloud plan.' },
+];
+
+const addKey = `curl -X POST "${API_BASE}/providers" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "scope": "instance", "kind": "fal", "key": "'"$FAL_KEY"'" }'`;
+
+const order = `curl -X POST "${API_BASE}/providers/routes" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "scope": "instance", "model": "bytedance/seedance-2.0",
+        "routes": [{ "connectionId": "<ModelArk>" }, { "connectionId": "<fal>" }] }'`;
+
+const free = `# Chat: Ollama
+ollama pull llama3.1:8b
+
+# Speech: Kokoro behind an OpenAI-compatible /v1/audio/speech
+docker run -d -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu
+
+# Images and video: ComfyUI, with the models the starter templates name
+python main.py --listen 0.0.0.0 --port 8188`;
+
+const localServer = `{
+  "scope": "instance",
+  "kind": "openai_compatible",
+  "label": "This machine",
+  "baseUrl": "http://host.docker.internal:8880/v1",
+  "settings": {
+    "chatModels": ["llama3.1:8b"],
+    "speechModels": { "hexgrad/kokoro-82m": "kokoro" }
+  }
+}`;
+
+const template = `{
+  "workflow": { "6": { "class_type": "CLIPTextEncode", "inputs": { "text": "" } }, "…": {} },
+  "bind": {
+    "prompt": ["6", "inputs", "text"],
+    "seed":   ["31", "inputs", "seed"],
+    "width":  ["27", "inputs", "width"],
+    "height": ["27", "inputs", "height"]
+  },
+  "outputs": ["9"],
+  "fps": 24,
+  "framesPlusOne": true
+}`;
+---
+
+<Docs slug="providers" toc={toc}>
+  <h2 id="routing">Routing and fallback</h2>
+  <p>
+    A model has a fixed id, such as <code>bytedance/seedance-2.0</code>. A <em>connection</em> is
+    one provider account. A <em>route</em> runs one model on one connection. A job runs on the
+    first route that is on, in this order: your team’s connections, then the instance’s; within
+    each, the order you set for the model, else the connection order.
+  </p>
+  <p>A job moves to the next route only when another provider can do better and nothing was paid:</p>
+  <ul>
+    <li>Moves on: the key is refused, the balance is out, the provider is down or rate-limits us, or it does not serve the model or the input.</li>
+    <li>Stops: the provider refuses the input (it fails everywhere), the call timed out after it was sent (the job may have started), or the answer cannot be read.</li>
+  </ul>
+  <p>
+    Once a provider accepts a job, every poll and download goes to that provider. Each process
+    reads its provider list again within seconds of a change. Every hour it asks each provider
+    which models it still serves, and a model it dropped is skipped on that provider. A model no
+    route serves is not offered. <code>GET /models</code> marks each model <code>available</code>.
+  </p>
+  <p>
+    The cost of a job is the provider’s own report when it gives one (OpenRouter, fal), else its
+    metered usage times the rate (ElevenLabs characters, ModelArk tokens), else the list price.
+  </p>
+
+  <h2 id="add">Add a provider</h2>
+  <p>
+    In the app: Settings, Providers. Choose the provider, paste the key, and the connection is
+    tested at once. The key is stored sealed and never shown again; the list shows its last four
+    characters. Drag a connection in Route order to try it first for a model.
+  </p>
+  <p>With the API, a platform admin adds an instance connection:</p>
+  <Code code={addKey} lang="bash" />
+  <p>and sets the order for one model:</p>
+  <Code code={order} lang="bash" />
+
+  <h2 id="providers">Providers</h2>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Providers">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Provider</th>
+          <th scope="col"><code>kind</code></th>
+          <th scope="col">Runs</th>
+          <th scope="col">Cost from</th>
+          <th scope="col">Key</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          PROVIDERS.map((p) => (
+            <tr>
+              <th scope="row">{p.name}</th>
+              <td><code>{p.kind}</code></td>
+              <td>{p.runs}</td>
+              <td>{p.cost}</td>
+              <td>{p.key ? <a href={p.key}>Get a key</a> : 'Not needed'}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    An OpenAI-compatible server needs a <code>baseUrl</code>, such as
+    <code>http://localhost:11434/v1</code> for Ollama, <code>http://localhost:8000/v1</code> for
+    vLLM or <code>http://localhost:1234/v1</code> for LM Studio. Its <code>settings</code> name what
+    it runs: <code>chatModels</code> (served under their own names), <code>vendor</code>
+    (<code>openai</code> serves <code>openai/gpt-5.5</code> as <code>gpt-5.5</code>), and
+    <code>speechModels</code> and <code>transcriptionModels</code>, which map a catalog id to the
+    server’s model name. For OpenAI itself use <code>https://api.openai.com/v1</code> with
+    <code>vendor: "openai"</code>; for xAI, <code>https://api.x.ai/v1</code> with
+    <code>vendor: "x-ai"</code>.
+  </p>
+  <p>
+    Only an instance admin adds a server at a private address. A team adds hosted providers only,
+    at their own address.
+  </p>
+
+  <h2 id="free">Free self-hosted setup</h2>
+  <p>With no paid key, a fresh instance still makes videos from three local servers:</p>
+  <Code code={free} lang="bash" />
+  <p>Then add one OpenAI-compatible connection for chat and speech:</p>
+  <Code code={localServer} lang="json" />
+  <p>
+    and a ComfyUI connection with the starter templates below. Kokoro speaks the voice-over,
+    Ollama writes the scripts, ComfyUI makes the stills and clips, and the built-in renderer cuts
+    the video. Under Default models, set Voice-over to <code>hexgrad/kokoro-82m</code> and each
+    chat role to your Ollama model. A local voice has no word timings, so caption words are spread
+    over the voice-over by length.
+  </p>
+
+  <h2 id="models">Your own models</h2>
+  <p>
+    A model the catalog does not list (a local chat model, a speech model on your server, a
+    ComfyUI workflow) is added to one connection with <code>POST /providers/&#123;id&#125;/models</code>
+    or in Settings, Providers, Add a model. It gets the id <code>custom/&lt;slug&gt;</code>, the kind
+    you give it (image, video, speech, transcription or music) and the price you set per unit, 0
+    for your own hardware.
+  </p>
+
+  <h2 id="comfyui">ComfyUI templates</h2>
+  <p>
+    Export the workflow with <em>Export (API)</em>. A template wraps it: <code>bind</code> says where
+    each of our inputs goes, as a node id and the path inside it, and <code>outputs</code> names the
+    nodes that save the result. Inputs: <code>prompt</code>, <code>seed</code>, <code>width</code>,
+    <code>height</code>, <code>frames</code>, <code>fps</code>, <code>first_frame</code>,
+    <code>image</code>, <code>video</code>. A clip of <em>n</em> seconds has <em>n</em> times
+    <code>fps</code> frames, plus one with <code>framesPlusOne</code> (Wan).
+  </p>
+  <Code code={template} lang="json" />
+  <p>Three starters, with the model files each one loads:</p>
+  <ul>
+    <li><a href="/comfyui/wan22-video.json" download>Wan 2.2 text-to-video</a>: <code>wan2.2_ti2v_5B_fp16.safetensors</code>, <code>umt5_xxl_fp8_e4m3fn_scaled.safetensors</code>, <code>wan2.2_vae.safetensors</code>. Kind video, 5 seconds at 24 fps. For image-to-video, add a <code>LoadImage</code> node to the latent’s <code>start_image</code> and bind <code>first_frame</code> to it.</li>
+    <li><a href="/comfyui/flux-image.json" download>FLUX image</a>: <code>flux1-schnell-fp8.safetensors</code>. Kind image.</li>
+    <li><a href="/comfyui/upscale-image.json" download>Upscaler</a>: <code>4x-UltraSharp.pth</code>. Kind image, input <code>reference</code>: it upscales the picture it is given.</li>
+  </ul>
+  <p>
+    A workflow with partner nodes needs a comfy.org key: give it as the connection’s key. Keep the
+    ComfyUI server on a private network: it has no login.
+  </p>
+
+  <h2 id="byok">Your team’s keys</h2>
+  <p>
+    On Looptake Cloud, a team owner or admin can add the team’s own provider keys in Settings,
+    Providers, Your team’s keys. The team’s jobs run on them first. The provider bills the team
+    directly, so those jobs do not count against the plan’s usage. When a team key fails in a way
+    another provider can fix, the job falls back to the Cloud’s own providers.
+  </p>
+
+  <h2 id="cloud">Looptake Cloud</h2>
+  <p>
+    A self-hosted instance can run models on Looptake Cloud: add a connection of kind
+    <code>looptake_cloud</code> with an API key from your Cloud account (scopes
+    <code>generations:write</code> and <code>generations:read</code>). Jobs run as Lab runs on your
+    Cloud plan, with its usage budget and its unlimited relaxed lanes, and the models only the
+    Cloud serves show on your instance. Inputs must be at URLs the Cloud can read.
+  </p>
+
+  <h2 id="environment">Environment</h2>
+  <p>
+    Providers live in the database, so they change without a restart. One key may come from the
+    environment: <code>LOOPTAKE_OPENROUTER_API_KEY</code> adds an OpenRouter connection that shows
+    in Settings and changes only in the environment. Keys are sealed with
+    <code>LOOPTAKE_APP_KEY_V1</code>; rotating that key means adding the keys again.
+  </p>
+</Docs>

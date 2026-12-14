@@ -1,0 +1,13 @@
+---
+/** Body text with the inline-link grammar from lib/prose.ts resolved. Inline only. */
+import { toSpans } from '../lib/prose';
+
+interface Props {
+  readonly text: string;
+}
+
+const { text } = Astro.props;
+const spans = toSpans(text);
+---
+
+{spans.map((span) => (span.href ? <a href={span.href}>{span.text}</a> : span.text))}

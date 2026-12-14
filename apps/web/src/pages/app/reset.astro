@@ -1,0 +1,14 @@
+---
+/** Set a new password from an emailed reset link. The island reads `?token=` after mount. */
+import App from '../../layouts/App.astro';
+import ResetPassword from '../../components/app/ResetPassword.tsx';
+import '../../styles/app-auth.css';
+---
+
+<App
+  title="Set a new Looptake password"
+  description="Choose a new password for your Looptake account from the reset link we emailed you. The link lasts 30 minutes."
+  frame="auth"
+>
+  <ResetPassword client:load />
+</App>

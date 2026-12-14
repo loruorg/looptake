@@ -1,0 +1,152 @@
+---
+/**
+ * The Higgsfield alternative: what people report about Higgsfield, from its own pages, and what
+ * Looptake does instead. Every Higgsfield fact links its source.
+ */
+import FamilyPage from '../components/site/FamilyPage.astro';
+import Band from '../components/site/Band.astro';
+import VsTable from '../components/site/VsTable.astro';
+import { clipsOf } from '../data/showcase';
+import { examplesOf, type FamilyPage as Page } from '../data/family';
+import { competitorBySlug } from '../data/competitors';
+import { DIFFERENT } from '../data/rivalPages';
+import { HIGGSFIELD_CHECKED, HIGGSFIELD_RULES, HIGGSFIELD_SOURCES as SRC } from '../data/higgsfield';
+
+const rival = competitorBySlug('higgsfield');
+
+/** Their rule, its source, and what Looptake does. */
+const ROWS = [
+  {
+    topic: 'Credits',
+    them: `Subscription credits reset each cycle with no rollover. Credit packs expire after ${HIGGSFIELD_RULES.packDays} days.`,
+    src: SRC.credits,
+    us: 'No credits at all. A usage bar that resets every month.',
+  },
+  {
+    topic: 'Unlimited',
+    them: 'Selected models for set periods, on the website only, in the standard queue.',
+    src: SRC.unlimited,
+    us: 'A relaxed queue with fair use, in the app, the API and MCP.',
+  },
+  {
+    topic: 'Agents',
+    them: 'MCP, CLI, Canvas and Supercomputer never use Unlimited or free generations.',
+    src: SRC.uses,
+    us: 'Agents use the same plan and the same unlimited queue.',
+  },
+  {
+    topic: 'Stopping a job',
+    them: 'A job can be cancelled only while it is queued.',
+    src: SRC.failed,
+    us: 'Cancel a job while it runs.',
+  },
+  {
+    topic: 'Failed jobs',
+    them: 'Refunded automatically for most models.',
+    src: SRC.failed,
+    us: 'A failed job costs nothing.',
+  },
+  {
+    topic: 'Refunds',
+    them: `Renewals are not refunded. A first purchase can be, within 7 days, minus a fee of up to ${HIGGSFIELD_RULES.refundFeePercent}%.`,
+    src: SRC.refunds,
+    us: 'Cancel any time. Your plan runs to the end of the period you paid for.',
+  },
+  {
+    topic: 'Your content',
+    them: 'Higgsfield may train on user content unless you delete it, except on Enterprise.',
+    src: SRC.ownership,
+    us: 'We do not train models on your content.',
+  },
+];
+
+const page: Page = {
+  slug: 'higgsfield-alternative',
+  title: 'The Higgsfield alternative with no credits.',
+  metaTitle: 'Higgsfield Alternative: No Credits, Open Source | Looptake',
+  metaDescription:
+    'Looptake is the Higgsfield alternative with no credits: a usage bar, unlimited in the API and MCP, cancel running jobs, and an open-source app you can self-host.',
+  lede: 'Higgsfield credits reset every month, and its unlimited runs only on its website. Looptake has no credits, the same unlimited queue for your agents, and the whole studio is open source.',
+  hero: clipsOf(['rooftop-cutscene', 'grandma-getaway', 'dragon-night-market']),
+  note: `Higgsfield facts are from its pricing page and help center, read on ${HIGGSFIELD_CHECKED}.`,
+  sections: [
+    {
+      title: 'Why people look for a Higgsfield alternative',
+      body: [
+        'Higgsfield packs many models and one-click apps into one site. The friction is in the rules around them: credits that reset, packs that expire, an unlimited mode that only works on the website, and agents that always pay.',
+        'Looptake answers each of those rules, below, with the source of each Higgsfield fact.',
+      ],
+    },
+    { title: 'What Looptake does instead', body: [], points: DIFFERENT, clips: clipsOf(['pug-courier', 'grandma-dj']) },
+  ],
+  examples: examplesOf(clipsOf(['grandma-getaway', 'office-safari', 'bodycam-leopard', 'knight-drive-thru'])),
+  howToTitle: 'How to switch from Higgsfield',
+  steps: [
+    { title: 'Download your work', body: 'Save your images and clips from Higgsfield before your credits reset.' },
+    { title: 'Rebuild your cast', body: 'Make a sheet for each character, product and place, and save each as an Element.' },
+    { title: 'Remake one video', body: 'Rebuild a recent video as a production and compare the two.' },
+    { title: 'Pick where it runs', body: 'Start on the Free plan, choose a plan, or [self-host](/open-source) with your own keys.' },
+  ],
+  faq: [
+    ...rival.faq,
+    { q: 'Is Looptake cheaper than Higgsfield?', a: 'Plus is $35 a month, or $21 billed yearly, against Higgsfield Plus at $59, or $35 yearly. Looptake has no credits, so compare what you make, not the credit count. See [pricing](/pricing).' },
+    { q: 'Does Looptake have unlimited generations?', a: 'Yes, on paid plans: selected models run in a relaxed queue with fair use and never count against your usage, in the app, the API and MCP.' },
+    { q: 'Is there an open-source Higgsfield?', a: 'Looptake is an open-source AI video studio under AGPL-3.0. Run it on your own server with your own keys. See [self-host](/open-source).' },
+    { q: 'Can my agent use Looptake?', a: 'Yes. The REST API, the MCP server and the CLI use the same plan and the same unlimited queue. See [the developer docs](/developers).' },
+  ],
+  related: [
+    { href: '/compare/looptake-vs-higgsfield', title: 'Looptake vs Higgsfield', blurb: 'Plan by plan.' },
+    { href: '/pricing', title: 'Pricing', blurb: 'Plans with no credits.' },
+    { href: '/open-source', title: 'Self-host', blurb: 'The whole studio on your server.' },
+    { href: '/alternatives', title: 'Other alternatives', blurb: 'Every studio we compare.' },
+  ],
+  close: 'No credits. Start free.',
+};
+---
+
+<FamilyPage page={page} path="/higgsfield-alternative" crumbs={[{ name: 'Alternatives', href: '/alternatives' }]}>
+  <Band tone="bone" title="Their rule, our answer." lede="Each Higgsfield rule below is quoted from its own help center or pricing page. Follow the link to check it." wide>
+    <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Higgsfield rules and Looptake answers">
+      <table class="lt-table lt-hf">
+        <thead>
+          <tr>
+            <th scope="col"><span class="lt-sr-only">Topic</span></th>
+            <th scope="col">Higgsfield</th>
+            <th scope="col">Looptake</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ROWS.map((row) => (
+              <tr>
+                <th scope="row">{row.topic}</th>
+                <td>
+                  {row.them}{' '}
+                  <a href={row.src} rel="nofollow noopener">
+                    Source
+                  </a>
+                </td>
+                <td class="lt-hf-us">{row.us}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Band>
+  <VsTable rival={rival} />
+</FamilyPage>
+
+<style>
+  .lt-hf {
+    min-width: 40rem;
+  }
+
+  .lt-hf th[scope='row'] {
+    width: 16%;
+  }
+
+  .lt-hf-us {
+    font-weight: 650;
+  }
+</style>

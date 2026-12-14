@@ -1,0 +1,65 @@
+/*
+  The history's own pieces: the search box, the tool and filter controls, the custom days, a
+  card's actions and the end of the list. The bar, popover, grid and cards are `app-screen.css`'s.
+*/
+.lt-hist-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 12rem;
+  max-width: 20rem;
+  color: var(--lt-ink-faint);
+}
+
+.lt-hist-search > .lt-icon {
+  position: absolute;
+  left: 0.625rem;
+  pointer-events: none;
+}
+
+.lt-hist-search .lt-input {
+  width: 100%;
+  height: var(--lt-control-h-sm);
+  min-height: var(--lt-control-h-sm);
+  padding-left: 2rem;
+  font-size: var(--lt-step-label);
+}
+
+.lt-hist-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--lt-space-2);
+}
+
+.lt-hist-tool {
+  height: var(--lt-control-h-sm);
+  min-height: var(--lt-control-h-sm);
+  font-size: var(--lt-step-label);
+}
+
+.lt-hist-days {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--lt-space-2);
+}
+
+.lt-hist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lt-space-1);
+  margin-top: var(--lt-space-1);
+}
+
+.lt-hist-more {
+  display: grid;
+  justify-items: center;
+  gap: var(--lt-space-1);
+  padding-block: var(--lt-space-2);
+}
+
+.lt-hist-count {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--lt-ink-faint);
+}

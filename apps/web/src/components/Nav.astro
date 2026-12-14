@@ -1,0 +1,443 @@
+---
+/** Site header. No JavaScript: CSS hover menus and a details-based mobile sheet. */
+import { HEADER_SECTIONS, HEADER_ACTIONS, HEADER_LINKS, GITHUB_URL } from '../data/nav';
+import { SITE_NAME } from '../lib/site';
+import Wordmark from './Wordmark.astro';
+import LangSwitch from './LangSwitch.astro';
+import { fmt, localizeHref, splitPath, t } from '../i18n';
+
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => href === current;
+
+// The header in the page's language. Links to translated pages go to their twin; the rest stay English.
+const { lang } = splitPath(Astro.url.pathname);
+const words = t(lang).nav;
+const href = (path: string) => localizeHref(path, lang);
+const sections = HEADER_SECTIONS.map((section, i) => ({
+  id: section.id,
+  label: words.header[i]?.label ?? section.label,
+  links: section.links.map((link, j) => ({
+    href: href(link.href),
+    label: words.header[i]?.links[j]?.label ?? link.label,
+    blurb: words.header[i]?.links[j]?.blurb || link.blurb,
+  })),
+}));
+const links = HEADER_LINKS.map((link, i) => ({ href: href(link.href), label: words.links[i] ?? link.label }));
+const signIn = { href: HEADER_ACTIONS.secondary.href, label: words.signIn };
+const [first, ...rest] = sections;
+const drawer = [
+  { ...first, links: [...links, ...first.links] },
+  ...rest,
+  { id: 'account', label: words.account, links: [signIn, { href: GITHUB_URL, label: words.github }] },
+];
+---
+
+<header class="lt-nav" role="banner">
+  <div class="lt-nav-inner lt-rail lt-rail-wide">
+    <a class="lt-nav-brand" href={href('/')} aria-label={fmt(words.brand, { site: SITE_NAME })}>
+      <Wordmark />
+    </a>
+
+    <nav class="lt-nav-desktop" aria-label={words.main}>
+      <ul class="lt-nav-groups">
+        {
+          sections.map((section) => (
+            <li class="lt-nav-group">
+              <button type="button" class="lt-nav-trigger">
+                {section.label}
+                <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" fill="none">
+                  <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </button>
+              <div class="lt-nav-panel">
+                <ul>
+                  {section.links.map((link) => (
+                    <li>
+                      <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                        <span class="lt-nav-panel-label">{link.label}</span>
+                        {link.blurb && <span class="lt-nav-panel-blurb">{link.blurb}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+        {
+          links.map((link) => (
+            <li>
+              <a class="lt-nav-link" href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="lt-nav-actions">
+      <div class="lt-nav-lang"><LangSwitch /></div>
+      <a class="lt-nav-gh" href={GITHUB_URL} aria-label={words.github} rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+        </svg>
+      </a>
+      <a class="lt-btn lt-btn-ghost lt-nav-signin" href={signIn.href}>
+        {signIn.label}
+      </a>
+      <a class="lt-btn lt-btn-primary lt-nav-cta" href={HEADER_ACTIONS.primary.href}>
+        {words.startFree}
+      </a>
+    </div>
+
+    <details class="lt-nav-mobile">
+      <summary aria-label={words.menu}>
+        <span class="lt-burger" aria-hidden="true"><i></i><i></i></span>
+      </summary>
+      <div class="lt-nav-sheet">
+        <nav aria-label={words.mainMobile}>
+          {
+            drawer.map((section) => (
+              <section aria-label={section.label}>
+                <p class="lt-column-label">{section.label}</p>
+                <ul>
+                  {section.links.map((link) => (
+                    <li>
+                      <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
+          <section aria-label={t(lang).language.label}>
+            <p class="lt-column-label">{t(lang).language.label}</p>
+            <LangSwitch variant="sheet" />
+          </section>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .lt-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in oklab, var(--lt-bg) 86%, transparent);
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .lt-nav {
+      background: var(--lt-bg);
+    }
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .lt-nav {
+      backdrop-filter: blur(14px) saturate(1.4);
+    }
+  }
+
+  .lt-nav-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-6);
+    min-height: 3.5rem;
+  }
+
+  .lt-nav-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex: none;
+  }
+
+  .lt-nav-desktop {
+    flex: 1;
+  }
+
+  .lt-nav-groups {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-1);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lt-nav-group {
+    position: relative;
+  }
+
+  .lt-nav-trigger,
+  .lt-nav-link {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    min-height: var(--lt-control-h);
+    padding: 0 var(--lt-space-3);
+    border: 0;
+    background: none;
+    border-radius: var(--lt-radius-sm);
+    color: var(--lt-ink-dim);
+    font-size: var(--lt-step-ui);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      color var(--lt-dur-fast) var(--lt-ease-move),
+      background-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-nav-trigger svg {
+    transition: transform var(--lt-dur-fast) var(--lt-ease-move);
+    opacity: 0.6;
+  }
+
+  .lt-nav-group:hover .lt-nav-trigger,
+  .lt-nav-group:focus-within .lt-nav-trigger,
+  .lt-nav-link:hover,
+  .lt-nav-link[aria-current='page'] {
+    color: var(--lt-ink);
+    background: var(--lt-muted);
+  }
+
+  .lt-nav-group:hover .lt-nav-trigger svg,
+  .lt-nav-group:focus-within .lt-nav-trigger svg {
+    transform: rotate(180deg);
+  }
+
+  /* A popover: it grows from the trigger's corner on a spring and leaves faster than it came. */
+  .lt-nav-panel {
+    position: absolute;
+    top: calc(100% + var(--lt-space-2));
+    left: 0;
+    min-width: 20rem;
+    padding: var(--lt-space-1);
+    background: var(--lt-surface);
+    border-radius: var(--lt-radius);
+    box-shadow: var(--lt-shadow-pop);
+    opacity: 0;
+    visibility: hidden;
+    transform-origin: top left;
+    transform: translateY(-4px) scale(0.97);
+    transition:
+      opacity var(--lt-dur-fast) var(--lt-ease-exit),
+      transform var(--lt-dur-fast) var(--lt-ease-exit),
+      visibility 0s linear var(--lt-dur-fast);
+  }
+
+  /* An invisible bridge over the gap, so the pointer can travel from trigger to panel. */
+  .lt-nav-panel::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--lt-space-2)) 0 auto;
+    height: var(--lt-space-2);
+  }
+
+  .lt-nav-group:hover .lt-nav-panel,
+  .lt-nav-group:focus-within .lt-nav-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity var(--lt-dur-ui) var(--lt-ease-enter),
+      transform var(--lt-dur-spring) var(--lt-ease-spring),
+      visibility 0s;
+  }
+
+  .lt-nav-panel ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lt-nav-panel a {
+    display: block;
+    padding: var(--lt-space-2) var(--lt-space-3);
+    border-radius: var(--lt-radius-sm);
+    text-decoration: none;
+    transition: background-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-nav-panel a:hover {
+    background: var(--lt-muted);
+    color: inherit;
+  }
+
+  .lt-nav-panel-label {
+    display: block;
+    color: var(--lt-ink);
+    font-size: var(--lt-step-ui);
+    font-weight: 550;
+  }
+
+  .lt-nav-panel-blurb {
+    display: block;
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-faint);
+    line-height: var(--lt-leading-label);
+  }
+
+  .lt-nav-gh {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--lt-radius-sm);
+    color: var(--lt-ink-dim);
+    transition: color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-nav-gh:hover {
+    color: var(--lt-ink);
+  }
+
+  .lt-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    flex: none;
+  }
+
+  .lt-nav-actions .lt-btn {
+    min-height: var(--lt-control-h);
+    padding-block: 0;
+  }
+
+  .lt-nav-cta {
+    padding-inline: var(--lt-space-4);
+  }
+
+  .lt-nav-mobile {
+    display: none;
+  }
+
+  .lt-nav-mobile summary {
+    list-style: none;
+    cursor: pointer;
+    padding: var(--lt-space-2);
+    /* 44px pointer target, stated rather than hoped for. */
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .lt-nav-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lt-burger {
+    display: grid;
+    gap: 5px;
+    width: 1.25rem;
+  }
+
+  .lt-burger i {
+    height: 1.5px;
+    background: var(--lt-ink);
+    border-radius: 1px;
+    transition: transform var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-nav-mobile[open] .lt-burger i:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+
+  .lt-nav-mobile[open] .lt-burger i:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+
+  .lt-nav-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: calc(100svh - 3.5rem);
+    overflow-y: auto;
+    padding: var(--lt-space-8) var(--lt-gutter) var(--lt-space-16);
+    background: var(--lt-bg);
+    display: grid;
+    gap: var(--lt-space-8);
+  }
+
+  .lt-nav-sheet nav {
+    display: grid;
+    gap: var(--lt-space-8);
+  }
+
+  .lt-nav-sheet ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--lt-space-1);
+  }
+
+  .lt-nav-sheet a {
+    display: block;
+    padding: var(--lt-space-2) 0;
+    text-decoration: none;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-nav-sheet a[aria-current='page'] {
+    color: var(--lt-ink);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-nav-mobile[open] .lt-nav-sheet {
+      animation: lt-sheet-in var(--lt-dur-enter) var(--lt-ease-enter);
+    }
+  }
+
+  @keyframes lt-sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  /* On a phone the call to action shrinks, so a longer label (German, Portuguese) leaves room for
+     the menu button. */
+  @media (max-width: 30rem) {
+    .lt-nav-inner {
+      gap: var(--lt-space-2);
+    }
+    .lt-nav-actions .lt-btn-primary {
+      padding-inline: var(--lt-space-3);
+      font-size: var(--lt-step-label);
+    }
+  }
+
+  /* The groups, three links and the actions need about 76rem; below it the sheet takes over. */
+  @media (max-width: 76rem) {
+    .lt-nav-desktop,
+    .lt-nav-lang,
+    .lt-nav-gh,
+    .lt-nav-signin {
+      display: none;
+    }
+
+    .lt-nav-mobile {
+      display: block;
+    }
+
+    .lt-nav-inner {
+      gap: var(--lt-space-2);
+      justify-content: space-between;
+    }
+
+    .lt-nav-actions {
+      margin-left: auto;
+    }
+  }
+</style>

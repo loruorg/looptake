@@ -1,0 +1,172 @@
+/*
+  The external reviewer's page (`src/pages/review/index.astro`); the report page uses its frame
+  (`.lt-rv-bar`, `.lt-rv-main`, `.lt-rv-intro`, `.lt-rv-about`, `.lt-rv-foot`). Everything below
+  "The island" is the review list only.
+
+  Builds on `global.css` and `app-screen.css`. Adds the frame and the post row (`.lt-ap-row`
+  without the thumbnail column, since none is sent). The column is narrower than `--lt-rail`.
+*/
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   The frame
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.lt-rv-bar {
+  border-bottom: 1px solid var(--lt-line);
+  background: var(--lt-bg);
+}
+
+.lt-rv-bar-inner {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding-inline: var(--lt-gutter);
+  max-width: var(--lt-rail);
+  margin-inline: auto;
+}
+
+.lt-rv-bar a {
+  text-decoration: none;
+}
+
+.lt-rv-main {
+  flex: 1;
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+  padding-inline: var(--lt-gutter);
+  padding-block: var(--lt-space-12) var(--lt-space-16);
+}
+
+.lt-rv-intro {
+  margin-bottom: var(--lt-space-8);
+}
+
+.lt-rv-intro h1 {
+  font-size: var(--lt-step-display);
+  line-height: var(--lt-leading-display);
+  letter-spacing: var(--lt-tracking-display);
+  margin-bottom: var(--lt-space-3);
+}
+
+.lt-rv-foot {
+  padding: var(--lt-space-6) var(--lt-gutter);
+  text-align: center;
+  border-top: 1px solid var(--lt-line);
+}
+
+.lt-rv-foot p {
+  margin: 0;
+}
+
+.lt-rv-foot a {
+  text-decoration: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   The island
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.lt-rv {
+  display: grid;
+  gap: var(--lt-space-6);
+  align-content: start;
+}
+
+.lt-rv-head {
+  display: grid;
+  gap: var(--lt-space-2);
+}
+
+/* Who the link was made for, which is the one piece of identity the API will give this page. It
+   is set at reading size rather than as a label: it is the sentence that tells a stranger the
+   page is meant for them and not for somebody the message was forwarded from. */
+.lt-rv-for {
+  margin: 0;
+  font-size: var(--lt-step-body);
+  color: var(--lt-ink);
+}
+
+.lt-rv-head p {
+  margin: 0;
+  max-width: var(--lt-measure);
+}
+
+.lt-rv-rules {
+  max-width: var(--lt-measure);
+}
+
+.lt-rv-list {
+  display: grid;
+  gap: var(--lt-space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/*
+  One post. Two columns rather than the internal queue's three, because there is no thumbnail in
+  this projection and no tick box: nothing on this page selects posts, it decides them.
+*/
+.lt-rv-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, auto);
+  gap: var(--lt-space-4);
+  align-items: start;
+  padding: var(--lt-space-4);
+  border: 1px solid var(--lt-line);
+  border-radius: var(--lt-radius);
+  background: var(--lt-surface);
+}
+
+.lt-rv-body {
+  display: grid;
+  gap: var(--lt-space-2);
+  min-width: 0;
+}
+
+.lt-rv-body > p {
+  margin: 0;
+}
+
+.lt-rv-rowerror {
+  text-align: left;
+}
+
+/* The reason field. It grows with what is typed rather than scrolling inside four rows, because
+   the sentence it wants is a sentence and not a code. */
+.lt-rv-reason {
+  min-height: 6rem;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* The re-read control and the sentence saying why it exists, on one line where there is room. */
+.lt-rv-reload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lt-space-3);
+  margin: 0;
+}
+
+.lt-rv-reload .lt-label {
+  max-width: var(--lt-measure);
+}
+
+.lt-rv-about {
+  margin-top: var(--lt-space-16);
+}
+
+/*
+  Below 52rem the actions sit under the post, as in the internal queue.
+*/
+@media (max-width: 52rem) {
+  .lt-rv-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lt-rv-row .lt-ap-actions .lt-cluster {
+    justify-content: flex-start;
+  }
+}

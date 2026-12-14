@@ -1,0 +1,207 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import {
+  CLAIMS,
+  FAIR_USE_TEXT,
+  FREE_ACTIONS,
+  PAST_DUE_GRACE_DAYS,
+  TEAM_LIMITS,
+  quotaLabel,
+} from '../../../data/plans';
+import { CLOUD_PLANS, modelName } from '../../../data/cloudPlans';
+import { ERROR_TYPES } from '../../../data/api-spec';
+import { HOLD_FACTOR } from '../../../lib/director';
+import { API_BASE } from '../../../lib/site';
+
+const toc = [
+  { id: 'plans', label: 'Plans' },
+  { id: 'usage', label: 'Usage' },
+  { id: 'unlimited', label: 'Unlimited models' },
+  { id: 'billing', label: 'Billing' },
+  { id: 'self-hosted', label: 'Self-hosted' },
+  { id: 'free', label: 'Free' },
+  { id: 'read', label: 'Read the usage' },
+  { id: 'quotas', label: 'Team limits' },
+  { id: 'limits', label: 'Three limits' },
+];
+
+const read = `curl "${API_BASE}/usage" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const LIMIT_TYPES = ['usage_limit_reached', 'quota_exceeded', 'rate_limited']
+  .map((type) => ERROR_TYPES.find((e) => e.type === type))
+  .filter((e): e is (typeof ERROR_TYPES)[number] => Boolean(e));
+
+const LANGUAGE_MODEL_ENDPOINTS = [
+  'POST /generations',
+  'POST /generations/{id}/variants',
+  'POST /lab/brief',
+  'POST /lab/compose',
+  'POST /lab/advise',
+  'POST /looks/from-image',
+  'POST /brand/analyze',
+];
+
+const QUOTA_ROWS: readonly { label: string; value: string }[] = [
+  { label: 'Workspaces', value: quotaLabel(TEAM_LIMITS.workspaces) },
+  { label: 'Connected accounts', value: quotaLabel(TEAM_LIMITS.accounts) },
+  { label: 'Automations per month', value: quotaLabel(TEAM_LIMITS.automationsPerMonth) },
+  { label: 'Content pieces per month', value: quotaLabel(TEAM_LIMITS.contentPiecesPerMonth) },
+  { label: 'Turbo posts per month', value: quotaLabel(TEAM_LIMITS.turboPostsPerMonth) },
+  { label: 'AI avatars', value: quotaLabel(TEAM_LIMITS.influencers) },
+  { label: 'Script characters', value: quotaLabel(TEAM_LIMITS.scriptCharacters) },
+  { label: 'Top resolution', value: TEAM_LIMITS.maxResolution.toUpperCase() },
+];
+
+const sold = CLOUD_PLANS.filter((plan) => plan.monthly !== null);
+---
+
+<Docs slug="plans-and-limits" toc={toc}>
+  <h2 id="plans">Plans</h2>
+  <p>{CLAIMS.plans} Yearly billing costs less a month. See <a href="/pricing">pricing</a> for every plan.</p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Plans">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Plan</th>
+          <th scope="col" class="lt-num">Monthly</th>
+          <th scope="col" class="lt-num">Yearly, a month</th>
+          <th scope="col" class="lt-num">Jobs at once</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          sold.map((plan) => (
+            <tr>
+              <th scope="row">{plan.name}</th>
+              <td class="lt-num">
+                ${plan.monthly}
+                {plan.audience === 'business' && ' a seat'}
+              </td>
+              <td class="lt-num">${plan.yearly}</td>
+              <td class="lt-num">
+                {plan.parallel}
+                {plan.audience === 'business' && ` a seat, up to ${plan.parallelMax}`}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>Enterprise is agreed with sales. Team and Scale share one pool across their seats.</p>
+
+  <h2 id="usage">Usage</h2>
+  <p>
+    Each plan includes a monthly amount of model usage at the provider’s price. The app and the API
+    show it as a share of the month: a bar that resets each period, and before a run, about how much
+    of the month the run takes and about how many more like it fit. A yearly plan resets on the same
+    day each month.
+  </p>
+  <p>
+    {CLAIMS.billing} A job holds {HOLD_FACTOR} times its quote while it runs, so parallel jobs cannot
+    use more than is left. It settles at the provider’s receipt, and the rest is released.
+  </p>
+  <p>
+    When the month is used up, a job answers <code>402 usage_limit_reached</code> and nothing runs.
+    Then run on an unlimited model, use your own provider keys, upgrade, or wait for the reset. There
+    is no overage and no top-up. Jobs on your own provider keys never count.
+  </p>
+  <p>The language-model calls below are counted at their receipt.</p>
+  <ul>{LANGUAGE_MODEL_ENDPOINTS.map((e) => <li><code>{e}</code></li>)}</ul>
+
+  <h2 id="unlimited">Unlimited models</h2>
+  <p>
+    Paid plans run some models without counting them, at the settings below. {FAIR_USE_TEXT}
+    Relaxed jobs run after other jobs. See the <a href="/terms">terms</a>.
+  </p>
+  <ul>
+    {
+      sold
+        .filter((plan) => plan.unlimitedImages.length + plan.unlimitedVideo.length > 0)
+        .map((plan) => (
+          <li>
+            <strong>{plan.name}</strong>:{' '}
+            {[...plan.unlimitedImages, ...plan.unlimitedVideo].map((u) => `${modelName(u.model)} (${u.setting})`).join(', ')}
+          </li>
+        ))
+    }
+  </ul>
+
+  <h2 id="billing">Billing</h2>
+  <p>
+    Stripe bills the plan each month or each year. Business plans are billed per seat. Change the
+    plan, the seats or the card, cancel, and read invoices in the billing portal: Settings, then Plan
+    and billing. An upgrade applies now. A downgrade or a cancel applies at the end of the period.
+  </p>
+  <p>
+    When a payment fails, the plan keeps working for {PAST_DUE_GRACE_DAYS} days. If the card is not
+    fixed by then, the team moves to Free.
+  </p>
+  <p>
+    The webhook <code>usage.threshold</code> fires once a period at 80% and at 100% of the month. Its
+    data is <code>threshold</code>, <code>percentUsed</code>, <code>plan</code>,
+    <code>periodStart</code> and <code>periodEnd</code>.
+  </p>
+
+  <h2 id="self-hosted">Self-hosted</h2>
+  <p>
+    A self-hosted server without Stripe has no plans and no limits. Every job is still recorded at the
+    provider’s price, so <code>GET /usage</code> shows the month’s cost in dollars. An owner or admin
+    can set a monthly spend cap in dollars for the team and for each workspace. Set 0 to stop paid
+    jobs. A job past a cap answers <code>402 usage_limit_reached</code> and names the cap.
+  </p>
+
+  <h2 id="free">Free for every team</h2>
+  <ul>{FREE_ACTIONS.map((a) => <li>{a}</li>)}</ul>
+
+  <h2 id="read">Read the usage</h2>
+  <p>
+    <code>GET /usage</code> needs <code>usage:read</code>. It returns the plan, the period, the share
+    of the month used, the unlimited models and about how many more of a few common jobs fit.
+    <code>GET /me</code> shows the same summary. <code>GET /billing/invoices</code> lists the Stripe
+    invoices.
+  </p>
+  <Code code={read} lang="bash" title="Request" />
+
+  <h2 id="quotas">Team limits</h2>
+  <p>
+    These limits are the same on every plan. They stop abuse. Monthly limits reset each month. A
+    limit answers <code>429 quota_exceeded</code>.
+  </p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Team limits">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Limit</th>
+          <th scope="col" class="lt-num">Every team</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          QUOTA_ROWS.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td class="lt-num">{row.value}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="limits">Three limits</h2>
+  <ul>
+    {
+      LIMIT_TYPES.map((e) => (
+        <li>
+          <strong><code>{e.type}</code> ({e.status})</strong>: {e.meaning} {e.recover.replace(/`/g, '')}
+        </li>
+      ))
+    }
+  </ul>
+  <p>
+    Rate limits are listed in <a href="/developers/docs/errors-and-rate-limits">errors and rate limits</a>.
+  </p>
+</Docs>

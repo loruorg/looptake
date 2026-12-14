@@ -1,0 +1,48 @@
+[package]
+name = "looptake-e2e"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# One fixture library plus a directory of scenarios. A crate of its own because it checks what
+# neither app can alone: that jobs `apps/api` queues are jobs `apps/worker` can parse, and that a
+# row one writes is the row the other reads.
+[lib]
+name = "looptake_e2e"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+looptake-core = { workspace = true }
+looptake-db = { workspace = true }
+looptake-storage = { workspace = true }
+looptake-providers = { workspace = true }
+looptake-render = { workspace = true }
+looptake-agent = { workspace = true }
+# `testing` compiles the in-memory store and the fake ports.
+looptake-api = { path = "../../apps/api", features = ["testing"] }
+looptake-worker = { path = "../../apps/worker" }
+
+axum = { workspace = true }
+tower = { workspace = true }
+http-body-util = "0.1"
+tokio = { workspace = true }
+async-trait = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+chrono-tz = { workspace = true }
+uuid = { workspace = true }
+# The Postgres admin test owns its database: it migrates and creates a role.
+sqlx = { workspace = true }
+parking_lot = { workspace = true }
+# To follow a presigned URL: `MemoryStore::resolve_presigned` takes a parsed `Url`, and
+# `looptake_storage` does not re-export the type.
+url = { workspace = true }
+
+[dev-dependencies]
+# A mock ViceVox for the connection refresh against Postgres.
+wiremock = { workspace = true }

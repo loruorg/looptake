@@ -1,0 +1,135 @@
+---
+/**
+ * A small banner that offers this page in the browser's language, written in that language. It
+ * never redirects. After a dismissal it stays hidden; the choice is kept in localStorage.
+ */
+import { LOCALES, LOCALE_INFO, splitPath, switchHref, t } from '../i18n';
+
+const { lang } = splitPath(Astro.url.pathname);
+const targets = Object.fromEntries(
+  LOCALES.filter((l) => l !== lang).map((l) => {
+    const words = t(l).language;
+    return [l, { href: switchHref(Astro.url.pathname, l), tag: LOCALE_INFO[l].tag, text: words.suggest, link: words.switch, close: words.dismiss }];
+  }),
+);
+---
+
+<aside class="lt-suggest" data-lang-suggest data-current={lang} data-targets={JSON.stringify(targets)} hidden>
+  <p data-suggest-text></p>
+  <a class="lt-btn lt-btn-primary lt-btn-sm" data-suggest-link href="/"></a>
+  <button type="button" class="lt-suggest-close" data-suggest-close>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  </button>
+</aside>
+
+<script>
+  interface Target {
+    href: string;
+    tag: string;
+    text: string;
+    link: string;
+    close: string;
+  }
+
+  const KEY = 'lt-lang-suggest-dismissed';
+  const box = document.querySelector<HTMLElement>('[data-lang-suggest]');
+
+  /** A browser language tag to one of the site's languages, or null. */
+  function match(tag: string): string | null {
+    const t = tag.toLowerCase();
+    if (t.startsWith('zh')) return /-(tw|hk|mo|hant)/.test(t) ? 'zh-tw' : 'zh-cn';
+    if (t.startsWith('pt')) return 'pt-br';
+    const base = t.split('-')[0];
+    return ['en', 'ko', 'ja', 'es', 'de'].includes(base) ? base : null;
+  }
+
+  let dismissed = false;
+  try {
+    dismissed = localStorage.getItem(KEY) === '1';
+  } catch {
+    dismissed = true;
+  }
+
+  if (box && !dismissed) {
+    const targets: Record<string, Target> = JSON.parse(box.dataset.targets ?? '{}');
+    const wanted = (navigator.languages?.length ? navigator.languages : [navigator.language]).map(match).find(Boolean);
+    const target = wanted && wanted !== box.dataset.current ? targets[wanted] : undefined;
+    if (target) {
+      const text = box.querySelector<HTMLElement>('[data-suggest-text]')!;
+      const link = box.querySelector<HTMLAnchorElement>('[data-suggest-link]')!;
+      const close = box.querySelector<HTMLButtonElement>('[data-suggest-close]')!;
+      box.lang = target.tag;
+      text.textContent = target.text;
+      link.textContent = target.link;
+      link.href = target.href;
+      link.hreflang = target.tag;
+      close.setAttribute('aria-label', target.close);
+      box.hidden = false;
+      close.addEventListener('click', () => {
+        box.hidden = true;
+        try {
+          localStorage.setItem(KEY, '1');
+        } catch {
+          // Private mode: it stays hidden for this page view only.
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .lt-suggest {
+    position: fixed;
+    z-index: 70;
+    left: var(--lt-space-4);
+    bottom: var(--lt-space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lt-space-3);
+    max-width: min(26rem, calc(100vw - 2rem));
+    padding: var(--lt-space-3) var(--lt-space-3) var(--lt-space-3) var(--lt-space-4);
+    border-radius: var(--lt-radius);
+    background: var(--lt-bg);
+    box-shadow: var(--lt-shadow-pop);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-suggest:not([hidden]) {
+      animation: lt-suggest-in var(--lt-dur-spring) var(--lt-ease-spring);
+    }
+  }
+  @keyframes lt-suggest-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+  .lt-suggest[hidden],
+  :global(body:has(.lt-nav-mobile[open])) .lt-suggest {
+    display: none;
+  }
+  .lt-suggest p {
+    margin: 0;
+    flex: 1 1 12rem;
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-dim);
+  }
+  .lt-suggest-close {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--lt-muted);
+    color: var(--lt-ink-dim);
+    cursor: pointer;
+    transition: background-color var(--lt-dur-fast) var(--lt-ease-move);
+  }
+  .lt-suggest-close:hover {
+    background: var(--lt-line);
+    color: var(--lt-ink);
+  }
+</style>

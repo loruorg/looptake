@@ -1,0 +1,794 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import Code from '../../../components/Code.astro';
+import { TWIST_LEVELS } from '../../../data/director';
+import { CATALOG } from '../../../data/catalog.gen';
+import { formatUsd, quoteUsd } from '../../../lib/catalog';
+import {
+  DEFAULT_TRANSCRIBE_MODEL,
+  HOLD_FACTOR,
+  LIPSYNC_TAG,
+  SPEECH_CHARS_PER_SECOND,
+  TRANSLATE_USD_PER_MINUTE,
+  transcribeUsd,
+  translateUsd,
+} from '../../../lib/director';
+import { API_BASE } from '../../../lib/site';
+
+const toc = [
+  { id: 'models', label: 'Models and prices' },
+  { id: 'runs', label: 'Runs' },
+  { id: 'billing', label: 'Billing' },
+  { id: 'finish', label: 'Draft and Finish' },
+  { id: 'history', label: 'History, likes and downloads' },
+  { id: 'share', label: 'Share links and embeds' },
+  { id: 'audio', label: 'Speech, voice change and music' },
+  { id: 'dub', label: 'Language swap' },
+  { id: 'lipsync', label: 'Lipsync' },
+  { id: 'resync', label: 'Lip re-sync' },
+  { id: 'caption', label: 'Captions' },
+  { id: 'remix', label: 'Remix' },
+  { id: 'faceswap', label: 'Face swap' },
+  { id: 'clip-tools', label: 'Clip tools' },
+  { id: 'image-tools', label: 'Image tools' },
+  { id: 'advisor', label: 'Model Advisor' },
+  { id: 'director', label: 'Director' },
+  { id: 'brief', label: 'Brief' },
+  { id: 'plans', label: 'Plans' },
+  { id: 'looks', label: 'Looks and elements' },
+];
+
+
+const models = `curl "${API_BASE}/models?kind=video&tag=dialogue"`;
+
+const share = `curl -X POST "${API_BASE}/lab/items/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/share" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "title": "Fox in the snow", "showPrompt": true }'`;
+
+const run = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "video",
+    "prompt": "Phone footage at night: a raccoon behind a café counter sighs at the camera.",
+    "models": ["bytedance/seedance-2.5", "bytedance/seedance-2.0-fast"],
+    "draft": true,
+    "seconds": 4,
+    "aspectRatio": "9:16"
+  }'`;
+
+const poll = `curl "${API_BASE}/lab/runs/5d8f2c1a-7b3e-4c9d-8e1f-2a3b4c5d6e7f" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const finish = `curl -X POST "${API_BASE}/lab/items/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/finish" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{}'`;
+
+const brief = `curl -X POST "${API_BASE}/lab/brief" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"messages": [{"role": "user", "content": "3 TikTok ads for my orange water bottle, realistic, under $5 total"}]}'`;
+
+const chainStart = `curl -X POST "${API_BASE}/lab/brief" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"messages": [{"role": "user", "content": "A 5 s video of my bottle, captioned, reframed to 9:16, posted to TikTok tomorrow at 6 pm"}]}' \\
+  | jq '.data.actions[] | select(.type == "plan")
+        | {title, sources: [.sources[] | {kind, id}], steps: [.steps[] | {tool, from, settings}]}' > plan.json
+
+curl -X POST "${API_BASE}/lab/chains" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d @plan.json`;
+
+const chainPoll = `curl "${API_BASE}/lab/chains/1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const speech = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "speech",
+    "prompt": "Fresh beans every morning, two blocks from the station.",
+    "models": ["elevenlabs/eleven-v4", "fish-audio/s2.1-pro"],
+    "voices": {"elevenlabs/eleven-v4": "sarah"},
+    "instructions": "Warm and unhurried."
+  }'`;
+
+const dub = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "dub",
+    "models": ["elevenlabs/eleven-v4"],
+    "sourceVideoUrl": "https://example.com/launch.mp4",
+    "seconds": 60,
+    "languages": ["es-ES", "de", "ja"],
+    "subtitles": true
+  }'`;
+
+const lipsync = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "lipsync",
+    "models": ["heygen/avatar-iv"],
+    "firstFrame": "https://example.com/portrait.jpg",
+    "audioUrl": "https://example.com/voice.mp3",
+    "seconds": 12,
+    "aspectRatio": "9:16"
+  }'`;
+
+const resync = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "resync",
+    "sourceVideoUrl": "https://example.com/review.mp4",
+    "seconds": 8,
+    "script": "Three drops at night. By morning my skin feels calm.",
+    "voice": "sarah"
+  }'`;
+
+const caption = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "caption",
+    "models": ["openai/whisper-large-v3-turbo"],
+    "sourceVideoUrl": "https://example.com/talk.mp4",
+    "seconds": 40,
+    "captions": {"style": "pop", "position": "bottom", "size": "m", "color": "#ffffff", "accent": "#ff4fa3"}
+  }'`;
+
+const recaption = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "caption",
+    "models": ["openai/whisper-large-v3-turbo"],
+    "sourceVideoUrl": "https://example.com/talk.mp4",
+    "seconds": 40,
+    "captions": {"style": "box"},
+    "lines": [
+      {"start": 0.2, "end": 1.2, "text": "Hello there."},
+      {"start": 1.5, "end": 3.8, "text": "This is a test."}
+    ]
+  }'`;
+
+const remix = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "remix",
+    "mode": "motion",
+    "models": ["alibaba/wan-3.0", "bytedance/seedance-2.0-mini"],
+    "sourceVideoUrl": "https://example.com/dance.mp4",
+    "references": ["https://example.com/capybara.jpg"],
+    "seconds": 6,
+    "tier": "480p"
+  }'`;
+
+const faceswap = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "faceswap",
+    "models": ["alibaba/wan-3.0"],
+    "sourceVideoUrl": "https://example.com/review.mp4",
+    "references": ["https://example.com/face.jpg"],
+    "seconds": 8,
+    "tier": "480p",
+    "consent": true
+  }'`;
+
+const trim = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "trim",
+    "sourceVideoUrl": "https://example.com/review.mp4",
+    "seconds": 42,
+    "start": 3.5,
+    "end": 18
+  }'`;
+
+const join = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "join",
+    "clips": ["https://example.com/hook.mp4", "https://example.com/demo.mp4", "https://example.com/cta.mp4"],
+    "seconds": 27,
+    "audioUrl": "https://example.com/track.mp3"
+  }'`;
+
+const cutout = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "cutout",
+    "sourceImageUrl": "https://example.com/bottle.jpg"
+  }'`;
+
+const relight = `curl -X POST "${API_BASE}/lab/runs" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{
+    "kind": "relight",
+    "sourceImageUrl": "https://example.com/portrait.jpg",
+    "preset": "golden-hour",
+    "prompt": "Keep the face bright."
+  }'`;
+
+const modelNamed = (id: string) => CATALOG.models.find((model) => model.id === id);
+
+// The image tools' default, as the API picks it: one edit model for cutout, relight and expand.
+const IMAGE_EDIT_MODEL = 'google/gemini-nano-banana-2.1';
+const editsPictures = (model: (typeof CATALOG.models)[number]) =>
+  model.kind === 'image' && model.inputs.includes('reference') && model.maxReferences > 0;
+const transparentModels = CATALOG.models
+  .filter((model) => editsPictures(model) && model.params.includes('background'))
+  .map((model) => model.name);
+const tagged = (tag: string) => CATALOG.models.filter((model) => model.tags.includes(tag)).map((model) => model.name);
+
+// The remix example's quote: 6 seconds read and 6 made on Wan 3.0 at 480p, as the API reserves it.
+const remixSeconds = 6;
+const remixModel = modelNamed('alibaba/wan-3.0');
+const remixUsd = remixModel
+  ? quoteUsd(remixModel, { tier: '480p', seconds: remixSeconds * 2, audio: false })
+  : 0;
+const lipsyncModels = CATALOG.models.filter((model) => model.tags.includes(LIPSYNC_TAG)).map((model) => model.name);
+
+// The re-sync example's quote: 8 seconds of speech on Avatar IV at 720p, as the API reserves it,
+// before the script's speech.
+const resyncSeconds = 8;
+const resyncModel = modelNamed('heygen/avatar-iv');
+const resyncUsd = resyncModel ? quoteUsd(resyncModel, { tier: '720p', seconds: resyncSeconds }) : 0;
+
+// The dub example's quote: 60 seconds on Eleven v4, as the API reserves it. The provider prices
+// are summed.
+const dubSeconds = 60;
+const dubModel = modelNamed('elevenlabs/eleven-v4');
+const dubUsd = dubModel
+  ? transcribeUsd(dubSeconds) +
+    translateUsd(dubSeconds) +
+    quoteUsd(dubModel, { characters: dubSeconds * SPEECH_CHARS_PER_SECOND })
+  : 0;
+
+const history = `curl "${API_BASE}/lab/runs?kind=lipsync,avatar&liked=true&failed=false&search=raccoon&limit=24" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const like = `curl -X PATCH "${API_BASE}/lab/items/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"liked": true}'`;
+
+const advise = `curl -X POST "${API_BASE}/lab/advise" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"prompt": "A raccoon at a café counter, talking to camera", "seconds": 8, "references": 1, "audio": true, "budgetUsd": 1}'`;
+---
+
+<Docs slug="lab" toc={toc}>
+  <h2 id="models">Models and prices</h2>
+  <p>
+    <code>GET /models</code> lists all {CATALOG.models.length} models with their list price by
+    tier: per second of video, per image, per 1,000 characters of speech, per minute of audio to
+    transcribe, or per music track. Speech models also list their stock <code>voices</code>, and
+    whether they clone a voice (<code>voiceCloning</code>) or voice a dialogue
+    (<code>multiSpeaker</code>). It needs no key. The list price is what a job uses of a plan: there
+    is no markup. <code>POST /models/quote</code> answers what one job takes of the month:
+    <code>usage.lane</code> (<code>metered</code>, or <code>relaxed</code> for an unlimited model),
+    <code>usage.percentOfBudget</code> and <code>usage.moreLikeThis</code>, or
+    <code>usage.costUsd</code> on a self-hosted server with billing off. Where a provider charges for the
+    pictures a job sends, <code>price.imageInputUsd</code> is the price of one, and a run’s quote
+    adds it once for each reference, frame and picture to edit. For a model that bills pictures by
+    token, it is the token price times a high token count per picture.
+  </p>
+  <Code code={models} lang="bash" title="Request" />
+
+  <h2 id="runs">Runs</h2>
+  <p>
+    <code>POST /lab/runs</code> runs one prompt on one to six models of one kind: image, video,
+    edit, upscale, avatar, <a href="#audio">speech, voice or music</a>,
+    <a href="#dub">dub</a>, <a href="#lipsync">lipsync</a>, <a href="#resync">resync</a>,
+    <a href="#caption">caption</a>, <a href="#remix">remix</a>, <a href="#faceswap">faceswap</a>,
+    or an <a href="#image-tools">image tool</a>. Each model is one item. The
+    <a href="#clip-tools">clip tools</a> run no model. Send the final prompt text: render the
+    Director fields, the look and the camera moves into it first. One <code>tier</code> applies to every
+    model that offers it; the others use their default. Edit and upscale take the source clip in
+    <code>sourceVideoUrl</code> and its length in <code>seconds</code>. The call returns
+    <code>202</code>; poll <code>GET /lab/runs/{'{id}'}</code> until every item is
+    <code>succeeded</code> or <code>failed</code>. Outputs are in Looptake’s own storage.
+  </p>
+  <Code code={run} lang="bash" title="Request" />
+  <Code code={poll} lang="bash" title="Poll" />
+  <p>
+    A team runs as many items at once as its plan allows: 1 on Free, up to 8 on Ultra, and more for
+    each seat on Team and Scale. Unlimited models run one at a time in a relaxed queue, after other
+    items. Items past the limit wait as <code>queued</code>
+    and start in the order they were created as running items finish. Only a team with 100 items
+    queued or running gets <code>429</code> with <code>Retry-After</code>.
+  </p>
+
+  <h2 id="billing">Billing</h2>
+  <p>
+    Each item holds 1.5 times its quote before it runs: token billing and minimum billing on short
+    clips can put the receipt above the list price. When the item finishes it counts at the
+    provider’s receipt, at most the hold, and the rest is released at once. A failed item uses
+    nothing. A run the month cannot cover is <code>402 usage_limit_reached</code>, and nothing
+    runs. An item on an unlimited model never counts. The webhook <code>lab.item.finished</code> fires for
+    each item that succeeds.
+  </p>
+
+  <h2 id="finish">Draft and Finish</h2>
+  <p>
+    <code>draft: true</code> runs each model at its cheapest tier. <code>POST
+    /lab/items/{'{id}'}/finish</code> re-runs a succeeded item at the model’s highest tier, or at
+    <code>tier</code>, with the same prompt, seed and references. With <code>upscale: true</code> it
+    sends the clip to the upscale model instead. A finish is a new run with one item.
+  </p>
+  <p>
+    A <code>seed</code> is 0 to 2147483647. A run with no seed gets a random one in that range. The
+    run keeps it, and so does each item whose model takes a seed.
+  </p>
+  <Code code={finish} lang="bash" title="Request" />
+  <p>
+    Only image and video takes can be finished. A speech, voice, music, dub, lipsync, re-sync,
+    caption, remix or face swap item answers <code>409</code>.
+  </p>
+
+  <h2 id="history">History, likes and downloads</h2>
+  <p>
+    <code>GET /lab/runs</code> lists a workspace’s runs, newest first. It filters by
+    <code>kind</code> (several, separated by commas), <code>model</code>, <code>from</code> and
+    <code>to</code>, <code>failed</code>, <code>liked</code>, <code>downloaded</code> and
+    <code>search</code> on the prompt. <code>pagination.total</code> counts the runs that pass the
+    filters. Send <code>pagination.nextCursor</code> back as <code>cursor</code> for the next page:
+    runs that start while you page do not move it. It is <code>null</code> on the last page.
+  </p>
+  <Code code={history} lang="bash" title="Request" />
+  <p>
+    <code>PATCH /lab/items/{'{id}'}</code> marks a succeeded item. <code>liked</code> sets or clears
+    the mark, and the item’s copies in the asset library take it too. <code>downloaded: true</code>
+    stamps <code>downloadedAt</code>. An item that has not succeeded answers <code>409</code>.
+  </p>
+  <Code code={like} lang="bash" title="Request" />
+  <p>
+    In the app, “Use in” opens another Lab tool with a take or a library file in it, through a link
+    such as <code>/app/lab?mode=caption&amp;as=source&amp;src=…</code>. <code>src</code> must be an
+    http or https URL. An <code>as</code> the tool does not take is ignored.
+  </p>
+
+  <h2 id="share">Share links and embeds</h2>
+  <p>
+    <code>POST /lab/items/{'{id}'}/share</code> makes a public link to a succeeded take, and
+    <code>POST /assets/{'{id}'}/share</code> one to an image, video or audio asset. An item has no
+    link until somebody shares it. <code>url</code> opens a page with the file, its title and its
+    model, and the prompt when <code>showPrompt</code> is true. <code>embedUrl</code> is a player
+    for an iframe. The page carries Open Graph, Twitter card and oEmbed tags, so a post that holds
+    the link shows a player, and <code>/oembed?url=</code> answers oEmbed JSON.
+  </p>
+  <Code code={share} lang="bash" title="Request" />
+  <p>
+    Sharing again keeps the link and changes its title or prompt setting. <code>GET</code> on the
+    same path reads the link, or <code>null</code>. <code>DELETE</code> revokes it: the page and
+    the player answer 404 at once, and the address never works again. Pages are not indexed, and a
+    browser keeps one for at most 60 seconds. A key needs <code>generations:write</code> to share
+    a take and <code>assets:write</code> to share an asset, so a reviewer can read a link but not
+    make one.
+  </p>
+
+  <h2 id="audio">Speech, voice change and music</h2>
+  <p>
+    <code>kind: "speech"</code> speaks <code>prompt</code> with one to six speech models.
+    <code>voice</code> picks a stock voice that a model lists, and <code>voices</code> picks one per
+    model. <code>instructions</code> sets tone, pace and emotion on models whose
+    <code>params</code> has <code>instructions</code>. <code>voiceUrl</code> clones a voice from
+    10 to 30 seconds of one speaker, in place of a stock voice, on models with
+    <code>voiceCloning</code>. <code>turns</code>
+    voices a dialogue of 2 to 40 turns, on models with <code>multiSpeaker</code>. On a model that
+    lists no stock voices, every turn needs a <code>voice</code>, as its provider names them.
+  </p>
+  <Code code={speech} lang="bash" title="Request" />
+  <p>
+    <code>kind: "voice"</code> speaks a recording or a clip again in another voice. Send the source
+    in <code>sourceAudioUrl</code> or <code>sourceVideoUrl</code>, with its length in
+    <code>seconds</code>, up to 300. <code>{DEFAULT_TRANSCRIBE_MODEL}</code> transcribes it, then
+    each speech model speaks each segment again, fitted to its time slot.
+  </p>
+  <p>
+    <code>kind: "music"</code> makes a track from <code>prompt</code> on one or two music models.
+    <code>style</code>, <code>bpm</code> (40 to 240), <code>key</code> and <code>seed</code> steer
+    it. <code>seconds</code> must be a length the model lists, when it lists any.
+  </p>
+  <p>
+    Speech and music give one MP3 per item. A voice change of a recording gives one MP3; of a clip,
+    it gives the clip with its voice track replaced, plus the new track as an MP3.
+  </p>
+  <p>
+    Speech is quoted per character of the text and the instructions. A voice change is quoted as
+    the transcription plus {SPEECH_CHARS_PER_SECOND} characters of speech per second of source, and
+    music from the list price per track. Each item is held at {HOLD_FACTOR} times its quote. Voice
+    change and music quotes are estimates: the item is billed from the sum of its receipts, up to
+    the hold, and the rest is refunded.
+  </p>
+
+  <h2 id="dub">Language swap</h2>
+  <p>
+    Language swap, <code>kind: "dub"</code>, speaks a clip or a recording in other languages. It takes one speech
+    model and makes one item per tag in <code>languages</code>, 1 to 6. Send the source in
+    <code>sourceVideoUrl</code> or <code>sourceAudioUrl</code>, with its length in
+    <code>seconds</code>, up to 300. <code>sourceLanguage</code> is detected when you do not set
+    it.
+  </p>
+  <p>
+    Each item runs <code>{DEFAULT_TRANSCRIBE_MODEL}</code>. Then the chat model translates each
+    segment to fit its time slot, and the speech model speaks it. Each line is fitted with tempo
+    between 0.85x and 1.25x and mixed over the original track, which plays at about -18 dB.
+    <code>cloneVoice</code> speaks in the original speaker’s voice, cloned from a clean slice of the
+    source. It is on by default when the model has <code>voiceCloning</code> and no
+    <code>voice</code> is set. <code>subtitles: true</code> burns subtitles in the target language
+    into a clip.
+  </p>
+  <Code code={dub} lang="bash" title="Request" />
+  <p>
+    A clip comes back with its voice track replaced, plus the new track as an MP3. A recording comes
+    back as one MP3. The quote is the transcription, ${TRANSLATE_USD_PER_MINUTE} per started minute
+    of translation, and {SPEECH_CHARS_PER_SECOND} characters of speech per second of source. A
+    {dubSeconds}-second dub on {dubModel?.name ?? 'Eleven v4'} quotes {formatUsd(dubUsd)} per
+    language and holds {formatUsd(dubUsd * HOLD_FACTOR)}. The item counts at the sum of its receipts
+    (transcription, chat model and every speech call), up to the hold.
+  </p>
+  <p>
+    <code>resyncLips: true</code> also moves the speaker’s lips to each language. One frame of the
+    clip, picked as for a <a href="#resync">lip re-sync</a>, is re-animated to the dubbed voice
+    with Avatar IV, then the dubbed track and any subtitles go on. The head, face and hands move;
+    the clothes and background come from that frame. It needs a clip of one person talking, up
+    to 120 seconds: with two people talking, the one face in the frame speaks every line. The quote
+    adds Avatar IV per second of the clip to each language.
+  </p>
+
+  <h2 id="lipsync">Lipsync</h2>
+  <p>
+    Lipsync, <code>kind: "lipsync"</code>, makes a portrait speak a recording. Send the portrait in
+    <code>firstFrame</code> (one face, looking at the camera), the recording in
+    <code>audioUrl</code>, and its length in <code>seconds</code>, 1 to 120. It runs on models tagged
+    <code>{LIPSYNC_TAG}</code>: {lipsyncModels.join(', ')}. <code>prompt</code> directs the motion,
+    such as “Talk to the camera, small natural nods.” Without one, a short default is used.
+    <code>aspectRatio</code> and <code>tier</code> work as on a video run.
+  </p>
+  <Code code={lipsync} lang="bash" title="Request" />
+  <p>
+    Each item gives one video, as long as the recording. It is quoted per second at the tier, as an
+    avatar, held at {HOLD_FACTOR} times the quote, and billed from the receipt.
+  </p>
+  <p>
+    In place of a recording, send <code>script</code>, up to 1,800 characters.
+    <code>speechModel</code> says it first, <code>elevenlabs/eleven-v4</code> by default, in
+    <code>voice</code>, a stock voice that model lists (default: its first). The length is then the
+    time the script takes to say, one second per {SPEECH_CHARS_PER_SECOND} characters, so
+    <code>seconds</code> may be left out. The item also gives the spoken script as an MP3, and its
+    quote adds the speech per character.
+  </p>
+
+  <h2 id="resync">Lip re-sync</h2>
+  <p>
+    Lip re-sync, <code>kind: "resync"</code>, gives a clip new speech. Looptake takes one frame of
+    the clip, and a lip-sync model re-animates that frame to the speech. The head and face move with
+    the speech, and the hands can move too. The clothes and the background come from that frame.
+    The clip’s own motion is not kept, and a product in the hand can move and lose detail. It suits
+    a clip of one person facing the camera.
+  </p>
+  <p>
+    Send the clip in <code>sourceVideoUrl</code> and its length in <code>seconds</code>, 1 to 120.
+    Send the speech as <code>audioUrl</code> with its length in <code>audioSeconds</code>, 1 to 120,
+    or as <code>script</code> with <code>speechModel</code> and <code>voice</code>, as for a
+    lipsync. <code>frameSeconds</code> picks the frame by its time in the clip. Without it,
+    Looptake samples two frames a second with ffmpeg and takes the sharpest of those with the most
+    face-coloured area near the centre. No model looks for the face, so check the frame.
+    <code>models</code> takes one model tagged <code>{LIPSYNC_TAG}</code> and defaults to
+    <code>heygen/avatar-iv</code>; <code>prompt</code> directs the motion.
+  </p>
+  <Code code={resync} lang="bash" title="Request" />
+  <p>
+    The item gives one video, as long as the speech, at the model’s ratio closest to the clip’s, and
+    the spoken script as an MP3 when there is one. Its <code>params</code> gain
+    <code>frameSeconds</code> and <code>frameUrl</code>: the frame that was animated. The quote is
+    the model per second of speech plus the script’s speech; picking the frame costs
+    nothing. {resyncSeconds} seconds on {resyncModel?.name ?? 'Avatar IV'} quote
+    {formatUsd(resyncUsd)} before the speech.
+  </p>
+
+  <h2 id="caption">Captions</h2>
+  <p>
+    <code>kind: "caption"</code> burns subtitles into a clip. Send the clip in
+    <code>sourceVideoUrl</code> and its length in <code>seconds</code>, up to 300. The one
+    transcriber in <code>models</code>, such as <code>{DEFAULT_TRANSCRIBE_MODEL}</code>, must be
+    tagged <code>timestamps</code>: it hears each word’s time. The words are cut into short lines
+    and burned in the <code>captions</code> look.
+  </p>
+  <ul>
+    <li>
+      <code>style</code>: <code>highlight</code> (the spoken word in the accent),
+      <code>pop</code> (words appear one at a time), <code>bounce</code> (the line rises in, the
+      spoken word grows), <code>typewriter</code> (letters appear as they are said),
+      <code>outline</code>, <code>box</code>, <code>glass</code>, <code>gradient</code>,
+      <code>neon</code> or <code>minimal</code>.
+    </li>
+    <li><code>position</code>: <code>bottom</code>, <code>middle</code> or <code>top</code>.</li>
+    <li><code>size</code>: <code>s</code>, <code>m</code> or <code>l</code>.</li>
+    <li>
+      <code>color</code> and <code>accent</code>: <code>#rrggbb</code>. Each style has its own
+      defaults.
+    </li>
+  </ul>
+  <Code code={caption} lang="bash" title="Request" />
+  <p>
+    The item gives the captioned clip and keeps what it heard as <code>transcript</code>:
+    <code>{'{language, lines: [{start, end, text, words}]}'}</code>, times in seconds. Edit the
+    lines and send them back as <code>lines</code> to burn them again. A run with
+    <code>lines</code> calls no model and costs nothing. Lines are in order, do not overlap, and
+    hold at most 200 characters.
+  </p>
+  <Code code={recaption} lang="bash" title="Burn edited lines" />
+  <p>
+    A transcription is quoted per minute of the clip from the transcriber’s rate, held at
+    {HOLD_FACTOR} times the quote, and billed from the receipt.
+  </p>
+
+  <h2 id="remix">Remix</h2>
+  <p>
+    <code>kind: "remix"</code> remakes a clip on models tagged <code>remix</code>:
+    {tagged('remix').join(', ')}. Send the clip in <code>sourceVideoUrl</code> and its length in
+    <code>seconds</code>, up to 30 and no longer than every model makes. The models fetch the clip
+    and the picture, so both must be public URLs.
+  </p>
+  <ul>
+    <li>
+      <code>mode: "motion"</code>: the character in <code>references</code> (one picture) performs
+      the clip’s moves. Video models only. <code>prompt</code> adds direction.
+    </li>
+    <li>
+      <code>mode: "swap"</code>: <code>prompt</code> says what to put in the clip, such as “Replace
+      the cup with a lemon.” With a picture in <code>references</code> the new thing looks like
+      it, on video models only. Without one, an edit model such as FLUX Video Edit works too.
+    </li>
+  </ul>
+  <Code code={remix} lang="bash" title="Request" />
+  <p>
+    A video model makes a clip as long as the source at the ratio closest to it, and the source’s
+    sound goes back on. A remix is quoted from the tier’s rate for the seconds made plus the seconds
+    read: a {remixSeconds}-second motion remix on {remixModel?.name ?? 'Wan 3.0'} at 480p quotes
+    {formatUsd(remixUsd)} and holds {formatUsd(remixUsd * HOLD_FACTOR)}. An edit model is quoted
+    for the seconds read. Each item counts at the receipt.
+  </p>
+  <p>
+    Seedance refuses a picture or clip that may show a real person; use a stylized or non-human
+    character, or Wan 3.0. Models also refuse known characters and brands. A refused item fails
+    with the reason and is refunded in full.
+  </p>
+
+  <h2 id="faceswap">Face swap</h2>
+  <p>
+    <code>kind: "faceswap"</code> puts the face in <code>references</code> (one picture) on the
+    person in the clip, on models tagged <code>faceswap</code>: {tagged('faceswap').join(', ')}. It
+    needs <code>consent: true</code>, your word that “I have the right to use this face. I will not
+    use it to impersonate or mislead anyone.” The run keeps it in <code>params.consent</code> with
+    the time you gave it.
+  </p>
+  <Code code={faceswap} lang="bash" title="Request" />
+  <p>
+    The clip keeps its own sound. It is quoted, held and billed like a remix.
+  </p>
+
+  <h2 id="clip-tools">Clip tools</h2>
+  <p>
+    Six kinds edit a clip with ffmpeg on Looptake’s workers and call no model. Each run is one
+    item that uses nothing of the plan, and it runs when the month is used up too. Leave out
+    <code>models</code>. Send the clip in <code>sourceVideoUrl</code> and its length in
+    <code>seconds</code>, up to 300. Each gives one clip as H.264 and AAC in an MP4.
+  </p>
+  <ul>
+    <li><code>trim</code>: keeps <code>start</code> to <code>end</code>, in seconds. A cut is at least 0.5 seconds.</li>
+    <li>
+      <code>reframe</code>: <code>aspectRatio</code> <code>9:16</code> (1080x1920), <code>1:1</code>
+      (1080x1080), <code>4:5</code> (1080x1350) or <code>16:9</code> (1920x1080).
+      <code>fit: "crop"</code> (the default) cuts the frame out of the clip at
+      <code>position</code>, from 0 (the left edge) to 1 (the right). <code>fit: "pad"</code> shows
+      the whole clip over a blurred copy of itself.
+    </li>
+    <li>
+      <code>sound</code>: <code>mode: "extract"</code> gives the sound as an MP3;
+      <code>mode: "remove"</code> gives the clip with no sound.
+    </li>
+    <li><code>speed</code>: <code>speed</code> from 0.5 to 2. The sound keeps its pitch.</li>
+    <li>
+      <code>grade</code>: <code>preset</code> <code>warm</code>, <code>cool</code>,
+      <code>mono</code>, <code>noir</code>, <code>faded</code>, <code>contrast</code>,
+      <code>vivid</code>, <code>vhs</code> or <code>film</code>. <code>film</code> adds grain, a
+      little softness and lifted blacks, which take the clean AI sheen off a generated clip.
+    </li>
+    <li>
+      <code>join</code>: 2 to 10 URLs in <code>clips</code>, played in order, with
+      <code>seconds</code> as their length together. Every clip is fitted to the first one’s shape,
+      at most 1920 by 1080, at 30 fps. <code>audioUrl</code> mixes a music or voice track under the
+      clips’ sound at half volume, or at full volume when no clip has sound, and fades out with
+      the last clip. <code>onBeat: true</code> finds the track’s beats and ends each clip on the
+      last beat it reaches, so every cut lands on the music.
+    </li>
+  </ul>
+  <Code code={trim} lang="bash" title="Trim" />
+  <Code code={join} lang="bash" title="Join" />
+  <p>
+    A team may start 20 clip tool runs in 5 minutes. The 21st gets <code>429</code> with
+    <code>Retry-After</code>. A clip longer than <code>seconds</code> fails the item.
+  </p>
+
+  <h2 id="image-tools">Image tools</h2>
+  <p>
+    Three kinds send the picture in <code>sourceImageUrl</code> to image models that take a
+    reference, with a fixed instruction. <code>models</code> takes one to six; left out, each kind
+    runs on its default. The model fetches the picture, so it must be a public URL. Each item gives
+    one picture, quoted as one image at the model’s tier plus the one picture it sends, and billed
+    from the receipt.
+  </p>
+  <ul>
+    <li>
+      <code>cutout</code> removes the background and gives a PNG with transparency. The default is
+      {modelNamed(IMAGE_EDIT_MODEL)?.name ?? 'Nano Banana 2.1'}: it puts the subject on flat green,
+      which is keyed out, and keeps the subject as it is. {transparentModels.join(', ')} make a
+      transparent background themselves, but redraw the subject. A cutout with no clear pixels
+      fails and is refunded.
+    </li>
+    <li>
+      <code>relight</code> changes the light and keeps the rest. Send <code>preset</code>
+      (<code>golden-hour</code>, <code>softbox</code>, <code>neon</code>, <code>overcast</code> or
+      <code>candle</code>), the light in your words in <code>prompt</code>, or both. The default is
+      {modelNamed(IMAGE_EDIT_MODEL)?.name ?? 'Nano Banana 2.1'}.
+    </li>
+    <li>
+      <code>expand</code> extends the picture to the frame in <code>aspectRatio</code>, which every
+      model must offer. <code>prompt</code> says what fills the new area. The default is
+      {modelNamed(IMAGE_EDIT_MODEL)?.name ?? 'Nano Banana 2.1'}.
+    </li>
+  </ul>
+  <Code code={cutout} lang="bash" title="Cutout" />
+  <Code code={relight} lang="bash" title="Relight" />
+  <p>
+    A cutout and a relight ask for the ratio the model makes that is closest to the picture’s.
+    Models redraw the picture, so small details can change.
+  </p>
+
+  <h2 id="advisor">Model Advisor</h2>
+  <p>
+    <code>POST /lab/advise</code> excludes every model that cannot meet the length, tier, reference
+    count or sound, and says why. It ranks the rest with a fit score from 0 to 100, a reason and the
+    price, plus the cheapest pick inside <code>budgetUsd</code>. If the ranking model does not
+    answer, the ranking uses tags and price, and <code>rankedBy</code> is <code>tags</code>. It is
+    free.
+  </p>
+  <Code code={advise} lang="bash" title="Request" />
+
+  <h2 id="director">Director</h2>
+  <p>
+    <code>POST /lab/compose</code> writes the Director fields for a one-line idea, renders them into
+    the prompt with the look and camera moves, and scores the idea on the Twist meter. It is free.
+  </p>
+  <ul>
+    {
+      TWIST_LEVELS.map((level) => (
+        <li>
+          <strong>{level.level}</strong> {level.label}: {level.summary}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="brief">Brief</h2>
+  <p>
+    <code>POST /lab/brief</code> turns a plain brief into planned work. Send the conversation as
+    <code>messages</code>, oldest first, ending with the customer’s turn; the last 30 are read. A
+    planner reads the catalog, prices, recipes, Looks, the workspace’s references, the month’s usage and
+    recent runs, with at most 6 tool calls per answer. It answers with a short <code>reply</code>
+    and <code>actions</code>, each with <code>estimateUsd</code>:
+  </p>
+  <ul>
+    <li>
+      <code>run</code>: a prompt, models and settings. Send it to <code>POST /lab/runs</code>.
+    </li>
+    <li><code>recipe</code>: a recipe id and its filled slots, for the Lab to load.</li>
+    <li>
+      <code>finish</code>: a succeeded item and a tier, or <code>upscale</code>. Send it to
+      <code>POST /lab/items/{'{id}'}/finish</code>.
+    </li>
+    <li>
+      <code>plan</code>: chained steps, at most 8, that can end in a post. Send it to
+      <code>POST /lab/chains</code>, below.
+    </li>
+  </ul>
+  <p>
+    The planner never spends. It prefers drafts, keeps to the budget it reads in the brief, and
+    writes each concept to a Twist level of 2 or more. A model that is not in the catalog, or cannot
+    take a card’s settings, is dropped, and the reply says so. Each answer is billed from the language
+    model’s receipt.
+  </p>
+  <p>
+    The JSON answer comes within about 50 seconds. Send <code>Accept: application/x-ndjson</code>
+    to stream it instead: one JSON object per line, a <code>step</code> as each tool call starts, a
+    <code>ping</code> at least every 8 seconds, and a last <code>done</code> line with the answer
+    or an <code>error</code> line.
+  </p>
+  <Code code={brief} lang="bash" title="Request" />
+
+  <h2 id="plans">Plans</h2>
+  <p>
+    A <code>plan</code> card chains at most 8 steps. Each step names the earlier steps it takes its
+    inputs from in <code>from</code>, so a video can go to captions, then to a 9:16 reframe, then to
+    a post. Each step has its own <code>estimateUsd</code>, and the plan’s <code>estimateUsd</code>
+    is their total. Clip tools and the post step cost 0. <code>sources</code> lists the trends and
+    the team’s posts the planner based the plan on.
+  </p>
+  <p>
+    To run a plan, send its <code>title</code>, its <code>sources</code> by kind and id, and each
+    step’s <code>tool</code>, <code>from</code> and <code>settings</code>, unchanged, to
+    <code>POST /lab/chains</code>. It answers 202 with the chain. The server runs the steps one after
+    another, also when the tab is closed. Each step holds {HOLD_FACTOR} times its price when it
+    starts and is billed from the provider’s receipt; the rest of the hold comes back. A 400
+    names the step it cannot run. A 402 means the month cannot cover the plan’s holds.
+  </p>
+  <Code code={chainStart} lang="bash" title="Plan, then run it" />
+  <p>
+    <code>GET /lab/chains/{'{id}'}</code> gives the chain’s <code>status</code>
+    (<code>running</code>, <code>succeeded</code> or <code>failed</code>) and each step’s status, run,
+    item and <code>result</code> URL. The first failed step stops the chain: its hold comes back,
+    and the later steps are <code>skipped</code> and hold nothing. <code>failedStep</code> and
+    <code>error</code> say which step failed and why.
+  </p>
+  <Code code={chainPoll} lang="bash" title="Status" />
+  <p>
+    A post step takes one earlier video and creates a scheduled post on the accounts, at the time
+    and with the caption the card shows. When the workspace asks for approval, the post waits for a
+    reviewer. Nothing posts until Run is pressed on a plan that shows the post step. A video that is
+    ready after the post time posts when it is ready.
+  </p>
+  <p>
+    Ask the Brief how a post did. The planner reads the post’s analytics, says what worked, and
+    proposes the next variant as a new plan.
+  </p>
+
+  <h2 id="looks">Looks and elements</h2>
+  <p>
+    A look is prompt text added to every prompt it is used with. Save one with
+    <code>POST /looks</code>, or let a vision model write one from an image with
+    <code>POST /looks/from-image</code>.
+  </p>
+  <p>
+    Elements are the workspace’s characters, locations, props, products, outfits, voices and
+    styles. Write <code>@handle</code> in an image or video prompt: the run gets the element’s name,
+    its description and its most useful views as references, as many as every model takes.
+    <code>POST /elements/resolve</code> shows what a prompt becomes without running it. Make
+    elements with <code>POST /elements</code>, the cast builder (<code>POST /elements/from-builder</code>),
+    photos (<code>POST /elements/from-photos</code>), a sentence or a script, and render a model
+    sheet with <code>POST /elements/{'{id}'}/sheet</code>. An edit writes a new version; pin one with
+    <code>pins</code>. A real person’s likeness needs their consent, as an influencer’s does.
+  </p>
+</Docs>

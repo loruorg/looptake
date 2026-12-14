@@ -1,0 +1,16 @@
+---
+/** Every camera move. */
+import PresetHub from '../../components/site/PresetHub.astro';
+import { GROUP_ORDER, MOVE_PAGES } from '../../data/presetPages';
+---
+
+<PresetHub
+  metaTitle="AI Camera Moves: Dolly Zoom, Bullet Time | Looptake"
+  metaDescription={`${MOVE_PAGES.length} camera moves for AI video: dolly zoom, bullet time, crash zoom, orbit, FPV and more. Each one adds the exact words a video model follows.`}
+  path="/camera-moves"
+  title="Camera moves."
+  lede={`${MOVE_PAGES.length} moves, each tested on real clips. Pick one in the Director and the prompt gets the words a video model follows. Stack up to three in one shot.`}
+  pages={MOVE_PAGES}
+  order={GROUP_ORDER['camera-move']}
+  cta={{ href: `/app/sign-up?next=${encodeURIComponent('/app/lab?mode=video')}`, label: 'Try one free' }}
+/>

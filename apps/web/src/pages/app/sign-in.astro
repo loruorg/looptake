@@ -1,0 +1,17 @@
+---
+/**
+ * Sign in. `client:load`, because the first action is typing into the form. Styles are in
+ * `styles/app-auth.css`, imported by each signed-out screen.
+ */
+import App from '../../layouts/App.astro';
+import AuthForm from '../../components/app/AuthForm.tsx';
+import '../../styles/app-auth.css';
+---
+
+<App
+  title="Sign in to Looptake"
+  description="Sign in to Looptake to review the batch waiting for you, launch or extend an automation, and see what last week's posts did on every connected account."
+  frame="auth"
+>
+  <AuthForm client:load mode="sign-in" />
+</App>

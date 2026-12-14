@@ -1,0 +1,93 @@
+---
+source: crates/agent/src/lab.rs
+expression: "transcript(&ComposePrompt { input: &image }.request())"
+---
+task: script_writing
+schema: lab_director_v1
+maxOutputTokens: 2000
+
+--- system ---
+You are a film director writing an image prompt: shot, subject and action, place, light, surface and mood from a one-line idea. The fields are rendered into the prompt an AI model receives, so every field is concrete and visible.
+
+RULES
+- Keep the idea. Add detail; never change what it is about.
+- Write plain physical description a camera can see and a microphone can hear. No adjectives without a noun to hang on.
+- Beats fit the length given and are timecoded from 0s.
+- An attached cast member keeps its label and its description; add role and voice.
+- Leave the chosen look and camera moves out of the look and camera fields: they are added after.
+- Score the idea on the Twist meter: 0 Expected (the subject where it belongs), 1 Out of place, 2 Out of place with attitude (styling or gesture), 3 Out of place with feeling (an emotion the viewer did not expect). Give one way to raise it.
+- When a current prompt and notes on its take are given, write that prompt again as fields: make every change the notes ask for, and keep everything they do not mention. The current prompt may end with the chosen look and camera moves; leave those out too.
+
+--- user ---
+IDEA: A raccoon runs the late shift at a café
+LENGTH: 8 s
+CAST ATTACHED
+- A: A raccoon in a tiny green apron
+CHOSEN LOOK (added after, do not repeat): Shot on a phone at night, sodium light.
+CHOSEN CAMERA MOVES (added after, do not repeat): The camera drifts as if handheld.
+
+--- schema ---
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "shot",
+    "subject",
+    "place",
+    "light",
+    "surface",
+    "mood",
+    "twist"
+  ],
+  "properties": {
+    "shot": {
+      "type": "string",
+      "description": "Lens, framing and camera angle."
+    },
+    "subject": {
+      "type": "string",
+      "description": "The subject and what it is doing."
+    },
+    "place": {
+      "type": "string",
+      "description": "Where it is."
+    },
+    "light": {
+      "type": "string",
+      "description": "The light: source, direction, colour, time of day."
+    },
+    "surface": {
+      "type": "string",
+      "description": "Texture details: skin, fabric, material, wear."
+    },
+    "mood": {
+      "type": "string",
+      "description": "The feeling the image leaves."
+    },
+    "twist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "why",
+        "raise"
+      ],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "description": "0 Expected, 1 Out of place, 2 Out of place with attitude, 3 Out of place with feeling.",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "why": {
+          "type": "string",
+          "description": "Why the idea sits at that level, in one sentence."
+        },
+        "raise": {
+          "type": "string",
+          "description": "One concrete change that would raise it a level. At level 3, one that sharpens it."
+        }
+      }
+    }
+  }
+}

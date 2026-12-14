@@ -1,0 +1,33 @@
+# Looptake Cloud on Dokploy: the API and the worker as separate services, from one image. Secrets
+# come from the Dokploy environment. Self-hosting uses `docker-compose.yml` at the repo root.
+services:
+  migrate:
+    build: ..
+    command: ["looptake-server", "migrate"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      LOOPTAKE_MIGRATE_DATABASE_URL: ${LOOPTAKE_MIGRATE_DATABASE_URL}
+    restart: "no"
+
+  api:
+    build: ..
+    command: ["looptake-server", "api"]
+    env_file: .env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ok <&3"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    build: ..
+    command: ["looptake-server", "worker"]
+    env_file: .env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped

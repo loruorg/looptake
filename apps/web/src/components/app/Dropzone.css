@@ -1,0 +1,288 @@
+/*
+  The upload drop zone (`Dropzone.tsx`). Imported by the component, so any page that renders it
+  gets these rules. Everything is under `.lt-drop`.
+*/
+
+.lt-drop {
+  display: grid;
+  gap: var(--lt-space-2);
+  min-width: 0;
+}
+
+.lt-drop-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The target: a quiet surface with a dashed hairline that turns solid when a file is over it. */
+.lt-drop-target {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--lt-space-4);
+  width: 100%;
+  min-height: 5.5rem;
+  padding: var(--lt-space-5);
+  border: 1px dashed var(--lt-mark);
+  border-radius: var(--lt-radius);
+  background: var(--lt-surface);
+  color: var(--lt-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color var(--lt-dur-fast) var(--lt-ease-move),
+    background-color var(--lt-dur-fast) var(--lt-ease-move);
+}
+
+/* The pastel wash that fades in under a file being dragged. */
+.lt-drop-target::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 120% at 12% 50%, var(--lt-pastel-sky) 0%, transparent 70%),
+    radial-gradient(50% 120% at 60% 40%, var(--lt-pastel-rose) 0%, transparent 70%),
+    radial-gradient(50% 120% at 95% 60%, var(--lt-pastel-mint) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--lt-dur-ui) var(--lt-ease-move);
+}
+
+.lt-drop-target:hover {
+  border-color: var(--lt-ink);
+  background: var(--lt-bg);
+}
+
+.lt-drop-target:focus-visible {
+  outline: var(--lt-focus-width) solid var(--lt-focus-color);
+  outline-offset: var(--lt-focus-offset);
+}
+
+.lt-drop[data-over] .lt-drop-target {
+  border-style: solid;
+  border-color: var(--lt-ink);
+}
+
+.lt-drop[data-over] .lt-drop-target::before {
+  opacity: 1;
+}
+
+.lt-drop[data-disabled] .lt-drop-target {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.lt-drop-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--lt-radius-pill);
+  background: var(--lt-bg);
+  box-shadow: var(--lt-shadow-sm);
+  transition: transform var(--lt-dur-ui) var(--lt-ease-spring);
+}
+
+.lt-drop-target:hover .lt-drop-badge,
+.lt-drop[data-over] .lt-drop-badge {
+  transform: translateY(-2px);
+}
+
+.lt-drop-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lt-drop-prompt {
+  font-size: var(--lt-step-ui);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.lt-drop-hint {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--lt-ink-faint);
+}
+
+.lt-drop[data-compact] .lt-drop-target {
+  min-height: 0;
+  gap: var(--lt-space-3);
+  padding: var(--lt-space-3);
+}
+
+.lt-drop[data-compact] .lt-drop-badge {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* ── one row per file ─────────────────────────────────────────────────── */
+
+.lt-drop-list {
+  display: grid;
+  gap: var(--lt-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lt-drop-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--lt-space-3);
+  padding: var(--lt-space-2);
+  border-radius: var(--lt-radius-sm);
+  background: var(--lt-bg);
+  box-shadow: var(--lt-shadow-xs), 0 0 0 1px var(--lt-line-soft);
+  animation: lt-drop-in var(--lt-dur-enter) var(--lt-ease-enter) both;
+}
+
+.lt-drop-item[data-status='done'] {
+  animation: lt-drop-out 400ms var(--lt-ease-exit) 3.6s forwards;
+}
+
+@keyframes lt-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes lt-drop-out {
+  to {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+
+.lt-drop-thumb {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--lt-radius-xs);
+  background: var(--tone, var(--lt-muted));
+  color: var(--lt-ink);
+  overflow: hidden;
+}
+
+.lt-drop-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lt-drop-wave {
+  width: 80%;
+  height: 60%;
+  fill: var(--lt-ink);
+}
+
+.lt-drop-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lt-drop-name {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--lt-step-label);
+  font-weight: 550;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lt-drop-line {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--lt-ink-faint);
+}
+
+.lt-drop-item[data-status='refused'] .lt-drop-line,
+.lt-drop-item[data-status='failed'] .lt-drop-line {
+  color: var(--lt-alert);
+}
+
+.lt-drop-item[data-status='done'] .lt-drop-line {
+  color: var(--lt-signal);
+}
+
+/* The bar: a hairline track, an ink fill scaled from the left, and a shimmer while it moves. */
+.lt-drop-bar {
+  position: relative;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: var(--lt-radius-pill);
+  background: var(--lt-muted);
+  overflow: hidden;
+}
+
+.lt-drop-bar > span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lt-ink);
+  transform-origin: left center;
+  transition: transform var(--lt-dur-ui) var(--lt-ease-move);
+}
+
+.lt-drop-item[data-status='uploading'] .lt-drop-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: translateX(-100%);
+  animation: lt-drop-shimmer 1.2s var(--lt-ease-move) infinite;
+}
+
+.lt-drop-item[data-status='done'] .lt-drop-bar > span {
+  background: var(--lt-signal);
+}
+
+@keyframes lt-drop-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.lt-drop-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--lt-space-1);
+}
+
+.lt-drop-actions .lt-btn svg {
+  margin-right: 0.25rem;
+}
+
+.lt-drop-remove {
+  width: var(--lt-control-h-sm);
+  height: var(--lt-control-h-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-drop-item,
+  .lt-drop-item[data-status='done'],
+  .lt-drop-item[data-status='uploading'] .lt-drop-bar::after {
+    animation: none;
+  }
+
+  .lt-drop-bar > span,
+  .lt-drop-badge {
+    transition: none;
+  }
+}
