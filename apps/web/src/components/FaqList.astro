@@ -38,10 +38,54 @@ const { entries, openFirst = true } = Astro.props;
 <style>
   .lt-faq-list {
     max-width: 48rem;
-    border-top: 1px solid var(--lt-line);
   }
 
   .lt-faq-list :global(p) {
     margin: 0;
+  }
+
+  /* The native triangle is hidden: the drawn cross turns into an x when the answer is open. */
+  summary {
+    display: flex;
+    gap: var(--lt-space-4);
+    align-items: baseline;
+    justify-content: space-between;
+    cursor: pointer;
+    color: var(--lt-ink);
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lt-faq-mark {
+    flex: none;
+    align-self: center;
+    color: var(--lt-ink-faint);
+    transition: transform var(--lt-dur-enter) var(--lt-ease-enter);
+  }
+
+  .lt-faq[open] .lt-faq-mark {
+    transform: rotate(45deg);
+  }
+
+  .lt-faq > :not(summary) {
+    padding-bottom: var(--lt-space-6);
+    color: var(--lt-ink-dim);
+    max-width: var(--lt-measure);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-faq[open] > :not(summary) {
+      animation: lt-faq-in var(--lt-dur-enter) var(--lt-ease-enter);
+    }
+  }
+
+  @keyframes lt-faq-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
   }
 </style>

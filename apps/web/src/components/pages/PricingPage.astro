@@ -125,11 +125,11 @@ const freeCredits = cloudPlan('free').credits ?? 0;
                     {cta.label}
                   </a>
                   <p class="lt-plan-credits">{creditsLine(plan)}</p>
-                  {plan.about.length > 0 && (
+                  {plan.about.some((a) => a.count > 0) && (
                     <div class="lt-plan-block">
                       <h3>{k.about}</h3>
                       <ul role="list">
-                        {plan.about.map((a) => (
+                        {plan.about.filter((a) => a.count > 0).map((a) => (
                           <li>{fmt(k.jobs[a.job.id], { n: num(a.count, lang) })}</li>
                         ))}
                       </ul>
