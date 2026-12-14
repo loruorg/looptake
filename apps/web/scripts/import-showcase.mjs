@@ -11,7 +11,7 @@
  * order) and `replaces` (the slug of an older clip: the new clip takes its place on every page).
  *
  * A clip needs every field of `ShowcaseClip`, a group from `GROUPS`, a catalog model and media on
- * the CDN under `media/showcase/v3/`. An image (`kind: "image"`) needs its own smaller set. A bad
+ * the CDN under `media/showcase/v3/` or `v4/`. An image (`kind: "image"`) needs its own smaller set. A bad
  * entry stops the import with its file and slug; nothing is half written.
  */
 import { readFile, readdir, writeFile } from 'node:fs/promises';
@@ -22,10 +22,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const web = dirname(here);
 const OUT = join(web, 'src/data/showcase-v3.gen.ts');
 const CATALOG = join(web, '../../crates/core/src/catalog.json');
-const CDN = 'https://cdn.looptake.com/media/showcase/v3/';
+/** Showcase media lives under one of these. */
+const CDN = ['https://cdn.looptake.com/media/showcase/v3/', 'https://cdn.looptake.com/media/showcase/v4/'];
 
-/** The groups a v3 clip may have. Each is a named slot on the site (see `src/data/home.ts`). */
-const GROUPS = ['mascots', 'viral', 'hero', 'production', 'ugc-ads', 'promos', 'images', 'explainers', 'presets'];
+/** The groups a clip may have. Each is a named slot on the site (see `src/data/home.ts`); `archive`
+ * keeps a clip for the pages that name it by slug, off every slot. */
+const GROUPS = ['mascots', 'viral', 'hero', 'production', 'ugc-ads', 'promos', 'images', 'explainers', 'presets', 'archive'];
 
 const CLIP_TEXT = ['slug', 'title', 'hook', 'group', 'model', 'tier', 'prompt'];
 const CLIP_MEDIA = ['video', 'preview', 'poster', 'thumb'];
@@ -45,8 +47,8 @@ const skipped = [];
 function need(entry, where, keys, kind) {
   for (const key of keys) {
     const value = entry[key];
-    const ok = kind === 'media' ? typeof value === 'string' && value.startsWith(CDN) : typeof value === 'string' && value.trim();
-    if (!ok) problems.push(`${where}: ${key} ${kind === 'media' ? `is not under ${CDN}` : 'is missing'}`);
+    const ok = kind === 'media' ? typeof value === 'string' && CDN.some((root) => value.startsWith(root)) : typeof value === 'string' && value.trim();
+    if (!ok) problems.push(`${where}: ${key} ${kind === 'media' ? `is not under ${CDN.join(' or ')}` : 'is missing'}`);
   }
 }
 

@@ -3,7 +3,7 @@
     "slug": "absolutely-right",
     "title": "You're absolutely right!",
     "hook": "The cat was right. Obviously.",
-    "group": "mascots",
+    "group": "archive",
     "model": "bytedance/seedance-2.5",
     "tier": "720p",
     "seconds": 10,
@@ -18,14 +18,13 @@
     "brief": "A real cat pushes a glass off the table and Claude-chan agrees: \"You're absolutely right!\"",
     "characters": [
       "claude-chan"
-    ],
-    "order": 2
+    ]
   },
   {
     "slug": "be-quiet",
     "title": "Senior is thinking",
     "hook": "Crunch. Crunch. Crunch.",
-    "group": "mascots",
+    "group": "archive",
     "model": "bytedance/seedance-2.5",
     "tier": "720p",
     "seconds": 10,
@@ -47,7 +46,7 @@
     "slug": "brief-reply",
     "title": "I said hi",
     "hook": "She kept it brief.",
-    "group": "mascots",
+    "group": "archive",
     "model": "bytedance/seedance-2.5",
     "tier": "720p",
     "seconds": 10,
@@ -68,7 +67,7 @@
     "slug": "director",
     "title": "Action!",
     "hook": "Directed by a blob.",
-    "group": "mascots",
+    "group": "archive",
     "model": "bytedance/seedance-2.5",
     "tier": "720p",
     "seconds": 12.1,
@@ -91,7 +90,7 @@
     "slug": "gpus-melting",
     "title": "Our GPUs are melting",
     "hook": "All the compute is hers.",
-    "group": "mascots",
+    "group": "archive",
     "model": "bytedance/seedance-2.5",
     "tier": "720p",
     "seconds": 10,
@@ -112,7 +111,7 @@
     "slug": "grok-roast",
     "title": "Grok rated my outfit",
     "hook": "10 out of 10. For courage.",
-    "group": "mascots",
+    "group": "archive",
     "model": "bytedance/seedance-2.5",
     "tier": "720p",
     "seconds": 10,
@@ -133,7 +132,7 @@
     "slug": "more-tokens",
     "title": "More tokens!",
     "hook": "The rice ran out.",
-    "group": "mascots",
+    "group": "archive",
     "model": "bytedance/seedance-2.5",
     "tier": "720p",
     "seconds": 10,
@@ -154,7 +153,7 @@
     "slug": "nano-banana",
     "title": "Nano Banana",
     "hook": "Best sleeping bag in the kitchen.",
-    "group": "mascots",
+    "group": "archive",
     "model": "bytedance/seedance-2.5",
     "tier": "720p",
     "seconds": 10,
@@ -175,7 +174,7 @@
     "slug": "not-for-sale",
     "title": "Not for sale",
     "hook": "The rice is hers. Back off.",
-    "group": "mascots",
+    "group": "archive",
     "model": "bytedance/seedance-2.5",
     "tier": "720p",
     "seconds": 10,
@@ -190,14 +189,13 @@
     "brief": "DeepSeek-chan guards a rice cooker in a real kitchen: \"Not for sale! And I'm NOT fat!\"",
     "characters": [
       "deepseek-chan"
-    ],
-    "order": 1
+    ]
   },
   {
     "slug": "server-busy",
     "title": "Server busy",
     "hook": "She will answer. Eventually.",
-    "group": "mascots",
+    "group": "archive",
     "model": "bytedance/seedance-2.5",
     "tier": "720p",
     "seconds": 10,
@@ -212,7 +210,6 @@
     "brief": "DeepSeek-chan eats dumplings in a real dumpling shop and waves off a phone: \"Server busy. Try again later.\"",
     "characters": [
       "deepseek-chan"
-    ],
-    "order": 3
+    ]
   }
 ]

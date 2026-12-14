@@ -14,9 +14,6 @@ export const START_HREF = `/app/sign-up?next=${encodeURIComponent('/app')}`;
 const tall = (clips: readonly ShowcaseClip[]) => clips.filter((c) => c.aspect === '9:16');
 const unique = (clips: readonly ShowcaseClip[]) => [...new Set(clips)];
 
-/** The brand clip with Loopy: kept for the brand pages, not the mascot rail. */
-const BRAND = 'director';
-
 /** The hero, landscape: the `hero` group, the strongest first. */
 export const HERO_WIDE: readonly ShowcaseClip[] = inSlot('hero').filter((c) => c.aspect === '16:9');
 
@@ -24,7 +21,7 @@ export const HERO_WIDE: readonly ShowcaseClip[] = inSlot('hero').filter((c) => c
 export const HERO_TALL: readonly ShowcaseClip[] = unique([...tall(inSlot('viral')), ...tall(inSlot('promos'))]).slice(0, 12);
 
 /** The anime-in-real-life rail: the `mascots` group. */
-export const MASCOTS: readonly ShowcaseClip[] = inSlot('mascots').filter((c) => c.slug !== BRAND);
+export const MASCOTS: readonly ShowcaseClip[] = inSlot('mascots');
 
 /** The viral band: the `viral` group in three rows. */
 const VIRAL = inSlot('viral').filter((c) => c.aspect !== '16:9');
