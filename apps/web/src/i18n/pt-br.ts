@@ -260,8 +260,8 @@ export const ptBr: Dict = {
       lede: 'Um prompt cada. Sem câmera, sem equipe, sem regravar.',
     },
     price: {
-      title: 'Pela metade do preço.',
-      lede: 'Todos os melhores modelos em um plano. Um job que falha não custa nada.',
+      title: 'Todo modelo. Um plano.',
+      lede: 'Créditos mensais para todo modelo. Um job que falha não custa nada.',
       cta: 'Ver preços',
     },
     ads: {

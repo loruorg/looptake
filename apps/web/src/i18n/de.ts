@@ -254,8 +254,8 @@ export const de: Dict = {
       lede: 'Je ein Prompt. Keine Kamera, keine Crew, kein Nachdreh.',
     },
     price: {
-      title: 'Zum halben Preis.',
-      lede: 'Jedes Top-Modell in einem Plan. Ein fehlgeschlagener Job kostet nichts.',
+      title: 'Jedes Modell. Ein Plan.',
+      lede: 'Monatliche Credits für jedes Modell. Ein fehlgeschlagener Job kostet nichts.',
       cta: 'Preise ansehen',
     },
     ads: {

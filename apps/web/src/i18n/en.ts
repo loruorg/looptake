@@ -139,8 +139,8 @@ export const en = {
       lede: 'One prompt each. No camera, no crew, no reshoots.',
     },
     price: {
-      title: 'Half the price.',
-      lede: 'Every top model in one plan. A failed job costs nothing.',
+      title: 'Every model. One plan.',
+      lede: 'Monthly credits for every model. A failed job costs nothing.',
       cta: 'See pricing',
     },
     ads: {

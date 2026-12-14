@@ -260,8 +260,8 @@ export const es: Dict = {
       lede: 'Un prompt cada uno. Sin cámara, sin equipo, sin repetir tomas.',
     },
     price: {
-      title: 'A mitad de precio.',
-      lede: 'Todos los mejores modelos en un plan. Un trabajo fallido no cuesta nada.',
+      title: 'Cada modelo. Un plan.',
+      lede: 'Créditos mensuales para cada modelo. Un trabajo fallido no cuesta nada.',
       cta: 'Ver precios',
     },
     ads: {
