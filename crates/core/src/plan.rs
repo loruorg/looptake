@@ -1,10 +1,11 @@
-//! Looptake Cloud plans: prices, budgets, parallel jobs, seats and unlimited models, in the one
-//! place that holds them.
+//! Looptake Cloud plans: prices, monthly credits, parallel jobs, seats and unlimited models, in the
+//! one place that holds them.
 //!
 //! The pricing page, the docs, Checkout and every limit check read these values, so they cannot
-//! disagree. A plan's budget is the provider cost it may use in one period; it is never shown,
-//! only the share of it that is used. Money is `i64` cents. With billing off there are no plans
-//! (see [`crate::subscription::Allowance`]).
+//! disagree. A plan gives credits each period; one credit is
+//! [`MICROS_PER_CREDIT`](crate::usage::MICROS_PER_CREDIT) of provider cost. Money is `i64` cents.
+//! There are no top-ups or credit packs. With billing off there are no plans (see
+//! [`crate::subscription::Allowance`]).
 
 /// One plan.
 #[derive(
@@ -150,14 +151,14 @@ pub enum Pricing {
         /// Per month when billed yearly, in cents. The invoice is twelve of these.
         yearly_cents: i64,
     },
-    /// A price per seat. Budget and parallel jobs multiply by seats into one team pool.
+    /// A price per seat. Credits and parallel jobs multiply by seats into one team pool.
     PerSeat {
         monthly_cents: i64,
         yearly_cents: i64,
         min_seats: u32,
         max_seats: u32,
     },
-    /// Agreed with sales. An admin sets the budget and parallel jobs by hand.
+    /// Agreed with sales. An admin sets the credits and parallel jobs by hand.
     Custom,
 }
 
@@ -171,8 +172,7 @@ pub enum Media {
     Video,
 }
 
-/// A model a plan runs without counting it against the budget, at its default settings, in the
-/// relaxed queue.
+/// A model a plan runs without using credits, at its default settings, in the relaxed queue.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Offer {
@@ -268,11 +268,11 @@ pub struct Features {
     pub watermark: bool,
     /// API keys, MCP and the CLI.
     pub api: bool,
-    /// The team's own provider keys. Jobs on them do not count against the budget.
+    /// The team's own provider keys. Jobs on them use no credits.
     pub own_keys: bool,
     /// Lab jobs go ahead of other teams' jobs in the queue.
     pub priority_queue: bool,
-    /// The first period's unused budget is added to the second period, once.
+    /// The first period's unused credits are added to the second period, once.
     pub first_month_rollover: bool,
 }
 
@@ -299,14 +299,14 @@ pub struct Plan {
     pub id: PlanId,
     pub name: &'static str,
     pub pricing: Pricing,
-    /// Provider cost the plan may use per period, in cents, per seat on a per-seat plan. `None`
-    /// on a custom plan, whose budget an admin sets. Never shown to customers.
-    pub budget_cents: Option<i64>,
+    /// Credits per period, per seat on a per-seat plan. `None` on a custom plan, whose credits
+    /// an admin sets.
+    pub credits: Option<i64>,
     /// Jobs that may run at once, per seat on a per-seat plan. `None` on a custom plan.
     pub parallel_jobs: Option<u32>,
     /// The most parallel jobs a per-seat plan reaches, however many seats.
     pub max_parallel_jobs: Option<u32>,
-    /// Models that run without counting against the budget.
+    /// Models that run without using credits.
     pub unlimited: &'static [Offer],
     pub features: Features,
     /// The plan the pricing page marks "Most popular".
@@ -319,7 +319,7 @@ pub const PLANS: [Plan; 7] = [
         id: PlanId::Free,
         name: "Free",
         pricing: Pricing::Free,
-        budget_cents: Some(75),
+        credits: Some(75),
         parallel_jobs: Some(1),
         max_parallel_jobs: None,
         unlimited: &[],
@@ -333,7 +333,7 @@ pub const PLANS: [Plan; 7] = [
             monthly_cents: 1_500,
             yearly_cents: 900,
         },
-        budget_cents: Some(900),
+        credits: Some(900),
         parallel_jobs: Some(2),
         max_parallel_jobs: None,
         unlimited: STARTER_UNLIMITED,
@@ -347,7 +347,7 @@ pub const PLANS: [Plan; 7] = [
             monthly_cents: 3_500,
             yearly_cents: 2_100,
         },
-        budget_cents: Some(2_200),
+        credits: Some(2_200),
         parallel_jobs: Some(4),
         max_parallel_jobs: None,
         unlimited: PLUS_UNLIMITED,
@@ -361,7 +361,7 @@ pub const PLANS: [Plan; 7] = [
             monthly_cents: 7_900,
             yearly_cents: 4_700,
         },
-        budget_cents: Some(5_000),
+        credits: Some(5_000),
         parallel_jobs: Some(8),
         max_parallel_jobs: None,
         unlimited: ULTRA_UNLIMITED,
@@ -377,7 +377,7 @@ pub const PLANS: [Plan; 7] = [
             min_seats: 2,
             max_seats: 20,
         },
-        budget_cents: Some(2_500),
+        credits: Some(2_500),
         parallel_jobs: Some(3),
         max_parallel_jobs: Some(32),
         unlimited: PLUS_UNLIMITED,
@@ -393,7 +393,7 @@ pub const PLANS: [Plan; 7] = [
             min_seats: 5,
             max_seats: 50,
         },
-        budget_cents: Some(6_000),
+        credits: Some(6_000),
         parallel_jobs: Some(4),
         max_parallel_jobs: Some(64),
         unlimited: ULTRA_UNLIMITED,
@@ -408,7 +408,7 @@ pub const PLANS: [Plan; 7] = [
         id: PlanId::Enterprise,
         name: "Enterprise",
         pricing: Pricing::Custom,
-        budget_cents: None,
+        credits: None,
         parallel_jobs: None,
         max_parallel_jobs: None,
         unlimited: ULTRA_UNLIMITED,
@@ -430,7 +430,7 @@ impl Plan {
         matches!(self.pricing, Pricing::Flat { .. } | Pricing::PerSeat { .. })
     }
 
-    /// Whether budget and parallel jobs multiply by seats.
+    /// Whether credits and parallel jobs multiply by seats.
     #[must_use]
     pub const fn is_per_seat(&self) -> bool {
         matches!(self.pricing, Pricing::PerSeat { .. })
@@ -489,13 +489,23 @@ impl Plan {
         )
     }
 
-    /// The budget for `seats` seats, in micro-USD. `None` on a custom plan.
+    /// The credits for `seats` seats. `None` on a custom plan.
+    #[must_use]
+    pub fn credits_for(&self, seats: u32) -> Option<i64> {
+        Some(
+            self.credits?
+                .saturating_mul(i64::from(self.seat_multiplier(seats))),
+        )
+    }
+
+    /// The provider cost the credits for `seats` seats stand for, in micro-USD. `None` on a
+    /// custom plan.
     #[must_use]
     pub fn budget_micros(&self, seats: u32) -> Option<i64> {
-        let per_seat = self
-            .budget_cents?
-            .saturating_mul(crate::usage::MICROS_PER_CENT);
-        Some(per_seat.saturating_mul(i64::from(self.seat_multiplier(seats))))
+        Some(
+            self.credits_for(seats)?
+                .saturating_mul(crate::usage::MICROS_PER_CREDIT),
+        )
     }
 
     /// Jobs that may run at once with `seats` seats. `None` on a custom plan.
@@ -532,11 +542,12 @@ impl Plan {
     }
 }
 
-/// A job the pricing page counts a budget in: "about N Seedance 2.5 clips".
+/// A job the pricing page counts a plan's credits in: "about N 10-second videos". The model
+/// stays internal: public pages name the output, never the model.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ReferenceJob {
-    /// Plain words: "Seedance 2.5 clip, 5 s, 480p".
+    /// Plain words, no model name: "10 s video, 720p, with sound".
     pub label: &'static str,
     pub model: &'static str,
     pub tier: &'static str,
@@ -544,22 +555,22 @@ pub struct ReferenceJob {
     pub seconds: Option<u32>,
 }
 
-/// The three jobs every plan's allowance is shown in.
+/// The jobs every plan's credits are shown in.
 pub const REFERENCE_JOBS: [ReferenceJob; 3] = [
     ReferenceJob {
-        label: "Seedance 2.5 clip, 5 s, 480p",
-        model: "bytedance/seedance-2.5",
-        tier: "480p",
-        seconds: Some(5),
+        label: "10 s video, 720p, with sound",
+        model: "bytedance/seedance-2.0",
+        tier: "720p",
+        seconds: Some(10),
     },
     ReferenceJob {
-        label: "Seedance 2.0 Fast clip, 5 s, 720p",
+        label: "5 s video, 720p, fast",
         model: "bytedance/seedance-2.0-fast",
         tier: "720p",
         seconds: Some(5),
     },
     ReferenceJob {
-        label: "Nano Banana 2.1 image, 1K",
+        label: "Image, 1K",
         model: "google/gemini-nano-banana-2.1",
         tier: "1K",
         seconds: None,
@@ -583,6 +594,12 @@ impl ReferenceJob {
                     },
                 )
             })
+    }
+
+    /// What one of these takes, in credits.
+    #[must_use]
+    pub fn credits(&self) -> i64 {
+        crate::usage::credits_for(self.cost_micros())
     }
 
     /// About how many fit in `budget` micro-USD, rounded down.
@@ -616,7 +633,7 @@ mod tests {
                     plan.id.as_str(),
                     plan.invoice_cents(Interval::Monthly),
                     plan.invoice_cents(Interval::Yearly).map(|cents| cents / 12),
-                    plan.budget_cents,
+                    plan.credits,
                     plan.parallel_jobs,
                     plan.seat_range(),
                 )
@@ -697,8 +714,10 @@ mod tests {
     }
 
     #[test]
-    fn per_seat_plans_pool_budget_and_jobs_up_to_the_cap() {
+    fn per_seat_plans_pool_credits_and_jobs_up_to_the_cap() {
         let team = PlanId::Team.plan();
+        assert_eq!(team.credits_for(2), Some(5_000));
+        assert_eq!(PlanId::Plus.plan().credits_for(9), Some(2_200));
         assert_eq!(team.budget_micros(2), Some(50_000_000));
         assert_eq!(team.budget_micros(20), Some(500_000_000));
         assert_eq!(team.parallel_jobs_for(2), Some(6));
@@ -795,10 +814,11 @@ mod tests {
             assert!(model.has_tier(job.tier), "{}", job.label);
             assert!(job.cost_micros() > 0 && job.cost_micros() < i64::MAX);
         }
-        // Seedance 2.5 at 480p is $0.1028 a second: $0.514 a clip.
-        assert_eq!(REFERENCE_JOBS[0].cost_micros(), 514_000);
+        // 720p with sound is $0.1512 a second: $1.512 a clip, 152 credits.
+        assert_eq!(REFERENCE_JOBS[0].cost_micros(), 1_512_000);
+        assert_eq!(REFERENCE_JOBS[0].credits(), 152);
         let plus = PlanId::Plus.plan().budget_micros(1).expect("a budget");
-        assert_eq!(REFERENCE_JOBS[0].how_many(plus), 42);
+        assert_eq!(REFERENCE_JOBS[0].how_many(plus), 14);
         assert_eq!(REFERENCE_JOBS[0].how_many(0), 0);
     }
 

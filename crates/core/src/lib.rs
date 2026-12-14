@@ -108,8 +108,9 @@ pub use subscription::{
 };
 pub use trend::{Trend, TrendKind, UnknownTrendKind, fold_title};
 pub use usage::{
-    Ceiling, Estimate, Lane, MICROS_PER_USD, Meter, OverLimit, TTS_BILLING_SECONDS,
-    UnknownUsageKind, UsageKind, hold_for, micros_for_usd, usd_of,
+    Ceiling, Credits, Estimate, Lane, MICROS_PER_CREDIT, MICROS_PER_USD, Meter, OverLimit,
+    TTS_BILLING_SECONDS, UnknownUsageKind, UsageKind, credits_for, hold_for, micros_for_usd,
+    usd_of, whole_credits,
 };
 pub use vicevox::{
     Connection, ConnectionMethod, ConnectionState, Credential, OAuthClient, OAuthGrant,

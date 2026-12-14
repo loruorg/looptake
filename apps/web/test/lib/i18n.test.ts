@@ -74,10 +74,10 @@ test('the product names stay in English in every language', () => {
   }
 });
 
-test('no language says credits are part of a plan', () => {
+test('no pricing copy names a model maker or a model', () => {
   for (const lang of LOCALES) {
-    const plans = JSON.stringify(DICTIONARIES[lang].pricing.features);
-    assert.doesNotMatch(plans, /credit/i, lang);
+    const pricing = JSON.stringify(DICTIONARIES[lang].pricing);
+    assert.doesNotMatch(pricing, /Seedance|Nano Banana|Kling|Veo|Flux|Grok|Google|ByteDance|OpenAI|Higgsfield/i, lang);
   }
 });
 

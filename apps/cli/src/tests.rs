@@ -122,7 +122,7 @@ fn fail(status: u16, kind: &str) -> Reply {
 #[tokio::test]
 async fn json_prints_the_envelope_and_nothing_else_on_stdout() {
     let h = harness(vec![ok(
-        &json!({"team": {"name": "Northwind"}, "usage": {"percentUsed": 12.5}}),
+        &json!({"team": {"name": "Northwind"}, "usage": {"balance": {"used": 275, "total": 2200, "left": 1925}}}),
     )]);
     let exit = h.run(&["whoami", "--json", "--verbose"]).await;
 

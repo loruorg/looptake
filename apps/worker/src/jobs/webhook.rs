@@ -424,7 +424,7 @@ pub async fn emit(
     }
 }
 
-/// The webhook event a period sends at 80% and 100% of its budget.
+/// The webhook event a period sends at 80% and 100% of its credits used.
 pub const USAGE_THRESHOLD_EVENT: &str = "usage.threshold";
 
 /// Send `usage.threshold` for a threshold a settlement or a record crossed (and claimed), best
@@ -442,7 +442,7 @@ pub async fn emit_usage_threshold(
         workspace,
         USAGE_THRESHOLD_EVENT,
         team.as_uuid(),
-        serde_json::json!({ "threshold": threshold, "percentUsed": meter.percent_used() }),
+        serde_json::json!({ "threshold": threshold, "balance": meter.credits() }),
     )
     .await;
 }

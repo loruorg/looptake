@@ -963,7 +963,7 @@ impl Tools<'_> {
             .await
             .map_err(|_| "Usage could not be read just now.".to_owned())?;
         Ok(json!({
-            "percentUsed": reading.meter.percent_used(),
+            "balance": reading.meter.credits(),
             "costUsd": reading.meter.budget.is_none().then(|| looptake_core::usd_of(reading.meter.used)),
             "resetsAt": view::stamp(reading.period.end),
             "unlimitedModels": allowance
@@ -2041,7 +2041,7 @@ mod tests {
             results.contains("\"model\":\"bytedance/seedance-2.5\""),
             "{results}"
         );
-        assert!(results.contains("percentOfBudget"), "{results}");
+        assert!(results.contains("\"credits\""), "{results}");
 
         // Two planner steps at $0.002 each, recorded once.
         assert_eq!(
@@ -2623,7 +2623,7 @@ mod tests {
         );
 
         let usage = tools.call("usage", &json!({})).await.expect("usage");
-        assert_eq!(usage["percentUsed"], json!(0.0));
+        assert_eq!(usage["balance"]["used"], json!(0));
         assert!(
             usage["unlimitedModels"]
                 .as_array()

@@ -1,7 +1,7 @@
 //! `GET /usage` and `GET /billing/invoices`: the plan, the period's usage and the bills.
 //!
-//! In the cloud the meter is a share of the plan's budget and never an amount. With billing off
-//! (a self-hosted instance) there is no plan, and the period's provider cost is shown in USD.
+//! In the cloud the meter is credits: used, total and left. With billing off (a self-hosted
+//! instance) there is no plan, and the period's provider cost is shown in USD.
 
 use axum::extract::State;
 use axum::response::Response;
@@ -105,7 +105,7 @@ fn estimates(meter: &looptake_core::Meter, by_model: &[looptake_db::usage::Group
             json!({
                 "label": label,
                 "model": model,
-                "percentOfBudget": estimate.percent_of_budget,
+                "credits": estimate.credits,
                 "moreLikeThis": estimate.more_like_this,
                 "costUsd": estimate.cost_usd,
             })
@@ -152,7 +152,7 @@ mod tests {
     use crate::testing::Harness;
 
     #[tokio::test]
-    async fn usage_shows_a_share_and_never_an_amount_in_the_cloud() {
+    async fn usage_shows_credits_and_never_an_amount_in_the_cloud() {
         let harness = Harness::new().await;
         let key = harness.mint_key(&[looptake_core::Scope::UsageRead]);
         let reply = harness.get_as(&key, "/api/v1/usage").await;
@@ -160,7 +160,10 @@ mod tests {
         let data = &reply.data();
         assert_eq!(data["billing"], "plans");
         assert_eq!(data["plan"]["id"], "ultra");
-        assert_eq!(data["percentUsed"], 0.0);
+        assert_eq!(
+            data["balance"],
+            serde_json::json!({ "used": 0, "total": 5_000, "left": 5_000 })
+        );
         assert!(data["costUsd"].is_null());
         assert_eq!(data["parallelJobs"], 8);
         assert!(
@@ -169,7 +172,8 @@ mod tests {
                 .is_some_and(|m| m.len() == 7)
         );
         let first = &data["estimates"][0];
-        assert_eq!(first["model"], "bytedance/seedance-2.5");
+        assert_eq!(first["model"], "bytedance/seedance-2.0");
+        assert_eq!(first["credits"], 152);
         assert!(first["moreLikeThis"].as_i64().is_some_and(|n| n > 0));
         assert!(first["costUsd"].is_null());
         assert!(
@@ -186,7 +190,7 @@ mod tests {
         let data = harness.get_as(&key, "/api/v1/usage").await.data();
         assert_eq!(data["billing"], "off");
         assert!(data["plan"].is_null());
-        assert!(data["percentUsed"].is_null());
+        assert!(data["balance"].is_null());
         assert_eq!(data["costUsd"], 0.0);
         assert!(data["parallelJobs"].is_null());
         assert!(

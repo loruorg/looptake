@@ -7,7 +7,7 @@
  * (`POST /billing/estimate`), so the plan's budget never reaches the browser.
  */
 import { forwardRef } from 'react';
-import { OUT_OF_USAGE_CHOICES, shareLine } from '../../../lib/usage';
+import { OUT_OF_USAGE_CHOICES, credits, shareLine } from '../../../lib/usage';
 import { useShare } from '../useShare';
 import { RunVerifyPrompt } from '../VerifyPrompt';
 import type { RunEstimate } from '../../../lib/director';
@@ -49,11 +49,11 @@ const RunBar = forwardRef<HTMLDivElement, Props>(function RunBar(props, ref) {
   const short =
     share !== null &&
     props.count > 0 &&
-    share.percentOfBudget !== null &&
-    share.percentOfBudget > 0 &&
+    share.credits !== null &&
+    share.credits > 0 &&
     share.moreLikeThis !== null &&
     share.moreLikeThis < 1;
-  const usedUp = share !== null && share.costUsd === null && (share.percentUsed ?? 0) >= 100;
+  const usedUp = share !== null && share.costUsd === null && share.balance !== null && share.balance.left <= 0;
 
   return (
     <div className="lt-lab-runbar" ref={ref} tabIndex={-1} aria-label="Run">
@@ -86,10 +86,10 @@ const RunBar = forwardRef<HTMLDivElement, Props>(function RunBar(props, ref) {
                   · <span className="lt-num">{props.skipped}</span> left out
                 </>
               )}
-              {share?.percentUsed !== null && share?.percentUsed !== undefined && (
+              {share?.balance && (
                 <>
                   {' '}
-                  · <span className="lt-num">{Math.round(share.percentUsed)}%</span> of the month used
+                  · <span className="lt-num">{credits(share.balance.left)}</span> of <span className="lt-num">{credits(share.balance.total)}</span> credits left
                 </>
               )}
             </>

@@ -203,9 +203,9 @@ const MAX_ESTIMATE_USD: f64 = 10_000.0;
 
 /// `POST /billing/estimate`: what a run the app priced would take of the month, before it runs.
 ///
-/// The app prices a run from the catalog as the settings change; this turns that price into a
-/// share of the period, so the budget itself never leaves the server. Items on an unlimited
-/// model count for nothing. With billing off it answers the provider cost.
+/// The app prices a run from the catalog as the settings change; this turns that price into
+/// credits and the period's balance. Items on an unlimited model take no credits. With billing
+/// off it answers the provider cost.
 pub async fn estimate(
     State(state): State<AppState>,
     auth: SessionAuth,
@@ -241,8 +241,8 @@ pub async fn estimate(
         .meter
         .estimate(counted, looptake_core::Lane::Metered);
     Ok(ok(serde_json::json!({
-        "percentUsed": reading.meter.percent_used(),
-        "percentOfBudget": estimate.percent_of_budget,
+        "balance": reading.meter.credits(),
+        "credits": estimate.credits,
         "moreLikeThis": estimate.more_like_this,
         "costUsd": estimate.cost_usd,
         "relaxedItems": relaxed,
@@ -388,8 +388,9 @@ mod tests {
             )
             .await;
         assert_eq!(reply.status, 200, "{}", reply.text());
-        // $0.50 of Ultra's $50.
-        assert_eq!(reply.data()["percentOfBudget"], json!(1.0));
+        // $0.50 of provider cost is 50 of Ultra's 5,000 credits.
+        assert_eq!(reply.data()["credits"], json!(50));
+        assert_eq!(reply.data()["balance"]["total"], json!(5_000));
         assert_eq!(reply.data()["moreLikeThis"], json!(100));
         assert_eq!(reply.data()["relaxedItems"], json!(1));
         assert!(reply.data()["costUsd"].is_null());

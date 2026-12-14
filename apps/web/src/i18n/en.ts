@@ -13,7 +13,6 @@
  */
 
 import { SHOWCASE } from '../data/showcase';
-import { CATALOG } from '../data/catalog.gen';
 import { FOOTER_SECTIONS, HEADER_LINKS, HEADER_SECTIONS } from '../data/nav';
 
 const record = <T, V>(items: readonly T[], key: (item: T) => string, value: (item: T) => V): Record<string, V> =>
@@ -276,11 +275,11 @@ export const en = {
   },
 
   pricing: {
-    title: 'Looptake pricing: AI video plans with no credits',
+    title: 'Looptake pricing: monthly credits for AI video and images',
     description:
-      'Looptake Cloud plans from {price} a month billed yearly, with a usage bar, unlimited relaxed models and no credits. Or self-host Looptake free with your own keys.',
-    heading: 'Plans. No credits. Ever.',
-    lede: 'Each plan has a usage bar that resets every month. Unlimited models never count against it, and a failed job costs nothing. Or self-host free with your own keys.',
+      'Looptake plans from {price} a month billed yearly. Monthly credits for every image, video and voice model, unlimited models on every paid plan, and a failed job costs nothing.',
+    heading: 'Every model. One plan.',
+    lede: 'Monthly credits for every image, video and voice model. See the credits before a job runs. A failed job costs nothing.',
     audience: { label: 'Plans for', individual: 'Individual', business: 'Business' },
     period: { label: 'Billing', monthly: 'Monthly', yearly: 'Yearly', save: 'Save up to {pct}%' },
     /** One line per plan, keyed by plan id. Plan names are product names and stay in English. */
@@ -291,7 +290,7 @@ export const en = {
       ultra: 'Posting every day.',
       team: 'One pool for the whole team.',
       scale: 'Studios and agencies.',
-      enterprise: 'Your terms, your budget.',
+      enterprise: 'Your terms, your credits.',
     },
     popular: 'Most popular',
     perMonth: '/mo',
@@ -299,141 +298,62 @@ export const en = {
     billedYearly: 'Billed yearly',
     billedMonthly: 'Billed monthly',
     custom: 'Custom',
-    about: 'About this much a month',
-    aboutSeat: 'About this much a month, per seat',
+    /** `{n}` is the credits. */
+    credits: '{n} credits a month',
+    creditsSeat: '{n} credits a month per seat',
+    creditsCustom: 'Credits set for your team',
+    about: 'That is about',
     /** Keyed by reference job id. `{n}` is the count. */
     jobs: {
-      'seedance-25': '{n} × Seedance 2.5 clip (5 s, 480p)',
-      'seedance-20-fast': '{n} × Seedance 2.0 Fast clip (5 s, 720p)',
-      banana: '{n} × Nano Banana 2.1 image (1K)',
+      video: '{n} videos, 10 s, 720p, with sound',
+      fast: '{n} fast videos, 5 s, 720p',
+      image: '{n} images, 1K',
     },
     unlimited: 'Unlimited, relaxed queue, fair use',
     unlimitedNone: 'No unlimited models',
+    /** One line per group of unlimited models. `{n}` models, `{tier}` the setting, `{s}` seconds. */
+    unlimitedImage: { one: 'An image model at {tier}', many: '{n} image models at {tier}' },
+    unlimitedVideo: { one: 'A video model at {tier}, up to {s} s', many: '{n} video models at {tier}, up to {s} s' },
     parallel: 'Jobs at once: {n}',
     parallelSeat: 'Jobs at once: {n} per seat, up to {max}',
     seats: '{min} to {max} seats',
     features: {
       free: ['Every model', 'Watermark on exports', 'No API keys'],
-      paid: ['Commercial use, no watermark', 'API, MCP and CLI', 'Your own provider keys', 'Cloud Connect for your own server', 'Posting through ViceVox'],
-      team: ['One shared usage pool', 'Roles and approvals', 'White label'],
-      scale: ['Priority queue', 'Unused first-month usage rolls over once'],
-      enterprise: ['A budget set for your team', 'Any number of seats', 'Invoice billing'],
+      paid: ['Commercial use, no watermark', 'API, MCP and CLI', 'Your own provider keys', 'Posting through ViceVox'],
+      team: ['One shared credit pool', 'Roles and approvals', 'White label'],
+      scale: ['Priority queue', 'Unused first-month credits roll over once'],
+      enterprise: ['Any number of seats', 'Invoice billing'],
     },
     start: 'Start free',
     choose: 'Choose {plan}',
     contact: 'Contact sales',
-    selfHost: {
-      name: 'Self-host',
-      price: 'Free forever',
-      blurb: 'Your server, your keys.',
-      points: ['Every feature', 'Any provider: OpenRouter, fal, Replicate, direct APIs, a local GPU', 'No limits, unlimited seats', 'AGPL-3.0, one Docker image'],
-      cta: 'Self-host Looptake',
-    },
-    compare: {
-      title: 'Looptake and Higgsfield, side by side',
-      lede: 'Higgsfield figures are from its pricing page and help center, read on {date}. Monthly price first, then the price a month billed yearly.',
-      us: 'Looptake',
-      them: 'Higgsfield',
-      sources: 'Sources',
-      /** Row labels, in order. */
-      rows: {
-        entry: 'Entry plan',
-        mid: 'Mid plan',
-        top: 'Top individual plan',
-        team: 'Team, per seat',
-        scale: 'Scale, per seat',
-        usage: 'How usage works',
-        unlimited: 'Unlimited',
-        agents: 'Through MCP and CLI',
-        failed: 'A failed job',
-        cancel: 'Cancel a running job',
-        training: 'Training on your content',
-      },
-      /** `{m}` monthly, `{y}` yearly a month. */
-      price: '{m}, or {y} yearly',
-      ours: {
-        usage: 'A usage bar that resets every month. No credits.',
-        unlimited: 'Relaxed queue, fair use, in the app, the API and MCP',
-        agents: 'Same plan, same unlimited queue',
-        failed: 'Costs nothing',
-        cancel: 'Yes',
-        training: 'Never',
-      },
-      theirs: {
-        top: '{m}, or {y} yearly, for 3,000 credits',
-        usage: 'Credits that reset each cycle with no rollover. Credit packs expire in 90 days.',
-        unlimited: 'Selected models for set periods, web only, standard queue',
-        agents: 'MCP and CLI always use credits',
-        failed: 'Refunded for most models',
-        cancel: 'Only while queued',
-        training: 'Allowed unless you delete it, except on Enterprise',
-      },
-    },
     faqTitle: 'Pricing questions',
     faq: [
-      { q: 'Are there credits?', a: 'No. Each plan has a usage bar that resets every month. You never buy, count or lose credits.' },
+      {
+        q: 'How do credits work?',
+        a: 'Each plan gives credits every month. Every job shows its credits before it runs. A 10-second 720p video with sound is {video} credits. A 1K image is about {image}.',
+      },
+      { q: 'Do credits roll over?', a: 'No. Credits reset each month. On Scale, unused credits from the first month roll over once.' },
+      {
+        q: 'Can I buy more credits?',
+        a: 'No top-ups and no credit packs. Move up a plan, run an unlimited model, use your own provider keys, or wait for the reset.',
+      },
       {
         q: 'What does unlimited mean?',
-        a: 'Jobs on the unlimited models never count against your usage. They run in a relaxed queue, one at a time, after normal jobs. Fair use: after {images} images or {video} video drafts in a day, relaxed jobs wait {wait} minutes between runs.',
+        a: 'Jobs on the unlimited models use no credits. They run in a relaxed queue, one at a time, after normal jobs. Fair use: after {images} images or {drafts} video drafts in a day, relaxed jobs wait {wait} minutes between runs.',
       },
-      {
-        q: 'What happens when my usage runs out?',
-        a: 'Run on an unlimited model, use your own provider keys, move up a plan, or wait for the reset. There is no overage and no top-up.',
-      },
-      { q: 'Can I use my own provider keys?', a: 'Yes, on every paid plan. Jobs on your own keys never count against your usage.' },
+      { q: 'Can I use my own provider keys?', a: 'Yes, on every paid plan. Jobs on your own keys use no credits.' },
+      { q: 'What does a failed job cost?', a: 'Nothing. You get the credits back. You can also cancel a job while it runs.' },
       { q: 'Can I cancel any time?', a: 'Yes. Your plan runs to the end of the period you paid for, then stops.' },
-      { q: 'What does a failed job cost?', a: 'Nothing. You can also cancel a job while it runs.' },
       {
         q: 'How do business plans work?',
-        a: 'Team and Scale price by the seat. Every seat adds usage and jobs at once to one pool the whole team shares.',
-      },
-      {
-        q: 'Is self-hosting really free?',
-        a: 'Yes. Looptake is AGPL-3.0. Run it on your server with your own keys: no plan, no limits, no billing. See [self-host]({openSourceHref}).',
-      },
-      {
-        q: 'Can my self-hosted server use Cloud features?',
-        a: 'Yes. With a Looptake Cloud key from any paid plan, your server can use pooled model prices and the unlimited queue.',
+        a: 'Team and Scale price by the seat. Every seat adds credits and jobs at once to one pool the whole team shares.',
       },
     ],
     close: {
       title: 'Start free. Pick a plan later.',
-      lede: 'The Free plan runs every model. No card.',
+      lede: 'The Free plan gives {n} credits a month on every model. No card.',
     },
-  },
-
-  models: {
-    title: 'AI image, video and audio models and their prices',
-    description:
-      'Browse {count} AI image, video and audio models from {labs} labs: what each one is best for, what it can do and what it costs. Self-host or use Looptake Cloud.',
-    kicker: 'Models',
-    heading: '{count} models. Every price on the page.',
-    lede: 'Every model in Looptake, with what it does best and its provider price per tier. Bring your own keys or use Looptake Cloud.',
-    pricing: 'Pricing',
-    listName: 'AI models on Looptake',
-    all: 'All models',
-    filter: 'Filter models',
-    search: 'Search models',
-    placeholder: 'Search by name, lab or use',
-    sort: 'Sort',
-    sorts: { featured: 'Featured first', price: 'Lowest price first', priceDesc: 'Highest price first', name: 'Name' },
-    kind: 'Kind',
-    allKinds: 'All',
-    tags: 'Tags',
-    count: '{shown} of {total} models',
-    total: '{count} models',
-    empty: 'No model matches. Clear a filter to see more.',
-    from: 'from',
-    tiers: 'Price per tier',
-    capabilities: 'Capabilities',
-    job: '{job} from {price}',
-    oneImage: '1 image',
-    run: 'Run in the Lab',
-    runLabel: 'Run {model} in the Lab',
-    details: 'Details',
-    detailsLabel: '{model} details',
-    /** Model pages are in English; each card says so in the reader's language. */
-    englishNote: 'Model pages are in English.',
   },
 
   notFound: {
@@ -447,7 +367,7 @@ export const en = {
     links: [
       { title: 'AI video generator', blurb: 'One idea in, a finished video out.' },
       { title: 'How it works', blurb: 'From prompt to posted video.' },
-      { title: 'Pricing', blurb: 'Plans with no credits, and free self-hosting.' },
+      { title: 'Pricing', blurb: 'Monthly credits on every model.' },
       { title: 'For agencies', blurb: 'Client workspaces and white label.' },
       { title: 'Free tools', blurb: 'Hook analyzer, caption checker and more.' },
       { title: 'Blog', blurb: 'Hooks, formats and posting.' },
@@ -456,22 +376,8 @@ export const en = {
     ],
   },
 
-  /** Catalog tags, for the filter chips on /models. */
-  tags: record(
-    [...new Set(CATALOG.models.flatMap((m) => m.tags))],
-    (t) => t,
-    (t) => (t.charAt(0).toUpperCase() + t.slice(1)).replace(/-/g, ' '),
-  ),
-
   /** Showcase clip titles and hooks, keyed by slug. A clip with no translation shows English. */
   showcase: record(SHOWCASE, (c) => c.slug, (c) => ({ title: c.title, hook: c.hook })),
-
-  /** Each model's best-for line, keyed by catalog id. A model with no translation shows English. */
-  bestFor: record(
-    CATALOG.models.filter((m) => m.bestFor),
-    (m) => m.id,
-    (m) => m.bestFor ?? '',
-  ),
 };
 
 export type Dict = typeof en;

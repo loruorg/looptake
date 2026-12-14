@@ -46,23 +46,23 @@ test('isLocale accepts the site languages only', () => {
 test('splitPath reads the language and the English path', () => {
   assert.deepEqual(splitPath('/ja/pricing'), { lang: 'ja', path: '/pricing' });
   assert.deepEqual(splitPath('/ja'), { lang: 'ja', path: '/' });
-  assert.deepEqual(splitPath('/zh-tw/models.html'), { lang: 'zh-tw', path: '/models' });
+  assert.deepEqual(splitPath('/zh-tw/pricing.html'), { lang: 'zh-tw', path: '/pricing' });
   assert.deepEqual(splitPath('/pricing/'), { lang: 'en', path: '/pricing' });
   assert.deepEqual(splitPath('/'), { lang: 'en', path: '/' });
-  assert.deepEqual(splitPath('/models/google/veo-3.1'), { lang: 'en', path: '/models/google/veo-3.1' });
+  assert.deepEqual(splitPath('/blog/ai-video-looks'), { lang: 'en', path: '/blog/ai-video-looks' });
 });
 
-test('the translated pages are home, pricing and the models index', () => {
-  assert.deepEqual([...TRANSLATED_PATHS], ['/', '/pricing', '/models']);
-  assert.ok(isTranslated('/models?kind=video'));
-  assert.ok(!isTranslated('/models/google/veo-3.1'));
+test('the translated pages are home and pricing', () => {
+  assert.deepEqual([...TRANSLATED_PATHS], ['/', '/pricing']);
+  assert.ok(isTranslated('/pricing?plan=plus'));
+  assert.ok(!isTranslated('/pricing/plus'));
   assert.ok(!isTranslated('/blog'));
 });
 
 test('localizeHref prefixes translated pages and keeps every other link English', () => {
   assert.equal(localizeHref('/', 'de'), '/de');
   assert.equal(localizeHref('/pricing', 'de'), '/de/pricing');
-  assert.equal(localizeHref('/models?kind=image#list', 'ko'), '/ko/models?kind=image#list');
+  assert.equal(localizeHref('/pricing?plan=plus#faq', 'ko'), '/ko/pricing?plan=plus#faq');
   assert.equal(localizeHref('/blog', 'ko'), '/blog');
   assert.equal(localizeHref('/app/lab?recipe=x', 'ja'), '/app/lab?recipe=x');
   assert.equal(localizeHref('/pricing', 'en'), '/pricing');

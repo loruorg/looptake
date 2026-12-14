@@ -34,7 +34,7 @@ export const LOCALE_INFO: Record<Locale, LocaleInfo> = {
 };
 
 /** Pages that exist in every language, as English paths. */
-export const TRANSLATED_PATHS = ['/', '/pricing', '/models'] as const;
+export const TRANSLATED_PATHS = ['/', '/pricing'] as const;
 
 export function isLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);

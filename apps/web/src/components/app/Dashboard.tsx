@@ -19,7 +19,7 @@ import {
   renderStatusWord,
   type Tone,
 } from '../../lib/posts';
-import { OUT_OF_USAGE, isUsedUp, parseUsage, usageLine } from '../../lib/usage';
+import { OUT_OF_USAGE, credits, isUsedUp, parseUsage, usageLine } from '../../lib/usage';
 import type { Usage } from '../../lib/usage';
 import { EMPTY_MEDIA, TOOL_MEDIA } from '../../data/toolMedia';
 import type { EmptyMedia } from '../../data/toolMedia';
@@ -1026,7 +1026,9 @@ function Board({ data, connected, expired, reload }: BoardProps) {
               <p className="lt-stat-value">{usageLine(data.usage)}</p>
             ) : (
               <>
-                <p className="lt-stat-value">{Math.round(data.usage.percentUsed ?? 0)}%</p>
+                <p className="lt-stat-value">
+                  {data.usage.balance ? `${credits(data.usage.balance.left)} credits left` : 'Credits'}
+                </p>
                 {isUsedUp(data.usage) ? (
                   <p className="lt-dim">{OUT_OF_USAGE}</p>
                 ) : (

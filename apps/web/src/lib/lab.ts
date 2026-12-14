@@ -298,8 +298,8 @@ export interface QuoteRequest {
 export interface Quote {
   /** `metered`, `relaxed` or `own_keys`. */
   lane: string;
-  /** The share of the month the job takes. Null with billing off. */
-  percentOfBudget: number | null;
+  /** The credits the job takes. Null with billing off. */
+  credits: number | null;
   /** How many more like it fit in the month. Null when it does not count. */
   moreLikeThis: number | null;
   /** The provider cost, with billing off only. */
@@ -321,7 +321,7 @@ export async function quote(body: QuoteRequest, signal?: AbortSignal): Promise<Q
   const usage = field(data, 'usage');
   return {
     lane: text(usage, 'lane') ?? 'metered',
-    percentOfBudget: number(usage, 'percentOfBudget'),
+    credits: number(usage, 'credits'),
     moreLikeThis: number(usage, 'moreLikeThis'),
     costUsd: number(usage, 'costUsd'),
     estimate: field(data, 'priceIsEstimate') === true,

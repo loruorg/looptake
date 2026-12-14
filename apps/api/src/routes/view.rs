@@ -697,15 +697,12 @@ pub fn content(row: &looptake_db::content::Content) -> Value {
     })
 }
 
-/// A share of the budget or a provider cost, as the mode shows usage: a percentage in the cloud
-/// (never an amount), USD with billing off.
+/// Credits or a provider cost, as the mode shows usage: credits in the cloud, USD with billing
+/// off.
 #[must_use]
 pub fn usage_amount(allowance: &looptake_core::Allowance, micros: i64) -> Value {
     match allowance.budget() {
-        Some(budget) => json!({
-            "percentOfBudget": looptake_core::Meter { used: micros.max(0), budget: Some(budget) }
-                .percent_used(),
-        }),
+        Some(_) => json!({ "credits": looptake_core::credits_for(micros) }),
         None => json!({ "costUsd": looptake_core::usd_of(micros) }),
     }
 }
@@ -739,8 +736,8 @@ pub fn usage_entry(
 
 /// The plan, the period and the meter: `GET /usage`, the billing screen and `GET /me` share it.
 ///
-/// In the cloud the meter is a percentage and nothing is an amount. With billing off there is no
-/// plan, and the period's provider cost is shown in USD.
+/// In the cloud the meter is credits: used, total and left. With billing off there is no plan, and
+/// the period's provider cost is shown in USD.
 #[must_use]
 pub fn usage_summary(
     allowance: &looptake_core::Allowance,
@@ -763,7 +760,7 @@ pub fn usage_summary(
         "billing": if allowance.plan().is_some() { "plans" } else { "off" },
         "plan": plan,
         "period": { "start": stamp(reading.period.start), "end": stamp(reading.period.end) },
-        "percentUsed": reading.meter.percent_used(),
+        "balance": reading.meter.credits(),
         "costUsd": reading.meter.budget.is_none().then(|| looptake_core::usd_of(reading.meter.used)),
         "parallelJobs": allowance.parallel_jobs(),
         "seats": allowance.seats(),
@@ -779,7 +776,7 @@ pub fn threshold_payload(
 ) -> Value {
     json!({
         "threshold": threshold,
-        "percentUsed": meter.percent_used(),
+        "balance": meter.credits(),
         "plan": allowance.plan().map(looptake_core::PlanId::as_str),
         "periodStart": stamp(allowance.period().start),
         "periodEnd": stamp(allowance.period().end),

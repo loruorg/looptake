@@ -9,14 +9,14 @@ import {
   TEAM_LIMITS,
   quotaLabel,
 } from '../../../data/plans';
-import { CLOUD_PLANS, modelName } from '../../../data/cloudPlans';
+import { CLOUD_PLANS, REFERENCE_JOBS, unlimitedText } from '../../../data/cloudPlans';
 import { ERROR_TYPES } from '../../../data/api-spec';
 import { HOLD_FACTOR } from '../../../lib/director';
 import { API_BASE } from '../../../lib/site';
 
 const toc = [
   { id: 'plans', label: 'Plans' },
-  { id: 'usage', label: 'Usage' },
+  { id: 'credits', label: 'Credits' },
   { id: 'unlimited', label: 'Unlimited models' },
   { id: 'billing', label: 'Billing' },
   { id: 'self-hosted', label: 'Self-hosted' },
@@ -67,6 +67,7 @@ const sold = CLOUD_PLANS.filter((plan) => plan.monthly !== null);
           <th scope="col">Plan</th>
           <th scope="col" class="lt-num">Monthly</th>
           <th scope="col" class="lt-num">Yearly, a month</th>
+          <th scope="col" class="lt-num">Credits a month</th>
           <th scope="col" class="lt-num">Jobs at once</th>
         </tr>
       </thead>
@@ -81,6 +82,10 @@ const sold = CLOUD_PLANS.filter((plan) => plan.monthly !== null);
               </td>
               <td class="lt-num">${plan.yearly}</td>
               <td class="lt-num">
+                {(plan.credits ?? 0).toLocaleString('en-US')}
+                {plan.audience === 'business' && ' a seat'}
+              </td>
+              <td class="lt-num">
                 {plan.parallel}
                 {plan.audience === 'business' && ` a seat, up to ${plan.parallelMax}`}
               </td>
@@ -90,44 +95,56 @@ const sold = CLOUD_PLANS.filter((plan) => plan.monthly !== null);
       </tbody>
     </table>
   </div>
-  <p>Enterprise is agreed with sales. Team and Scale share one pool across their seats.</p>
+  <p>Enterprise is agreed with sales. Team and Scale share one credit pool across their seats.</p>
 
-  <h2 id="usage">Usage</h2>
+  <h2 id="credits">Credits</h2>
   <p>
-    Each plan includes a monthly amount of model usage at the provider’s price. The app and the API
-    show it as a share of the month: a bar that resets each period, and before a run, about how much
-    of the month the run takes and about how many more like it fit. A yearly plan resets on the same
-    day each month.
+    Each plan gives credits every month. Every model job takes credits by its list price: video by
+    the second, images by the picture, speech by the character. The app, the API, the CLI and MCP
+    show the credits of a job before it runs, and the month as used of total credits. Credits reset
+    each period, and a yearly plan resets on the same day each month. There are no top-ups and no
+    credit packs.
   </p>
+  <ul>
+    {
+      REFERENCE_JOBS.map((job) => (
+        <li>
+          {job.id === 'image' ? `An image at ${job.tier}` : `A ${job.seconds} s video at ${job.tier}${job.id === 'video' ? ' with sound' : ', fast'}`}:{' '}
+          about {job.credits.toLocaleString('en-US')} credits
+        </li>
+      ))
+    }
+  </ul>
   <p>
     {CLAIMS.billing} A job holds {HOLD_FACTOR} times its quote while it runs, so parallel jobs cannot
     use more than is left. It settles at the provider’s receipt, and the rest is released.
   </p>
   <p>
-    When the month is used up, a job answers <code>402 usage_limit_reached</code> and nothing runs.
+    When the month’s credits are used up, a job answers <code>402 usage_limit_reached</code> and nothing runs.
     Then run on an unlimited model, use your own provider keys, upgrade, or wait for the reset. There
-    is no overage and no top-up. Jobs on your own provider keys never count.
+    is no overage and no top-up. Jobs on your own provider keys use no credits.
   </p>
-  <p>The language-model calls below are counted at their receipt.</p>
+  <p>The language-model calls below take credits at their receipt.</p>
   <ul>{LANGUAGE_MODEL_ENDPOINTS.map((e) => <li><code>{e}</code></li>)}</ul>
 
   <h2 id="unlimited">Unlimited models</h2>
   <p>
-    Paid plans run some models without counting them, at the settings below. {FAIR_USE_TEXT}
+    Paid plans run some models without credits, at the settings below. {FAIR_USE_TEXT}
     Relaxed jobs run after other jobs. See the <a href="/terms">terms</a>.
   </p>
   <ul>
     {
       sold
-        .filter((plan) => plan.unlimitedImages.length + plan.unlimitedVideo.length > 0)
+        .filter((plan) => plan.unlimited.length > 0)
         .map((plan) => (
           <li>
             <strong>{plan.name}</strong>:{' '}
-            {[...plan.unlimitedImages, ...plan.unlimitedVideo].map((u) => `${modelName(u.model)} (${u.setting})`).join(', ')}
+            {plan.unlimited.map(unlimitedText).join(', ')}
           </li>
         ))
     }
   </ul>
+  <p><code>GET /usage</code> lists the unlimited models of your plan by id.</p>
 
   <h2 id="billing">Billing</h2>
   <p>
@@ -140,9 +157,10 @@ const sold = CLOUD_PLANS.filter((plan) => plan.monthly !== null);
     fixed by then, the team moves to Free.
   </p>
   <p>
-    The webhook <code>usage.threshold</code> fires once a period at 80% and at 100% of the month. Its
-    data is <code>threshold</code>, <code>percentUsed</code>, <code>plan</code>,
-    <code>periodStart</code> and <code>periodEnd</code>.
+    The webhook <code>usage.threshold</code> fires once a period at 80% and at 100% of the month’s
+    credits. Its data is <code>threshold</code>, <code>balance</code> (credits <code>used</code>,
+    <code>total</code> and <code>left</code>), <code>plan</code>, <code>periodStart</code> and
+    <code>periodEnd</code>.
   </p>
 
   <h2 id="self-hosted">Self-hosted</h2>
@@ -158,8 +176,9 @@ const sold = CLOUD_PLANS.filter((plan) => plan.monthly !== null);
 
   <h2 id="read">Read the usage</h2>
   <p>
-    <code>GET /usage</code> needs <code>usage:read</code>. It returns the plan, the period, the share
-    of the month used, the unlimited models and about how many more of a few common jobs fit.
+    <code>GET /usage</code> needs <code>usage:read</code>. It returns the plan, the period, the
+    <code>balance</code> in credits (<code>used</code>, <code>total</code>, <code>left</code>), the
+    unlimited models, and the credits and about how many more of a few common jobs fit.
     <code>GET /me</code> shows the same summary. <code>GET /billing/invoices</code> lists the Stripe
     invoices.
   </p>

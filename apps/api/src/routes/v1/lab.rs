@@ -2804,7 +2804,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn a_quote_is_a_share_of_the_month_and_never_an_amount_in_the_cloud() {
+    async fn a_quote_is_credits_and_never_an_amount_in_the_cloud() {
         let harness = Harness::new().await;
         let reply = harness
             .post(
@@ -2815,8 +2815,8 @@ mod tests {
         assert_eq!(reply.status, 200, "{:?}", reply.body());
         let usage = &reply.data()["usage"];
         assert_eq!(usage["lane"], "metered");
-        // $0.4112 of Ultra's $50: 0.8%.
-        assert_eq!(usage["percentOfBudget"], json!(0.8));
+        // $0.4112 of provider cost: 42 credits, rounded up.
+        assert_eq!(usage["credits"], json!(42));
         assert_eq!(usage["moreLikeThis"], json!(121));
         assert!(usage["costUsd"].is_null());
         assert_eq!(reply.data()["priceIsEstimate"], json!(false));
@@ -2829,7 +2829,7 @@ mod tests {
             )
             .await;
         assert_eq!(relaxed.data()["usage"]["lane"], "relaxed");
-        assert_eq!(relaxed.data()["usage"]["percentOfBudget"], json!(0.0));
+        assert_eq!(relaxed.data()["usage"]["credits"], json!(0));
 
         let unknown = harness
             .post("/api/v1/models/quote", json!({ "model": "nobody/nothing" }))
@@ -2848,7 +2848,7 @@ mod tests {
             .await;
         let usage = &reply.data()["usage"];
         assert_eq!(usage["costUsd"], json!(0.4112));
-        assert!(usage["percentOfBudget"].is_null());
+        assert!(usage["credits"].is_null());
     }
 
     #[tokio::test]
@@ -2861,8 +2861,8 @@ mod tests {
             )
             .await;
         assert_eq!(quoted.status, 200, "{:?}", quoted.body());
-        // $0.03168 for the picture made and $0.0538 for each picture sent: $0.13928 of $50.
-        assert_eq!(quoted.data()["usage"]["percentOfBudget"], json!(0.2));
+        // $0.03168 for the picture made and $0.0538 for each picture sent: $0.13928, 14 credits.
+        assert_eq!(quoted.data()["usage"]["credits"], json!(14));
 
         let photo = "https://cdn.example.com/cup.png";
         let run = harness

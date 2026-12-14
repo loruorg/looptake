@@ -1,8 +1,7 @@
 /**
- * The team's plan and usage as the app shows them: a share of the month on Looptake Cloud, the
- * provider cost with billing off. Reads the `usage` document that `GET /me`, `GET /usage` and the
- * billing screen share, and asks the API what a priced run would take of the month
- * (`POST /billing/estimate`), so the budget never reaches the browser.
+ * The team's plan and usage as the app shows them: credits on Looptake Cloud, the provider cost
+ * with billing off. Reads the `usage` document that `GET /me`, `GET /usage` and the billing screen
+ * share, and asks the API what a priced run would take in credits (`POST /billing/estimate`).
  */
 import { SESSION_API, apiRequest, field } from './api';
 import { formatUsd } from './catalog';
@@ -21,14 +20,21 @@ export interface UsagePlan {
   readonly managedByStripe: boolean;
 }
 
+/** The month in credits. */
+export interface Balance {
+  readonly used: number;
+  readonly total: number;
+  readonly left: number;
+}
+
 export interface Usage {
   /** `off` on a self-hosted server without Stripe: no plan, no limit. */
   readonly billing: 'plans' | 'off';
   readonly plan: UsagePlan | null;
   readonly periodStart: string;
   readonly periodEnd: string;
-  /** The share of the month used, one decimal. Null with billing off. */
-  readonly percentUsed: number | null;
+  /** The month's credits. Null with billing off. */
+  readonly balance: Balance | null;
   /** The month's provider cost, with billing off only. */
   readonly costUsd: number | null;
   readonly parallelJobs: number | null;
@@ -36,6 +42,23 @@ export interface Usage {
 
 const text = (value: unknown): string | null => (typeof value === 'string' && value.length > 0 ? value : null);
 const num = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null);
+
+/** Reads a `balance` object, or null when it is not one. */
+export function parseBalance(raw: unknown): Balance | null {
+  const used = num(field(raw, 'used'));
+  const total = num(field(raw, 'total'));
+  const left = num(field(raw, 'left'));
+  return used === null || total === null || left === null ? null : { used, total, left };
+}
+
+/** "1,200": a whole number of credits. */
+export const credits = (n: number): string => Math.round(n).toLocaleString('en-US');
+
+/** The share of the month's credits used, from 0 to 1. */
+export function usedShare(balance: Balance | null): number {
+  if (!balance) return 0;
+  return balance.total <= 0 ? 1 : Math.min(1, Math.max(0, balance.used / balance.total));
+}
 
 /** Reads a `usage` document, or null when it is not one. */
 export function parseUsage(raw: unknown): Usage | null {
@@ -60,7 +83,7 @@ export function parseUsage(raw: unknown): Usage | null {
         : null,
     periodStart: text(field(period, 'start')) ?? '',
     periodEnd: text(field(period, 'end')) ?? '',
-    percentUsed: num(field(raw, 'percentUsed')),
+    balance: parseBalance(field(raw, 'balance')),
     costUsd: num(field(raw, 'costUsd')),
     parallelJobs: num(field(raw, 'parallelJobs')),
   };
@@ -72,16 +95,18 @@ export function resetDay(usage: Usage): string {
   return Number.isNaN(end.getTime()) ? '' : end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-/** "Plus: 37% used, resets Jan 4", or "$12.40 this month" with billing off. */
+/** "Plus: 820 of 2,200 credits used, resets Jan 4", or "$12.40 this month" with billing off. */
 export function usageLine(usage: Usage): string {
   if (usage.billing === 'off') return `${formatUsd(usage.costUsd ?? 0)} provider cost this month`;
   const name = usage.plan?.name ?? 'Free';
-  return `${name}: ${Math.round(usage.percentUsed ?? 0)}% used, resets ${resetDay(usage)}`;
+  const b = usage.balance;
+  const used = b ? `${credits(b.used)} of ${credits(b.total)} credits used` : 'credits unknown';
+  return `${name}: ${used}, resets ${resetDay(usage)}`;
 }
 
-/** True when the month's usage is gone: only unlimited models and own keys still run. */
+/** True when the month's credits are gone: only unlimited models and own keys still run. */
 export function isUsedUp(usage: Usage): boolean {
-  return usage.billing === 'plans' && (usage.percentUsed ?? 0) >= 100;
+  return usage.billing === 'plans' && usage.balance !== null && usage.balance.left <= 0;
 }
 
 /** One job of a run as the run bar priced it. */
@@ -95,9 +120,10 @@ export interface PricedItem {
 
 /** What a priced run would take of the month. */
 export interface Share {
-  readonly percentUsed: number | null;
-  /** Null with billing off. */
-  readonly percentOfBudget: number | null;
+  /** The month's credits. Null with billing off. */
+  readonly balance: Balance | null;
+  /** The credits this run takes. Null with billing off. */
+  readonly credits: number | null;
   /** Null when nothing counts, or with billing off. */
   readonly moreLikeThis: number | null;
   /** The provider cost, with billing off only. */
@@ -106,25 +132,25 @@ export interface Share {
   readonly relaxedItems: number;
 }
 
-/** Asks the API what these items would take of the month. */
+/** Asks the API what these items would take, in credits. */
 export async function estimateShare(items: readonly PricedItem[], signal?: AbortSignal): Promise<Share> {
   const data = await apiRequest('POST', `${SESSION_API}/billing/estimate`, { body: { items }, signal });
   return {
-    percentUsed: num(field(data, 'percentUsed')),
-    percentOfBudget: num(field(data, 'percentOfBudget')),
+    balance: parseBalance(field(data, 'balance')),
+    credits: num(field(data, 'credits')),
     moreLikeThis: num(field(data, 'moreLikeThis')),
     costUsd: num(field(data, 'costUsd')),
     relaxedItems: num(field(data, 'relaxedItems')) ?? 0,
   };
 }
 
-/** "About 2% of your month · about 23 more like this", "Unlimited, relaxed queue", or a cost. */
+/** "152 credits · about 23 more like this", "Unlimited, relaxed queue", or a cost. */
 export function shareLine(share: Share, items: number): string {
   if (share.costUsd !== null) return `${formatUsd(share.costUsd)} provider cost`;
   if (items > 0 && share.relaxedItems === items) return 'Unlimited, relaxed queue';
-  const percent = share.percentOfBudget ?? 0;
-  const of = percent < 1 ? 'Under 1% of your month' : `About ${Math.round(percent)}% of your month`;
-  return share.moreLikeThis === null ? of : `${of} · about ${share.moreLikeThis.toLocaleString('en-US')} more like this`;
+  const n = share.credits ?? 0;
+  const cost = `${credits(n)} ${n === 1 ? 'credit' : 'credits'}`;
+  return share.moreLikeThis === null ? cost : `${cost} · about ${share.moreLikeThis.toLocaleString('en-US')} more like this`;
 }
 
 /** The four ways on when the month's usage is gone. */
@@ -137,4 +163,4 @@ export const OUT_OF_USAGE_CHOICES: readonly { readonly label: string; readonly h
 
 /** The sentence for a run the month cannot cover. */
 export const OUT_OF_USAGE =
-  "This month's usage is used up. Run on an unlimited model, use your own provider keys, upgrade, or wait for the reset.";
+  "This month's credits are used up. Run on an unlimited model, use your own provider keys, upgrade, or wait for the reset.";

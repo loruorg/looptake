@@ -295,9 +295,9 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     transcribe, or per music track. Speech models also list their stock <code>voices</code>, and
     whether they clone a voice (<code>voiceCloning</code>) or voice a dialogue
     (<code>multiSpeaker</code>). It needs no key. The list price is what a job uses of a plan: there
-    is no markup. <code>POST /models/quote</code> answers what one job takes of the month:
+    is no markup. <code>POST /models/quote</code> answers the credits one job takes before it runs:
     <code>usage.lane</code> (<code>metered</code>, or <code>relaxed</code> for an unlimited model),
-    <code>usage.percentOfBudget</code> and <code>usage.moreLikeThis</code>, or
+    <code>usage.credits</code> and <code>usage.moreLikeThis</code>, or
     <code>usage.costUsd</code> on a self-hosted server with billing off. Where a provider charges for the
     pictures a job sends, <code>price.imageInputUsd</code> is the price of one, and a run’s quote
     adds it once for each reference, frame and picture to edit. For a model that bills pictures by
