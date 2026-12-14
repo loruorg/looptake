@@ -5,7 +5,7 @@ metaTitle: "How to Make AI Product Videos for Ecommerce"
 published: 2026-09-25
 updated: 2026-12-05
 keywords: [ai product videos, ai product video generator, ecommerce product videos, product videos for tiktok, ai video for shopify products]
-related: [best-ai-image-model-for-product-photos, ai-ugc-ads, ai-spokesperson-videos-for-ads]
+related: [how-to-prompt-realistic-ai-photos, ai-ugc-ads, ai-spokesperson-videos-for-ads]
 image: https://cdn.looptake.com/media/blog/how-to-make-ai-product-videos-for-ecommerce/cover.webp
 imageAlt: "A woman sets up a camera on a tripod over ceramic products on a table in a bright room."
 draft: false
@@ -45,8 +45,8 @@ Connect a TikTok, Instagram or YouTube account through ViceVox so finished video
 
 Looptake treats three kinds of work differently.
 
-- Generating: [Looptake's FAQ](/faq) says your plan's usage covers every model call, meaning clips, images, voice, music and avatars.
-- Scripting: the same page says writing and planning by a language model (scripts, hooks, captions and briefs) also count against your plan's usage.
+- Generating: [Looptake's FAQ](/faq) says your plan's credits cover every model call, meaning clips, images, voice, music and avatars.
+- Scripting: the same page says writing and planning by a language model (scripts, hooks, captions and briefs) also take credits.
 - Editing and publishing: scheduling, posting, editing and analytics use none.
 
 [Looptake's pricing page](/pricing) states that a failed job costs nothing. It also Current prices are on that page.
@@ -89,11 +89,11 @@ You make an AI product video in seven steps, from choosing one SKU and one momen
 
  That is 5 + 8 + 27 + 10 = 50 words.
 
-3. Prepare the photo by five rules, ordered by how much damage each prevents: fill the frame, use flat even light, face the label toward the camera, keep one product per image, and export full resolution, not the storefront thumbnail. When it worked, you can read the label at 100% zoom. Which image model to use for the packshot itself is covered in [the best AI image model for product photos](/blog/best-ai-image-model-for-product-photos).
+3. Prepare the photo by five rules, ordered by how much damage each prevents: fill the frame, use flat even light, face the label toward the camera, keep one product per image, and export full resolution, not the storefront thumbnail. When it worked, you can read the label at 100% zoom. For prompts that keep a packshot real, see [how to prompt realistic AI photos](/blog/how-to-prompt-realistic-ai-photos).
 
 4. Attach the real photo as a reference. A text-only prompt makes the model invent your packaging. When it worked, the first test clip shows your own label.
 
-5. Generate short clips with a catalog video model. The [model catalog](/models) lists Kling 3.0 Pro for sharp, stable motion and good product shots. Veo 3.1 and Seedance 2.0 are also worth a test. Word the prompt as subject, action, camera and light, and state the product name and color:
+5. Generate short clips with two or three video models at once in the Lab. Pick models marked for realism and product shots. Word the prompt as subject, action, camera and light, and state the product name and color:
 
  "A matte green insulated lunch box with two compartments sits on a wooden kitchen counter. The lid opens to show both compartments. Slow push-in, soft window light."
 

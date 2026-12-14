@@ -20,7 +20,7 @@ const ROWS = [
     topic: 'Credits',
     them: `Subscription credits reset each cycle with no rollover. Credit packs expire after ${HIGGSFIELD_RULES.packDays} days.`,
     src: SRC.credits,
-    us: 'No credits at all. A usage bar that resets every month.',
+    us: 'Monthly credits, and every job shows its credits before it runs. No packs to expire.',
   },
   {
     topic: 'Unlimited',
@@ -32,7 +32,7 @@ const ROWS = [
     topic: 'Agents',
     them: 'MCP, CLI, Canvas and Supercomputer never use Unlimited or free generations.',
     src: SRC.uses,
-    us: 'Agents use the same plan and the same unlimited queue.',
+    us: 'Agents use the same credits and the same unlimited queue.',
   },
   {
     topic: 'Stopping a job',
@@ -44,7 +44,7 @@ const ROWS = [
     topic: 'Failed jobs',
     them: 'Refunded automatically for most models.',
     src: SRC.failed,
-    us: 'A failed job costs nothing.',
+    us: 'A failed job costs nothing. Every model, every time.',
   },
   {
     topic: 'Refunds',
@@ -62,18 +62,18 @@ const ROWS = [
 
 const page: Page = {
   slug: 'higgsfield-alternative',
-  title: 'The Higgsfield alternative with no credits.',
-  metaTitle: 'Higgsfield Alternative: No Credits, Open Source | Looptake',
+  title: 'The Higgsfield alternative that runs unlimited everywhere.',
+  metaTitle: 'Higgsfield Alternative: Unlimited in API and MCP | Looptake',
   metaDescription:
-    'Looptake is the Higgsfield alternative with no credits: a usage bar, unlimited in the API and MCP, cancel running jobs, and an open-source app you can self-host.',
-  lede: 'Higgsfield credits reset every month, and its unlimited runs only on its website. Looptake has no credits, the same unlimited queue for your agents, and the whole studio is open source.',
+    'Looptake is the Higgsfield alternative with unlimited models in the app, the API and MCP, credits shown before every job, and running jobs you can cancel.',
+  lede: 'Higgsfield’s unlimited runs only on its website, and its agents always pay. Looptake runs unlimited models in the app, the API and MCP, and shows the credits of every job before it runs.',
   hero: clipsOf(['rooftop-cutscene', 'grandma-getaway', 'dragon-night-market']),
   note: `Higgsfield facts are from its pricing page and help center, read on ${HIGGSFIELD_CHECKED}.`,
   sections: [
     {
       title: 'Why people look for a Higgsfield alternative',
       body: [
-        'Higgsfield packs many models and one-click apps into one site. The friction is in the rules around them: credits that reset, packs that expire, an unlimited mode that only works on the website, and agents that always pay.',
+        'Higgsfield packs many models and one-click apps into one site. The friction is in the rules around them: packs that expire, an unlimited mode that only works on the website, and agents that always pay.',
         'Looptake answers each of those rules, below, with the source of each Higgsfield fact.',
       ],
     },
@@ -85,22 +85,20 @@ const page: Page = {
     { title: 'Download your work', body: 'Save your images and clips from Higgsfield before your credits reset.' },
     { title: 'Rebuild your cast', body: 'Make a sheet for each character, product and place, and save each as an Element.' },
     { title: 'Remake one video', body: 'Rebuild a recent video as a production and compare the two.' },
-    { title: 'Pick where it runs', body: 'Start on the Free plan, choose a plan, or [self-host](/open-source) with your own keys.' },
+    { title: 'Pick a plan', body: 'Start on the Free plan or choose a plan on [pricing](/pricing).' },
   ],
   faq: [
     ...rival.faq,
-    { q: 'Is Looptake cheaper than Higgsfield?', a: 'Plus is $35 a month, or $21 billed yearly, against Higgsfield Plus at $59, or $35 yearly. Looptake has no credits, so compare what you make, not the credit count. See [pricing](/pricing).' },
-    { q: 'Does Looptake have unlimited generations?', a: 'Yes, on paid plans: selected models run in a relaxed queue with fair use and never count against your usage, in the app, the API and MCP.' },
-    { q: 'Is there an open-source Higgsfield?', a: 'Looptake is an open-source AI video studio under AGPL-3.0. Run it on your own server with your own keys. See [self-host](/open-source).' },
-    { q: 'Can my agent use Looptake?', a: 'Yes. The REST API, the MCP server and the CLI use the same plan and the same unlimited queue. See [the developer docs](/developers).' },
+    { q: 'How do Looptake prices compare?', a: 'Looptake Plus is $35 a month, or $21 billed yearly. A credit buys different things on each site, so compare the price of the video you make: every Looptake job shows its credits before it runs. See [pricing](/pricing).' },
+    { q: 'Does Looptake have unlimited generations?', a: 'Yes, on paid plans: selected models run in a relaxed queue with fair use and use no credits, in the app, the API and MCP.' },
+    { q: 'Can my agent use Looptake?', a: 'Yes. The REST API, the MCP server and the CLI use the same credits and the same unlimited queue. See [the developer docs](/developers).' },
   ],
   related: [
     { href: '/compare/looptake-vs-higgsfield', title: 'Looptake vs Higgsfield', blurb: 'Plan by plan.' },
-    { href: '/pricing', title: 'Pricing', blurb: 'Plans with no credits.' },
-    { href: '/open-source', title: 'Self-host', blurb: 'The whole studio on your server.' },
+    { href: '/pricing', title: 'Pricing', blurb: 'Monthly credits on every model.' },
     { href: '/alternatives', title: 'Other alternatives', blurb: 'Every studio we compare.' },
   ],
-  close: 'No credits. Start free.',
+  close: 'Unlimited everywhere. Start free.',
 };
 ---
 

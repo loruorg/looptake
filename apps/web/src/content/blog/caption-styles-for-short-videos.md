@@ -135,7 +135,7 @@ Text-only formats (Wall of text, Slideshow, Green screen meme) already carry the
 
 Captions on an AI-voiced video come from the script, so they can be word-timed to the voiceover. For a version in another language, see the guide to [dubbing a video and keeping the voice](/blog/dub-a-video-and-keep-the-voice).
 
-Writing captions with a language model counts against your plan's usage. Scheduling, posting, editing and analytics do not count against your usage. A transcription counts against your usage, and a failed job costs nothing ([Looptake pricing](/pricing)).
+Writing captions with a language model takes credits. Scheduling, posting, editing and analytics use no credits. A transcription takes credits, and a failed job costs nothing ([Looptake pricing](/pricing)).
 
 The default pick is Highlight at size M in white, with the brand color as the accent, at the bottom after the preview check. [Try it on a finished clip](/app/sign-up).
 

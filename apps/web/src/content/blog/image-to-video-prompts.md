@@ -63,7 +63,7 @@ Extend it to a 9:16 frame with Expand, and leave open space on the right, where 
 
 ### Cost
 
-[Looptake's FAQ](/faq) says your plan's usage covers every model call, and that scheduling, posting, editing and analytics use none.
+[Looptake's FAQ](/faq) says your plan's credits cover every model call, and that scheduling, posting, editing and analytics use none.
 
 On price,
 ## How to use image to video AI: step by step
@@ -81,7 +81,7 @@ Image to video AI takes six steps: prepare the still, write a one-action prompt,
 
 3. Set the aspect ratio to 9:16 and the length to 5 seconds. A 5 second clip fits one action. You should see a vertical preview before you generate.
 
-4. Pick two or three models. All 26 video models in the [Looptake model catalog](/models) take a first frame, and each model page lists its lengths, resolutions and whether it makes sound. Pick models that fit a 5 second clip.
+4. Pick two or three models. Every video model in Looptake takes a first frame, and the model picker lists its lengths, resolutions and whether it makes sound. Pick models that fit a 5 second clip.
 
 5. Load the still as the first frame in the Lab, paste the prompt and run it on two or three models. You get one clip per model from the same image and prompt. Check each clip for:
  - Face and hands: same face, five fingers.
@@ -95,7 +95,7 @@ Image to video AI takes six steps: prepare the still, write a one-action prompt,
 
 Use a last frame when the clip must end on a set image. Examples are a sketch first and the finished painting last, a closed box then the product on the box, or the same image as first and last frame for a loop.
 
-Pick a model that takes a last frame. Every catalog video model does except Grok Imagine Video (all three), HappyHorse 1.0 and 1.1, Wan 2.6, HeyGen Video, Hailuo 2.3 and Gen-4.5. The two frames must be able to connect within the clip's length, so give a move across the frame 5 seconds or more. The [guide to looping AI video](/blog/seamless-looping-ai-video) covers loops in full.
+Pick a model that takes a last frame. Most video models do, and the model picker says which. The two frames must be able to connect within the clip's length, so give a move across the frame 5 seconds or more. The [guide to looping AI video](/blog/seamless-looping-ai-video) covers loops in full.
 
 ### Turn the clip into a short
 
@@ -159,7 +159,7 @@ Image to video AI is a model that takes one still image as the first frame and a
 
 ### How long can an image to video clip be?
 
-Clip length depends on the model. In the Looptake catalog it runs from 1 second on Grok Imagine Video to 30 seconds on Wan 3.0 and Seedance 2.5, and each model page lists its range. A still holds up best in a short clip, so start at 5 seconds.
+Clip length depends on the model. In Looptake it runs from 1 second to 30 seconds, and the model picker lists each model's range. A still holds up best in a short clip, so start at 5 seconds.
 
 ### Do I have to label a video made from my photo?
 

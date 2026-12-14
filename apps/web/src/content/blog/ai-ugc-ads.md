@@ -20,7 +20,7 @@ By the end, you'll have made one AI UGC ad from a single sentence, labeled it as
 ## Key takeaways
 
 - Check a script before paying: the [free AI UGC render](/free-ai-ugc-generator) makes one 15 second, about 37 word video a day per account.
-- Per [Looptake's FAQ](/faq), editing, scheduling and analytics do not count against your plan's usage.
+- Per [Looptake's FAQ](/faq), editing, scheduling and analytics use no credits.
 - Generated presenters are weakest at hands-on demos and at specific people or places, so film those yourself.
 - Pick one metric before launch, then compare variants on that metric only.
 
@@ -38,9 +38,9 @@ The work itself is one render of a 25 second, 9:16 video from your script. You'l
 
 ### What it costs
 
-Looptake has no credits: model calls count against your [plan's](/pricing) monthly usage, and you see each price before you run.
+Every model call takes credits from your [plan](/pricing), and you see the credits before you run.
 
-Every model call counts against your plan's usage. So does writing by a language model: scripts, hooks, captions and briefs. Scheduling, posting, editing and analytics do not count against your usage.
+Every model call takes credits. So does writing by a language model: scripts, hooks, captions and briefs. Scheduling, posting, editing and analytics use no credits.
 
 The guide to [choosing an AI UGC generator](/blog/ai-ugc-generator) lists what to check before you pay for renders.
 
@@ -78,13 +78,13 @@ You make an AI UGC ad by moving one sentence through seven steps: test the claim
 
 4. Set the format and length. Choose 9:16 at 1080x1920 and the video length. Then check the length limit for your placement in the TikTok ads help center, the Meta Ads Help Center and the YouTube help center. The preview should show a full vertical frame with no black bars.
 
-5. Pick a model and a presenter, then render. Saved presenters keep one face across posts ([AI influencers](/ai-influencers)). For video, the catalog includes Veo 3.1 (with Fast and Lite tiers), Seedance 2.0 and 2.5 (with Fast and Mini variants), Kling 3.0 (Standard and Pro) and Kling O1.
+5. Pick a model and a presenter, then render. Saved presenters keep one face across posts ([AI influencers](/ai-influencers)). For video, the Lab has every top dialogue and realism model, with fast and low-cost tiers for drafts.
 
  Use a Fast, Lite or Mini variant for the first pass. The Lab compares up to six models on one prompt. You should get a clip where the lips follow the script.
 
 6. Check captions and music, then schedule. Watch the render with the sound on. Confirm the captions match the spoken words and the music sits under the voice.
 
- Turn on the platform's AI-generated content label where the platform requires it, and never frame the presenter as a real customer. Then schedule from Calendar. Scheduling doesn't spend usage, so your usage bar should not move.
+ Turn on the platform's AI-generated content label where the platform requires it, and never frame the presenter as a real customer. Then schedule from Calendar. Scheduling uses no credits, so your balance should not move.
 
 7. Plan variants. Reuse the same script and change one element per variant, using one of these setups:
 

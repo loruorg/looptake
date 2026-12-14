@@ -58,7 +58,6 @@ const COVERS: Record<string, [slug: string, topic: BlogTopic]> = {
   'tiktok-slideshow': ['capybara-ceo', 'Posting'],
   'twist-surprising-ai-ideas': ['hydraulic-duck', 'Growth'],
   'ultimate-guide-to-faceless-video-content': ['penguin-hailuo', 'Faceless'],
-  'which-ai-video-model-for-which-shot': ['penguin-seedance', 'AI video'],
 };
 
 export interface BlogCover {

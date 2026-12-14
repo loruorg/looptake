@@ -49,7 +49,7 @@ Use a presenter when a face adds trust to a spoken claim. Use a text or faceless
 
 [Looptake's pricing page](/pricing) says that a failed job costs nothing.
 
-Your plan's usage covers [every model call](/pricing) (clips, images, voice, music and avatars) and for writing by a language model, such as scripts and captions. Scheduling, posting and editing use none.
+Your plan's credits cover [every model call](/pricing) (clips, images, voice, music and avatars) and for writing by a language model, such as scripts and captions. Scheduling, posting and editing use none.
 
 A failed job costs nothing.
 
@@ -71,7 +71,7 @@ To make AI avatar videos for TikTok, Reels and Shorts, you run one 9:16 workflow
 
 4. Pick the face that matches your kind of video. Lipsync makes one still portrait speak (animated photo), and the single-clip method is in [how to make a photo talk](/blog/make-a-photo-talk). Product avatar makes a photo of a person with your product, then makes it talk (presenter). The Influencer tool and Presenters keep one face across posts (presenter), as covered in [how to make an AI influencer](/blog/how-to-make-ai-influencer). You should end with one saved face or source image you can reuse for every render.
 
-5. Render in 9:16. Lipsync runs on [Avatar IV](/models/heygen/avatar-iv), which the catalog lists as "A photo that talks: lip-synced presenter video". For a presenter who moves in a scene, use a video model with dialogue, such as [Veo 3.1](/models/google/veo-3.1), listed as "Cinematic shots with native dialogue and sound", or Seedance 2.5. If a clip comes out in another ratio, set it to 9:16 in Reframe. The face should fill the middle of the frame with room above and below.
+5. Render in 9:16. Lipsync runs on an avatar model that turns one photo into a lip-synced presenter. For a presenter who moves in a scene, use a video model with native dialogue and sound. If a clip comes out in another ratio, set it to 9:16 in Reframe. The face should fill the middle of the frame with room above and below.
 
 6. Add burned-in, word-timed captions (presenter and animated photo). Run the Caption tool on the finished clip and keep the text inside the safe zone, clear of the buttons and the caption area at the bottom. Settings are in our guide to [adding captions to short videos](/blog/how-to-add-captions-to-short-videos). Each word should light up as it is spoken.
 

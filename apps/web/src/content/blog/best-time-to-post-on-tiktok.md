@@ -129,7 +129,7 @@ TikTok analytics is the only one of the three that tells you which hour to pick,
 
 TikTok's native scheduler works one upload at a time. Its time picker shows the earliest and latest slot your account can choose, so read the range there before you plan a week of posts.
 
-The Calendar in Looptake sits in Publish next to Automations (recurring posting) and Analytics. With Looptake you can [schedule TikTok videos](/auto-post-to-tiktok). On [Looptake's plans](/pricing), editing, scheduling, posting and analytics do not count against your usage.
+The Calendar in Looptake sits in Publish next to Automations (recurring posting) and Analytics. With Looptake you can [schedule TikTok videos](/auto-post-to-tiktok). On [Looptake's plans](/pricing), editing, scheduling, posting and analytics use no credits.
 
 ### Batch-and-schedule workflow
 

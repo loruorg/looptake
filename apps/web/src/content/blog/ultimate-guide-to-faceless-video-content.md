@@ -158,11 +158,11 @@ The tools you need for faceless video content depend on how much of each video y
 
 Manual editing and screen recording give you control over every cut, and you supply every cut. Text-to-speech covers only the voice. If you already have footage, use single Lab tools in Looptake: Speech for a voice, Caption for word-timed captions and Reframe for a 9:16 crop.
 
-Direct model use gives you one asset per request. [Looptake's model catalog](/models) includes video models such as Veo 3.1, Seedance 2.0 and Kling 3.0, ElevenLabs Eleven v3 for voice and Nano Banana for images. [Looptake shows each price before you run](/pricing), so you know the cost of each asset.
+Direct model use gives you one asset per request. Looptake puts every top video, voice and image model in one studio. [Looptake shows the credits of each job before you run](/pricing), so you know the cost of each asset.
 
-With the [AI video generator](/ai-video-generator) you type one sentence, and Looptake writes the hook, builds the scenes and adds voice, captions and music in 9:16. [Looptake's FAQ](/faq) says your plan's usage covers "Every model call: clips, images, voice, music and avatars".
+With the [AI video generator](/ai-video-generator) you type one sentence, and Looptake writes the hook, builds the scenes and adds voice, captions and music in 9:16. [Looptake's FAQ](/faq) says your plan's credits cover "Every model call: clips, images, voice, music and avatars".
 
-The same FAQ says "Scheduling, posting, editing and analytics do not count against your usage", and a failed job costs nothing.
+The same FAQ says "Scheduling, posting, editing and analytics use no credits", and a failed job costs nothing.
 
 Pick manual tools when you want full control of one hero video, such as a launch video you plan to polish. A screen recorder suits software walkthroughs, and direct model calls suit a side-by-side comparison of one shot. A pipeline fits a brand or shop that needs a steady weekly batch.
 

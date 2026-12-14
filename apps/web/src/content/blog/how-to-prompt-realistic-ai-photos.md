@@ -5,7 +5,7 @@ metaTitle: "How to Prompt Realistic AI Photos"
 published: 2026-10-19
 updated: 2026-10-31
 keywords: [realistic ai photos, ai image prompt, photorealistic prompt, ai photo generator comparison, ai photo checklist]
-related: [best-ai-image-model-for-product-photos, readable-text-in-ai-images, character-set-prop-sheets]
+related: [how-to-make-ai-product-videos-for-ecommerce, readable-text-in-ai-images, character-set-prop-sheets]
 image: https://cdn.looptake.com/media/blog/how-to-prompt-realistic-ai-photos/cover.webp
 imageAlt: "A man photographs a stone square with a fountain and a clock tower in morning sun."
 draft: false
@@ -30,17 +30,17 @@ To make realistic AI photos, you need a way to run image models, about 30 minute
 
 ![A woman looks over photo books, prints and a camera on a table by a large window.](https://cdn.looptake.com/media/blog/how-to-prompt-realistic-ai-photos/inline-1.webp)
 
-1. Open a Looptake account, or set up direct access to the image models you want to test. On Looptake, [and ](/pricing). You're ready when you can open the app.
+1. Open a Looptake account, or set up direct access to the image models you want to test. On Looptake, [start free](/pricing). You're ready when you can open the app.
 2. Block out about 30 minutes. That covers writing one prompt, running it on several models and checking each result.
-3. Pick three or four models for the first run. The [Looptake model catalog](/models) describes five current image models:
+3. Pick three or four models for the first run. The model picker in the Lab says what each image model is best at:
 
-- GPT Image 2.5 Flare: photoreal people, candid phone looks and legible text.
-- Seedream 5.0 Pro: cinematic realism and character sheets.
-- FLUX.2 Pro: camera-real photos, film grain and skin.
-- Qwen Image 3 Pro: dense text and layouts.
-- Nano Banana 2.1: edits with many references and consistent characters.
+- Photoreal people, candid phone looks and legible text.
+- Cinematic realism and character sheets.
+- Camera-real photos, film grain and skin.
+- Dense text and layouts.
+- Edits with many references and consistent characters.
 
-These descriptions give you a starting list. Your own side-by-side output decides which model you keep.
+Pick one model for each job you need. Your own side-by-side output decides which model you keep.
 
 ### Cost
 
@@ -76,7 +76,7 @@ For other subjects, swap the contents of each part and keep the order:
 - Portrait: shot on a phone at arm's length, a man laughing at a friend off camera while stirring a pot, small kitchen in the evening, a single overhead fluorescent tube with a green cast, visible pores and stubble, relaxed.
 - Food: 85mm at f/4, a hand tearing a warm flatbread over a bowl of soup, wooden table by a window, soft daylight from the left, crumbs, steam and a chipped glaze on the bowl, homely.
 - Street: candid 35mm flash photo, a cyclist and a man with a market crate glancing at a dog crossing the road, narrow lane after dusk, direct flash with the background falling to black, wet cobbles and frayed rope, tense.
-- Product: for packshots and labels, send a real photo of the item and follow our post on the [best AI image model for product photos](/blog/best-ai-image-model-for-product-photos).
+- Product: for packshots and labels, send a real photo of the item and see [how to make AI product videos](/blog/how-to-make-ai-product-videos-for-ecommerce).
 
 2. Run the same prompt on up to six models in the Lab tool. Open Lab, paste the prompt once and select the models. When it worked, you have up to six outputs side by side, and you judge them on skin, light and hands. Change only one prompt part between runs, or you won't know what caused the difference.
 

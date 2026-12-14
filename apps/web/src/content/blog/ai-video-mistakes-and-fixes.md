@@ -37,15 +37,15 @@ The mistakes are ranked by four checks you can run on your own render, and the f
 
 The cheapest test is a text format. Wall of text, Slideshow and Green screen meme are text formats. They render with no AI media, so you pay only for the writing.
 
-If you doubt a hook like "Most people clean a cast iron pan wrong," post it as a Wall of text video first. When it holds attention, spend usage on a presenter or a clip. A weak claim then costs only a few lines of writing.
+If you doubt a hook like "Most people clean a cast iron pan wrong," post it as a Wall of text video first. When it holds attention, spend credits on a presenter or a clip. A weak claim then costs only a few lines of writing.
 
 After the hook, test in this order:
 
 1. Render one short test clip before a full-length one.
-2. Run the same prompt on up to 6 models side by side in the Lab, for example Veo 3.1, Kling 3.0, Seedance 2.5, Wan 3.0, Gen-4.5 and Hailuo 3. You see how each model handles your own shot.
+2. Run the same prompt on up to 6 models side by side in the Lab. You see how each model handles your own shot.
 3. Finish only the take you keep. The guide to [drafting first and finishing later](/blog/draft-then-finish-ai-video) covers this step.
 
-The FAQ says your plan's usage covers every model call: clips, images, voice, music and avatars. Writing and planning by a language model also count against your plan's usage. Scheduling, posting, editing and analytics do not count against your usage.
+The FAQ says your plan's credits cover every model call: clips, images, voice, music and avatars. Writing and planning by a language model also take credits. Scheduling, posting, editing and analytics use no credits.
 
 [Looptake's pricing page](/pricing) says a failed job costs nothing.
 
@@ -87,7 +87,7 @@ Write one detailed description and repeat it word for word. Use a character shee
 
 6. Things float or pass through each other. The prompt named an object but not its weight or what it touches.
 
-Write both: "The heavy glass tips over, hits the floor and shatters." Use physics verbs like tips, drops, bounces and splashes. A realism model such as Seedance 2.5, Seedance 2.0 or Kling 3.0 is worth a test.
+Write both: "The heavy glass tips over, hits the floor and shatters." Use physics verbs like tips, drops, bounces and splashes. A realism model is worth a test.
 
 7. The picture flickers. Shadows and highlights jump because the light has no stated source, and leaves, crowds or rain add many small moving parts.
 

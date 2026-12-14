@@ -50,9 +50,9 @@ The UGC side has its own guides: [AI UGC ads](/blog/ai-ugc-ads) covers scripts a
 
  
 
-[Looptake's FAQ](/faq) lists what counts against your plan's usage: every model call (clips, images, voice, music and avatars), and writing and planning by a language model (scripts, hooks, captions and briefs).
+[Looptake's FAQ](/faq) lists what takes credits: every model call (clips, images, voice, music and avatars), and writing and planning by a language model (scripts, hooks, captions and briefs).
 
-Scheduling, posting, editing and analytics do not count against your usage. A failed job costs nothing.
+Scheduling, posting, editing and analytics use no credits. A failed job costs nothing.
 
 AI media drives the price. Wall of text, Slideshow and Green screen meme use no AI media, so a test in one of them costs only the writing. The [guide to text-based video formats for TikTok](/blog/text-based-video-format-for-tiktok) covers each one.
 
@@ -60,7 +60,7 @@ AI media drives the price. Wall of text, Slideshow and Green screen meme use no 
 
 Run the script as a text-only video first. Render it with a presenter once it holds attention.
 
-To hear the script spoken before you spend usage, use the [free AI UGC render](/free-ai-ugc-generator). It gives you 1 render a day per account, up to 15 seconds (about 37 words), with a watermark.
+To hear the script spoken before you spend credits, use the [free AI UGC render](/free-ai-ugc-generator). It gives you 1 render a day per account, up to 15 seconds (about 37 words), with a watermark.
 
 At about 150 words per minute, 15 seconds is about 37 words, so write the test script to that length.
 
@@ -70,10 +70,10 @@ You make an AI spokesperson video in seven steps, from a one-sentence claim to a
 
 1. Write the one-sentence claim. "Our bottle stays sealed upside down in a bag" is a claim; "Our bottle is great" is an opinion. It worked when a stranger can repeat the claim after hearing it once.
 2. Write the script to the clock. At a pace of about 150 words per minute, words = 150 x seconds / 60, so a 20 second script holds 50 words. Open with a line that names a narrow viewer or problem ([how to write video hooks](/blog/how-to-write-video-hooks-that-stop-the-scroll) has patterns). Close with one named action, such as "Tap Shop now". "Link in bio" names a place, not an action. It worked when the word count matches your target length.
-3. Choose the presenter. Pick a stock-style presenter, or keep one face across posts with Presenters or the Influencer tool in the Lab. For a person talking about a product, use the Product spokesperson format or the Product avatar tool. HeyGen Avatar IV is the model listed under Avatar. It worked when a second render shows the same face.
+3. Choose the presenter. Pick a stock-style presenter, or keep one face across posts with Presenters or the Influencer tool in the Lab. For a person talking about a product, use the Product spokesperson format or the Product avatar tool. The Avatar tool turns one photo into a talking presenter. It worked when a second render shows the same face.
 4. Pick the voice in the Speech tool, or choose a provider voice. Play the voice against a timer. It worked when the voice finishes inside your target length without rushing the last line.
 5. Add word-timed captions with the Caption tool. It worked when each word appears as it is spoken.
-6. Render at 9:16. If a clip is another shape, convert it with the Reframe tool. Each platform's help center lists its recommended vertical size for TikTok, Reels and Shorts, so confirm the current figure in your upload screen. Check the on-screen overlay there and keep the face clear of the caption band and the button column. If you generate visuals around the presenter, the [model catalog](/models) lists Veo 3.1, Veo 3.1 Fast and Veo 3.1 Lite.
+6. Render at 9:16. If a clip is another shape, convert it with the Reframe tool. Each platform's help center lists its recommended vertical size for TikTok, Reels and Shorts, so confirm the current figure in your upload screen. Check the on-screen overlay there and keep the face clear of the caption band and the button column. If you generate visuals around the presenter, the Lab has fast and low-cost video models for them.
 7. Schedule and post with Calendar and your connected TikTok, Instagram and YouTube accounts. Turn on the AI label at upload. It worked when the post shows a time in Calendar and the label appears after publishing.
 
 ### Write the character sheet once
@@ -176,7 +176,7 @@ You can clone your own face or voice. For anyone else, including employees, crea
 
 ### How much does one video cost with Looptake?
 
-[Looptake's pricing](/pricing) states that a failed job costs nothing. The receipt depends on the models you pick. Scheduling and posting do not count against your plan's usage, and a failed job costs nothing ([Looptake FAQ](/faq)).
+[Looptake's pricing](/pricing) states that a failed job costs nothing. The receipt depends on the models you pick. Scheduling and posting use no credits, and a failed job costs nothing ([Looptake FAQ](/faq)).
 
 ## Make your first AI spokesperson video this week
 

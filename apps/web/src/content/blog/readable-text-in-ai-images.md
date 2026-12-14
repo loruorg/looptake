@@ -5,7 +5,7 @@ metaTitle: "How to Get Readable Text in AI Images"
 published: 2026-09-11
 updated: 2026-10-31
 keywords: [text in ai images, ai image with text, ai poster generator with text, ai image spelling, ai generated sign text]
-related: [best-ai-image-model-for-product-photos, how-to-prompt-realistic-ai-photos, caption-styles-for-short-videos]
+related: [how-to-prompt-realistic-ai-photos, character-set-prop-sheets, caption-styles-for-short-videos]
 image: https://cdn.looptake.com/media/blog/readable-text-in-ai-images/cover.webp
 imageAlt: "A printmaker checks a print with a loupe at a long table in a bright print studio."
 draft: false
@@ -44,12 +44,7 @@ Text in AI images covers three separate jobs, and each has its own fix:
 
 Have these ready:
 
-- Access to two or more image models. Looptake's catalog describes these models in terms of text and layout:
- - [GPT Image 2.5 Flare](/models/openai/gpt-image-2.5-flare): "Photoreal people, candid phone looks and legible text"
- - [GPT Image 2.5 Sunburst](/models/openai/gpt-image-2.5-sunburst): "Exact products, layouts and edits that follow the brief"
- - [GPT Image 2](/models/openai/gpt-image-2): "Reliable all-rounder with good text"
- - [Qwen Image 3 Pro](/models/qwen/qwen-image-3-pro): "Dense text and layouts"
- - [Recraft V4.1](/models/recraft/recraft-v4.1): "Design, posters and brand graphics"
+- Access to two or more image models. In Looptake, the model picker marks the ones that are good at text, layouts and posters.
 - A text or video editor for overlays.
 - A phone, to preview the result at the size viewers see it.
 
@@ -76,7 +71,7 @@ You get readable text into an AI image by deciding who writes each word, prompti
 
 3. Match quality to the job. Where a model has a quality setting, test the layout at low quality. Then render small text, such as a price tag or an ingredient line, at high quality. The final render should keep the same layout, with clean edges on the small letters.
 
-4. Send the same prompt to several image models in one run. In Looptake, open Lab, pick several image models from the [models list](/models), and paste the full prompt once. It goes to every model you picked.
+4. Send the same prompt to several image models in one run. In Looptake, open Lab, pick several image models, and paste the full prompt once. It goes to every model you picked.
 
  Read each result letter by letter against BACK IN 5 MIN. Discard any render with a swapped or invented letter. Save the winning model's name with the prompt, so the next sign starts from the model that worked. To keep working on the winner, the Image tool makes pictures from a prompt or a reference.
 
@@ -106,7 +101,7 @@ When the text is wrong, repair it in this order:
 
 1. Run the same prompt again. Errors often differ from run to run, so one wrong letter may not come back.
 2. If the same error appears every time, change the word order or split the text into two shorter lines, then run it again.
-3. If the image is almost perfect, use an edit model such as Nano Banana 2.1 or GPT Image 2.5 Sunburst. Attach the image as a reference and ask it to change that one word. Then check the rest of the image for changes.
+3. If the image is almost perfect, use an image edit model. Attach the image as a reference and ask it to change that one word. Then check the rest of the image for changes.
 4. If the text still fails, crop it out of the frame or cover it with a clean overlay in an editor, then type the exact words in a plain font. For video, add the words as captions or on-screen text, as in the [text-based video formats for TikTok](/blog/text-based-video-format-for-tiktok).
 
 Text in generated images is unreliable at small sizes, in non-Latin scripts and on curved surfaces such as bottles, mugs and rolled banners. For those cases, skip the model's text and use an overlay.
@@ -143,7 +138,7 @@ Generators draw letters as shapes, and the text encoder reads your prompt in wor
 
 ### Which AI image models handle text well?
 
-No model spells right every time. Run one prompt through GPT Image 2.5 Flare, GPT Image 2, Qwen Image 3 Pro and Recraft V4.1 in Looptake's Lab, then keep the output that spells correctly. For labels and packaging, see [the best AI image model for product photos](/blog/best-ai-image-model-for-product-photos).
+No model spells right every time. Run one prompt through four text-strong image models in Looptake's Lab, then keep the output that spells correctly. For labels and packaging, see [how to prompt realistic AI photos](/blog/how-to-prompt-realistic-ai-photos).
 
 ### Can I fix garbled text in an image I already have?
 

@@ -126,13 +126,13 @@ Manual posting needs no setup, and it breaks first. A missed evening means a mis
 
 TikTok's scheduler covers the account you're working in. Its time picker shows how far ahead you can schedule, so read the range there before you plan a batch.
 
-[Looptake's FAQ](/faq) says Looptake posts "through ViceVox" to TikTok, Instagram Reels and YouTube Shorts, so one batch goes to three accounts from Publish. Calendar schedules the posts, and Automations post on a recurring basis. The same FAQ says scheduling, posting, editing and analytics do not count against your usage, and the [auto-post to TikTok page](/auto-post-to-tiktok) covers the TikTok route.
+[Looptake's FAQ](/faq) says Looptake posts "through ViceVox" to TikTok, Instagram Reels and YouTube Shorts, so one batch goes to three accounts from Publish. Calendar schedules the posts, and Automations post on a recurring basis. The same FAQ says scheduling, posting, editing and analytics use no credits, and the [auto-post to TikTok page](/auto-post-to-tiktok) covers the TikTok route.
 
 If a week comes up short during a test, keep the cadence where it is. Note the gap and add a week to the test, so your four numbers compare equal periods.
 
 ### Test the cadence in text first
 
-Wall of text, Slideshow and Green screen meme are text-first formats with no AI media, so you pay only for the writing, which still counts against your plan's usage.
+Wall of text, Slideshow and Green screen meme are text-first formats with no AI media, so you pay only for the writing, which still takes credits.
 
 Run a cadence in one of these formats before you pay for heavier video. If a higher cadence holds up in text, you know the workload and the analytics before any render cost. [Looptake's pricing page](/pricing) states that 
 

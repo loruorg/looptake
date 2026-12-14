@@ -1,11 +1,11 @@
 ---
-title: "AI video aspect ratios: which models make 9:16, 1:1 and 21:9"
-description: "Which AI video models make 9:16, 1:1 and 21:9, what a crop from 16:9 to 9:16 throws away, and how to fix a finished clip with Reframe or a new 9:16 render."
+title: "AI video aspect ratios: 9:16, 1:1, 16:9 and 21:9"
+description: "How many AI video models make 9:16, 1:1 and 21:9, what a crop from 16:9 to 9:16 throws away, and how to fix a finished clip with Reframe or a new 9:16 render."
 metaTitle: "AI Video Aspect Ratios: 9:16, 1:1, 16:9 and 21:9"
 published: 2026-08-19
 updated: 2026-10-31
 keywords: [ai video aspect ratio, vertical ai video, 9:16 ai video generator, square ai video, widescreen ai video]
-related: [4k-ai-video, which-ai-video-model-for-which-shot, image-to-video-prompts]
+related: [draft-then-finish-ai-video, how-to-write-an-ai-video-prompt, image-to-video-prompts]
 image: https://cdn.looptake.com/media/blog/ai-video-aspect-ratios/cover.webp
 imageAlt: "A woman arranges a tall, a square and a wide black panel on a table in a bright studio."
 draft: false
@@ -15,13 +15,13 @@ Pick your AI video aspect ratio before you generate, because each model accepts 
 
 A 16:9 clip uploaded to a vertical feed shrinks to a strip with bars above and below. Cropping it to fill the screen can push the subject out of view, and expanding the edges with AI or regenerating the clip are the other options.
 
-After reading, you can choose a ratio for each platform, know which models make 9:16, 1:1 and 21:9, and fix a finished clip when you have to.
+After reading, you can choose a ratio for each platform, know how many models make 9:16, 1:1 and 21:9, and fix a finished clip when you have to.
 
 ## Key takeaways
 
 - A 1920x1080 frame cropped to 9:16 keeps about 608 pixels of width (1080 x 9/16), roughly 32% of the original.
-- Every video model in the [Looptake catalog](/models) makes 9:16 except Hailuo 2.3, which is 16:9 only.
-- Fewer models make 21:9. [Veo 3.1's page](/models/google/veo-3.1) lists only 16:9 and 9:16.
+- 25 of the 26 video models in Looptake make 9:16. One is 16:9 only.
+- Fewer make 21:9: 11 of 26. The model picker lists each model's ratios.
 - Before you join clips, give them one ratio: run any 16:9 clip through Reframe at 9:16 first.
 
 ## What is AI video aspect ratio?
@@ -32,7 +32,7 @@ An AI video aspect ratio is the shape of the frame, written as width to height, 
 
 9:16 means 9 units wide for every 16 tall, a full-screen vertical frame such as 1080x1920 pixels. For that frame, 1080 / 1920 = 0.5625, which equals 9/16. 16:9 is the standard widescreen frame, and 1:1 is a square.
 
-Resolution is how many pixels (the small colored dots that make up a frame) the video holds. The ratio is the shape and the resolution is the pixel count, so you set them separately. For the resolution question, see our guide to [4K AI video](/blog/4k-ai-video).
+Resolution is how many pixels (the small colored dots that make up a frame) the video holds. The ratio is the shape and the resolution is the pixel count, so you set them separately. For the resolution question, see [draft then finish](/blog/draft-then-finish-ai-video).
 
 When a frame's shape doesn't match the screen, the player does one of two things. It adds letterbox bars, which are empty strips above and below or beside the picture. Or it crops the video, cutting the edges away to fill the screen.
 
@@ -58,7 +58,7 @@ In the Looptake Lab, the setting sits on the Video tool, and each model offers o
 
 1. Pick one destination per clip: TikTok, Reels, Shorts or a feed.
 2. Look up that destination's ratio. Vertical full-screen placements use 9:16.
-3. Open the model's page in the [Looptake models catalog](/models) and confirm it makes that ratio. If the list lacks it, switch models now, not after rendering.
+3. Open the model picker in the Lab and confirm the model makes that ratio. If the list lacks it, switch models now, not after rendering.
 4. Set the ratio in the Video tool, then write the prompt. Describe the scene only.
 5. Play the result on your phone. The clip should fill the screen with no bars, and the subject should sit clear of the caption area.
 
@@ -94,20 +94,21 @@ To map them, upload your video as a private draft, open it on your phone the way
 
 To test these habits, Looptake's [free tools page](/resources) lists a caption length checker and a free AI UGC render. A short render shows where captions land against the interface before you commit to a longer video.
 
-## Which AI video models make 9:16, 1:1 and 21:9
+## How many AI video models make 9:16, 1:1 and 21:9
 
-Each model makes only the ratios on its list. The table groups the video models in the [Looptake models catalog](/models) by those lists.
+Each model makes only the ratios on its list. The table groups the 26 video models in Looptake by those lists. The model picker shows the list for each one.
 
 | Ratios listed | Models | Fits |
 | --- | --- | --- |
-| 16:9, 9:16 | Veo 3.1, Veo 3.1 Fast, Veo 3.1 Lite, Wan 2.6, Gen-4.5 | Vertical or widescreen |
-| 16:9, 9:16, 1:1 | Kling 3.0 Standard, Kling 3.0 Pro, Kling O1 | Square feed posts |
-| 16:9, 4:3, 1:1, 3:4, 9:16 | Wan 3.0, Wan 3.0 Prime, Wan 2.7 | Portrait and classic shapes |
-| Those five plus 21:9 | Seedance 2.5, FLUX 3 Video, Hailuo 3, Hailuo 3 Max, HeyGen Video | Cinematic widescreen |
-| Those plus 21:9 and 9:21 | Seedance 2.0, Seedance 2.0 Fast, Seedance 2.0 Mini, Seedance 1.5 Pro, HappyHorse 1.0 and 1.1 | Ultra-wide and ultra-tall |
-| 16:9, 9:16, 1:1, 4:3, 3:4, 3:2, 2:3 | Grok Imagine Video, 1.5 and 1.5 Lite | Photo-style 3:2 and 2:3 |
+| 16:9, 9:16 | 5 | Vertical or widescreen |
+| 16:9, 9:16, 1:1 | 3 | Square feed posts |
+| 16:9, 4:3, 1:1, 3:4, 9:16 | 3 | Portrait and classic shapes |
+| Those five plus 21:9 | 5 | Cinematic widescreen |
+| Those plus 21:9 and 9:21 | 6 | Ultra-wide and ultra-tall |
+| 16:9, 9:16, 1:1, 4:3, 3:4, 3:2, 2:3 | 3 | Photo-style 3:2 and 2:3 |
+| 16:9 only | 1 | Widescreen |
 
-9:21 is a very tall frame, taller than a phone screen. Hailuo 2.3 is the one catalog model with no 9:16: it makes 16:9 only. To match a model to a shot type, see [which AI video model fits which shot](/blog/which-ai-video-model-for-which-shot).
+9:21 is a very tall frame, taller than a phone screen. One model has no 9:16: it makes 16:9 only.
 
 Generating at the right ratio is one of four routes to the shape you need, and the only one that needs no fix afterward.
 
@@ -163,9 +164,9 @@ A generated person must never appear as a real customer or testimonial. Once the
 
 Generate in 9:16 for TikTok, Instagram Reels and YouTube Shorts, the full-screen vertical formats. Use 16:9 for standard YouTube uploads. Before you post 4:5 or 1:1 to Instagram, check Instagram's help page for the current feed and profile grid ratios.
 
-### Which AI video models make 9:16, 1:1 or 21:9?
+### How many AI video models make 9:16, 1:1 or 21:9?
 
-Every video model in the catalog except Hailuo 2.3 makes 9:16. Kling 3.0, Wan 3.0, Seedance and Grok Imagine Video also make 1:1. 21:9 is on the lists of Seedance, FLUX 3 Video, Hailuo 3, HeyGen Video and HappyHorse, and not on Veo 3.1 or Kling. The table above has the full lists.
+In Looptake, 25 of 26 video models make 9:16, 20 make 1:1 and 11 make 21:9. The table above has the groups, and the model picker shows each model's list.
 
 ### Can you change a 16:9 video to 9:16 without losing content?
 

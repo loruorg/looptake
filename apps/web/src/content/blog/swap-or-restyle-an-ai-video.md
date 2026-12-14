@@ -11,7 +11,7 @@ imageAlt: "A woman films a scene while a man holds a reflector, and a screen sho
 draft: false
 ---
 
-To restyle a video with AI, pick the job (a color look, a subject swap or a full repaint), prepare the clip, write a prompt for a video edit model, export 9:16 and add the platform's AI label where it is required. Video edit models such as [Aleph 2.0](/models/runway/aleph-2) change the clip you have and keep its motion.
+To restyle a video with AI, pick the job (a color look, a subject swap or a full repaint), prepare the clip, write a prompt for a video edit model, export 9:16 and add the platform's AI label where it is required. Video edit models change the clip you have and keep its motion.
 
 You already shot the clip: a product on a counter, a street scene, a pet. You want a new look or a different subject without reshooting it.
 
@@ -60,7 +60,7 @@ You restyle a video with AI in six steps: pick the job, pick the model type, wri
 
 2. Pick the model type. A video edit model changes your clip. A video model that starts from one frame of it makes a new clip, with new motion.
 
- Looptake lists [Aleph 2.0](/models/runway/aleph-2) for "Restyle a clip, swap objects or people, keep the motion" and [FLUX Video Edit](/models/black-forest-labs/flux-video-edit) for "Add, remove or replace things in a clip". Use Aleph 2.0 for restyles and FLUX Video Edit to add, remove or replace things.
+ Looptake has one video edit model that restyles a clip and swaps objects or people while it keeps the motion, and one that adds, removes or replaces things in a clip. Use the first for restyles and the second to add, remove or replace things.
 
  Choose an edit model when the original movement matters. The result should show your own camera move and timing.
 

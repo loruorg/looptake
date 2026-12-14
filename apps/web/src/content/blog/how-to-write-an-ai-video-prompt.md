@@ -75,13 +75,13 @@ Run the sentence in a text-only format first: Wall of text, Slideshow or Green s
 
 [Looptake's pricing page](/pricing) says a failed job costs nothing.
 
-The [Looptake FAQ](/faq) states that a failed job costs nothing. Editing and scheduling do not count against your plan's usage.
+The [Looptake FAQ](/faq) states that a failed job costs nothing. Editing and scheduling use no credits.
 
 ## How to write an AI video prompt: step by step
 
 You write an AI video prompt by filling eight parts in order: goal, cast, set, beats, look, camera, sound and continuity.
 
-[Google's Veo prompt guide](https://cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide) describes the subject as the "who" or "what" that the action of your generated video revolves around, and lists camera angles and motion as a separate element. The eight parts split those elements into fields you fill one at a time.
+The subject is the "who" or "what" the action of your video turns around, and camera angles and motion are a separate element. The eight parts split those elements into fields you fill one at a time.
 
 In the Lab's Director, each part has its own field. If you only have a one-line idea, press Write it for me and edit the parts it fills in.
 
@@ -109,7 +109,7 @@ The vague prompt "a hydraulic press crushing a duck" gives no length, shape or t
 
 The plate is already moving at 0 seconds, so the first 2 seconds hold action. This clip is one shot. If you want cuts, a 6 second clip fits about three shots of 2 seconds each.
 
-Run the finished prompt in the Lab, which compares up to six models on one prompt. Try Veo 3.1, Seedance 2.0, Kling 3.0, Hailuo 3, Wan 3.0 and Gen-4.5, then keep the one that holds your continuity line. You can [make your first video](/app/sign-up) from this prompt.
+Run the finished prompt in the Lab, which compares up to six models on one prompt. Try six video models, then keep the one that holds your continuity line. You can [make your first video](/app/sign-up) from this prompt.
 
 ## Common AI video prompt mistakes and how to avoid them
 
@@ -118,7 +118,7 @@ Most first-render errors in an AI video prompt come from asking one clip to carr
 1. You put several actions in one shot. Write one action per beat, such as "0 to 3 s: she lifts the lid."
 2. You tell a whole story in one sentence. Split it into beats with times: "0 to 2 s: wide shot of the shop door. 2 to 5 s: close shot of a hand turning the sign."
 3. You ask for text or a logo inside the clip. Leave it out of the prompt and add it in the edit as captions.
-4. You write "no" inside the prompt, such as "no people". [Google's Veo prompt guide](https://cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide) advises against words such as "no" or "don't". List the unwanted elements in a negative prompt instead, if the model has that field.
+4. You write "no" inside the prompt, such as "no people". Video models often read "no" or "don't" as a request for the thing. List the unwanted elements in a negative prompt instead, if the model has that field.
 5. You describe a cast member twice in different words. Describe them once, then use the label, such as "A".
 6. You name no light source. Add one: "soft window light from the left."
 
@@ -147,7 +147,7 @@ You check an AI video before you publish it by watching the clip four times for 
 3. Watch for warped objects. Check lids, handles, straws and table edges. A pass means straight edges and objects that keep their size from frame to frame.
 4. Watch generated text and logos. Pause on packaging, signs and screens. A pass means no lettering at all, or lettering you can read and spell. An invented logo or garbled word fails the check.
 5. Rerun a faulty clip with one changed part at a time. Edit only the camera line, for example, then compare the new render with the old one. Keep the seed on models that take one.
-6. Move claims, prices and calls to action into the edit. Add them as captions or voiceover. The [Looptake FAQ](/faq) says editing does not count against your plan's usage, so you can fix a typo as often as you need. A pass means every number on screen matches your source.
+6. Move claims, prices and calls to action into the edit. Add them as captions or voiceover. The [Looptake FAQ](/faq) says editing uses no credits, so you can fix a typo as often as you need. A pass means every number on screen matches your source.
 7. Apply the platform's AI label before you post. Read TikTok's post on [labels for AI-generated content](https://newsroom.tiktok.com/en-us/new-labels-for-disclosing-ai-generated-content), Meta's [approach to labeling AI-generated content](https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/) and YouTube's page on [disclosing altered or synthetic content](https://support.google.com/youtube/answer/14328491), and turn on the label wherever the app asks for it.
 
 ## Frequently asked questions
@@ -177,7 +177,3 @@ Start with one clip and one sentence, then build the rest of the short around th
 - This week: run the four-pass check on the best clip, add claims and the call to action in the edit, and post it.
 
 To get the hook, script, voiceover, captions and music built around your idea, [make your first video in Looptake](/app/sign-up). Describe it in one sentence and check the 9:16 draft.
-
-## Sources
-
-[Google Cloud: Veo on Vertex AI video generation prompt guide](https://cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide)

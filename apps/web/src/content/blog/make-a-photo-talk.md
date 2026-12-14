@@ -11,14 +11,14 @@ imageAlt: "A woman speaks into a small clip-on microphone at a desk with a frame
 draft: false
 ---
 
-To make a photo talk, start with one front-facing portrait with a visible mouth, add a voice track (typed text turned into speech, or your own recording), and run them through Lipsync in the Looptake Lab ('A face that says your audio'), which uses Avatar IV (HeyGen). Play the result muted, then with sound, export at 9:16, and switch on the platform's AI label before you post.
+To make a photo talk, start with one front-facing portrait with a visible mouth, add a voice track (typed text turned into speech, or your own recording), and run them through Lipsync in the Looptake Lab ('A face that says your audio'). Play the result muted, then with sound, export at 9:16, and switch on the platform's AI label before you post.
 
 You have one portrait and one line you want it to say, as a 9:16 clip for TikTok, Reels or Shorts. The portrait might be a brand mascot, a founder headshot, an illustration of a person, or a photo you have permission to use.
 
 ## Key takeaways
 
 - Looptake plans scripts at about 150 words per minute, close to the [150 to 160 words per minute](https://en.wikipedia.org/wiki/Words_per_minute) recommended for audiobooks. At that pace a 15 second clip holds about 37 words and a 30 second clip about 75.
-- [Model calls count against your plan's usage](/pricing), a failed job costs nothing, and editing and scheduling use none.
+- [Model calls take credits](/pricing), a failed job costs nothing, and editing and scheduling use none.
 - A talking photo is a generated performance. Never show it as a real customer or testimonial.
 - Test the line in a cheap text-only format first, then render the talking photo.
 
@@ -48,7 +48,7 @@ Clean audio gives clean lips. Use one speaker, no music under the voice, no echo
 
 ### What Lipsync takes
 
-The [Lab docs](/developers/docs/lab) say Lipsync makes a portrait speak a recording of 1 to 120 seconds, and it runs on [Avatar IV](/models/heygen/avatar-iv). In place of a recording you can send a script of up to 1,800 characters.
+The [Lab docs](/developers/docs/lab) say Lipsync makes a portrait speak a recording of 1 to 120 seconds, on an avatar model. In place of a recording you can send a script of up to 1,800 characters.
 
 A short motion direction such as "Talk to the camera, small natural nods." steers the head.
 

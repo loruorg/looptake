@@ -99,7 +99,7 @@ The language swap route dubs the clip, fixes the translated captions, and adds a
 
 For current label names, read [TikTok's post on labels for AI-generated content](https://newsroom.tiktok.com/en-us/new-labels-for-disclosing-ai-generated-content) and [Meta's post on labeling AI-generated content](https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/). Check each app's upload screen too, because the rule for a dubbed voice may differ from the rule for a generated video.
 
-On [Looptake's plans](/pricing), scheduling, posting, editing and analytics do not count against your usage. Dubbing is a model call, so check the cost before you run it. You can [make your first video](/app/sign-up) and run these tools on it.
+On [Looptake's plans](/pricing), scheduling, posting, editing and analytics use no credits. Dubbing is a model call, so check the cost before you run it. You can [make your first video](/app/sign-up) and run these tools on it.
 
 ## Common mistakes when you repurpose one video and how to avoid them
 

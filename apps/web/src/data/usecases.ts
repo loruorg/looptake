@@ -16,8 +16,8 @@ const L = {
   ugc: link('ai-ugc-ads', 'AI UGC ads', 'Creator-style ads, labelled as AI.'),
   product: link('ai-product-video', 'AI product videos', 'From a product photo to a promo.'),
   explainer: link('explainer-videos', 'Explainer videos', 'Facts and steps, narrated.'),
-  pricing: { href: '/pricing', title: 'Pricing', blurb: 'Plans with no credits, or self-host free.' },
-  models: { href: '/models', title: 'All models', blurb: 'Every model and what it does best.' },
+  pricing: { href: '/pricing', title: 'Pricing', blurb: 'Monthly credits on every model.' },
+  models: { href: '/ai-video-generator', title: 'AI video generator', blurb: 'One idea in, a finished video out.' },
 };
 
 const dramaClips = clipsOf(['prod-not-a-diamond', 'rooftop-cutscene', 'grandma-getaway', 'knight-drive-thru']);
@@ -34,7 +34,7 @@ export const USE_CASES: readonly FamilyPage[] = [
     title: 'AI micro-drama, one episode at a time',
     metaTitle: 'AI Micro-Drama Generator for Vertical Series | Looptake',
     metaDescription:
-      'Make AI micro-dramas: 60 to 90 second vertical episodes with a fixed cast, a script, every shot on the right model and a cliffhanger. Self-host or use the Cloud.',
+      'Make AI micro-dramas: 60 to 90 second vertical episodes with a fixed cast, a script, every shot on the right model and a cliffhanger. Start free.',
     lede: 'Write the logline. Looptake writes the episode, keeps the cast the same in every shot, shoots each beat on the model that suits it and ends on the hook.',
     hero: dramaClips,
     note: 'Every person in these clips is AI-made.',
@@ -82,7 +82,7 @@ export const USE_CASES: readonly FamilyPage[] = [
       },
       {
         q: 'What does a season cost?',
-        a: 'In the Cloud, it comes out of your plan’s monthly usage, with no credits. Self-hosted, you pay your providers directly. See [pricing](/pricing).',
+        a: 'It takes credits from your plan, and every shot shows its credits before it runs. See [pricing](/pricing).',
       },
     ],
     related: [L.series, L.trend, L.music, L.pricing],
@@ -93,7 +93,7 @@ export const USE_CASES: readonly FamilyPage[] = [
     title: 'An AI series with one cast and many episodes',
     metaTitle: 'AI Series Generator With a Consistent Cast | Looptake',
     metaDescription:
-      'Make an AI video series: one cast, the same sets and voices, a new episode every week. Looptake keeps series memory across episodes. Self-host it or use the Cloud.',
+      'Make an AI video series: one cast, the same sets and voices, a new episode every week. Looptake keeps series memory across episodes. Start free.',
     lede: 'A series is a promise: the same characters, the same world, a new episode on time. Looptake keeps the cast, the running jokes and the episode numbers, so episode 12 looks like episode 1.',
     hero: seriesClips,
     note: 'Every character in these clips is AI-made.',
@@ -184,8 +184,8 @@ export const USE_CASES: readonly FamilyPage[] = [
     ],
     faq: [
       {
-        q: 'Which model does this best?',
-        a: 'Seedance 2.5 takes image, video and audio references in one job and keeps the camera move of your clip. See [the models](/models).',
+        q: 'How do I keep the camera move of my clip?',
+        a: 'Pick a video model that takes image, video and audio references in one job. The Lab marks them, and it keeps the camera move of your clip.',
       },
       {
         q: 'Can I use the famous fan characters?',
@@ -204,7 +204,7 @@ export const USE_CASES: readonly FamilyPage[] = [
     title: 'AI music videos, cut on the beat',
     metaTitle: 'AI Music Video Generator, Cut on the Beat | Looptake',
     metaDescription:
-      'Make an AI music video from your track: shots planned to the tempo, the same artist in every scene and every cut on the beat. Self-host Looptake or use the Cloud.',
+      'Make an AI music video from your track: shots planned to the tempo, the same artist in every scene and every cut on the beat. Start free.',
     lede: 'Start from the track. Looptake reads the tempo, plans the shots to it, keeps the same performer in every scene and lands every cut on the beat.',
     hero: musicClips,
     note: 'Every performer in these clips is AI-made.',
@@ -258,7 +258,7 @@ export const USE_CASES: readonly FamilyPage[] = [
     title: 'AI UGC ads that look like posts',
     metaTitle: 'AI UGC Ads Generator for TikTok and Reels | Looptake',
     metaDescription:
-      'Make AI UGC ads: a creator-style clip about your product, ten hooks per angle, cut for every feed and labelled as AI. Self-host Looptake or use the Cloud plans.',
+      'Make AI UGC ads: a creator-style clip about your product, ten hooks per angle, cut for every feed and labelled as AI. Start free.',
     lede: 'One product, ten hooks, every feed. Looptake writes the angle, casts an AI creator, shoots the clip with native sound and labels it as AI.',
     hero: ugcClips,
     note: 'Every person in these clips is AI-made. The products are invented.',
@@ -313,7 +313,7 @@ export const USE_CASES: readonly FamilyPage[] = [
     title: 'AI product videos from one photo',
     metaTitle: 'AI Product Video Generator From a Photo | Looptake',
     metaDescription:
-      'Make AI product videos from one photo: hero shots, macro slow motion, trailers and promos with the real product in every frame. Self-host Looptake or use the Cloud.',
+      'Make AI product videos from one photo: hero shots, macro slow motion, trailers and promos with the real product in every frame. Start free.',
     lede: 'One product photo in. A promo, a hero shot and a trailer out, with the real product in every frame and a camera that moves like a commercial.',
     hero: productClips,
     note: 'Every person in these clips is AI-made. The products are invented.',
@@ -357,7 +357,7 @@ export const USE_CASES: readonly FamilyPage[] = [
       },
       {
         q: 'Which models are best for product shots?',
-        a: 'It depends on the shot: see each model’s page under [models](/models). You can compare one prompt on several models.',
+        a: 'It depends on the shot. Compare one prompt on several models at once in the Lab and keep the best take.',
       },
     ],
     related: [L.ugc, L.explainer, L.music, L.models],
@@ -368,7 +368,7 @@ export const USE_CASES: readonly FamilyPage[] = [
     title: 'Explainer videos that people finish',
     metaTitle: 'AI Explainer Video Maker With Narration | Looptake',
     metaDescription:
-      'Make AI explainer videos: a script with a hook, narration, scenes that show each point, and captions timed to each word. Self-host Looptake or use the Cloud plans.',
+      'Make AI explainer videos: a script with a hook, narration, scenes that show each point, and captions timed to each word. Start free.',
     lede: 'A fact, a step or a story, told in under a minute. Looptake writes the script with a hook, narrates it, shows every point on screen and times the captions to each word.',
     hero: explainerClips,
     note: 'Every person and animal in these clips is AI-made.',

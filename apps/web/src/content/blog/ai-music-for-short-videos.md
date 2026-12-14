@@ -37,9 +37,9 @@ Before you make AI music for a short video, you need a finished script, a voiceo
 
 ### Choose a route to the track
 
-To generate a track, open Music in the Looptake Lab, which runs a prompt on [one or two music models](/developers/docs/lab). Google's Lyria 3 Clip Preview is listed as ["A 30-second track for one clip"](/models/google/lyria-3-clip-preview), enough for a 24-second script.
+To generate a track, open Music in the Looptake Lab, which runs a prompt on [one or two music models](/developers/docs/lab). One makes a 30-second track for one clip, enough for a 24-second script.
 
-Lyria 3 Pro Preview is listed as ["Full songs with structure and vocals"](/models/google/lyria-3-pro-preview), and vocals compete with a voiceover.
+The other makes full songs with structure and vocals, and vocals compete with a voiceover.
 
 To use a library, search only the library your account type may use. On a TikTok business account, use the Commercial Music Library from the TikTok Business Help Center. On YouTube, use the YouTube Audio Library.
 
@@ -49,7 +49,7 @@ For Instagram, read the Meta Help Center page on music for business accounts, wh
 
 Ownership of a generated track depends on the law where you publish. In the US, read the [Copyright Office's copyrightability report](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf) before you assume you own the audio.
 
-Google DeepMind's [Lyria documentation](https://deepmind.google/models/lyria/) describes the SynthID watermark and how generated music is marked. YouTube Help's [Content ID pages](https://support.google.com/youtube/answer/2797370) explain how claims on audio work.
+Some music models add an inaudible watermark that marks the track as generated. YouTube Help's [Content ID pages](https://support.google.com/youtube/answer/2797370) explain how claims on audio work.
 
 Don't assume a generated track is exempt from claims, and don't assume it will be flagged. For audio and labels in the wider workflow, see [what an AI video generator for TikTok must get right](/blog/ai-video-generator-for-tiktok).
 
@@ -92,7 +92,7 @@ The model may not follow BPM and key exactly, so confirm both by listening. For 
 
 5. Generate three versions and play each one against your video with sound on, because generated music can sound generic. You should hear one version whose first bar matches your hook.
 
- If the length is off, cut it with the Trim tool in Looptake Lab. [Looptake's FAQ](/faq) says editing does not count against your plan's usage.
+ If the length is off, cut it with the Trim tool in Looptake Lab. [Looptake's FAQ](/faq) says editing uses no credits.
 
 6. Mix the track under the voiceover.
  1. Choose an instrumental, sparse track. A voiceover-heavy video needs quiet music, and vocals compete with your words.
@@ -151,7 +151,7 @@ Use the tracks your business account's own music picker offers, because that lis
 
 Rules differ by platform, so read each label page before you post. YouTube has a [disclosure page for synthetic content](https://support.google.com/youtube/answer/14328491) covering altered or synthetic content, and TikTok announced [labels for AI-generated content](https://newsroom.tiktok.com/en-us/new-labels-for-disclosing-ai-generated-content).
 
-Instagram has its own AI label. Lyria music carries a [SynthID mark](https://deepmind.google/models/lyria/), which is separate from any label you set.
+Instagram has its own AI label. A watermark in generated music is separate from any label you set.
 
 ### Who owns AI-generated music?
 
@@ -167,4 +167,4 @@ The US Copyright Office concludes that [prompts do not provide sufficient contro
 
 ## Sources
 
-[YouTube Help: disclosing altered or synthetic content](https://support.google.com/youtube/answer/14328491) · [Copyright and Artificial Intelligence, Part 2: Copyrightability](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf) · [Google DeepMind: Lyria](https://deepmind.google/models/lyria/) · [How Content ID works - YouTube Help](https://support.google.com/youtube/answer/2797370) · [Upload YouTube Shorts - YouTube Help](https://support.google.com/youtube/answer/10059070)
+[YouTube Help: disclosing altered or synthetic content](https://support.google.com/youtube/answer/14328491) · [Copyright and Artificial Intelligence, Part 2: Copyrightability](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf) · [How Content ID works - YouTube Help](https://support.google.com/youtube/answer/2797370) · [Upload YouTube Shorts - YouTube Help](https://support.google.com/youtube/answer/10059070)

@@ -227,7 +227,7 @@ Keep any one template to about a third of a batch, so a 12 video batch holds fou
 
 Label each script with its template number before you judge the writing. A weak result then points to the template or the idea, and you can swap one without rewriting the other.
 
-The cheapest test is a text-only format. Wall of text, Slideshow and Green screen meme use no AI media, so they cost only the writing. Writing and planning by a language model (scripts, hooks, captions and briefs) count against your plan's usage too.
+The cheapest test is a text-only format. Wall of text, Slideshow and Green screen meme use no AI media, so they cost only the writing. Writing and planning by a language model (scripts, hooks, captions and briefs) take credits too.
 
 [Looptake's pricing page](/pricing) says a failed job costs nothing.
 

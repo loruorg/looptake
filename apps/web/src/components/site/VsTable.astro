@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { rival } = Astro.props;
-const theirs = { prices: rival.prices, unlimited: rival.unlimited, strength: rival.strength, features: rival.features, hosting: 'A hosted service.' };
+const theirs = { prices: rival.prices, unlimited: rival.unlimited, strength: rival.strength, features: rival.features };
 const keys = Object.keys(ROW_LABELS) as (keyof typeof ROW_LABELS)[];
 ---
 

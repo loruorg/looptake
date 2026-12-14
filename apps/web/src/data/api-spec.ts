@@ -273,8 +273,8 @@ export const WEBHOOK_EVENTS: readonly WebhookEvent[] = [
   },
   {
     name: 'usage.threshold',
-    fires: 'The period reached 80% or 100% of the plan\'s usage. Once for each, each period.',
-    data: 'threshold (80 or 100), percentUsed, plan, periodStart, periodEnd.',
+    fires: 'The period used 80% or 100% of the plan\'s credits. Once for each, each period.',
+    data: 'threshold (80 or 100), balance (credits used, total, left), plan, periodStart, periodEnd.',
   },
   {
     name: 'lab.item.finished',
@@ -513,7 +513,7 @@ export const RESOURCES: readonly Resource[] = [
   { id: 'providers', name: 'AI providers', blurb: 'The providers models run on: your team’s own keys, or the instance’s for a platform admin. Route order, fallback, default models and added models.' },
 ];
 
-/** What a call uses of the plan's budget. Amounts are never published: GET /usage shows shares. */
+/** What a call takes of the plan's credits. GET /usage shows the balance. */
 export interface UsageCharge {
   /** What the usage is per: `render`, `influencer`, `second of video`. */
   readonly per: string;
@@ -633,7 +633,7 @@ const PRODUCTION_TEMPLATE_EXAMPLE = {
   seconds: { min: 60, max: 90, default: 75 },
   gates: { script: 'approve', storyboard: 'approve' },
   shotSeconds: { min: 2, max: 6, default: 0 },
-  models: { image: 'google/gemini-nano-banana-2.1', video: 'kwaivgi/kling-v3.0-std', speech: 'elevenlabs/eleven-v4', music: 'google/lyria-3-clip-preview' },
+  models: { image: 'vendor/image-c', video: 'vendor/video-i', speech: 'vendor/speech-a', music: 'vendor/music-a' },
   captions: { enabled: true, style: 'block' },
   music: { enabled: true, gainDb: -18, duckDb: 12 },
   transitions: { shot: 'cut', scene: 'fade' },
@@ -732,7 +732,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
             billing: 'plans',
             plan: { id: 'plus', name: 'Plus', interval: 'monthly', seats: 1, status: 'active' },
             period: { start: '2026-08-04T10:00:00Z', end: '2026-09-04T10:00:00Z' },
-            percentUsed: 37.2,
+            balance: { used: 820, total: 2200, left: 1380 },
             costUsd: null,
             parallelJobs: 4,
             seats: 1,
@@ -774,9 +774,9 @@ export const ENDPOINTS: readonly Endpoint[] = [
     resource: 'usage',
     method: 'GET',
     path: '/usage',
-    summary: 'Read the plan and this period’s usage.',
+    summary: 'Read the plan and this period’s credits.',
     description:
-      'Returns the team’s plan, the current period, the share of the plan used, the parallel-job limit, the unlimited models and their fair-use rule, and about how many more of a few jobs fit in what is left. Usage is never shown as an amount in Looptake Cloud. With billing off (a self-hosted instance without Stripe) there is no plan and no limit: costUsd is what the team’s own provider keys spent this month.',
+      'Returns the team’s plan, the current period, the credits balance (used, total, left), the parallel-job limit, the unlimited models and their fair-use rule, and the credits of a few jobs with about how many more fit in what is left. With billing off (a self-hosted instance without Stripe) there is no plan and no limit: costUsd is what the team’s own provider keys spent this month.',
     scope: 'usage:read',
     status: 200,
     rateLimit: 'default',
@@ -795,31 +795,31 @@ export const ENDPOINTS: readonly Endpoint[] = [
             features: { watermark: false, api: true, ownKeys: true, priorityQueue: false, firstMonthRollover: false },
           },
           period: { start: '2026-08-04T10:00:00Z', end: '2026-09-04T10:00:00Z' },
-          percentUsed: 37.2,
+          balance: { used: 820, total: 2200, left: 1380 },
           costUsd: null,
           parallelJobs: 4,
           seats: 1,
           relaxed: {
             models: [
-              { model: 'black-forest-labs/flux-3-image-klein', tier: '1K', maxSeconds: null, media: 'image' },
-              { model: 'x-ai/grok-imagine-video-1.5-lite', tier: '480p', maxSeconds: 6, media: 'video' },
+              { model: 'vendor/image-a', tier: '1K', maxSeconds: null, media: 'image' },
+              { model: 'vendor/video-j', tier: '480p', maxSeconds: 6, media: 'video' },
             ],
             slots: 1,
             dailyCeiling: { images: 300, videos: 40 },
             spacingMinutes: 10,
           },
           estimates: [
-            { label: 'Seedance 2.5 clip, 5 s, 480p', model: 'bytedance/seedance-2.5', percentOfBudget: 2.3, moreLikeThis: 26, costUsd: null },
-            { label: 'Nano Banana 2.1 image, 1K', model: 'google/gemini-nano-banana-2.1', percentOfBudget: 0.1, moreLikeThis: 410, costUsd: null },
+            { label: '10 s video, 720p, with sound', model: 'vendor/video-model', credits: 152, moreLikeThis: 9, costUsd: null },
+            { label: 'Image, 1K', model: 'vendor/image-model', credits: 4, moreLikeThis: 345, costUsd: null },
           ],
         },
       },
     },
     notes: [
       'status is active, canceling (ends at the period end), past_due (the plan stays for 7 days from the first failed payment) or free.',
-      'A yearly plan resets its usage each month on the day it started.',
-      'Jobs on an unlimited model at its default settings run in the relaxed queue and use nothing: one at a time (one per 4 seats on Team and Scale), after the team’s other jobs, and past the daily ceiling at most one start every 10 minutes.',
-      'Jobs on the team’s own provider keys use nothing.',
+      'A yearly plan resets its credits each month on the day it started.',
+      'Jobs on an unlimited model at its default settings run in the relaxed queue and use no credits: one at a time (one per 4 seats on Team and Scale), after the team’s other jobs, and past the daily ceiling at most one start every 10 minutes.',
+      'Jobs on the team’s own provider keys use no credits.',
     ],
   },
   {
@@ -4403,7 +4403,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
             models: 41,
           },
           ],
-          defaults: [{ role: 'video', model: 'bytedance/seedance-2.0-mini' }],
+          defaults: [{ role: 'video', model: 'vendor/video-d' }],
         },
       },
     },
@@ -4560,10 +4560,10 @@ export const ENDPOINTS: readonly Endpoint[] = [
       response: {
         success: true,
         data: {
-          model: 'bytedance/seedance-2.0',
+          model: 'vendor/video-b',
           available: true,
           routes: [
-            { connectionId: '4f9c2a1e-7b3d-4e8f-9a6c-1d2e3f4a5b6c', label: 'fal', kind: 'fal', scope: 'team', upstream: 'bytedance/seedance-2.0', enabled: true, listed: true },
+            { connectionId: '4f9c2a1e-7b3d-4e8f-9a6c-1d2e3f4a5b6c', label: 'fal', kind: 'fal', scope: 'team', upstream: 'vendor/video-b', enabled: true, listed: true },
           ],
         },
       },
@@ -4590,13 +4590,13 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ],
     example: {
       path: '/providers/routes',
-      body: { model: 'bytedance/seedance-2.0', routes: [{ connectionId: '4f9c2a1e-7b3d-4e8f-9a6c-1d2e3f4a5b6c', enabled: true }] },
+      body: { model: 'vendor/video-b', routes: [{ connectionId: '4f9c2a1e-7b3d-4e8f-9a6c-1d2e3f4a5b6c', enabled: true }] },
       response: {
         success: true,
         data: {
-          model: 'bytedance/seedance-2.0',
+          model: 'vendor/video-b',
           available: true,
-          routes: [{ connectionId: '4f9c2a1e-7b3d-4e8f-9a6c-1d2e3f4a5b6c', label: 'fal', kind: 'fal', scope: 'team', upstream: 'bytedance/seedance-2.0', enabled: true, listed: true }],
+          routes: [{ connectionId: '4f9c2a1e-7b3d-4e8f-9a6c-1d2e3f4a5b6c', label: 'fal', kind: 'fal', scope: 'team', upstream: 'vendor/video-b', enabled: true, listed: true }],
         },
       },
     },
@@ -4621,8 +4621,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ],
     example: {
       path: '/providers/defaults',
-      body: { role: 'speech', model: 'hexgrad/kokoro-82m' },
-      response: { success: true, data: { role: 'speech', chosen: 'hexgrad/kokoro-82m', model: 'hexgrad/kokoro-82m' } },
+      body: { role: 'speech', model: 'vendor/speech-c' },
+      response: { success: true, data: { role: 'speech', chosen: 'vendor/speech-c', model: 'vendor/speech-c' } },
     },
   },
   {
@@ -4767,9 +4767,9 @@ export const ENDPOINTS: readonly Endpoint[] = [
           syncedAt: '2026-10-28',
           models: [
             {
-              id: 'bytedance/seedance-2.5',
-              name: 'Seedance 2.5',
-              lab: 'ByteDance',
+              id: 'vendor/video-e',
+              name: 'Video E',
+              lab: 'Vendor',
               kind: 'video',
               inputs: ['text', 'first_frame', 'last_frame', 'reference'],
               resolutions: ['480p', '720p'],
@@ -4795,7 +4795,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     path: '/models/quote',
     summary: 'Price one job on one model.',
     description:
-      'What one job would take of the team’s period: `usage.lane` is `metered`, `relaxed` (an unlimited model at its default settings, which uses nothing) or `own_keys`; `usage.percentOfBudget` is its share of the month and `usage.moreLikeThis` how many more fit in what is left. With billing off, `usage.costUsd` is the provider’s list price instead. A job is seconds of video, images, `characters` of text to speak, seconds of audio to transcribe, or music tracks, by the model’s `price.unit`. A run reserves 1.5 times the quote while it works, because token billing and minimum billing on short clips can put the receipt above the list price. `estimate: true` marks a price the receipt decides: token billing, speech billed by the second, and music. Send `images` to count the pictures the job sends.',
+      'What one job would take, in credits, before it runs: `usage.lane` is `metered`, `relaxed` (an unlimited model at its default settings, which uses no credits) or `own_keys`; `usage.credits` is what the job takes and `usage.moreLikeThis` how many more fit in what is left. With billing off, `usage.costUsd` is the provider’s list price instead. A job is seconds of video, images, `characters` of text to speak, seconds of audio to transcribe, or music tracks, by the model’s `price.unit`. A run reserves 1.5 times the quote while it works, because token billing and minimum billing on short clips can put the receipt above the list price. `estimate: true` marks a price the receipt decides: token billing, speech billed by the second, and music. Send `images` to count the pictures the job sends.',
     scope: 'generations:read',
     status: 200,
     rateLimit: 'default',
@@ -4813,10 +4813,10 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ],
     example: {
       path: '/models/quote',
-      body: { model: 'bytedance/seedance-2.5', tier: '480p', seconds: 4 },
+      body: { model: 'vendor/video-e', tier: '480p', seconds: 4 },
       response: {
         success: true,
-        data: { model: 'bytedance/seedance-2.5', tier: '480p', priceIsEstimate: false, usage: { lane: 'metered', percentOfBudget: 1.8, moreLikeThis: 33, costUsd: null } },
+        data: { model: 'vendor/video-e', tier: '480p', priceIsEstimate: false, usage: { lane: 'metered', credits: 42, moreLikeThis: 32, costUsd: null } },
       },
     },
   },
@@ -4837,7 +4837,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     body: [
       { name: 'kind', type: 'string', required: true, values: ['video', 'image', 'edit', 'upscale', 'avatar', 'speech', 'voice', 'music', 'dub', 'lipsync', 'caption', 'remix', 'faceswap', 'trim', 'reframe', 'sound', 'speed', 'grade', 'join', 'cutout', 'relight', 'expand', 'resync'], description: 'What the run makes. Every model must be of this kind, except that `voice` and `dub` take `speech` models, `caption` takes a `transcription` model tagged `timestamps`, `lipsync`, `remix` and `faceswap` take models with that tag, `resync` takes a model tagged `lipsync`, and `cutout`, `relight` and `expand` take `image` models that take a reference. The clip tools `trim`, `reframe`, `sound`, `speed`, `grade` and `join` take no model.' },
       { name: 'prompt', type: 'string', required: false, max: 8000, description: 'The final prompt text, with any Director fields, look and camera moves already in it. For an avatar, the script; for speech, the text to speak. Required for image, video, edit, upscale, avatar, music, speech without `turns`, and a remix swap, where it says what to put in. Voice, dub, lipsync and resync fill a short default; for lipsync and resync it directs the motion. For a motion remix or a face swap it is extra direction, up to 7,500 characters, added to the instruction the model is sent. For relight, the light in your words, with or without `preset`; for expand, what fills the new area. Not used by caption, cutout or the clip tools. In an image or video prompt, `@handle` calls an element: see `POST /elements/resolve`.' },
-      { name: 'models', type: 'array', items: 'string', required: false, min: 1, max: 6, description: 'One to six model ids from GET /models. Required except for caption, cutout, relight, expand and resync, which run on a default model when it is left out. Music takes one or two; a dub takes exactly one. Caption takes one transcriber tagged `timestamps`, such as `openai/whisper-large-v3-turbo`. Cutout defaults to the cheapest image model that makes a transparent background; relight and expand to `google/gemini-nano-banana-2.1`; resync takes one model tagged `lipsync` and defaults to `heygen/avatar-iv`. Not used by the clip tools.' },
+      { name: 'models', type: 'array', items: 'string', required: false, min: 1, max: 6, description: 'One to six model ids from GET /models. Required except for caption, cutout, relight, expand and resync, which run on a default model when it is left out. Music takes one or two; a dub takes exactly one. Caption takes one transcriber tagged `timestamps`, such as `vendor/transcribe-a`. Cutout defaults to the cheapest image model that makes a transparent background; relight and expand to `vendor/image-c`; resync takes one model tagged `lipsync` and defaults to `vendor/avatar-a`. Not used by the clip tools.' },
       { name: 'draft', type: 'boolean', required: false, default: false, description: 'Run each model at its cheapest tier.' },
       { name: 'tier', type: 'string', required: false, description: 'A resolution or quality, used by every model that offers it. Remix, faceswap, lipsync and resync take one too, such as `480p` or `720p`, and so do the image tools.' },
       { name: 'seconds', type: 'integer', required: false, min: 1, description: 'Seconds of video. Required for edit and upscale: the length of the source clip. Required for voice and dub: the source length, 1 to 300. Required for lipsync with `audioUrl`: the recording’s length, 1 to 120; with `script` it may be left out. Required for resync: the clip’s length, 1 to 120. Required for caption: the clip’s length, 1 to 300. Required for remix and faceswap: the clip’s length, 1 to 30, and no longer than every model makes. Required for the clip tools: the clip’s length, 1 to 300; for join, the clips’ length together. For music, the track length, which must be one the model lists when it lists any. Not used by speech, which is quoted per character.' },
@@ -4853,7 +4853,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       { name: 'sourceAudioUrl', type: 'string', required: false, format: 'uri', description: 'The recording a voice change or a dub works on. Voice and dub take exactly one of `sourceAudioUrl` and `sourceVideoUrl`.' },
       { name: 'sourceLanguage', type: 'string', required: false, values: LANGUAGES.map((language) => language.tag), description: 'The language spoken in the source, for voice, dub and caption. Default: detected.' },
       { name: 'voice', type: 'string', required: false, description: 'A stock voice id, for speech, voice and dub. Each model that lists it speaks in it; the others use their default, the first they list. 400 when no model in `models` lists it. For lipsync and resync with `script`: a voice `speechModel` lists, default its first.' },
-      { name: 'voices', type: 'object', required: false, description: 'A voice per model, for speech and voice, such as `{"elevenlabs/eleven-v4": "sarah"}`. Each key must be in `models`, and each value a voice that model lists.' },
+      { name: 'voices', type: 'object', required: false, description: 'A voice per model, for speech and voice, such as `{"vendor/speech-a": "sarah"}`. Each key must be in `models`, and each value a voice that model lists.' },
       { name: 'instructions', type: 'string', required: false, max: 500, description: 'Delivery, for speech and voice: tone, pace, emotion. Sent to the models whose `params` has `instructions`; the others ignore it.' },
       { name: 'voiceUrl', type: 'string', required: false, format: 'uri', description: 'A recording of one speaker, 10 to 30 seconds, to clone, for speech and voice. Every model must have `voiceCloning`. Not with `voice` or `voices`.' },
       { name: 'turns', type: 'array', items: 'object', required: false, min: 2, max: 40, description: 'A dialogue, for speech: 2 to 40 turns `{speaker, text, voice?, instructions?}`, with `speaker` up to 40 characters and `text` up to 2,000. Every model must have `multiSpeaker`. Each speaker gets its turn’s `voice` when the model lists it, else the model’s voices in order. A model that lists no voices needs a `voice` on every turn, as its provider names them. Without `prompt`, the prompt is the turns as `Speaker: text` lines.' },
@@ -4866,9 +4866,9 @@ export const ENDPOINTS: readonly Endpoint[] = [
       { name: 'audioUrl', type: 'string', required: false, format: 'uri', description: 'For lipsync and resync: the recording the face speaks, 1 to 120 seconds. Send it or `script`, not both. The model fetches it, so it must be a public URL. For join: a music or voice track mixed under the clips, faded out at their end.' },
       { name: 'audioSeconds', type: 'integer', required: false, min: 1, max: 120, description: 'Required for resync with `audioUrl`: the recording’s length, which the item is priced on.' },
       { name: 'script', type: 'string', required: false, max: 1800, description: 'For lipsync and resync, in place of `audioUrl`: words `speechModel` speaks first, about two minutes at most. The item is priced on the time it takes to say, one second per 15 characters, plus the speech.' },
-      { name: 'speechModel', type: 'string', required: false, default: 'elevenlabs/eleven-v4', description: 'For lipsync and resync with `script`: the speech model that says it. GET /models?kind=speech lists them.' },
+      { name: 'speechModel', type: 'string', required: false, description: 'For lipsync and resync with `script`: the speech model that says it. Default: the instance’s default speech model. GET /models?kind=speech lists them.' },
       { name: 'frameSeconds', type: 'number', required: false, min: 0, description: 'For resync: the time of the frame to animate, in seconds from the start, below `seconds`. Default: the frame Looptake picks.' },
-      { name: 'resyncLips', type: 'boolean', required: false, default: false, description: 'For dub: re-animate the speaker to each language with `heygen/avatar-iv`, from one frame of the clip. Needs `sourceVideoUrl`, one person talking, and `seconds` up to 120.' },
+      { name: 'resyncLips', type: 'boolean', required: false, default: false, description: 'For dub: re-animate the speaker to each language with the default lip-sync model, from one frame of the clip. Needs `sourceVideoUrl`, one person talking, and `seconds` up to 120.' },
       { name: 'captions', type: 'object', required: false, description: 'For caption: how the captions look, `{style, position, size, color, accent}`, each optional. `style` is `highlight` (default), `pop`, `bounce`, `typewriter`, `outline`, `box`, `glass`, `gradient`, `neon` or `minimal`; `position` is `bottom` (default), `middle` or `top`; `size` is `s`, `m` (default) or `l`; `color` (the text) and `accent` (the spoken word, the box, the glow or the gradient’s end) are `#rrggbb` and default to the style’s own colours.' },
       { name: 'lines', type: 'array', items: 'object', required: false, min: 1, max: 600, description: 'For caption: edited lines to burn, `{start, end, text, words?}` with times in seconds and `words` as `{text, start, end}`. Lines are in order and do not overlap; `text` is at most 200 characters. With `lines` the clip is not transcribed and the item is quoted and charged 0. Start from an item’s `transcript.lines`.' },
       { name: 'mode', type: 'string', required: false, values: ['motion', 'swap', 'extract', 'remove'], description: 'Required for remix and sound. Remix: `motion`, the character in `references` performs the clip’s moves, on video models only; `swap`, the thing `prompt` names is replaced, after the picture in `references` when there is one (video models only), else on any remix model. Sound: `extract` gives the sound as an MP3; `remove` gives the clip with no sound.' },
@@ -4888,7 +4888,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       body: {
         kind: 'video',
         prompt: 'Phone footage at night: a raccoon behind a café counter wipes the steam wand and sighs at the camera.',
-        models: ['bytedance/seedance-2.5', 'bytedance/seedance-2.0-fast'],
+        models: ['vendor/video-e', 'vendor/video-c'],
         draft: true,
         seconds: 4,
         aspectRatio: '9:16',
@@ -4908,8 +4908,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
           seconds: 4,
           params: { tier: null, seconds: 4, aspectRatio: '9:16', audio: null, count: null, seed: 2817, references: [], firstFrame: null, lastFrame: null, sourceVideoUrl: null },
           items: [
-            { id: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', model: 'bytedance/seedance-2.5', tier: '480p', status: 'queued', lane: 'metered', providerUsd: null, seed: 2817, params: {}, outputs: [], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-10-29T09:00:00Z', startedAt: null, finishedAt: null },
-            { id: '1b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e', model: 'bytedance/seedance-2.0-fast', tier: '480p', status: 'queued', lane: 'metered', providerUsd: null, seed: 2817, params: {}, outputs: [], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-10-29T09:00:00Z', startedAt: null, finishedAt: null },
+            { id: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', model: 'vendor/video-e', tier: '480p', status: 'queued', lane: 'metered', providerUsd: null, seed: 2817, params: {}, outputs: [], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-10-29T09:00:00Z', startedAt: null, finishedAt: null },
+            { id: '1b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e', model: 'vendor/video-c', tier: '480p', status: 'queued', lane: 'metered', providerUsd: null, seed: 2817, params: {}, outputs: [], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-10-29T09:00:00Z', startedAt: null, finishedAt: null },
           ],
           createdAt: '2026-10-29T09:00:00Z',
         },
@@ -4922,18 +4922,18 @@ export const ENDPOINTS: readonly Endpoint[] = [
       '429 with `Retry-After` only when the team already has 100 items queued or running.',
       'Webhook `lab.item.finished` fires once per item that succeeds.',
       'Speech: one to six speech models speak `prompt`, or the dialogue in `turns`. Quoted per character of the text and the instructions. Each item gives one MP3.',
-      'Voice change: the source is transcribed with `openai/whisper-large-v3-turbo`, then each speech model speaks each segment again, fitted to its time slot. Quoted as the transcription plus 15 characters of speech per second of source.',
+      'Voice change: the source is transcribed with the default transcription model, then each speech model speaks each segment again, fitted to its time slot. Quoted as the transcription plus 15 characters of speech per second of source.',
       'Music: one or two music models; `style`, `bpm`, `key` and `seed` steer the track. Quoted from the list price per track. Each item gives one MP3.',
       'Dub: one speech model and one item per language. The source is transcribed, the chat model translates each segment to fit its time slot, and the speech model speaks it, fitted with tempo between 0.85x and 1.25x and mixed over the original track, which plays at about -18 dB. Quoted from the transcription, $0.005 per started minute of translation, and 15 characters of speech per second of source.',
       'Voice change and dub of a recording give one MP3. Of a clip, they give the clip with its voice track replaced, with burned subtitles when a dub sets `subtitles`, plus the new track as an MP3.',
       'Lipsync: a model tagged `lipsync` animates the portrait in `firstFrame` to the recording in `audioUrl`, or to `script` spoken first by `speechModel`. Quoted per second of speech at the tier, as an avatar, plus the script’s speech per character. Each item gives one video, as long as the speech, plus the spoken script as an MP3.',
       'Resync: one frame of the clip is re-animated to new speech by a model tagged `lipsync`. The head and face move with the speech and the hands can move too; the clothes and background come from that frame, and the clip’s own motion is not kept. The frame is the one at `frameSeconds`, else the sharpest of those with the most face-coloured area near the centre, picked with ffmpeg at no charge. Quoted as a lipsync of the speech. Each item gives one video at the model’s ratio closest to the clip, plus the spoken script as an MP3; its `params` gain `frameSeconds` and `frameUrl`, the frame that was animated.',
-      'Dub with `resyncLips`: after each language is dubbed, a frame of the clip is re-animated to the new voice as in a resync, and the dubbed track and any subtitles go back on. The quote adds `heygen/avatar-iv` per second of the clip to each language. With two or more people talking, the one face in the frame speaks every line.',
+      'Dub with `resyncLips`: after each language is dubbed, a frame of the clip is re-animated to the new voice as in a resync, and the dubbed track and any subtitles go back on. The quote adds the lip-sync model per second of the clip to each language. With two or more people talking, the one face in the frame speaks every line.',
       'Voice, dub and music quotes are estimates. Each item is billed from the sum of its receipts (transcription, chat model and every speech call), up to the hold.',
       'Caption: the transcriber hears the clip with each word’s time, the words are cut into short lines, and the lines are burned into the clip in the `captions` look. The item gives the captioned clip and keeps what it heard as `transcript`. Quoted per minute of the clip from the transcriber’s rate. Send the edited `transcript.lines` back as `lines` to burn them again for nothing.',
       'Remix: a video model gets the clip and the picture as references and makes a clip as long as the source, at the ratio closest to it; the source’s sound goes back on. An edit model (swap without a picture) works on the clip itself and keeps its sound. Quoted from the tier’s rate for the seconds made plus the seconds read; an edit model for the seconds read.',
       'Face swap: a model tagged `faceswap` puts the face in `references` on the person in the clip. Quoted and returned like a remix.',
-      'Some models refuse a picture or clip that may show a real person (Seedance), or a known character or brand. The item fails with that reason and its usage is released in full.',
+      'Some models refuse a picture or clip that may show a real person, or a known character or brand. The item fails with that reason and its credits are released in full.',
       'Clip tools: `trim`, `reframe`, `sound`, `speed`, `grade` and `join` run only ffmpeg on Looptake’s workers. They call no model, so the item is quoted and reserve nothing, even when the period is used up. Each gives one clip as H.264 and AAC in an MP4, or one MP3 for a sound extract. A team may start 20 clip tool runs in 5 minutes, on top of the studio window; the 21st is a 429 with `Retry-After`. A source longer than `seconds` fails the item.',
       'Trim cuts `start` to `end`. Reframe makes 1080x1920, 1080x1080, 1080x1350 or 1920x1080. Speed keeps the pitch of the sound. Grade puts one colour preset on the picture. Join fits every clip to the first one’s shape (at most 1920 by 1080) at 30 fps, plays them in order and mixes `audioUrl` under their sound at half volume, or at full volume when no clip has sound. With `onBeat`, the worker finds the track’s beats and ends each clip on one.',
       'Image tools: `cutout`, `relight` and `expand` send `sourceImageUrl` to each image model with a fixed instruction and give one picture each. They are quoted as one image at the model’s tier and settle at the receipt. Cutout gives a PNG with a transparent background: a model whose `params` has `background` is asked for one; any other model puts the subject on flat green, which is keyed out. A cutout with no clear pixels fails and its usage is released. Relight and cutout ask for the ratio closest to the picture’s; expand asks for `aspectRatio`.',
@@ -4985,7 +4985,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
             seconds: null,
             params: { tier: 'medium', seconds: null, aspectRatio: '1:1', audio: null, count: 1, seed: 2817, references: [], firstFrame: null, lastFrame: null, sourceVideoUrl: null },
             items: [
-              { id: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', model: 'openai/gpt-image-2', tier: 'medium', status: 'succeeded', lane: 'metered', providerUsd: 0.0126, seed: null, params: {}, outputs: [{ url: 'https://cdn.looptake.com/media/0a1b2c3d.png', kind: 'image', width: 1024, height: 1024 }], transcript: null, liked: true, downloadedAt: '2026-10-29T09:02:10Z', error: null, createdAt: '2026-10-29T09:00:00Z', startedAt: '2026-10-29T09:00:02Z', finishedAt: '2026-10-29T09:00:21Z' },
+              { id: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', model: 'vendor/image-d', tier: 'medium', status: 'succeeded', lane: 'metered', providerUsd: 0.0126, seed: null, params: {}, outputs: [{ url: 'https://cdn.looptake.com/media/0a1b2c3d.png', kind: 'image', width: 1024, height: 1024 }], transcript: null, liked: true, downloadedAt: '2026-10-29T09:02:10Z', error: null, createdAt: '2026-10-29T09:00:00Z', startedAt: '2026-10-29T09:00:02Z', finishedAt: '2026-10-29T09:00:21Z' },
             ],
             createdAt: '2026-10-29T09:00:00Z',
           },
@@ -5025,7 +5025,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
           seconds: 4,
           params: { tier: null, seconds: 4, aspectRatio: '9:16', audio: null, count: null, seed: 2817, references: [], firstFrame: null, lastFrame: null, sourceVideoUrl: null },
           items: [
-            { id: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', model: 'bytedance/seedance-2.5', tier: '480p', status: 'succeeded', lane: 'metered', providerUsd: 0.4112, seed: 2817, params: {}, outputs: [{ url: 'https://cdn.looptake.com/media/0a1b2c3d.mp4', kind: 'video', width: 480, height: 864, seconds: 4 }], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-10-29T09:00:00Z', startedAt: '2026-10-29T09:00:02Z', finishedAt: '2026-10-29T09:01:40Z' },
+            { id: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', model: 'vendor/video-e', tier: '480p', status: 'succeeded', lane: 'metered', providerUsd: 0.4112, seed: 2817, params: {}, outputs: [{ url: 'https://cdn.looptake.com/media/0a1b2c3d.mp4', kind: 'video', width: 480, height: 864, seconds: 4 }], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-10-29T09:00:00Z', startedAt: '2026-10-29T09:00:02Z', finishedAt: '2026-10-29T09:01:40Z' },
           ],
           createdAt: '2026-10-29T09:00:00Z',
         },
@@ -5074,7 +5074,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
           seconds: 4,
           params: { tier: '720p', seconds: 4, aspectRatio: '9:16', audio: null, count: null, seed: 2817, references: [], firstFrame: null, lastFrame: null, sourceVideoUrl: null },
           items: [
-            { id: '2c3d4e5f-6a7b-4c8d-8e9f-1a2b3c4d5e6f', model: 'bytedance/seedance-2.5', tier: '720p', status: 'queued', lane: 'metered', providerUsd: null, seed: 2817, params: {}, outputs: [], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-10-29T09:05:00Z', startedAt: null, finishedAt: null },
+            { id: '2c3d4e5f-6a7b-4c8d-8e9f-1a2b3c4d5e6f', model: 'vendor/video-e', tier: '720p', status: 'queued', lane: 'metered', providerUsd: null, seed: 2817, params: {}, outputs: [], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-10-29T09:05:00Z', startedAt: null, finishedAt: null },
           ],
           createdAt: '2026-10-29T09:05:00Z',
         },
@@ -5109,7 +5109,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       body: { liked: true },
       response: {
         success: true,
-        data: { id: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', runId: '5d8f2c1a-7b3e-4c9d-8e1f-2a3b4c5d6e7f', model: 'bytedance/seedance-2.5', tier: '480p', status: 'succeeded', lane: 'metered', providerUsd: 0.4112, seed: 2817, params: {}, outputs: [{ url: 'https://cdn.looptake.com/media/0a1b2c3d.mp4', kind: 'video', width: 480, height: 864, seconds: 4 }], transcript: null, liked: true, downloadedAt: null, error: null, createdAt: '2026-10-29T09:00:00Z', startedAt: '2026-10-29T09:00:02Z', finishedAt: '2026-10-29T09:01:40Z' },
+        data: { id: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', runId: '5d8f2c1a-7b3e-4c9d-8e1f-2a3b4c5d6e7f', model: 'vendor/video-e', tier: '480p', status: 'succeeded', lane: 'metered', providerUsd: 0.4112, seed: 2817, params: {}, outputs: [{ url: 'https://cdn.looptake.com/media/0a1b2c3d.mp4', kind: 'video', width: 480, height: 864, seconds: 4 }], transcript: null, liked: true, downloadedAt: null, error: null, createdAt: '2026-10-29T09:00:00Z', startedAt: '2026-10-29T09:00:02Z', finishedAt: '2026-10-29T09:01:40Z' },
       },
     },
     notes: [
@@ -5216,11 +5216,11 @@ export const ENDPOINTS: readonly Endpoint[] = [
         success: true,
         data: {
           picks: [
-            { model: 'bytedance/seedance-2.5', fit: 92, reason: 'The most natural faces and lip sync for a talking shot.', usd: 2.218752 },
-            { model: 'google/veo-3.1-fast', fit: 85, reason: 'Native dialogue and sound at a lower price.', usd: 0.96 },
+            { model: 'vendor/video-e', fit: 92, reason: 'The most natural faces and lip sync for a talking shot.', usd: 2.218752 },
+            { model: 'vendor/video-f', fit: 85, reason: 'Native dialogue and sound at a lower price.', usd: 0.96 },
           ],
-          budgetPick: { model: 'google/veo-3.1-lite', fit: 70, reason: 'The lowest price for this job: $0.48.', usd: 0.48 },
-          excluded: [{ model: 'alibaba/wan-2.6', reason: 'Makes 5 or 10 s, not 8 s.' }],
+          budgetPick: { model: 'vendor/video-g', fit: 70, reason: 'The lowest price for this job: $0.48.', usd: 0.48 },
+          excluded: [{ model: 'vendor/video-a', reason: 'Makes 5 or 10 s, not 8 s.' }],
           rankedBy: 'model',
         },
       },
@@ -5308,7 +5308,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
               title: 'The bottle at a desert bus stop',
               kind: 'video',
               prompt: 'Goal: Make the viewer want a cold drink.\nSet: A desert bus stop at noon, heat haze over the road.\nBeats:\n- 0-2s: An orange bottle sweats on a hot bench.\n- 2-5s: A hand lifts it and condensation drips on the dust.\nLook: Phone footage, harsh sun, real skin.',
-              models: ['bytedance/seedance-2.0-fast', 'kwaivgi/kling-v3.0-std'],
+              models: ['vendor/video-c', 'vendor/video-i'],
               draft: true,
               seconds: 5,
               aspectRatio: '9:16',
@@ -5318,7 +5318,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
               references: [],
               estimateUsd: 0.984,
             },
-            { type: 'recipe', title: 'Creator testimonial', id: 'creator-testimonial', name: 'Creator testimonial', kind: 'video', slots: { product: 'an orange insulated water bottle' }, models: ['google/veo-3.1-fast', 'bytedance/seedance-2.5', 'kwaivgi/kling-v3.0-pro'], draft: true, estimateUsd: 1.488 },
+            { type: 'recipe', title: 'Creator testimonial', id: 'creator-testimonial', name: 'Creator testimonial', kind: 'video', slots: { product: 'an orange insulated water bottle' }, models: ['vendor/video-f', 'vendor/video-e', 'vendor/video-h'], draft: true, estimateUsd: 1.488 },
           ],
           budgetUsd: 5,
           totalUsd: 2.472,
@@ -5331,7 +5331,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       'The planner calls at most 8 read-only tools per answer, and the JSON answer comes within about 50 seconds: when time runs short, the planner answers with what it has.',
       'Ask how a post or plan did and the planner reads the post’s views, likes, comments, shares and saves, compares them with the workspace’s median, and proposes the next variant as a new `plan` card.',
       'A story of several shots (a trailer, a cutscene, a montage) comes back as one `plan` card: a music step, a video step per shot, a join with `onBeat` and a film grade. Each concept is written with the team’s character, set and prop references, and a `run` card or a video step that names it carries their pictures in `references`, so the people and places stay the same from shot to shot.',
-      'With `Accept: application/x-ndjson` the answer streams: 200 at once, then one JSON object per line: `{"type":"step","label":"Checking the price on Seedance 2.5"}` as each tool call starts, `{"type":"ping"}` at least every 8 seconds, and last `{"type":"done", ...the answer...}` or `{"type":"error","message":"..."}`. A streamed plan may take up to 3 minutes.',
+      'With `Accept: application/x-ndjson` the answer streams: 200 at once, then one JSON object per line: `{"type":"step","label":"Checking the price on Video E"}` as each tool call starts, `{"type":"ping"}` at least every 8 seconds, and last `{"type":"done", ...the answer...}` or `{"type":"error","message":"..."}`. A streamed plan may take up to 3 minutes.',
       '503 when the planning model does not answer. Nothing is charged.',
     ],
   },
@@ -5360,7 +5360,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       body: {
         title: 'Bottle ad, captioned and posted',
         steps: [
-          { tool: 'video', from: [], settings: { prompt: 'An orange bottle sweats on a hot bench at a desert bus stop.', models: ['bytedance/seedance-2.5'], seconds: 5, aspectRatio: '16:9', draft: true } },
+          { tool: 'video', from: [], settings: { prompt: 'An orange bottle sweats on a hot bench at a desert bus stop.', models: ['vendor/video-e'], seconds: 5, aspectRatio: '16:9', draft: true } },
           { tool: 'caption', from: [1], settings: {} },
           { tool: 'reframe', from: [2], settings: { aspectRatio: '9:16', fit: 'crop' } },
           { tool: 'post', from: [3], settings: { accounts: ['5b0e4f0a-2c1d-4e3f-9a8b-7c6d5e4f3a2b'], at: '2026-11-01T18:00:00Z', caption: 'Cold water at a hot bus stop.', hashtags: ['#water', '#summer'] } },
@@ -5378,8 +5378,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
           estimateUsd: 0.4979,
           sources: [],
           steps: [
-            { number: 1, tool: 'video', title: 'Video on Seedance 2.5, 5 s, 16:9', from: [], output: 'video', model: 'bytedance/seedance-2.5', seconds: 5, estimateUsd: 0.4934, post: null, status: 'waiting', runId: null, itemId: null, postId: null, result: null, error: null },
-            { number: 2, tool: 'caption', title: 'Captions', from: [1], output: 'video', model: 'openai/whisper-large-v3-turbo', seconds: 5, estimateUsd: 0.0045, post: null, status: 'waiting', runId: null, itemId: null, postId: null, result: null, error: null },
+            { number: 1, tool: 'video', title: 'Video on Video E, 5 s, 16:9', from: [], output: 'video', model: 'vendor/video-e', seconds: 5, estimateUsd: 0.4934, post: null, status: 'waiting', runId: null, itemId: null, postId: null, result: null, error: null },
+            { number: 2, tool: 'caption', title: 'Captions', from: [1], output: 'video', model: 'vendor/transcribe-a', seconds: 5, estimateUsd: 0.0045, post: null, status: 'waiting', runId: null, itemId: null, postId: null, result: null, error: null },
             { number: 3, tool: 'reframe', title: 'Reframe to 9:16, cropped', from: [2], output: 'video', model: null, seconds: 5, estimateUsd: 0, post: null, status: 'waiting', runId: null, itemId: null, postId: null, result: null, error: null },
             { number: 4, tool: 'post', title: 'Post to @bottles on TikTok', from: [3], output: 'post', model: null, seconds: null, estimateUsd: 0, post: { accounts: [{ id: '5b0e4f0a-2c1d-4e3f-9a8b-7c6d5e4f3a2b', platform: 'vicevox', handle: '@bottles' }], at: '2026-11-01T18:00:00Z', timezone: 'UTC', caption: 'Cold water at a hot bus stop.', hashtags: ['#water', '#summer'], approval: false }, status: 'waiting', runId: null, itemId: null, postId: null, result: null, error: null },
           ],
@@ -5426,8 +5426,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
           estimateUsd: 0.4979,
           sources: [{ kind: 'trend', id: '7e1f0a2b-3c4d-4e5f-8a9b-0c1d2e3f4a5b', label: 'Trend on TikTok: Slowed piano loop, 92 bpm' }],
           steps: [
-            { number: 1, tool: 'video', title: 'Video on Seedance 2.5, 5 s, 16:9', from: [], output: 'video', model: 'bytedance/seedance-2.5', seconds: 5, estimateUsd: 0.4934, post: null, status: 'succeeded', runId: '5d8f2c1a-7b3e-4c9d-8e1f-2a3b4c5d6e7f', itemId: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', postId: null, result: { url: 'https://cdn.looptake.com/media/0a1b2c3d.mp4', kind: 'video', seconds: 5 }, error: null },
-            { number: 2, tool: 'caption', title: 'Captions', from: [1], output: 'video', model: 'openai/whisper-large-v3-turbo', seconds: 5, estimateUsd: 0.0045, post: null, status: 'failed', runId: '6e9a3d2b-8c4f-4d0e-9f2a-3b4c5d6e7f8a', itemId: '1b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e', postId: null, result: null, error: 'the transcriber did not answer.' },
+            { number: 1, tool: 'video', title: 'Video on Video E, 5 s, 16:9', from: [], output: 'video', model: 'vendor/video-e', seconds: 5, estimateUsd: 0.4934, post: null, status: 'succeeded', runId: '5d8f2c1a-7b3e-4c9d-8e1f-2a3b4c5d6e7f', itemId: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', postId: null, result: { url: 'https://cdn.looptake.com/media/0a1b2c3d.mp4', kind: 'video', seconds: 5 }, error: null },
+            { number: 2, tool: 'caption', title: 'Captions', from: [1], output: 'video', model: 'vendor/transcribe-a', seconds: 5, estimateUsd: 0.0045, post: null, status: 'failed', runId: '6e9a3d2b-8c4f-4d0e-9f2a-3b4c5d6e7f8a', itemId: '1b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e', postId: null, result: null, error: 'the transcriber did not answer.' },
             { number: 3, tool: 'reframe', title: 'Reframe to 9:16, cropped', from: [2], output: 'video', model: null, seconds: 5, estimateUsd: 0, post: null, status: 'skipped', runId: null, itemId: null, postId: null, result: null, error: null },
           ],
           postId: null,
@@ -5461,7 +5461,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
         data: {
           maxMoves: 3,
           moves: [
-            { id: 'dolly-zoom', name: 'Dolly zoom', summary: 'The subject holds its size while the background stretches away', prompt: 'a dolly zoom: the camera tracks backward while the lens zooms in, so the subject keeps the same size in frame while the background stretches and warps behind them', group: 'zoom', models: ['bytedance/seedance-2.5', 'kwaivgi/kling-v3.0-pro'], seconds: 5, trending: true, slug: 'dolly-zoom', preview: null },
+            { id: 'dolly-zoom', name: 'Dolly zoom', summary: 'The subject holds its size while the background stretches away', prompt: 'a dolly zoom: the camera tracks backward while the lens zooms in, so the subject keeps the same size in frame while the background stretches and warps behind them', group: 'zoom', models: ['vendor/video-e', 'vendor/video-h'], seconds: 5, trending: true, slug: 'dolly-zoom', preview: null },
           ],
           controls: [
             { key: 'lens', label: 'Lens', section: 'look', options: [{ id: 'anamorphic', name: 'Anamorphic', summary: 'Oval bokeh, blue streak flares', prompt: 'Anamorphic lens, oval bokeh, horizontal blue streak flares and a slight stretch at the edges of the frame.' }] },
@@ -5502,7 +5502,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
             preview: null,
             available: true,
             needs: null,
-            steps: [{ number: 1, tool: 'image', title: 'Picture on Nano Banana Pro, 4:5', from: [], model: 'google/gemini-3-pro-image' }],
+            steps: [{ number: 1, tool: 'image', title: 'Picture on Image B, 4:5', from: [], model: 'vendor/image-b' }],
             estimateUsd: 0.1814,
           }] } },
   },
@@ -5526,7 +5526,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       response: {
         success: true,
         data: [
-          { id: 'melt', kind: 'effect', name: 'Melt', summary: 'The subject melts into a glossy puddle', category: 'vfx', output: 'video', inputs: [{ key: 'photo', kind: 'image', label: 'Photo', optional: false }, { key: 'subject', kind: 'text', label: 'Who or what is in it', optional: true, placeholder: 'the person' }], trending: true, tags: ['melting'], slug: 'melt', preview: { preview: 'https://cdn.looptake.com/media/showcase/v3/presets/preset-melt-360.mp4', poster: 'https://cdn.looptake.com/media/showcase/v3/presets/preset-melt.jpg', video: 'https://cdn.looptake.com/media/showcase/v3/presets/preset-melt.mp4', model: 'bytedance/seedance-2.0-mini' }, available: true, needs: null, steps: [{ number: 1, tool: 'video', title: 'Video on Seedance 2.0 Mini, 5 s, 9:16', from: [], model: 'bytedance/seedance-2.0-mini' }], estimateUsd: 0.2186 },
+          { id: 'melt', kind: 'effect', name: 'Melt', summary: 'The subject melts into a glossy puddle', category: 'vfx', output: 'video', inputs: [{ key: 'photo', kind: 'image', label: 'Photo', optional: false }, { key: 'subject', kind: 'text', label: 'Who or what is in it', optional: true, placeholder: 'the person' }], trending: true, tags: ['melting'], slug: 'melt', preview: { preview: 'https://cdn.looptake.com/media/showcase/v3/presets/preset-melt-360.mp4', poster: 'https://cdn.looptake.com/media/showcase/v3/presets/preset-melt.jpg', video: 'https://cdn.looptake.com/media/showcase/v3/presets/preset-melt.mp4', model: 'vendor/video-d' }, available: true, needs: null, steps: [{ number: 1, tool: 'video', title: 'Video on Video D, 5 s, 9:16', from: [], model: 'vendor/video-d' }], estimateUsd: 0.2186 },
         ],
       },
     },
@@ -5562,7 +5562,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
             preview: null,
             available: true,
             needs: null,
-            steps: [{ number: 1, tool: 'image', title: 'Picture on Nano Banana Pro, 4:5', from: [], model: 'google/gemini-3-pro-image' }],
+            steps: [{ number: 1, tool: 'image', title: 'Picture on Image B, 4:5', from: [], model: 'vendor/image-b' }],
             estimateUsd: 0.1814,
           } } },
     notes: ['404 for an id that is neither an app nor an effect.'],
@@ -5604,7 +5604,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
           estimateUsd: 0.2186,
           sources: [{ kind: 'effect', id: 'melt', label: 'Melt' }],
           steps: [
-            { number: 1, tool: 'video', title: 'Video on Seedance 2.0 Mini, 5 s, 9:16', from: [], output: 'video', model: 'bytedance/seedance-2.0-mini', seconds: 5, estimateUsd: 0.2186, post: null, status: 'waiting', runId: null, itemId: null, postId: null, result: null, error: null },
+            { number: 1, tool: 'video', title: 'Video on Video D, 5 s, 9:16', from: [], output: 'video', model: 'vendor/video-d', seconds: 5, estimateUsd: 0.2186, post: null, status: 'waiting', runId: null, itemId: null, postId: null, result: null, error: null },
           ],
           postId: null,
           maxSteps: 8,
@@ -5739,7 +5739,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       { name: 'kind', type: 'string', required: false, values: ['character', 'location', 'prop', 'product', 'outfit', 'voice', 'style'], description: 'Only this kind.' },
       { name: 'q', type: 'string', required: false, max: 80, description: 'Matches handle, name, description and tags.' },
     ],
-    example: { path: '/elements?kind=character', response: { success: true, data: [{ id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'mina', mention: '@mina', version: 2, currentVersion: 2, origin: 'builder', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Mina', description: 'A woman in her thirties in a yellow raincoat, short black bob, silver hoop earrings. Style: photoreal studio photography.', persona: 'Dry, quick and kind. Talks to camera like a friend.', tags: ['photoreal', 'presenter'], images: [{ url: 'https://cdn.looptake.com/media/mina-sheet.png', view: 'sheet' }], voice: { source: 'stock', model: 'google/gemini-3.8-flash-tts', voice: 'Sulafat' }, palette: [], cover: 'https://cdn.looptake.com/media/mina-sheet.png', note: 'Added a sheet image.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:05:00Z' }] } },
+    example: { path: '/elements?kind=character', response: { success: true, data: [{ id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'mina', mention: '@mina', version: 2, currentVersion: 2, origin: 'builder', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Mina', description: 'A woman in her thirties in a yellow raincoat, short black bob, silver hoop earrings. Style: photoreal studio photography.', persona: 'Dry, quick and kind. Talks to camera like a friend.', tags: ['photoreal', 'presenter'], images: [{ url: 'https://cdn.looptake.com/media/mina-sheet.png', view: 'sheet' }], voice: { source: 'stock', model: 'vendor/speech-b', voice: 'Sulafat' }, palette: [], cover: 'https://cdn.looptake.com/media/mina-sheet.png', note: 'Added a sheet image.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:05:00Z' }] } },
   },
   {
     id: 'post-elements',
@@ -5804,7 +5804,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     usage: null,
     idempotent: false,
     paginated: false,
-    example: { path: '/elements/starters', response: { success: true, data: [{ handle: 'loopy', kind: 'character', style: 'cartoon', name: 'Loopy', description: 'Loopy, a 30 cm tall glossy black jelly blob…', persona: 'Looptake’s mascot and a tiny film director…', tags: ['mascot', 'cartoon', 'starter'], images: [{ url: 'https://cdn.looptake.com/media/showcase/v3/cast/loopy-sheet.jpg', view: 'sheet' }], voice: { source: 'stock', model: 'google/gemini-3.8-flash-tts', voice: 'Puck' }, palette: [], cover: 'https://cdn.looptake.com/media/showcase/v3/cast/loopy-front.jpg' }] } },
+    example: { path: '/elements/starters', response: { success: true, data: [{ handle: 'loopy', kind: 'character', style: 'cartoon', name: 'Loopy', description: 'Loopy, a 30 cm tall glossy black jelly blob…', persona: 'Looptake’s mascot and a tiny film director…', tags: ['mascot', 'cartoon', 'starter'], images: [{ url: 'https://cdn.looptake.com/media/showcase/v3/cast/loopy-sheet.jpg', view: 'sheet' }], voice: { source: 'stock', model: 'vendor/speech-b', voice: 'Puck' }, palette: [], cover: 'https://cdn.looptake.com/media/showcase/v3/cast/loopy-front.jpg' }] } },
   },
   {
     id: 'post-elements-starter',
@@ -5824,7 +5824,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       { name: 'handle', type: 'string', required: false, max: 32, description: 'A handle of your own.' },
       { name: 'workspaceId', type: 'string', required: false, format: 'id', description: 'Which workspace. Defaults to the key’s default workspace.' },
     ],
-    example: { path: '/elements/starters/loopy', body: {}, response: { success: true, data: { id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f603', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'loopy', mention: '@loopy', version: 1, currentVersion: 1, origin: 'starter', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Loopy', description: 'Loopy, a 30 cm tall glossy black jelly blob…', persona: 'Looptake’s mascot and a tiny film director…', tags: ['mascot', 'cartoon', 'starter'], images: [{ url: 'https://cdn.looptake.com/media/showcase/v3/cast/loopy-sheet.jpg', view: 'sheet' }], voice: { source: 'stock', model: 'google/gemini-3.8-flash-tts', voice: 'Puck' }, palette: [], cover: 'https://cdn.looptake.com/media/showcase/v3/cast/loopy-sheet.jpg', note: 'Copied from the starter cast.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:00:00Z' } } },
+    example: { path: '/elements/starters/loopy', body: {}, response: { success: true, data: { id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f603', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'loopy', mention: '@loopy', version: 1, currentVersion: 1, origin: 'starter', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Loopy', description: 'Loopy, a 30 cm tall glossy black jelly blob…', persona: 'Looptake’s mascot and a tiny film director…', tags: ['mascot', 'cartoon', 'starter'], images: [{ url: 'https://cdn.looptake.com/media/showcase/v3/cast/loopy-sheet.jpg', view: 'sheet' }], voice: { source: 'stock', model: 'vendor/speech-b', voice: 'Puck' }, palette: [], cover: 'https://cdn.looptake.com/media/showcase/v3/cast/loopy-sheet.jpg', note: 'Copied from the starter cast.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:00:00Z' } } },
   },
   {
     id: 'post-elements-resolve',
@@ -5849,7 +5849,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ],
     example: {
       path: '/elements/resolve',
-      body: { prompt: '@mina in @kitchen holding a mug', models: ['bytedance/seedance-2.5'] },
+      body: { prompt: '@mina in @kitchen holding a mug', models: ['vendor/video-e'] },
       response: { success: true, data: { prompt: 'Mina in The kitchen holding a mug\n\nElements:\n- Mina (character, reference image 1): A woman in her thirties in a yellow raincoat…\n- The kitchen (location): A small tiled kitchen at night…', references: ['https://cdn.looptake.com/media/mina-sheet.png'], elements: [{ id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', handle: 'mina', name: 'Mina', kind: 'character', version: 2, references: [{ index: 1, view: 'sheet', url: 'https://cdn.looptake.com/media/mina-sheet.png' }], leftOut: 0 }, { id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f602', handle: 'kitchen', name: 'The kitchen', kind: 'location', version: 1, references: [], leftOut: 0 }], unknown: [], maxReferences: 4 } },
     },
     notes: ['A handle with no element stays as written and is listed in `unknown`.', '409 when a mentioned element is a real person’s likeness whose consent was withdrawn.'],
@@ -5868,7 +5868,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     idempotent: false,
     paginated: false,
     pathParams: [idParam('id', 'The element id.')],
-    example: { path: '/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', response: { success: true, data: { id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'mina', mention: '@mina', version: 2, currentVersion: 2, origin: 'builder', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Mina', description: 'A woman in her thirties in a yellow raincoat, short black bob, silver hoop earrings. Style: photoreal studio photography.', persona: 'Dry, quick and kind. Talks to camera like a friend.', tags: ['photoreal', 'presenter'], images: [{ url: 'https://cdn.looptake.com/media/mina-sheet.png', view: 'sheet' }], voice: { source: 'stock', model: 'google/gemini-3.8-flash-tts', voice: 'Sulafat' }, palette: [], cover: 'https://cdn.looptake.com/media/mina-sheet.png', note: 'Added a sheet image.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:05:00Z' } } },
+    example: { path: '/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', response: { success: true, data: { id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'mina', mention: '@mina', version: 2, currentVersion: 2, origin: 'builder', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Mina', description: 'A woman in her thirties in a yellow raincoat, short black bob, silver hoop earrings. Style: photoreal studio photography.', persona: 'Dry, quick and kind. Talks to camera like a friend.', tags: ['photoreal', 'presenter'], images: [{ url: 'https://cdn.looptake.com/media/mina-sheet.png', view: 'sheet' }], voice: { source: 'stock', model: 'vendor/speech-b', voice: 'Sulafat' }, palette: [], cover: 'https://cdn.looptake.com/media/mina-sheet.png', note: 'Added a sheet image.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:05:00Z' } } },
   },
   {
     id: 'patch-element',
@@ -5897,7 +5897,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       { name: 'note', type: 'string', required: false, max: 280, description: 'What changed.' },
       { name: 'basedOn', type: 'integer', required: false, min: 1, description: 'The version you edited. A newer current version is a 409.' },
     ],
-    example: { path: '/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', body: { persona: 'Dry, quick and kind. Talks to camera like a friend.', basedOn: 1 }, response: { success: true, data: { id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'mina', mention: '@mina', version: 2, currentVersion: 2, origin: 'builder', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Mina', description: 'A woman in her thirties in a yellow raincoat, short black bob, silver hoop earrings. Style: photoreal studio photography.', persona: 'Dry, quick and kind. Talks to camera like a friend.', tags: ['photoreal', 'presenter'], images: [{ url: 'https://cdn.looptake.com/media/mina-sheet.png', view: 'sheet' }], voice: { source: 'stock', model: 'google/gemini-3.8-flash-tts', voice: 'Sulafat' }, palette: [], cover: 'https://cdn.looptake.com/media/mina-sheet.png', note: 'Added a sheet image.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:05:00Z' } } },
+    example: { path: '/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', body: { persona: 'Dry, quick and kind. Talks to camera like a friend.', basedOn: 1 }, response: { success: true, data: { id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'mina', mention: '@mina', version: 2, currentVersion: 2, origin: 'builder', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Mina', description: 'A woman in her thirties in a yellow raincoat, short black bob, silver hoop earrings. Style: photoreal studio photography.', persona: 'Dry, quick and kind. Talks to camera like a friend.', tags: ['photoreal', 'presenter'], images: [{ url: 'https://cdn.looptake.com/media/mina-sheet.png', view: 'sheet' }], voice: { source: 'stock', model: 'vendor/speech-b', voice: 'Sulafat' }, palette: [], cover: 'https://cdn.looptake.com/media/mina-sheet.png', note: 'Added a sheet image.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:05:00Z' } } },
   },
   {
     id: 'delete-element',
@@ -5968,7 +5968,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       { name: 'label', type: 'string', required: false, max: 40, description: 'What it shows when the view does not say.' },
       { name: 'replace', type: 'boolean', required: false, default: false, description: 'Remove the other images of this view.' },
     ],
-    example: { path: '/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601/images', body: { itemId: 'ce5a9d8b-4c0f-4d6e-9f80-910213243546', view: 'sheet', replace: true }, response: { success: true, data: { id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'mina', mention: '@mina', version: 2, currentVersion: 2, origin: 'builder', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Mina', description: 'A woman in her thirties in a yellow raincoat, short black bob, silver hoop earrings. Style: photoreal studio photography.', persona: 'Dry, quick and kind. Talks to camera like a friend.', tags: ['photoreal', 'presenter'], images: [{ url: 'https://cdn.looptake.com/media/mina-sheet.png', view: 'sheet' }], voice: { source: 'stock', model: 'google/gemini-3.8-flash-tts', voice: 'Sulafat' }, palette: [], cover: 'https://cdn.looptake.com/media/mina-sheet.png', note: 'Added a sheet image.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:05:00Z' } } },
+    example: { path: '/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601/images', body: { itemId: 'ce5a9d8b-4c0f-4d6e-9f80-910213243546', view: 'sheet', replace: true }, response: { success: true, data: { id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'mina', mention: '@mina', version: 2, currentVersion: 2, origin: 'builder', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Mina', description: 'A woman in her thirties in a yellow raincoat, short black bob, silver hoop earrings. Style: photoreal studio photography.', persona: 'Dry, quick and kind. Talks to camera like a friend.', tags: ['photoreal', 'presenter'], images: [{ url: 'https://cdn.looptake.com/media/mina-sheet.png', view: 'sheet' }], voice: { source: 'stock', model: 'vendor/speech-b', voice: 'Sulafat' }, palette: [], cover: 'https://cdn.looptake.com/media/mina-sheet.png', note: 'Added a sheet image.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:05:00Z' } } },
     notes: ['409 when the take has not succeeded.'],
   },
   {
@@ -6118,7 +6118,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       { name: 'tier', type: 'string', required: false, description: 'The model’s tier. Default: 2K where it has one.' },
       { name: 'workspaceId', type: 'string', required: false, format: 'id', description: 'Which workspace. Defaults to the key’s default workspace.' },
     ],
-    example: { path: '/elements/from-builder', body: { name: 'Mina', brief: { look: 'feminine', age: '30s', archetype: 'presenter', style: 'photoreal', wardrobe: 'casual', notes: 'Yellow raincoat, short black bob' } }, response: { success: true, data: { element: { id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'mina', mention: '@mina', version: 2, currentVersion: 2, origin: 'builder', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Mina', description: 'A woman in her thirties in a yellow raincoat, short black bob, silver hoop earrings. Style: photoreal studio photography.', persona: 'Dry, quick and kind. Talks to camera like a friend.', tags: ['photoreal', 'presenter'], images: [{ url: 'https://cdn.looptake.com/media/mina-sheet.png', view: 'sheet' }], voice: { source: 'stock', model: 'google/gemini-3.8-flash-tts', voice: 'Sulafat' }, palette: [], cover: 'https://cdn.looptake.com/media/mina-sheet.png', note: 'Added a sheet image.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:05:00Z' }, run: { id: 'bd4f8c7a-3b9e-4c5d-8e7f-809102132435', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'image', prompt: 'A professional character model sheet…', draft: false, purpose: 'sheet', sourceItemId: null, status: 'queued', aspectRatio: '16:9', seconds: null, params: { tier: '2K', aspectRatio: '16:9', references: [] }, items: [{ id: 'ce5a9d8b-4c0f-4d6e-9f80-910213243546', model: 'google/gemini-3-pro-image', tier: '2K', status: 'queued', lane: 'metered', providerUsd: null, seed: null, params: {}, outputs: [], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-12-13T09:00:00Z', startedAt: null, finishedAt: null }], createdAt: '2026-12-13T09:00:00Z' } } } },
+    example: { path: '/elements/from-builder', body: { name: 'Mina', brief: { look: 'feminine', age: '30s', archetype: 'presenter', style: 'photoreal', wardrobe: 'casual', notes: 'Yellow raincoat, short black bob' } }, response: { success: true, data: { element: { id: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'character', handle: 'mina', mention: '@mina', version: 2, currentVersion: 2, origin: 'builder', subject: 'synthetic', consentStatus: 'not_required', consentPermitsRender: true, name: 'Mina', description: 'A woman in her thirties in a yellow raincoat, short black bob, silver hoop earrings. Style: photoreal studio photography.', persona: 'Dry, quick and kind. Talks to camera like a friend.', tags: ['photoreal', 'presenter'], images: [{ url: 'https://cdn.looptake.com/media/mina-sheet.png', view: 'sheet' }], voice: { source: 'stock', model: 'vendor/speech-b', voice: 'Sulafat' }, palette: [], cover: 'https://cdn.looptake.com/media/mina-sheet.png', note: 'Added a sheet image.', createdAt: '2026-12-13T09:00:00Z', updatedAt: '2026-12-13T09:05:00Z' }, run: { id: 'bd4f8c7a-3b9e-4c5d-8e7f-809102132435', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'image', prompt: 'A professional character model sheet…', draft: false, purpose: 'sheet', sourceItemId: null, status: 'queued', aspectRatio: '16:9', seconds: null, params: { tier: '2K', aspectRatio: '16:9', references: [] }, items: [{ id: 'ce5a9d8b-4c0f-4d6e-9f80-910213243546', model: 'vendor/image-b', tier: '2K', status: 'queued', lane: 'metered', providerUsd: null, seed: null, params: {}, outputs: [], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-12-13T09:00:00Z', startedAt: null, finishedAt: null }], createdAt: '2026-12-13T09:00:00Z' } } } },
   },
   {
     id: 'post-element-sheet',
@@ -6139,7 +6139,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       { name: 'tier', type: 'string', required: false, description: 'The model’s tier. Default: 2K where it has one.' },
       { name: 'style', type: 'string', required: false, description: 'A style id from `GET /elements/builder`. Default: the element’s style tag.' },
     ],
-    example: { path: '/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601/sheet', body: {}, response: { success: true, data: { elementId: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', run: { id: 'bd4f8c7a-3b9e-4c5d-8e7f-809102132435', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'image', prompt: 'A professional character model sheet…', draft: false, purpose: 'sheet', sourceItemId: null, status: 'queued', aspectRatio: '16:9', seconds: null, params: { tier: '2K', aspectRatio: '16:9', references: [] }, items: [{ id: 'ce5a9d8b-4c0f-4d6e-9f80-910213243546', model: 'google/gemini-3-pro-image', tier: '2K', status: 'queued', lane: 'metered', providerUsd: null, seed: null, params: {}, outputs: [], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-12-13T09:00:00Z', startedAt: null, finishedAt: null }], createdAt: '2026-12-13T09:00:00Z' } } } },
+    example: { path: '/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601/sheet', body: {}, response: { success: true, data: { elementId: 'ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601', run: { id: 'bd4f8c7a-3b9e-4c5d-8e7f-809102132435', workspaceId: '91e14cbf-2c80-4b3b-a6bf-776bbde6b54c', kind: 'image', prompt: 'A professional character model sheet…', draft: false, purpose: 'sheet', sourceItemId: null, status: 'queued', aspectRatio: '16:9', seconds: null, params: { tier: '2K', aspectRatio: '16:9', references: [] }, items: [{ id: 'ce5a9d8b-4c0f-4d6e-9f80-910213243546', model: 'vendor/image-b', tier: '2K', status: 'queued', lane: 'metered', providerUsd: null, seed: null, params: {}, outputs: [], transcript: null, liked: false, downloadedAt: null, error: null, createdAt: '2026-12-13T09:00:00Z', startedAt: null, finishedAt: null }], createdAt: '2026-12-13T09:00:00Z' } } } },
     notes: ['400 for a voice, which has no sheet.'],
   },
   {
@@ -6764,7 +6764,7 @@ export const MCP_TOOLS: readonly McpTool[] = [
   mcpTool('looptake_clear_brand', ['delete-brand'], 'Throw away a workspace\u2019s derived brand context.', { confirm: 'destructive' }),
   mcpTool('looptake_update_workspace', ['patch-workspace'], 'Correct a workspace\u2019s name, handle, site, logo or timezone.'),
   mcpTool('looptake_list_models', ['get-models'], 'Every image and video model: kind, lengths, tiers, tags and the provider’s list price per second or per image. Use its ids in every Lab call.'),
-  mcpTool('looptake_quote_model', ['post-models-quote'], 'What one job on one model takes of the month, in which lane, and how many more fit. A run holds 1.5 times it.'),
+  mcpTool('looptake_quote_model', ['post-models-quote'], 'The credits one job on one model takes, in which lane, and how many more fit. A run holds 1.5 times it.'),
   mcpTool('looptake_plan_brief', ['post-lab-brief'], 'Plan a plain brief, such as "3 TikTok ads under $5", into priced run, recipe, finish and plan cards. Reads trends, the workspace\u2019s best posts and a post\u2019s results. Starts nothing: start a run card with looptake_start_lab_run and a plan card with looptake_run_plan. The planner is billed from its receipt.'),
   mcpTool('looptake_run_plan', ['post-lab-chains'], 'Run a plan of up to 8 steps, each on the last one\u2019s output, such as video, captions, reframe to 9:16, then a scheduled post. Each step holds 1.5 times its quote when it starts and is billed from its receipt. A failed step stops the plan. Poll looptake_get_plan.', {
     confirm: 'spend',

@@ -53,3 +53,9 @@
 
 # Self-hosting is documented, not marketed.
 /open-source  /developers/docs/self-host  301
+
+# Blog posts that only ranked models, sent to the nearest guide.
+/blog/which-ai-video-model-for-which-shot  /blog/how-to-write-an-ai-video-prompt  301
+/blog/best-ai-image-model-for-product-photos  /blog/how-to-prompt-realistic-ai-photos  301
+/blog/4k-ai-video  /blog/draft-then-finish-ai-video  301
+/blog/ai-video-cost-per-second  /pricing  301

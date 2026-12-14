@@ -44,7 +44,7 @@ In Looptake, saved [AI influencers](/ai-influencers) and the Influencer tool in 
 
 A 20 second post has four billable parts: writing, one image, one voice track and one clip.
 
-Model calls (clips, images, voice, music and avatars) count against your plan's usage, and so does writing by a language model. Scheduling, posting, editing and analytics do not count against your usage. A failed job costs nothing.
+Model calls (clips, images, voice, music and avatars) take credits, and so does writing by a language model. Scheduling, posting, editing and analytics use no credits. A failed job costs nothing.
 
 [Looptake's pricing page](/pricing) says that a failed job costs nothing.
 
@@ -68,7 +68,7 @@ You make an AI influencer in eight steps: brief, base image, locked face, messag
 
 2. Generate one base image from the appearance lines.
 
- Run the same prompt on several current image models, such as Nano Banana, Nano Banana 2 or Nano Banana Pro (Google), and GPT Image 2 or GPT-5 Image (OpenAI). Keep one image.
+ Run the same prompt on four or five image models at once in the Lab. Keep one image.
 
  It worked when you'd accept that face for every post.
 
@@ -101,7 +101,7 @@ You make an AI influencer in eight steps: brief, base image, locked face, messag
 
  Choose the voice first (see [how to pick an AI voice](/blog/pick-an-ai-voice)).
 
- Next, give the base image a voice with Lipsync; [how to make a photo talk](/blog/make-a-photo-talk) shows the steps. Or make a clip from a start frame with [Veo 3.1, Veo 3.1 Fast or Veo 3.1 Lite](/models) (Google). For a full workflow, read [how to make AI avatar videos](/blog/how-to-make-ai-avatar-videos).
+ Next, give the base image a voice with Lipsync; [how to make a photo talk](/blog/make-a-photo-talk) shows the steps. Or make a clip from a start frame with a video model in the Lab. For a full workflow, read [how to make AI avatar videos](/blog/how-to-make-ai-avatar-videos).
 
  It worked when the mouth matches the audio and the face matches your character sheet.
 
@@ -141,7 +141,7 @@ The common mistakes when you make an AI influencer are face drift, overlong scri
 
 6. A vague niche with no content pillars. Go back to the brief in step 1 and cut to 3 to 5 pillars. Each pillar should produce a post idea you can state in one sentence. If two pillars produce the same idea, merge them.
 
-Check all six before your first scheduled post. Every fix happens before you spend usage on a final render.
+Check all six before your first scheduled post. Every fix happens before you spend credits on a final render.
 
 ## How to check that your AI influencer is working
 

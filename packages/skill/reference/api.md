@@ -151,7 +151,11 @@ curl "https://looptake.com/api/v1/me" \
         "start": "2026-08-04T10:00:00Z",
         "end": "2026-09-04T10:00:00Z"
       },
-      "percentUsed": 37.2,
+      "balance": {
+        "used": 820,
+        "total": 2200,
+        "left": 1380
+      },
       "costUsd": null,
       "parallelJobs": 4,
       "seats": 1
@@ -212,16 +216,16 @@ The plan, this period's usage, the unlimited models, about how many more of a jo
 
 ### GET /usage
 
-Read the plan and this period’s usage. `operationId: get-usage`
+Read the plan and this period’s credits. `operationId: get-usage`
 
 scope `usage:read` · → 200 · limit 600/300s · free
 
-Returns the team’s plan, the current period, the share of the plan used, the parallel-job limit, the unlimited models and their fair-use rule, and about how many more of a few jobs fit in what is left. Usage is never shown as an amount in Looptake Cloud. With billing off (a self-hosted instance without Stripe) there is no plan and no limit: costUsd is what the team’s own provider keys spent this month.
+Returns the team’s plan, the current period, the credits balance (used, total, left), the parallel-job limit, the unlimited models and their fair-use rule, and the credits of a few jobs with about how many more fit in what is left. With billing off (a self-hosted instance without Stripe) there is no plan and no limit: costUsd is what the team’s own provider keys spent this month.
 
 - status is active, canceling (ends at the period end), past_due (the plan stays for 7 days from the first failed payment) or free.
-- A yearly plan resets its usage each month on the day it started.
-- Jobs on an unlimited model at its default settings run in the relaxed queue and use nothing: one at a time (one per 4 seats on Team and Scale), after the team’s other jobs, and past the daily ceiling at most one start every 10 minutes.
-- Jobs on the team’s own provider keys use nothing.
+- A yearly plan resets its credits each month on the day it started.
+- Jobs on an unlimited model at its default settings run in the relaxed queue and use no credits: one at a time (one per 4 seats on Team and Scale), after the team’s other jobs, and past the daily ceiling at most one start every 10 minutes.
+- Jobs on the team’s own provider keys use no credits.
 
 ```bash
 curl "https://looptake.com/api/v1/usage" \
@@ -253,20 +257,24 @@ curl "https://looptake.com/api/v1/usage" \
       "start": "2026-08-04T10:00:00Z",
       "end": "2026-09-04T10:00:00Z"
     },
-    "percentUsed": 37.2,
+    "balance": {
+      "used": 820,
+      "total": 2200,
+      "left": 1380
+    },
     "costUsd": null,
     "parallelJobs": 4,
     "seats": 1,
     "relaxed": {
       "models": [
         {
-          "model": "black-forest-labs/flux-3-image-klein",
+          "model": "vendor/image-a",
           "tier": "1K",
           "maxSeconds": null,
           "media": "image"
         },
         {
-          "model": "x-ai/grok-imagine-video-1.5-lite",
+          "model": "vendor/video-j",
           "tier": "480p",
           "maxSeconds": 6,
           "media": "video"
@@ -281,17 +289,17 @@ curl "https://looptake.com/api/v1/usage" \
     },
     "estimates": [
       {
-        "label": "Seedance 2.5 clip, 5 s, 480p",
-        "model": "bytedance/seedance-2.5",
-        "percentOfBudget": 2.3,
-        "moreLikeThis": 26,
+        "label": "10 s video, 720p, with sound",
+        "model": "vendor/video-model",
+        "credits": 152,
+        "moreLikeThis": 9,
         "costUsd": null
       },
       {
-        "label": "Nano Banana 2.1 image, 1K",
-        "model": "google/gemini-nano-banana-2.1",
-        "percentOfBudget": 0.1,
-        "moreLikeThis": 410,
+        "label": "Image, 1K",
+        "model": "vendor/image-model",
+        "credits": 4,
+        "moreLikeThis": 345,
         "costUsd": null
       }
     ]
@@ -5016,9 +5024,9 @@ curl "https://looptake.com/api/v1/models?kind=video&tag=dialogue" \
     "syncedAt": "2026-10-28",
     "models": [
       {
-        "id": "bytedance/seedance-2.5",
-        "name": "Seedance 2.5",
-        "lab": "ByteDance",
+        "id": "vendor/video-e",
+        "name": "Video E",
+        "lab": "Vendor",
         "kind": "video",
         "inputs": [
           "text",
@@ -5084,7 +5092,7 @@ Price one job on one model. `operationId: post-models-quote`
 
 scope `generations:read` · → 200 · limit 600/300s · free
 
-What one job would take of the team’s period: `usage.lane` is `metered`, `relaxed` (an unlimited model at its default settings, which uses nothing) or `own_keys`; `usage.percentOfBudget` is its share of the month and `usage.moreLikeThis` how many more fit in what is left. With billing off, `usage.costUsd` is the provider’s list price instead. A job is seconds of video, images, `characters` of text to speak, seconds of audio to transcribe, or music tracks, by the model’s `price.unit`. A run reserves 1.5 times the quote while it works, because token billing and minimum billing on short clips can put the receipt above the list price. `estimate: true` marks a price the receipt decides: token billing, speech billed by the second, and music. Send `images` to count the pictures the job sends.
+What one job would take, in credits, before it runs: `usage.lane` is `metered`, `relaxed` (an unlimited model at its default settings, which uses no credits) or `own_keys`; `usage.credits` is what the job takes and `usage.moreLikeThis` how many more fit in what is left. With billing off, `usage.costUsd` is the provider’s list price instead. A job is seconds of video, images, `characters` of text to speak, seconds of audio to transcribe, or music tracks, by the model’s `price.unit`. A run reserves 1.5 times the quote while it works, because token billing and minimum billing on short clips can put the receipt above the list price. `estimate: true` marks a price the receipt decides: token billing, speech billed by the second, and music. Send `images` to count the pictures the job sends.
 
 **Body**
 
@@ -5103,7 +5111,7 @@ curl -X POST "https://looptake.com/api/v1/models/quote" \
   -H "Authorization: Bearer $LOOPTAKE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "model": "bytedance/seedance-2.5",
+  "model": "vendor/video-e",
   "tier": "480p",
   "seconds": 4
 }'
@@ -5113,13 +5121,13 @@ curl -X POST "https://looptake.com/api/v1/models/quote" \
 {
   "success": true,
   "data": {
-    "model": "bytedance/seedance-2.5",
+    "model": "vendor/video-e",
     "tier": "480p",
     "priceIsEstimate": false,
     "usage": {
       "lane": "metered",
-      "percentOfBudget": 1.8,
-      "moreLikeThis": 33,
+      "credits": 42,
+      "moreLikeThis": 32,
       "costUsd": null
     }
   }
@@ -5140,7 +5148,7 @@ Starts one item per model, all of one kind; a dub starts one item per target lan
 | --- | --- | --- | --- |
 | `kind` | `enum` | yes | What the run makes. Every model must be of this kind, except that `voice` and `dub` take `speech` models, `caption` takes a `transcription` model tagged `timestamps`, `lipsync`, `remix` and `faceswap` take models with that tag, `resync` takes a model tagged `lipsync`, and `cutout`, `relight` and `expand` take `image` models that take a reference. The clip tools `trim`, `reframe`, `sound`, `speed`, `grade` and `join` take no model. One of: `video`, `image`, `edit`, `upscale`, `avatar`, `speech`, `voice`, `music`, `dub`, `lipsync`, `caption`, `remix`, `faceswap`, `trim`, `reframe`, `sound`, `speed`, `grade`, `join`, `cutout`, `relight`, `expand`, `resync`. |
 | `prompt` | `string` | — | The final prompt text, with any Director fields, look and camera moves already in it. For an avatar, the script; for speech, the text to speak. Required for image, video, edit, upscale, avatar, music, speech without `turns`, and a remix swap, where it says what to put in. Voice, dub, lipsync and resync fill a short default; for lipsync and resync it directs the motion. For a motion remix or a face swap it is extra direction, up to 7,500 characters, added to the instruction the model is sent. For relight, the light in your words, with or without `preset`; for expand, what fills the new area. Not used by caption, cutout or the clip tools. In an image or video prompt, `@handle` calls an element: see `POST /elements/resolve`. |
-| `models` | `string[]` | — | One to six model ids from GET /models. Required except for caption, cutout, relight, expand and resync, which run on a default model when it is left out. Music takes one or two; a dub takes exactly one. Caption takes one transcriber tagged `timestamps`, such as `openai/whisper-large-v3-turbo`. Cutout defaults to the cheapest image model that makes a transparent background; relight and expand to `google/gemini-nano-banana-2.1`; resync takes one model tagged `lipsync` and defaults to `heygen/avatar-iv`. Not used by the clip tools. |
+| `models` | `string[]` | — | One to six model ids from GET /models. Required except for caption, cutout, relight, expand and resync, which run on a default model when it is left out. Music takes one or two; a dub takes exactly one. Caption takes one transcriber tagged `timestamps`, such as `vendor/transcribe-a`. Cutout defaults to the cheapest image model that makes a transparent background; relight and expand to `vendor/image-c`; resync takes one model tagged `lipsync` and defaults to `vendor/avatar-a`. Not used by the clip tools. |
 | `draft` | `boolean` | — | Run each model at its cheapest tier. Default `false`. |
 | `tier` | `string` | — | A resolution or quality, used by every model that offers it. Remix, faceswap, lipsync and resync take one too, such as `480p` or `720p`, and so do the image tools. |
 | `seconds` | `integer` | — | Seconds of video. Required for edit and upscale: the length of the source clip. Required for voice and dub: the source length, 1 to 300. Required for lipsync with `audioUrl`: the recording’s length, 1 to 120; with `script` it may be left out. Required for resync: the clip’s length, 1 to 120. Required for caption: the clip’s length, 1 to 300. Required for remix and faceswap: the clip’s length, 1 to 30, and no longer than every model makes. Required for the clip tools: the clip’s length, 1 to 300; for join, the clips’ length together. For music, the track length, which must be one the model lists when it lists any. Not used by speech, which is quoted per character. Min 1. |
@@ -5156,7 +5164,7 @@ Starts one item per model, all of one kind; a dub starts one item per target lan
 | `sourceAudioUrl` | `string` | — | The recording a voice change or a dub works on. Voice and dub take exactly one of `sourceAudioUrl` and `sourceVideoUrl`. Format `uri`. |
 | `sourceLanguage` | `enum` | — | The language spoken in the source, for voice, dub and caption. Default: detected. One of: `ar`, `bg`, `bn`, `cs`, `da`, `de`, `el`, `en`, `en-GB`, `es-419`, `es-ES`, `et`, `fi`, `fil`, `fr-CA`, `fr-FR`, `he`, `hi`, `hr`, `hu`, `id`, `it`, `ja`, `ko`, `lt`, `lv`, `ms`, `nl`, `no`, `pl`, `pt-BR`, `pt-PT`, `ro`, `ru`, `sk`, `sl`, `sv`, `ta`, `th`, `tr`, `uk`, `ur`, `vi`, `zh-Hans`. |
 | `voice` | `string` | — | A stock voice id, for speech, voice and dub. Each model that lists it speaks in it; the others use their default, the first they list. 400 when no model in `models` lists it. For lipsync and resync with `script`: a voice `speechModel` lists, default its first. |
-| `voices` | `object` | — | A voice per model, for speech and voice, such as `{"elevenlabs/eleven-v4": "sarah"}`. Each key must be in `models`, and each value a voice that model lists. |
+| `voices` | `object` | — | A voice per model, for speech and voice, such as `{"vendor/speech-a": "sarah"}`. Each key must be in `models`, and each value a voice that model lists. |
 | `instructions` | `string` | — | Delivery, for speech and voice: tone, pace, emotion. Sent to the models whose `params` has `instructions`; the others ignore it. |
 | `voiceUrl` | `string` | — | A recording of one speaker, 10 to 30 seconds, to clone, for speech and voice. Every model must have `voiceCloning`. Not with `voice` or `voices`. Format `uri`. |
 | `turns` | `object[]` | — | A dialogue, for speech: 2 to 40 turns `{speaker, text, voice?, instructions?}`, with `speaker` up to 40 characters and `text` up to 2,000. Every model must have `multiSpeaker`. Each speaker gets its turn’s `voice` when the model lists it, else the model’s voices in order. A model that lists no voices needs a `voice` on every turn, as its provider names them. Without `prompt`, the prompt is the turns as `Speaker: text` lines. |
@@ -5169,9 +5177,9 @@ Starts one item per model, all of one kind; a dub starts one item per target lan
 | `audioUrl` | `string` | — | For lipsync and resync: the recording the face speaks, 1 to 120 seconds. Send it or `script`, not both. The model fetches it, so it must be a public URL. For join: a music or voice track mixed under the clips, faded out at their end. Format `uri`. |
 | `audioSeconds` | `integer 1-120` | — | Required for resync with `audioUrl`: the recording’s length, which the item is priced on. |
 | `script` | `string` | — | For lipsync and resync, in place of `audioUrl`: words `speechModel` speaks first, about two minutes at most. The item is priced on the time it takes to say, one second per 15 characters, plus the speech. |
-| `speechModel` | `string` | — | For lipsync and resync with `script`: the speech model that says it. GET /models?kind=speech lists them. Default `elevenlabs/eleven-v4`. |
+| `speechModel` | `string` | — | For lipsync and resync with `script`: the speech model that says it. Default: the instance’s default speech model. GET /models?kind=speech lists them. |
 | `frameSeconds` | `number` | — | For resync: the time of the frame to animate, in seconds from the start, below `seconds`. Default: the frame Looptake picks. Min 0. |
-| `resyncLips` | `boolean` | — | For dub: re-animate the speaker to each language with `heygen/avatar-iv`, from one frame of the clip. Needs `sourceVideoUrl`, one person talking, and `seconds` up to 120. Default `false`. |
+| `resyncLips` | `boolean` | — | For dub: re-animate the speaker to each language with the default lip-sync model, from one frame of the clip. Needs `sourceVideoUrl`, one person talking, and `seconds` up to 120. Default `false`. |
 | `captions` | `object` | — | For caption: how the captions look, `{style, position, size, color, accent}`, each optional. `style` is `highlight` (default), `pop`, `bounce`, `typewriter`, `outline`, `box`, `glass`, `gradient`, `neon` or `minimal`; `position` is `bottom` (default), `middle` or `top`; `size` is `s`, `m` (default) or `l`; `color` (the text) and `accent` (the spoken word, the box, the glow or the gradient’s end) are `#rrggbb` and default to the style’s own colours. |
 | `lines` | `object[]` | — | For caption: edited lines to burn, `{start, end, text, words?}` with times in seconds and `words` as `{text, start, end}`. Lines are in order and do not overlap; `text` is at most 200 characters. With `lines` the clip is not transcribed and the item is quoted and charged 0. Start from an item’s `transcript.lines`. |
 | `mode` | `enum` | — | Required for remix and sound. Remix: `motion`, the character in `references` performs the clip’s moves, on video models only; `swap`, the thing `prompt` names is replaced, after the picture in `references` when there is one (video models only), else on any remix model. Sound: `extract` gives the sound as an MP3; `remove` gives the clip with no sound. One of: `motion`, `swap`, `extract`, `remove`. |
@@ -5192,18 +5200,18 @@ Starts one item per model, all of one kind; a dub starts one item per target lan
 - 429 with `Retry-After` only when the team already has 100 items queued or running.
 - Webhook `lab.item.finished` fires once per item that succeeds.
 - Speech: one to six speech models speak `prompt`, or the dialogue in `turns`. Quoted per character of the text and the instructions. Each item gives one MP3.
-- Voice change: the source is transcribed with `openai/whisper-large-v3-turbo`, then each speech model speaks each segment again, fitted to its time slot. Quoted as the transcription plus 15 characters of speech per second of source.
+- Voice change: the source is transcribed with the default transcription model, then each speech model speaks each segment again, fitted to its time slot. Quoted as the transcription plus 15 characters of speech per second of source.
 - Music: one or two music models; `style`, `bpm`, `key` and `seed` steer the track. Quoted from the list price per track. Each item gives one MP3.
 - Dub: one speech model and one item per language. The source is transcribed, the chat model translates each segment to fit its time slot, and the speech model speaks it, fitted with tempo between 0.85x and 1.25x and mixed over the original track, which plays at about -18 dB. Quoted from the transcription, $0.005 per started minute of translation, and 15 characters of speech per second of source.
 - Voice change and dub of a recording give one MP3. Of a clip, they give the clip with its voice track replaced, with burned subtitles when a dub sets `subtitles`, plus the new track as an MP3.
 - Lipsync: a model tagged `lipsync` animates the portrait in `firstFrame` to the recording in `audioUrl`, or to `script` spoken first by `speechModel`. Quoted per second of speech at the tier, as an avatar, plus the script’s speech per character. Each item gives one video, as long as the speech, plus the spoken script as an MP3.
 - Resync: one frame of the clip is re-animated to new speech by a model tagged `lipsync`. The head and face move with the speech and the hands can move too; the clothes and background come from that frame, and the clip’s own motion is not kept. The frame is the one at `frameSeconds`, else the sharpest of those with the most face-coloured area near the centre, picked with ffmpeg at no charge. Quoted as a lipsync of the speech. Each item gives one video at the model’s ratio closest to the clip, plus the spoken script as an MP3; its `params` gain `frameSeconds` and `frameUrl`, the frame that was animated.
-- Dub with `resyncLips`: after each language is dubbed, a frame of the clip is re-animated to the new voice as in a resync, and the dubbed track and any subtitles go back on. The quote adds `heygen/avatar-iv` per second of the clip to each language. With two or more people talking, the one face in the frame speaks every line.
+- Dub with `resyncLips`: after each language is dubbed, a frame of the clip is re-animated to the new voice as in a resync, and the dubbed track and any subtitles go back on. The quote adds the lip-sync model per second of the clip to each language. With two or more people talking, the one face in the frame speaks every line.
 - Voice, dub and music quotes are estimates. Each item is billed from the sum of its receipts (transcription, chat model and every speech call), up to the hold.
 - Caption: the transcriber hears the clip with each word’s time, the words are cut into short lines, and the lines are burned into the clip in the `captions` look. The item gives the captioned clip and keeps what it heard as `transcript`. Quoted per minute of the clip from the transcriber’s rate. Send the edited `transcript.lines` back as `lines` to burn them again for nothing.
 - Remix: a video model gets the clip and the picture as references and makes a clip as long as the source, at the ratio closest to it; the source’s sound goes back on. An edit model (swap without a picture) works on the clip itself and keeps its sound. Quoted from the tier’s rate for the seconds made plus the seconds read; an edit model for the seconds read.
 - Face swap: a model tagged `faceswap` puts the face in `references` on the person in the clip. Quoted and returned like a remix.
-- Some models refuse a picture or clip that may show a real person (Seedance), or a known character or brand. The item fails with that reason and its usage is released in full.
+- Some models refuse a picture or clip that may show a real person, or a known character or brand. The item fails with that reason and its credits are released in full.
 - Clip tools: `trim`, `reframe`, `sound`, `speed`, `grade` and `join` run only ffmpeg on Looptake’s workers. They call no model, so the item is quoted and reserve nothing, even when the period is used up. Each gives one clip as H.264 and AAC in an MP4, or one MP3 for a sound extract. A team may start 20 clip tool runs in 5 minutes, on top of the studio window; the 21st is a 429 with `Retry-After`. A source longer than `seconds` fails the item.
 - Trim cuts `start` to `end`. Reframe makes 1080x1920, 1080x1080, 1080x1350 or 1920x1080. Speed keeps the pitch of the sound. Grade puts one colour preset on the picture. Join fits every clip to the first one’s shape (at most 1920 by 1080) at 30 fps, plays them in order and mixes `audioUrl` under their sound at half volume, or at full volume when no clip has sound. With `onBeat`, the worker finds the track’s beats and ends each clip on one.
 - Image tools: `cutout`, `relight` and `expand` send `sourceImageUrl` to each image model with a fixed instruction and give one picture each. They are quoted as one image at the model’s tier and settle at the receipt. Cutout gives a PNG with a transparent background: a model whose `params` has `background` is asked for one; any other model puts the subject on flat green, which is keyed out. A cutout with no clear pixels fails and its usage is released. Relight and cutout ask for the ratio closest to the picture’s; expand asks for `aspectRatio`.
@@ -5218,8 +5226,8 @@ curl -X POST "https://looptake.com/api/v1/lab/runs" \
   "kind": "video",
   "prompt": "Phone footage at night: a raccoon behind a café counter wipes the steam wand and sighs at the camera.",
   "models": [
-    "bytedance/seedance-2.5",
-    "bytedance/seedance-2.0-fast"
+    "vendor/video-e",
+    "vendor/video-c"
   ],
   "draft": true,
   "seconds": 4,
@@ -5256,7 +5264,7 @@ curl -X POST "https://looptake.com/api/v1/lab/runs" \
     "items": [
       {
         "id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
-        "model": "bytedance/seedance-2.5",
+        "model": "vendor/video-e",
         "tier": "480p",
         "status": "queued",
         "lane": "metered",
@@ -5274,7 +5282,7 @@ curl -X POST "https://looptake.com/api/v1/lab/runs" \
       },
       {
         "id": "1b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e",
-        "model": "bytedance/seedance-2.0-fast",
+        "model": "vendor/video-c",
         "tier": "480p",
         "status": "queued",
         "lane": "metered",
@@ -5356,7 +5364,7 @@ curl "https://looptake.com/api/v1/lab/runs?limit=1&liked=true" \
       "items": [
         {
           "id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
-          "model": "openai/gpt-image-2",
+          "model": "vendor/image-d",
           "tier": "medium",
           "status": "succeeded",
           "lane": "metered",
@@ -5445,7 +5453,7 @@ curl "https://looptake.com/api/v1/lab/runs/5d8f2c1a-7b3e-4c9d-8e1f-2a3b4c5d6e7f"
     "items": [
       {
         "id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
-        "model": "bytedance/seedance-2.5",
+        "model": "vendor/video-e",
         "tier": "480p",
         "status": "succeeded",
         "lane": "metered",
@@ -5536,7 +5544,7 @@ curl -X POST "https://looptake.com/api/v1/lab/items/0a1b2c3d-4e5f-4a6b-8c7d-9e0f
     "items": [
       {
         "id": "2c3d4e5f-6a7b-4c8d-8e9f-1a2b3c4d5e6f",
-        "model": "bytedance/seedance-2.5",
+        "model": "vendor/video-e",
         "tier": "720p",
         "status": "queued",
         "lane": "metered",
@@ -5597,7 +5605,7 @@ curl -X PATCH "https://looptake.com/api/v1/lab/items/0a1b2c3d-4e5f-4a6b-8c7d-9e0
   "data": {
     "id": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
     "runId": "5d8f2c1a-7b3e-4c9d-8e1f-2a3b4c5d6e7f",
-    "model": "bytedance/seedance-2.5",
+    "model": "vendor/video-e",
     "tier": "480p",
     "status": "succeeded",
     "lane": "metered",
@@ -5773,27 +5781,27 @@ curl -X POST "https://looptake.com/api/v1/lab/advise" \
   "data": {
     "picks": [
       {
-        "model": "bytedance/seedance-2.5",
+        "model": "vendor/video-e",
         "fit": 92,
         "reason": "The most natural faces and lip sync for a talking shot.",
         "usd": 2.218752
       },
       {
-        "model": "google/veo-3.1-fast",
+        "model": "vendor/video-f",
         "fit": 85,
         "reason": "Native dialogue and sound at a lower price.",
         "usd": 0.96
       }
     ],
     "budgetPick": {
-      "model": "google/veo-3.1-lite",
+      "model": "vendor/video-g",
       "fit": 70,
       "reason": "The lowest price for this job: $0.48.",
       "usd": 0.48
     },
     "excluded": [
       {
-        "model": "alibaba/wan-2.6",
+        "model": "vendor/video-a",
         "reason": "Makes 5 or 10 s, not 8 s."
       }
     ],
@@ -5901,7 +5909,7 @@ The Brief. Send the conversation; a planner reads the catalog, prices, recipes, 
 - The planner calls at most 8 read-only tools per answer, and the JSON answer comes within about 50 seconds: when time runs short, the planner answers with what it has.
 - Ask how a post or plan did and the planner reads the post’s views, likes, comments, shares and saves, compares them with the workspace’s median, and proposes the next variant as a new `plan` card.
 - A story of several shots (a trailer, a cutscene, a montage) comes back as one `plan` card: a music step, a video step per shot, a join with `onBeat` and a film grade. Each concept is written with the team’s character, set and prop references, and a `run` card or a video step that names it carries their pictures in `references`, so the people and places stay the same from shot to shot.
-- With `Accept: application/x-ndjson` the answer streams: 200 at once, then one JSON object per line: `{"type":"step","label":"Checking the price on Seedance 2.5"}` as each tool call starts, `{"type":"ping"}` at least every 8 seconds, and last `{"type":"done", ...the answer...}` or `{"type":"error","message":"..."}`. A streamed plan may take up to 3 minutes.
+- With `Accept: application/x-ndjson` the answer streams: 200 at once, then one JSON object per line: `{"type":"step","label":"Checking the price on Video E"}` as each tool call starts, `{"type":"ping"}` at least every 8 seconds, and last `{"type":"done", ...the answer...}` or `{"type":"error","message":"..."}`. A streamed plan may take up to 3 minutes.
 - 503 when the planning model does not answer. Nothing is charged.
 
 ```bash
@@ -5930,8 +5938,8 @@ curl -X POST "https://looptake.com/api/v1/lab/brief" \
         "kind": "video",
         "prompt": "Goal: Make the viewer want a cold drink.\nSet: A desert bus stop at noon, heat haze over the road.\nBeats:\n- 0-2s: An orange bottle sweats on a hot bench.\n- 2-5s: A hand lifts it and condensation drips on the dust.\nLook: Phone footage, harsh sun, real skin.",
         "models": [
-          "bytedance/seedance-2.0-fast",
-          "kwaivgi/kling-v3.0-std"
+          "vendor/video-c",
+          "vendor/video-i"
         ],
         "draft": true,
         "seconds": 5,
@@ -5952,9 +5960,9 @@ curl -X POST "https://looptake.com/api/v1/lab/brief" \
           "product": "an orange insulated water bottle"
         },
         "models": [
-          "google/veo-3.1-fast",
-          "bytedance/seedance-2.5",
-          "kwaivgi/kling-v3.0-pro"
+          "vendor/video-f",
+          "vendor/video-e",
+          "vendor/video-h"
         ],
         "draft": true,
         "estimateUsd": 1.488
@@ -6008,7 +6016,7 @@ curl -X POST "https://looptake.com/api/v1/lab/chains" \
       "settings": {
         "prompt": "An orange bottle sweats on a hot bench at a desert bus stop.",
         "models": [
-          "bytedance/seedance-2.5"
+          "vendor/video-e"
         ],
         "seconds": 5,
         "aspectRatio": "16:9",
@@ -6069,10 +6077,10 @@ curl -X POST "https://looptake.com/api/v1/lab/chains" \
       {
         "number": 1,
         "tool": "video",
-        "title": "Video on Seedance 2.5, 5 s, 16:9",
+        "title": "Video on Video E, 5 s, 16:9",
         "from": [],
         "output": "video",
-        "model": "bytedance/seedance-2.5",
+        "model": "vendor/video-e",
         "seconds": 5,
         "estimateUsd": 0.4934,
         "post": null,
@@ -6091,7 +6099,7 @@ curl -X POST "https://looptake.com/api/v1/lab/chains" \
           1
         ],
         "output": "video",
-        "model": "openai/whisper-large-v3-turbo",
+        "model": "vendor/transcribe-a",
         "seconds": 5,
         "estimateUsd": 0.0045,
         "post": null,
@@ -6209,10 +6217,10 @@ curl "https://looptake.com/api/v1/lab/chains/3c9d2e1f-8a7b-4c6d-9e0f-1a2b3c4d5e6
       {
         "number": 1,
         "tool": "video",
-        "title": "Video on Seedance 2.5, 5 s, 16:9",
+        "title": "Video on Video E, 5 s, 16:9",
         "from": [],
         "output": "video",
-        "model": "bytedance/seedance-2.5",
+        "model": "vendor/video-e",
         "seconds": 5,
         "estimateUsd": 0.4934,
         "post": null,
@@ -6235,7 +6243,7 @@ curl "https://looptake.com/api/v1/lab/chains/3c9d2e1f-8a7b-4c6d-9e0f-1a2b3c4d5e6
           1
         ],
         "output": "video",
-        "model": "openai/whisper-large-v3-turbo",
+        "model": "vendor/transcribe-a",
         "seconds": 5,
         "estimateUsd": 0.0045,
         "post": null,
@@ -6502,7 +6510,7 @@ curl "https://looptake.com/api/v1/elements?kind=character" \
       ],
       "voice": {
         "source": "stock",
-        "model": "google/gemini-3.8-flash-tts",
+        "model": "vendor/speech-b",
         "voice": "Sulafat"
       },
       "palette": [],
@@ -6664,7 +6672,7 @@ curl "https://looptake.com/api/v1/elements/starters" \
       ],
       "voice": {
         "source": "stock",
-        "model": "google/gemini-3.8-flash-tts",
+        "model": "vendor/speech-b",
         "voice": "Puck"
       },
       "palette": [],
@@ -6733,7 +6741,7 @@ curl -X POST "https://looptake.com/api/v1/elements/starters/loopy" \
     ],
     "voice": {
       "source": "stock",
-      "model": "google/gemini-3.8-flash-tts",
+      "model": "vendor/speech-b",
       "voice": "Puck"
     },
     "palette": [],
@@ -6774,7 +6782,7 @@ curl -X POST "https://looptake.com/api/v1/elements/resolve" \
   -d '{
   "prompt": "@mina in @kitchen holding a mug",
   "models": [
-    "bytedance/seedance-2.5"
+    "vendor/video-e"
   ]
 }'
 ```
@@ -6868,7 +6876,7 @@ curl "https://looptake.com/api/v1/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d4e5f601"
     ],
     "voice": {
       "source": "stock",
-      "model": "google/gemini-3.8-flash-tts",
+      "model": "vendor/speech-b",
       "voice": "Sulafat"
     },
     "palette": [],
@@ -6950,7 +6958,7 @@ curl -X PATCH "https://looptake.com/api/v1/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3
     ],
     "voice": {
       "source": "stock",
-      "model": "google/gemini-3.8-flash-tts",
+      "model": "vendor/speech-b",
       "voice": "Sulafat"
     },
     "palette": [],
@@ -7141,7 +7149,7 @@ curl -X POST "https://looptake.com/api/v1/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d
     ],
     "voice": {
       "source": "stock",
-      "model": "google/gemini-3.8-flash-tts",
+      "model": "vendor/speech-b",
       "voice": "Sulafat"
     },
     "palette": [],
@@ -7606,7 +7614,7 @@ curl -X POST "https://looptake.com/api/v1/elements/from-builder" \
       ],
       "voice": {
         "source": "stock",
-        "model": "google/gemini-3.8-flash-tts",
+        "model": "vendor/speech-b",
         "voice": "Sulafat"
       },
       "palette": [],
@@ -7634,7 +7642,7 @@ curl -X POST "https://looptake.com/api/v1/elements/from-builder" \
       "items": [
         {
           "id": "ce5a9d8b-4c0f-4d6e-9f80-910213243546",
-          "model": "google/gemini-3-pro-image",
+          "model": "vendor/image-b",
           "tier": "2K",
           "status": "queued",
           "lane": "metered",
@@ -7713,7 +7721,7 @@ curl -X POST "https://looptake.com/api/v1/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d
       "items": [
         {
           "id": "ce5a9d8b-4c0f-4d6e-9f80-910213243546",
-          "model": "google/gemini-3-pro-image",
+          "model": "vendor/image-b",
           "tier": "2K",
           "status": "queued",
           "lane": "metered",
@@ -7825,8 +7833,8 @@ curl "https://looptake.com/api/v1/camera-moves" \
         "prompt": "a dolly zoom: the camera tracks backward while the lens zooms in, so the subject keeps the same size in frame while the background stretches and warps behind them",
         "group": "zoom",
         "models": [
-          "bytedance/seedance-2.5",
-          "kwaivgi/kling-v3.0-pro"
+          "vendor/video-e",
+          "vendor/video-h"
         ],
         "seconds": 5,
         "trending": true,
@@ -7921,9 +7929,9 @@ curl "https://looptake.com/api/v1/apps" \
         {
           "number": 1,
           "tool": "image",
-          "title": "Picture on Nano Banana Pro, 4:5",
+          "title": "Picture on Image B, 4:5",
           "from": [],
-          "model": "google/gemini-3-pro-image"
+          "model": "vendor/image-b"
         }
       ],
       "estimateUsd": 0.1814
@@ -7986,7 +7994,7 @@ curl "https://looptake.com/api/v1/effects" \
         "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-melt-360.mp4",
         "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-melt.jpg",
         "video": "https://cdn.looptake.com/media/showcase/v3/presets/preset-melt.mp4",
-        "model": "bytedance/seedance-2.0-mini"
+        "model": "vendor/video-d"
       },
       "available": true,
       "needs": null,
@@ -7994,9 +8002,9 @@ curl "https://looptake.com/api/v1/effects" \
         {
           "number": 1,
           "tool": "video",
-          "title": "Video on Seedance 2.0 Mini, 5 s, 9:16",
+          "title": "Video on Video D, 5 s, 9:16",
           "from": [],
-          "model": "bytedance/seedance-2.0-mini"
+          "model": "vendor/video-d"
         }
       ],
       "estimateUsd": 0.2186
@@ -8074,9 +8082,9 @@ curl "https://looptake.com/api/v1/apps/headshot" \
       {
         "number": 1,
         "tool": "image",
-        "title": "Picture on Nano Banana Pro, 4:5",
+        "title": "Picture on Image B, 4:5",
         "from": [],
-        "model": "google/gemini-3-pro-image"
+        "model": "vendor/image-b"
       }
     ],
     "estimateUsd": 0.1814
@@ -8147,10 +8155,10 @@ curl -X POST "https://looptake.com/api/v1/apps/melt/runs" \
       {
         "number": 1,
         "tool": "video",
-        "title": "Video on Seedance 2.0 Mini, 5 s, 9:16",
+        "title": "Video on Video D, 5 s, 9:16",
         "from": [],
         "output": "video",
-        "model": "bytedance/seedance-2.0-mini",
+        "model": "vendor/video-d",
         "seconds": 5,
         "estimateUsd": 0.2186,
         "post": null,
@@ -8212,10 +8220,10 @@ curl "https://looptake.com/api/v1/productions/templates" \
         "default": 0
       },
       "models": {
-        "image": "google/gemini-nano-banana-2.1",
-        "video": "kwaivgi/kling-v3.0-std",
-        "speech": "elevenlabs/eleven-v4",
-        "music": "google/lyria-3-clip-preview"
+        "image": "vendor/image-c",
+        "video": "vendor/video-i",
+        "speech": "vendor/speech-a",
+        "music": "vendor/music-a"
       },
       "captions": {
         "enabled": true,
@@ -8366,10 +8374,10 @@ curl -X POST "https://looptake.com/api/v1/productions" \
       "music": true,
       "draft": false,
       "models": {
-        "image": "google/gemini-nano-banana-2.1",
-        "video": "kwaivgi/kling-v3.0-std",
-        "speech": "elevenlabs/eleven-v4",
-        "music": "google/lyria-3-clip-preview"
+        "image": "vendor/image-c",
+        "video": "vendor/video-i",
+        "speech": "vendor/speech-a",
+        "music": "vendor/music-a"
       }
     },
     "stages": [
@@ -8534,10 +8542,10 @@ curl "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-c3d4e5f6a7
       "music": true,
       "draft": false,
       "models": {
-        "image": "google/gemini-nano-banana-2.1",
-        "video": "kwaivgi/kling-v3.0-std",
-        "speech": "elevenlabs/eleven-v4",
-        "music": "google/lyria-3-clip-preview"
+        "image": "vendor/image-c",
+        "video": "vendor/video-i",
+        "speech": "vendor/speech-a",
+        "music": "vendor/music-a"
       }
     },
     "stages": [
@@ -8723,10 +8731,10 @@ curl -X PATCH "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-c
       "music": true,
       "draft": false,
       "models": {
-        "image": "google/gemini-nano-banana-2.1",
-        "video": "kwaivgi/kling-v3.0-std",
-        "speech": "elevenlabs/eleven-v4",
-        "music": "google/lyria-3-clip-preview"
+        "image": "vendor/image-c",
+        "video": "vendor/video-i",
+        "speech": "vendor/speech-a",
+        "music": "vendor/music-a"
       }
     },
     "stages": [
@@ -8934,10 +8942,10 @@ curl -X POST "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-c3
       "music": true,
       "draft": false,
       "models": {
-        "image": "google/gemini-nano-banana-2.1",
-        "video": "kwaivgi/kling-v3.0-std",
-        "speech": "elevenlabs/eleven-v4",
-        "music": "google/lyria-3-clip-preview"
+        "image": "vendor/image-c",
+        "video": "vendor/video-i",
+        "speech": "vendor/speech-a",
+        "music": "vendor/music-a"
       }
     },
     "stages": [
@@ -9103,10 +9111,10 @@ curl -X POST "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-c3
       "music": true,
       "draft": false,
       "models": {
-        "image": "google/gemini-nano-banana-2.1",
-        "video": "kwaivgi/kling-v3.0-std",
-        "speech": "elevenlabs/eleven-v4",
-        "music": "google/lyria-3-clip-preview"
+        "image": "vendor/image-c",
+        "video": "vendor/video-i",
+        "speech": "vendor/speech-a",
+        "music": "vendor/music-a"
       }
     },
     "stages": [
@@ -9271,10 +9279,10 @@ curl -X POST "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-c3
       "music": true,
       "draft": false,
       "models": {
-        "image": "google/gemini-nano-banana-2.1",
-        "video": "kwaivgi/kling-v3.0-std",
-        "speech": "elevenlabs/eleven-v4",
-        "music": "google/lyria-3-clip-preview"
+        "image": "vendor/image-c",
+        "video": "vendor/video-i",
+        "speech": "vendor/speech-a",
+        "music": "vendor/music-a"
       }
     },
     "stages": [
@@ -9454,10 +9462,10 @@ curl -X POST "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-c3
       "music": true,
       "draft": false,
       "models": {
-        "image": "google/gemini-nano-banana-2.1",
-        "video": "kwaivgi/kling-v3.0-std",
-        "speech": "elevenlabs/eleven-v4",
-        "music": "google/lyria-3-clip-preview"
+        "image": "vendor/image-c",
+        "video": "vendor/video-i",
+        "speech": "vendor/speech-a",
+        "music": "vendor/music-a"
       }
     },
     "stages": [
@@ -9623,10 +9631,10 @@ curl -X POST "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-c3
       "music": true,
       "draft": false,
       "models": {
-        "image": "google/gemini-nano-banana-2.1",
-        "video": "kwaivgi/kling-v3.0-std",
-        "speech": "elevenlabs/eleven-v4",
-        "music": "google/lyria-3-clip-preview"
+        "image": "vendor/image-c",
+        "video": "vendor/video-i",
+        "speech": "vendor/speech-a",
+        "music": "vendor/music-a"
       }
     },
     "stages": [
@@ -9954,10 +9962,10 @@ curl -X PATCH "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-c
       "music": true,
       "draft": false,
       "models": {
-        "image": "google/gemini-nano-banana-2.1",
-        "video": "kwaivgi/kling-v3.0-std",
-        "speech": "elevenlabs/eleven-v4",
-        "music": "google/lyria-3-clip-preview"
+        "image": "vendor/image-c",
+        "video": "vendor/video-i",
+        "speech": "vendor/speech-a",
+        "music": "vendor/music-a"
       }
     },
     "stages": [
@@ -10130,10 +10138,10 @@ curl "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-c3d4e5f6a7
         "music": true,
         "draft": false,
         "models": {
-          "image": "google/gemini-nano-banana-2.1",
-          "video": "kwaivgi/kling-v3.0-std",
-          "speech": "elevenlabs/eleven-v4",
-          "music": "google/lyria-3-clip-preview"
+          "image": "vendor/image-c",
+          "video": "vendor/video-i",
+          "speech": "vendor/speech-a",
+          "music": "vendor/music-a"
         }
       },
       "stages": [
@@ -10320,10 +10328,10 @@ curl -X POST "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-c3
       "music": true,
       "draft": false,
       "models": {
-        "image": "google/gemini-nano-banana-2.1",
-        "video": "kwaivgi/kling-v3.0-std",
-        "speech": "elevenlabs/eleven-v4",
-        "music": "google/lyria-3-clip-preview"
+        "image": "vendor/image-c",
+        "video": "vendor/video-i",
+        "speech": "vendor/speech-a",
+        "music": "vendor/music-a"
       }
     },
     "stages": [
@@ -10719,7 +10727,7 @@ curl "https://looptake.com/api/v1/providers" \
     "defaults": [
       {
         "role": "video",
-        "model": "bytedance/seedance-2.0-mini"
+        "model": "vendor/video-d"
       }
     ]
   }
@@ -10937,7 +10945,7 @@ curl "https://looptake.com/api/v1/providers/routes?model=bytedance%2Fseedance-2.
 {
   "success": true,
   "data": {
-    "model": "bytedance/seedance-2.0",
+    "model": "vendor/video-b",
     "available": true,
     "routes": [
       {
@@ -10945,7 +10953,7 @@ curl "https://looptake.com/api/v1/providers/routes?model=bytedance%2Fseedance-2.
         "label": "fal",
         "kind": "fal",
         "scope": "team",
-        "upstream": "bytedance/seedance-2.0",
+        "upstream": "vendor/video-b",
         "enabled": true,
         "listed": true
       }
@@ -10975,7 +10983,7 @@ curl -X POST "https://looptake.com/api/v1/providers/routes" \
   -H "Authorization: Bearer $LOOPTAKE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "model": "bytedance/seedance-2.0",
+  "model": "vendor/video-b",
   "routes": [
     {
       "connectionId": "4f9c2a1e-7b3d-4e8f-9a6c-1d2e3f4a5b6c",
@@ -10989,7 +10997,7 @@ curl -X POST "https://looptake.com/api/v1/providers/routes" \
 {
   "success": true,
   "data": {
-    "model": "bytedance/seedance-2.0",
+    "model": "vendor/video-b",
     "available": true,
     "routes": [
       {
@@ -10997,7 +11005,7 @@ curl -X POST "https://looptake.com/api/v1/providers/routes" \
         "label": "fal",
         "kind": "fal",
         "scope": "team",
-        "upstream": "bytedance/seedance-2.0",
+        "upstream": "vendor/video-b",
         "enabled": true,
         "listed": true
       }
@@ -11027,7 +11035,7 @@ curl -X POST "https://looptake.com/api/v1/providers/defaults" \
   -H "Content-Type: application/json" \
   -d '{
   "role": "speech",
-  "model": "hexgrad/kokoro-82m"
+  "model": "vendor/speech-c"
 }'
 ```
 
@@ -11036,8 +11044,8 @@ curl -X POST "https://looptake.com/api/v1/providers/defaults" \
   "success": true,
   "data": {
     "role": "speech",
-    "chosen": "hexgrad/kokoro-82m",
-    "model": "hexgrad/kokoro-82m"
+    "chosen": "vendor/speech-c",
+    "model": "vendor/speech-c"
   }
 }
 ```

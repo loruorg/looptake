@@ -128,7 +128,7 @@ In-app scheduling lets you pick a date and time for a finished Reel instead of s
 
 The Instagram Help Center article on scheduling lists limits and exclusions, so check each Reel against that list before you queue it. Native scheduling handles one Reel at a time and doesn't group Reels into windows or compare them afterward, which leaves the comparison as a manual job.
 
-In Looptake, you connect Instagram through ViceVox, schedule in Calendar and read results in Analytics. Scheduling, posting and analytics do not count against your plan's usage, according to the [Looptake FAQ](/faq), so the test costs only the Reels themselves ([see pricing](/pricing)).
+In Looptake, you connect Instagram through ViceVox, schedule in Calendar and read results in Analytics. Scheduling, posting and analytics use no credits, according to the [Looptake FAQ](/faq), so the test costs only the Reels themselves ([see pricing](/pricing)).
 
 The page on [auto-posting Reels to Instagram on a schedule](/auto-post-to-instagram) explains how the ViceVox route works. The account type and publish rules are in the guide to [automating Instagram Reels posting](/blog/how-to-automate-instagram-reels-posting).
 

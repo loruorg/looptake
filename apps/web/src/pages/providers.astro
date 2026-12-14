@@ -1,5 +1,5 @@
 ---
-/** Providers: any provider, your own keys, and the free self-host path. */
+/** Providers: any provider, and your own keys. */
 import FamilyPage from '../components/site/FamilyPage.astro';
 import { clipsOf } from '../data/showcase';
 import { examplesOf, type FamilyPage as Page } from '../data/family';
@@ -13,20 +13,19 @@ const page: Page = {
   title: 'Any provider. Your keys or ours.',
   metaTitle: 'AI Model Providers and Your Own Keys | Looptake',
   metaDescription:
-    'Run Looptake on OpenRouter, fal, Replicate, direct model APIs, a local ComfyUI or GPU, or any OpenAI-compatible LLM. Use your own keys, or Looptake Cloud.',
-  lede: `${CATALOG.models.length} models from ${labs} labs, through the provider you choose. Bring your own keys, use Looptake Cloud, or self-host the whole studio free.`,
+    'Run Looptake on OpenRouter, fal, Replicate, direct model APIs or your own GPU. Use your own keys, or Looptake Cloud credits.',
+  lede: `${CATALOG.models.length} models from ${labs} labs, through the provider you choose. Bring your own keys, or use Looptake Cloud credits.`,
   hero: clips,
   note: 'Each clip ran on a different model. AI-made.',
   cta: { href: '/app/sign-up', label: 'Start free' },
-  secondary: { href: '/open-source', label: 'Self-host free' },
+  secondary: { href: '/pricing', label: 'See pricing' },
   sections: [
     {
-      title: 'Three ways to pay for models',
+      title: 'Two ways to pay for models',
       body: [],
       points: [
-        { title: 'Looptake Cloud', body: 'Your plan covers the models, with a usage bar and an unlimited relaxed queue. No credits. See [pricing](/pricing).' },
-        { title: 'Your keys, in the Cloud', body: 'Add your own provider keys on any paid plan. Jobs on your keys never count against your usage.' },
-        { title: 'Your keys, your server', body: 'Self-host free. You pay your providers and nothing else. See [self-host](/open-source).' },
+        { title: 'Looptake credits', body: 'Your plan gives monthly credits for every model, and an unlimited relaxed queue. See [pricing](/pricing).' },
+        { title: 'Your own keys', body: 'Add your own provider keys on any paid plan. Jobs on your keys use no credits.' },
       ],
       tone: 'bone',
     },
@@ -38,15 +37,8 @@ const page: Page = {
         { title: 'fal and Replicate', body: 'Hosted model APIs for image and video.' },
         { title: 'Direct model APIs', body: 'Keys from the model makers themselves.' },
         { title: 'Your own GPU', body: 'A local ComfyUI or GPU server for open models.' },
-        { title: 'Any OpenAI-compatible LLM', body: 'For writing, planning and the agent.' },
+        { title: 'Any compatible LLM server', body: 'For writing, planning and the agent.' },
       ],
-    },
-    {
-      title: 'Cloud Connect',
-      body: [
-        'A self-hosted server can add a Looptake Cloud key from any paid plan. Then it runs generations on the Cloud plan, with pooled model prices and the unlimited relaxed queue, and keeps everything else on your machine.',
-      ],
-      tone: 'ink',
     },
   ],
   examples: examplesOf(clips),
@@ -58,15 +50,13 @@ const page: Page = {
     { title: 'Run any model', body: 'Pick a model in Create or a production. Looptake uses the provider that serves it.' },
   ],
   faq: [
-    { q: 'Do jobs on my own keys count against my plan?', a: 'No. On a paid plan, jobs on your own keys never count against your usage.' },
+    { q: 'Do jobs on my own keys use credits?', a: 'No. On a paid plan, jobs on your own keys use no credits.' },
     { q: 'Can I use Looptake with no keys at all?', a: 'Yes. Looptake Cloud covers the models on every plan, with a free plan to start. See [pricing](/pricing).' },
-    { q: 'Is self-hosting free?', a: 'Yes. Looptake is AGPL-3.0. Run it with your own keys, with no plan and no limits. See [self-host](/open-source).' },
-    { q: 'Which models can I run?', a: `${CATALOG.models.length} image, video and audio models. See [all models](/models).` },
+    { q: 'Which models can I run?', a: `${CATALOG.models.length} image, video and audio models. The Lab lists them all, and the API lists them at GET /models. See [the Lab docs](/developers/docs/lab).` },
   ],
   related: [
-    { href: '/models', title: 'All models', blurb: 'Every model and what it does best.' },
-    { href: '/open-source', title: 'Self-host', blurb: 'The whole studio on your server.' },
-    { href: '/pricing', title: 'Pricing', blurb: 'Plans with no credits.' },
+    { href: '/ai-video-generator', title: 'AI video generator', blurb: 'One idea in, a finished video out.' },
+    { href: '/pricing', title: 'Pricing', blurb: 'Monthly credits on every model.' },
     { href: '/productions', title: 'Productions', blurb: 'The whole video in one place.' },
   ],
   close: 'Bring your keys.',

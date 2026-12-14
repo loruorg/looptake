@@ -47,11 +47,11 @@ A text-to-video model gives you a few seconds of footage. Starting from a clip m
 
 In [Looptake's AI video generator](/ai-video-generator) you describe the video in one sentence, and it does the whole chain and gives each video a viral score. You can change any scene before you post.
 
-The [Looptake FAQ](/faq) says your plan's usage covers every model call (clips, images, voice, music and avatars) and for language-model writing and planning (scripts, hooks, captions and briefs). Scheduling, posting, editing and analytics do not count against your usage.
+The [Looptake FAQ](/faq) says your plan's credits cover every model call (clips, images, voice, music and avatars) and for language-model writing and planning (scripts, hooks, captions and briefs). Scheduling, posting, editing and analytics use no credits.
 
 A failed job costs nothing.
 
-Plans start free and have no credits.
+Plans start free, with monthly credits.
 
 ## How to get started with an AI video generator for TikTok
 
@@ -150,11 +150,11 @@ For the other formats, cost follows the AI media rendered. [Looptake's pricing p
 
 For a talking head or AI UGC, Presenters in Looptake gives you a generated person who keeps one face across posts. Setting up and testing presenters is covered in [how to choose an AI UGC generator](/blog/ai-ugc-generator).
 
-The voiceover is a separate model call. The catalog lists ElevenLabs Eleven v3 and several other speech models, and each has its price on its model page.
+The voiceover is a separate model call. The Lab has many speech models, and each shows its credits before you run.
 
 ### What to check in a video model
 
-Video models in the [Looptake catalog](/models) include Veo 3.1 (Google), Seedance 2.0 (ByteDance), Kling 3.0 (Kling), Hailuo 3 (MiniMax) and Wan 2.6 (Alibaba). Judge each one on the same six checks:
+Looptake has every top video model. Judge each one on the same six checks:
 
 1. Does it output 9:16 natively, or will you crop a wider clip and lose the edges?
 2. How long is one clip? A 25 second video usually needs several clips joined together.

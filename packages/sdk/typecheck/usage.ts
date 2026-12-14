@@ -16,8 +16,8 @@ async function usage(): Promise<void> {
   void urls;
 
   const quote: ModelsQuoteResponse = await client.models.quote({ model: 'bytedance/seedance-2.5', seconds: 4 });
-  const share: number | null = quote.usage.percentOfBudget;
-  void share;
+  const credits: number | null = quote.usage.credits;
+  void credits;
 
   const catalog = await client.models.list({ kind: 'video' });
   void catalog.models[0]?.price.rates['480p'];

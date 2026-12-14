@@ -43,7 +43,7 @@ The ten moves draw on these camera terms:
 
 Complex moves such as a whip pan are harder to get than a slow push-in, so you may need to generate a clip more than once.
 
-[Google's Veo prompt guide](https://cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide) treats camera motion as its own part of a prompt. Each move here is one named instruction.
+Good video prompts treat camera motion as its own part of a prompt. Each move here is one named instruction.
 
 The dolly zoom is the move we left out. A [dolly zoom](https://en.wikipedia.org/wiki/Dolly_zoom) runs a dolly and a zoom in opposite directions in one clip, which is two camera instructions at once. It also reads as a film effect rather than something a phone does, so it fails the first check.
 
@@ -140,7 +140,7 @@ Three moves hide a cut in motion: whip pan, frame block and crash zoom. End clip
 
 The hook moves (crash zoom, walk-back follow and push in) carry the opening seconds. For what the first 2 seconds must do, see our [viral content principles](/viral-content-principles).
 
-Models differ in how closely they follow camera wording. The Looptake catalog describes Kling O1 as "Reasoned shots that follow long prompts" on its [model page](/models/kwaivgi/kling-video-o1).
+Models differ in how closely they follow camera wording. Some follow long, detailed prompts better than others, so compare two on the same move.
 
 For the other video models, run your own prompt in the Lab and compare the clips side by side. Price depends on the model, so check it before you commit to one.
 

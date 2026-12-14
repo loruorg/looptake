@@ -78,7 +78,7 @@ You make money with faceless videos by picking an income path first, then matchi
 
  For a paid video service, sell catalog clips to shops using the steps in [AI product videos for ecommerce](/blog/how-to-make-ai-product-videos-for-ecommerce). Send drafts through Approvals so the client reviews each one before anything posts.
 
-7. Work out your break-even views: video cost divided by your own RPM, times 1,000. [Looptake's pricing](/pricing) shows each price before you run,The [Looptake FAQ](/faq) says "Scheduling, posting, editing and analytics do not count against your usage". Read your RPM from your own analytics.
+7. Work out your break-even views: video cost divided by your own RPM, times 1,000. [Looptake's pricing](/pricing) shows each price before you run,The [Looptake FAQ](/faq) says "Scheduling, posting, editing and analytics use no credits". Read your RPM from your own analytics.
 
  As a placeholder example: if a render costs $0.48. If your RPM is $1.00, each 1,000 views earns $1.00. You then need $0.48 / $1.00 x 1,000 = 480 views to repay the render.
 

@@ -43,11 +43,11 @@ Speech recognition transcribes the original audio. Machine translation rewrites 
 
 [Looptake's Language swap docs](/developers/docs/lab) describe all four stages. The source can be up to 300 seconds and the tool makes one item per target language.
 
-Each item transcribes with Whisper Large V3 Turbo, and a chat model translates each segment to fit its slot. The tool then fits each line with tempo between 0.85x and 1.25x.
+Each item is transcribed by a speech-to-text model, and a chat model translates each segment to fit its slot. The tool then fits each line with tempo between 0.85x and 1.25x.
 
 The dub is mixed over the original track at about -18 dB, so music and room sound stay.
 
-The voice is cloned from a clean slice of the source when the speech model can clone. [S2.1 Pro](/models/fish-audio/s2.1-pro) and [HeyGen Voice](/models/heygen/heygen-voice-1) are two speech models that clone a voice. With a model that can't clone, [pick a stock voice](/blog/pick-an-ai-voice).
+The voice is cloned from a clean slice of the source when the speech model can clone. The Lab marks the speech models that clone a voice. With a model that can't clone, [pick a stock voice](/blog/pick-an-ai-voice).
 
 ### Consent comes first
 

@@ -110,7 +110,7 @@ It worked if you can hear the click and the bottle is readable in the final seco
 
 ### Choosing the video model
 
-Use Veo 3.1 Fast for a single-speaker selfie, Seedance 2.5 for two people talking, and Kling 3.0 Pro when the product shot matters most. All three are in the [model catalog](/models). Check each model's description in the picker before you commit.
+Pick a fast dialogue model for a single-speaker selfie, a multi-speaker model for two people talking, and a realism model when the product shot matters most. The Lab marks each one in the picker. Check the description before you commit.
 
 Open the Lab, paste the same prompt, and run it on two models. Keep the take where the product reads clearly. It worked if you can pick a winner without reading the caption.
 

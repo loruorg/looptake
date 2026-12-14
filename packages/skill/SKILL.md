@@ -40,11 +40,11 @@ Never print, log or echo the key. Read it from `LOOPTAKE_API_KEY` and let the sh
 ## The seven things that are not in the endpoint list
 
 **1. Writing is cheap, media uses the plan, posting is free.**
-A plan includes a month of model usage at the provider's price. `POST /generations` uses a little,
-counted at the model's receipt. Accepting, scheduling and publishing use nothing. A content studio
-render, an AI influencer and each second of talking-head video use more. `POST /models/quote` and
-`GET /usage` answer as a share of the month and "about N more like this", never as a budget. Some
-models are unlimited on paid plans and never count. So: generate liberally, spend deliberately. Ask
+A plan gives credits every month. `POST /generations` takes a few, counted at the model's
+receipt. Accepting, scheduling and publishing take none. A content studio render, an AI influencer
+and each second of talking-head video take more. `POST /models/quote` answers the credits of a job
+before it runs and "about N more like this"; `GET /usage` answers the month as credits used, total
+and left. Some models are unlimited on paid plans and take no credits. So: generate liberally, spend deliberately. Ask
 for ten suggestions, read them, and spend on the one that earned it. `errors.md` lists every call
 that uses the plan.
 
@@ -242,5 +242,5 @@ Read on demand, not up front:
   field is a fix, not a mystery.
 - Prefer one batch of ten suggestions over ten batches of one — same cost, one tenth of the rate
   budget.
-- Report the share of the month used when a run is done. `GET /usage` shows it; failed renders
-  used nothing.
+- Report the credits used and left when a run is done. `GET /usage` shows them; failed renders
+  used none.

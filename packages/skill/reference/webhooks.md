@@ -8,7 +8,7 @@ for a month.
 | `post.published` | A post reached at least one account. | `postId`, `workspaceId`, `status` (`posted` or `partial`), `sandbox`, `targets[]` with the account, its outcome and the post id. |
 | `post.failed` | Every target failed. | The same shape, with `status: "failed"` and the reason ViceVox gave on each target. |
 | `content.ready` | A render finished and the video exists. | `contentId`, `workspaceId`, `outputUrl`, `thumbnailUrl`, `durationMs`, and `postId` when a post was waiting on it. |
-| `usage.threshold` | The team used 80% or 100% of its month. Fires once per threshold per period. | `threshold`, `percentUsed`, `plan`, `periodStart`, `periodEnd`. |
+| `usage.threshold` | The team used 80% or 100% of its month's credits. Fires once per threshold per period. | `threshold`, `balance` (credits `used`, `total`, `left`), `plan`, `periodStart`, `periodEnd`. |
 
 `status: "partial"` is a **publication**, not a failure: the video is live on at least one account.
 An integration that only reacts to a wholly successful post never hears about the one that

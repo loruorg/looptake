@@ -22,7 +22,7 @@ By the end, you can write a camera-first prompt for a security camera, doorbell,
 - Looptake plans scripts at about 150 words per minute, close to the [150 to 160 words per minute](https://en.wikipedia.org/wiki/Words_per_minute) recommended for audiobooks. A 10 second clip then holds 25 words at most, and often none.
 - TikTok, Instagram and YouTube each word their AI-label and misleading-content rules differently, so read each one before posting.
 - A generated person can't appear as a real witness or customer.
-- In Looptake, [a failed job costs nothing](/faq) and editing does not count against your plan's usage, so a model test costs only the runs that succeed.
+- In Looptake, [a failed job costs nothing](/faq) and editing uses no credits, so a model test costs only the runs that succeed.
 
 ## What you need before you start making found footage AI videos
 
@@ -89,7 +89,7 @@ Cheap cameras have cheap microphones, so a voice off camera works well and clean
 
 Generated timestamp digits can come out garbled, so zoom in and check them.
 
-3. Run the same prompt in the Lab, which compares up to six models on one prompt. Try Veo 3.1 Lite, Veo 3.1 Fast, Kling 3.0 Standard and Seedance 2.0 Fast. Keep the template fixed and change only the model.
+3. Run the same prompt in the Lab, which compares up to six models on one prompt. Pick four low-cost video models. Keep the template fixed and change only the model.
 
  Pick the take with uneven shake, a soft first frame and a device that reacts to the event.
 
@@ -146,7 +146,7 @@ You check that your found footage AI videos worked by posting two variants that 
 
 3. Keep the format that holds viewers and drop the other. For the principles behind that call, see our guide to [what holds attention in viral short videos](/viral-content-principles).
 
- Then open the Analytics tab and your plan's usage bar in Looptake to see what the test cost. [Looptake's FAQ](/faq) says "Scheduling, posting, editing and analytics do not count against your usage."
+ Then open the Analytics tab and your plan's credits in Looptake to see what the test cost. Scheduling, posting, editing and analytics use no credits.
 
 4. Turn the winner into a series. Queue one recurring format in Calendar, then set up Automations for [recurring posting to TikTok](/auto-post-to-tiktok) and your other accounts.
 

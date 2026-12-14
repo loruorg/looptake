@@ -21,7 +21,7 @@ When you finish, you'll have a swapped clip that you've checked at full size, ex
 
 - Pick a new product with the same shape and size as the old one. The motion in the clip was made for that shape.
 - Trim the clip first, draft at the cheapest tier, check it, then finish only the keeper at full quality.
-- Do one swap per Remix run, and use Wan 3.0 when real hands or faces are in the clip.
+- Do one swap per Remix run, and pick a model that accepts real people when hands or faces are in the clip.
 - The swapped product must match the item the customer receives. Check labels and fine print at full size before posting.
 
 ## What you need before you start a product swap video
@@ -62,9 +62,9 @@ Models also refuse known characters and brands, and the [Lab docs](/developers/d
 
 You need a Looptake account. The [pricing page](/pricing) lists the plans, from free.
 
-In Swap mode, the prompt says what to put in the clip, for example "Replace the cup with a lemon." With a product photo attached, the new thing looks like the photo. The [Lab docs](/developers/docs/lab) say that works on video models only: [Wan 3.0](/models/alibaba/wan-3.0) and Seedance 2.0 Mini. Without a photo, FLUX Video Edit also works.
+In Swap mode, the prompt says what to put in the clip, for example "Replace the cup with a lemon." With a product photo attached, the new thing looks like the photo. The [Lab docs](/developers/docs/lab) say that works on video models only. Without a photo, the video edit model also works.
 
-Seedance refuses a picture or clip that may show a real person. Use Wan 3.0 for clips with real hands or faces.
+Some models refuse a picture or clip that may show a real person. Pick one that accepts real hands or faces.
 
 Swaps from words alone are covered in [swap or restyle an AI video](/blog/swap-or-restyle-an-ai-video). A new face is a [face swap](/blog/face-swap-a-video). With no clip at all, the [Product avatar tool](/blog/how-to-make-ai-product-videos-for-ecommerce) makes a person holding your product.
 
@@ -72,7 +72,7 @@ Swaps from words alone are covered in [swap or restyle an AI video](/blog/swap-o
 
 You make a product swap video in seven steps, and the swap itself is the fourth.
 
-1. Test the claim in text first. Write the offer as a Wall of text video before you spend usage on a swap. A Wall of text needs no clip, so it tests the line on its own. If you haven't used one, read [why text-based formats work on TikTok](/blog/text-based-video-format-for-tiktok). You should see whether the line holds attention. If it doesn't, change the offer before you swap anything.
+1. Test the claim in text first. Write the offer as a Wall of text video before you spend credits on a swap. A Wall of text needs no clip, so it tests the line on its own. If you haven't used one, read [why text-based formats work on TikTok](/blog/text-based-video-format-for-tiktok). You should see whether the line holds attention. If it doesn't, change the offer before you swap anything.
 
 2. Pick a like-for-like pair. Use footage you own or have licensed, and a new product that matches the old one. You should be able to picture the new item moving exactly as the old one does.
 
@@ -83,9 +83,9 @@ You make a product swap video in seven steps, and the swap itself is the fourth.
 
  A bottle swapped for another bottle in a pour clip holds. The same pour clip with a laptop as the new product fails, because pouring doesn't suit a laptop.
 
-3. Trim, draft, then finish. Cut the reference clip to the needed seconds with Trim. Clip tools run no model, so they do not count against your plan's usage. Run a draft at the cheapest tier (Draft). When one version looks right, render it at the highest tier (Finish) with the same prompt, seed and references. You should see a cheap preview first and one full-quality render at the end.
+3. Trim, draft, then finish. Cut the reference clip to the needed seconds with Trim. Clip tools run no model, so they use no credits. Run a draft at the cheapest tier (Draft). When one version looks right, render it at the highest tier (Finish) with the same prompt, seed and references. You should see a cheap preview first and one full-quality render at the end.
 
-4. Open Remix in Swap mode. Add the clip, attach the product photo, and write one instruction that names the old thing, the new thing and what stays: "Replace the green can in her hand with the can in the picture. Keep her hand, the motion, the camera and the light." Do one swap per run, and pick Wan 3.0 when a real person is in the clip. You should see the same camera and motion with the new product. For more on wording the edit, see [how to swap or restyle a clip](/blog/swap-or-restyle-an-ai-video).
+4. Open Remix in Swap mode. Add the clip, attach the product photo, and write one instruction that names the old thing, the new thing and what stays: "Replace the green can in her hand with the can in the picture. Keep her hand, the motion, the camera and the light." Do one swap per run, and pick a model that accepts real people when one is in the clip. You should see the same camera and motion with the new product. For more on wording the edit, see [how to swap or restyle a clip](/blog/swap-or-restyle-an-ai-video).
 
 5. Add a hook for the first seconds. Write one line that states the result or the variant, and place it over the opening frames. Our [viral content principles](/viral-content-principles) cover hook patterns. You should see the line readable before the product has finished moving into frame.
 

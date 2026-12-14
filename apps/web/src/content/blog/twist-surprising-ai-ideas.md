@@ -139,7 +139,7 @@ The Twist meter in the Lab's Director scores an AI video idea, and the format yo
 
 You write the idea in the Director, and the Twist meter returns the level (0 to 3), its label, one line on why, and one way to raise it. The Raise it button rewrites the idea one level up.
 
-Writing and planning by a language model count against your plan's usage. So does every model call, according to the [Looptake FAQ](/faq): clips, images, voice, music and avatars. Scheduling, posting, editing and analytics do not count against your usage. A failed job costs nothing.
+Writing and planning by a language model take credits. So does every model call, according to the [Looptake FAQ](/faq): clips, images, voice, music and avatars. Scheduling, posting, editing and analytics use no credits. A failed job costs nothing.
 
 Text-only formats use no AI media, so they cost only the writing. Studio edits (Character swap and Motion clone) rework an existing clip and suit ideas where the shot already works.
 
