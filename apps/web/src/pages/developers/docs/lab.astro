@@ -3,7 +3,8 @@ import Docs from '../../../layouts/Docs.astro';
 import Code from '../../../components/Code.astro';
 import { TWIST_LEVELS } from '../../../data/director';
 import { CATALOG } from '../../../data/catalog.gen';
-import { formatUsd, quoteUsd } from '../../../lib/catalog';
+import { quoteUsd } from '../../../lib/catalog';
+import { creditsFor } from '../../../data/cloudPlans';
 import {
   DEFAULT_TRANSCRIBE_MODEL,
   HOLD_FACTOR,
@@ -239,31 +240,27 @@ const relight = `curl -X POST "${API_BASE}/lab/runs" \\
   }'`;
 
 const modelNamed = (id: string) => CATALOG.models.find((model) => model.id === id);
+/** A provider price as credits, as the API takes it. */
+const formatCost = (usd: number) => `${creditsFor(usd).toLocaleString('en-US')} credits`;
 
-// The image tools' default, as the API picks it: one edit model for cutout, relight and expand.
-const IMAGE_EDIT_MODEL = 'google/gemini-nano-banana-2.1';
 const editsPictures = (model: (typeof CATALOG.models)[number]) =>
   model.kind === 'image' && model.inputs.includes('reference') && model.maxReferences > 0;
-const transparentModels = CATALOG.models
-  .filter((model) => editsPictures(model) && model.params.includes('background'))
-  .map((model) => model.name);
-const tagged = (tag: string) => CATALOG.models.filter((model) => model.tags.includes(tag)).map((model) => model.name);
+const transparentCount = CATALOG.models.filter((model) => editsPictures(model) && model.params.includes('background')).length;
 
-// The remix example's quote: 6 seconds read and 6 made on Wan 3.0 at 480p, as the API reserves it.
+// The remix example's quote: 6 seconds read and 6 made on a remix model at 480p, as the API reserves it.
 const remixSeconds = 6;
 const remixModel = modelNamed('alibaba/wan-3.0');
 const remixUsd = remixModel
   ? quoteUsd(remixModel, { tier: '480p', seconds: remixSeconds * 2, audio: false })
   : 0;
-const lipsyncModels = CATALOG.models.filter((model) => model.tags.includes(LIPSYNC_TAG)).map((model) => model.name);
 
-// The re-sync example's quote: 8 seconds of speech on Avatar IV at 720p, as the API reserves it,
+// The re-sync example's quote: 8 seconds of speech on the lip-sync model at 720p, as the API reserves it,
 // before the script's speech.
 const resyncSeconds = 8;
 const resyncModel = modelNamed('heygen/avatar-iv');
 const resyncUsd = resyncModel ? quoteUsd(resyncModel, { tier: '720p', seconds: resyncSeconds }) : 0;
 
-// The dub example's quote: 60 seconds on Eleven v4, as the API reserves it. The provider prices
+// The dub example's quote: 60 seconds on the default speech model, as the API reserves it. The provider prices
 // are summed.
 const dubSeconds = 60;
 const dubModel = modelNamed('elevenlabs/eleven-v4');
@@ -454,8 +451,8 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     A clip comes back with its voice track replaced, plus the new track as an MP3. A recording comes
     back as one MP3. The quote is the transcription, ${TRANSLATE_USD_PER_MINUTE} per started minute
     of translation, and {SPEECH_CHARS_PER_SECOND} characters of speech per second of source. A
-    {dubSeconds}-second dub on {dubModel?.name ?? 'Eleven v4'} quotes {formatUsd(dubUsd)} per
-    language and holds {formatUsd(dubUsd * HOLD_FACTOR)}. The item counts at the sum of its receipts
+    {dubSeconds}-second dub on the default speech model takes {formatCost(dubUsd)} per language
+    and holds {formatCost(dubUsd * HOLD_FACTOR)}. The item counts at the sum of its receipts
     (transcription, chat model and every speech call), up to the hold.
   </p>
   <p>
@@ -472,7 +469,7 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     Lipsync, <code>kind: "lipsync"</code>, makes a portrait speak a recording. Send the portrait in
     <code>firstFrame</code> (one face, looking at the camera), the recording in
     <code>audioUrl</code>, and its length in <code>seconds</code>, 1 to 120. It runs on models tagged
-    <code>{LIPSYNC_TAG}</code>: {lipsyncModels.join(', ')}. <code>prompt</code> directs the motion,
+    <code>{LIPSYNC_TAG}</code>; <code>GET /models?tag={LIPSYNC_TAG}</code> lists them. <code>prompt</code> directs the motion,
     such as “Talk to the camera, small natural nods.” Without one, a short default is used.
     <code>aspectRatio</code> and <code>tier</code> work as on a video run.
   </p>
@@ -514,8 +511,8 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     the spoken script as an MP3 when there is one. Its <code>params</code> gain
     <code>frameSeconds</code> and <code>frameUrl</code>: the frame that was animated. The quote is
     the model per second of speech plus the script’s speech; picking the frame costs
-    nothing. {resyncSeconds} seconds on {resyncModel?.name ?? 'Avatar IV'} quote
-    {formatUsd(resyncUsd)} before the speech.
+    nothing. {resyncSeconds} seconds on the lip-sync model take
+    {formatCost(resyncUsd)} before the speech.
   </p>
 
   <h2 id="caption">Captions</h2>
@@ -557,8 +554,8 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
 
   <h2 id="remix">Remix</h2>
   <p>
-    <code>kind: "remix"</code> remakes a clip on models tagged <code>remix</code>:
-    {tagged('remix').join(', ')}. Send the clip in <code>sourceVideoUrl</code> and its length in
+    <code>kind: "remix"</code> remakes a clip on models tagged <code>remix</code>;
+    <code>GET /models?tag=remix</code> lists them. Send the clip in <code>sourceVideoUrl</code> and its length in
     <code>seconds</code>, up to 30 and no longer than every model makes. The models fetch the clip
     and the picture, so both must be public URLs.
   </p>
@@ -570,27 +567,27 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     <li>
       <code>mode: "swap"</code>: <code>prompt</code> says what to put in the clip, such as “Replace
       the cup with a lemon.” With a picture in <code>references</code> the new thing looks like
-      it, on video models only. Without one, an edit model such as FLUX Video Edit works too.
+      it, on video models only. Without one, a video edit model works too.
     </li>
   </ul>
   <Code code={remix} lang="bash" title="Request" />
   <p>
     A video model makes a clip as long as the source at the ratio closest to it, and the source’s
     sound goes back on. A remix is quoted from the tier’s rate for the seconds made plus the seconds
-    read: a {remixSeconds}-second motion remix on {remixModel?.name ?? 'Wan 3.0'} at 480p quotes
-    {formatUsd(remixUsd)} and holds {formatUsd(remixUsd * HOLD_FACTOR)}. An edit model is quoted
+    read: a {remixSeconds}-second motion remix on a remix model at 480p takes
+    {formatCost(remixUsd)} and holds {formatCost(remixUsd * HOLD_FACTOR)}. An edit model is quoted
     for the seconds read. Each item counts at the receipt.
   </p>
   <p>
-    Seedance refuses a picture or clip that may show a real person; use a stylized or non-human
-    character, or Wan 3.0. Models also refuse known characters and brands. A refused item fails
+    Some models refuse a picture or clip that may show a real person; use a stylized or non-human
+    character, or a model that accepts real people. Models also refuse known characters and brands. A refused item fails
     with the reason and is refunded in full.
   </p>
 
   <h2 id="faceswap">Face swap</h2>
   <p>
     <code>kind: "faceswap"</code> puts the face in <code>references</code> (one picture) on the
-    person in the clip, on models tagged <code>faceswap</code>: {tagged('faceswap').join(', ')}. It
+    person in the clip, on models tagged <code>faceswap</code>; <code>GET /models?tag=faceswap</code> lists them. It
     needs <code>consent: true</code>, your word that “I have the right to use this face. I will not
     use it to impersonate or mislead anyone.” The run keeps it in <code>params.consent</code> with
     the time you gave it.
@@ -654,21 +651,21 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   <ul>
     <li>
       <code>cutout</code> removes the background and gives a PNG with transparency. The default is
-      {modelNamed(IMAGE_EDIT_MODEL)?.name ?? 'Nano Banana 2.1'}: it puts the subject on flat green,
-      which is keyed out, and keeps the subject as it is. {transparentModels.join(', ')} make a
-      transparent background themselves, but redraw the subject. A cutout with no clear pixels
+      the instance’s image edit model: it puts the subject on flat green, which is keyed out, and
+      keeps the subject as it is. {transparentCount} image models make a transparent background
+      themselves, but redraw the subject. A cutout with no clear pixels
       fails and is refunded.
     </li>
     <li>
       <code>relight</code> changes the light and keeps the rest. Send <code>preset</code>
       (<code>golden-hour</code>, <code>softbox</code>, <code>neon</code>, <code>overcast</code> or
       <code>candle</code>), the light in your words in <code>prompt</code>, or both. The default is
-      {modelNamed(IMAGE_EDIT_MODEL)?.name ?? 'Nano Banana 2.1'}.
+      the image edit model.
     </li>
     <li>
       <code>expand</code> extends the picture to the frame in <code>aspectRatio</code>, which every
-      model must offer. <code>prompt</code> says what fills the new area. The default is
-      {modelNamed(IMAGE_EDIT_MODEL)?.name ?? 'Nano Banana 2.1'}.
+      model must offer. <code>prompt</code> says what fills the new area. The default is the
+      image edit model.
     </li>
   </ul>
   <Code code={cutout} lang="bash" title="Cutout" />

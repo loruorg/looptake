@@ -17,13 +17,13 @@ const toc = [
 
 const PROVIDERS = [
   { name: 'OpenRouter', kind: 'openrouter', runs: 'Chat, images, video, speech, transcription, music. The catalog uses its model ids.', key: 'https://openrouter.ai/settings/keys', cost: 'The receipt in each answer.' },
-  { name: 'fal', kind: 'fal', runs: 'Video (Seedance, Veo, Kling, Wan, Hailuo, Grok), images (Nano Banana, FLUX.2, Seedream, GPT Image), ElevenLabs voices, Whisper, Lyria.', key: 'https://fal.ai/dashboard/keys', cost: 'Billable units times the endpoint price.' },
-  { name: 'Replicate', kind: 'replicate', runs: 'Video (Seedance, Veo, Kling, Wan, Runway, HeyGen), images, ElevenLabs, Lyria.', key: 'https://replicate.com/account/api-tokens', cost: 'The route’s list price.' },
-  { name: 'ElevenLabs', kind: 'elevenlabs', runs: 'Speech with word timings, cloned voices, Scribe transcription.', key: 'https://elevenlabs.io/app/settings/api-keys', cost: 'Characters billed times the rate.' },
-  { name: 'BytePlus ModelArk', kind: 'modelark', runs: 'Seedance video and Seedream images at ByteDance’s price.', key: 'https://console.byteplus.com/ark', cost: 'Output tokens times the rate.' },
-  { name: 'Google Gemini API', kind: 'gemini', runs: 'Nano Banana images, Veo video, Lyria music, Gemini speech and chat.', key: 'https://aistudio.google.com/apikey', cost: 'The route’s list price.' },
-  { name: 'Anthropic', kind: 'anthropic', runs: 'Claude chat.', key: 'https://platform.claude.com/settings/keys', cost: 'Tokens only.' },
-  { name: 'OpenAI-compatible', kind: 'openai_compatible', runs: 'OpenAI, xAI, Ollama, vLLM, LM Studio, or a local speech server: chat, speech, transcription, images.', key: null, cost: 'None: free on your hardware.' },
+  { name: 'fal', kind: 'fal', runs: 'Video, image, speech, transcription and music models.', key: 'https://fal.ai/dashboard/keys', cost: 'Billable units times the endpoint price.' },
+  { name: 'Replicate', kind: 'replicate', runs: 'Video, image, speech and music models.', key: 'https://replicate.com/account/api-tokens', cost: 'The route’s list price.' },
+  { name: 'Direct speech API', kind: 'elevenlabs', runs: 'Speech with word timings, cloned voices, transcription.', key: 'https://elevenlabs.io/app/settings/api-keys', cost: 'Characters billed times the rate.' },
+  { name: 'BytePlus ModelArk', kind: 'modelark', runs: 'Video and image models at the maker’s own price.', key: 'https://console.byteplus.com/ark', cost: 'Output tokens times the rate.' },
+  { name: 'Direct image, video and chat API', kind: 'gemini', runs: 'Image, video, music, speech and chat models.', key: 'https://aistudio.google.com/apikey', cost: 'The route’s list price.' },
+  { name: 'Direct chat API', kind: 'anthropic', runs: 'Chat models.', key: 'https://platform.claude.com/settings/keys', cost: 'Tokens only.' },
+  { name: 'Compatible server', kind: 'openai_compatible', runs: 'Any server with the common chat-completions API, such as Ollama, vLLM or LM Studio, or a local speech server: chat, speech, transcription, images.', key: null, cost: 'None: free on your hardware.' },
   { name: 'ComfyUI', kind: 'comfyui', runs: 'Your workflows on your GPU, as image or video models.', key: null, cost: 'None, or the price you set.' },
   { name: 'Looptake Cloud', kind: 'looptake_cloud', runs: 'Every model the Cloud serves, on your Cloud plan.', key: 'https://looptake.com/app/settings/developers', cost: 'Your Cloud plan.' },
 ];

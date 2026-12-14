@@ -41,10 +41,10 @@ export interface Guide {
 }
 
 const PENGUINS = [
-  { src: poster('penguin-seedance'), video: preview('penguin-seedance'), label: 'Seedance 2.5' },
-  { src: poster('penguin-kling'), video: preview('penguin-kling'), label: 'Kling 3.0' },
-  { src: poster('penguin-wan'), video: preview('penguin-wan'), label: 'Wan 3.0' },
-  { src: poster('penguin-hailuo'), video: preview('penguin-hailuo'), label: 'Hailuo 3 Max' },
+  { src: poster('penguin-seedance'), video: preview('penguin-seedance'), label: 'Model 1' },
+  { src: poster('penguin-kling'), video: preview('penguin-kling'), label: 'Model 2' },
+  { src: poster('penguin-wan'), video: preview('penguin-wan'), label: 'Model 3' },
+  { src: poster('penguin-hailuo'), video: preview('penguin-hailuo'), label: 'Model 4' },
 ];
 
 export const GUIDES: Record<ToolId, Guide> = {
@@ -63,10 +63,10 @@ export const GUIDES: Record<ToolId, Guide> = {
     steps: [
       { title: 'Write the idea', line: 'A sentence is enough. Add a Look for a style.', art: { kind: 'typing', text: 'A ballerina on a garbage truck at dawn, 35mm flash', poster: still('look-35mm-film') } },
       { title: 'Compare models', line: 'Pick up to six. Each shows its price.', art: { kind: 'grid', items: [
-        { src: still('cmp-nanobanana'), label: 'Nano Banana 2.1' },
-        { src: still('cmp-seedream'), label: 'Seedream 5.0 Pro' },
-        { src: still('cmp-flux3'), label: 'FLUX 3' },
-        { src: still('cmp-qwen'), label: 'Qwen Image 3 Pro' },
+        { src: still('cmp-nanobanana'), label: 'Model 1' },
+        { src: still('cmp-seedream'), label: 'Model 2' },
+        { src: still('cmp-flux3'), label: 'Model 3' },
+        { src: still('cmp-qwen'), label: 'Model 4' },
       ] } },
       { title: 'Keep the best', line: 'Download it, or use it as a start frame.', art: loop('image') },
     ],

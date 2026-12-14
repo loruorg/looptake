@@ -4,7 +4,6 @@
  * caption names the clip, its model and that it is AI-made. `lib/landing/media.ts` plays it.
  */
 import type { ShowcaseClip } from '../../data/showcase';
-import { CATALOG } from '../../data/catalog.gen';
 
 interface Props {
   clip: Pick<ShowcaseClip, 'slug' | 'title' | 'model' | 'thumb' | 'preview' | 'aspect'>;
@@ -24,14 +23,13 @@ interface Props {
 }
 
 const { clip, label, title = clip.title, meta, href, play = 'view', eager = false, copy = false } = Astro.props;
-const modelName = CATALOG.models.find((m) => m.id === clip.model)?.name ?? clip.model;
-const line = meta ?? `${modelName} · AI-made`;
+const line = meta ?? 'AI-made';
 ---
 
 <figure class="lt-tile" data-hover-host data-aspect={clip.aspect} data-copy={copy ? '' : undefined} aria-hidden={copy ? 'true' : undefined}>
   <img
     src={clip.thumb}
-    alt={`${clip.title}, a clip made with ${modelName}`}
+    alt={`${clip.title}, an AI-made clip`}
     width="360"
     height={clip.aspect === '16:9' ? 203 : 640}
     loading={eager ? 'eager' : 'lazy'}

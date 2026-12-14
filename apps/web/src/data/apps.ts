@@ -1235,7 +1235,7 @@ export const APPS: readonly PresetApp[] = [
       faq: [
         {
           q: 'Is the text spelled right?',
-          a: 'GPT Image 2 writes short titles well. Check every word before you print.',
+          a: 'Text-strong image models write short titles well. Check every word before you print.',
         },
         {
           q: 'Which size is it?',
@@ -2557,7 +2557,7 @@ export const APPS: readonly PresetApp[] = [
         },
         {
           q: 'Which model follows the marks best?',
-          a: 'Seedance 2.5 and Kling 3.0 Pro follow paths most often.',
+          a: 'Run two video models side by side and keep the take that follows the path.',
         },
       ],
     },
@@ -3063,7 +3063,7 @@ export const APPS: readonly PresetApp[] = [
       faq: [
         {
           q: 'Is the text spelled right?',
-          a: 'GPT Image 2 writes short lines well. Check every word before you post.',
+          a: 'Text-strong image models write short lines well. Check every word before you post.',
         },
         {
           q: 'Can I make a video meme?',

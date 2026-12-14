@@ -125,11 +125,7 @@ const inputPoints = (inputs: readonly PresetInput[]) =>
     body: input.hint ?? (input.options ? `One of: ${listOf(input.options.map((o) => o.label))}.` : 'Type it in, or pick it from Cast.'),
   }));
 
-const stepTitle = (step: PresetStep): string => {
-  const model = names(step.models ?? [])[0];
-  const tool = step.tool.charAt(0).toUpperCase() + step.tool.slice(1);
-  return model ? `${tool} on ${model}` : tool;
-};
+const stepTitle = (step: PresetStep): string => step.tool.charAt(0).toUpperCase() + step.tool.slice(1);
 
 /** Extra depth for the highest-volume pages: what the shot is, where it comes from, how to prompt it. */
 const GUIDES: Readonly<Record<string, { sections: FamilySection[]; faq: FamilyPage['faq'] }>> = {
@@ -194,11 +190,10 @@ const GUIDES: Readonly<Record<string, { sections: FamilySection[]; faq: FamilyPa
 /** The prompt of the preview run, as a section, when the run has one. */
 function runSection(clip: ShowcaseClip | null): FamilySection[] {
   if (!clip?.prompt) return [];
-  const model = CATALOG.models.find((m) => m.id === clip.model)?.name ?? clip.model;
   return [
     {
       title: 'The run behind the clip',
-      body: [`One run on ${model}${clip.tier ? ` at ${clip.tier}` : ''}, ${clip.seconds} seconds. This is the whole prompt.`],
+      body: [`One run${clip.tier ? ` at ${clip.tier}` : ''}, ${clip.seconds} seconds. This is the whole prompt.`],
       code: clip.prompt,
     },
   ];
@@ -229,7 +224,7 @@ function movePage(move: CameraMove): PresetPage {
       metaDescription: move.seo.description,
       lede: `${move.summary}. Pick it in the Camera row of the Director, and the prompt gets the exact words a video model follows.`,
       hero: clip ? [clip] : [],
-      note: clip ? `The clip is a real run on ${CATALOG.models.find((m) => m.id === clip.model)?.name ?? clip.model}. AI-made.` : undefined,
+      note: clip ? 'The clip is a real run in the Lab. AI-made.' : undefined,
       cta: { href: startAt(`/app/lab?mode=video&move=${move.id}`), label: `Try ${move.name}` },
       secondary: { href: '/camera-moves', label: 'All camera moves' },
       sections: [
@@ -244,7 +239,7 @@ function movePage(move: CameraMove): PresetPage {
           title: 'Where it works best',
           body: [],
           points: [
-            ...(best.length ? [{ title: 'Models', body: `${listOf(best)} follow it most often.` }] : []),
+            ...(best.length ? [{ title: 'Models', body: `${best.length === 1 ? 'One video model' : `${best.length} video models`} in the Lab follow it most often. Run them side by side.` }] : []),
             { title: 'Length', body: `About ${move.seconds} seconds shows the whole move.` },
             { title: 'Family', body: `${MOVE_GROUPS[move.group]}. Mix it with a look and a lens in the Director.` },
           ],
@@ -279,7 +274,7 @@ function effectPage(effect: Effect): PresetPage {
       metaDescription: effect.seo.description,
       lede: `${effect.summary}. One ${effect.inputs[0]?.kind === 'video' ? 'clip' : 'photo'} in, one ${effect.output} out, in one click.`,
       hero: clip ? [clip] : [],
-      note: clip ? `The clip is a real run on ${CATALOG.models.find((m) => m.id === clip.model)?.name ?? clip.model}. AI-made.` : undefined,
+      note: clip ? 'The clip is a real run in the Lab. AI-made.' : undefined,
       cta: { href: startAt(`/app/lab?effect=${effect.id}`), label: `Try ${effect.name}` },
       secondary: { href: '/effects', label: 'All effects' },
       sections: [
@@ -287,7 +282,7 @@ function effectPage(effect: Effect): PresetPage {
         {
           title: 'The prompt behind it',
           body: [
-            `The effect sends this to the model, with your inputs in the slots.${best.length ? ` It runs on ${listOf(best)}.` : ''}`,
+            `The effect sends this to the model, with your inputs in the slots.${best.length ? ` It runs on ${best.length === 1 ? 'one model' : `${best.length} models`} the Lab picks for it.` : ''}`,
           ],
           code: effect.step.settings.prompt ?? '',
         },
@@ -320,7 +315,7 @@ function appPage(app: PresetApp): PresetPage {
       metaDescription: app.seo.description,
       lede: `${app.summary}. ${app.steps.length > 1 ? `${app.steps.length} steps run as one job` : 'One step'}, with the usage, cancel and retries of a single run.`,
       hero: clip ? [clip] : [],
-      note: clip ? `The clip is a real run on ${CATALOG.models.find((m) => m.id === clip.model)?.name ?? clip.model}. AI-made.` : undefined,
+      note: clip ? 'The clip is a real run in the Lab. AI-made.' : undefined,
       cta: { href: startAt(`/app/apps?id=${app.id}`), label: `Open ${app.name}` },
       secondary: { href: '/apps', label: 'All apps' },
       sections: [

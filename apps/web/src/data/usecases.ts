@@ -70,7 +70,7 @@ export const USE_CASES: readonly FamilyPage[] = [
     faq: [
       {
         q: 'How long is a micro-drama episode?',
-        a: 'Usually 60 to 90 seconds, vertical, with a hook at the start and a cliffhanger at the end. A Looptake shot runs 4 to 30 seconds on Seedance 2.5, and an episode is a cut of many shots.',
+        a: 'Usually 60 to 90 seconds, vertical, with a hook at the start and a cliffhanger at the end. A Looptake shot runs up to 30 seconds, and an episode is a cut of many shots.',
       },
       {
         q: 'Do the characters stay the same across episodes?',
@@ -156,7 +156,7 @@ export const USE_CASES: readonly FamilyPage[] = [
       {
         title: 'Where the trend comes from',
         body: [
-          'It started on Bilibili and Douyin as "AI娘" (AI-chan): fan characters for AI models, like a chubby whale girl for DeepSeek. Top clips get 1 to 3.3 million views on Bilibili, and English Reddit and X picked it up from mid-November 2026.',
+          'It started on Bilibili and Douyin as "AI娘" (AI-chan): fan characters for AI models, like a chubby whale girl for one chatbot. Top clips get 1 to 3.3 million views on Bilibili, and English Reddit and X picked it up from mid-November 2026.',
           'The most shared sub-format puts the chibi characters into real footage: a trip to school, a shop visit, a street interview. The method behind it is reference video: your clip, a character sheet, one prompt.',
         ],
         clips: trendClips.slice(0, 2),
@@ -243,7 +243,7 @@ export const USE_CASES: readonly FamilyPage[] = [
       },
       {
         q: 'How long can the video be?',
-        a: 'As long as the track. Each shot is 4 to 30 seconds on Seedance 2.5, and the cut joins as many as the song needs.',
+        a: 'As long as the track. Each shot runs up to 30 seconds, and the cut joins as many as the song needs.',
       },
       {
         q: 'Can the artist lip-sync?',

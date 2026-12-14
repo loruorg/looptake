@@ -135,7 +135,7 @@ export const DOCS: readonly DocPage[] = [
     title: 'AI providers',
     metaTitle: 'AI providers: keys, routes and fallback in Looptake',
     metaDescription:
-      'Run Looptake on any AI provider: OpenRouter, fal, Replicate, ElevenLabs, Gemini, ModelArk, ComfyUI or a local server. Set the route order and add your own models.',
+      'Run Looptake on any AI provider: OpenRouter, fal, Replicate, ComfyUI, a direct API or a local server. Set the route order and add your own models.',
     lede: 'Every model runs on a provider you connect. You choose the order, and a job moves to the next provider only when that is safe.',
     group: 'operate',
   },
@@ -175,7 +175,7 @@ export const DOCS: readonly DocPage[] = [
     title: 'MCP server',
     metaTitle: 'Looptake MCP server: hosted and local',
     metaDescription:
-      'Connect Claude, Cursor or any MCP client to Looptake. Use the hosted endpoint with a Bearer API key or run it locally with npx @looptake/mcp. Setup for each client.',
+      'Connect any MCP client to Looptake. Use the hosted endpoint with a Bearer API key or run it locally with npx @looptake/mcp. Setup for each client.',
     lede: 'The Looptake API as MCP tools. Hosted over HTTP or local over stdio, with the same scopes as your key.',
     group: 'tooling',
   },
