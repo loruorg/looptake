@@ -95,15 +95,15 @@ export const en = {
   footer: {
     sections: FOOTER_SECTIONS.map((s) => ({ label: s.label, links: s.links.map((l) => l.label) })),
     nav: 'Footer',
-    promise: 'The AI video studio.',
+    promise: 'An AI studio for video series and ads.',
     /** One plain line, with a link to the code. */
     openSource: 'Looptake is open source and can run on your own server.',
     rights: '© {years} {site}. All rights reserved.',
     terms: 'Terms',
     privacy: 'Privacy',
     github: 'Looptake on GitHub',
-    ctaTitle: 'Make the next one.',
-    ctaLede: 'Free to start. No card.',
+    ctaTitle: 'Start on the Free plan.',
+    ctaLede: 'It includes every model. You do not need a card.',
     start: 'Start free',
   },
 
@@ -116,12 +116,12 @@ export const en = {
   },
 
   home: {
-    title: 'Looptake: AI video studio for clips, ads and series',
+    title: 'Looptake: AI video studio for series, ads and clips',
     description:
-      'Make video people stop scrolling for. Every top AI model, the same characters in every shot, cuts on the beat and posting, in one studio. Start free.',
+      'Looptake makes AI video series with the same characters in every episode. It takes a script to a finished cut and posts it through ViceVox.',
     hero: {
-      title: 'Stop the scroll.',
-      lede: 'AI video that hits in the first second.',
+      title: 'Make video series with AI.',
+      lede: 'Save a character once and it looks the same in every episode. Looptake takes your script to a finished cut and posts it through ViceVox.',
       start: 'Start free',
       reel: 'Clips made with Looptake',
     },
@@ -130,34 +130,34 @@ export const en = {
       hint: 'Tap a clip for sound.',
     },
     mascots: {
-      title: 'Anime. In real life.',
-      lede: 'Your character in your kitchen, shot on a phone. One sheet, one prompt.',
-      cta: 'Make one',
+      title: 'Anime characters as real people.',
+      lede: 'Each clip started from character sheets and one prompt. The characters match their sheets in every shot.',
+      cta: 'Film your character',
     },
     viral: {
-      title: 'Built to go viral.',
-      lede: 'One prompt each. No camera, no crew, no reshoots.',
+      title: 'Short clips from one prompt.',
+      lede: 'Each clip here came from one written prompt. Nobody filmed anything.',
     },
     price: {
-      title: 'Every model. One plan.',
-      lede: 'Monthly credits for every model. A failed job costs nothing.',
+      title: 'Half the price.',
+      lede: 'One plan covers every model. Each job shows its credits before it runs. A failed job costs nothing.',
       cta: 'See pricing',
     },
     ads: {
-      title: 'Ads that look like posts.',
-      lede: 'UGC ads, product promos and ten hooks for one product, cut for every feed. AI-made people stay labelled as AI.',
+      title: 'Ads from a product photo.',
+      lede: 'Add a product photo. Looptake writes ten hooks and cuts a UGC ad for each feed size. People made by AI are labelled as AI.',
       cta: 'Make UGC ads',
     },
     moves: {
-      title: 'Every camera move. One click.',
-      lede: 'Crash zoom, whip pan, orbit, bodycam. Each one tested on real clips.',
+      title: 'Camera moves as presets.',
+      lede: '{count} moves, from crash zoom to bodycam. We tested each one on real clips before we listed it.',
       cta: 'All camera moves',
     },
     faqTitle: 'Questions',
     faq: [
       {
         q: 'What is Looptake?',
-        a: 'An AI video studio for clips, ads, series and music videos. Write it, cast it, shoot it on every top model, cut it and post it.',
+        a: 'An AI video studio for series, ads and music videos. It takes a script to a finished cut on {count} models from {labs} labs, and posts it through ViceVox.',
       },
       {
         q: 'Do you use credits?',

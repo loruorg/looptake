@@ -19,6 +19,8 @@ interface Props {
   play?: 'view' | 'hover';
   /** For a tile above the fold: its poster loads at once. */
   eager?: boolean;
+  /** For the likely largest paint: its poster loads before the other images. */
+  priority?: boolean;
   /** A copy for a drifting wall: hidden from assistive tech and from reduced motion. */
   copy?: boolean;
   /** Offer the clip's sound. The page must run `startSound`. */
@@ -27,7 +29,7 @@ interface Props {
   soundLabel?: string;
 }
 
-const { clip, label, title = clip.title, meta, href, play = 'view', eager = false, copy = false, sound = false, soundLabel = 'Sound' } = Astro.props;
+const { clip, label, title = clip.title, meta, href, play = 'view', eager = false, priority = false, copy = false, sound = false, soundLabel = 'Sound' } = Astro.props;
 const audible = sound && !clip.silent && !copy;
 ---
 
@@ -38,7 +40,7 @@ const audible = sound && !clip.silent && !copy;
   data-copy={copy ? '' : undefined}
   data-sound-host={audible ? '' : undefined}
   aria-hidden={copy ? 'true' : undefined}>
-  <img src={clip.thumb} alt={clip.hook} width="360" height={clip.aspect === '16:9' ? 203 : clip.aspect === '1:1' ? 360 : 640} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img src={clip.thumb} alt={clip.hook} width="360" height={clip.aspect === '16:9' ? 203 : clip.aspect === '1:1' ? 360 : 640} loading={eager || priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
   <video
     data-lazy-video
     data-src={clip.preview}

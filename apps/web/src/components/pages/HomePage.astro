@@ -1,17 +1,18 @@
 ---
 /**
- * The home page: video first and video all the way down, on one black ground. A hard-cutting
- * reel, then sections of many clips each (a rail, a tilted band, grids, a closing wall), with the
+ * The home page: video first and video all the way down, on one black ground. A wall of clips
+ * that all play at once, then sections of many clips each (a rail, a tilted band, grids, a closing wall), with the
  * price claim and the questions between them. Clip lists come from `data/home.ts`, by group.
  */
 import Base from '../../layouts/Base.astro';
-import Reel from '../site/Reel.astro';
+import HeroWall from '../site/HeroWall.astro';
 import ClipTile from '../site/ClipTile.astro';
 import ClipWall from '../site/ClipWall.astro';
 import ClipRail from '../site/ClipRail.astro';
 import FaqList from '../FaqList.astro';
-import { HERO_WIDE, HERO_TALL, MASCOTS, VIRAL_ROWS, ADS, MOVES, CLOSING_ROWS, START_HREF } from '../../data/home';
+import { HERO_COLUMNS, MASCOTS, VIRAL_ROWS, ADS, MOVES, CLOSING_ROWS, START_HREF } from '../../data/home';
 import { CATALOG } from '../../data/catalog.gen';
+import { MOVE_PAGES } from '../../data/presetPages';
 import { softwareApplicationSchema, faqSchema, type FaqEntry } from '../../lib/schema';
 import { t, fmt, localizeHref, type Locale } from '../../i18n';
 
@@ -34,13 +35,16 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
 ---
 
 <Base title={k.title} description={k.description} schema={[softwareApplicationSchema(), faqSchema(faq)]}>
-  <Reel wide={HERO_WIDE} tall={HERO_TALL} label={k.hero.reel}>
+  <HeroWall columns={HERO_COLUMNS} label={k.hero.reel} soundLabel={k.sound.label}>
     <h1 class="lt-home-title">{k.hero.title}</h1>
     <p class="lt-home-lede">{k.hero.lede}</p>
-    <a class="lt-btn lt-btn-primary lt-btn-xl" href={START_HREF}>
-      {k.hero.start} <span class="lt-btn-arrow" aria-hidden="true">→</span>
-    </a>
-  </Reel>
+    <div class="lt-actions">
+      <a class="lt-btn lt-btn-primary lt-btn-xl" href={START_HREF}>
+        {k.hero.start} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+      </a>
+      <span class="lt-home-hint">{k.sound.hint}</span>
+    </div>
+  </HeroWall>
 
   {
     MASCOTS.length > 0 && (
@@ -97,7 +101,7 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     <div class="lt-rail lt-rail-wide">
       <div class="lt-home-head">
         <h2 id="moves-title" class="lt-home-big lt-sweep">{k.moves.title}</h2>
-        <p>{k.moves.lede}</p>
+        <p>{fmt(k.moves.lede, { count: MOVE_PAGES.length })}</p>
         <a class="lt-btn lt-btn-primary" href="/camera-moves">{k.moves.cta}</a>
       </div>
       <div class="lt-tiles" data-cols="5">
@@ -128,18 +132,18 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
 <style>
   .lt-home-title {
     margin: 0;
-    max-width: 12ch;
-    font-size: clamp(4rem, 1rem + 12vw, 12rem);
-    line-height: 0.88;
+    max-width: 14ch;
+    font-size: clamp(2.5rem, 1.25rem + 5vw, 6.5rem);
+    line-height: 0.92;
     text-transform: uppercase;
   }
 
   .lt-home-lede {
     margin: 0;
     max-width: 34rem;
-    font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
-    line-height: 1.2;
-    font-weight: 600;
+    font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.5rem);
+    line-height: 1.3;
+    color: var(--lt-ink-dim);
   }
 
   /* Sections sit close: the clips carry the rhythm, not empty space. */
