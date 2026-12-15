@@ -259,11 +259,6 @@ export const ptBr: Dict = {
       title: 'Clipes curtos de um só prompt.',
       lede: 'Cada clipe aqui saiu de um prompt escrito. Ninguém filmou nada.',
     },
-    price: {
-      title: 'Pela metade do preço.',
-      lede: 'Um plano cobre todos os modelos. Cada job mostra os créditos antes de rodar. Um job que falha não custa nada.',
-      cta: 'Ver preços',
-    },
     ads: {
       title: 'Anúncios a partir de uma foto do produto.',
       lede: 'Envie uma foto do produto. O Looptake escreve dez ganchos e corta um anúncio UGC para cada formato de feed. Pessoas feitas com IA levam o rótulo de IA.',
@@ -312,7 +307,7 @@ export const ptBr: Dict = {
       'Planos do Looptake a partir de {price} por mês no anual. Créditos mensais para cada modelo de imagem, vídeo e voz. Você vê os créditos antes de cada job.',
     heading: 'Metade do preço.',
     compared: 'Com base numa comparação de preços de {date}.',
-    lede: 'Créditos mensais para cada modelo de imagem, vídeo e voz. Você vê os créditos antes de um trabalho rodar. Um trabalho que falha não custa nada.',
+    lede: 'Cada dólar rende o dobro de imagens e vídeos que no Higgsfield. Você vê os créditos antes de um trabalho rodar. Um trabalho que falha não custa nada.',
     audience: { label: 'Planos para', individual: 'Individual', business: 'Empresas' },
     period: { label: 'Cobrança', monthly: 'Mensal', yearly: 'Anual', save: 'Economize até {pct}%' },
     plans: {

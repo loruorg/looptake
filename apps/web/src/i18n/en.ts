@@ -138,11 +138,6 @@ export const en = {
       title: 'Short clips from one prompt.',
       lede: 'Each clip here came from one written prompt. Nobody filmed anything.',
     },
-    price: {
-      title: 'Half the price.',
-      lede: 'One plan covers every model. Each job shows its credits before it runs. A failed job costs nothing.',
-      cta: 'See pricing',
-    },
     ads: {
       title: 'Ads from a product photo.',
       lede: 'Add a product photo. Looptake writes ten hooks and cuts a UGC ad for each feed size. People made by AI are labelled as AI.',
@@ -193,7 +188,7 @@ export const en = {
     heading: 'Half the price.',
     /** Under the heading, small and faint. `{date}` is the day of the comparison. */
     compared: 'Based on a price comparison on {date}.',
-    lede: 'Monthly credits for every image, video and voice model. See the credits before a job runs. A failed job costs nothing.',
+    lede: 'Every dollar gets you twice the image and video generations it gets you on Higgsfield. Each job shows its credits before it runs. A failed job costs nothing.',
     audience: { label: 'Plans for', individual: 'Individual', business: 'Business' },
     period: { label: 'Billing', monthly: 'Monthly', yearly: 'Yearly', save: 'Save up to {pct}%' },
     /** One line per plan, keyed by plan id. Plan names are product names and stay in English. */

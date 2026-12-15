@@ -76,7 +76,7 @@ test('the product names stay in English in every language', () => {
 test('no pricing copy names a model maker or a model', () => {
   for (const lang of LOCALES) {
     const pricing = JSON.stringify(DICTIONARIES[lang].pricing);
-    assert.doesNotMatch(pricing, /Seedance|Nano Banana|Kling|Veo|Flux|Grok|Google|ByteDance|OpenAI|Higgsfield/i, lang);
+    assert.doesNotMatch(pricing, /Seedance|Nano Banana|Kling|Veo|Flux|Grok|Google|ByteDance|OpenAI/i, lang);
   }
 });
 

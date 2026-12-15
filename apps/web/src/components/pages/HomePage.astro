@@ -2,7 +2,7 @@
 /**
  * The home page: video first and video all the way down, on one black ground. A wall of clips
  * that all play at once, then sections of many clips each (a rail, a tilted band, grids, a closing wall), with the
- * price claim and the questions between them. Clip lists come from `data/home.ts`, by group.
+ * questions between them. Clip lists come from `data/home.ts`, by group.
  */
 import Base from '../../layouts/Base.astro';
 import HeroWall from '../site/HeroWall.astro';
@@ -70,18 +70,6 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
       <p>{k.viral.lede}</p>
     </div>
     <ClipWall rows={VIRAL_ROWS} label={k.viral.title} speed={110} tilt soundLabel={k.sound.label} />
-  </section>
-
-  <section class="lt-home-part lt-home-price" id="price" aria-labelledby="price-title">
-    <div class="lt-rail lt-rail-wide">
-      <h2 id="price-title" class="lt-home-huge lt-grow">
-        <a href={href('/pricing')}>{k.price.title}</a>
-      </h2>
-      <p>{k.price.lede}</p>
-      <a class="lt-btn lt-btn-primary lt-btn-xl" href={href('/pricing')}>
-        {k.price.cta} <span class="lt-btn-arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
   </section>
 
   <section class="lt-home-part" id="ads" aria-labelledby="ads-title">
@@ -185,35 +173,6 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     padding-bottom: clamp(2rem, 1rem + 4vw, 5rem);
   }
 
-  .lt-home-price {
-    padding-block: clamp(5rem, 3rem + 8vw, 11rem) clamp(2rem, 1rem + 3vw, 4rem);
-    overflow-x: clip;
-  }
-
-  .lt-home-price .lt-rail {
-    display: grid;
-    justify-items: start;
-    gap: var(--lt-space-6);
-  }
-
-  .lt-home-price p {
-    margin: 0;
-    font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
-    line-height: 1.2;
-    color: var(--lt-ink-dim);
-  }
-
-  .lt-home-huge {
-    margin: 0;
-    font-size: clamp(4rem, 1rem + 14vw, 17rem);
-    line-height: 0.85;
-    text-transform: uppercase;
-  }
-
-  .lt-home-huge a {
-    color: inherit;
-    text-decoration: none;
-  }
 
   .lt-home-closing {
     padding-top: clamp(4rem, 2rem + 6vw, 9rem);
@@ -223,19 +182,13 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     width: clamp(18rem, 10rem + 24vw, 34rem);
   }
 
-  /* Scroll-driven: headings sweep in from the side, the price grows into place. */
+  /* Scroll-driven: headings sweep in from the side. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .lt-sweep {
         animation: lt-home-sweep linear both;
         animation-timeline: view();
         animation-range: entry 0% cover 30%;
-      }
-      .lt-grow {
-        transform-origin: left center;
-        animation: lt-home-grow linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 40%;
       }
     }
   }
@@ -244,13 +197,6 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     from {
       opacity: 0;
       translate: -12vw 0;
-    }
-  }
-
-  @keyframes lt-home-grow {
-    from {
-      opacity: 0;
-      scale: 0.6;
     }
   }
 </style>

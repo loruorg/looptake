@@ -226,11 +226,6 @@ export const zhCn: Dict = {
       title: '一句提示词做出的短视频。',
       lede: '这里的每条视频都来自一句写好的提示词。没有任何实拍。',
     },
-    price: {
-      title: '半价。',
-      lede: '一个套餐覆盖所有模型。每个任务在运行前显示所需积分。失败的任务不收费。',
-      cta: '查看价格',
-    },
     ads: {
       title: '用一张产品图做广告。',
       lede: '上传一张产品图。Looptake 写出十个开头，并按每种信息流尺寸剪出UGC广告。AI 生成的人物都标注为 AI。',
@@ -279,7 +274,7 @@ export const zhCn: Dict = {
       'Looptake 套餐按年付费每月 {price} 起。每月积分可用于所有图片、视频和语音模型。失败的任务不收费，任务运行前就能看到所需积分。图片和视频按同一规则计费。',
     heading: '半价。',
     compared: '基于 {date} 的价格比较。',
-    lede: '每月积分可用于所有图片、视频和语音模型。任务运行前就能看到积分。失败的任务不收费。',
+    lede: '同样一美元，生成的图片和视频是 Higgsfield 的两倍。任务运行前就能看到积分。失败的任务不收费。',
     audience: { label: '套餐对象', individual: '个人', business: '企业' },
     period: { label: '付费方式', monthly: '按月', yearly: '按年', save: '最多省 {pct}%' },
     plans: {
