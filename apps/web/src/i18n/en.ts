@@ -130,7 +130,7 @@ export const en = {
       hint: 'Tap a clip for sound.',
     },
     mascots: {
-      title: 'Anime characters as real people.',
+      title: 'Anime characters in the real world.',
       lede: 'Each clip started from character sheets and one prompt. The characters match their sheets in every shot.',
       cta: 'Film your character',
     },

@@ -245,7 +245,7 @@ export const de: Dict = {
       hint: 'Tippe auf einen Clip für Ton.',
     },
     mascots: {
-      title: 'Anime-Figuren als echte Menschen.',
+      title: 'Anime-Figuren in der echten Welt.',
       lede: 'Jeder Clip entstand aus Figurenblättern und einem Prompt. Die Figuren gleichen ihren Blättern in jeder Einstellung.',
       cta: 'Deine Figur filmen',
     },

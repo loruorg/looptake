@@ -251,7 +251,7 @@ export const es: Dict = {
       hint: 'Toca un clip para oír el sonido.',
     },
     mascots: {
-      title: 'Personajes de anime como personas reales.',
+      title: 'Personajes de anime en el mundo real.',
       lede: 'Cada clip salió de hojas de personaje y un prompt. Los personajes coinciden con sus hojas en cada plano.',
       cta: 'Graba tu personaje',
     },

@@ -251,7 +251,7 @@ export const ptBr: Dict = {
       hint: 'Toque num clipe para ouvir.',
     },
     mascots: {
-      title: 'Personagens de anime como pessoas reais.',
+      title: 'Personagens de anime no mundo real.',
       lede: 'Cada clipe saiu de fichas de personagem e um prompt. Os personagens batem com suas fichas em cada plano.',
       cta: 'Filme seu personagem',
     },
