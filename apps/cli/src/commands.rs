@@ -215,7 +215,7 @@ pub enum Command {
     /// Show the team, plan, usage and scopes this key carries.
     Whoami,
 
-    /// Show the plan, this period's usage and the unlimited models.
+    /// Show the plan and this period's usage in credits.
     Usage,
 
     /// Invoices, and top-up receipts from before plans.
@@ -339,7 +339,7 @@ pub enum Command {
     #[command(subcommand, subcommand_required = true, arg_required_else_help = true)]
     Brand(BrandCmd),
 
-    /// Print the plans, their unlimited models and the limits.
+    /// Print the plans, the credit table and the limits.
     ///
     /// Answered locally and without a key. `apps/web` pricing data is generated from it.
     #[command(alias = "plans")]

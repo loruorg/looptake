@@ -6,9 +6,9 @@
 
 use looptake_e2e::{World, content_id};
 
-/// A studio render: seconds of the default video model, at the provider's price.
+/// A studio render: seconds of the default video model, as the meter counts it in credits.
 fn studio_cost() -> i64 {
-    looptake_core::UsageKind::StudioRender.cost(1)
+    looptake_core::charge_micros(looptake_core::UsageKind::StudioRender.cost(1))
 }
 
 #[tokio::test]

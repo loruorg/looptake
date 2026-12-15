@@ -1,10 +1,15 @@
-//! Usage: what a job costs the provider, and the meter a plan's credits are checked against.
+//! Usage: what a job costs, and the meter a plan's credits are checked against.
 //!
-//! Usage is provider cost in integer micro-USD (`i64`): what the providers charge, no markup.
-//! Floats break "the ledger sums to the meter", so the only floats are the catalog's own USD
-//! prices. People see credits: one credit is [`MICROS_PER_CREDIT`] of provider cost. A job reserves its estimate before it runs, settles
-//! to the provider's receipt after, and the rest goes back. A job on an unlimited model (the
-//! relaxed lane) or on the team's own keys is recorded and not counted.
+//! Jobs are priced in integer micro-USD (`i64`) of provider price: the catalog's list price, or
+//! the provider's receipt. Floats break "the ledger sums to the meter", so the only floats are the
+//! catalog's own USD prices.
+//!
+//! The credit table has one rule for every model, image or video: a job takes its real cost in
+//! whole credits, rounded up. The real cost is the provider price plus [`PROVIDER_FEE_PERMILLE`],
+//! and one credit is [`MICROS_PER_CREDIT`] of it ([`price_credits`]). Under a plan the meter counts
+//! credits ([`charge_micros`]); with billing off it counts provider price. A job reserves before
+//! it runs, settles after, and the rest goes back. A job on the team's own keys is recorded and
+//! not counted.
 
 use chrono::{DateTime, Utc};
 
@@ -14,11 +19,42 @@ pub const MICROS_PER_USD: i64 = 1_000_000;
 /// Micro-USD in one cent.
 pub const MICROS_PER_CENT: i64 = 10_000;
 
-/// The provider cost one credit stands for, in micro-USD: one US cent. Plans, the meter and every
-/// job's estimate are shown in credits; the ledger stays in micro-USD.
+/// The real cost one credit covers, in micro-USD: one US cent. Plans, the meter and every job's
+/// estimate are shown in credits; the ledger stays in micro-USD.
 pub const MICROS_PER_CREDIT: i64 = MICROS_PER_CENT;
 
-/// The credits a cost of `micros` takes, rounded up, so a job never shows less than it uses.
+/// What Looptake pays on top of a provider price, in tenths of a percent: OpenRouter's 5.5% fee
+/// on the credits it sells. Catalog prices are OpenRouter's.
+pub const PROVIDER_FEE_PERMILLE: i64 = 55;
+
+/// The real cost of `micros` of provider price: the price plus [`PROVIDER_FEE_PERMILLE`], rounded
+/// up. Saturates.
+#[must_use]
+pub const fn real_cost(micros: i64) -> i64 {
+    if micros <= 0 {
+        return 0;
+    }
+    let per_mille = 1_000 + PROVIDER_FEE_PERMILLE;
+    if micros > (i64::MAX - 999) / per_mille {
+        return i64::MAX;
+    }
+    (micros * per_mille + 999) / 1_000
+}
+
+/// The credit table: what a job of `micros` provider price takes, in credits. Its real cost in
+/// whole credits, rounded up, the same rule for an image, a clip, speech and a model call.
+#[must_use]
+pub const fn price_credits(micros: i64) -> i64 {
+    credits_for(real_cost(micros))
+}
+
+/// What a job of `micros` provider price moves a plan's meter: [`price_credits`] in micro-USD.
+#[must_use]
+pub const fn charge_micros(micros: i64) -> i64 {
+    price_credits(micros).saturating_mul(MICROS_PER_CREDIT)
+}
+
+/// The credits metered `micros` hold, rounded up, so a job never shows less than it uses.
 #[must_use]
 pub const fn credits_for(micros: i64) -> i64 {
     if micros <= 0 {
@@ -309,7 +345,8 @@ pub enum Lane {
     /// Counts against the budget. Every job with billing off is metered: it records what the
     /// team's keys spent, and no budget applies.
     Metered,
-    /// An unlimited model at its default settings: the relaxed queue, fair use, not counted.
+    /// The relaxed queue of the unlimited models, removed on 2026-12-15: every job now takes
+    /// credits. Kept so older ledger rows and Lab items still read.
     Relaxed,
     /// Ran on the team's own provider keys: recorded, not counted.
     OwnKeys,
@@ -427,27 +464,44 @@ impl Meter {
         })
     }
 
-    /// What a job of `cost` micro-USD in `lane` would take of this period, for the run bar.
+    /// What a job of `cost` micro-USD of provider price in `lane` would take of this period, for
+    /// the run bar.
     #[must_use]
     pub fn estimate(self, cost: i64, lane: Lane) -> Estimate {
+        self.estimate_all(&[cost], lane)
+    }
+
+    /// [`Self::estimate`] for a run of jobs, each priced and rounded on its own as it is charged.
+    #[must_use]
+    pub fn estimate_all(self, costs: &[i64], lane: Lane) -> Estimate {
         let counted = lane.counts();
-        match self.budget {
-            None => Estimate {
+        if self.budget.is_none() {
+            let usd = costs
+                .iter()
+                .fold(0_i64, |sum, cost| sum.saturating_add((*cost).max(0)));
+            return Estimate {
                 lane,
                 credits: None,
                 more_like_this: None,
-                cost_usd: Some(usd_of(cost.max(0))),
+                cost_usd: Some(usd_of(usd)),
+            };
+        }
+        let charge = costs
+            .iter()
+            .fold(0_i64, |sum, cost| sum.saturating_add(charge_micros(*cost)));
+        Estimate {
+            lane,
+            credits: Some(if counted {
+                charge / MICROS_PER_CREDIT
+            } else {
+                0
+            }),
+            more_like_this: if counted && charge > 0 {
+                Some(self.left().unwrap_or(0) / charge)
+            } else {
+                None
             },
-            Some(_) => Estimate {
-                lane,
-                credits: Some(if counted { credits_for(cost) } else { 0 }),
-                more_like_this: if counted && cost > 0 {
-                    Some(self.left().unwrap_or(0) / cost)
-                } else {
-                    None
-                },
-                cost_usd: None,
-            },
+            cost_usd: None,
         }
     }
 }
@@ -559,82 +613,9 @@ pub fn within_cap(cap: Option<i64>, spent: i64, amount: i64) -> bool {
         })
 }
 
-/// Relaxed jobs that may run at once per this many seats (at least one per team).
-pub const RELAXED_SEATS_PER_SLOT: u32 = 4;
-
-/// Relaxed images a seat may start in one UTC day before the spacing applies.
-pub const RELAXED_DAILY_IMAGES_PER_SEAT: u32 = 300;
-
-/// Relaxed video drafts a seat may start in one UTC day before the spacing applies.
-pub const RELAXED_DAILY_VIDEOS_PER_SEAT: u32 = 40;
-
-/// Minutes between two relaxed starts once the daily ceiling is passed.
-pub const RELAXED_SPACING_MINUTES: i64 = 10;
-
-/// What the relaxed queue looks like for one team when an item asks to start.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct RelaxedQueue {
-    /// Relaxed items running now.
-    pub running: u32,
-    /// Counted items of the team still waiting to start: relaxed items go after them.
-    pub metered_waiting: bool,
-    /// Relaxed items of this media type started since the UTC day began.
-    pub started_today: u32,
-    /// When the team's last relaxed item started.
-    pub last_start: Option<DateTime<Utc>>,
-}
-
-/// Whether a relaxed item may start now.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum RelaxedTurn {
-    Start,
-    /// Wait; try again at the instant given, or when a slot frees.
-    Wait(Option<DateTime<Utc>>),
-}
-
-/// Relaxed jobs one team may run at once with `seats` seats.
-#[must_use]
-pub const fn relaxed_slots(seats: u32) -> u32 {
-    let slots = seats / RELAXED_SEATS_PER_SLOT;
-    if slots == 0 { 1 } else { slots }
-}
-
-/// The relaxed items of `media` a team with `seats` seats may start in one day before spacing.
-#[must_use]
-pub const fn relaxed_daily_ceiling(media: crate::plan::Media, seats: u32) -> u32 {
-    let per_seat = match media {
-        crate::plan::Media::Image => RELAXED_DAILY_IMAGES_PER_SEAT,
-        crate::plan::Media::Video => RELAXED_DAILY_VIDEOS_PER_SEAT,
-    };
-    per_seat.saturating_mul(if seats == 0 { 1 } else { seats })
-}
-
-/// The relaxed-queue rule: one at a time per team (per four seats), after the team's counted
-/// jobs, and past the daily ceiling at most one start every [`RELAXED_SPACING_MINUTES`].
-#[must_use]
-pub fn relaxed_turn(
-    media: crate::plan::Media,
-    seats: u32,
-    queue: RelaxedQueue,
-    now: DateTime<Utc>,
-) -> RelaxedTurn {
-    if queue.running >= relaxed_slots(seats) || queue.metered_waiting {
-        return RelaxedTurn::Wait(None);
-    }
-    if queue.started_today < relaxed_daily_ceiling(media, seats) {
-        return RelaxedTurn::Start;
-    }
-    let spacing = chrono::TimeDelta::minutes(RELAXED_SPACING_MINUTES);
-    match queue.last_start {
-        Some(last) if now < last + spacing => RelaxedTurn::Wait(Some(last + spacing)),
-        _ => RelaxedTurn::Start,
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::plan::Media;
     use std::str::FromStr as _;
     use strum::IntoEnumIterator as _;
 
@@ -762,6 +743,27 @@ mod tests {
     }
 
     #[test]
+    fn the_credit_table_is_the_real_cost_in_whole_credits() {
+        assert_eq!(real_cost(1_000_000), 1_055_000, "OpenRouter's 5.5%");
+        assert_eq!(real_cost(1), 2, "rounded up");
+        assert_eq!(real_cost(0), 0);
+        assert_eq!(real_cost(i64::MAX), i64::MAX, "saturates");
+        // Seedream 5.0 Flash at 1K: $0.018 is $0.01899 real, 2 credits.
+        assert_eq!(price_credits(18_000), 2);
+        // Seedance 1.5 Pro, 5 s at 720p with sound: $0.2592 is $0.27346 real, 28 credits.
+        assert_eq!(price_credits(259_200), 28);
+        assert_eq!(charge_micros(259_200), 280_000);
+        assert_eq!(price_credits(0), 0);
+        for price in [1, 9_999, 10_000, 123_456, 9_876_543] {
+            assert!(
+                charge_micros(price) >= real_cost(price),
+                "a credit never covers more than its real cost"
+            );
+            assert!(charge_micros(price) - real_cost(price) < MICROS_PER_CREDIT);
+        }
+    }
+
+    #[test]
     fn credits_round_a_cost_up_and_a_budget_down() {
         assert_eq!(credits_for(0), 0);
         assert_eq!(credits_for(-5), 0);
@@ -800,13 +802,14 @@ mod tests {
             used: 400 * MICROS_PER_CREDIT,
             budget: Some(1_000 * MICROS_PER_CREDIT),
         };
-        let metered = meter.estimate(21 * MICROS_PER_CREDIT - 5, Lane::Metered);
-        assert_eq!(metered.credits, Some(21), "rounded up");
-        assert_eq!(metered.more_like_this, Some(28), "600 left / 21");
+        // 20 cents of provider price is 21.1 cents of real cost: 22 credits.
+        let metered = meter.estimate(200_000, Lane::Metered);
+        assert_eq!(metered.credits, Some(22), "rounded up");
+        assert_eq!(metered.more_like_this, Some(27), "600 left / 22");
         assert_eq!(metered.cost_usd, None, "never a cost in the cloud");
-        let relaxed = meter.estimate(21, Lane::Relaxed);
-        assert_eq!(relaxed.credits, Some(0));
-        assert_eq!(relaxed.more_like_this, None);
+        let own = meter.estimate(200_000, Lane::OwnKeys);
+        assert_eq!(own.credits, Some(0));
+        assert_eq!(own.more_like_this, None);
         let off = Meter {
             used: 400,
             budget: None,
@@ -927,70 +930,5 @@ mod tests {
 
     fn at(rfc3339: &str) -> DateTime<Utc> {
         rfc3339.parse().expect("instant")
-    }
-
-    #[test]
-    fn relaxed_jobs_run_one_at_a_time_per_four_seats_after_counted_jobs() {
-        assert_eq!(relaxed_slots(1), 1);
-        assert_eq!(relaxed_slots(4), 1);
-        assert_eq!(relaxed_slots(8), 2);
-        assert_eq!(relaxed_slots(0), 1);
-        let now = at("2026-12-13T12:00:00Z");
-        let idle = RelaxedQueue {
-            running: 0,
-            metered_waiting: false,
-            started_today: 0,
-            last_start: None,
-        };
-        assert_eq!(relaxed_turn(Media::Image, 1, idle, now), RelaxedTurn::Start);
-        let busy = RelaxedQueue { running: 1, ..idle };
-        assert_eq!(
-            relaxed_turn(Media::Image, 1, busy, now),
-            RelaxedTurn::Wait(None)
-        );
-        assert_eq!(
-            relaxed_turn(Media::Image, 8, busy, now),
-            RelaxedTurn::Start,
-            "two slots with eight seats"
-        );
-        let behind = RelaxedQueue {
-            metered_waiting: true,
-            ..idle
-        };
-        assert_eq!(
-            relaxed_turn(Media::Image, 1, behind, now),
-            RelaxedTurn::Wait(None),
-            "counted jobs go first"
-        );
-    }
-
-    #[test]
-    fn past_the_daily_ceiling_relaxed_starts_are_ten_minutes_apart() {
-        let now = at("2026-12-13T12:00:00Z");
-        assert_eq!(relaxed_daily_ceiling(Media::Image, 1), 300);
-        assert_eq!(relaxed_daily_ceiling(Media::Video, 3), 120);
-        let full = RelaxedQueue {
-            running: 0,
-            metered_waiting: false,
-            started_today: 40,
-            last_start: Some(at("2026-12-13T11:55:00Z")),
-        };
-        assert_eq!(
-            relaxed_turn(Media::Video, 1, full, now),
-            RelaxedTurn::Wait(Some(at("2026-12-13T12:05:00Z")))
-        );
-        assert_eq!(
-            relaxed_turn(Media::Image, 1, full, now),
-            RelaxedTurn::Start,
-            "40 images is under the image ceiling"
-        );
-        let later = RelaxedQueue {
-            last_start: Some(at("2026-12-13T11:50:00Z")),
-            ..full
-        };
-        assert_eq!(
-            relaxed_turn(Media::Video, 1, later, now),
-            RelaxedTurn::Start
-        );
     }
 }

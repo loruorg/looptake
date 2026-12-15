@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE — DO NOT EDIT.
  *
- * Source:      apps/web/src/data/api-spec.ts (sha256 cf9b26d3e22c38f8…)
+ * Source:      apps/web/src/data/api-spec.ts (sha256 250e07b292007599…)
  * Regenerate:  node scripts/generate-registry.mjs
  * Verify:      node scripts/generate-registry.mjs --check
  *
@@ -10,7 +10,7 @@
  */
 
 /** The sha256 of the registry this file was generated from, so `--check` can be exact. */
-export const SOURCE_SHA256 = "cf9b26d3e22c38f844ed4110b6ace62a63fac6d1000ed28c1c210310d95ae02d";
+export const SOURCE_SHA256 = "250e07b292007599648e8bc58f59ab932c97b6fed77266ca744d5f69e1595fc4";
 
 /** Base URL of the public REST API. Overridable at runtime by LOOPTAKE_API_BASE. */
 export const API_BASE = "https://looptake.com/api/v1";
@@ -65,7 +65,7 @@ export const SCOPES = [
   },
   {
     "name": "usage:read",
-    "grants": "Read the plan, this period's usage, the unlimited models and the invoices."
+    "grants": "Read the plan, this period's usage and the invoices."
   },
   {
     "name": "posts:approve",
@@ -181,7 +181,7 @@ export const ERROR_TYPES = [
     "type": "usage_limit_reached",
     "status": 402,
     "meaning": "This period's usage cannot cover the job, or, with billing off, a spend cap would be passed. Nothing is reserved and nothing is queued.",
-    "recover": "Run it on one of the plan's unlimited models, use your own provider keys, upgrade the plan, or wait for the reset. GET /usage shows the period end. Retrying sooner returns the same error."
+    "recover": "Use your own provider keys, upgrade the plan, or wait for the reset. GET /usage shows the period end. Retrying sooner returns the same error."
   },
   {
     "type": "quota_exceeded",
@@ -265,7 +265,7 @@ export const RESOURCES = [
   {
     "id": "usage",
     "name": "Usage",
-    "blurb": "The plan, this period's usage, the unlimited models, about how many more of a job fit, and the invoices."
+    "blurb": "The plan, this period's usage, about how many more of a job fit, and the invoices."
   },
   {
     "id": "workspaces",
@@ -478,7 +478,7 @@ export const ENDPOINTS = [
     "method": "GET",
     "path": "/usage",
     "summary": "Read the plan and this period’s credits.",
-    "description": "Returns the team’s plan, the current period, the credits balance (used, total, left), the parallel-job limit, the unlimited models and their fair-use rule, and the credits of a few jobs with about how many more fit in what is left. With billing off (a self-hosted instance without Stripe) there is no plan and no limit: costUsd is what the team’s own provider keys spent this month.",
+    "description": "Returns the team’s plan, the current period, the credits balance (used, total, left), the parallel-job limit, and the credits of a few jobs with about how many more fit in what is left. With billing off (a self-hosted instance without Stripe) there is no plan and no limit: costUsd is what the team’s own provider keys spent this month.",
     "scope": "usage:read",
     "status": 200,
     "rateLimit": "default",
@@ -513,47 +513,25 @@ export const ENDPOINTS = [
           },
           "balance": {
             "used": 820,
-            "total": 2200,
-            "left": 1380
+            "total": 1800,
+            "left": 980
           },
           "costUsd": null,
           "parallelJobs": 4,
           "seats": 1,
-          "relaxed": {
-            "models": [
-              {
-                "model": "vendor/image-a",
-                "tier": "1K",
-                "maxSeconds": null,
-                "media": "image"
-              },
-              {
-                "model": "vendor/video-j",
-                "tier": "480p",
-                "maxSeconds": 6,
-                "media": "video"
-              }
-            ],
-            "slots": 1,
-            "dailyCeiling": {
-              "images": 300,
-              "videos": 40
-            },
-            "spacingMinutes": 10
-          },
           "estimates": [
             {
               "label": "10 s video, 720p, with sound",
               "model": "vendor/video-model",
-              "credits": 152,
-              "moreLikeThis": 9,
+              "credits": 55,
+              "moreLikeThis": 17,
               "costUsd": null
             },
             {
               "label": "Image, 1K",
               "model": "vendor/image-model",
-              "credits": 4,
-              "moreLikeThis": 345,
+              "credits": 2,
+              "moreLikeThis": 490,
               "costUsd": null
             }
           ]
@@ -563,7 +541,7 @@ export const ENDPOINTS = [
     "notes": [
       "status is active, canceling (ends at the period end), past_due (the plan stays for 7 days from the first failed payment) or free.",
       "A yearly plan resets its credits each month on the day it started.",
-      "Jobs on an unlimited model at its default settings run in the relaxed queue and use no credits: one at a time (one per 4 seats on Team and Scale), after the team’s other jobs, and past the daily ceiling at most one start every 10 minutes.",
+      "Every job takes credits from one table: its provider price plus a 5.5% payment fee, one credit to the cent, rounded up once per job.",
       "Jobs on the team’s own provider keys use no credits."
     ]
   },
@@ -8785,7 +8763,7 @@ export const ENDPOINTS = [
     "method": "POST",
     "path": "/models/quote",
     "summary": "Price one job on one model.",
-    "description": "What one job would take, in credits, before it runs: `usage.lane` is `metered`, `relaxed` (an unlimited model at its default settings, which uses no credits) or `own_keys`; `usage.credits` is what the job takes and `usage.moreLikeThis` how many more fit in what is left. With billing off, `usage.costUsd` is the provider’s list price instead. A job is seconds of video, images, `characters` of text to speak, seconds of audio to transcribe, or music tracks, by the model’s `price.unit`. A run reserves 1.5 times the quote while it works, because token billing and minimum billing on short clips can put the receipt above the list price. `estimate: true` marks a price the receipt decides: token billing, speech billed by the second, and music. Send `images` to count the pictures the job sends.",
+    "description": "What one job would take, in credits, before it runs: `usage.lane` is `metered` or `own_keys` (the team’s own provider key, which uses no credits); `usage.credits` is what the job takes and `usage.moreLikeThis` how many more fit in what is left. With billing off, `usage.costUsd` is the provider’s list price instead. A job is seconds of video, images, `characters` of text to speak, seconds of audio to transcribe, or music tracks, by the model’s `price.unit`. A run reserves 1.5 times the quote while it works, because token billing and minimum billing on short clips can put the receipt above the list price. `estimate: true` marks a price the receipt decides: token billing, speech billed by the second, and music. Send `images` to count the pictures the job sends.",
     "scope": "generations:read",
     "status": 200,
     "rateLimit": "default",
@@ -9440,7 +9418,6 @@ export const ENDPOINTS = [
     "notes": [
       "402 `usage_limit_reached` when the period cannot hold every item; nothing is reserved.",
       "Items past the plan’s parallel-job limit wait as `queued` and start in the order they were created as running items finish. Free runs 1 at once, Starter 2, Plus 4, Ultra 8, Team 3 a seat and Scale 4 a seat. With billing off there is no limit.",
-      "An item on one of the plan’s unlimited models at its default settings runs in the relaxed queue and uses nothing: one at a time (one per 4 seats), after the team’s other items, and past the daily ceiling at most one start every 10 minutes.",
       "429 with `Retry-After` only when the team already has 100 items queued or running.",
       "Webhook `lab.item.finished` fires once per item that succeeds.",
       "Speech: one to six speech models speak `prompt`, or the dialogue in `turns`. Quoted per character of the text and the instructions. Each item gives one MP3.",
@@ -16028,7 +16005,7 @@ export const MCP_TOOLS = [
       "get-usage"
     ],
     "scope": "usage:read",
-    "does": "The plan, this period’s usage, the unlimited models and about how many more of a job fit."
+    "does": "The plan, this period’s usage and about how many more of a job fit."
   },
   {
     "name": "looptake_list_invoices",

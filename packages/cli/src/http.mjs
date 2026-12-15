@@ -237,7 +237,7 @@ function hintFor(type, rateLimit) {
   }
   if (type === 'unauthorized') return 'Check LOOPTAKE_API_KEY, or run `looptake login`.';
   if (type === 'forbidden_scope') return 'Issue a key carrying the scope named above. Scopes cannot be added to an existing key.';
-  if (type === 'usage_limit_reached') return 'Nothing was reserved. Run it on an unlimited model, use your own provider keys, upgrade, or wait for the reset.';
+  if (type === 'usage_limit_reached') return 'Nothing was reserved. Use your own provider keys, upgrade, or wait for the reset.';
   if (type === 'email_unverified') return 'The team owner opens the link in the verification email, or sends a new one from the app.';
   return undefined;
 }

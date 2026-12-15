@@ -5,11 +5,7 @@
 
 use axum::extract::State;
 use axum::response::Response;
-use looptake_core::usage::{
-    RELAXED_DAILY_IMAGES_PER_SEAT, RELAXED_DAILY_VIDEOS_PER_SEAT, RELAXED_SPACING_MINUTES,
-    relaxed_slots,
-};
-use looptake_core::{Allowance, Catalog, Lane, QuoteInput, REFERENCE_JOBS, TeamId};
+use looptake_core::{Catalog, Lane, QuoteInput, REFERENCE_JOBS, TeamId};
 use serde_json::{Value, json};
 
 use crate::envelope::ok;
@@ -49,46 +45,16 @@ pub(crate) async fn usage(state: &AppState, team: TeamId) -> Result<Value, ApiEr
         .usage_breakdown(team, reading.period.start)
         .await?;
     let mut out = view::usage_summary(&allowance, &reading);
-    out["relaxed"] = relaxed(&allowance);
     out["estimates"] = Value::Array(estimates(&reading.meter, &by_model));
     Ok(out)
-}
-
-/// The relaxed queue: which models are unlimited, and its fair-use rule.
-fn relaxed(allowance: &Allowance) -> Value {
-    let Allowance::Plan(entitlement) = allowance else {
-        return Value::Null;
-    };
-    let offers = entitlement.plan.plan().unlimited;
-    if offers.is_empty() {
-        return Value::Null;
-    }
-    json!({
-        "models": offers,
-        "slots": relaxed_slots(entitlement.seats),
-        "dailyCeiling": {
-            "images": RELAXED_DAILY_IMAGES_PER_SEAT.saturating_mul(entitlement.seats),
-            "videos": RELAXED_DAILY_VIDEOS_PER_SEAT.saturating_mul(entitlement.seats),
-        },
-        "spacingMinutes": RELAXED_SPACING_MINUTES,
-    })
 }
 
 /// "About N more" for the reference jobs and the team's most used models, at default settings.
 fn estimates(meter: &looptake_core::Meter, by_model: &[looptake_db::usage::Group]) -> Vec<Value> {
     let catalog = Catalog::get();
-    let references = REFERENCE_JOBS.iter().filter_map(|job| {
-        let model = catalog.model(job.model)?;
-        let cost = looptake_core::quote_micros(
-            model,
-            &QuoteInput {
-                tier: Some(job.tier.to_owned()),
-                seconds: job.seconds,
-                ..QuoteInput::default()
-            },
-        );
-        Some((job.label.to_owned(), job.model, cost))
-    });
+    let references = REFERENCE_JOBS
+        .iter()
+        .map(|job| (job.label.to_owned(), job.model, job.cost_micros()));
     let used = by_model
         .iter()
         .filter_map(|group| catalog.model(group.id.as_deref()?))
@@ -162,18 +128,14 @@ mod tests {
         assert_eq!(data["plan"]["id"], "ultra");
         assert_eq!(
             data["balance"],
-            serde_json::json!({ "used": 0, "total": 5_000, "left": 5_000 })
+            serde_json::json!({ "used": 0, "total": 3_700, "left": 3_700 })
         );
         assert!(data["costUsd"].is_null());
         assert_eq!(data["parallelJobs"], 8);
-        assert!(
-            data["relaxed"]["models"]
-                .as_array()
-                .is_some_and(|m| m.len() == 7)
-        );
+        assert!(data.get("relaxed").is_none(), "no relaxed queue");
         let first = &data["estimates"][0];
-        assert_eq!(first["model"], "bytedance/seedance-2.0");
-        assert_eq!(first["credits"], 152);
+        assert_eq!(first["model"], "bytedance/seedance-1-5-pro");
+        assert_eq!(first["credits"], 55);
         assert!(first["moreLikeThis"].as_i64().is_some_and(|n| n > 0));
         assert!(first["costUsd"].is_null());
         assert!(

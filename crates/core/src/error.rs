@@ -52,8 +52,8 @@ pub enum ApiErrorType {
     Conflict,
 
     /// The plan's usage for the period cannot cover the job, or a spend cap would be passed.
-    /// `402`. Nothing was reserved. The way on: an unlimited model, the team's own keys, a higher
-    /// plan, or the next period.
+    /// `402`. Nothing was reserved. The way on: the team's own keys, a higher plan, or the next
+    /// period.
     UsageLimitReached,
 
     /// An abuse limit is exhausted — turbo posts, content pieces, accounts, workspaces. `429`.
@@ -132,8 +132,8 @@ impl ApiErrorType {
             Self::NotFound => "That does not exist.",
             Self::Conflict => "That conflicts with the current state of the resource.",
             Self::UsageLimitReached => {
-                "This period's usage cannot cover that. Run it on an unlimited model, use your own \
-                 provider keys, upgrade, or wait for the reset."
+                "This period's credits cannot cover that. Use your own provider keys, upgrade, or \
+                 wait for the reset."
             }
             Self::QuotaExceeded => "The monthly limit for that has been reached.",
             Self::RateLimited => "Too many requests. Try again shortly.",

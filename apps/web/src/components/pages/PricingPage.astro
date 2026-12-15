@@ -2,14 +2,16 @@
 /**
  * Pricing, in any language: the Cloud plans with their monthly credits, an Individual/Business
  * and a Monthly/Yearly switch (radio buttons and `:has()`, no script), and the questions. Every
- * figure comes from `data/cloudPlans.ts`. No model is named: unlimited offers are described by
- * their output.
+ * figure comes from `data/cloudPlans.ts`. No model is named. The heading's claim is proven in
+ * `data/priceComparison.ts`, and `scripts/check-plans.mjs` keeps it true; the page shows only the
+ * claim and the day of the comparison.
  */
 import Base from '../../layouts/Base.astro';
 import Band from '../site/Band.astro';
 import CloseBand from '../site/CloseBand.astro';
 import FaqList from '../FaqList.astro';
-import { CLOUD_PLANS, FAIR_USE, FROM_USD, MAX_SAVE_PERCENT, POPULAR, cloudPlan, jobCredits, type CloudPlan, type Unlimited } from '../../data/cloudPlans';
+import { CLOUD_PLANS, FROM_USD, MAX_SAVE_PERCENT, POPULAR, cloudPlan, jobCredits, type CloudPlan } from '../../data/cloudPlans';
+import { COMPARED_ON } from '../../data/priceComparison';
 import { START_HREF } from '../../data/home';
 import { SUPPORT_CONTACT_EMAIL } from '../../lib/site';
 import { softwareApplicationSchema, faqSchema, type FaqEntry } from '../../lib/schema';
@@ -29,18 +31,12 @@ const from = money(FROM_USD);
 const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
   q: entry.q,
   a: fmt(entry.a, {
-    images: num(FAIR_USE.images, lang),
-    drafts: num(FAIR_USE.videoDrafts, lang),
-    wait: FAIR_USE.waitMinutes,
     video: num(jobCredits('video'), lang),
     image: num(jobCredits('image'), lang),
   }),
 }));
 
-const unlimitedLine = (u: Unlimited) => {
-  const words = u.media === 'image' ? k.unlimitedImage : k.unlimitedVideo;
-  return fmt(u.models === 1 ? words.one : words.many, { n: u.models, tier: u.tier, s: u.maxSeconds ?? '' });
-};
+const comparedOn = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${COMPARED_ON}T00:00:00Z`));
 
 const creditsLine = (plan: CloudPlan) =>
   plan.credits === null
@@ -73,6 +69,7 @@ const freeCredits = cloudPlan('free').credits ?? 0;
     <section class="lt-band lt-tone-night lt-price-hero">
       <div class="lt-rail lt-rail-wide">
         <h1>{k.heading}</h1>
+        <p class="lt-price-compared">{fmt(k.compared, { date: comparedOn })}</p>
         <p class="lt-lede">{k.lede}</p>
         <div class="lt-price-switches">
           <fieldset class="lt-switch">
@@ -125,24 +122,16 @@ const freeCredits = cloudPlan('free').credits ?? 0;
                     {cta.label}
                   </a>
                   <p class="lt-plan-credits">{creditsLine(plan)}</p>
-                  {plan.about.some((a) => a.count > 0) && (
+                  {plan.about.some((a) => a.count > 1) && (
                     <div class="lt-plan-block">
                       <h3>{k.about}</h3>
                       <ul role="list">
-                        {plan.about.filter((a) => a.count > 0).map((a) => (
+                        {plan.about.filter((a) => a.count > 1).map((a) => (
                           <li>{fmt(k.jobs[a.job.id], { n: num(a.count, lang) })}</li>
                         ))}
                       </ul>
                     </div>
                   )}
-                  <div class="lt-plan-block">
-                    <h3>
-                      <a href="/terms">{k.unlimited}</a>
-                    </h3>
-                    <ul role="list">
-                      {plan.unlimited.length ? plan.unlimited.map((u) => <li>{unlimitedLine(u)}</li>) : <li>{k.unlimitedNone}</li>}
-                    </ul>
-                  </div>
                   <div class="lt-plan-block">
                     <ul role="list">
                       {plan.seats && business && <li>{fmt(k.seats, { min: plan.seats.min, max: plan.seats.max })}</li>}
@@ -180,10 +169,16 @@ const freeCredits = cloudPlan('free').credits ?? 0;
   }
 
   .lt-price-hero h1 {
-    margin: 0 0 var(--lt-space-6);
+    margin: 0 0 var(--lt-space-2);
     max-width: 12ch;
     font-size: var(--lt-step-hero);
     line-height: var(--lt-leading-hero);
+  }
+
+  .lt-price-compared {
+    margin: 0 0 var(--lt-space-6);
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-faint);
   }
 
   .lt-price-hero .lt-lede {
@@ -344,10 +339,6 @@ const freeCredits = cloudPlan('free').credits ?? 0;
     font-size: var(--lt-step-label);
     font-weight: 700;
     color: var(--lt-ink);
-  }
-
-  .lt-plan-block h3 a {
-    text-decoration: none;
   }
 
   .lt-plan-block ul {

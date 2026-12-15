@@ -204,20 +204,6 @@ export type UsageListResponse = {
   costUsd: unknown;
   parallelJobs: number;
   seats: number;
-  relaxed: {
-    models: Array<{
-      model: string;
-      tier: string;
-      maxSeconds: number | null;
-      media: string;
-    }>;
-    slots: number;
-    dailyCeiling: {
-      images: number;
-      videos: number;
-    };
-    spacingMinutes: number;
-  };
   estimates: Array<{
     label: string;
     model: string;

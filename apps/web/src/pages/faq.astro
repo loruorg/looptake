@@ -8,7 +8,6 @@ import { FORMAT_COUNT } from '../data/formats';
 import { LANGUAGE_COUNT } from '../data/languages';
 import {
   CLAIMS,
-  FAIR_USE_TEXT,
   PAST_DUE_GRACE_DAYS,
 } from '../data/plans';
 import { cloudPlan, jobCredits } from '../data/cloudPlans';
@@ -78,12 +77,8 @@ const GROUPS: readonly Group[] = [
         a: `Every job shows its credits before it runs. A 10-second 720p video with sound is ${jobCredits('video')} credits. A 1K image is about ${jobCredits('image')}.`,
       },
       {
-        q: 'What are unlimited models?',
-        a: `Paid plans run some image and video models without credits, at set quality. ${FAIR_USE_TEXT}`,
-      },
-      {
         q: 'What happens when my credits run out?',
-        a: 'Jobs on other models stop until the next period. Run on an unlimited model, use your own provider keys, upgrade, or wait for the reset. There is no overage charge, no top-up and no credit pack.',
+        a: 'Jobs stop until the next period. Use your own provider keys, upgrade, or wait for the reset. There is no overage charge, no top-up and no credit pack.',
       },
       {
         q: 'What does a failed job cost?',
@@ -184,7 +179,7 @@ const GROUPS: readonly Group[] = [
 const ALL: readonly FaqEntry[] = GROUPS.flatMap((group) => group.entries);
 
 const next = [
-  { href: '/pricing', title: 'Pricing', blurb: 'Plans, monthly credits and unlimited models.' },
+  { href: '/pricing', title: 'Pricing', blurb: 'Plans and monthly credits.' },
   { href: '/go-viral', title: 'How it works', blurb: 'From one sentence to a posted video.' },
   { href: '/product-demo', title: 'Product demo', blurb: 'See it run, no sign-up.' },
   { href: '/roadmap', title: 'Roadmap', blurb: 'What we plan to build next.' },

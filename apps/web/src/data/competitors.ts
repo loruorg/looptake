@@ -74,7 +74,7 @@ export const COMPETITORS: readonly Competitor[] = [
     features: 'Cinema Studio, Marketing Studio, Elements, 94 apps, hosted MCP, CLI and a developer API.',
     bestFor: 'Creators who want one-click apps and trend effects.',
     pickThemWhen: 'You want their one-click apps and effects, and credits that reset each month suit how you work.',
-    pickUsWhen: 'You make videos with more than one shot, with one cast, and you want unlimited models in the API and MCP too.',
+    pickUsWhen: 'You make videos with more than one shot, with one cast, and you want the same credits in the app, the API and MCP.',
     faq: [
       {
         q: 'Do Higgsfield credits expire?',
@@ -84,7 +84,7 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Higgsfield: Pricing and Features | Looptake',
       metaDescription:
-        'Looptake vs Higgsfield, from their own pricing page: plans, credits, unlimited rules and MCP. Looptake runs unlimited models in the API and MCP too.',
+        'Looptake vs Higgsfield, from their own pricing page: plans, credits, unlimited rules and MCP. Looptake prices every job from one credit table.',
     },
     alternativesMeta: null,
   }),

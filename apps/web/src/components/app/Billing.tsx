@@ -1,6 +1,6 @@
 /**
  * Plan and billing (`GET /api/session/billing`): the plan, the month's usage bar, what is left in
- * reference jobs, the unlimited models, the plans to choose, the Customer Portal, the invoices
+ * reference jobs, the plans to choose, the Customer Portal, the invoices
  * and, with billing off, the month's provider cost and the spend caps.
  *
  * The plan changes only through Stripe: Checkout for a first plan, the Portal after that (card,
@@ -18,18 +18,12 @@ import Mascot from './Mascot';
 import { Empty, Failed, Loading } from './ScreenState';
 import { EMPTY_MEDIA } from '../../data/toolMedia';
 import { useLoad } from './useLoad';
-import { list, num, rows, str } from './parse';
+import { num, rows, str } from './parse';
 import { dateLabel, int } from './format';
 
 interface Estimate {
   readonly label: string;
   readonly moreLikeThis: number | null;
-}
-
-interface Offer {
-  readonly model: string;
-  readonly tier: string;
-  readonly maxSeconds: number | null;
 }
 
 interface PlanChoice {
@@ -51,7 +45,6 @@ interface Overview {
   readonly hasCustomer: boolean;
   readonly seatsUsed: number;
   readonly estimates: readonly Estimate[];
-  readonly unlimited: readonly Offer[];
   readonly plans: readonly PlanChoice[];
 }
 
@@ -77,11 +70,6 @@ function toOverview(data: unknown): Overview | null {
     estimates: rows(data, 'estimates').map((row) => ({
       label: str(row, 'label') ?? '',
       moreLikeThis: centsOrNull(field(row, 'moreLikeThis')),
-    })),
-    unlimited: list(field(data, 'relaxed'), 'models').map((row) => ({
-      model: str(row, 'model') ?? '',
-      tier: str(row, 'tier') ?? '',
-      maxSeconds: centsOrNull(field(row, 'maxSeconds')),
     })),
     plans: rows(data, 'plans').map((row) => ({
       id: str(row, 'id') ?? '',
@@ -191,7 +179,7 @@ function PlanCard({ data, onError }: { readonly data: Overview; readonly onError
         )}
         {isUsedUp(usage) && (
           <p className="lt-callout lt-callout-warn">
-            This month&rsquo;s credits are used up. Run on an unlimited model, use your own provider keys, upgrade, or wait for {resetDay(usage)}.
+            This month&rsquo;s credits are used up. Use your own provider keys, upgrade, or wait for {resetDay(usage)}.
           </p>
         )}
         {data.configured && data.hasCustomer && plan?.managedByStripe && (
@@ -350,31 +338,6 @@ export default function Billing() {
             </div>
           </section>
 
-          <section aria-labelledby="lt-unlimited">
-            <div className="lt-section-head">
-              <h2 id="lt-unlimited">Unlimited models</h2>
-            </div>
-            <div className="lt-panel lt-billing-meters">
-              {data.unlimited.length === 0 ? (
-                <p className="lt-dim">Paid plans run some models without counting them. See the plans.</p>
-              ) : (
-                <>
-                  {data.unlimited.map((offer) => (
-                    <div key={offer.model} className="lt-billing-meter-head">
-                      <p className="lt-stat-label lt-mono">{offer.model}</p>
-                      <p className="lt-num">
-                        {offer.tier}
-                        {offer.maxSeconds !== null && `, ${offer.maxSeconds} s`}
-                      </p>
-                    </div>
-                  ))}
-                  <p className="lt-dim">
-                    Relaxed queue, fair use: they run after other jobs and never count. <a href="/terms">Terms</a>.
-                  </p>
-                </>
-              )}
-            </div>
-          </section>
         </div>
       )}
 

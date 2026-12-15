@@ -928,7 +928,7 @@ impl Tools<'_> {
 
     /// What one job would take of the team's period, and in which lane.
     async fn quote(&self, input: &QuoteArgs) -> Result<Value, String> {
-        let (mut out, micros, tier) = quote_job(input)?;
+        let (mut out, micros, _) = quote_job(input)?;
         let (allowance, terms) = common::terms(self.state, self.team)
             .await
             .map_err(|_| "The plan could not be read just now.".to_owned())?;
@@ -938,22 +938,13 @@ impl Tools<'_> {
             .usage_reading(self.team, &terms)
             .await
             .map_err(|_| "Usage could not be read just now.".to_owned())?;
-        let lane = allowance.lane(
-            &looptake_core::UsageJob {
-                model: input.model.as_deref().unwrap_or_default().trim(),
-                tier: &tier,
-                seconds: input.seconds,
-                count: input.count.unwrap_or(1),
-            },
-            false,
-        );
-        out["usage"] = json!(reading.meter.estimate(micros, lane));
+        out["usage"] = json!(reading.meter.estimate(micros, allowance.lane(false)));
         Ok(out)
     }
 
-    /// How much of the period is used, when it resets, and which models are unlimited.
+    /// How much of the period is used and when it resets.
     async fn usage(&self) -> Result<Value, String> {
-        let (allowance, terms) = common::terms(self.state, self.team)
+        let (_, terms) = common::terms(self.state, self.team)
             .await
             .map_err(|_| "The plan could not be read just now.".to_owned())?;
         let reading = self
@@ -966,9 +957,6 @@ impl Tools<'_> {
             "balance": reading.meter.credits(),
             "costUsd": reading.meter.budget.is_none().then(|| looptake_core::usd_of(reading.meter.used)),
             "resetsAt": view::stamp(reading.period.end),
-            "unlimitedModels": allowance
-                .plan()
-                .map_or_default(|plan| plan.plan().unlimited.to_vec()),
             "holdFactor": super::lab::HOLD_FACTOR,
         }))
     }
@@ -2043,10 +2031,10 @@ mod tests {
         );
         assert!(results.contains("\"credits\""), "{results}");
 
-        // Two planner steps at $0.002 each, recorded once.
+        // Two planner steps at $0.002 each, recorded once: one credit.
         assert_eq!(
             harness.store.language_model_records(harness.team),
-            vec![("lab.brief".to_owned(), 4_000)]
+            vec![("lab.brief".to_owned(), looptake_core::charge_micros(4_000))]
         );
     }
 
@@ -2625,9 +2613,8 @@ mod tests {
         let usage = tools.call("usage", &json!({})).await.expect("usage");
         assert_eq!(usage["balance"]["used"], json!(0));
         assert!(
-            usage["unlimitedModels"]
-                .as_array()
-                .is_some_and(|models| !models.is_empty())
+            usage.get("unlimitedModels").is_none(),
+            "no unlimited models"
         );
 
         let runs = tools.call("recent_runs", &json!({})).await.expect("runs");

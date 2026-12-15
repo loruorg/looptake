@@ -2370,7 +2370,6 @@ impl crate::ports::LabStore for MemoryStore {
                 .filter(|(owner, _)| *owner == team)
                 .map(|(_, job)| &job.item),
             slots,
-            at,
         );
         if matches!(claim, looptake_db::lab::ItemClaim::Started(_))
             && target.status == looptake_db::lab::ItemStatus::Queued

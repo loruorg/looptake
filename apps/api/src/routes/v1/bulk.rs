@@ -859,7 +859,11 @@ mod tests {
                 .filter(|entry| entry.ref_id == Some(id))
                 .map(|entry| entry.micros)
                 .sum();
-            assert_eq!(held, micros, "each video holds its own: {video}");
+            assert_eq!(
+                held,
+                looptake_core::charge_micros(micros),
+                "each video holds its own: {video}"
+            );
         }
     }
 

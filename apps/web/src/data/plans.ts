@@ -5,7 +5,7 @@
  */
 
 import { LIMITS, PAST_DUE_GRACE_DAYS, USAGE_PRICES, type GeneratedQuota } from './plans.gen';
-import { FAIR_USE, FROM_USD } from './cloudPlans';
+import { FROM_USD } from './cloudPlans';
 
 export { LIMITS, PAST_DUE_GRACE_DAYS };
 
@@ -13,13 +13,12 @@ export { LIMITS, PAST_DUE_GRACE_DAYS };
 export const CLAIMS = {
   models: 'Every image, video and audio model. One plan. Every price on the page.',
   billing: 'You see the credits of a job before you run it. A failed job costs nothing.',
-  plans: `A free plan, and paid plans from $${FROM_USD} a month. Every paid plan has unlimited models.`,
+  plans: `A free plan, and paid plans from $${FROM_USD} a month.`,
 } as const;
 
-/** The fair-use rule of the relaxed queue, in one sentence. */
-export const FAIR_USE_TEXT =
-  `Unlimited models run in a relaxed queue, one job at a time. Past ${FAIR_USE.images.toLocaleString('en-US')} images ` +
-  `or ${FAIR_USE.videoDrafts} video drafts a day per seat, relaxed jobs wait ${FAIR_USE.waitMinutes} minutes between runs.`;
+/** How a job is priced, in one sentence. */
+export const CREDIT_RULE_TEXT =
+  'Every job takes credits from one table: its provider price plus a 5.5% payment fee, one credit to the cent, rounded up once per job. Images and video are priced the same way.';
 
 // ── limits ──
 

@@ -212,7 +212,7 @@ expression: "serde_json::to_string_pretty(&schemas).expect(\"json\")"
     },
     {
       "name": "usage",
-      "description": "How much of the team's month is used, when it resets, and which models its plan runs unlimited.",
+      "description": "How much of the team's month is used, and when it resets.",
       "parameters": {
         "type": "object",
         "properties": {},

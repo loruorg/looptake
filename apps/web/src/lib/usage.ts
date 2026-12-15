@@ -106,7 +106,7 @@ export function usageLine(usage: Usage): string {
   return `${name}: ${used}, resets ${resetDay(usage)}`;
 }
 
-/** True when the month's credits are gone: only unlimited models and own keys still run. */
+/** True when the month's credits are gone: only jobs on the team's own keys still run. */
 export function isUsedUp(usage: Usage): boolean {
   return usage.billing === 'plans' && usage.balance !== null && usage.balance.left <= 0;
 }
@@ -130,8 +130,6 @@ export interface Share {
   readonly moreLikeThis: number | null;
   /** The provider cost, with billing off only. */
   readonly costUsd: number | null;
-  /** Items on an unlimited model, which count for nothing. */
-  readonly relaxedItems: number;
 }
 
 /** Asks the API what these items would take, in credits. */
@@ -142,22 +140,19 @@ export async function estimateShare(items: readonly PricedItem[], signal?: Abort
     credits: num(field(data, 'credits')),
     moreLikeThis: num(field(data, 'moreLikeThis')),
     costUsd: num(field(data, 'costUsd')),
-    relaxedItems: num(field(data, 'relaxedItems')) ?? 0,
   };
 }
 
-/** "152 credits · about 23 more like this", "Unlimited, relaxed queue", or a cost. */
-export function shareLine(share: Share, items: number): string {
+/** "55 credits · about 23 more like this", or a cost. */
+export function shareLine(share: Share): string {
   if (share.costUsd !== null) return `${formatUsd(share.costUsd)} provider cost`;
-  if (items > 0 && share.relaxedItems === items) return 'Unlimited, relaxed queue';
   const n = share.credits ?? 0;
   const cost = `${credits(n)} ${n === 1 ? 'credit' : 'credits'}`;
   return share.moreLikeThis === null ? cost : `${cost} · about ${share.moreLikeThis.toLocaleString('en-US')} more like this`;
 }
 
-/** The four ways on when the month's usage is gone. */
+/** The three ways on when the month's usage is gone. */
 export const OUT_OF_USAGE_CHOICES: readonly { readonly label: string; readonly href: string }[] = [
-  { label: 'Run on an unlimited model', href: '/app/lab' },
   { label: 'Use your own provider keys', href: '/app/settings' },
   { label: 'Upgrade your plan', href: '/app/settings/billing' },
   { label: 'Wait for the reset', href: '/app/settings/billing' },
@@ -165,4 +160,4 @@ export const OUT_OF_USAGE_CHOICES: readonly { readonly label: string; readonly h
 
 /** The sentence for a run the month cannot cover. */
 export const OUT_OF_USAGE =
-  "This month's credits are used up. Run on an unlimited model, use your own provider keys, upgrade, or wait for the reset.";
+  "This month's credits are used up. Use your own provider keys, upgrade, or wait for the reset.";

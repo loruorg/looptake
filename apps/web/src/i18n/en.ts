@@ -189,8 +189,10 @@ export const en = {
   pricing: {
     title: 'Looptake pricing: monthly credits for AI video and images',
     description:
-      'Looptake plans from {price} a month billed yearly. Monthly credits for every image, video and voice model, and unlimited models on every paid plan.',
-    heading: 'Every model. One plan.',
+      'Looptake plans from {price} a month billed yearly. Monthly credits for every image, video and voice model. Every job shows its credits before it runs.',
+    heading: 'Half the price.',
+    /** Under the heading, small and faint. `{date}` is the day of the comparison. */
+    compared: 'Based on a price comparison on {date}.',
     lede: 'Monthly credits for every image, video and voice model. See the credits before a job runs. A failed job costs nothing.',
     audience: { label: 'Plans for', individual: 'Individual', business: 'Business' },
     period: { label: 'Billing', monthly: 'Monthly', yearly: 'Yearly', save: 'Save up to {pct}%' },
@@ -218,14 +220,9 @@ export const en = {
     /** Keyed by reference job id. `{n}` is the count. */
     jobs: {
       video: '{n} videos, 10 s, 720p, with sound',
-      fast: '{n} fast videos, 5 s, 720p',
+      short: '{n} videos, 5 s, 720p, with sound',
       image: '{n} images, 1K',
     },
-    unlimited: 'Unlimited, relaxed queue, fair use',
-    unlimitedNone: 'No unlimited models',
-    /** One line per group of unlimited models. `{n}` models, `{tier}` the setting, `{s}` seconds. */
-    unlimitedImage: { one: 'An image model at {tier}', many: '{n} image models at {tier}' },
-    unlimitedVideo: { one: 'A video model at {tier}, up to {s} s', many: '{n} video models at {tier}, up to {s} s' },
     parallel: 'Jobs at once: {n}',
     parallelSeat: 'Jobs at once: {n} per seat, up to {max}',
     seats: '{min} to {max} seats',
@@ -248,11 +245,7 @@ export const en = {
       { q: 'Do credits roll over?', a: 'No. Credits reset each month. On Scale, unused credits from the first month roll over once.' },
       {
         q: 'Can I buy more credits?',
-        a: 'No top-ups and no credit packs. Move up a plan, run an unlimited model, use your own provider keys, or wait for the reset.',
-      },
-      {
-        q: 'What does unlimited mean?',
-        a: 'Jobs on the unlimited models use no credits. They run in a relaxed queue, one at a time, after normal jobs. Fair use: after {images} images or {drafts} video drafts in a day, relaxed jobs wait {wait} minutes between runs.',
+        a: 'No top-ups and no credit packs. Move up a plan, use your own provider keys, or wait for the reset.',
       },
       { q: 'Can I use my own provider keys?', a: 'Yes, on every paid plan. Jobs on your own keys use no credits.' },
       { q: 'What does a failed job cost?', a: 'Nothing. You get the credits back. You can also cancel a job while it runs.' },

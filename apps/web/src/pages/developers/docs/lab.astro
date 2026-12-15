@@ -292,8 +292,9 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     transcribe, or per music track. Speech models also list their stock <code>voices</code>, and
     whether they clone a voice (<code>voiceCloning</code>) or voice a dialogue
     (<code>multiSpeaker</code>). It needs no key. The list price is what a job uses of a plan: there
-    is no markup. <code>POST /models/quote</code> answers the credits one job takes before it runs:
-    <code>usage.lane</code> (<code>metered</code>, or <code>relaxed</code> for an unlimited model),
+    is no markup. A job on a plan takes that price plus a 5.5% payment fee in credits, one credit to the
+    cent, rounded up once. <code>POST /models/quote</code> answers the credits one job takes before it runs:
+    <code>usage.lane</code> (<code>metered</code>, or <code>own_keys</code> on the team’s own key),
     <code>usage.credits</code> and <code>usage.moreLikeThis</code>, or
     <code>usage.costUsd</code> on a self-hosted server with billing off. Where a provider charges for the
     pictures a job sends, <code>price.imageInputUsd</code> is the price of one, and a run’s quote
@@ -320,8 +321,7 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   <Code code={poll} lang="bash" title="Poll" />
   <p>
     A team runs as many items at once as its plan allows: 1 on Free, up to 8 on Ultra, and more for
-    each seat on Team and Scale. Unlimited models run one at a time in a relaxed queue, after other
-    items. Items past the limit wait as <code>queued</code>
+    each seat on Team and Scale. Items past the limit wait as <code>queued</code>
     and start in the order they were created as running items finish. Only a team with 100 items
     queued or running gets <code>429</code> with <code>Retry-After</code>.
   </p>
@@ -329,10 +329,10 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   <h2 id="billing">Billing</h2>
   <p>
     Each item holds 1.5 times its quote before it runs: token billing and minimum billing on short
-    clips can put the receipt above the list price. When the item finishes it counts at the
-    provider’s receipt, at most the hold, and the rest is released at once. A failed item uses
-    nothing. A run the month cannot cover is <code>402 usage_limit_reached</code>, and nothing
-    runs. An item on an unlimited model never counts. The webhook <code>lab.item.finished</code> fires for
+    clips can put the receipt above the list price. When the item finishes it counts at its quote,
+    or at the provider’s receipt when that is higher, at most the hold, and the rest is released at
+    once. A failed item uses nothing. A run the month cannot cover is
+    <code>402 usage_limit_reached</code>, and nothing runs. The webhook <code>lab.item.finished</code> fires for
     each item that succeeds.
   </p>
 

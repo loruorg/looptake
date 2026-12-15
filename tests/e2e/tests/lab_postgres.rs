@@ -23,11 +23,8 @@ fn app_url(owner: &str) -> String {
     format!("postgres://{APP_ROLE}:{APP_PASSWORD}@{host}")
 }
 
-/// Three jobs at once and one seat: the slots this test's claims are checked against.
-const THREE_SLOTS: looptake_db::lab::Slots = looptake_db::lab::Slots {
-    parallel: Some(3),
-    seats: 1,
-};
+/// Three jobs at once: the slots this test's claims are checked against.
+const THREE_SLOTS: looptake_db::lab::Slots = looptake_db::lab::Slots { parallel: Some(3) };
 
 fn run_of(entropy: &SeededEntropy, workspace: WorkspaceId, models: &[&str]) -> LabReservation {
     let run_id = looptake_core::uuid_v4(entropy);

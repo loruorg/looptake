@@ -303,8 +303,9 @@ export const de: Dict = {
   pricing: {
     title: 'Looptake Preise: monatliche Credits für KI-Video',
     description:
-      'Looptake-Pläne ab {price} im Monat bei Jahreszahlung. Monatliche Credits für jedes Bild-, Video- und Sprachmodell, unbegrenzte Modelle in jedem Plan.',
-    heading: 'Jedes Modell. Ein Plan.',
+      'Looptake-Pläne ab {price} im Monat bei Jahreszahlung. Monatliche Credits für jedes Bild-, Video- und Sprachmodell. Jeder Job zeigt seine Credits, bevor er läuft.',
+    heading: 'Der halbe Preis.',
+    compared: 'Laut einem Preisvergleich vom {date}.',
     lede: 'Monatliche Credits für jedes Bild-, Video- und Sprachmodell. Du siehst die Credits, bevor ein Job läuft. Ein fehlgeschlagener Job kostet nichts.',
     audience: { label: 'Pläne für', individual: 'Einzelne', business: 'Business' },
     period: { label: 'Abrechnung', monthly: 'Monatlich', yearly: 'Jährlich', save: 'Bis zu {pct}% sparen' },
@@ -329,13 +330,9 @@ export const de: Dict = {
     about: 'Das sind etwa',
     jobs: {
       video: '{n} Videos, 10 s, 720p, mit Ton',
-      fast: '{n} schnelle Videos, 5 s, 720p',
+      short: '{n} Videos, 5 s, 720p, mit Ton',
       image: '{n} Bilder, 1K',
     },
-    unlimited: 'Unbegrenzt, entspannte Warteschlange, faire Nutzung',
-    unlimitedNone: 'Keine unbegrenzten Modelle',
-    unlimitedImage: { one: 'Ein Bildmodell in {tier}', many: '{n} Bildmodelle in {tier}' },
-    unlimitedVideo: { one: 'Ein Videomodell in {tier}, bis {s} s', many: '{n} Videomodelle in {tier}, bis {s} s' },
     parallel: 'Jobs gleichzeitig: {n}',
     parallelSeat: 'Jobs gleichzeitig: {n} pro Platz, bis {max}',
     seats: '{min} bis {max} Plätze',
@@ -358,11 +355,7 @@ export const de: Dict = {
       { q: 'Werden Credits übertragen?', a: 'Nein. Credits werden jeden Monat zurückgesetzt. Bei Scale werden ungenutzte Credits des ersten Monats einmal übertragen.' },
       {
         q: 'Kann ich mehr Credits kaufen?',
-        a: 'Keine Aufladungen und keine Credit-Pakete. Wechsle in einen größeren Plan, nutze ein unbegrenztes Modell oder eigene Anbieter-Schlüssel, oder warte auf den Reset.',
-      },
-      {
-        q: 'Was heißt unbegrenzt?',
-        a: 'Jobs auf den unbegrenzten Modellen kosten keine Credits. Sie laufen in einer entspannten Warteschlange, einer nach dem anderen, nach normalen Jobs. Faire Nutzung: nach {images} Bildern oder {drafts} Videoentwürfen an einem Tag warten entspannte Jobs {wait} Minuten zwischen den Läufen.',
+        a: 'Keine Aufladungen und keine Credit-Pakete. Wechsle in einen größeren Plan, nutze eigene Anbieter-Schlüssel oder warte auf den Reset.',
       },
       { q: 'Kann ich eigene Anbieter-Schlüssel nutzen?', a: 'Ja, in jedem bezahlten Plan. Jobs mit eigenen Schlüsseln kosten keine Credits.' },
       { q: 'Was kostet ein fehlgeschlagener Job?', a: 'Nichts. Du bekommst die Credits zurück. Du kannst einen Job auch während des Laufs abbrechen.' },

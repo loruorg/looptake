@@ -62,10 +62,10 @@ Both run the same code. A self-hosted server has billing off.
 
 | | Self-host | Looptake Cloud |
 |---|---|---|
-| Price | Free, under AGPL-3.0 | Free plan. Paid plans from $9/month, billed yearly. See [pricing](https://looptake.com/pricing). |
+| Price | Free, under AGPL-3.0 | Free plan. Paid plans from $8/month, billed yearly. See [pricing](https://looptake.com/pricing). |
 | Setup | The three commands above | None |
 | Models | Any provider with your own keys, at the provider's price. Local models (Ollama, Kokoro, ComfyUI) at no cost per job. | Included in the plan, with no keys. Paid plans can add their own keys too. |
-| Limits | None. Unlimited seats and use. | A monthly usage allowance per plan. Paid plans add an unlimited relaxed queue for some models, also through the API and MCP. |
+| Limits | None. Unlimited seats and use. | Monthly credits per plan. Every job takes credits from one table, also through the API and MCP. |
 | Your data | The database, media and keys stay on your server and in your bucket. Each provider gets only the inputs of its own jobs. | Hosted by Looptake |
 | Updates and backups | You run them, as [Upgrade and back up](#upgrade-and-back-up) says | Managed |
 

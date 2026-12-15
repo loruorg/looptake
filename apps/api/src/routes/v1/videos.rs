@@ -473,7 +473,7 @@ mod tests {
                 .rows
                 .last()
                 .map(|row| row.micros),
-            Some(73_920 + 76_667 + 2 * 38_334)
+            Some(looptake_core::charge_micros(73_920 + 76_667 + 2 * 38_334))
         );
         assert_eq!(response.data()["format"], serde_json::Value::Null);
     }
@@ -503,7 +503,9 @@ mod tests {
                 .rows
                 .last()
                 .map(|row| row.micros),
-            Some(73_920 + 76_667 + 38_334 + 2 * broll)
+            Some(looptake_core::charge_micros(
+                73_920 + 76_667 + 38_334 + 2 * broll
+            ))
         );
         assert_eq!(response.data()["source"]["broll"], 2);
     }

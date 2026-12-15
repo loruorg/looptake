@@ -79,8 +79,8 @@ pub use llm::{
 };
 pub use period::BillingPeriod;
 pub use plan::{
-    Features, Interval, Offer, PLANS, Plan, PlanId, Pricing, REFERENCE_JOBS, ReferenceJob,
-    UnknownPlan,
+    DEFAULT_CLIP_MODEL, DEFAULT_PICTURE_MODEL, Features, Interval, PLANS, Plan, PlanId, Pricing,
+    REFERENCE_JOBS, ReferenceJob, UnknownPlan,
 };
 pub use platform::{
     ACCOUNT_NETWORKS, CopyOverride, Declarations, NetworkLimits, Platform, PlatformViolation,
@@ -103,14 +103,14 @@ pub use state::{
     PostStatus, RenderStatus, StateMachine, UnknownState, VideoStatus,
 };
 pub use subscription::{
-    Allowance, BillingMode, Entitlement, Job as UsageJob, PAST_DUE_GRACE_DAYS, Rollover, Source,
+    Allowance, BillingMode, Entitlement, PAST_DUE_GRACE_DAYS, Rollover, Source,
     Status as SubscriptionStatus, Subscription,
 };
 pub use trend::{Trend, TrendKind, UnknownTrendKind, fold_title};
 pub use usage::{
     Ceiling, Credits, Estimate, Lane, MICROS_PER_CREDIT, MICROS_PER_USD, Meter, OverLimit,
-    TTS_BILLING_SECONDS, UnknownUsageKind, UsageKind, credits_for, hold_for, micros_for_usd,
-    usd_of, whole_credits,
+    PROVIDER_FEE_PERMILLE, TTS_BILLING_SECONDS, UnknownUsageKind, UsageKind, charge_micros,
+    credits_for, hold_for, micros_for_usd, price_credits, real_cost, usd_of, whole_credits,
 };
 pub use vicevox::{
     Connection, ConnectionMethod, ConnectionState, Credential, OAuthClient, OAuthGrant,

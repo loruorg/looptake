@@ -240,7 +240,6 @@ impl LabStore for MemoryStore {
                 .filter(|(owner, _)| *owner == team)
                 .map(|(_, row)| row),
             slots,
-            now,
         );
         if matches!(claim, looptake_db::lab::ItemClaim::Started(_))
             && target.status == ItemStatus::Queued
@@ -414,7 +413,10 @@ mod tests {
             .await
             .expect("affordable");
         assert_eq!(run.items.len(), 2);
-        assert_eq!(harness.store.usage_book(harness.team).used, before + 421);
+        assert_eq!(
+            harness.store.usage_book(harness.team).used,
+            before + looptake_core::charge_micros(412) + looptake_core::charge_micros(9)
+        );
         let jobs = harness
             .store
             .queued_jobs()

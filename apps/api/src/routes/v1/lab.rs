@@ -174,15 +174,7 @@ pub async fn quote(
     let micros = looptake_core::quote_micros(model, &input);
     let (allowance, terms) = common::terms(&state, auth.team).await?;
     let reading = state.store.usage_reading(auth.team, &terms).await?;
-    let lane = allowance.lane(
-        &looptake_core::UsageJob {
-            model: &model.id,
-            tier: &tier,
-            seconds: body.seconds,
-            count: body.count.unwrap_or(1),
-        },
-        false,
-    );
+    let lane = allowance.lane(false);
     Ok(ok(json!({
         "model": model.id,
         "tier": tier,
@@ -2166,15 +2158,7 @@ pub async fn start(
             let id = looptake_core::uuid_v4(state.entropy.as_ref());
             let quote = looptake_core::micros_for_usd(slot.usd);
             let reserved = looptake_core::hold_for(quote);
-            let lane = allowance.lane(
-                &looptake_core::UsageJob {
-                    model: &slot.model,
-                    tier: &slot.tier,
-                    seconds: slot.seconds,
-                    count: slot.count,
-                },
-                false,
-            );
+            let lane = allowance.lane(false);
             LabItemReservation {
                 item: NewLabItem {
                     id,
@@ -2245,9 +2229,6 @@ pub(crate) struct Slot {
     /// The quote, at the provider's price.
     pub(crate) usd: f64,
     pub(crate) params: Value,
-    /// The settings the lane is decided on: seconds of video and outputs asked for.
-    pub(crate) seconds: Option<u32>,
-    pub(crate) count: u32,
 }
 
 /// The items a run makes: one per model (per language, for a dub), or for a clip tool one item
@@ -2260,8 +2241,6 @@ pub(crate) fn items_of(spec: &RunSpec, models: &[&CatalogModel]) -> Vec<Slot> {
             seeded: false,
             usd: 0.0,
             params: json!({}),
-            seconds: None,
-            count: 1,
         }];
     }
     spec.slots(models)
@@ -2272,12 +2251,6 @@ pub(crate) fn items_of(spec: &RunSpec, models: &[&CatalogModel]) -> Vec<Slot> {
             seeded: model.takes_param("seed"),
             usd: spec.quote_usd_for(model),
             params,
-            seconds: spec.seconds_for(model),
-            count: if model.kind == ModelKind::Image {
-                spec.count.unwrap_or(1).max(1)
-            } else {
-                1
-            },
         })
         .collect()
 }
@@ -2815,21 +2788,21 @@ mod tests {
         assert_eq!(reply.status, 200, "{:?}", reply.body());
         let usage = &reply.data()["usage"];
         assert_eq!(usage["lane"], "metered");
-        // $0.4112 of provider cost: 42 credits, rounded up.
-        assert_eq!(usage["credits"], json!(42));
-        assert_eq!(usage["moreLikeThis"], json!(121));
+        // $0.4112 of provider price is $0.43382 real: 44 credits, rounded up.
+        assert_eq!(usage["credits"], json!(44));
+        assert_eq!(usage["moreLikeThis"], json!(84));
         assert!(usage["costUsd"].is_null());
         assert_eq!(reply.data()["priceIsEstimate"], json!(false));
 
-        // An unlimited model at its default settings runs relaxed and takes nothing.
-        let relaxed = harness
+        // A cheap image takes credits too: $0.009 is $0.0095 real, one credit.
+        let image = harness
             .post(
                 "/api/v1/models/quote",
                 json!({ "model": "black-forest-labs/flux-3-image-klein", "tier": "1K" }),
             )
             .await;
-        assert_eq!(relaxed.data()["usage"]["lane"], "relaxed");
-        assert_eq!(relaxed.data()["usage"]["credits"], json!(0));
+        assert_eq!(image.data()["usage"]["lane"], "metered");
+        assert_eq!(image.data()["usage"]["credits"], json!(1));
 
         let unknown = harness
             .post("/api/v1/models/quote", json!({ "model": "nobody/nothing" }))
@@ -2861,8 +2834,9 @@ mod tests {
             )
             .await;
         assert_eq!(quoted.status, 200, "{:?}", quoted.body());
-        // $0.03168 for the picture made and $0.0538 for each picture sent: $0.13928, 14 credits.
-        assert_eq!(quoted.data()["usage"]["credits"], json!(14));
+        // $0.03168 for the picture made and $0.0538 for each picture sent: $0.13928, $0.14694
+        // real, 15 credits.
+        assert_eq!(quoted.data()["usage"]["credits"], json!(15));
 
         let photo = "https://cdn.example.com/cup.png";
         let run = harness
@@ -2939,7 +2913,7 @@ mod tests {
         assert_eq!(held_of(&harness, &items[1]), 242_112);
         assert_eq!(
             harness.store.usage_book(harness.team).used,
-            before + 616_800 + 242_112
+            before + looptake_core::charge_micros(616_800) + looptake_core::charge_micros(242_112)
         );
         let jobs = harness
             .store
@@ -3104,10 +3078,7 @@ mod tests {
             .data();
         assert_eq!(billing["parallelJobs"], 8, "Ultra runs eight: {billing:?}");
         // Three slots, so the fourth of four waits.
-        let limit = looptake_db::lab::Slots {
-            parallel: Some(3),
-            seats: 1,
-        };
+        let limit = looptake_db::lab::Slots { parallel: Some(3) };
         let ids = ids_in_creation_order(&harness, &reply);
         for id in &ids[..3] {
             let claim = harness
@@ -3509,9 +3480,15 @@ mod tests {
         // One call with a $0.002 receipt.
         assert_eq!(
             harness.store.language_model_records(harness.team),
-            vec![("lab.compose".to_owned(), 2_000)]
+            vec![(
+                "lab.compose".to_owned(),
+                looptake_core::charge_micros(2_000)
+            )]
         );
-        assert_eq!(harness.store.usage_book(harness.team).used, before + 2_000);
+        assert_eq!(
+            harness.store.usage_book(harness.team).used,
+            before + looptake_core::charge_micros(2_000)
+        );
 
         // A used-up month refuses before the call.
         harness.drain().await;
@@ -3559,7 +3536,7 @@ mod tests {
                 "{path}"
             );
             assert!(
-                reply.message().contains("unlimited model"),
+                reply.message().contains("own provider keys"),
                 "{path}: {}",
                 reply.message()
             );

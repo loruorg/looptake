@@ -7,7 +7,7 @@
 use chrono::{DateTime, Utc};
 
 use crate::period::BillingPeriod;
-use crate::plan::{Features, Interval, Offer, PlanId};
+use crate::plan::{Features, Interval, PlanId};
 use crate::usage::Lane;
 
 /// Days a past-due subscription keeps its plan before the team falls back to Free.
@@ -323,46 +323,16 @@ impl Allowance {
     ///
     /// `on_own_keys` is whether the job will run on the team's own provider key: the providers
     /// layer decides that. With billing off every job is metered (recorded, never refused by a
-    /// budget). Under a plan, own keys come first, then the plan's unlimited offers.
+    /// budget). Under a plan that allows own keys, a job on them is recorded and not counted.
     #[must_use]
-    pub fn lane(&self, job: &Job<'_>, on_own_keys: bool) -> Lane {
+    pub fn lane(&self, on_own_keys: bool) -> Lane {
         match self {
-            Self::Unlimited { .. } => Lane::Metered,
-            Self::Plan(entitlement) => {
-                if on_own_keys && entitlement.plan.plan().features.own_keys {
-                    Lane::OwnKeys
-                } else if self.unlimited_offer(job).is_some() {
-                    Lane::Relaxed
-                } else {
-                    Lane::Metered
-                }
+            Self::Plan(entitlement) if on_own_keys && entitlement.plan.plan().features.own_keys => {
+                Lane::OwnKeys
             }
+            Self::Unlimited { .. } | Self::Plan(_) => Lane::Metered,
         }
     }
-
-    /// The unlimited offer a job is under the plan, if any.
-    #[must_use]
-    pub fn unlimited_offer(&self, job: &Job<'_>) -> Option<&'static Offer> {
-        match self {
-            Self::Unlimited { .. } => None,
-            Self::Plan(entitlement) => {
-                entitlement
-                    .plan
-                    .plan()
-                    .unlimited_offer(job.model, job.tier, job.seconds, job.count)
-            }
-        }
-    }
-}
-
-/// The settings of one job, as far as its lane depends on them.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Job<'a> {
-    pub model: &'a str,
-    pub tier: &'a str,
-    pub seconds: Option<u32>,
-    /// Outputs asked for. Unlimited offers cover one.
-    pub count: u32,
 }
 
 #[cfg(test)]
@@ -410,14 +380,8 @@ mod tests {
         assert_eq!(allowance.seats(), None);
         assert_eq!(allowance.period().start, at("2026-12-01T00:00:00Z"));
         assert!(!allowance.features().watermark);
-        let job = Job {
-            model: "black-forest-labs/flux-3-image-klein",
-            tier: "1K",
-            seconds: None,
-            count: 1,
-        };
         assert_eq!(
-            allowance.lane(&job, true),
+            allowance.lane(true),
             Lane::Metered,
             "recorded, never refused"
         );
@@ -427,7 +391,7 @@ mod tests {
     fn no_subscription_is_free_counted_from_the_teams_creation() {
         let allowance = allowance(None, "2026-12-25T00:00:00Z");
         assert_eq!(allowance.plan(), Some(PlanId::Free));
-        assert_eq!(allowance.budget(), Some(750_000));
+        assert_eq!(allowance.budget(), Some(500_000));
         assert_eq!(allowance.parallel_jobs(), Some(1));
         assert_eq!(allowance.seats(), Some(1));
         assert_eq!(allowance.period().start, at("2026-12-20T08:00:00Z"));
@@ -440,7 +404,7 @@ mod tests {
         let sub = plus(Status::Active);
         let allowance = allowance(Some(&sub), "2026-12-13T00:00:00Z");
         assert_eq!(allowance.plan(), Some(PlanId::Plus));
-        assert_eq!(allowance.budget(), Some(22_000_000));
+        assert_eq!(allowance.budget(), Some(18_000_000));
         assert_eq!(allowance.parallel_jobs(), Some(4));
         assert_eq!(allowance.period().start, at("2026-12-04T10:00:00Z"));
         assert_eq!(allowance.period().end, at("2027-01-04T10:00:00Z"));
@@ -547,7 +511,7 @@ mod tests {
             ..plus(Status::Active)
         };
         let allowance = allowance(Some(&team), "2026-12-13T00:00:00Z");
-        assert_eq!(allowance.budget(), Some(100_000_000));
+        assert_eq!(allowance.budget(), Some(96_000_000));
         assert_eq!(allowance.parallel_jobs(), Some(12));
     }
 
@@ -564,7 +528,7 @@ mod tests {
             .expect("scale rolls over");
         assert_eq!(rollover.from, at("2026-11-04T10:00:00Z"));
         assert_eq!(rollover.into, at("2026-12-04T10:00:00Z"));
-        assert_eq!(rollover.budget, 300_000_000);
+        assert_eq!(rollover.budget, 310_000_000);
         assert_eq!(
             allowance(Some(&plus(Status::Active)), "2026-12-13T00:00:00Z").rollover(),
             None
@@ -572,24 +536,12 @@ mod tests {
     }
 
     #[test]
-    fn own_keys_come_first_then_unlimited_offers() {
+    fn own_keys_are_not_counted_and_every_other_job_is() {
         let allowance = allowance(Some(&plus(Status::Active)), "2026-12-13T00:00:00Z");
-        let flash = Job {
-            model: "bytedance-seed/seedream-5-0-flash",
-            tier: "1K",
-            seconds: None,
-            count: 1,
-        };
-        assert_eq!(allowance.lane(&flash, false), Lane::Relaxed);
-        assert_eq!(allowance.lane(&flash, true), Lane::OwnKeys);
-        let batch = Job { count: 4, ..flash };
-        assert_eq!(allowance.lane(&batch, false), Lane::Metered);
+        assert_eq!(allowance.lane(false), Lane::Metered);
+        assert_eq!(allowance.lane(true), Lane::OwnKeys);
         let free = self::allowance(None, "2026-12-13T00:00:00Z");
-        assert_eq!(
-            free.lane(&flash, true),
-            Lane::Metered,
-            "Free has no own keys and no unlimited models"
-        );
+        assert_eq!(free.lane(true), Lane::Metered, "Free has no own keys");
     }
 
     #[test]

@@ -16,7 +16,7 @@ import {
   POLICY_LAST_UPDATED_LABEL,
   POLICY_CHANGE_NOTICE_DAYS,
 } from '../lib/site';
-import { FAIR_USE_TEXT, PAST_DUE_GRACE_DAYS } from '../data/plans';
+import { PAST_DUE_GRACE_DAYS } from '../data/plans';
 import { ESTIMATE_RESERVE } from '../lib/spend';
 import { webPageSchema } from '../lib/schema';
 
@@ -151,17 +151,16 @@ const CLAUSES: readonly Clause[] = [
   },
   {
     id: 'usage',
-    title: 'Credits and unlimited models',
+    title: 'Credits',
     body: [
       'Each plan gives a number of credits each period. Credits pay for AI media, voice, transcription and the writing features (Brief, hooks and scripts, brand analysis and automations). Text and slideshow formats, editing, scheduling, posting and analytics take none. Credits reset each period and do not carry over, except where a plan says so. Credits have no cash value, cannot be bought separately and cannot be transferred.',
-      `Each job shows its credits before it runs. While it runs, it holds its quote × ${ESTIMATE_RESERVE}. When it finishes, it takes the credits of the provider's final price, never more than the hold, and the rest is released.`,
-      'When the credits are used up, jobs stop until the next period. You can run unlimited models, use your own provider keys, or upgrade. There is no overage charge.',
-      `Unlimited models are unlimited under fair use. ${FAIR_USE_TEXT} We may slow or stop use that looks automated to resell or to harm the service.`,
+      `Each job shows its credits before it runs. While it runs, it holds its quote × ${ESTIMATE_RESERVE}. When it finishes, it takes the credits it showed, or the credits of the provider's final price when that is higher, never more than the hold, and the rest is released.`,
+      'When the credits are used up, jobs stop until the next period. You can use your own provider keys or upgrade. There is no overage charge.',
       'Jobs that run on your own provider keys take no credits. You pay that provider directly.',
       'A generation that fails takes no credits: the worker that detects the failure releases what it held.',
       'Teams that held a prepaid credit balance when plans started received a plan for a time in its place, and the balance was closed. Their past top-up receipts stay readable in billing.',
     ],
-    see: [{ href: '/pricing', label: 'Plans and unlimited models' }],
+    see: [{ href: '/pricing', label: 'Plans' }],
   },
   {
     id: 'cancellation',

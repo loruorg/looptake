@@ -441,9 +441,8 @@ fn over_limit_message(
                 |at| format!("wait for the reset on {}", at.format("%b %-d")),
             );
             format!(
-                "This job needs more of this period's usage than is left. Run it on an unlimited \
-                 model, use your own provider keys, upgrade your plan, or {wait}. Nothing was \
-                 reserved."
+                "This job needs more of this period's usage than is left. Use your own provider \
+                 keys, upgrade your plan, or {wait}. Nothing was reserved."
             )
         }
         Ceiling::TeamCap => "The team's monthly spend cap would be passed. An owner or admin can \
@@ -528,7 +527,7 @@ mod tests {
             .to_utc();
         let rendered = ApiError::over_budget(at).render();
         assert_eq!(rendered.kind.as_str(), "usage_limit_reached");
-        for way in ["unlimited model", "own provider keys", "upgrade", "Jan 4"] {
+        for way in ["own provider keys", "upgrade", "Jan 4"] {
             assert!(
                 rendered.message.contains(way),
                 "{way}: {}",
