@@ -82,7 +82,7 @@ export const de: Dict = {
           },
           {
             label: 'Figuren im echten Leben',
-            blurb: 'Der Anime-im-echten-Leben-Trend.',
+            blurb: 'Anime-Figuren, als echte Menschen gefilmt.',
           },
           {
             label: 'Musikvideos',
@@ -189,7 +189,7 @@ export const de: Dict = {
           'KI-Videogenerator',
           'KI-UGC',
           'KI-Avatare',
-          'Viral-Video-Remix',
+          'Video-Remix',
           'Lange Videos clippen',
           'Automationen',
           'Integrationen',
@@ -203,7 +203,7 @@ export const de: Dict = {
           'Blog',
           'So funktioniert es',
           'Produktdemo',
-          'Prinzipien viraler Inhalte',
+          'Prinzipien für Inhalte',
           'Auf TikTok posten',
           'Auf Instagram posten',
           'Auf YouTube posten',
@@ -212,14 +212,14 @@ export const de: Dict = {
       },
     ],
     nav: 'Fußzeile',
-    promise: 'Das KI-Videostudio.',
+    promise: 'Ein KI-Studio für Videoserien und Ads.',
     openSource: 'Looptake ist Open Source und läuft auch auf deinem eigenen Server.',
     rights: '© {years} {site}. Alle Rechte vorbehalten.',
     terms: 'AGB',
     privacy: 'Datenschutz',
     github: 'Looptake auf GitHub',
-    ctaTitle: 'Mach den nächsten.',
-    ctaLede: 'Kostenlos starten. Keine Karte.',
+    ctaTitle: 'Starte mit dem Free-Plan.',
+    ctaLede: 'Er enthält jedes Modell. Du brauchst keine Karte.',
     start: 'Kostenlos starten',
   },
 
@@ -231,12 +231,12 @@ export const de: Dict = {
   },
 
   home: {
-    title: 'Looptake: KI-Videostudio für Clips, Ads und Serien',
+    title: 'Looptake: KI-Videostudio für Serien, Ads und Clips',
     description:
-      'Videos, bei denen niemand weiterscrollt. Jedes Top-KI-Modell, dieselben Figuren in jeder Einstellung, Schnitt im Takt und Posten in einem Studio. Kostenlos starten.',
+      'Looptake macht KI-Videoserien mit denselben Figuren in jeder Folge. Es bringt ein Skript bis zum fertigen Schnitt und postet ihn über ViceVox.',
     hero: {
-      title: 'Stopp das Scrollen.',
-      lede: 'KI-Video, das in der ersten Sekunde trifft.',
+      title: 'Mach Videoserien mit KI.',
+      lede: 'Speichere eine Figur einmal, und sie sieht in jeder Folge gleich aus. Looptake bringt dein Skript bis zum fertigen Schnitt und postet ihn über ViceVox.',
       start: 'Kostenlos starten',
       reel: 'Mit Looptake gemachte Clips',
     },
@@ -245,34 +245,34 @@ export const de: Dict = {
       hint: 'Tippe auf einen Clip für Ton.',
     },
     mascots: {
-      title: 'Anime. Im echten Leben.',
-      lede: 'Deine Figur in deiner Küche, mit dem Handy gefilmt. Ein Sheet, ein Prompt.',
-      cta: 'Selbst machen',
+      title: 'Anime-Figuren als echte Menschen.',
+      lede: 'Jeder Clip entstand aus Figurenblättern und einem Prompt. Die Figuren gleichen ihren Blättern in jeder Einstellung.',
+      cta: 'Deine Figur filmen',
     },
     viral: {
-      title: 'Gemacht, um viral zu gehen.',
-      lede: 'Je ein Prompt. Keine Kamera, keine Crew, kein Nachdreh.',
+      title: 'Kurze Clips aus einem Prompt.',
+      lede: 'Jeder Clip hier entstand aus einem geschriebenen Prompt. Niemand hat etwas gefilmt.',
     },
     price: {
-      title: 'Jedes Modell. Ein Plan.',
-      lede: 'Monatliche Credits für jedes Modell. Ein fehlgeschlagener Job kostet nichts.',
+      title: 'Zum halben Preis.',
+      lede: 'Ein Plan deckt jedes Modell ab. Jeder Job zeigt seine Credits, bevor er läuft. Ein fehlgeschlagener Job kostet nichts.',
       cta: 'Preise ansehen',
     },
     ads: {
-      title: 'Anzeigen, die wie Posts aussehen.',
-      lede: 'UGC-Anzeigen, Produkt-Promos und zehn Hooks für ein Produkt, geschnitten für jeden Feed. KI-generierte Menschen bleiben als KI gekennzeichnet.',
+      title: 'Anzeigen aus einem Produktfoto.',
+      lede: 'Lade ein Produktfoto hoch. Looptake schreibt zehn Hooks und schneidet eine UGC-Anzeige für jedes Feed-Format. Von KI gemachte Menschen sind als KI gekennzeichnet.',
       cta: 'UGC-Anzeigen machen',
     },
     moves: {
-      title: 'Jede Kamerafahrt. Ein Klick.',
-      lede: 'Crash-Zoom, Reißschwenk, Orbit, Bodycam. Jede an echten Clips getestet.',
+      title: 'Kamerafahrten als Presets.',
+      lede: '{count} Kamerafahrten, vom Crash-Zoom bis zur Bodycam. Wir haben jede an echten Clips getestet, bevor wir sie aufgenommen haben.',
       cta: 'Alle Kamerafahrten',
     },
     faqTitle: 'Fragen',
     faq: [
       {
         q: 'Was ist Looptake?',
-        a: 'Ein KI-Videostudio für Clips, Ads, Serien und Musikvideos. Schreiben, besetzen, mit jedem Top-Modell drehen, schneiden und posten.',
+        a: 'Ein KI-Videostudio für Serien, Ads und Musikvideos. Es bringt ein Skript mit {count} Modellen von {labs} Laboren bis zum fertigen Schnitt und postet ihn über ViceVox.',
       },
       {
         q: 'Nutzt ihr Credits?',

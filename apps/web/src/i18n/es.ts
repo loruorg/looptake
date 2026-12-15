@@ -82,7 +82,7 @@ export const es: Dict = {
           },
           {
             label: 'Personajes en la vida real',
-            blurb: 'La tendencia del anime en la vida real.',
+            blurb: 'Personajes de anime grabados como personas reales.',
           },
           {
             label: 'Videoclips',
@@ -195,7 +195,7 @@ export const es: Dict = {
           'Generador de video con IA',
           'UGC con IA',
           'Avatares con IA',
-          'Remix de videos virales',
+          'Remix de vídeos',
           'Recortar videos largos',
           'Automatizaciones',
           'Integraciones',
@@ -209,7 +209,7 @@ export const es: Dict = {
           'Blog',
           'Cómo funciona',
           'Demo del producto',
-          'Principios del contenido viral',
+          'Principios del contenido',
           'Publicar en TikTok',
           'Publicar en Instagram',
           'Publicar en YouTube',
@@ -218,14 +218,14 @@ export const es: Dict = {
       },
     ],
     nav: 'Pie de página',
-    promise: 'El estudio de vídeo con IA.',
+    promise: 'Un estudio de IA para series de vídeo y anuncios.',
     openSource: 'Looptake es de código abierto y puede funcionar en tu propio servidor.',
     rights: '© {years} {site}. Todos los derechos reservados.',
     terms: 'Términos',
     privacy: 'Privacidad',
     github: 'Looptake en GitHub',
-    ctaTitle: 'Haz el siguiente.',
-    ctaLede: 'Empieza gratis. Sin tarjeta.',
+    ctaTitle: 'Empieza con el plan Free.',
+    ctaLede: 'Incluye todos los modelos. No necesitas tarjeta.',
     start: 'Empieza gratis',
   },
 
@@ -237,12 +237,12 @@ export const es: Dict = {
   },
 
   home: {
-    title: 'Looptake: estudio de vídeo con IA para clips y anuncios',
+    title: 'Looptake: estudio de vídeo con IA para series y anuncios',
     description:
-      'Vídeos que nadie pasa de largo. Los mejores modelos de IA, los mismos personajes en cada plano, cortes al ritmo y publicación en un solo estudio. Empieza gratis.',
+      'Looptake hace series de vídeo con IA con los mismos personajes en cada episodio. Lleva un guion hasta el montaje final y lo publica con ViceVox.',
     hero: {
-      title: 'Para el scroll.',
-      lede: 'Vídeo con IA que engancha en el primer segundo.',
+      title: 'Haz series de vídeo con IA.',
+      lede: 'Guarda un personaje una vez y se ve igual en cada episodio. Looptake lleva tu guion hasta el montaje final y lo publica con ViceVox.',
       start: 'Empieza gratis',
       reel: 'Clips hechos con Looptake',
     },
@@ -251,34 +251,34 @@ export const es: Dict = {
       hint: 'Toca un clip para oír el sonido.',
     },
     mascots: {
-      title: 'Anime. En la vida real.',
-      lede: 'Tu personaje en tu cocina, grabado con el móvil. Una hoja, un prompt.',
-      cta: 'Haz el tuyo',
+      title: 'Personajes de anime como personas reales.',
+      lede: 'Cada clip salió de hojas de personaje y un prompt. Los personajes coinciden con sus hojas en cada plano.',
+      cta: 'Graba tu personaje',
     },
     viral: {
-      title: 'Hechos para volverse virales.',
-      lede: 'Un prompt cada uno. Sin cámara, sin equipo, sin repetir tomas.',
+      title: 'Clips cortos con un solo prompt.',
+      lede: 'Cada clip de aquí salió de un prompt escrito. Nadie grabó nada.',
     },
     price: {
-      title: 'Cada modelo. Un plan.',
-      lede: 'Créditos mensuales para cada modelo. Un trabajo fallido no cuesta nada.',
+      title: 'A mitad de precio.',
+      lede: 'Un plan cubre todos los modelos. Cada trabajo muestra sus créditos antes de empezar. Un trabajo fallido no cuesta nada.',
       cta: 'Ver precios',
     },
     ads: {
-      title: 'Anuncios que parecen publicaciones.',
-      lede: 'Anuncios UGC, promos de producto y diez ganchos para un producto, cortados para cada feed. Las personas hechas con IA siguen marcadas como IA.',
+      title: 'Anuncios desde una foto de producto.',
+      lede: 'Sube una foto del producto. Looptake escribe diez ganchos y monta un anuncio UGC para cada formato de feed. Las personas hechas con IA llevan la etiqueta de IA.',
       cta: 'Haz anuncios UGC',
     },
     moves: {
-      title: 'Cada movimiento de cámara. Un clic.',
-      lede: 'Crash zoom, barrido, órbita, bodycam. Cada uno probado en clips reales.',
+      title: 'Movimientos de cámara como presets.',
+      lede: '{count} movimientos, del crash zoom a la bodycam. Probamos cada uno en clips reales antes de publicarlo.',
       cta: 'Todos los movimientos de cámara',
     },
     faqTitle: 'Preguntas',
     faq: [
       {
         q: '¿Qué es Looptake?',
-        a: 'Un estudio de vídeo con IA para clips, anuncios, series y videoclips. Escríbelo, elige el reparto, grábalo con los mejores modelos, edítalo y publícalo.',
+        a: 'Un estudio de vídeo con IA para series, anuncios y videoclips. Lleva un guion hasta el montaje final con {count} modelos de {labs} laboratorios y lo publica con ViceVox.',
       },
       {
         q: '¿Usáis créditos?',
