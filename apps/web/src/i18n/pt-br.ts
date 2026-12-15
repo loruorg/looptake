@@ -82,7 +82,7 @@ export const ptBr: Dict = {
           },
           {
             label: 'Personagens na vida real',
-            blurb: 'Personagens de anime filmados como pessoas reais.',
+            blurb: 'Personagens de anime em cenas reais.',
           },
           {
             label: 'Clipes musicais',

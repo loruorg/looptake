@@ -82,7 +82,7 @@ export const de: Dict = {
           },
           {
             label: 'Figuren im echten Leben',
-            blurb: 'Anime-Figuren, als echte Menschen gefilmt.',
+            blurb: 'Anime-Figuren in echten Szenen.',
           },
           {
             label: 'Musikvideos',

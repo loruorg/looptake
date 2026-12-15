@@ -29,7 +29,7 @@ export const HEADER_SECTIONS: readonly NavSection[] = [
     links: [
       { href: '/use-cases/ai-micro-drama', label: 'AI micro-drama', blurb: 'Vertical episodes with cliffhangers.' },
       { href: '/use-cases/ai-series', label: 'AI series', blurb: 'One cast, many episodes.' },
-      { href: '/use-cases/anime-character-in-real-life', label: 'Characters in real life', blurb: 'Anime characters filmed as real people.' },
+      { href: '/use-cases/anime-character-in-real-life', label: 'Characters in real life', blurb: 'Anime characters in real scenes.' },
       { href: '/use-cases/ai-music-video', label: 'Music videos', blurb: 'Cuts on the beat of your track.' },
       { href: '/use-cases/ai-ugc-ads', label: 'UGC ads', blurb: 'Creator-style ads, labelled as AI.' },
       { href: '/use-cases/ai-product-video', label: 'Product videos', blurb: 'From a product photo to a promo.' },

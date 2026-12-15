@@ -82,7 +82,7 @@ export const zhCn: Dict = {
           },
           {
             label: '角色走进现实',
-            blurb: '把动漫角色拍成真人。',
+            blurb: '动漫角色出现在真实场景里。',
           },
           {
             label: '音乐视频',
@@ -218,7 +218,7 @@ export const zhCn: Dict = {
       hint: '点一下听声音。',
     },
     mascots: {
-      title: '把动漫角色拍成真人。',
+      title: '动漫角色走进现实世界。',
       lede: '每条视频都来自角色设定图和一句提示词。每个镜头里的角色都和设定图一致。',
       cta: '拍你的角色',
     },

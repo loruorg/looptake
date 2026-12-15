@@ -82,7 +82,7 @@ export const zhTw: Dict = {
           },
           {
             label: '角色走進現實',
-            blurb: '把動漫角色拍成真人。',
+            blurb: '動漫角色出現在真實場景裡。',
           },
           {
             label: '音樂影片',
@@ -218,7 +218,7 @@ export const zhTw: Dict = {
       hint: '點一下聽聲音。',
     },
     mascots: {
-      title: '把動漫角色拍成真人。',
+      title: '動漫角色走進現實世界。',
       lede: '每支影片都來自角色設定圖和一句提示詞。每個鏡頭裡的角色都和設定圖一致。',
       cta: '拍你的角色',
     },

@@ -82,7 +82,7 @@ export const ko: Dict = {
           },
           {
             label: '현실 속 캐릭터',
-            blurb: '실제 사람으로 촬영한 애니 캐릭터.',
+            blurb: '실제 장면 속 애니 캐릭터.',
           },
           {
             label: '뮤직비디오',

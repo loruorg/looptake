@@ -82,7 +82,7 @@ export const es: Dict = {
           },
           {
             label: 'Personajes en la vida real',
-            blurb: 'Personajes de anime grabados como personas reales.',
+            blurb: 'Personajes de anime en escenas reales.',
           },
           {
             label: 'Videoclips',
