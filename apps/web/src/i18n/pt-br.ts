@@ -309,8 +309,9 @@ export const ptBr: Dict = {
   pricing: {
     title: 'Preços do Looptake: créditos mensais para vídeo IA',
     description:
-      'Planos do Looptake a partir de {price} por mês no anual. Créditos mensais para cada modelo de imagem, vídeo e voz, e modelos ilimitados em todo plano.',
-    heading: 'Todo modelo. Um plano.',
+      'Planos do Looptake a partir de {price} por mês no anual. Créditos mensais para cada modelo de imagem, vídeo e voz. Você vê os créditos antes de cada job.',
+    heading: 'Metade do preço.',
+    compared: 'Com base numa comparação de preços de {date}.',
     lede: 'Créditos mensais para cada modelo de imagem, vídeo e voz. Você vê os créditos antes de um trabalho rodar. Um trabalho que falha não custa nada.',
     audience: { label: 'Planos para', individual: 'Individual', business: 'Empresas' },
     period: { label: 'Cobrança', monthly: 'Mensal', yearly: 'Anual', save: 'Economize até {pct}%' },
@@ -335,13 +336,9 @@ export const ptBr: Dict = {
     about: 'Isso dá cerca de',
     jobs: {
       video: '{n} vídeos, 10 s, 720p, com som',
-      fast: '{n} vídeos rápidos, 5 s, 720p',
+      short: '{n} vídeos, 5 s, 720p, com som',
       image: '{n} imagens, 1K',
     },
-    unlimited: 'Ilimitado, fila relaxada, uso justo',
-    unlimitedNone: 'Sem modelos ilimitados',
-    unlimitedImage: { one: 'Um modelo de imagem em {tier}', many: '{n} modelos de imagem em {tier}' },
-    unlimitedVideo: { one: 'Um modelo de vídeo em {tier}, até {s} s', many: '{n} modelos de vídeo em {tier}, até {s} s' },
     parallel: 'Trabalhos ao mesmo tempo: {n}',
     parallelSeat: 'Trabalhos ao mesmo tempo: {n} por assento, até {max}',
     seats: 'De {min} a {max} assentos',
@@ -364,11 +361,7 @@ export const ptBr: Dict = {
       { q: 'Os créditos acumulam?', a: 'Não. Os créditos zeram todo mês. No Scale, créditos não usados do primeiro mês passam uma vez.' },
       {
         q: 'Posso comprar mais créditos?',
-        a: 'Sem recargas e sem pacotes de créditos. Suba de plano, use um modelo ilimitado ou suas próprias chaves de provedor, ou espere o reinício.',
-      },
-      {
-        q: 'O que significa ilimitado?',
-        a: 'Trabalhos nos modelos ilimitados não usam créditos. Eles rodam numa fila relaxada, um por vez, depois dos trabalhos normais. Uso justo: depois de {images} imagens ou {drafts} rascunhos de vídeo num dia, trabalhos relaxados esperam {wait} minutos entre execuções.',
+        a: 'Sem recargas e sem pacotes de créditos. Suba de plano, use suas próprias chaves de provedor ou espere o reinício.',
       },
       { q: 'Posso usar minhas próprias chaves de provedor?', a: 'Sim, em todo plano pago. Trabalhos com suas chaves não usam créditos.' },
       { q: 'Quanto custa um trabalho que falha?', a: 'Nada. Você recebe os créditos de volta. Também dá para cancelar um trabalho enquanto ele roda.' },

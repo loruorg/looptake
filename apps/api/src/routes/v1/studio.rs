@@ -375,7 +375,7 @@ mod tests {
 
         assert_eq!(
             harness.store.usage_rows().last().map(|row| row.micros),
-            Some(1_134_000)
+            Some(looptake_core::charge_micros(1_134_000))
         );
         assert!(
             harness

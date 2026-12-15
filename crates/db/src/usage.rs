@@ -6,7 +6,10 @@
 //! ([`looptake_core::usage::open_period`]). `usage_ledger` is the truth and the column its cache;
 //! [`recompute`] re-derives the cache.
 //!
-//! A job [`reserve`]s its estimate, then [`settle`] brings its total to the receipt, once. A call
+//! Callers pass provider price. Under a plan each counted write is stored in credits, as the
+//! credit table prices it ([`Terms::charge`]); billing off stores the provider price.
+//!
+//! A job [`reserve`]s its estimate, then [`settle`] brings its total to its price, once. A call
 //! billed after it ran is a [`record`]. Billing off passes no budget: nothing is refused but a spend
 //! cap.
 
@@ -31,6 +34,20 @@ pub struct Terms {
 }
 
 impl Terms {
+    /// What `micros` of provider price moves the meter in `lane`: its credits in micro-USD under a
+    /// plan ([`looptake_core::charge_micros`]), the price itself with billing off or in a lane that
+    /// does not count.
+    #[must_use]
+    pub const fn charge(&self, lane: Lane, micros: i64) -> i64 {
+        if self.budget.is_some() && lane.counts() {
+            looptake_core::charge_micros(micros)
+        } else if micros > 0 {
+            micros
+        } else {
+            0
+        }
+    }
+
     /// The terms of an allowance.
     #[must_use]
     pub const fn of(allowance: &Allowance) -> Self {
@@ -515,7 +532,7 @@ async fn write(
     entry_type: EntryType,
     at: DateTime<Utc>,
 ) -> Result<Moved> {
-    let amount = new.micros.max(0);
+    let amount = terms.charge(new.lane, new.micros);
     let (opened, notified) = lock_and_open(scope, terms).await?;
     let budget = budget_of(terms, &opened);
     let before = Meter {
@@ -596,7 +613,7 @@ pub async fn settle(
         return Ok(Settled::NothingReserved);
     };
     let so_far: i64 = rows.iter().map(|row| row.micros).sum();
-    let delta = total.max(0).saturating_sub(so_far);
+    let delta = terms.charge(first.lane, total).saturating_sub(so_far);
     let template = NewUsage {
         id,
         kind: first.kind.unwrap_or(UsageKind::Lab),
@@ -948,7 +965,7 @@ impl Book {
         reserve: bool,
         at: DateTime<Utc>,
     ) -> Result<Moved> {
-        let amount = new.micros.max(0);
+        let amount = terms.charge(new.lane, new.micros);
         let opened = self.open(terms);
         let budget = budget_of(terms, &opened);
         let before = Meter {
@@ -1040,7 +1057,7 @@ impl Book {
             return Settled::NothingReserved;
         };
         let so_far: i64 = rows.iter().map(|row| row.micros).sum();
-        let delta = total.max(0).saturating_sub(so_far);
+        let delta = terms.charge(first.lane, total).saturating_sub(so_far);
         let counting = first.period_start == opened.period_start;
         let before = self.used;
         if counting && first.lane.counts() {
@@ -1231,6 +1248,31 @@ mod tests {
         }
     }
 
+    /// `credits` in metered micro-USD.
+    const fn c(credits: i64) -> i64 {
+        credits * looptake_core::MICROS_PER_CREDIT
+    }
+
+    /// A provider price that takes exactly `credits` under a plan.
+    const fn p(credits: i64) -> i64 {
+        c(credits) * 1_000 / (1_000 + looptake_core::PROVIDER_FEE_PERMILLE)
+    }
+
+    #[test]
+    fn a_price_is_counted_in_credits_under_a_plan_and_as_is_with_billing_off() {
+        let plan = terms(Some(c(1_000)), "2026-12-01T00:00:00Z");
+        assert_eq!(plan.charge(Lane::Metered, p(600)), c(600));
+        assert_eq!(
+            plan.charge(Lane::Metered, 1),
+            c(1),
+            "a part credit is a credit"
+        );
+        assert_eq!(plan.charge(Lane::OwnKeys, 1_000), 1_000, "not counted");
+        let off = terms(None, "2026-12-01T00:00:00Z");
+        assert_eq!(off.charge(Lane::Metered, 1_000), 1_000);
+        assert_eq!(off.charge(Lane::Metered, -5), 0);
+    }
+
     fn job(id: u128, micros: i64, lane: Lane) -> NewUsage {
         NewUsage::new(
             Uuid::from_u128(id),
@@ -1249,26 +1291,26 @@ mod tests {
     #[test]
     fn a_reservation_fits_the_budget_or_is_refused_whole() {
         let mut book = Book::default();
-        let plan = terms(Some(1_000), "2026-12-01T00:00:00Z");
+        let plan = terms(Some(c(1_000)), "2026-12-01T00:00:00Z");
         let now = at("2026-12-02T00:00:00Z");
-        book.write(team(), &plan, &job(1, 600, Lane::Metered), true, now)
+        book.write(team(), &plan, &job(1, p(600), Lane::Metered), true, now)
             .expect("fits");
         let refused = book
-            .write(team(), &plan, &job(2, 401, Lane::Metered), true, now)
+            .write(team(), &plan, &job(2, p(401), Lane::Metered), true, now)
             .expect_err("over");
         assert!(matches!(
             refused,
             DbError::Core(looptake_core::CoreError::Usage(OverLimit {
                 ceiling: Ceiling::Budget,
-                needed: 401,
-                left: 400
+                needed: 4_010_000,
+                left: 4_000_000
             }))
         ));
-        assert_eq!(book.used, 600, "nothing of the refused job was reserved");
-        book.write(team(), &plan, &job(3, 5_000, Lane::Relaxed), true, now)
+        assert_eq!(book.used, c(600), "nothing of the refused job was reserved");
+        book.write(team(), &plan, &job(3, p(5_000), Lane::Relaxed), true, now)
             .expect("relaxed is not counted");
-        assert_eq!(book.used, 600);
-        book.write(team(), &plan, &job(4, 400, Lane::Metered), true, now)
+        assert_eq!(book.used, c(600));
+        book.write(team(), &plan, &job(4, p(400), Lane::Metered), true, now)
             .expect("exactly the rest fits");
         assert_eq!(book.reading(&plan).meter.left(), Some(0));
     }
@@ -1276,9 +1318,9 @@ mod tests {
     #[test]
     fn a_settle_brings_the_job_to_its_receipt_once() {
         let mut book = Book::default();
-        let plan = terms(Some(1_000), "2026-12-01T00:00:00Z");
+        let plan = terms(Some(c(1_000)), "2026-12-01T00:00:00Z");
         let now = at("2026-12-02T00:00:00Z");
-        let reserved = job(1, 600, Lane::Metered);
+        let reserved = job(1, p(600), Lane::Metered);
         book.write(team(), &plan, &reserved, true, now)
             .expect("fits");
         let reference = reserved.ref_id.expect("a reference");
@@ -1288,12 +1330,12 @@ mod tests {
             Uuid::from_u128(9),
             reference,
             "lab_item",
-            250,
+            p(250),
             None,
             now,
         );
-        assert_eq!(settled.released(), 350);
-        assert_eq!(book.used, 250);
+        assert_eq!(settled.released(), c(350));
+        assert_eq!(book.used, c(250));
         assert!(matches!(
             book.settle(
                 team(),
@@ -1307,7 +1349,7 @@ mod tests {
             ),
             Settled::AlreadySettled(_)
         ));
-        assert_eq!(book.used, 250, "a repeat settles nothing");
+        assert_eq!(book.used, c(250), "a repeat settles nothing");
         assert_eq!(
             book.settle(
                 team(),
@@ -1315,7 +1357,7 @@ mod tests {
                 Uuid::from_u128(11),
                 Uuid::from_u128(77),
                 "lab_item",
-                5,
+                p(5),
                 None,
                 now
             ),
@@ -1326,9 +1368,9 @@ mod tests {
     #[test]
     fn a_receipt_above_the_reservation_is_recorded_and_never_refused() {
         let mut book = Book::default();
-        let plan = terms(Some(1_000), "2026-12-01T00:00:00Z");
+        let plan = terms(Some(c(1_000)), "2026-12-01T00:00:00Z");
         let now = at("2026-12-02T00:00:00Z");
-        let reserved = job(1, 900, Lane::Metered);
+        let reserved = job(1, p(900), Lane::Metered);
         book.write(team(), &plan, &reserved, true, now)
             .expect("fits");
         let settled = book.settle(
@@ -1337,28 +1379,28 @@ mod tests {
             Uuid::from_u128(9),
             reserved.ref_id.expect("ref"),
             "lab_item",
-            1_100,
+            p(1_100),
             None,
             now,
         );
         let Settled::Written(moved) = settled else {
             panic!("written")
         };
-        assert_eq!(moved.entry.micros, 200);
+        assert_eq!(moved.entry.micros, c(200));
         assert_eq!(
             moved.crossed,
             Some(100),
             "the meter crossed 100% on the way up"
         );
-        assert_eq!(book.used, 1_100);
+        assert_eq!(book.used, c(1_100));
     }
 
     #[test]
     fn a_new_period_resets_and_an_old_jobs_settle_does_not_touch_it() {
         let mut book = Book::default();
-        let december = terms(Some(1_000), "2026-12-01T00:00:00Z");
-        let january = terms(Some(1_000), "2027-01-01T00:00:00Z");
-        let reserved = job(1, 800, Lane::Metered);
+        let december = terms(Some(c(1_000)), "2026-12-01T00:00:00Z");
+        let january = terms(Some(c(1_000)), "2027-01-01T00:00:00Z");
+        let reserved = job(1, p(800), Lane::Metered);
         book.write(
             team(),
             &december,
@@ -1385,10 +1427,10 @@ mod tests {
     #[test]
     fn thresholds_are_claimed_once_per_period() {
         let mut book = Book::default();
-        let plan = terms(Some(1_000), "2026-12-01T00:00:00Z");
+        let plan = terms(Some(c(1_000)), "2026-12-01T00:00:00Z");
         let now = at("2026-12-02T00:00:00Z");
         let first = book
-            .write(team(), &plan, &job(1, 800, Lane::Metered), true, now)
+            .write(team(), &plan, &job(1, p(800), Lane::Metered), true, now)
             .expect("fits");
         assert_eq!(
             first.crossed, None,
@@ -1400,7 +1442,7 @@ mod tests {
         );
         assert_eq!(book.claim_threshold(&plan), None, "80 was sent");
         let recorded = book
-            .write(team(), &plan, &job(2, 250, Lane::Metered), false, now)
+            .write(team(), &plan, &job(2, p(250), Lane::Metered), false, now)
             .expect("a record");
         assert_eq!(
             recorded.crossed,

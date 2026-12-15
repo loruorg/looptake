@@ -36,13 +36,13 @@ import {
 import { FORMAT_COUNT, FORMATS, STUDIO_FORMATS, TURBO_FORMATS } from '../data/formats';
 import {
   CLAIMS,
-  FAIR_USE_TEXT,
+  CREDIT_RULE_TEXT,
   FREE_ACTIONS,
   PAST_DUE_GRACE_DAYS,
   TEAM_LIMITS,
   quotaLabel,
 } from '../data/plans';
-import { CLOUD_PLANS, unlimitedText } from '../data/cloudPlans';
+import { CLOUD_PLANS } from '../data/cloudPlans';
 import { DOCS, REFERENCE, docHref } from '../data/docs';
 import { INDUSTRIES } from '../data/industries';
 import { USE_CASES } from '../data/usecases';
@@ -131,16 +131,15 @@ const DEV_SURFACE = [
 
 const limit = (q: number | 'unlimited'): string => quotaLabel(q).toLowerCase();
 
-const JOB_WORDS = { video: '10-second 720p videos with sound', fast: '5-second 720p fast videos', image: '1K images' } as const;
+const JOB_WORDS = { video: '10-second 720p videos with sound', short: '5-second 720p videos with sound', image: '1K images' } as const;
 
-/** One plan in a line: price, credits, jobs at once, about-N counts and its unlimited offers. */
+/** One plan in a line: price, credits, jobs at once and about-N counts. */
 function planLine(plan: (typeof CLOUD_PLANS)[number]): string {
   if (plan.monthly === null) return `${plan.name}: custom credits, agreed with sales.`;
   const seat = plan.audience === 'business' ? ' a seat' : '';
   const price = plan.monthly === 0 ? 'free' : `$${plan.monthly}${seat} a month, or $${plan.yearly}${seat} a month billed yearly`;
   const about = plan.about.map((a) => `about ${a.count} ${JOB_WORDS[a.job.id]}`).join(', ');
-  const unlimited = plan.unlimited.map(unlimitedText);
-  return `${plan.name}: ${price}; ${(plan.credits ?? 0).toLocaleString('en-US')} credits a month${seat}; ${plan.parallel} jobs at once${seat}; that is ${about}${seat ? ' per seat' : ''}; unlimited: ${unlimited.length > 0 ? unlimited.join(', ') : 'none'}.`;
+  return `${plan.name}: ${price}; ${(plan.credits ?? 0).toLocaleString('en-US')} credits a month${seat}; ${plan.parallel} jobs at once${seat}; that is ${about}${seat ? ' per seat' : ''}.`;
 }
 
 /** The plans in a few lines, for both files. */
@@ -149,8 +148,8 @@ const PRICING = [
   CLAIMS.billing,
   CLAIMS.plans,
   list(CLOUD_PLANS.map(planLine)),
-  `Unlimited models: ${FAIR_USE_TEXT}`,
-  'Every job shows its credits before it runs. A failed job uses nothing. When the month\'s credits are used up, a model or language-model call answers 402 usage_limit_reached: run an unlimited model, use your own provider keys, upgrade, or wait for the reset. There is no overage, no top-up and no credit pack.',
+  CREDIT_RULE_TEXT,
+  'Every job shows its credits before it runs. A failed job uses nothing. When the month\'s credits are used up, a model or language-model call answers 402 usage_limit_reached: use your own provider keys, upgrade, or wait for the reset. There is no overage, no top-up and no credit pack.',
   `Billing is by Stripe, monthly or yearly. Upgrades apply now, downgrades at the period end. A failed payment keeps the plan ${PAST_DUE_GRACE_DAYS} days, then the team moves to Free.`,
   'Self-hosted: no plans and no limits. Usage is recorded at the provider cost, and optional USD spend caps apply per team and workspace.',
   `The same limits apply to every team and only stop abuse: ${limit(TEAM_LIMITS.workspaces)} workspaces, ${limit(TEAM_LIMITS.accounts)} connected accounts, ${limit(TEAM_LIMITS.automationsPerMonth)} automations a month, ${limit(TEAM_LIMITS.contentPiecesPerMonth)} content pieces and ${limit(TEAM_LIMITS.turboPostsPerMonth)} Turbo posts a month, ${TEAM_LIMITS.influencers} AI avatars, ${limit(TEAM_LIMITS.scriptCharacters)}-character scripts, up to ${TEAM_LIMITS.maxResolution.toUpperCase()}. Free exports carry a watermark; paid plans do not.`,
@@ -339,7 +338,7 @@ const GUIDES: Record<string, string> = {
   influencers: `POST /influencers creates a reusable AI avatar (one preview of the plan). Use subject "synthetic" for invented characters; a real person needs a consent block. POST /influencers/{id}/videos renders a talking head (uses the plan per second) and returns 202; poll GET /videos/{id} until ready or failed. A failed render uses nothing.`,
   'plans-and-limits': [
     `Free on every plan: ${FREE_ACTIONS.join(', ').toLowerCase()}.`,
-    `GET /usage (scope usage:read) returns the plan, the period, the credits balance (used, total, left), the unlimited models and about how many more of a few jobs fit. With billing off it returns costUsd instead. GET /billing/invoices lists Stripe invoices. 402 usage_limit_reached means the month or a spend cap cannot cover the job; 429 quota_exceeded is a monthly team limit; 429 rate_limited clears after Retry-After.`,
+    `GET /usage (scope usage:read) returns the plan, the period, the credits balance (used, total, left) and about how many more of a few jobs fit. With billing off it returns costUsd instead. GET /billing/invoices lists Stripe invoices. 402 usage_limit_reached means the month or a spend cap cannot cover the job; 429 quota_exceeded is a monthly team limit; 429 rate_limited clears after Retry-After.`,
   ].join('\n\n'),
   'errors-and-rate-limits': [
     list(ERROR_TYPES.map((e) => `**${e.type}** (${e.status}): ${e.meaning} ${e.recover}`)),

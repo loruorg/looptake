@@ -12,7 +12,7 @@ const starter = cloudPlan('starter');
 /** Looptake's side of every comparison table, row by row. */
 export const LOOPTAKE_ROW = {
   prices: `A free plan. Paid plans from $${starter.monthly} a month, or $${starter.yearly} billed yearly, with monthly credits.`,
-  unlimited: 'A relaxed queue with fair use, in the app, the API and MCP. It uses no credits.',
+  unlimited: 'None. Every job takes credits from one table, in the app, the API and MCP alike.',
   strength: 'Video with more than one shot: series, ads, stories and music videos, with one cast.',
   features: 'Productions with series memory, Elements, camera presets, every top model, API, MCP and CLI.',
   credits: 'Every job shows its credits before it runs. A failed job costs nothing.',
@@ -28,9 +28,9 @@ export const ROW_LABELS = {
 /** What sets Looptake apart, the same on every page. */
 export const DIFFERENT = [
   { title: 'The whole video', body: 'Script, cast, storyboard, shots, cut and post in one production, with series memory.' },
-  { title: 'Credits you can read', body: 'Every job shows its credits before it runs. A failed job costs nothing. Unlimited models use none.' },
+  { title: 'Credits you can read', body: 'Every job shows its credits before it runs. A failed job costs nothing.' },
   { title: 'Every top model', body: 'Image, video, voice and music models in one studio. Compare one prompt on several at once.' },
-  { title: 'Unlimited everywhere', body: 'Unlimited models run in the app, the API and MCP. Not only on the website.' },
+  { title: 'One credit table', body: 'Images and video take credits by the same rule, in the app, the API and MCP.' },
 ];
 
 const HERO = clipsOf(['rooftop-cutscene', 'pug-courier', 'grandma-dj']);
@@ -54,7 +54,7 @@ function siblings(c: Competitor): Competitor[] {
 const SHARED_FAQ = [
   {
     q: 'How do Looptake credits work?',
-    a: 'Each plan gives credits every month. Every job shows its credits before it runs, a failed job costs nothing, and jobs on the unlimited models use none. See [pricing](/pricing).',
+    a: 'Each plan gives credits every month. Every job shows its credits before it runs, and a failed job costs nothing. See [pricing](/pricing).',
   },
   {
     q: 'Can I use my own provider keys?',
@@ -93,7 +93,7 @@ export function compareFamily(c: Competitor): FamilyPage {
     faq: [...c.faq, ...SHARED_FAQ],
     related: [
       ...siblings(c).map(compareLink),
-      { href: '/higgsfield-alternative', title: 'Higgsfield alternative', blurb: 'Unlimited in the API and MCP too.' },
+      { href: '/higgsfield-alternative', title: 'Higgsfield alternative', blurb: 'The same credits in the API and MCP.' },
     ],
   };
 }

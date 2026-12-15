@@ -56,7 +56,6 @@ fn plans_json() -> serde_json::Value {
                     "maxSeats": max_seats,
                     "popular": plan.popular,
                     "features": plan.features,
-                    "unlimited": plan.unlimited,
                     "contactSales": matches!(plan.pricing, Pricing::Custom),
                 })
             })
@@ -178,21 +177,18 @@ pub async fn invoices(
     Ok(ok(crate::routes::v1::usage::bills(&state, auth.team).await?))
 }
 
-/// `POST /billing/estimate` `{items: [{model, tier, seconds?, count?, usd}]}`.
+/// `POST /billing/estimate` `{items: [{usd, model?, tier?, seconds?, count?}]}`.
 #[derive(Debug, serde::Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct EstimateBody {
     pub items: Vec<EstimateItem>,
 }
 
-/// One job of a run: its model and settings, which decide the lane, and the run bar's price.
+/// One job of a run: the run bar's provider price. The app also sends the model and settings,
+/// which no longer change the credits, so other fields are let through.
 #[derive(Debug, serde::Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct EstimateItem {
-    pub model: String,
-    pub tier: String,
-    pub seconds: Option<u32>,
-    pub count: Option<u32>,
     pub usd: f64,
 }
 
@@ -204,8 +200,8 @@ const MAX_ESTIMATE_USD: f64 = 10_000.0;
 /// `POST /billing/estimate`: what a run the app priced would take of the month, before it runs.
 ///
 /// The app prices a run from the catalog as the settings change; this turns that price into
-/// credits and the period's balance. Items on an unlimited model take no credits. With billing
-/// off it answers the provider cost.
+/// credits and the period's balance, each job rounded as it is charged. With billing off it answers
+/// the provider cost.
 pub async fn estimate(
     State(state): State<AppState>,
     auth: SessionAuth,
@@ -214,38 +210,23 @@ pub async fn estimate(
     if body.items.len() > MAX_ESTIMATE_ITEMS {
         return Err(ApiError::Invalid("`items` holds at most 64 jobs."));
     }
-    let (allowance, terms) = common::terms(&state, auth.team).await?;
+    let (_, terms) = common::terms(&state, auth.team).await?;
     let reading = state.store.usage_reading(auth.team, &terms).await?;
-    let mut counted = 0_i64;
-    let mut relaxed = 0_usize;
+    let mut costs = Vec::with_capacity(body.items.len());
     for item in &body.items {
         if !(item.usd.is_finite() && (0.0..=MAX_ESTIMATE_USD).contains(&item.usd)) {
             return Err(ApiError::Invalid("`usd` must be from 0 to 10000."));
         }
-        let lane = allowance.lane(
-            &looptake_core::UsageJob {
-                model: &item.model,
-                tier: &item.tier,
-                seconds: item.seconds,
-                count: item.count.unwrap_or(1),
-            },
-            false,
-        );
-        if lane.counts() {
-            counted = counted.saturating_add(looptake_core::micros_for_usd(item.usd));
-        } else {
-            relaxed += 1;
-        }
+        costs.push(looptake_core::micros_for_usd(item.usd));
     }
     let estimate = reading
         .meter
-        .estimate(counted, looptake_core::Lane::Metered);
+        .estimate_all(&costs, looptake_core::Lane::Metered);
     Ok(ok(serde_json::json!({
         "balance": reading.meter.credits(),
         "credits": estimate.credits,
         "moreLikeThis": estimate.more_like_this,
         "costUsd": estimate.cost_usd,
-        "relaxedItems": relaxed,
     })))
 }
 
@@ -375,7 +356,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn an_estimate_is_a_share_and_unlimited_models_count_for_nothing() {
+    async fn an_estimate_is_each_jobs_credits_and_a_share() {
         let harness = Harness::new().await;
         let reply = harness
             .post_as_session(
@@ -388,11 +369,10 @@ mod tests {
             )
             .await;
         assert_eq!(reply.status, 200, "{}", reply.text());
-        // $0.50 of provider cost is 50 of Ultra's 5,000 credits.
-        assert_eq!(reply.data()["credits"], json!(50));
-        assert_eq!(reply.data()["balance"]["total"], json!(5_000));
-        assert_eq!(reply.data()["moreLikeThis"], json!(100));
-        assert_eq!(reply.data()["relaxedItems"], json!(1));
+        // $0.50 is $0.5275 real, 53 credits; $0.02 is $0.0211 real, 3 credits. Ultra has 3,700.
+        assert_eq!(reply.data()["credits"], json!(56));
+        assert_eq!(reply.data()["balance"]["total"], json!(3_700));
+        assert_eq!(reply.data()["moreLikeThis"], json!(66));
         assert!(reply.data()["costUsd"].is_null());
 
         let bad = harness

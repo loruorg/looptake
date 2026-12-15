@@ -3,7 +3,7 @@
  * server with billing off. The mode comes from the `usage` document (`billing: 'off'`) and is
  * kept in the browser, so the next page load starts in the right unit.
  */
-import { CREDIT_MICROS } from '../data/plans.gen';
+import { creditsFor } from '../data/cloudPlans';
 import { formatUsd } from './catalog';
 
 const KEY = 'lt-billing-off';
@@ -27,15 +27,9 @@ export function setBillingOff(off: boolean): void {
   }
 }
 
-/** The credits a provider price in USD takes, rounded up as the API rounds it. */
-export function creditsOf(usd: number): number {
-  if (!(usd > 0)) return 0;
-  return Math.ceil((usd * 1_000_000) / CREDIT_MICROS - 1e-9);
-}
-
-/** "152 credits", or "$1.51" with billing off. */
+/** "55 credits", or "$0.52" with billing off. */
 export function formatCost(usd: number): string {
   if (billingOff) return formatUsd(usd);
-  const n = creditsOf(usd);
+  const n = creditsFor(usd);
   return `${n.toLocaleString('en-US')} ${n === 1 ? 'credit' : 'credits'}`;
 }

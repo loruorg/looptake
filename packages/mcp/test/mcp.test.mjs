@@ -515,7 +515,7 @@ test('an API error becomes a tool error with the type preserved', async (t) => {
   assert.equal(error.type, 'usage_limit_reached');
   assert.equal(error.status, 402);
   assert.equal(error.source, 'api');
-  assert.match(error.recover, /unlimited models/);
+  assert.match(error.recover, /own provider keys/);
 });
 
 test('bad arguments are refused locally with the same type the API would return', async (t) => {

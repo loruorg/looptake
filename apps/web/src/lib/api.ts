@@ -377,7 +377,7 @@ export function apiErrorMessage(error: unknown): string {
     case 'conflict':
       return 'That request has already been handled once.';
     case 'usage_limit_reached':
-      return "This month's usage cannot cover that. Run on an unlimited model, use your own provider keys, upgrade, or wait for the reset.";
+      return "This month's credits cannot cover that. Use your own provider keys, upgrade, or wait for the reset.";
     case 'quota_exceeded':
       return 'This team has reached a monthly limit for that. It resets next month.';
     case 'rate_limited':

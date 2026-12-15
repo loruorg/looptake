@@ -7,9 +7,9 @@
 use looptake_core::UsageKind;
 use looptake_e2e::{World, all_settled};
 
-/// Creating an influencer uses a preview on the avatar model, at the provider's price.
+/// Creating an influencer uses a preview on the avatar model, as the meter counts it in credits.
 fn preview_cost() -> i64 {
-    UsageKind::InfluencerPreview.cost(1)
+    looptake_core::charge_micros(UsageKind::InfluencerPreview.cost(1))
 }
 
 /// A talking head uses the avatar model's price per second.
@@ -130,7 +130,7 @@ async fn a_talking_head_renders_and_is_billed_for_the_delivered_seconds() {
     let video = started.id();
     assert_eq!(
         world.used(account.team),
-        preview_cost() + per_second() * 12,
+        preview_cost() + looptake_core::charge_micros(per_second() * 12),
         "the twelve requested seconds are held before the render"
     );
 
@@ -155,7 +155,7 @@ async fn a_talking_head_renders_and_is_billed_for_the_delivered_seconds() {
     assert!(delivered > 0, "{}", done.body());
     assert_eq!(
         world.used(account.team),
-        preview_cost() + per_second() * 12,
+        preview_cost() + looptake_core::charge_micros(per_second() * 12),
         "the ledger holds the reservation; the row records what was delivered"
     );
     assert!(

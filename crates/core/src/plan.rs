@@ -1,9 +1,9 @@
-//! Looptake Cloud plans: prices, monthly credits, parallel jobs, seats and unlimited models, in the
-//! one place that holds them.
+//! Looptake Cloud plans: prices, monthly credits, parallel jobs and seats, in the one place that
+//! holds them.
 //!
 //! The pricing page, the docs, Checkout and every limit check read these values, so they cannot
-//! disagree. A plan gives credits each period; one credit is
-//! [`MICROS_PER_CREDIT`](crate::usage::MICROS_PER_CREDIT) of provider cost. Money is `i64` cents.
+//! disagree. A plan gives credits each period, and every job takes credits from the one credit
+//! table ([`price_credits`](crate::usage::price_credits)). Money is `i64` cents.
 //! There are no top-ups or credit packs. With billing off there are no plans (see
 //! [`crate::subscription::Allowance`]).
 
@@ -162,100 +162,6 @@ pub enum Pricing {
     Custom,
 }
 
-/// A media type an unlimited offer makes. The daily fair-use ceiling is per media type.
-#[derive(
-    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, serde::Serialize, serde::Deserialize,
-)]
-#[serde(rename_all = "lowercase")]
-pub enum Media {
-    Image,
-    Video,
-}
-
-/// A model a plan runs without using credits, at its default settings, in the relaxed queue.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Offer {
-    /// The catalog model id.
-    pub model: &'static str,
-    /// The only tier that is unlimited.
-    pub tier: &'static str,
-    /// The longest clip that is unlimited. `None` for images.
-    pub max_seconds: Option<u32>,
-    pub media: Media,
-}
-
-impl Offer {
-    /// Whether a job of `seconds` (or one image) on `model` at `tier` is this offer.
-    ///
-    /// Only one output per job: a batch is not "the default settings".
-    #[must_use]
-    pub fn covers(&self, model: &str, tier: &str, seconds: Option<u32>, count: u32) -> bool {
-        self.model == model
-            && self.tier == tier
-            && count <= 1
-            && match self.max_seconds {
-                None => true,
-                Some(max) => seconds.is_some_and(|seconds| seconds <= max),
-            }
-    }
-}
-
-const FLUX_KLEIN: Offer = Offer {
-    model: "black-forest-labs/flux-3-image-klein",
-    tier: "1K",
-    max_seconds: None,
-    media: Media::Image,
-};
-const HY_IMAGE: Offer = Offer {
-    model: "tencent/hy-image-v3.5-preview",
-    tier: "1K",
-    max_seconds: None,
-    media: Media::Image,
-};
-const SEEDREAM_FLASH: Offer = Offer {
-    model: "bytedance-seed/seedream-5-0-flash",
-    tier: "1K",
-    max_seconds: None,
-    media: Media::Image,
-};
-const NANO_BANANA: Offer = Offer {
-    model: "google/gemini-nano-banana-2.1",
-    tier: "1K",
-    max_seconds: None,
-    media: Media::Image,
-};
-const SEEDREAM_LITE: Offer = Offer {
-    model: "bytedance-seed/seedream-5-0-lite",
-    tier: "2K",
-    max_seconds: None,
-    media: Media::Image,
-};
-const GROK_VIDEO_LITE: Offer = Offer {
-    model: "x-ai/grok-imagine-video-1.5-lite",
-    tier: "480p",
-    max_seconds: Some(6),
-    media: Media::Video,
-};
-const SEEDANCE_MINI: Offer = Offer {
-    model: "bytedance/seedance-2.0-mini",
-    tier: "480p",
-    max_seconds: Some(5),
-    media: Media::Video,
-};
-
-const STARTER_UNLIMITED: &[Offer] = &[FLUX_KLEIN, HY_IMAGE];
-const PLUS_UNLIMITED: &[Offer] = &[FLUX_KLEIN, HY_IMAGE, SEEDREAM_FLASH, GROK_VIDEO_LITE];
-const ULTRA_UNLIMITED: &[Offer] = &[
-    FLUX_KLEIN,
-    HY_IMAGE,
-    SEEDREAM_FLASH,
-    NANO_BANANA,
-    SEEDREAM_LITE,
-    GROK_VIDEO_LITE,
-    SEEDANCE_MINI,
-];
-
 /// What a plan switches on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -306,8 +212,6 @@ pub struct Plan {
     pub parallel_jobs: Option<u32>,
     /// The most parallel jobs a per-seat plan reaches, however many seats.
     pub max_parallel_jobs: Option<u32>,
-    /// Models that run without using credits.
-    pub unlimited: &'static [Offer],
     pub features: Features,
     /// The plan the pricing page marks "Most popular".
     pub popular: bool,
@@ -319,10 +223,9 @@ pub const PLANS: [Plan; 7] = [
         id: PlanId::Free,
         name: "Free",
         pricing: Pricing::Free,
-        credits: Some(75),
+        credits: Some(50),
         parallel_jobs: Some(1),
         max_parallel_jobs: None,
-        unlimited: &[],
         features: FREE_FEATURES,
         popular: false,
     },
@@ -330,13 +233,12 @@ pub const PLANS: [Plan; 7] = [
         id: PlanId::Starter,
         name: "Starter",
         pricing: Pricing::Flat {
-            monthly_cents: 1_500,
-            yearly_cents: 900,
+            monthly_cents: 900,
+            yearly_cents: 800,
         },
-        credits: Some(900),
+        credits: Some(620),
         parallel_jobs: Some(2),
         max_parallel_jobs: None,
-        unlimited: STARTER_UNLIMITED,
         features: PAID_FEATURES,
         popular: false,
     },
@@ -344,13 +246,12 @@ pub const PLANS: [Plan; 7] = [
         id: PlanId::Plus,
         name: "Plus",
         pricing: Pricing::Flat {
-            monthly_cents: 3_500,
-            yearly_cents: 2_100,
+            monthly_cents: 2_900,
+            yearly_cents: 2_300,
         },
-        credits: Some(2_200),
+        credits: Some(1_800),
         parallel_jobs: Some(4),
         max_parallel_jobs: None,
-        unlimited: PLUS_UNLIMITED,
         features: PAID_FEATURES,
         popular: true,
     },
@@ -358,13 +259,12 @@ pub const PLANS: [Plan; 7] = [
         id: PlanId::Ultra,
         name: "Ultra",
         pricing: Pricing::Flat {
-            monthly_cents: 7_900,
+            monthly_cents: 5_900,
             yearly_cents: 4_700,
         },
-        credits: Some(5_000),
+        credits: Some(3_700),
         parallel_jobs: Some(8),
         max_parallel_jobs: None,
-        unlimited: ULTRA_UNLIMITED,
         features: PAID_FEATURES,
         popular: false,
     },
@@ -372,15 +272,14 @@ pub const PLANS: [Plan; 7] = [
         id: PlanId::Team,
         name: "Team",
         pricing: Pricing::PerSeat {
-            monthly_cents: 4_500,
-            yearly_cents: 2_900,
+            monthly_cents: 3_900,
+            yearly_cents: 3_100,
             min_seats: 2,
             max_seats: 20,
         },
-        credits: Some(2_500),
+        credits: Some(2_400),
         parallel_jobs: Some(3),
         max_parallel_jobs: Some(32),
-        unlimited: PLUS_UNLIMITED,
         features: PAID_FEATURES,
         popular: false,
     },
@@ -388,15 +287,14 @@ pub const PLANS: [Plan; 7] = [
         id: PlanId::Scale,
         name: "Scale",
         pricing: Pricing::PerSeat {
-            monthly_cents: 8_900,
-            yearly_cents: 5_900,
+            monthly_cents: 9_900,
+            yearly_cents: 7_900,
             min_seats: 5,
             max_seats: 50,
         },
-        credits: Some(6_000),
+        credits: Some(6_200),
         parallel_jobs: Some(4),
         max_parallel_jobs: Some(64),
-        unlimited: ULTRA_UNLIMITED,
         features: Features {
             priority_queue: true,
             first_month_rollover: true,
@@ -411,7 +309,6 @@ pub const PLANS: [Plan; 7] = [
         credits: None,
         parallel_jobs: None,
         max_parallel_jobs: None,
-        unlimited: ULTRA_UNLIMITED,
         features: Features {
             priority_queue: true,
             ..PAID_FEATURES
@@ -526,24 +423,11 @@ impl Plan {
             1
         }
     }
-
-    /// The unlimited offer a job is, if any.
-    #[must_use]
-    pub fn unlimited_offer(
-        &self,
-        model: &str,
-        tier: &str,
-        seconds: Option<u32>,
-        count: u32,
-    ) -> Option<&'static Offer> {
-        self.unlimited
-            .iter()
-            .find(|offer| offer.covers(model, tier, seconds, count))
-    }
 }
 
-/// A job the pricing page counts a plan's credits in: "about N 10-second videos". The model
-/// stays internal: public pages name the output, never the model.
+/// A job the pricing page counts a plan's credits in ("about N 10-second videos") and compares
+/// with the main competitor's price for the same output. The model stays internal: public pages
+/// name the output, never the model.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ReferenceJob {
@@ -553,33 +437,43 @@ pub struct ReferenceJob {
     pub tier: &'static str,
     /// `None` for an image.
     pub seconds: Option<u32>,
+    /// Whether the clip has sound. `false` for an image.
+    pub audio: bool,
 }
 
-/// The jobs every plan's credits are shown in.
+/// The default model for a 720p clip with sound: the Lab picks it first.
+pub const DEFAULT_CLIP_MODEL: &str = "bytedance/seedance-1-5-pro";
+/// The default model for an image: the Lab picks it first.
+pub const DEFAULT_PICTURE_MODEL: &str = "bytedance-seed/seedream-5-0-flash";
+
+/// The jobs every plan's credits are shown in, on the Lab's default models.
 pub const REFERENCE_JOBS: [ReferenceJob; 3] = [
     ReferenceJob {
         label: "10 s video, 720p, with sound",
-        model: "bytedance/seedance-2.0",
+        model: DEFAULT_CLIP_MODEL,
         tier: "720p",
         seconds: Some(10),
+        audio: true,
     },
     ReferenceJob {
-        label: "5 s video, 720p, fast",
-        model: "bytedance/seedance-2.0-fast",
+        label: "5 s video, 720p, with sound",
+        model: DEFAULT_CLIP_MODEL,
         tier: "720p",
         seconds: Some(5),
+        audio: true,
     },
     ReferenceJob {
         label: "Image, 1K",
-        model: "google/gemini-nano-banana-2.1",
+        model: DEFAULT_PICTURE_MODEL,
         tier: "1K",
         seconds: None,
+        audio: false,
     },
 ];
 
 impl ReferenceJob {
-    /// What one of these uses, in micro-USD. `i64::MAX` when the model left the catalog, so it
-    /// counts as none; a test keeps every reference job in the catalog.
+    /// Its provider price, in micro-USD. `i64::MAX` when the model left the catalog, so it counts
+    /// as none; a test keeps every reference job in the catalog.
     #[must_use]
     pub fn cost_micros(&self) -> i64 {
         crate::catalog::Catalog::get()
@@ -590,6 +484,7 @@ impl ReferenceJob {
                     &crate::catalog::QuoteInput {
                         tier: Some(self.tier.to_owned()),
                         seconds: self.seconds,
+                        audio: Some(self.audio),
                         ..crate::catalog::QuoteInput::default()
                     },
                 )
@@ -599,14 +494,18 @@ impl ReferenceJob {
     /// What one of these takes, in credits.
     #[must_use]
     pub fn credits(&self) -> i64 {
-        crate::usage::credits_for(self.cost_micros())
+        crate::usage::price_credits(self.cost_micros())
     }
 
-    /// About how many fit in `budget` micro-USD, rounded down.
+    /// About how many fit in `budget` metered micro-USD, rounded down.
     #[must_use]
     pub fn how_many(&self, budget: i64) -> i64 {
-        let cost = self.cost_micros();
-        if cost <= 0 { 0 } else { budget.max(0) / cost }
+        let charge = crate::usage::charge_micros(self.cost_micros());
+        if charge <= 0 {
+            0
+        } else {
+            budget.max(0) / charge
+        }
     }
 }
 
@@ -642,44 +541,44 @@ mod tests {
         assert_eq!(
             table,
             [
-                ("free", None, None, Some(75), Some(1), (1, Some(1))),
+                ("free", None, None, Some(50), Some(1), (1, Some(1))),
                 (
                     "starter",
-                    Some(1_500),
                     Some(900),
-                    Some(900),
+                    Some(800),
+                    Some(620),
                     Some(2),
                     (1, Some(1))
                 ),
                 (
                     "plus",
-                    Some(3_500),
-                    Some(2_100),
-                    Some(2_200),
+                    Some(2_900),
+                    Some(2_300),
+                    Some(1_800),
                     Some(4),
                     (1, Some(1))
                 ),
                 (
                     "ultra",
-                    Some(7_900),
+                    Some(5_900),
                     Some(4_700),
-                    Some(5_000),
+                    Some(3_700),
                     Some(8),
                     (1, Some(1))
                 ),
                 (
                     "team",
-                    Some(4_500),
-                    Some(2_900),
-                    Some(2_500),
+                    Some(3_900),
+                    Some(3_100),
+                    Some(2_400),
                     Some(3),
                     (2, Some(20))
                 ),
                 (
                     "scale",
-                    Some(8_900),
-                    Some(5_900),
-                    Some(6_000),
+                    Some(9_900),
+                    Some(7_900),
+                    Some(6_200),
                     Some(4),
                     (5, Some(50))
                 ),
@@ -699,15 +598,15 @@ mod tests {
     }
 
     #[test]
-    fn yearly_saves_up_to_forty_percent() {
+    fn yearly_saves_up_to_twenty_percent() {
         for plan in PLANS.iter().filter(|plan| plan.is_sold()) {
             let monthly = plan.invoice_cents(Interval::Monthly).expect("sold") * 12;
             let yearly = plan.invoice_cents(Interval::Yearly).expect("sold");
             assert!(yearly < monthly, "{}", plan.name);
-            // Ultra's $47 against $79 is 40.5%: "up to 40%" rounds, so allow a point.
+            // Plus's $23 against $29 is 20.7%: "up to 20%" rounds, so allow a point.
             assert!(
-                yearly * 100 >= monthly * 59,
-                "{} saves more than 41%",
+                yearly * 100 >= monthly * 79,
+                "{} saves more than 21%",
                 plan.name
             );
         }
@@ -716,19 +615,19 @@ mod tests {
     #[test]
     fn per_seat_plans_pool_credits_and_jobs_up_to_the_cap() {
         let team = PlanId::Team.plan();
-        assert_eq!(team.credits_for(2), Some(5_000));
-        assert_eq!(PlanId::Plus.plan().credits_for(9), Some(2_200));
-        assert_eq!(team.budget_micros(2), Some(50_000_000));
-        assert_eq!(team.budget_micros(20), Some(500_000_000));
+        assert_eq!(team.credits_for(2), Some(4_800));
+        assert_eq!(PlanId::Plus.plan().credits_for(9), Some(1_800));
+        assert_eq!(team.budget_micros(2), Some(48_000_000));
+        assert_eq!(team.budget_micros(20), Some(480_000_000));
         assert_eq!(team.parallel_jobs_for(2), Some(6));
         assert_eq!(team.parallel_jobs_for(20), Some(32), "capped at 32");
         let scale = PlanId::Scale.plan();
         assert_eq!(scale.parallel_jobs_for(50), Some(64), "capped at 64");
-        assert_eq!(scale.budget_micros(5), Some(300_000_000));
+        assert_eq!(scale.budget_micros(5), Some(310_000_000));
         // Seats never multiply a personal plan.
-        assert_eq!(PlanId::Plus.plan().budget_micros(9), Some(22_000_000));
+        assert_eq!(PlanId::Plus.plan().budget_micros(9), Some(18_000_000));
         assert_eq!(PlanId::Plus.plan().parallel_jobs_for(9), Some(4));
-        assert_eq!(PlanId::Free.plan().budget_micros(1), Some(750_000));
+        assert_eq!(PlanId::Free.plan().budget_micros(1), Some(500_000));
         assert_eq!(PlanId::Enterprise.plan().budget_micros(10), None);
         assert!(team.allows_seats(2) && team.allows_seats(20));
         assert!(!team.allows_seats(1) && !team.allows_seats(21));
@@ -758,42 +657,6 @@ mod tests {
     }
 
     #[test]
-    fn unlimited_offers_cover_their_default_settings_only() {
-        let plus = PlanId::Plus.plan();
-        let grok = "x-ai/grok-imagine-video-1.5-lite";
-        assert!(plus.unlimited_offer(grok, "480p", Some(6), 1).is_some());
-        assert!(plus.unlimited_offer(grok, "480p", Some(7), 1).is_none());
-        assert!(plus.unlimited_offer(grok, "720p", Some(5), 1).is_none());
-        assert!(plus.unlimited_offer(grok, "480p", None, 1).is_none());
-        assert!(
-            plus.unlimited_offer(FLUX_KLEIN.model, "1K", None, 2)
-                .is_none(),
-            "a batch is not the default"
-        );
-        assert!(
-            PlanId::Starter
-                .plan()
-                .unlimited_offer(grok, "480p", Some(5), 1)
-                .is_none(),
-            "Starter has no unlimited video"
-        );
-        assert!(PlanId::Free.plan().unlimited.is_empty());
-        assert_eq!(PlanId::Team.plan().unlimited, PLUS_UNLIMITED);
-        assert_eq!(PlanId::Scale.plan().unlimited, ULTRA_UNLIMITED);
-    }
-
-    #[test]
-    fn every_unlimited_offer_is_a_catalog_model_at_a_tier_it_has() {
-        for offer in ULTRA_UNLIMITED {
-            let model = crate::catalog::Catalog::get()
-                .model(offer.model)
-                .unwrap_or_else(|| panic!("{} is in the catalog", offer.model));
-            assert!(model.has_tier(offer.tier), "{} {}", offer.model, offer.tier);
-            assert_eq!(model.kind.is_image(), offer.media == Media::Image);
-        }
-    }
-
-    #[test]
     fn only_free_has_a_watermark_and_no_api() {
         for plan in &PLANS {
             let free = plan.id == PlanId::Free;
@@ -814,11 +677,13 @@ mod tests {
             assert!(model.has_tier(job.tier), "{}", job.label);
             assert!(job.cost_micros() > 0 && job.cost_micros() < i64::MAX);
         }
-        // 720p with sound is $0.1512 a second: $1.512 a clip, 152 credits.
-        assert_eq!(REFERENCE_JOBS[0].cost_micros(), 1_512_000);
-        assert_eq!(REFERENCE_JOBS[0].credits(), 152);
+        // 720p with sound is $0.05184 a second: $0.5184 a clip, $0.5469 real, 55 credits.
+        assert_eq!(REFERENCE_JOBS[0].cost_micros(), 518_400);
+        assert_eq!(REFERENCE_JOBS[0].credits(), 55);
+        assert_eq!(REFERENCE_JOBS[1].credits(), 28);
+        assert_eq!(REFERENCE_JOBS[2].credits(), 2);
         let plus = PlanId::Plus.plan().budget_micros(1).expect("a budget");
-        assert_eq!(REFERENCE_JOBS[0].how_many(plus), 14);
+        assert_eq!(REFERENCE_JOBS[0].how_many(plus), 32);
         assert_eq!(REFERENCE_JOBS[0].how_many(0), 0);
     }
 

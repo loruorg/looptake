@@ -39,7 +39,7 @@ try {
   await looptake.lab.runs.create({ kind: 'video', models: ['bytedance/seedance-2.5'], prompt });
 } catch (err) {
   if (err instanceof LooptakeError && err.type === 'usage_limit_reached') {
-    // Nothing ran. Use an unlimited model, upgrade, or wait for the reset.
+    // Nothing ran. Use your own provider keys, upgrade, or wait for the reset.
   }
   throw err;
 }`;

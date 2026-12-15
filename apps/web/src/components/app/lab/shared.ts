@@ -3,6 +3,7 @@
  * few browser checks (which media the CSP lets the page show).
  */
 import { CATALOG } from '../../../data/catalog.gen';
+import { GENERATED_REFERENCE_JOBS } from '../../../data/plans.gen';
 import { LANGUAGES } from '../../../data/languages';
 import type { CatalogModel } from '../../../lib/catalog';
 import { defaultImageToolModel } from '../../../lib/clipTools';
@@ -88,8 +89,19 @@ export function kindOf(
 /** The speech model a dub starts with. */
 const DEFAULT_DUB_MODEL = 'heygen/heygen-voice-1';
 
-/** The model a kind starts with: its first featured model, else its first. */
+/**
+ * The model an image or video run starts with: the one the plans' reference jobs run on, so the
+ * Lab's first pick costs what the pricing page counts.
+ */
+const REFERENCE_MODEL: Partial<Record<RunKind, string>> = {
+  video: GENERATED_REFERENCE_JOBS.find((job) => job.seconds !== null)?.model,
+  image: GENERATED_REFERENCE_JOBS.find((job) => job.seconds === null)?.model,
+};
+
+/** The model a kind starts with: its reference model, else its first featured model, else its first. */
 export function defaultModelFor(kind: RunKind): string[] {
+  const reference = REFERENCE_MODEL[kind];
+  if (reference && MODELS_BY_ID.has(reference)) return [reference];
   if (kind === 'dub' && MODELS_BY_ID.has(DEFAULT_DUB_MODEL)) return [DEFAULT_DUB_MODEL];
   if (kind === 'caption' && MODELS_BY_ID.has(DEFAULT_TRANSCRIBE_MODEL)) return [DEFAULT_TRANSCRIBE_MODEL];
   if (isImageTool(kind)) return defaultImageToolModel();

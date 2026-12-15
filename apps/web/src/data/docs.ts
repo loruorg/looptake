@@ -116,7 +116,7 @@ export const DOCS: readonly DocPage[] = [
     title: 'Plans, usage and team limits',
     metaTitle: 'Plans, usage and team limits',
     metaDescription:
-      'How Looptake plans work: monthly credits, the credits of each job before it runs, unlimited models, billing and the limits every team works under.',
+      'How Looptake plans work: monthly credits, the credit table, the credits of each job before it runs, billing and the limits every team works under.',
     lede: 'A plan includes a month of model usage at the provider’s price. Editing, scheduling and posting are free.',
     group: 'operate',
   },

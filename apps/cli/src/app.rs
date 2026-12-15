@@ -228,7 +228,7 @@ async fn dispatch(
         return Ok(Exit::Ok);
     }
 
-    // `pricing` is compiled in (`looptake_core::plan`): the plans, their unlimited models and the
+    // `pricing` is compiled in (`looptake_core::plan`): the plans, the credit table and the
     // limits. It needs no key or network, and `scripts/check-plans.mjs` generates
     // `apps/web/src/data/plans.gen.ts` from it.
     if matches!(cli.command, Some(Command::Pricing)) {

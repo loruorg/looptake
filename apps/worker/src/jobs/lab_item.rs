@@ -89,10 +89,24 @@ async fn wait_for_slot(
     }))
 }
 
-/// What an item used, in micro-USD: the provider's receipt, or the quote when no receipt came.
+/// What an item used, in micro-USD of provider price: the provider's receipt, or the quote when
+/// no receipt came.
 #[must_use]
 pub fn cost_of(cost_usd: Option<f64>, quote: i64) -> i64 {
     cost_usd.map_or(quote, looptake_core::micros_for_usd)
+}
+
+/// What an item is charged, in micro-USD of provider price. Under a plan it is the quote the
+/// team saw before it ran, or the receipt when the provider billed more, never more than the hold.
+/// With billing off it is the receipt.
+#[must_use]
+pub fn charged(allowance: &looptake_core::Allowance, cost: i64, item: &LabItem) -> i64 {
+    match allowance {
+        looptake_core::Allowance::Plan(_) => cost
+            .max(item.quote_micros)
+            .min(item.reserved_micros.max(item.quote_micros)),
+        looptake_core::Allowance::Unlimited { .. } => cost,
+    }
 }
 
 /// Run one item.
@@ -143,9 +157,9 @@ pub async fn run(context: &WorkerContext, job: &Job) -> WorkerResult<Value> {
         }
     };
 
+    let allowance = context.usage.allowance(team, context.now()).await?;
     let cost = cost_of(produced.cost_usd, item.quote_micros);
-    let own_keys = produced.team_owned
-        && on_own_keys(&context.usage.allowance(team, context.now()).await?, &item);
+    let own_keys = produced.team_owned && on_own_keys(&allowance);
     let settlement = looptake_db::lab::Settlement {
         outputs: Value::Array(produced.outputs.clone()),
         provider_usd: produced.cost_usd,
@@ -161,7 +175,8 @@ pub async fn run(context: &WorkerContext, job: &Job) -> WorkerResult<Value> {
     let released = if own_keys {
         own_keys_usage(context, team, run.workspace_id, &item, cost).await?
     } else {
-        settle_usage(context, team, run.workspace_id, &item, cost).await?
+        let total = charged(&allowance, cost, &item);
+        settle_usage(context, team, run.workspace_id, &item, total).await?
     };
 
     if finished.is_some() {
@@ -214,7 +229,7 @@ async fn settle_usage(
                 total: cost,
                 subject: UsageSubject::LabItem,
                 ref_id: item.id,
-                note: Some(format!("{}: settled at the provider's receipt", item.model)),
+                note: Some(format!("{}: settled at its price", item.model)),
             },
         )
         .await?;
@@ -230,14 +245,8 @@ async fn settle_usage(
 /// Whether an item that ran on the team's own provider key leaves the month alone. The team paid
 /// the provider: under a plan that allows own keys it uses nothing of the month. With billing off
 /// it still counts, for the spend caps.
-fn on_own_keys(allowance: &looptake_core::Allowance, item: &LabItem) -> bool {
-    let job = looptake_core::UsageJob {
-        model: &item.model,
-        tier: &item.tier,
-        seconds: None,
-        count: 1,
-    };
-    allowance.lane(&job, true) == looptake_core::Lane::OwnKeys
+fn on_own_keys(allowance: &looptake_core::Allowance) -> bool {
+    allowance.lane(true) == looptake_core::Lane::OwnKeys
 }
 
 /// Settle an item that ran on the team's own key: the whole hold goes back, and the provider's
@@ -785,30 +794,16 @@ mod tests {
         let allowance = |mode, subscription: Option<&looptake_core::Subscription>| {
             looptake_core::Allowance::of(mode, subscription, now, now)
         };
-        let item = LabItem::queued(
-            &looptake_db::lab::NewLabItem {
-                id: Uuid::from_u128(1),
-                run_id: Uuid::from_u128(2),
-                model: "bytedance/seedance-2.5".to_owned(),
-                tier: "720p".to_owned(),
-                seed: None,
-                quote_micros: 100,
-                reserved_micros: 150,
-                lane: looptake_core::Lane::Metered,
-                params: json!({}),
-            },
-            now,
-        );
-        assert!(on_own_keys(
-            &allowance(looptake_core::BillingMode::Plans, Some(&plus)),
-            &item
-        ));
+        assert!(on_own_keys(&allowance(
+            looptake_core::BillingMode::Plans,
+            Some(&plus)
+        )));
         assert!(
-            !on_own_keys(&allowance(looptake_core::BillingMode::Plans, None), &item),
+            !on_own_keys(&allowance(looptake_core::BillingMode::Plans, None)),
             "Free has no own keys, so the job counts"
         );
         assert!(
-            !on_own_keys(&allowance(looptake_core::BillingMode::Off, None), &item),
+            !on_own_keys(&allowance(looptake_core::BillingMode::Off, None)),
             "with billing off every job counts, for the spend caps"
         );
     }

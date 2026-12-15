@@ -561,7 +561,10 @@ mod tests {
 
         // The meter moved once, by exactly the default avatar model's price.
         let ledger = harness.store.usage_rows();
-        assert_eq!(ledger.last().map(|row| row.micros), Some(300_000));
+        assert_eq!(
+            ledger.last().map(|row| row.micros),
+            Some(looptake_core::charge_micros(300_000))
+        );
         assert!(
             harness
                 .store
@@ -585,7 +588,7 @@ mod tests {
         let data = response.data();
         assert_eq!(
             harness.store.usage_rows().last().map(|row| row.micros),
-            Some(12 * 50_000)
+            Some(looptake_core::charge_micros(12 * 50_000))
         );
         assert_eq!(data["status"], serde_json::json!("queued"));
         assert!(

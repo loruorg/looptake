@@ -9,5 +9,5 @@ import { useShare } from './useShare';
 export default function ShareNote({ items, className }: { readonly items: readonly PricedItem[]; readonly className?: string }) {
   const state = useShare(items);
   if (state.kind !== 'ready') return null;
-  return <span className={className}>{shareLine(state.share, items.length)}</span>;
+  return <span className={className}>{shareLine(state.share)}</span>;
 }

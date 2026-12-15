@@ -2,7 +2,6 @@
 //! `0097_lab_audio.sql`, `0100_lab_tools.sql` and `0110_lab_history.sql`.
 
 use chrono::{DateTime, Utc};
-use looptake_core::usage::{RelaxedQueue, RelaxedTurn, relaxed_turn};
 use looptake_core::{Allowance, LabKind, Lane, WorkspaceId};
 use serde_json::Value;
 use uuid::Uuid;
@@ -77,8 +76,7 @@ impl std::str::FromStr for ItemStatus {
 pub enum ItemClaim {
     /// The item holds a slot and may be submitted: just claimed, or a reclaimed job resuming.
     Started(LabItem),
-    /// The team is at its limit, an older item of the team is still waiting, or the relaxed
-    /// queue says wait.
+    /// The team is at its limit, or an older item of the team is still waiting.
     Waiting,
     /// The item already succeeded or failed.
     Finished(LabItem),
@@ -87,10 +85,8 @@ pub enum ItemClaim {
 /// The limits a slot claim is checked against, from the team's allowance.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Slots {
-    /// Counted and own-keys jobs at once. `None` with billing off.
+    /// Jobs at once. `None` with billing off.
     pub parallel: Option<u32>,
-    /// Seats: the relaxed queue's slots and daily ceiling grow with them.
-    pub seats: u32,
 }
 
 impl Slots {
@@ -99,93 +95,37 @@ impl Slots {
     pub fn of(allowance: &Allowance) -> Self {
         Self {
             parallel: allowance.parallel_jobs(),
-            seats: allowance.seats().unwrap_or(1),
         }
-    }
-}
-
-/// The media a relaxed item counts against: images, or video for everything else.
-fn media_of(model: &str) -> looptake_core::plan::Media {
-    let image = looptake_core::Catalog::get()
-        .model(model)
-        .is_some_and(|found| found.kind.is_image());
-    if image {
-        looptake_core::plan::Media::Image
-    } else {
-        looptake_core::plan::Media::Video
     }
 }
 
 /// The slot rule every store applies, over the team's items (the target included).
 ///
-/// A counted item starts when the team has a free parallel slot and no older counted item is
-/// still waiting. A relaxed item follows [`relaxed_turn`]: its own slots, after the team's counted
-/// items, spaced out past the daily ceiling. `now` decides the UTC day.
+/// An item starts when the team has a free parallel slot and no older item is still waiting.
+/// Items of the relaxed queue, which no plan has any more, count like any other.
 #[must_use]
 pub fn decide<'a>(
     target: &LabItem,
     team_items: impl Iterator<Item = &'a LabItem>,
     slots: Slots,
-    now: DateTime<Utc>,
 ) -> ItemClaim {
     match target.status {
         ItemStatus::Succeeded | ItemStatus::Failed => return ItemClaim::Finished(target.clone()),
         ItemStatus::Running => return ItemClaim::Started(target.clone()),
         ItemStatus::Queued => {}
     }
-    let relaxed = target.lane == Lane::Relaxed;
-    let media = media_of(&target.model);
-    let day_start = now
-        .date_naive()
-        .and_hms_opt(0, 0, 0)
-        .map_or(now, |midnight| midnight.and_utc());
     let mut running = 0_u32;
     let mut older_waiting = false;
-    let mut counted_waiting = false;
-    let mut started_today = 0_u32;
-    let mut last_start: Option<DateTime<Utc>> = None;
     for other in team_items.filter(|other| other.id != target.id) {
-        let other_relaxed = other.lane == Lane::Relaxed;
-        if other.status == ItemStatus::Running && other_relaxed == relaxed {
-            running += 1;
-        }
-        if other.status == ItemStatus::Queued && !other_relaxed {
-            counted_waiting = true;
-            if (other.created_at, other.id) < (target.created_at, target.id) {
+        match other.status {
+            ItemStatus::Running => running += 1,
+            ItemStatus::Queued if (other.created_at, other.id) < (target.created_at, target.id) => {
                 older_waiting = true;
             }
-        }
-        if other.status == ItemStatus::Queued
-            && other_relaxed
-            && relaxed
-            && (other.created_at, other.id) < (target.created_at, target.id)
-        {
-            older_waiting = true;
-        }
-        if other_relaxed && let Some(started) = other.started_at {
-            last_start = last_start.max(Some(started));
-            if started >= day_start && media_of(&other.model) == media {
-                started_today += 1;
-            }
+            _ => {}
         }
     }
-    let start = if relaxed {
-        !older_waiting
-            && relaxed_turn(
-                media,
-                slots.seats,
-                RelaxedQueue {
-                    running,
-                    metered_waiting: counted_waiting,
-                    started_today,
-                    last_start,
-                },
-                now,
-            ) == RelaxedTurn::Start
-    } else {
-        !older_waiting && slots.parallel.is_none_or(|limit| running < limit)
-    };
-    if start {
+    if !older_waiting && slots.parallel.is_none_or(|limit| running < limit) {
         ItemClaim::Started(target.clone())
     } else {
         ItemClaim::Waiting
@@ -627,13 +567,11 @@ const SELECT_ITEM: &str = concat!("select ", item_columns!(), " from lab_items w
 const COUNT_ACTIVE: &str =
     "select count(*) as total from lab_items where status in ('queued', 'running')";
 
-/// What a slot claim weighs: the team's items in flight, and its relaxed items started since
-/// `$1` (the UTC day's start), for the daily ceiling and the spacing.
+/// What a slot claim weighs: the team's items in flight.
 const SLOT_ITEMS: &str = concat!(
     "select ",
     item_columns!(),
-    " from lab_items where status in ('queued', 'running') \
-       or (lane = 'relaxed' and started_at >= $1)"
+    " from lab_items where status in ('queued', 'running')"
 );
 
 /// Serialises slot claims within one team for the rest of the transaction, so two workers cannot
@@ -953,20 +891,15 @@ pub async fn claim_item(
         .await?;
     let found = item(scope, id).await?;
     if found.status != ItemStatus::Queued {
-        return Ok(decide(&found, std::iter::empty(), slots, at));
+        return Ok(decide(&found, std::iter::empty(), slots));
     }
-    let day_start = at
-        .date_naive()
-        .and_hms_opt(0, 0, 0)
-        .map_or(at, |midnight| midnight.and_utc());
     let team_items = sqlx::query(SLOT_ITEMS)
-        .bind(day_start)
         .fetch_all(scope.conn())
         .await?
         .iter()
         .map(map_item)
         .collect::<Result<Vec<_>>>()?;
-    if decide(&found, team_items.iter(), slots, at) == ItemClaim::Waiting {
+    if decide(&found, team_items.iter(), slots) == ItemClaim::Waiting {
         return Ok(ItemClaim::Waiting);
     }
     let row = sqlx::query(CLAIM_ITEM)
@@ -1216,7 +1149,6 @@ mod tests {
             ("INSERT_RUN", INSERT_RUN),
             ("INSERT_ITEM", INSERT_ITEM),
             ("CLAIM_ITEM", CLAIM_ITEM),
-            ("SLOT_ITEMS", SLOT_ITEMS),
             ("FINISH_ITEM", FINISH_ITEM),
             ("FAIL_ITEM", FAIL_ITEM),
             ("INSERT_LOOK", INSERT_LOOK),
@@ -1492,139 +1424,61 @@ mod tests {
     fn slots(parallel: u32) -> Slots {
         Slots {
             parallel: Some(parallel),
-            seats: 1,
         }
-    }
-
-    fn noon() -> DateTime<Utc> {
-        DateTime::from_timestamp(1_797_163_200, 0).expect("an instant")
     }
 
     #[test]
     fn items_take_slots_in_creation_order_up_to_the_limit() {
-        let now = noon();
         let mut items = [queued(1, 10), queued(2, 10), queued(3, 11)];
         for index in 0..2 {
-            let claim = decide(&items[index], items.iter(), slots(2), now);
+            let claim = decide(&items[index], items.iter(), slots(2));
             assert!(matches!(claim, ItemClaim::Started(_)), "{index}: {claim:?}");
             items[index].status = ItemStatus::Running;
         }
         assert_eq!(
-            decide(&items[2], items.iter(), slots(2), now),
+            decide(&items[2], items.iter(), slots(2)),
             ItemClaim::Waiting,
             "both slots taken"
         );
         items[0].status = ItemStatus::Succeeded;
         assert!(matches!(
-            decide(&items[2], items.iter(), slots(2), now),
+            decide(&items[2], items.iter(), slots(2)),
             ItemClaim::Started(_)
         ));
 
         // A younger item never jumps an older one that is still waiting.
         let fresh = [queued(5, 20), queued(4, 21)];
         assert!(matches!(
-            decide(&fresh[0], fresh.iter(), slots(2), now),
+            decide(&fresh[0], fresh.iter(), slots(2)),
             ItemClaim::Started(_)
         ));
         assert_eq!(
-            decide(&fresh[1], fresh.iter(), slots(2), now),
+            decide(&fresh[1], fresh.iter(), slots(2)),
             ItemClaim::Waiting
         );
         // A running item resumes its own slot; a finished one is finished.
         let mut resumed = queued(6, 30);
         resumed.status = ItemStatus::Running;
         assert!(matches!(
-            decide(&resumed, [].iter(), slots(0), now),
+            decide(&resumed, [].iter(), slots(0)),
             ItemClaim::Started(_)
         ));
         resumed.status = ItemStatus::Failed;
         assert!(matches!(
-            decide(&resumed, [].iter(), slots(9), now),
+            decide(&resumed, [].iter(), slots(9)),
             ItemClaim::Finished(_)
         ));
     }
 
     #[test]
     fn billing_off_has_no_parallel_limit() {
-        let now = noon();
         let mut items: Vec<LabItem> = (1..=40).map(|n| queued(n, 10)).collect();
         for item in &mut items[..39] {
             item.status = ItemStatus::Running;
         }
-        let unlimited = Slots {
-            parallel: None,
-            seats: 1,
-        };
+        let unlimited = Slots { parallel: None };
         assert!(matches!(
-            decide(&items[39], items.iter(), unlimited, now),
-            ItemClaim::Started(_)
-        ));
-    }
-
-    fn relaxed(id: u128, at: i64) -> LabItem {
-        let mut item = queued(id, at);
-        item.model = "black-forest-labs/flux-3-image-klein".to_owned();
-        item.tier = "1K".to_owned();
-        item.lane = Lane::Relaxed;
-        item
-    }
-
-    #[test]
-    fn relaxed_items_run_one_at_a_time_after_counted_items() {
-        let now = noon();
-        let mut items = [relaxed(1, 10), relaxed(2, 11)];
-        assert!(matches!(
-            decide(&items[0], items.iter(), slots(4), now),
-            ItemClaim::Started(_)
-        ));
-        items[0].status = ItemStatus::Running;
-        items[0].started_at = Some(now);
-        assert_eq!(
-            decide(&items[1], items.iter(), slots(4), now),
-            ItemClaim::Waiting,
-            "one relaxed slot"
-        );
-        // A relaxed item does not take a counted slot.
-        let counted = queued(3, 12);
-        let all = [items[0].clone(), items[1].clone(), counted.clone()];
-        assert!(matches!(
-            decide(&counted, all.iter(), slots(1), now),
-            ItemClaim::Started(_)
-        ));
-        // A waiting counted item goes first.
-        items[0].status = ItemStatus::Succeeded;
-        let all = [items[0].clone(), items[1].clone(), counted];
-        assert_eq!(
-            decide(&items[1], all.iter(), slots(1), now),
-            ItemClaim::Waiting
-        );
-    }
-
-    #[test]
-    fn past_the_daily_ceiling_relaxed_items_wait_ten_minutes() {
-        let now = noon();
-        let mut done: Vec<LabItem> = (1..=300)
-            .map(|n| {
-                let mut item = relaxed(n, 10);
-                item.status = ItemStatus::Succeeded;
-                item.started_at = Some(now - chrono::TimeDelta::minutes(5));
-                item
-            })
-            .collect();
-        let next = relaxed(1_000, 20);
-        done.push(next.clone());
-        assert_eq!(
-            decide(&next, done.iter(), slots(1), now),
-            ItemClaim::Waiting,
-            "300 images today and the last one five minutes ago"
-        );
-        assert!(matches!(
-            decide(
-                &next,
-                done.iter(),
-                slots(1),
-                now + chrono::TimeDelta::minutes(5)
-            ),
+            decide(&items[39], items.iter(), unlimited),
             ItemClaim::Started(_)
         ));
     }

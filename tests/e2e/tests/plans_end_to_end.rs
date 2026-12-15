@@ -1,12 +1,12 @@
 //! A plan from the customer's side: Stripe's webhook puts the team on a plan, `GET /usage` shows a
 //! share of the month and never an amount, a run is held against it, a used-up month refuses with
-//! `402 usage_limit_reached`, and an unlimited model still runs.
+//! `402 usage_limit_reached` for every model, an image as much as a video.
 
 use looptake_core::Clock as _;
 use looptake_e2e::World;
 use serde_json::json;
 
-const UNLIMITED_IMAGE: &str = "black-forest-labs/flux-3-image-klein";
+const CHEAP_IMAGE: &str = "black-forest-labs/flux-3-image-klein";
 const METERED_VIDEO: &str = "bytedance/seedance-2.5";
 
 fn subscription(world: &World, team: looptake_core::TeamId, key: &str) -> serde_json::Value {
@@ -26,7 +26,7 @@ fn subscription(world: &World, team: looptake_core::TeamId, key: &str) -> serde_
 
 fn run(model: &str, tier: &str) -> serde_json::Value {
     let prompt = "A raccoon wipes a steam wand in a small cafe.";
-    if model == UNLIMITED_IMAGE {
+    if model == CHEAP_IMAGE {
         json!({ "kind": "image", "prompt": prompt, "models": [model], "tier": tier })
     } else {
         json!({ "kind": "video", "prompt": prompt, "models": [model], "tier": tier, "seconds": 4 })
@@ -34,7 +34,7 @@ fn run(model: &str, tier: &str) -> serde_json::Value {
 }
 
 #[tokio::test]
-async fn a_subscription_sets_the_month_and_a_used_up_month_leaves_only_unlimited_models() {
+async fn a_subscription_sets_the_month_and_a_used_up_month_refuses_every_job() {
     let world = World::new();
     let account = world.sign_up_empty("owner@plans.example").await;
     let refused_key = world
@@ -76,7 +76,7 @@ async fn a_subscription_sets_the_month_and_a_used_up_month_leaves_only_unlimited
     assert_eq!(usage.data()["plan"]["id"], "plus");
     assert_eq!(
         usage.data()["balance"],
-        json!({ "used": 0, "total": 2_200, "left": 2_200 })
+        json!({ "used": 0, "total": 1_800, "left": 1_800 })
     );
     let text = usage.body().to_string();
     assert!(
@@ -114,12 +114,11 @@ async fn a_subscription_sets_the_month_and_a_used_up_month_leaves_only_unlimited
     assert_eq!(refused.status, 402, "{}", refused.body());
     assert_eq!(refused.error_type().as_deref(), Some("usage_limit_reached"));
 
-    // ── an unlimited model still runs, in the relaxed lane ────────────────
-    let relaxed = world
-        .post(&key, "/api/v1/lab/runs", run(UNLIMITED_IMAGE, "1K"))
+    // ── a cheap image takes credits too ───────────────────────────────────
+    let image = world
+        .post(&key, "/api/v1/lab/runs", run(CHEAP_IMAGE, "1K"))
         .await;
-    assert_eq!(relaxed.status, 202, "{}", relaxed.body());
-    assert_eq!(relaxed.data()["items"][0]["lane"], "relaxed");
+    assert_eq!(image.status, 402, "{}", image.body());
 
     let used_up = world.get(&key, "/api/v1/usage").await;
     assert_eq!(used_up.data()["balance"]["left"], json!(0));

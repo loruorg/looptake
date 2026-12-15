@@ -550,8 +550,7 @@ fn hint_for(kind: ApiErrorType, rate_limit: RateLimitInfo) -> Option<String> {
                 .to_owned(),
         ),
         ApiErrorType::UsageLimitReached => Some(
-            "Nothing was reserved. Run it on an unlimited model, use your own provider keys, \
-             upgrade, or wait for the reset."
+            "Nothing was reserved. Use your own provider keys, upgrade, or wait for the reset."
                 .to_owned(),
         ),
         ApiErrorType::EmailUnverified => Some(

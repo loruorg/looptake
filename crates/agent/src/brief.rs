@@ -262,8 +262,7 @@ pub fn tools() -> Vec<ToolSpec> {
         },
         ToolSpec {
             name: "usage",
-            description: "How much of the team's month is used, when it resets, and which models \
-                          its plan runs unlimited.",
+            description: "How much of the team's month is used, and when it resets.",
             parameters: json!({"type": "object", "properties": {}, "additionalProperties": false}),
         },
         ToolSpec {
@@ -483,8 +482,7 @@ pub fn system_prompt() -> String {
          list_recipes, and keep the total at or under it. Put the budget you read in \
          `budgetUsd`, or null when none was stated.\n\
          - A run holds 1.5 times its price until the receipt. When the plan is large, check \
-         usage, and say so when what is left of the month cannot cover it. Prefer the plan's \
-         unlimited models when they suit the brief.\n\
+         usage, and say so when what is left of the month cannot cover it.\n\
          - Prefer Draft first: propose drafts (`draft: true`), so the customer can compare and \
          then finish the best one at full quality.\n\
          - Pick models with advise. One to three models per card; more only when the budget \

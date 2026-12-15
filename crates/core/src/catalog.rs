@@ -517,12 +517,65 @@ pub fn provider_usd(model: &CatalogModel, input: &QuoteInput) -> f64 {
     (usd + pictures).max(model.price.minimum_usd.unwrap_or(0.0))
 }
 
-/// What one job uses, in micro-USD: the provider's list price, rounded up.
+/// What one job costs, in micro-USD of provider price: the list price, rounded up. Under a plan
+/// it takes [`crate::usage::price_credits`] of it.
 ///
 /// The one quote: the API, the Lab's holds, the Brief and the flat usage kinds all read it.
 #[must_use]
 pub fn quote_micros(model: &CatalogModel, input: &QuoteInput) -> i64 {
     crate::usage::micros_for_usd(provider_usd(model, input))
+}
+
+/// One row of the credit table: what one unit of a model at a tier takes, in credits.
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreditRate {
+    pub model: &'static str,
+    pub kind: ModelKind,
+    /// A second, an image, 1,000 characters, a minute or a track.
+    pub unit: PriceUnit,
+    pub tier: &'static str,
+    /// Whether the rate is with sound. A model that prices sound apart has a row for each.
+    pub audio: bool,
+    /// Credits per unit, to the hundredth, rounded up. A job multiplies it by its units and
+    /// rounds up once, to a whole credit.
+    pub credits: f64,
+}
+
+/// The credit table: every model, tier and sound setting, in credits per unit. One rule for all
+/// of them, images and video alike: the real cost ([`crate::usage::real_cost`]) in credits.
+#[must_use]
+pub fn credit_table() -> Vec<CreditRate> {
+    let mut rows = Vec::new();
+    for model in &Catalog::get().models {
+        let sound = if model.price.audio_rates.is_some() {
+            vec![false, true]
+        } else {
+            vec![model.audio]
+        };
+        for tier in model.price.rates.tiers() {
+            for &audio in &sound {
+                let micros = crate::usage::micros_for_usd(model.rate(tier, audio));
+                let per_hundredth = crate::usage::MICROS_PER_CREDIT / 100;
+                let hundredths =
+                    (crate::usage::real_cost(micros) + per_hundredth - 1) / per_hundredth;
+                #[expect(
+                    clippy::cast_precision_loss,
+                    reason = "a rate in hundredths of a credit is far below 2^52"
+                )]
+                let credits = hundredths as f64 / 100.0;
+                rows.push(CreditRate {
+                    model: &model.id,
+                    kind: model.kind,
+                    unit: model.price.unit,
+                    tier,
+                    audio,
+                    credits,
+                });
+            }
+        }
+    }
+    rows
 }
 
 #[cfg(test)]

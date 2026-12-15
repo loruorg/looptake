@@ -119,7 +119,7 @@ export interface LabItem {
   model: string;
   tier: string | null;
   status: ItemStatus;
-  /** `metered`, `relaxed` (an unlimited model, which counts for nothing) or `own_keys`. */
+  /** `metered` or `own_keys`. Items from before 2026-12-15 may be `relaxed`, the removed unlimited queue. */
   lane: string | null;
   /** The provider's receipt, in USD: what the item used of the plan, unless its lane is free. */
   providerUsd: number | null;

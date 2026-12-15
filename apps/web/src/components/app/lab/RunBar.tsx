@@ -69,7 +69,7 @@ const RunBar = forwardRef<HTMLDivElement, Props>(function RunBar(props, ref) {
             ) : estimate.usd === 0 ? (
               'Uses nothing'
             ) : (
-              shareLine(share, estimate.items.length)
+              shareLine(share)
             )}
           </span>
         </p>

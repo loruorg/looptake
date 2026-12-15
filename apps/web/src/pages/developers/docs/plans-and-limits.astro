@@ -3,13 +3,14 @@ import Docs from '../../../layouts/Docs.astro';
 import Code from '../../../components/Code.astro';
 import {
   CLAIMS,
-  FAIR_USE_TEXT,
+  CREDIT_RULE_TEXT,
   FREE_ACTIONS,
   PAST_DUE_GRACE_DAYS,
   TEAM_LIMITS,
   quotaLabel,
 } from '../../../data/plans';
-import { CLOUD_PLANS, REFERENCE_JOBS, unlimitedText } from '../../../data/cloudPlans';
+import { CLOUD_PLANS, REFERENCE_JOBS } from '../../../data/cloudPlans';
+import { CREDIT_TABLE } from '../../../data/plans.gen';
 import { ERROR_TYPES } from '../../../data/api-spec';
 import { HOLD_FACTOR } from '../../../lib/director';
 import { API_BASE } from '../../../lib/site';
@@ -17,7 +18,7 @@ import { API_BASE } from '../../../lib/site';
 const toc = [
   { id: 'plans', label: 'Plans' },
   { id: 'credits', label: 'Credits' },
-  { id: 'unlimited', label: 'Unlimited models' },
+  { id: 'table', label: 'Credit table' },
   { id: 'billing', label: 'Billing' },
   { id: 'self-hosted', label: 'Self-hosted' },
   { id: 'free', label: 'Free' },
@@ -55,6 +56,19 @@ const QUOTA_ROWS: readonly { label: string; value: string }[] = [
 ];
 
 const sold = CLOUD_PLANS.filter((plan) => plan.monthly !== null);
+
+/** The credit table's image and video rows, one per model and tier, sound beside the rate without. */
+const TABLE_ROWS = (['video', 'image'] as const).flatMap((kind) => {
+  const rows = CREDIT_TABLE.filter((row) => row.kind === kind);
+  const keys = [...new Set(rows.map((row) => `${row.model}|${row.tier}`))];
+  return keys.map((key) => {
+    const [model, tier] = key.split('|') as [string, string];
+    const of = (audio: boolean) => rows.find((row) => row.model === model && row.tier === tier && row.audio === audio)?.credits;
+    return { kind, model, tier, silent: of(false), sound: of(true) };
+  });
+});
+
+const rate = (credits: number | undefined) => (credits === undefined ? '' : credits.toLocaleString('en-US', { maximumFractionDigits: 2 }));
 ---
 
 <Docs slug="plans-and-limits" toc={toc}>
@@ -99,52 +113,64 @@ const sold = CLOUD_PLANS.filter((plan) => plan.monthly !== null);
 
   <h2 id="credits">Credits</h2>
   <p>
-    Each plan gives credits every month. Every model job takes credits by its list price: video by
-    the second, images by the picture, speech by the character. The app, the API, the CLI and MCP
-    show the credits of a job before it runs, and the month as used of total credits. Credits reset
-    each period, and a yearly plan resets on the same day each month. There are no top-ups and no
-    credit packs.
+    Each plan gives credits every month. {CREDIT_RULE_TEXT} Video is priced by the second, images
+    by the picture, speech by the character. The app, the API, the CLI and MCP show the credits of a
+    job before it runs, and the month as used of total credits. Credits reset each period, and a
+    yearly plan resets on the same day each month. There are no top-ups and no credit packs.
   </p>
   <ul>
     {
       REFERENCE_JOBS.map((job) => (
         <li>
-          {job.id === 'image' ? `An image at ${job.tier}` : `A ${job.seconds} s video at ${job.tier}${job.id === 'video' ? ' with sound' : ', fast'}`}:{' '}
-          about {job.credits.toLocaleString('en-US')} credits
+          {job.id === 'image' ? `An image at ${job.tier}` : `A ${job.seconds} s video at ${job.tier} with sound`} on the
+          default model: {job.credits.toLocaleString('en-US')} credits
         </li>
       ))
     }
   </ul>
   <p>
     {CLAIMS.billing} A job holds {HOLD_FACTOR} times its quote while it runs, so parallel jobs cannot
-    use more than is left. It settles at the provider’s receipt, and the rest is released.
+    use more than is left. It settles at the credits it showed, or at the provider’s bill when that is
+    higher, and the rest is released.
   </p>
   <p>
     When the month’s credits are used up, a job answers <code>402 usage_limit_reached</code> and nothing runs.
-    Then run on an unlimited model, use your own provider keys, upgrade, or wait for the reset. There
-    is no overage and no top-up. Jobs on your own provider keys use no credits.
+    Then use your own provider keys, upgrade, or wait for the reset. There is no overage and no
+    top-up. Jobs on your own provider keys use no credits.
   </p>
-  <p>The language-model calls below take credits at their receipt.</p>
+  <p>The language-model calls below take credits by the same rule, at their bill, at least one credit.</p>
   <ul>{LANGUAGE_MODEL_ENDPOINTS.map((e) => <li><code>{e}</code></li>)}</ul>
 
-  <h2 id="unlimited">Unlimited models</h2>
+  <h2 id="table">Credit table</h2>
   <p>
-    Paid plans run some models without credits, at the settings below. {FAIR_USE_TEXT}
-    Relaxed jobs run after other jobs. See the <a href="/terms">terms</a>.
+    Credits per second of video and per image, for each model and tier. A job multiplies the rate by
+    its seconds or pictures and rounds up once. <code>looptake pricing --json</code> prints every
+    row, speech and transcription included.
   </p>
-  <ul>
-    {
-      sold
-        .filter((plan) => plan.unlimited.length > 0)
-        .map((plan) => (
-          <li>
-            <strong>{plan.name}</strong>:{' '}
-            {plan.unlimited.map(unlimitedText).join(', ')}
-          </li>
-        ))
-    }
-  </ul>
-  <p><code>GET /usage</code> lists the unlimited models of your plan by id.</p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Credit table">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          <th scope="col">Tier</th>
+          <th scope="col" class="lt-num">Credits</th>
+          <th scope="col" class="lt-num">With sound</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          TABLE_ROWS.map((row) => (
+            <tr>
+              <th scope="row"><code>{row.model}</code></th>
+              <td>{row.tier}{row.kind === 'video' ? ', a second' : ', an image'}</td>
+              <td class="lt-num">{rate(row.silent)}</td>
+              <td class="lt-num">{rate(row.sound)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
 
   <h2 id="billing">Billing</h2>
   <p>
@@ -177,8 +203,8 @@ const sold = CLOUD_PLANS.filter((plan) => plan.monthly !== null);
   <h2 id="read">Read the usage</h2>
   <p>
     <code>GET /usage</code> needs <code>usage:read</code>. It returns the plan, the period, the
-    <code>balance</code> in credits (<code>used</code>, <code>total</code>, <code>left</code>), the
-    unlimited models, and the credits and about how many more of a few common jobs fit.
+    <code>balance</code> in credits (<code>used</code>, <code>total</code>, <code>left</code>), and
+    the credits and about how many more of a few common jobs fit.
     <code>GET /me</code> shows the same summary. <code>GET /billing/invoices</code> lists the Stripe
     invoices.
   </p>
