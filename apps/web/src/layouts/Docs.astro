@@ -35,7 +35,15 @@ const { prev, next } = docNeighbours(slug);
   <PageHero title={doc.title} lede={doc.lede} />
 
   <div class="lt-rail lt-docs">
-    <nav class="lt-docs-side" aria-label="Documentation">
+    <details class="lt-docs-side">
+      <summary class="lt-docs-menu">
+        <span class="lt-docs-menu-label">Documentation</span>
+        <span class="lt-docs-menu-here">{doc.label}</span>
+        <svg class="lt-docs-menu-mark" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 5.25 7 9.25l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </summary>
+      <nav class="lt-docs-nav" aria-label="Documentation">
       {
         DOC_GROUPS.map((group) => (
           <div class="lt-docs-group">
@@ -64,7 +72,8 @@ const { prev, next } = docNeighbours(slug);
           <li><a class="lt-docs-link" href={REFERENCE.href}>{REFERENCE.label}</a></li>
         </ul>
       </div>
-    </nav>
+      </nav>
+    </details>
 
     <div class="lt-docs-main">
       {
@@ -114,9 +123,70 @@ const { prev, next } = docNeighbours(slug);
     max-height: calc(100svh - var(--lt-space-24));
     overflow-y: auto;
     overscroll-behavior: contain;
+    padding-right: var(--lt-space-2);
+  }
+
+  .lt-docs-nav {
     display: grid;
     gap: var(--lt-space-8);
-    padding-right: var(--lt-space-2);
+  }
+
+  /*
+    The sidebar is a closed menu on a phone and a plain list on a wide screen. A wide screen hides
+    the summary and shows the content of the closed element. A browser that cannot do that keeps
+    the menu.
+  */
+  .lt-docs-menu {
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-3);
+    min-height: 3rem;
+    padding: var(--lt-space-2) var(--lt-space-4);
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
+    font-size: var(--lt-step-ui);
+    color: var(--lt-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .lt-docs-menu::-webkit-details-marker {
+    display: none;
+  }
+
+  .lt-docs-menu-label {
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-docs-menu-here {
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lt-docs-menu-mark {
+    flex: none;
+    margin-left: auto;
+    color: var(--lt-ink-dim);
+    transition: transform var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-docs-side[open] .lt-docs-menu-mark {
+    transform: rotate(180deg);
+  }
+
+  @supports selector(::details-content) {
+    @media (width > 64rem) {
+      .lt-docs-menu {
+        display: none;
+      }
+
+      .lt-docs-side::details-content {
+        content-visibility: visible;
+      }
+    }
   }
 
   .lt-docs-side ul {
@@ -165,10 +235,9 @@ const { prev, next } = docNeighbours(slug);
   }
 
   .lt-docs-toc {
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     background: var(--lt-surface);
-    padding: var(--lt-space-4) var(--lt-space-6);
+    padding: var(--lt-space-3) var(--lt-space-5);
     margin-bottom: var(--lt-space-12);
     max-width: var(--lt-measure);
   }
@@ -179,25 +248,25 @@ const { prev, next } = docNeighbours(slug);
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--lt-space-2) var(--lt-space-6);
-    counter-reset: toc;
+    column-gap: var(--lt-space-6);
   }
 
   .lt-docs-toc li {
-    counter-increment: toc;
     font-size: var(--lt-step-label);
   }
 
-  .lt-docs-toc li::before {
-    content: counter(toc, decimal-leading-zero);
-    font-family: var(--lt-font-mono);
-    color: var(--lt-mark);
-    margin-right: var(--lt-space-2);
-  }
-
   .lt-docs-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
     color: var(--lt-ink-dim);
     text-decoration: none;
+  }
+
+  @media (pointer: coarse) {
+    .lt-docs-toc a {
+      min-height: 2.75rem;
+    }
   }
 
   .lt-docs-toc a:hover {
@@ -224,8 +293,6 @@ const { prev, next } = docNeighbours(slug);
     grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
     gap: var(--lt-space-4);
     margin-top: var(--lt-space-24);
-    padding-top: var(--lt-space-8);
-    border-top: 1px solid var(--lt-line);
     max-width: 46rem;
   }
 
@@ -233,10 +300,8 @@ const { prev, next } = docNeighbours(slug);
     display: grid;
     gap: var(--lt-space-1);
     padding: var(--lt-space-4) var(--lt-space-6);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
-    box-shadow: var(--lt-shadow-xs);
+    background: var(--lt-surface);
     text-decoration: none;
   }
 
@@ -256,10 +321,10 @@ const { prev, next } = docNeighbours(slug);
 
 
 
-  /* Narrow screens: the sidebar becomes a wrapped strip above the article, same DOM order. */
+  /* Narrow screens: the sidebar is a menu above the article, same DOM order. */
   @media (max-width: 64rem) {
     .lt-docs {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--lt-space-8);
     }
 
@@ -267,26 +332,19 @@ const { prev, next } = docNeighbours(slug);
       position: static;
       max-height: none;
       overflow: visible;
-      gap: var(--lt-space-6);
-      padding-bottom: var(--lt-space-6);
-      border-bottom: 1px solid var(--lt-line);
+      padding-right: 0;
     }
 
-    .lt-docs-side ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--lt-space-2);
+    .lt-docs-nav {
+      grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+      gap: var(--lt-space-6);
+      padding: var(--lt-space-6) var(--lt-space-4) var(--lt-space-2);
     }
 
     .lt-docs-link {
-      margin-left: 0;
-      border: 1px solid var(--lt-line);
-      border-radius: 999px;
-      padding: var(--lt-space-1) var(--lt-space-3);
-    }
-
-    .lt-docs-link-here {
-      border-color: var(--lt-muted);
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
     }
   }
 </style>

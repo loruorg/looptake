@@ -51,10 +51,12 @@ const mcpConfig = `{
   />
 
   <Section title="ViceVox" narrow id="vicevox">
+    <div class="lt-prose">
     <p>On the Accounts page in Looptake, select Connect ViceVox and approve Looptake in ViceVox. Or paste a ViceVox API key with permission to read content, upload media and publish. Then choose the accounts to use. Looptake stores the tokens encrypted.</p>
     <p>Looptake sends each video, its caption and its settings to ViceVox at the time you set, and reads the view, like, comment and share counts of the posts it published. It reads no messages.</p>
     <p>ViceVox publishes to TikTok, Instagram Reels and YouTube Shorts, and to Facebook, LinkedIn, Pinterest, Reddit, X, Threads, Bluesky, Mastodon and Discord.</p>
     <p><a href="/app/accounts">Connect through ViceVox</a></p>
+    </div>
   </Section>
 
   <Section title="TikTok, Instagram and YouTube" lede="Looptake checks each video against the network's limits before it renders." raised id="platforms">
@@ -66,7 +68,7 @@ const mcpConfig = `{
         <thead>
           <tr>
             <th scope="col">Limit</th>
-            {PLATFORM_INFO.map((p) => <th scope="col">{p.short}</th>)}
+            {PLATFORM_INFO.map((p) => <th scope="col" class="lt-num">{p.short}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -88,7 +90,7 @@ const mcpConfig = `{
   </Section>
 
   <Section title="For developers and AI agents" lede="Anything you can click in the app, you can do from code." id="developers">
-    <div class="lt-grid" data-stagger>
+    <div class="lt-grid-even" data-stagger>
       <LinkCard href="/developers/reference" title="REST API" blurb={`Scoped keys starting ${API_KEY_PREFIX}, idempotent writes, OpenAPI 3.1.`} meta="HTTP" />
       <LinkCard href="/developers/docs/cli" title="CLI" blurb={`npx ${CLI_PACKAGE}. --json for scripts, --wait for CI.`} meta="npm" />
       <LinkCard href="/developers/docs/mcp" title="MCP server" blurb={`Hosted at ${MCP_URL}, or local with npx ${MCP_PACKAGE}.`} meta="MCP" />
@@ -133,7 +135,7 @@ const mcpConfig = `{
   <Section title="CSV import" raised narrow id="csv">
     <p data-reveal>
       One row per video, up to {IMPORT_MAX_ROWS} rows per file. Make videos in bulk in the app, or schedule finished
-      ones (caption, video URL, time, hashtags) through the <a href="/developers/reference">API</a>. Good for
+      ones (caption, video URL, time, hashtags) through the <a href="/developers/reference">API</a>. Good for{' '}
       <a href="/for/agencies">agencies</a> planning a month per client.
     </p>
   </Section>

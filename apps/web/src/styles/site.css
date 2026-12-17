@@ -648,10 +648,11 @@
   background: var(--lt-surface);
 }
 
-/* On a raised section a card or question goes one step lighter, or it vanishes into the ground. */
-.lt-site .lt-section-raised .lt-card,
-.lt-site .lt-section-raised .lt-faq {
-  background: var(--lt-muted);
+/* On a grey band or a tool panel, a raised thing (a card, a question, a code block, a quiet button)
+   goes one grey step lighter, or it melts into the grey it sits on. */
+.lt-site .lt-section-raised > .lt-rail,
+.lt-site .lt-tool-panel > * {
+  --lt-surface: var(--lt-muted);
 }
 
 .lt-site .lt-frame,

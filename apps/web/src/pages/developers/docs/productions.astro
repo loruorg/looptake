@@ -88,7 +88,7 @@ const series = `curl -X POST "${API_BASE}/series" \\
   <h2 id="start">Start one</h2>
   <p>
     Pick a template from <code>GET /productions/templates</code>: series episode, micro-drama, character skit, UGC
-    ad, product film, music video, explainer, trailer, faceless story or documentary montage. Cast Elements from
+    ad, product film, music video, explainer, trailer, faceless story or documentary montage. Cast Elements from{' '}
     <code>GET /elements</code> by id. The script stage starts at once.
   </p>
   <Code lang="bash" code={start} />
@@ -98,7 +98,7 @@ const series = `curl -X POST "${API_BASE}/series" \\
   <h2 id="approve">Approve and revise</h2>
   <p>
     When a stage waits for you, approve it or run it again with notes. A stage run again marks every later stage
-    that ran <code>stale</code>. You can also edit the script or the storyboard with
+    that ran <code>stale</code>. You can also edit the script or the storyboard with{' '}
     <code>PATCH /productions/{'{id}'}</code> and the revision you read.
   </p>
   <Code lang="bash" code={approve} />
@@ -128,16 +128,16 @@ const series = `curl -X POST "${API_BASE}/series" \\
 
   <h2 id="series">Series</h2>
   <p>
-    A series keeps a bible: the premise, the tone, the recurring cast, running jokes and rules. Make an episode with
+    A series keeps a bible: the premise, the tone, the recurring cast, running jokes and rules. Make an episode with{' '}
     <code>seriesId</code>; it gets the next number and its Director writes from the bible.
   </p>
   <Code lang="bash" code={series} />
 
   <h2 id="mcp">With MCP</h2>
   <p>
-    An agent runs the same loop with <code>looptake_create_production</code>, <code>looptake_get_production</code>,
-    <code>looptake_approve_stage</code>, <code>looptake_run_stage</code>, <code>looptake_retake</code>,
-    <code>looptake_pick_take</code>, <code>looptake_update_timeline</code>,
+    An agent runs the same loop with <code>looptake_create_production</code>, <code>looptake_get_production</code>,{' '}
+    <code>looptake_approve_stage</code>, <code>looptake_run_stage</code>, <code>looptake_retake</code>,{' '}
+    <code>looptake_pick_take</code>, <code>looptake_update_timeline</code>,{' '}
     <code>looptake_export_production</code> and <code>looptake_publish_production</code>. Tools that spend or post
     ask the person first.
   </p>

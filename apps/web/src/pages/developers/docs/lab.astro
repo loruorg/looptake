@@ -293,9 +293,9 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     whether they clone a voice (<code>voiceCloning</code>) or voice a dialogue
     (<code>multiSpeaker</code>). It needs no key. The list price is what a job uses of a plan: there
     is no markup. A job on a plan takes that price plus a 5.5% payment fee in credits, one credit to the
-    cent, rounded up once. <code>POST /models/quote</code> answers the credits one job takes before it runs:
-    <code>usage.lane</code> (<code>metered</code>, or <code>own_keys</code> on the team’s own key),
-    <code>usage.credits</code> and <code>usage.moreLikeThis</code>, or
+    cent, rounded up once. <code>POST /models/quote</code> answers the credits one job takes before it runs:{' '}
+    <code>usage.lane</code> (<code>metered</code>, or <code>own_keys</code> on the team’s own key),{' '}
+    <code>usage.credits</code> and <code>usage.moreLikeThis</code>, or{' '}
     <code>usage.costUsd</code> on a self-hosted server with billing off. Where a provider charges for the
     pictures a job sends, <code>price.imageInputUsd</code> is the price of one, and a run’s quote
     adds it once for each reference, frame and picture to edit. For a model that bills pictures by
@@ -306,22 +306,22 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   <h2 id="runs">Runs</h2>
   <p>
     <code>POST /lab/runs</code> runs one prompt on one to six models of one kind: image, video,
-    edit, upscale, avatar, <a href="#audio">speech, voice or music</a>,
-    <a href="#dub">dub</a>, <a href="#lipsync">lipsync</a>, <a href="#resync">resync</a>,
+    edit, upscale, avatar, <a href="#audio">speech, voice or music</a>,{' '}
+    <a href="#dub">dub</a>, <a href="#lipsync">lipsync</a>, <a href="#resync">resync</a>,{' '}
     <a href="#caption">caption</a>, <a href="#remix">remix</a>, <a href="#faceswap">faceswap</a>,
-    or an <a href="#image-tools">image tool</a>. Each model is one item. The
+    or an <a href="#image-tools">image tool</a>. Each model is one item. The{' '}
     <a href="#clip-tools">clip tools</a> run no model. Send the final prompt text: render the
     Director fields, the look and the camera moves into it first. One <code>tier</code> applies to every
-    model that offers it; the others use their default. Edit and upscale take the source clip in
-    <code>sourceVideoUrl</code> and its length in <code>seconds</code>. The call returns
-    <code>202</code>; poll <code>GET /lab/runs/{'{id}'}</code> until every item is
+    model that offers it; the others use their default. Edit and upscale take the source clip in{' '}
+    <code>sourceVideoUrl</code> and its length in <code>seconds</code>. The call returns{' '}
+    <code>202</code>; poll <code>GET /lab/runs/{'{id}'}</code> until every item is{' '}
     <code>succeeded</code> or <code>failed</code>. Outputs are in Looptake’s own storage.
   </p>
   <Code code={run} lang="bash" title="Request" />
   <Code code={poll} lang="bash" title="Poll" />
   <p>
     A team runs as many items at once as its plan allows: 1 on Free, up to 8 on Ultra, and more for
-    each seat on Team and Scale. Items past the limit wait as <code>queued</code>
+    each seat on Team and Scale. Items past the limit wait as <code>queued</code>{' '}
     and start in the order they were created as running items finish. Only a team with 100 items
     queued or running gets <code>429</code> with <code>Retry-After</code>.
   </p>
@@ -331,7 +331,7 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     Each item holds 1.5 times its quote before it runs: token billing and minimum billing on short
     clips can put the receipt above the list price. When the item finishes it counts at its quote,
     or at the provider’s receipt when that is higher, at most the hold, and the rest is released at
-    once. A failed item uses nothing. A run the month cannot cover is
+    once. A failed item uses nothing. A run the month cannot cover is{' '}
     <code>402 usage_limit_reached</code>, and nothing runs. The webhook <code>lab.item.finished</code> fires for
     each item that succeeds.
   </p>
@@ -339,7 +339,7 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   <h2 id="finish">Draft and Finish</h2>
   <p>
     <code>draft: true</code> runs each model at its cheapest tier. <code>POST
-    /lab/items/{'{id}'}/finish</code> re-runs a succeeded item at the model’s highest tier, or at
+    /lab/items/{'{id}'}/finish</code> re-runs a succeeded item at the model’s highest tier, or at{' '}
     <code>tier</code>, with the same prompt, seed and references. With <code>upscale: true</code> it
     sends the clip to the upscale model instead. A finish is a new run with one item.
   </p>
@@ -355,9 +355,9 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
 
   <h2 id="history">History, likes and downloads</h2>
   <p>
-    <code>GET /lab/runs</code> lists a workspace’s runs, newest first. It filters by
-    <code>kind</code> (several, separated by commas), <code>model</code>, <code>from</code> and
-    <code>to</code>, <code>failed</code>, <code>liked</code>, <code>downloaded</code> and
+    <code>GET /lab/runs</code> lists a workspace’s runs, newest first. It filters by{' '}
+    <code>kind</code> (several, separated by commas), <code>model</code>, <code>from</code> and{' '}
+    <code>to</code>, <code>failed</code>, <code>liked</code>, <code>downloaded</code> and{' '}
     <code>search</code> on the prompt. <code>pagination.total</code> counts the runs that pass the
     filters. Send <code>pagination.nextCursor</code> back as <code>cursor</code> for the next page:
     runs that start while you page do not move it. It is <code>null</code> on the last page.
@@ -365,7 +365,7 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   <Code code={history} lang="bash" title="Request" />
   <p>
     <code>PATCH /lab/items/{'{id}'}</code> marks a succeeded item. <code>liked</code> sets or clears
-    the mark, and the item’s copies in the asset library take it too. <code>downloaded: true</code>
+    the mark, and the item’s copies in the asset library take it too. <code>downloaded: true</code>{' '}
     stamps <code>downloadedAt</code>. An item that has not succeeded answers <code>409</code>.
   </p>
   <Code code={like} lang="bash" title="Request" />
@@ -377,7 +377,7 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
 
   <h2 id="share">Share links and embeds</h2>
   <p>
-    <code>POST /lab/items/{'{id}'}/share</code> makes a public link to a succeeded take, and
+    <code>POST /lab/items/{'{id}'}/share</code> makes a public link to a succeeded take, and{' '}
     <code>POST /assets/{'{id}'}/share</code> one to an image, video or audio asset. An item has no
     link until somebody shares it. <code>url</code> opens a page with the file, its title and its
     model, and the prompt when <code>showPrompt</code> is true. <code>embedUrl</code> is a player
@@ -398,17 +398,17 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   <p>
     <code>kind: "speech"</code> speaks <code>prompt</code> with one to six speech models.
     <code>voice</code> picks a stock voice that a model lists, and <code>voices</code> picks one per
-    model. <code>instructions</code> sets tone, pace and emotion on models whose
+    model. <code>instructions</code> sets tone, pace and emotion on models whose{' '}
     <code>params</code> has <code>instructions</code>. <code>voiceUrl</code> clones a voice from
-    10 to 30 seconds of one speaker, in place of a stock voice, on models with
-    <code>voiceCloning</code>. <code>turns</code>
+    10 to 30 seconds of one speaker, in place of a stock voice, on models with{' '}
+    <code>voiceCloning</code>. <code>turns</code>{' '}
     voices a dialogue of 2 to 40 turns, on models with <code>multiSpeaker</code>. On a model that
     lists no stock voices, every turn needs a <code>voice</code>, as its provider names them.
   </p>
   <Code code={speech} lang="bash" title="Request" />
   <p>
     <code>kind: "voice"</code> speaks a recording or a clip again in another voice. Send the source
-    in <code>sourceAudioUrl</code> or <code>sourceVideoUrl</code>, with its length in
+    in <code>sourceAudioUrl</code> or <code>sourceVideoUrl</code>, with its length in{' '}
     <code>seconds</code>, up to 300. <code>{DEFAULT_TRANSCRIBE_MODEL}</code> transcribes it, then
     each speech model speaks each segment again, fitted to its time slot.
   </p>
@@ -432,8 +432,8 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   <h2 id="dub">Language swap</h2>
   <p>
     Language swap, <code>kind: "dub"</code>, speaks a clip or a recording in other languages. It takes one speech
-    model and makes one item per tag in <code>languages</code>, 1 to 6. Send the source in
-    <code>sourceVideoUrl</code> or <code>sourceAudioUrl</code>, with its length in
+    model and makes one item per tag in <code>languages</code>, 1 to 6. Send the source in{' '}
+    <code>sourceVideoUrl</code> or <code>sourceAudioUrl</code>, with its length in{' '}
     <code>seconds</code>, up to 300. <code>sourceLanguage</code> is detected when you do not set
     it.
   </p>
@@ -442,7 +442,7 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     segment to fit its time slot, and the speech model speaks it. Each line is fitted with tempo
     between 0.85x and 1.25x and mixed over the original track, which plays at about -18 dB.
     <code>cloneVoice</code> speaks in the original speaker’s voice, cloned from a clean slice of the
-    source. It is on by default when the model has <code>voiceCloning</code> and no
+    source. It is on by default when the model has <code>voiceCloning</code> and no{' '}
     <code>voice</code> is set. <code>subtitles: true</code> burns subtitles in the target language
     into a clip.
   </p>
@@ -466,9 +466,9 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
 
   <h2 id="lipsync">Lipsync</h2>
   <p>
-    Lipsync, <code>kind: "lipsync"</code>, makes a portrait speak a recording. Send the portrait in
-    <code>firstFrame</code> (one face, looking at the camera), the recording in
-    <code>audioUrl</code>, and its length in <code>seconds</code>, 1 to 120. It runs on models tagged
+    Lipsync, <code>kind: "lipsync"</code>, makes a portrait speak a recording. Send the portrait in{' '}
+    <code>firstFrame</code> (one face, looking at the camera), the recording in{' '}
+    <code>audioUrl</code>, and its length in <code>seconds</code>, 1 to 120. It runs on models tagged{' '}
     <code>{LIPSYNC_TAG}</code>; <code>GET /models?tag={LIPSYNC_TAG}</code> lists them. <code>prompt</code> directs the motion,
     such as “Talk to the camera, small natural nods.” Without one, a short default is used.
     <code>aspectRatio</code> and <code>tier</code> work as on a video run.
@@ -480,9 +480,9 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   </p>
   <p>
     In place of a recording, send <code>script</code>, up to 1,800 characters.
-    <code>speechModel</code> says it first, <code>elevenlabs/eleven-v4</code> by default, in
+    <code>speechModel</code> says it first, <code>elevenlabs/eleven-v4</code> by default, in{' '}
     <code>voice</code>, a stock voice that model lists (default: its first). The length is then the
-    time the script takes to say, one second per {SPEECH_CHARS_PER_SECOND} characters, so
+    time the script takes to say, one second per {SPEECH_CHARS_PER_SECOND} characters, so{' '}
     <code>seconds</code> may be left out. The item also gives the spoken script as an MP3, and its
     quote adds the speech per character.
   </p>
@@ -502,13 +502,13 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     lipsync. <code>frameSeconds</code> picks the frame by its time in the clip. Without it,
     Looptake samples two frames a second with ffmpeg and takes the sharpest of those with the most
     face-coloured area near the centre. No model looks for the face, so check the frame.
-    <code>models</code> takes one model tagged <code>{LIPSYNC_TAG}</code> and defaults to
+    <code>models</code> takes one model tagged <code>{LIPSYNC_TAG}</code> and defaults to{' '}
     <code>heygen/avatar-iv</code>; <code>prompt</code> directs the motion.
   </p>
   <Code code={resync} lang="bash" title="Request" />
   <p>
     The item gives one video, as long as the speech, at the model’s ratio closest to the clip’s, and
-    the spoken script as an MP3 when there is one. Its <code>params</code> gain
+    the spoken script as an MP3 when there is one. Its <code>params</code> gain{' '}
     <code>frameSeconds</code> and <code>frameUrl</code>: the frame that was animated. The quote is
     the model per second of speech plus the script’s speech; picking the frame costs
     nothing. {resyncSeconds} seconds on the lip-sync model take
@@ -517,7 +517,7 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
 
   <h2 id="caption">Captions</h2>
   <p>
-    <code>kind: "caption"</code> burns subtitles into a clip. Send the clip in
+    <code>kind: "caption"</code> burns subtitles into a clip. Send the clip in{' '}
     <code>sourceVideoUrl</code> and its length in <code>seconds</code>, up to 300. The one
     transcriber in <code>models</code>, such as <code>{DEFAULT_TRANSCRIBE_MODEL}</code>, must be
     tagged <code>timestamps</code>: it hears each word’s time. The words are cut into short lines
@@ -525,10 +525,10 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   </p>
   <ul>
     <li>
-      <code>style</code>: <code>highlight</code> (the spoken word in the accent),
+      <code>style</code>: <code>highlight</code> (the spoken word in the accent),{' '}
       <code>pop</code> (words appear one at a time), <code>bounce</code> (the line rises in, the
-      spoken word grows), <code>typewriter</code> (letters appear as they are said),
-      <code>outline</code>, <code>box</code>, <code>glass</code>, <code>gradient</code>,
+      spoken word grows), <code>typewriter</code> (letters appear as they are said),{' '}
+      <code>outline</code>, <code>box</code>, <code>glass</code>, <code>gradient</code>,{' '}
       <code>neon</code> or <code>minimal</code>.
     </li>
     <li><code>position</code>: <code>bottom</code>, <code>middle</code> or <code>top</code>.</li>
@@ -540,9 +540,9 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   </ul>
   <Code code={caption} lang="bash" title="Request" />
   <p>
-    The item gives the captioned clip and keeps what it heard as <code>transcript</code>:
+    The item gives the captioned clip and keeps what it heard as <code>transcript</code>:{' '}
     <code>{'{language, lines: [{start, end, text, words}]}'}</code>, times in seconds. Edit the
-    lines and send them back as <code>lines</code> to burn them again. A run with
+    lines and send them back as <code>lines</code> to burn them again. A run with{' '}
     <code>lines</code> calls no model and costs nothing. Lines are in order, do not overlap, and
     hold at most 200 characters.
   </p>
@@ -554,8 +554,8 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
 
   <h2 id="remix">Remix</h2>
   <p>
-    <code>kind: "remix"</code> remakes a clip on models tagged <code>remix</code>;
-    <code>GET /models?tag=remix</code> lists them. Send the clip in <code>sourceVideoUrl</code> and its length in
+    <code>kind: "remix"</code> remakes a clip on models tagged <code>remix</code>;{' '}
+    <code>GET /models?tag=remix</code> lists them. Send the clip in <code>sourceVideoUrl</code> and its length in{' '}
     <code>seconds</code>, up to 30 and no longer than every model makes. The models fetch the clip
     and the picture, so both must be public URLs.
   </p>
@@ -600,32 +600,32 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   <h2 id="clip-tools">Clip tools</h2>
   <p>
     Six kinds edit a clip with ffmpeg on Looptake’s workers and call no model. Each run is one
-    item that uses nothing of the plan, and it runs when the month is used up too. Leave out
-    <code>models</code>. Send the clip in <code>sourceVideoUrl</code> and its length in
+    item that uses nothing of the plan, and it runs when the month is used up too. Leave out{' '}
+    <code>models</code>. Send the clip in <code>sourceVideoUrl</code> and its length in{' '}
     <code>seconds</code>, up to 300. Each gives one clip as H.264 and AAC in an MP4.
   </p>
   <ul>
     <li><code>trim</code>: keeps <code>start</code> to <code>end</code>, in seconds. A cut is at least 0.5 seconds.</li>
     <li>
-      <code>reframe</code>: <code>aspectRatio</code> <code>9:16</code> (1080x1920), <code>1:1</code>
+      <code>reframe</code>: <code>aspectRatio</code> <code>9:16</code> (1080x1920), <code>1:1</code>{' '}
       (1080x1080), <code>4:5</code> (1080x1350) or <code>16:9</code> (1920x1080).
-      <code>fit: "crop"</code> (the default) cuts the frame out of the clip at
+      <code>fit: "crop"</code> (the default) cuts the frame out of the clip at{' '}
       <code>position</code>, from 0 (the left edge) to 1 (the right). <code>fit: "pad"</code> shows
       the whole clip over a blurred copy of itself.
     </li>
     <li>
-      <code>sound</code>: <code>mode: "extract"</code> gives the sound as an MP3;
+      <code>sound</code>: <code>mode: "extract"</code> gives the sound as an MP3;{' '}
       <code>mode: "remove"</code> gives the clip with no sound.
     </li>
     <li><code>speed</code>: <code>speed</code> from 0.5 to 2. The sound keeps its pitch.</li>
     <li>
-      <code>grade</code>: <code>preset</code> <code>warm</code>, <code>cool</code>,
-      <code>mono</code>, <code>noir</code>, <code>faded</code>, <code>contrast</code>,
+      <code>grade</code>: <code>preset</code> <code>warm</code>, <code>cool</code>,{' '}
+      <code>mono</code>, <code>noir</code>, <code>faded</code>, <code>contrast</code>,{' '}
       <code>vivid</code>, <code>vhs</code> or <code>film</code>. <code>film</code> adds grain, a
       little softness and lifted blacks, which take the clean AI sheen off a generated clip.
     </li>
     <li>
-      <code>join</code>: 2 to 10 URLs in <code>clips</code>, played in order, with
+      <code>join</code>: 2 to 10 URLs in <code>clips</code>, played in order, with{' '}
       <code>seconds</code> as their length together. Every clip is fitted to the first one’s shape,
       at most 1920 by 1080, at 30 fps. <code>audioUrl</code> mixes a music or voice track under the
       clips’ sound at half volume, or at full volume when no clip has sound, and fades out with
@@ -636,7 +636,7 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   <Code code={trim} lang="bash" title="Trim" />
   <Code code={join} lang="bash" title="Join" />
   <p>
-    A team may start 20 clip tool runs in 5 minutes. The 21st gets <code>429</code> with
+    A team may start 20 clip tool runs in 5 minutes. The 21st gets <code>429</code> with{' '}
     <code>Retry-After</code>. A clip longer than <code>seconds</code> fails the item.
   </p>
 
@@ -657,8 +657,8 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
       fails and is refunded.
     </li>
     <li>
-      <code>relight</code> changes the light and keeps the rest. Send <code>preset</code>
-      (<code>golden-hour</code>, <code>softbox</code>, <code>neon</code>, <code>overcast</code> or
+      <code>relight</code> changes the light and keeps the rest. Send <code>preset</code>{' '}
+      (<code>golden-hour</code>, <code>softbox</code>, <code>neon</code>, <code>overcast</code> or{' '}
       <code>candle</code>), the light in your words in <code>prompt</code>, or both. The default is
       the image edit model.
     </li>
@@ -702,10 +702,10 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
 
   <h2 id="brief">Brief</h2>
   <p>
-    <code>POST /lab/brief</code> turns a plain brief into planned work. Send the conversation as
+    <code>POST /lab/brief</code> turns a plain brief into planned work. Send the conversation as{' '}
     <code>messages</code>, oldest first, ending with the customer’s turn; the last 30 are read. A
     planner reads the catalog, prices, recipes, Looks, the workspace’s references, the month’s usage and
-    recent runs, with at most 6 tool calls per answer. It answers with a short <code>reply</code>
+    recent runs, with at most 6 tool calls per answer. It answers with a short <code>reply</code>{' '}
     and <code>actions</code>, each with <code>estimateUsd</code>:
   </p>
   <ul>
@@ -714,11 +714,11 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     </li>
     <li><code>recipe</code>: a recipe id and its filled slots, for the Lab to load.</li>
     <li>
-      <code>finish</code>: a succeeded item and a tier, or <code>upscale</code>. Send it to
+      <code>finish</code>: a succeeded item and a tier, or <code>upscale</code>. Send it to{' '}
       <code>POST /lab/items/{'{id}'}/finish</code>.
     </li>
     <li>
-      <code>plan</code>: chained steps, at most 8, that can end in a post. Send it to
+      <code>plan</code>: chained steps, at most 8, that can end in a post. Send it to{' '}
       <code>POST /lab/chains</code>, below.
     </li>
   </ul>
@@ -729,8 +729,8 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     model’s receipt.
   </p>
   <p>
-    The JSON answer comes within about 50 seconds. Send <code>Accept: application/x-ndjson</code>
-    to stream it instead: one JSON object per line, a <code>step</code> as each tool call starts, a
+    The JSON answer comes within about 50 seconds. Send <code>Accept: application/x-ndjson</code>{' '}
+    to stream it instead: one JSON object per line, a <code>step</code> as each tool call starts, a{' '}
     <code>ping</code> at least every 8 seconds, and a last <code>done</code> line with the answer
     or an <code>error</code> line.
   </p>
@@ -740,13 +740,13 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   <p>
     A <code>plan</code> card chains at most 8 steps. Each step names the earlier steps it takes its
     inputs from in <code>from</code>, so a video can go to captions, then to a 9:16 reframe, then to
-    a post. Each step has its own <code>estimateUsd</code>, and the plan’s <code>estimateUsd</code>
+    a post. Each step has its own <code>estimateUsd</code>, and the plan’s <code>estimateUsd</code>{' '}
     is their total. Clip tools and the post step cost 0. <code>sources</code> lists the trends and
     the team’s posts the planner based the plan on.
   </p>
   <p>
     To run a plan, send its <code>title</code>, its <code>sources</code> by kind and id, and each
-    step’s <code>tool</code>, <code>from</code> and <code>settings</code>, unchanged, to
+    step’s <code>tool</code>, <code>from</code> and <code>settings</code>, unchanged, to{' '}
     <code>POST /lab/chains</code>. It answers 202 with the chain. The server runs the steps one after
     another, also when the tab is closed. Each step holds {HOLD_FACTOR} times its price when it
     starts and is billed from the provider’s receipt; the rest of the hold comes back. A 400
@@ -754,10 +754,10 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
   </p>
   <Code code={chainStart} lang="bash" title="Plan, then run it" />
   <p>
-    <code>GET /lab/chains/{'{id}'}</code> gives the chain’s <code>status</code>
+    <code>GET /lab/chains/{'{id}'}</code> gives the chain’s <code>status</code>{' '}
     (<code>running</code>, <code>succeeded</code> or <code>failed</code>) and each step’s status, run,
     item and <code>result</code> URL. The first failed step stops the chain: its hold comes back,
-    and the later steps are <code>skipped</code> and hold nothing. <code>failedStep</code> and
+    and the later steps are <code>skipped</code> and hold nothing. <code>failedStep</code> and{' '}
     <code>error</code> say which step failed and why.
   </p>
   <Code code={chainPoll} lang="bash" title="Status" />
@@ -774,8 +774,8 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
 
   <h2 id="looks">Looks and elements</h2>
   <p>
-    A look is prompt text added to every prompt it is used with. Save one with
-    <code>POST /looks</code>, or let a vision model write one from an image with
+    A look is prompt text added to every prompt it is used with. Save one with{' '}
+    <code>POST /looks</code>, or let a vision model write one from an image with{' '}
     <code>POST /looks/from-image</code>.
   </p>
   <p>
@@ -785,7 +785,7 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     <code>POST /elements/resolve</code> shows what a prompt becomes without running it. Make
     elements with <code>POST /elements</code>, the cast builder (<code>POST /elements/from-builder</code>),
     photos (<code>POST /elements/from-photos</code>), a sentence or a script, and render a model
-    sheet with <code>POST /elements/{'{id}'}/sheet</code>. An edit writes a new version; pin one with
+    sheet with <code>POST /elements/{'{id}'}/sheet</code>. An edit writes a new version; pin one with{' '}
     <code>pins</code>. A real person’s likeness needs their consent, as an influencer’s does.
   </p>
 </Docs>

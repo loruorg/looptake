@@ -8,6 +8,7 @@
 /* The island's sections, spaced like the review list they sit in place of. */
 .lt-rp {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--lt-space-8);
   align-content: start;
 }

@@ -314,7 +314,7 @@ const description =
     </Callout>
   </Section>
 
-  <Section id="document" wide>
+  <Section id="document">
     <div class="lt-legal">
       <nav class="lt-legal-toc" aria-label="Sections of these terms">
         <ol>
@@ -414,7 +414,6 @@ const description =
   }
 
   .lt-tldr {
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-lg);
     background: var(--lt-surface);
     padding: var(--lt-space-8);
@@ -485,15 +484,20 @@ const description =
     color: var(--lt-ink);
   }
 
+  @media (pointer: coarse) {
+    .lt-legal-toc a {
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
+
   .lt-clause {
     /* The anchor target must not land under the sticky header. */
     scroll-margin-top: var(--lt-space-24);
   }
 
   .lt-clause + .lt-clause {
-    margin-top: var(--lt-space-16);
-    padding-top: var(--lt-space-16);
-    border-top: 1px solid var(--lt-line);
+    margin-top: var(--lt-space-24);
   }
 
   .lt-clause h2 {
@@ -530,15 +534,13 @@ const description =
 
   @media (max-width: 60rem) {
     .lt-legal {
-      grid-template-columns: 1fr;
-      gap: var(--lt-space-8);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--lt-space-12);
     }
 
     .lt-legal-toc {
       position: static;
       max-height: none;
-      padding-bottom: var(--lt-space-6);
-      border-bottom: 1px solid var(--lt-line);
     }
 
     .lt-legal-toc ol {

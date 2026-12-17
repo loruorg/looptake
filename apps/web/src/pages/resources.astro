@@ -89,7 +89,7 @@ const ALL: readonly Entry[] = [...TOOLS, ...GUIDES];
   />
 
   <Section title="Tools" id="tools">
-    <ul class="lt-res-grid" role="list" data-stagger>
+    <ul class="lt-res-grid lt-grid-even" role="list" data-stagger>
       {
         TOOLS.map((tool) => (
           <li class="lt-lift">
@@ -101,7 +101,7 @@ const ALL: readonly Entry[] = [...TOOLS, ...GUIDES];
   </Section>
 
   <Section title="Guides" raised id="guides">
-    <ul class="lt-res-grid" role="list" data-stagger>
+    <ul class="lt-res-grid lt-grid-even" role="list" data-stagger>
       {
         GUIDES.map((guide) => (
           <li class="lt-lift">
@@ -129,9 +129,11 @@ const ALL: readonly Entry[] = [...TOOLS, ...GUIDES];
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
     gap: var(--lt-space-4);
-    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+  /* The card fills its cell, so a row of cards ends on one line. */
+  .lt-res-grid > li {
+    display: grid;
   }
   .lt-res-close {
     display: grid;

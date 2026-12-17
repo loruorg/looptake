@@ -122,6 +122,11 @@ const more = [
     grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   }
 
+  /* The card fills its cell, so a row of cards ends on one line. */
+  .lt-more > li {
+    display: grid;
+  }
+
   /* The island renders its own DOM, so its rules are :global. */
   .lt-scorer {
     max-width: 64rem;
@@ -162,8 +167,13 @@ const more = [
     font-size: var(--lt-step-label);
   }
 
+  @media (pointer: coarse) {
+    .lt-scorer :global(.lt-score-preset) {
+      min-height: 2.75rem;
+    }
+  }
+
   .lt-scorer :global(.lt-score-verdict) {
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     padding: var(--lt-space-6);
     display: grid;
@@ -201,7 +211,6 @@ const more = [
   }
 
   .lt-scorer :global(.lt-score-row) {
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     padding: var(--lt-space-4);
     display: grid;
@@ -238,32 +247,28 @@ const more = [
     line-height: 1.5;
   }
 
+  /* The words that earned or cost points: coloured text, not chips. */
   .lt-scorer :global(.lt-score-chips) {
     list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--lt-space-2);
+    gap: var(--lt-space-1) var(--lt-space-4);
   }
 
   .lt-scorer :global(.lt-score-chip) {
     font-family: var(--lt-font-mono);
     font-size: var(--lt-step-label);
-    border-radius: var(--lt-radius-sm);
-    padding: 0.1rem var(--lt-space-2);
-    border: 1px solid var(--lt-line);
     color: var(--lt-ink-faint);
   }
 
   .lt-scorer :global(.lt-score-chip-hit) {
     color: var(--lt-signal);
-    border-color: color-mix(in oklab, var(--lt-signal) 40%, transparent);
   }
 
   .lt-scorer :global(.lt-score-chip-miss) {
     color: var(--lt-alert);
-    border-color: color-mix(in oklab, var(--lt-alert) 40%, transparent);
   }
 
   /* Cards sit on the page ground inside the surface panel. */

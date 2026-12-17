@@ -240,17 +240,23 @@ const next = [
   .lt-faq-jump {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--lt-space-2);
+    column-gap: var(--lt-space-5);
   }
   .lt-faq-jump a {
+    min-height: 2rem;
     text-decoration: none;
     transition:
       border-color var(--lt-dur-fast) var(--lt-ease-move),
       color var(--lt-dur-fast) var(--lt-ease-move);
   }
   .lt-faq-jump a:hover {
-    border-color: var(--lt-mark);
     color: var(--lt-ink);
+    text-decoration: underline;
+  }
+  @media (pointer: coarse) {
+    .lt-faq-jump a {
+      min-height: 2.75rem;
+    }
   }
   .lt-faq-next {
     list-style: none;
@@ -259,5 +265,9 @@ const next = [
     display: grid;
     gap: var(--lt-space-4);
     grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  }
+  /* The card fills its cell, so a row of cards ends on one line. */
+  .lt-faq-next > li {
+    display: grid;
   }
 </style>

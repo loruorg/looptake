@@ -101,7 +101,7 @@ const docList = DOCS.map((d) => ({ name: d.title, href: docHref(d.slug), descrip
   </Section>
 
   <Section title="Four ways in" lede="Same API, same scopes, same errors." raised id="surfaces">
-    <div class="lt-grid lt-grid-2" data-stagger>
+    <div class="lt-grid-even" data-stagger>
       {
         SURFACES.map((s) => (
           <article class="lt-card lt-lift">
@@ -119,7 +119,7 @@ const docList = DOCS.map((d) => ({ name: d.title, href: docHref(d.slug), descrip
       DOC_GROUPS.map((group) => (
         <div class="lt-dev-docgroup">
           <h3 class="lt-column-label">{group.label}</h3>
-          <div class="lt-grid" data-stagger>
+          <div class="lt-grid-even" data-stagger>
             {DOCS.filter((d) => d.group === group.id).map((d) => (
               <LinkCard href={docHref(d.slug)} title={d.title} blurb={d.lede} arrow={false} />
             ))}
@@ -129,7 +129,7 @@ const docList = DOCS.map((d) => ({ name: d.title, href: docHref(d.slug), descrip
     }
     <div class="lt-dev-docgroup">
       <h3 class="lt-column-label">Reference</h3>
-      <div class="lt-grid" data-stagger>
+      <div class="lt-grid-even" data-stagger>
         <LinkCard
           href={REFERENCE.href}
           title={REFERENCE.label}
@@ -168,6 +168,15 @@ const docList = DOCS.map((d) => ({ name: d.title, href: docHref(d.slug), descrip
 
   .lt-dev-link:hover {
     text-decoration: underline;
+  }
+
+  @media (pointer: coarse) {
+    .lt-dev-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      margin-top: var(--lt-space-2);
+    }
   }
 
   .lt-dev-docgroup {

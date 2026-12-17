@@ -74,7 +74,7 @@ const more = [
   </Section>
 
   <Section title="More free tools" id="more">
-    <div class="lt-grid" data-stagger>
+    <div class="lt-grid-even" data-stagger>
       {
         more.map((m) => (
           <div class="lt-lift">
@@ -123,8 +123,9 @@ const more = [
     border: 0;
     padding: 0;
     margin: 0;
-    display: grid;
-    gap: var(--lt-space-2);
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--lt-space-6);
   }
 
   :global(.lt-sv-grounds legend) {
@@ -138,6 +139,7 @@ const more = [
     display: inline-flex;
     align-items: center;
     gap: var(--lt-space-2);
+    min-height: 2.75rem;
     font-size: var(--lt-step-label);
     color: var(--lt-ink-dim);
     cursor: pointer;
@@ -174,8 +176,8 @@ const more = [
   :global(.lt-sv-note) {
     margin: 0;
     padding: var(--lt-space-3) var(--lt-space-4);
-    border: 1px solid var(--lt-line);
-    border-left: 1px solid color-mix(in oklab, var(--lt-mark) 55%, transparent);
+    border: 0;
+    border-left: 2px solid color-mix(in oklab, var(--lt-mark) 55%, transparent);
     border-radius: var(--lt-radius-sm);
     background: var(--lt-bg);
     color: var(--lt-ink-dim);

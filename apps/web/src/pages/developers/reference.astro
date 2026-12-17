@@ -43,6 +43,9 @@ function pillsFor(endpoint: Endpoint): readonly { label: string; tone: 'plain' |
 /** Registry prose may carry em dashes; the site style uses commas. */
 const tidy = (text: string): string => text.replace(/\s*\u2014\s*/g, ', ');
 
+/** A path's segments, so a long path breaks only before a `/`. */
+const segments = (path: string): readonly string[] => path.split('/').slice(1);
+
 /** The extra sentence a field table cell carries: default first, then the accepted set. */
 function constraintOf(field: Field): string {
   const parts: string[] = [];
@@ -160,7 +163,14 @@ const errorSample = `{
                     <span class="lt-ref-method" data-method={endpoint.method}>
                       {endpoint.method}
                     </span>
-                    <span class="lt-mono">{endpoint.path}</span>
+                    <span class="lt-mono">
+                      {segments(endpoint.path).map((segment) => (
+                        <>
+                          <wbr />
+                          <span class="lt-ref-seg">/{segment}</span>
+                        </>
+                      ))}
+                    </span>
                   </a>
                 </li>
               ))}
@@ -182,7 +192,14 @@ const errorSample = `{
                   <span class="lt-ref-method" data-method={endpoint.method}>
                     {endpoint.method}
                   </span>
-                  <span class="lt-mono">{endpoint.path}</span>
+                  <span class="lt-mono">
+                    {segments(endpoint.path).map((segment) => (
+                      <>
+                        <wbr />
+                        <span class="lt-ref-seg">/{segment}</span>
+                      </>
+                    ))}
+                  </span>
                 </h3>
                 <p class="lt-ref-ep-summary">{tidy(endpoint.summary)}</p>
                 <ul class="lt-ref-pills">
@@ -401,6 +418,22 @@ const errorSample = `{
     color: var(--lt-accent-text);
   }
 
+  @media (pointer: coarse) {
+    .lt-ref-toc li a {
+      padding-block: 0.75rem;
+    }
+
+    .lt-ref-toc-group h3 a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+
+    .lt-ref-toc ul {
+      gap: 0;
+    }
+  }
+
   /* ── the method badge ─────────────────────────────────────────────── */
 
   /* Reads use ink; only writes get a colour. */
@@ -414,11 +447,14 @@ const errorSample = `{
     min-width: 4.25rem;
   }
 
-  /* Long paths must wrap on small screens. */
+  /* A long path wraps before a `/`, never inside a segment. */
   .lt-ref-toc li a .lt-mono,
   .lt-ref-ep-head h3 .lt-mono {
     min-width: 0;
-    word-break: break-word;
+  }
+
+  .lt-ref-seg {
+    white-space: nowrap;
   }
 
   .lt-ref-method[data-method='POST'] {
@@ -437,6 +473,7 @@ const errorSample = `{
 
   .lt-ref-endpoints {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--lt-space-16);
   }
 
@@ -444,14 +481,13 @@ const errorSample = `{
     /* Clear the sticky header when jumping to an anchor. */
     scroll-margin-top: var(--lt-space-24);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--lt-space-4);
   }
 
   .lt-ref-ep-head {
     display: grid;
     gap: var(--lt-space-3);
-    padding-bottom: var(--lt-space-4);
-    border-bottom: 1px solid var(--lt-line);
   }
 
   .lt-ref-ep-head h3 {
@@ -533,8 +569,6 @@ const errorSample = `{
     gap: var(--lt-space-1);
     font-size: var(--lt-step-label);
     line-height: 1.55;
-    padding-bottom: var(--lt-space-3);
-    border-bottom: 1px solid var(--lt-line);
   }
 
   .lt-ref-next a {

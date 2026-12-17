@@ -184,8 +184,8 @@ const rate = (credits: number | undefined) => (credits === undefined ? '' : cred
   </p>
   <p>
     The webhook <code>usage.threshold</code> fires once a period at 80% and at 100% of the month’s
-    credits. Its data is <code>threshold</code>, <code>balance</code> (credits <code>used</code>,
-    <code>total</code> and <code>left</code>), <code>plan</code>, <code>periodStart</code> and
+    credits. Its data is <code>threshold</code>, <code>balance</code> (credits <code>used</code>,{' '}
+    <code>total</code> and <code>left</code>), <code>plan</code>, <code>periodStart</code> and{' '}
     <code>periodEnd</code>.
   </p>
 
@@ -202,7 +202,7 @@ const rate = (credits: number | undefined) => (credits === undefined ? '' : cred
 
   <h2 id="read">Read the usage</h2>
   <p>
-    <code>GET /usage</code> needs <code>usage:read</code>. It returns the plan, the period, the
+    <code>GET /usage</code> needs <code>usage:read</code>. It returns the plan, the period, the{' '}
     <code>balance</code> in credits (<code>used</code>, <code>total</code>, <code>left</code>), and
     the credits and about how many more of a few common jobs fit.
     <code>GET /me</code> shows the same summary. <code>GET /billing/invoices</code> lists the Stripe

@@ -89,7 +89,7 @@ const faq: readonly FaqEntry[] = [
   </Section>
 
   <Section title="Post everywhere from one calendar" raised id="siblings">
-    <div class="lt-grid" data-stagger>
+    <div class="lt-grid-even" data-stagger>
       {otherPlatforms('tiktok').map((p) => <LinkCard href={p.page} title={`Auto-post to ${p.short}`} blurb={p.blurb} />)}
       <LinkCard href="/integrations" title="All integrations" blurb="API, CLI, MCP, webhooks and CSV." />
     </div>
@@ -120,7 +120,7 @@ const faq: readonly FaqEntry[] = [
   .tt-tiles {
     display: grid;
     gap: var(--lt-space-4);
-    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
   }
   .tt-tiles li {
     display: grid;

@@ -4,6 +4,7 @@
 */
 
 .lt-share-main {
+  width: 100%;
   max-width: 58rem;
   margin-inline: auto;
   padding: var(--lt-space-8) var(--lt-gutter) var(--lt-space-12);
@@ -49,8 +50,10 @@
 }
 
 .lt-share-made {
-  display: inline-block;
-  margin-top: var(--lt-space-6);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: var(--lt-space-4);
   font-size: var(--lt-step-label);
   color: var(--lt-ink-dim);
 }
