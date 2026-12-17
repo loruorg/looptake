@@ -90,6 +90,19 @@
   border-color: var(--lt-mark);
 }
 
+/* A field keeps its label, control and hint together at the top when a row stretches it, so
+   controls in one row line up whether or not one of them has a hint. */
+.lt-app .lt-field {
+  align-content: start;
+}
+
+/* On touch screens every control is a 44px target. */
+@media (pointer: coarse) {
+  .lt-app {
+    --lt-control-h: var(--lt-control-h-lg);
+  }
+}
+
 .lt-app .lt-input:focus-visible,
 .lt-app .lt-select:focus-visible {
   outline: none;
@@ -1040,7 +1053,7 @@
   margin: var(--lt-space-2);
   padding: var(--lt-space-2) var(--lt-space-3);
   border-radius: var(--lt-radius-sm);
-  background: rgb(255 255 255 / 0.88);
+  background: rgb(0 0 0 / 0.72);
   backdrop-filter: blur(8px);
   box-shadow: var(--lt-shadow-xs);
 }
@@ -4714,7 +4727,7 @@ p.lt-note {
   overflow: hidden;
   border: 1.5px dashed color-mix(in oklab, var(--lt-ink) 35%, transparent);
   border-radius: var(--lt-radius);
-  background: #ffffffb3;
+  background: var(--lt-surface);
   font-size: 0.6875rem;
   font-weight: 600;
 }
@@ -5404,7 +5417,7 @@ p.lt-note {
   padding: var(--lt-space-4);
   overflow: hidden;
   border-radius: var(--lt-radius-lg);
-  background: #ffffff;
+  background: var(--lt-surface);
   color: var(--lt-ink);
   list-style: none;
 }
@@ -5438,7 +5451,7 @@ p.lt-note {
   align-items: center;
   padding: var(--lt-space-2);
   border-radius: var(--lt-radius);
-  background: #ffffffb3;
+  background: var(--lt-bg);
   font-size: var(--lt-step-label);
   line-height: 1.45;
   animation: lt-cast-in 320ms var(--lt-ease-enter) both;

@@ -112,7 +112,7 @@ function StageActions({ production, state, onChange }: StageActionsProps) {
             value={notes}
             onChange={(event) => setNotes(event.target.value)}
           />
-          <button type="button" className="lt-btn" disabled={busy} onClick={() => act(() => runStage(production.id, state.stage, notes.trim() || undefined))}>
+          <button type="button" className="lt-btn lt-btn-quiet" disabled={busy} onClick={() => act(() => runStage(production.id, state.stage, notes.trim() || undefined))}>
             {state.runs > 0 ? 'Run again' : 'Run'}
           </button>
         </div>

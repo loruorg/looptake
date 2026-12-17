@@ -270,7 +270,7 @@ export default function AppRunner({ id }: { readonly id: string }) {
       <div className="lt-screen">
         <h1>{view.name}</h1>
         <p>{view.needs ?? 'This instance has no model for this app yet.'}</p>
-        <a className="lt-btn" href="/app/apps">
+        <a className="lt-btn lt-btn-quiet" href="/app/apps">
           All apps
         </a>
       </div>

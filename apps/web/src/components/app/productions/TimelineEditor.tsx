@@ -244,7 +244,7 @@ function Editor({ production, timeline, dirty, selected, busy, error, onSelect, 
         {timeline.captions.enabled && <Caption timeline={timeline} at={preview.at} />}
       </div>
       <div className="lt-pr-transport">
-        <button type="button" className="lt-btn" onClick={preview.toggle} aria-keyshortcuts="Space">
+        <button type="button" className="lt-btn lt-btn-quiet" onClick={preview.toggle} aria-keyshortcuts="Space">
           {preview.playing ? 'Pause' : 'Play'}
         </button>
         <span className="lt-num lt-faint">
@@ -379,7 +379,7 @@ function Editor({ production, timeline, dirty, selected, busy, error, onSelect, 
         </button>
         {dirty && (
           <>
-            <button type="button" className="lt-btn" disabled={busy} onClick={() => onSave(false)}>
+            <button type="button" className="lt-btn lt-btn-quiet" disabled={busy} onClick={() => onSave(false)}>
               Save
             </button>
             <button type="button" className="lt-btn lt-btn-quiet" onClick={onDiscard}>

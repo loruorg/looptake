@@ -64,18 +64,6 @@ import '../../../styles/app-screen.css';
     background: linear-gradient(135deg, var(--lt-surface), var(--lt-surface) 60%, var(--lt-surface));
   }
 
-  /* A soft light in the top corner, so the tile reads as a surface rather than a flat fill. */
-  .lt-billing-screen .lt-billing-hero::after {
-    content: '';
-    position: absolute;
-    inset: -40% -10% auto auto;
-    z-index: -1;
-    width: 26rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(255 255 255 / 0.65), transparent);
-  }
-
   .lt-billing-screen .lt-billing-balance {
     display: grid;
     gap: var(--lt-space-1);
@@ -94,10 +82,6 @@ import '../../../styles/app-screen.css';
   }
 
   .lt-billing-screen .lt-billing-usd {
-    padding: 0.125rem var(--lt-space-3);
-    border-radius: var(--lt-radius-pill);
-    background: rgb(255 255 255 / 0.72);
-    box-shadow: var(--lt-shadow-xs);
     font-size: var(--lt-step-label);
     font-weight: 600;
     color: var(--lt-ink);

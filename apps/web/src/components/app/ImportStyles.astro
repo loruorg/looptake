@@ -14,8 +14,10 @@
     max-width: var(--lt-rail);
   }
 
+  /* The screen grid spaces the steps. Inside one, the parts stack with one gap. */
   .lt-import-step {
-    margin-block-start: var(--lt-space-6);
+    display: grid;
+    gap: var(--lt-space-3);
   }
 
   .lt-import-step > h2 {
@@ -23,12 +25,8 @@
     letter-spacing: var(--lt-tracking-caps);
     text-transform: uppercase;
     color: var(--lt-ink-faint);
-    margin-block-end: var(--lt-space-3);
   }
 
-  .lt-import-paste {
-    margin-block-start: var(--lt-space-4);
-  }
 
   .lt-import-paste > summary {
     cursor: pointer;
@@ -76,7 +74,10 @@
   .lt-import-mode {
     display: grid;
     gap: var(--lt-space-3);
-    margin-block-start: var(--lt-space-4);
+  }
+
+  .lt-import-mode legend {
+    margin-block-end: var(--lt-space-2);
   }
 
   .lt-import-mode label {
@@ -86,13 +87,6 @@
     align-items: start;
   }
 
-  .lt-import-actions {
-    margin-block-start: var(--lt-space-8);
-  }
-
-  .lt-import-result {
-    margin-block-start: var(--lt-space-8);
-  }
 
   /* The refusal is bordered in the alert colour and says so in words as well: the border is the
      fast read and the heading is the one a person who cannot see it gets. */
