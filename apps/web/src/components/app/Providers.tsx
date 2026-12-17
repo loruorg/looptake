@@ -266,7 +266,7 @@ export default function Providers() {
               <ul className="lt-provider-starters">
                 {STARTERS[scope].map((starter) => (
                   <li key={starter.kind}>
-                    <button type="button" className="lt-btn" onClick={() => setAdding(starter.kind)}>
+                    <button type="button" className="lt-btn lt-btn-quiet" onClick={() => setAdding(starter.kind)}>
                       {kindOf(starter.kind)?.label ?? starter.kind}
                     </button>
                     <span className="lt-label lt-faint">{starter.why}</span>

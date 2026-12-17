@@ -227,12 +227,14 @@ export default function Import() {
   return (
     <section className="lt-screen lt-import">
       <header className="lt-screen-head">
-        <h1>Import a spreadsheet</h1>
-        <p>
-          A CSV of captions, video URLs and times becomes a calendar in one go. Up to {IMPORT_MAX_ROWS} rows,{' '}
-          {IMPORT_MAX_KIB} KB. It is all of the file or none of it: one bad row imports nothing and every bad row
-          is named, so you fix the file rather than working out where it stopped.
-        </p>
+        <div>
+          <h1>Import a spreadsheet</h1>
+          <p>
+            A CSV of captions, video URLs and times becomes a calendar in one go. Up to {IMPORT_MAX_ROWS} rows,{' '}
+            {IMPORT_MAX_KIB} KB. It is all of the file or none of it: one bad row imports nothing and every bad row
+            is named, so you fix the file rather than working out where it stopped.
+          </p>
+        </div>
       </header>
 
       <p aria-live="polite" className="lt-sr-only">
@@ -248,7 +250,7 @@ export default function Import() {
           rather than ignored, so a heading nobody reads cannot be filled in {IMPORT_MAX_ROWS} times for nothing.
         </p>
         <div className="lt-cluster">
-          <label className="lt-btn" htmlFor={`${idPrefix}-picker`}>
+          <label className="lt-btn lt-btn-quiet" htmlFor={`${idPrefix}-picker`}>
             Choose a CSV
           </label>
           <input
@@ -263,6 +265,7 @@ export default function Import() {
         <details className="lt-import-paste">
           <summary>Or paste it</summary>
           <textarea
+            className="lt-input"
             rows={6}
             value={csv}
             onChange={onPaste}
@@ -323,7 +326,7 @@ export default function Import() {
         <h2 id={`${idPrefix}-when`}>3. When</h2>
         <label className="lt-field">
           <span>The timezone the times in your file are written in</span>
-          <select value={timezone} onChange={(event) => setTimezone(event.target.value)}>
+          <select className="lt-select" value={timezone} onChange={(event) => setTimezone(event.target.value)}>
             {knownTimeZones().map((zone) => (
               <option key={zone} value={zone}>
                 {zone}
@@ -389,7 +392,7 @@ export default function Import() {
 
       {/* ── the two buttons ──────────────────────────────────────── */}
       <div className="lt-cluster lt-import-actions">
-        <button className="lt-btn" type="button" onClick={() => void send(true)} disabled={!ready || busy !== null}>
+        <button className="lt-btn lt-btn-quiet" type="button" onClick={() => void send(true)} disabled={!ready || busy !== null}>
           {busy === 'validate' ? 'Checking…' : 'Check the file'}
         </button>
         <button

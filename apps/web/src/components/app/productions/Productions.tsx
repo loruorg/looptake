@@ -199,7 +199,7 @@ export default function Productions() {
       {loaded.data && loaded.data.productions.length === 0 && !creating && (
         <div className="lt-pr-empty">
           <p>No productions yet. Start one from an idea: a micro-drama episode, a UGC ad, a music video.</p>
-          <button type="button" className="lt-btn" onClick={() => setCreating(true)}>
+          <button type="button" className="lt-btn lt-btn-quiet" onClick={() => setCreating(true)}>
             New production
           </button>
         </div>

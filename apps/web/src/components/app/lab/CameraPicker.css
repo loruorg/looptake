@@ -137,6 +137,15 @@
   grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
   gap: 0.5rem 0.75rem;
 }
+/* A long option must not widen its column past the panel. */
+.lt-camera-style > *,
+.lt-camera-style label {
+  min-width: 0;
+}
+.lt-camera-style select {
+  width: 100%;
+  min-width: 0;
+}
 .lt-camera-swatch {
   display: flex;
   gap: 2px;

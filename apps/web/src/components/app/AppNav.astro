@@ -417,6 +417,21 @@ const STRIP = [{ id: 'explore', label: 'Home', href: '/app', icon: 'explore' as 
     });
   }
 
+  // 6b. A menu that would pass the right edge moves left, so it stays on screen and the page
+  // never scrolls sideways (a hidden menu still counts toward the page width).
+  const pops = [...document.querySelectorAll<HTMLElement>('.lt-bar-pop')];
+  const fitPops = () => {
+    const edge = document.documentElement.clientWidth - 16;
+    for (const pop of pops) {
+      pop.style.removeProperty('--lt-pop-shift');
+      const over = pop.getBoundingClientRect().left + pop.offsetWidth - edge;
+      if (over > 0) pop.style.setProperty('--lt-pop-shift', `${Math.ceil(over)}px`);
+    }
+  };
+  fitPops();
+  void document.fonts.ready.then(fitPops);
+  window.addEventListener('resize', fitPops);
+
   // 7. The phone strip scrolls the current tool into view.
   const chip = document.querySelector<HTMLElement>('.lt-bar-chip[aria-current="page"]');
   const strip = chip?.parentElement;

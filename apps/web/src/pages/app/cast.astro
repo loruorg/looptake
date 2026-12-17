@@ -48,6 +48,15 @@ import '../../styles/app-screen.css';
     list-style: none;
   }
 
+  /* A long name or handle wraps inside its column instead of widening it. */
+  .lt-el-grid > li {
+    min-width: 0;
+  }
+
+  .lt-el-card > span {
+    overflow-wrap: anywhere;
+  }
+
   .lt-el-card {
     display: grid;
     gap: var(--lt-space-1);
