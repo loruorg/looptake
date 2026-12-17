@@ -50,7 +50,12 @@ export const ADS: readonly ShowcaseClip[] = unique([...inSlot('promos'), ...inSl
 /** Camera moves with their real preview runs (group `presets`), trending moves first. */
 export const MOVES: readonly PresetPage[] = MOVE_PAGES.filter((page) => page.clip).slice(0, 10);
 
-/** The closing wall: the wide hero clips and the rest of the strongest work, in two rows. */
+/**
+ * The closing wall: the wide hero clips and the rest of the strongest work. Both rows hold every
+ * clip, the second starting halfway, so each row is wider than a 1920 screen even when it stands
+ * still under reduced motion.
+ */
 const CLOSING = unique([...HERO_WIDE, ...inSlot('production'), ...inSlot('explainers')]).filter((c) => c.aspect === '16:9');
-export const CLOSING_ROWS: readonly (readonly ShowcaseClip[])[] = [0, 1].map((row) => CLOSING.filter((_, i) => i % 2 === row));
+const half = Math.ceil(CLOSING.length / 2);
+export const CLOSING_ROWS: readonly (readonly ShowcaseClip[])[] = [CLOSING, [...CLOSING.slice(half), ...CLOSING.slice(0, half)]];
 
