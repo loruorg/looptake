@@ -370,7 +370,7 @@ const description =
     </Callout>
   </Section>
 
-  <Section id="document" wide>
+  <Section id="document">
     <div class="lt-legal">
       <nav class="lt-legal-toc" aria-label="Sections of this notice">
         <ol>
@@ -426,7 +426,11 @@ const description =
                         {clause.table.rows.map((row) => (
                           <tr>
                             {row.map((cell, c) =>
-                              c === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                              c === 0 ? (
+                                <th scope="row">{cell}</th>
+                              ) : (
+                                <td data-label={clause.table?.head[c]}>{cell}</td>
+                              ),
                             )}
                           </tr>
                         ))}
@@ -511,7 +515,6 @@ const description =
   }
 
   .lt-tldr {
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-lg);
     background: var(--lt-surface);
     padding: var(--lt-space-8);
@@ -587,9 +590,7 @@ const description =
   }
 
   .lt-clause + .lt-clause {
-    margin-top: var(--lt-space-16);
-    padding-top: var(--lt-space-16);
-    border-top: 1px solid var(--lt-line);
+    margin-top: var(--lt-space-24);
   }
 
   .lt-clause h2 {
@@ -621,6 +622,10 @@ const description =
     margin-top: var(--lt-space-6);
   }
 
+  .lt-clause-table + .lt-clause-body {
+    margin-top: var(--lt-space-6);
+  }
+
   .lt-clause-table :global(.lt-table th),
   .lt-clause-table :global(.lt-table td) {
     font-size: var(--lt-step-label);
@@ -648,15 +653,13 @@ const description =
 
   @media (max-width: 60rem) {
     .lt-legal {
-      grid-template-columns: 1fr;
-      gap: var(--lt-space-8);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--lt-space-12);
     }
 
     .lt-legal-toc {
       position: static;
       max-height: none;
-      padding-bottom: var(--lt-space-6);
-      border-bottom: 1px solid var(--lt-line);
     }
 
     .lt-legal-toc ol {
@@ -670,6 +673,44 @@ const description =
     .lt-clause-body,
     .lt-clause-table {
       padding-left: 0;
+    }
+  }
+
+  /* A phone gets each row as a block, every cell under its column name, instead of a table four
+     screens wide. */
+  @media (max-width: 40rem) {
+    .lt-clause-table :global(.lt-table),
+    .lt-clause-table :global(.lt-table tbody),
+    .lt-clause-table :global(.lt-table tr),
+    .lt-clause-table :global(.lt-table th),
+    .lt-clause-table :global(.lt-table td) {
+      display: block;
+      min-width: 0;
+    }
+
+    .lt-clause-table :global(.lt-table thead) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .lt-clause-table :global(.lt-table tr) {
+      padding: var(--lt-space-3) 0;
+    }
+
+    .lt-clause-table :global(.lt-table th),
+    .lt-clause-table :global(.lt-table td) {
+      padding-block: var(--lt-space-2);
+    }
+
+    .lt-clause-table :global(.lt-table td::before) {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: var(--lt-space-1);
+      font-weight: 600;
+      color: var(--lt-ink-faint);
     }
   }
 </style>
