@@ -78,7 +78,6 @@ import '../../../styles/app-screen.css';
   .lt-account-facts dt:not(:first-of-type),
   .lt-account-facts dt:not(:first-of-type) + dd {
     padding-top: var(--lt-space-3);
-    border-top: 1px solid var(--lt-line-soft);
   }
 
   /*
@@ -108,7 +107,6 @@ import '../../../styles/app-screen.css';
      clears it, so the list is a set of instructions rather than a set of complaints. */
   .lt-account-blockers {
     padding: var(--lt-space-4);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
     background: var(--lt-surface);
   }
@@ -131,9 +129,8 @@ import '../../../styles/app-screen.css';
     margin: var(--lt-space-3) 0 0;
     padding: 0;
     display: grid;
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
   }
 
   .lt-account-blockers li {
@@ -142,10 +139,6 @@ import '../../../styles/app-screen.css';
     gap: 2px var(--lt-space-4);
     align-items: center;
     padding: var(--lt-space-3);
-  }
-
-  .lt-account-blockers li + li {
-    border-top: 1px solid var(--lt-line-soft);
   }
 
   .lt-account-blockers li p {

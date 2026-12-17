@@ -59,15 +59,15 @@
     align-items: center;
     gap: var(--lt-space-2);
     padding: var(--lt-space-2) var(--lt-space-3);
-    border: 1px solid var(--lt-mark);
     border-radius: var(--lt-radius-sm);
+    background: var(--lt-muted);
+    color: var(--lt-ink-dim);
     cursor: pointer;
   }
 
   /* `:has` rather than a class toggled in the component, so the drawn state cannot disagree with
      the checkbox a screen reader announces. */
   .lt-import-accounts label:has(input:checked) {
-    border-color: var(--lt-accent);
     color: var(--lt-ink);
   }
 

@@ -243,7 +243,7 @@ export default function Import() {
 
       {/* ── the file ─────────────────────────────────────────────── */}
       <section className="lt-panel lt-import-step" aria-labelledby={`${idPrefix}-file`}>
-        <h2 id={`${idPrefix}-file`}>1. The file</h2>
+        <h2 id={`${idPrefix}-file`}>The file</h2>
         <p className="lt-note">
           Columns are <code>caption</code> and <code>videoUrl</code>, which every row needs, plus optional{' '}
           <code>scheduledTime</code> and <code>hashtags</code>. Order is free. A column we do not know is refused
@@ -283,7 +283,7 @@ export default function Import() {
 
       {/* ── where it goes ────────────────────────────────────────── */}
       <section className="lt-panel lt-import-step" aria-labelledby={`${idPrefix}-where`}>
-        <h2 id={`${idPrefix}-where`}>2. Where every row publishes</h2>
+        <h2 id={`${idPrefix}-where`}>Where every row publishes</h2>
         <p className="lt-note">
           One set of accounts for the whole file. A file names captions, dates and videos; two sets of accounts
           are two uploads.
@@ -323,7 +323,7 @@ export default function Import() {
 
       {/* ── when ─────────────────────────────────────────────────── */}
       <section className="lt-panel lt-import-step" aria-labelledby={`${idPrefix}-when`}>
-        <h2 id={`${idPrefix}-when`}>3. When</h2>
+        <h2 id={`${idPrefix}-when`}>When</h2>
         <label className="lt-field">
           <span>The timezone the times in your file are written in</span>
           <select className="lt-select" value={timezone} onChange={(event) => setTimezone(event.target.value)}>
@@ -372,7 +372,7 @@ export default function Import() {
       {/* ── declarations ─────────────────────────────────────────── */}
       {chosenPlatforms.length > 0 ? (
         <section className="lt-panel lt-import-step" aria-labelledby={`${idPrefix}-states`}>
-          <h2 id={`${idPrefix}-states`}>4. What you are stating</h2>
+          <h2 id={`${idPrefix}-states`}>What you are stating</h2>
           <p className="lt-note">
             One answer for the file. A declaration is about the account holder and how the video was made, and a
             file is one kind of content.

@@ -38,10 +38,8 @@ import '../../styles/app-screen.css';
     align-items: center;
     flex-wrap: nowrap;
     padding: var(--lt-space-6) var(--lt-space-8);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-lg);
-    background: var(--lt-bg);
-    box-shadow: var(--lt-shadow-sm);
+    background: var(--lt-surface);
   }
 
   .lt-dash-screen .lt-dash-hero::before {
@@ -151,15 +149,11 @@ import '../../styles/app-screen.css';
   /* ── the checklist ──────────────────────────────────────────────────── */
 
   /* The list marker is off because the step's own mark replaces it: a number until the step is
-     done, a tick afterwards. `<ol>` still carries the order to a screen reader. The variables
-     place the line that joins the marks. */
+     done, a tick afterwards. `<ol>` still carries the order to a screen reader. */
   .lt-dash-screen .lt-dash-steps {
-    --lt-dash-pad-x: var(--lt-space-5);
-    --lt-dash-pad-y: var(--lt-space-4);
     --lt-dash-mark: 1.75rem;
-    --lt-dash-gap: var(--lt-space-2);
     display: grid;
-    gap: var(--lt-dash-gap);
+    gap: var(--lt-space-2);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -171,52 +165,12 @@ import '../../styles/app-screen.css';
     grid-template-columns: var(--lt-dash-mark) minmax(0, 1fr);
     gap: var(--lt-space-1) var(--lt-space-4);
     align-items: start;
-    padding: var(--lt-dash-pad-y) var(--lt-dash-pad-x);
-    transition: border-color var(--lt-dur-ui) var(--lt-ease-move);
+    padding: var(--lt-space-4) var(--lt-space-5);
   }
 
-  /* The line between two marks: the lower half of one step and the upper half of the next. */
-  .lt-dash-screen .lt-dash-step::before,
-  .lt-dash-screen .lt-dash-step::after {
-    content: '';
-    position: absolute;
-    left: calc(var(--lt-dash-pad-x) + var(--lt-dash-mark) / 2 - 0.5px);
-    width: 1px;
-    background: var(--lt-line);
-  }
-
-  .lt-dash-screen .lt-dash-step::before {
-    top: calc(var(--lt-dash-gap) / -2 - 1px);
-    height: calc(var(--lt-dash-pad-y) + var(--lt-dash-gap) / 2 + 1px);
-  }
-
-  .lt-dash-screen .lt-dash-step::after {
-    top: calc(var(--lt-dash-pad-y) + var(--lt-dash-mark));
-    bottom: calc(var(--lt-dash-gap) / -2 - 1px);
-  }
-
-  .lt-dash-screen .lt-dash-step:first-child::before,
-  .lt-dash-screen .lt-dash-step:last-child::after {
-    display: none;
-  }
-
-  .lt-dash-screen .lt-dash-step[data-done='true']::after,
-  .lt-dash-screen .lt-dash-step[data-done='true'] + .lt-dash-step::before {
-    background: var(--lt-muted);
-  }
-
-  /* The next step is the one thing raised off the page: a soft lavender ring and a wash. */
-  .lt-dash-screen .lt-dash-step[data-next='true'] {
-    border-color: color-mix(in oklab, var(--lt-muted) 75%, var(--lt-line));
-    background: linear-gradient(180deg, color-mix(in oklab, var(--lt-surface) 40%, var(--lt-bg)), var(--lt-bg) 70%);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--lt-surface) 70%, transparent), var(--lt-shadow-sm);
-  }
-
-  /* Done steps step back: no lift, the raised ground, a smaller line of text. */
+  /* Done steps step back: off the raised ground, a smaller line of text. */
   .lt-dash-screen .lt-dash-step[data-done='true'] {
-    border-color: var(--lt-line-soft);
-    background: var(--lt-surface);
-    box-shadow: none;
+    background: transparent;
   }
 
   .lt-dash-screen .lt-dash-step[data-done='true'] h2 {
@@ -235,8 +189,7 @@ import '../../styles/app-screen.css';
     height: var(--lt-dash-mark);
     margin: 0;
     border-radius: 999px;
-    border: 1px solid var(--lt-line);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
     font-family: var(--lt-font-mono);
     font-size: 0.75rem;
     font-weight: 600;
@@ -244,13 +197,10 @@ import '../../styles/app-screen.css';
   }
 
   .lt-dash-screen .lt-dash-step[data-done='true'] .lt-dash-step-mark {
-    border-color: transparent;
-    background: var(--lt-muted);
     color: var(--lt-ink);
   }
 
   .lt-dash-screen .lt-dash-step[data-next='true'] .lt-dash-step-mark {
-    border-color: transparent;
     background: var(--lt-ink);
     color: var(--lt-bg);
   }
@@ -300,7 +250,6 @@ import '../../styles/app-screen.css';
   .lt-dash-screen .lt-dash-step-body h2 {
     font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: -0.01em;
   }
 
   .lt-dash-screen .lt-dash-step-body p {
@@ -321,9 +270,8 @@ import '../../styles/app-screen.css';
     max-width: 40rem;
     margin-top: var(--lt-space-1);
     padding: var(--lt-space-3) var(--lt-space-4);
-    border: 1px solid var(--lt-line-soft);
     border-radius: var(--lt-radius-sm);
-    background: color-mix(in oklab, var(--lt-surface) 70%, transparent);
+    background: var(--lt-muted);
   }
 
   .lt-dash-screen .lt-dash-website-row {
@@ -365,9 +313,8 @@ import '../../styles/app-screen.css';
     grid-template-columns: 1.75rem minmax(0, 1fr);
     gap: var(--lt-space-4);
     padding: var(--lt-space-4) var(--lt-space-5);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
+    background: var(--lt-surface);
   }
 
   .lt-dash-skel .lt-dash-skel-mark {
@@ -472,7 +419,6 @@ import '../../styles/app-screen.css';
   /* Next up, once there is a next: the hero of the board, on a sky wash. Text on it is ink or
      the secondary ink only. */
   .lt-dash-screen .lt-dash-card-next[data-filled='true'] {
-    border-color: color-mix(in oklab, var(--lt-muted) 45%, var(--lt-line));
     background:
       radial-gradient(60% 120% at 100% 0%, color-mix(in oklab, var(--lt-surface) 80%, transparent), transparent 70%),
       linear-gradient(135deg, var(--lt-surface), color-mix(in oklab, var(--lt-surface) 30%, var(--lt-bg)) 70%);
@@ -530,7 +476,6 @@ import '../../styles/app-screen.css';
   .lt-dash-screen .lt-dash-rows .lt-row {
     flex-wrap: nowrap;
     padding: var(--lt-space-2) var(--lt-space-3);
-    border-color: var(--lt-line-soft);
     border-radius: var(--lt-radius-sm);
     background: var(--lt-surface);
     box-shadow: none;
@@ -645,7 +590,6 @@ import '../../styles/app-screen.css';
 
   .lt-dash-screen .lt-dash-foot {
     padding-top: var(--lt-space-4);
-    border-top: 1px solid var(--lt-line);
     max-width: var(--lt-measure);
     line-height: 1.6;
   }
@@ -705,12 +649,12 @@ import '../../styles/app-screen.css';
 
   @media (max-width: 40rem) {
     .lt-dash-screen .lt-dash-steps {
-      --lt-dash-pad-x: var(--lt-space-4);
       --lt-dash-mark: 1.5rem;
     }
 
     .lt-dash-screen .lt-dash-step {
       column-gap: var(--lt-space-3);
+      padding-inline: var(--lt-space-4);
     }
 
     .lt-dash-screen .lt-dash-step-mark {

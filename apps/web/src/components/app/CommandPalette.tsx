@@ -7,7 +7,7 @@
  * inert. The field is a combobox over a listbox; arrows move, Enter opens, Tab switches tab,
  * Escape closes. Runs load once, on the first open.
  */
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { CATALOG } from '../../data/catalog.gen';
 import { ACCOUNT_LINKS, NAV_GROUPS, TOOLS, type Pastel } from '../../data/appTools';
 import { TOOL_MEDIA } from '../../data/toolMedia';
@@ -148,7 +148,6 @@ export default function CommandPalette() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const tabsRef = useRef<HTMLDivElement>(null);
   const returnRef = useRef<HTMLElement | null>(null);
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -156,7 +155,6 @@ export default function CommandPalette() {
   const [tab, setTab] = useState<Tab>('all');
   const [active, setActive] = useState(0);
   const [runs, setRuns] = useState<RunsState>({ kind: 'idle' });
-  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
 
   const show = useCallback(() => {
     const dialog = dialogRef.current;
@@ -248,12 +246,6 @@ export default function CommandPalette() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, open]);
 
-  // The tab pill slides to the chosen tab: transform and width, measured.
-  useLayoutEffect(() => {
-    const node = tabsRef.current?.querySelector<HTMLElement>(`[data-tab="${tab}"]`);
-    if (node) setPill({ x: node.offsetLeft, w: node.offsetWidth });
-  }, [tab, open]);
-
   function go(row: Row | null, newTab = false) {
     if (!row) return;
     const href = withCurrentWorkspace(row.href);
@@ -318,14 +310,7 @@ export default function CommandPalette() {
             </button>
           </div>
 
-          <div className="lt-palette-tabs" role="tablist" aria-label="Show" ref={tabsRef}>
-            {pill && (
-              <span
-                className="lt-palette-pill"
-                aria-hidden="true"
-                style={{ transform: `translateX(${pill.x}px)`, width: `${pill.w}px` }}
-              />
-            )}
+          <div className="lt-palette-tabs" role="tablist" aria-label="Show">
             {TABS.map((entry) => (
               <button
                 key={entry.id}

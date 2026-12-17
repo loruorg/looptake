@@ -38,18 +38,25 @@
 .lt-camera-groups button {
   flex: none;
   min-height: 1.875rem;
-  padding: 0 0.75rem;
+  padding: 0 0.25rem;
   border: 0;
-  border-radius: 999px;
-  background: var(--lt-muted);
-  color: var(--lt-ink-dim);
+  border-radius: var(--lt-radius-xs);
+  background: none;
+  color: var(--lt-ink-faint);
   font: inherit;
   font-size: 0.8125rem;
   cursor: pointer;
 }
+.lt-camera-groups button:hover {
+  color: var(--lt-ink-dim);
+}
 .lt-camera-groups button[aria-pressed='true'] {
-  background: var(--lt-ink);
-  color: var(--lt-bg);
+  color: var(--lt-ink);
+}
+@media (max-width: 40rem), (pointer: coarse) {
+  .lt-camera-groups button {
+    min-height: 2.75rem;
+  }
 }
 .lt-camera-grid {
   list-style: none;

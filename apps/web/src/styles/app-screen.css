@@ -232,7 +232,6 @@
   gap: var(--lt-space-2);
   height: calc(100svh - var(--lt-bar-h));
   padding: var(--lt-space-3) var(--lt-space-3) var(--lt-space-3);
-  border-right: 1px solid var(--lt-line);
   background: var(--lt-surface);
 }
 
@@ -457,8 +456,7 @@
 }
 
 .lt-side-link[aria-current='page'] {
-  border-color: var(--lt-line);
-  background: var(--lt-bg);
+  background: var(--lt-muted);
   box-shadow: var(--lt-shadow-xs);
   color: var(--lt-ink);
   font-weight: 600;
@@ -479,8 +477,7 @@
 .lt-side-foot {
   display: grid;
   gap: var(--lt-space-2);
-  padding-top: var(--lt-space-2);
-  border-top: 1px solid var(--lt-line);
+  padding-top: var(--lt-space-4);
 }
 
 /* ── the usage pill ───────────────────────────────────────────────────── */
@@ -500,62 +497,23 @@
   min-height: 2.25rem;
   padding: 0 0.3125rem 0 var(--lt-space-3);
   border: 0;
-  border-radius: var(--lt-radius-pill);
-  background: var(--lt-bg);
-  box-shadow: var(--lt-shadow-sm);
+  border-radius: var(--lt-radius-sm);
+  background: var(--lt-surface);
   font-size: var(--lt-step-ui);
   font-weight: 600;
   color: var(--lt-ink);
   cursor: pointer;
   transition:
     transform var(--lt-dur-ui) var(--lt-ease-spring),
-    box-shadow var(--lt-dur-ui) var(--lt-ease-move);
+    background-color var(--lt-dur-fast) var(--lt-ease-move);
 }
 
 .lt-usage-pill:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--lt-shadow);
+  background: var(--lt-muted);
 }
 
 .lt-usage-pill:active {
   transform: scale(0.98);
-}
-
-/* A 1px gradient border that slowly turns. */
-.lt-usage-ring {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  padding: 1px;
-  border-radius: inherit;
-  /* Declared here, not read from the token, so `--lt-ring-angle` turns it on this element. */
-  background: conic-gradient(
-    from var(--lt-ring-angle),
-    var(--lt-muted),
-    var(--lt-muted),
-    var(--lt-muted),
-    var(--lt-muted),
-    var(--lt-muted),
-    var(--lt-muted),
-    var(--lt-muted)
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .lt-usage-ring {
-    animation: lt-ring-turn 6s linear infinite;
-  }
-}
-
-@keyframes lt-ring-turn {
-  to {
-    --lt-ring-angle: 360deg;
-  }
 }
 
 .lt-usage-text {
@@ -564,9 +522,7 @@
 }
 
 .lt-usage-flag {
-  padding: 0 0.375rem;
-  border-radius: var(--lt-radius-pill);
-  background: var(--lt-surface);
+  color: var(--lt-ink-dim);
   font-size: 0.6875rem;
   font-weight: 650;
   text-transform: uppercase;
@@ -650,10 +606,8 @@
   transform-origin: bottom center;
 }
 
-.lt-me-pop hr {
-  margin: var(--lt-space-1) 0;
-  border: 0;
-  border-top: 1px solid var(--lt-line-soft);
+.lt-me-pop .lt-me-group {
+  margin-top: var(--lt-space-2);
 }
 
 .lt-me-legal {
@@ -775,7 +729,6 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  border-bottom: 1px solid var(--lt-line);
   background: color-mix(in oklab, var(--lt-bg) 88%, transparent);
   backdrop-filter: blur(14px) saturate(1.5);
   -webkit-backdrop-filter: blur(14px) saturate(1.5);
@@ -834,7 +787,7 @@
   gap: 0.4375rem;
   height: 2rem;
   padding: 0 0.625rem;
-  border-radius: var(--lt-radius-pill);
+  border-radius: var(--lt-radius-sm);
   font-size: var(--lt-step-ui);
   font-weight: 500;
   color: var(--lt-ink-dim);
@@ -1086,8 +1039,8 @@
   gap: var(--lt-space-2);
   height: 2.125rem;
   padding: 0 0.375rem 0 0.625rem;
-  border: 1px solid var(--lt-line);
-  border-radius: var(--lt-radius-pill);
+  border: 0;
+  border-radius: var(--lt-radius-sm);
   background: var(--lt-surface);
   font: inherit;
   font-size: var(--lt-step-ui);
@@ -1100,8 +1053,7 @@
 }
 
 .lt-bar-search:hover {
-  border-color: color-mix(in oklab, var(--lt-line) 50%, var(--lt-mark));
-  background: var(--lt-bg);
+  background: var(--lt-muted);
   color: var(--lt-ink-dim);
 }
 
@@ -1163,15 +1115,15 @@
 }
 
 .lt-bar-chip {
+  position: relative;
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: 0.375rem;
   height: 2rem;
   padding: 0 0.75rem 0 0.3125rem;
-  border: 1px solid var(--lt-line);
-  border-radius: var(--lt-radius-pill);
-  background: var(--lt-bg);
+  border-radius: var(--lt-radius-sm);
+  background: var(--lt-surface);
   font-size: var(--lt-step-label);
   font-weight: 500;
   color: var(--lt-ink-dim);
@@ -1189,8 +1141,14 @@
   color: var(--lt-ink);
 }
 
+/* A 44 px tap target on a 32 px chip. See `.lt-bar-strip`. */
+.lt-bar-chip::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
 .lt-bar-chip[aria-current='page'] {
-  border-color: var(--lt-ink);
   background: var(--lt-ink);
   color: var(--lt-bg);
   font-weight: 600;
@@ -1247,7 +1205,10 @@
   .lt-bar-strip {
     display: flex;
     gap: var(--lt-space-1);
-    padding: 0 var(--lt-space-3) var(--lt-space-2);
+    /* The chips draw 32 px but take taps over 44 px: each one's hit area reaches 6 px up and
+       down. The strip pads 6 px above for it and pulls up as much, so the bar keeps its height. */
+    margin-top: -6px;
+    padding: 6px var(--lt-space-3) var(--lt-space-2);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
@@ -1392,7 +1353,6 @@
 .lt-screen-head h1 {
   font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
   line-height: 1.15;
-  letter-spacing: -0.025em;
 }
 
 .lt-screen-head p {
@@ -1415,7 +1375,6 @@
 .lt-section-head h2 {
   font-size: 1.0625rem;
   line-height: 1.3;
-  letter-spacing: -0.015em;
 }
 
 .lt-section-head h3 {
@@ -1441,11 +1400,14 @@
 }
 
 .lt-panel {
-  background: var(--lt-bg);
-  border: 1px solid var(--lt-line);
+  background: var(--lt-surface);
   border-radius: var(--lt-radius);
   padding: var(--lt-space-5);
-  box-shadow: var(--lt-shadow-sm);
+}
+
+/* A group inside a raised group steps up once more. */
+:is(.lt-panel, .lt-state, .lt-stat, .lt-ap-row) :is(.lt-panel, .lt-note, .lt-error, .lt-alert, .lt-row, .lt-cost, .lt-stat) {
+  background: var(--lt-muted);
 }
 
 /* The filter row: one row above everything it scopes. */
@@ -1465,6 +1427,8 @@
 }
 
 .lt-select {
+  min-width: 0;
+  max-width: 100%;
   min-height: var(--lt-control-h);
   padding: 0.375rem var(--lt-space-3);
   border-radius: var(--lt-radius-sm);
@@ -1568,9 +1532,8 @@
   gap: var(--lt-space-2);
   justify-items: center;
   padding: var(--lt-space-12) var(--lt-space-6);
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius-lg);
-  background: var(--lt-bg);
+  background: var(--lt-surface);
   text-align: center;
 }
 
@@ -1579,7 +1542,7 @@
   position: absolute;
   inset: -20%;
   z-index: -1;
-  background: var(--lt-bg);
+  background: var(--lt-surface);
   opacity: 0.55;
   filter: blur(24px);
 }
@@ -1667,7 +1630,6 @@
 .lt-state h3 {
   font-size: 1.0625rem;
   line-height: 1.3;
-  letter-spacing: -0.015em;
 }
 
 .lt-state p {
@@ -1697,9 +1659,8 @@
   gap: var(--lt-space-2);
   justify-items: start;
   padding: var(--lt-space-3) var(--lt-space-4);
-  border: 1px solid color-mix(in oklab, var(--lt-alert) 30%, var(--lt-line));
   border-radius: var(--lt-radius-sm);
-  background: color-mix(in oklab, var(--lt-surface) 55%, var(--lt-bg));
+  background: var(--lt-surface);
   color: var(--lt-ink);
 }
 
@@ -1725,9 +1686,8 @@
   display: grid;
   gap: var(--lt-space-2);
   padding: var(--lt-space-3) var(--lt-space-4);
-  border: 1px solid color-mix(in oklab, var(--lt-muted) 70%, var(--lt-line));
   border-radius: var(--lt-radius-sm);
-  background: color-mix(in oklab, var(--lt-surface) 45%, var(--lt-bg));
+  background: var(--lt-surface);
 }
 
 /* A note that is one paragraph flows as text: a grid would split it at every inline tag. */
@@ -1836,10 +1796,8 @@ p.lt-note {
   gap: var(--lt-space-1);
   align-content: start;
   padding: var(--lt-space-4);
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius);
-  background: var(--lt-bg);
-  box-shadow: var(--lt-shadow-sm);
+  background: var(--lt-surface);
 }
 
 .lt-stat-label {
@@ -1853,7 +1811,6 @@ p.lt-note {
   font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
   line-height: 1.1;
   font-weight: 650;
-  letter-spacing: -0.02em;
 }
 
 /* One hero per screen. */
@@ -1900,11 +1857,6 @@ p.lt-note {
   display: inline-flex;
   align-items: center;
   gap: 0.3125rem;
-  min-height: 1.375rem;
-  padding: 0 var(--lt-space-2);
-  border-radius: var(--lt-radius-pill);
-  border: 1px solid var(--lt-line);
-  background: var(--lt-bg);
   font-size: 0.75rem;
   font-weight: 550;
   color: var(--lt-ink-dim);
@@ -1917,28 +1869,19 @@ p.lt-note {
   line-height: 1;
 }
 
-.lt-badge-good {
-  border-color: transparent;
-  background: var(--lt-surface);
-  color: var(--lt-ink);
-}
-
+.lt-badge-good,
 .lt-badge-warn {
-  border-color: transparent;
-  background: var(--lt-surface);
   color: var(--lt-ink);
 }
 
 .lt-badge-bad {
-  border-color: transparent;
-  background: var(--lt-surface);
   color: var(--lt-ink);
   font-weight: 600;
 }
 
 /* A post's own status and its render status sit in one table cell, in that order. */
 .lt-badge + .lt-badge {
-  margin-left: var(--lt-space-1);
+  margin-left: var(--lt-space-3);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -1960,37 +1903,23 @@ p.lt-note {
   align-items: center;
   justify-content: space-between;
   padding: var(--lt-space-3) var(--lt-space-4);
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius);
-  background: var(--lt-bg);
-  box-shadow: var(--lt-shadow-xs);
-  transition:
-    border-color var(--lt-dur-fast) var(--lt-ease-move),
-    box-shadow var(--lt-dur-ui) var(--lt-ease-move);
-}
-
-.lt-row:hover {
-  border-color: color-mix(in oklab, var(--lt-mark) 50%, var(--lt-line));
+  background: var(--lt-surface);
 }
 
 /* A row whose subject needs attention. The badge says why. */
 .lt-row-alert {
-  border-color: color-mix(in oklab, var(--lt-alert) 30%, var(--lt-line));
-  background: color-mix(in oklab, var(--lt-surface) 40%, var(--lt-bg));
+  background: var(--lt-surface);
 }
 
-/* A dormant row (an archived workspace): only the ground changes. */
+/* A dormant row (an archived workspace): no ground, only its words. */
 .lt-row-muted {
-  border-style: dashed;
-  background: var(--lt-surface);
-  box-shadow: none;
+  background: transparent;
 }
 
 /* The row you are on. */
 .lt-row-current {
-  border-color: var(--lt-ink);
-  background: var(--lt-bg);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--lt-muted) 60%, transparent);
+  background: var(--lt-muted);
 }
 
 /* The subject of a row. `overflow-wrap: anywhere` breaks long unspaced strings. */
@@ -2063,7 +1992,7 @@ p.lt-note {
 .lt-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--lt-space-1);
+  gap: var(--lt-space-1) var(--lt-space-3);
   list-style: none;
   padding: 0;
   margin: 0;
@@ -2072,12 +2001,16 @@ p.lt-note {
 .lt-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 1.375rem;
-  padding: 0 var(--lt-space-2);
-  border-radius: var(--lt-radius-pill);
-  background: var(--lt-muted);
   font-size: 0.75rem;
-  color: var(--lt-ink-dim);
+  color: var(--lt-ink-faint);
+}
+
+/* A label over a picture: white words with a shadow under them, no pill. */
+.lt-app .lt-chip-light {
+  padding: 0;
+  background: none;
+  color: #ffffff;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.7);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -2087,8 +2020,6 @@ p.lt-note {
 
 .lt-app .lt-table-wrap {
   border-radius: var(--lt-radius);
-  border-color: var(--lt-line);
-  box-shadow: var(--lt-shadow-sm);
   background-color: var(--lt-bg);
 }
 
@@ -2099,13 +2030,12 @@ p.lt-note {
 .lt-app .lt-table th,
 .lt-app .lt-table td {
   padding: 0.5625rem var(--lt-space-3);
-  border-bottom-color: var(--lt-line-soft);
+  border-bottom: 0;
   vertical-align: middle;
 }
 
 .lt-app .lt-table thead th {
   background: var(--lt-surface);
-  border-bottom-color: var(--lt-line);
   font-size: 0.75rem;
   font-weight: 550;
   color: var(--lt-ink-faint);
@@ -2255,7 +2185,6 @@ p.lt-note {
 .lt-dialog h2 {
   font-size: 1.125rem;
   line-height: 1.3;
-  letter-spacing: -0.015em;
   margin-bottom: var(--lt-space-2);
 }
 
@@ -2296,7 +2225,6 @@ p.lt-note {
   align-items: baseline;
   gap: var(--lt-space-2);
   padding: var(--lt-space-2) var(--lt-space-3);
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius-sm);
   background: var(--lt-surface);
   font-size: var(--lt-step-label);
@@ -2313,9 +2241,8 @@ p.lt-note {
   gap: var(--lt-space-4);
   justify-items: start;
   padding: var(--lt-space-6);
-  border: 1px solid var(--lt-alert);
   border-radius: var(--lt-radius);
-  background: color-mix(in oklab, var(--lt-alert) 8%, var(--lt-surface));
+  background: var(--lt-surface);
 }
 
 .lt-secret h2 {
@@ -2383,16 +2310,12 @@ p.lt-note {
   gap: var(--lt-space-4);
   align-items: start;
   padding: var(--lt-space-4);
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius);
   background: var(--lt-surface);
 }
 
-/*
-  A passed slot: a word, a sentence and this ground. The border is 1px on every side.
-*/
+/* A passed slot: a word, a sentence and this ground. */
 .lt-ap-row-late {
-  border-color: color-mix(in oklab, var(--lt-alert) 40%, transparent);
   background: color-mix(in oklab, var(--lt-alert) 7%, var(--lt-surface));
 }
 
@@ -2629,9 +2552,7 @@ p.lt-note {
 }
 
 .lt-comment-reply {
-  margin-left: var(--lt-space-6);
-  padding-left: var(--lt-space-4);
-  border-left: 1px solid var(--lt-line);
+  margin-left: var(--lt-space-8);
 }
 
 .lt-comment-head {
@@ -2790,53 +2711,41 @@ p.lt-note {
 }
 
 .lt-seg-count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 1.125rem;
-  height: 1.125rem;
-  padding: 0 0.25rem;
-  border-radius: var(--lt-radius-pill);
-  background: var(--lt-ink);
   font-size: 0.6875rem;
   font-weight: 650;
-  color: var(--lt-bg);
+  color: var(--lt-ink-faint);
 }
 
-/* A filter chip: a toggle that reads as a pill. */
+/* A filter toggle: plain text, white when on and grey when off. */
 .lt-filter-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   min-height: 1.75rem;
-  padding: 0 var(--lt-space-3);
-  border: 1px solid var(--lt-line);
-  border-radius: var(--lt-radius-pill);
-  background: var(--lt-bg);
+  padding: 0 var(--lt-space-1);
+  border: 0;
+  border-radius: var(--lt-radius-xs);
+  background: none;
+  font: inherit;
   font-size: var(--lt-step-label);
   font-weight: 500;
-  color: var(--lt-ink-dim);
+  color: var(--lt-ink-faint);
   cursor: pointer;
-  transition:
-    background-color var(--lt-dur-fast) var(--lt-ease-move),
-    border-color var(--lt-dur-fast) var(--lt-ease-move),
-    color var(--lt-dur-fast) var(--lt-ease-move);
+  transition: color var(--lt-dur-fast) var(--lt-ease-move);
 }
 
 .lt-filter-chip:hover {
-  border-color: var(--lt-mark);
-  color: var(--lt-ink);
+  color: var(--lt-ink-dim);
 }
 
 .lt-filter-chip[aria-pressed='true'] {
-  border-color: var(--lt-ink);
-  background: var(--tone, var(--lt-ink));
   color: var(--lt-ink);
 }
 
-/* A plain chip is ink, even inside a block whose pastel it would otherwise inherit. */
-.lt-filter-chip:not([data-pastel])[aria-pressed='true'] {
-  background: var(--lt-ink);
-  color: var(--lt-bg);
+@media (max-width: 40rem), (pointer: coarse) {
+  .lt-filter-chip {
+    min-height: 2.75rem;
+  }
 }
 
 /* A switch: a checkbox drawn as a track and a knob. */
@@ -2919,7 +2828,6 @@ p.lt-note {
   align-items: center;
   gap: var(--lt-space-3);
   padding: var(--lt-space-3) var(--lt-space-4);
-  border-bottom: 1px solid var(--lt-line-soft);
   color: var(--lt-ink-faint);
 }
 
@@ -2947,8 +2855,6 @@ p.lt-note {
 }
 
 .lt-palette-tabs {
-  position: relative;
-  isolation: isolate;
   display: flex;
   align-items: center;
   gap: var(--lt-space-1);
@@ -2957,32 +2863,29 @@ p.lt-note {
 
 .lt-palette-tabs button {
   min-height: 1.75rem;
-  padding: 0 var(--lt-space-3);
+  padding: 0 var(--lt-space-2);
   border: 0;
-  border-radius: var(--lt-radius-pill);
+  border-radius: var(--lt-radius-xs);
   background: transparent;
   font-size: var(--lt-step-label);
   font-weight: 550;
-  color: var(--lt-ink-dim);
+  color: var(--lt-ink-faint);
   cursor: pointer;
   transition: color var(--lt-dur-fast) var(--lt-ease-move);
 }
 
-.lt-palette-tabs button[aria-selected='true'] {
-  color: var(--lt-bg);
+.lt-palette-tabs button:hover {
+  color: var(--lt-ink-dim);
 }
 
-.lt-palette-pill {
-  position: absolute;
-  z-index: -1;
-  top: var(--lt-space-2);
-  left: 0;
-  height: 1.75rem;
-  border-radius: var(--lt-radius-pill);
-  background: var(--lt-ink);
-  transition:
-    transform var(--lt-dur-spring) var(--lt-ease-spring),
-    width var(--lt-dur-spring) var(--lt-ease-spring);
+.lt-palette-tabs button[aria-selected='true'] {
+  color: var(--lt-ink);
+}
+
+@media (max-width: 40rem), (pointer: coarse) {
+  .lt-palette-tabs button {
+    min-height: 2.75rem;
+  }
 }
 
 .lt-palette-count {
@@ -2995,7 +2898,6 @@ p.lt-note {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 15rem;
   min-height: 0;
-  border-top: 1px solid var(--lt-line-soft);
 }
 
 .lt-palette-list {
@@ -3113,7 +3015,6 @@ p.lt-note {
   align-content: start;
   gap: var(--lt-space-3);
   padding: var(--lt-space-3);
-  border-left: 1px solid var(--lt-line-soft);
   background: color-mix(in oklab, var(--tone, var(--lt-surface)) 35%, var(--lt-surface));
   animation: lt-fade var(--lt-dur-ui) var(--lt-ease-enter);
 }
@@ -3192,7 +3093,6 @@ p.lt-note {
   gap: var(--lt-space-4);
   margin: 0;
   padding: var(--lt-space-2) var(--lt-space-4);
-  border-top: 1px solid var(--lt-line-soft);
   background: var(--lt-surface);
   font-size: 0.75rem;
   color: var(--lt-ink-faint);
@@ -3300,10 +3200,8 @@ p.lt-note {
   gap: var(--lt-space-4);
   margin-bottom: var(--lt-space-6);
   padding: var(--lt-space-4) var(--lt-space-5) var(--lt-space-5);
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius-xl);
-  background: var(--lt-bg);
-  box-shadow: var(--lt-shadow-sm);
+  background: var(--lt-surface);
 }
 
 .lt-howto[data-hidden='true'] {
@@ -3358,7 +3256,6 @@ p.lt-note {
   font-size: 1.1875rem;
   font-weight: 700;
   line-height: 1.25;
-  letter-spacing: -0.02em;
 }
 
 .lt-howto-titles p:not(.lt-howto-title) {
@@ -3656,7 +3553,7 @@ p.lt-note {
   gap: 0.25rem;
   min-height: 1.75rem;
   padding: 0 var(--lt-space-3);
-  border-radius: var(--lt-radius-pill);
+  border-radius: var(--lt-radius-xs);
   background: color-mix(in oklab, var(--lt-bg) 92%, transparent);
   box-shadow: var(--lt-shadow-sm);
   font-size: var(--lt-step-label);
@@ -3703,15 +3600,13 @@ p.lt-note {
   bottom: 4px;
   max-width: calc(100% - 8px);
   overflow: hidden;
-  padding: 1px 6px;
-  border-radius: var(--lt-radius-pill);
-  background: rgb(9 9 11 / 0.66);
-  backdrop-filter: blur(6px);
+  padding: 0;
   font-size: 0.625rem;
   font-weight: 600;
-  color: #fff;
+  color: #ffffff;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.7);
 }
 
 /* Before and after, with a divider that sweeps across. */
@@ -3776,7 +3671,7 @@ p.lt-note {
   justify-self: end;
   margin: var(--lt-space-2);
   padding: 2px var(--lt-space-2);
-  border-radius: var(--lt-radius-pill);
+  border-radius: var(--lt-radius-xs);
   background: var(--lt-bg);
   box-shadow: var(--lt-shadow-sm);
   font-size: 0.75rem;
@@ -3906,10 +3801,8 @@ p.lt-note {
 .lt-hist-card {
   display: grid;
   overflow: hidden;
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius);
-  background: var(--lt-bg);
-  box-shadow: var(--lt-shadow-xs);
+  background: var(--lt-surface);
   transition:
     transform var(--lt-dur-ui) var(--lt-ease-spring),
     box-shadow var(--lt-dur-ui) var(--lt-ease-move);
@@ -3927,13 +3820,8 @@ p.lt-note {
   box-shadow: var(--lt-shadow-lift);
 }
 
-.lt-hist-card[data-status='failed'] {
-  border-color: color-mix(in oklab, var(--lt-alert) 30%, var(--lt-line));
-}
-
 .lt-hist-card[data-focus='true'] {
-  border-color: var(--lt-ink);
-  box-shadow: 0 0 0 3px var(--tone-strong, var(--lt-muted));
+  background: var(--lt-muted);
 }
 
 .lt-hist-media {
@@ -3961,11 +3849,11 @@ p.lt-note {
   position: absolute;
   top: var(--lt-space-2);
   left: var(--lt-space-2);
-  padding: 1px 7px;
-  border-radius: var(--lt-radius-pill);
-  background: var(--tone-strong, var(--lt-bg));
+  padding: 0;
   font-size: 0.6875rem;
   font-weight: 650;
+  color: #ffffff;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.7);
 }
 
 .lt-hist-run {
@@ -4008,8 +3896,8 @@ p.lt-note {
 .lt-hist-none {
   margin: 0;
   padding: var(--lt-space-6);
-  border: 1px dashed var(--lt-line);
   border-radius: var(--lt-radius);
+  background: var(--lt-surface);
   text-align: center;
   font-size: var(--lt-step-ui);
   color: var(--lt-ink-dim);
@@ -4024,10 +3912,8 @@ p.lt-note {
   align-items: center;
   margin-top: var(--lt-space-6);
   padding: var(--lt-space-6);
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius-xl);
-  background: var(--lt-bg);
-  box-shadow: var(--lt-shadow-sm);
+  background: var(--lt-surface);
   --lt-mesh-opacity: 0.35;
 }
 
@@ -4058,7 +3944,6 @@ p.lt-note {
 .lt-soon-body h1 {
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1.05;
-  letter-spacing: -0.035em;
 }
 
 .lt-soon-body > p {
@@ -4089,9 +3974,8 @@ p.lt-note {
   align-items: center;
   gap: var(--lt-space-3);
   padding: var(--lt-space-2);
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius);
-  background: var(--lt-bg);
+  background: var(--lt-muted);
   color: var(--lt-ink);
   text-decoration: none;
   transition:
@@ -4238,19 +4122,6 @@ p.lt-note {
   .lt-app .lt-lab-side {
     position: static;
   }
-}
-
-/* Chips and looks: pills on a muted ground, ink when on. */
-.lt-app .lt-lab-chip,
-.lt-app .lt-lab-tag {
-  border-radius: var(--lt-radius-pill);
-  font-size: var(--lt-step-label);
-}
-
-.lt-app .lt-lab-chip[data-on='true'] {
-  border-color: var(--lt-ink);
-  background: var(--lt-ink);
-  color: var(--lt-bg);
 }
 
 /* Model rows: a tight list with the price at the right. */
@@ -4693,7 +4564,6 @@ p.lt-note {
   height: 2.5rem;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius-sm);
   background: var(--lt-surface);
   cursor: pointer;
@@ -4771,7 +4641,6 @@ p.lt-note {
   gap: var(--lt-space-1) var(--lt-space-3);
   align-items: start;
   padding: var(--lt-space-3);
-  border: 1px solid color-mix(in oklab, var(--lt-tool-tint-2) 70%, var(--lt-line));
   border-radius: var(--lt-radius);
   background: var(--lt-tool-tint);
   color: var(--lt-ink);
@@ -4872,9 +4741,8 @@ p.lt-note {
   display: grid;
   gap: var(--lt-space-1);
   padding: 0.3125rem;
-  border: 1.5px solid var(--lt-line);
   border-radius: var(--lt-radius);
-  background: var(--lt-bg);
+  background: var(--lt-surface);
   transition:
     transform var(--lt-dur-fast) var(--lt-ease-move),
     box-shadow var(--lt-dur-fast) var(--lt-ease-move);
@@ -4886,11 +4754,7 @@ p.lt-note {
 }
 
 .lt-tool-style[data-on='true'] {
-  border-color: transparent;
-  background:
-    linear-gradient(var(--lt-bg), var(--lt-bg)) padding-box,
-    linear-gradient(135deg, var(--lt-muted), var(--lt-muted), var(--lt-muted)) border-box;
-  box-shadow: var(--lt-shadow);
+  box-shadow: 0 0 0 2px var(--lt-ink);
 }
 
 .lt-tool-style-stage {
@@ -5118,7 +4982,6 @@ p.lt-note {
   display: grid;
   gap: var(--lt-space-2);
   padding-top: var(--lt-space-3);
-  border-top: 1px solid var(--lt-line);
 }
 
 .lt-tool-lines-head {
@@ -5136,10 +4999,10 @@ p.lt-note {
 .lt-tool-empty {
   margin: 0;
   padding: var(--lt-space-4);
-  border: 1px dashed var(--lt-line);
   border-radius: var(--lt-radius);
   font-size: var(--lt-step-label);
   line-height: 1.5;
+  background: var(--lt-surface);
 }
 
 .lt-tool-line-list {
@@ -5198,7 +5061,6 @@ p.lt-note {
   .lt-tool-line {
     grid-template-columns: 1.5rem 1fr 1fr;
     padding: var(--lt-space-2) 0.25rem;
-    border-bottom: 1px solid var(--lt-line);
   }
 
   .lt-tool-line-text {
@@ -5267,9 +5129,8 @@ p.lt-note {
   gap: 0.125rem;
   align-content: start;
   padding: var(--lt-space-2);
-  border: 1.5px solid var(--lt-line);
   border-radius: var(--lt-radius);
-  background: var(--lt-bg);
+  background: var(--lt-surface);
   transition:
     transform var(--lt-dur-fast) var(--lt-ease-move),
     box-shadow var(--lt-dur-fast) var(--lt-ease-move);
@@ -5281,11 +5142,7 @@ p.lt-note {
 }
 
 .lt-cast-type[data-on='true'] {
-  border-color: transparent;
-  background:
-    linear-gradient(var(--lt-bg), var(--lt-bg)) padding-box,
-    linear-gradient(135deg, var(--lt-muted), var(--lt-muted), var(--lt-muted)) border-box;
-  box-shadow: var(--lt-shadow);
+  box-shadow: 0 0 0 2px var(--lt-ink);
 }
 
 .lt-cast-type-art {
@@ -5386,15 +5243,15 @@ p.lt-note {
   gap: var(--lt-space-2);
   align-items: center;
   padding: 2px;
-  border: 1px solid var(--lt-line);
-  border-radius: 999px;
+  border-radius: var(--lt-radius-sm);
+  background: var(--lt-surface);
 }
 
 .lt-cast-stepper .lt-btn {
   min-width: 2rem;
   min-height: 2rem;
   padding: 0;
-  border-radius: 999px;
+  border-radius: var(--lt-radius-xs);
 }
 
 .lt-cast-sheets {
@@ -5528,7 +5385,6 @@ p.lt-note {
 
 .lt-cast-sheet {
   overflow: hidden;
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius);
   background: var(--lt-surface);
   box-shadow: var(--lt-shadow);
@@ -5826,9 +5682,8 @@ p.lt-note {
   display: grid;
   gap: 0.125rem;
   padding: var(--lt-space-2) var(--lt-space-3);
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius-sm);
-  background: var(--lt-bg);
+  background: var(--lt-surface);
   cursor: pointer;
   transition: transform var(--lt-dur-fast) var(--lt-ease-move);
 }
@@ -5838,8 +5693,8 @@ p.lt-note {
 }
 
 .lt-lips-take[data-on='true'] {
-  border-color: var(--lt-ink);
   background: linear-gradient(135deg, var(--lt-tool-tint), color-mix(in oklab, var(--lt-tool-tint) 35%, var(--lt-bg)));
+  box-shadow: 0 0 0 2px var(--lt-ink);
 }
 
 .lt-lips-take > input {
@@ -5998,7 +5853,6 @@ p.lt-note {
   display: grid;
   gap: var(--lt-space-2);
   padding: var(--lt-space-2);
-  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius);
   background: var(--lt-surface);
   box-shadow: var(--lt-shadow);
@@ -6006,7 +5860,7 @@ p.lt-note {
 }
 
 .lt-product-take[data-on='true'] {
-  border-color: var(--lt-ink);
+  box-shadow: 0 0 0 2px var(--lt-ink);
 }
 
 .lt-product-take-frame {
@@ -6110,7 +5964,7 @@ p.lt-note {
   align-items: center;
   padding: 2px var(--lt-space-2) 2px 2px;
   background: var(--lt-surface);
-  border-radius: var(--lt-radius-pill);
+  border-radius: var(--lt-radius-sm);
 }
 
 .lt-el-chip img,

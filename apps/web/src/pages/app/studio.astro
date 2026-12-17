@@ -35,7 +35,6 @@ import '../../styles/app-screen.css';
     align-items: center;
     gap: var(--lt-space-3) var(--lt-space-6);
     padding: var(--lt-space-3) var(--lt-space-4);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     background: var(--lt-surface);
     box-shadow: var(--lt-shadow);
@@ -141,19 +140,15 @@ import '../../styles/app-screen.css';
     height: 100%;
     text-align: left;
     padding: var(--lt-space-4);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     background: var(--lt-surface);
     color: var(--lt-ink);
     font: inherit;
     cursor: pointer;
-    transition:
-      border-color var(--lt-dur-fast) var(--lt-ease-move),
-      transform var(--lt-dur-fast) var(--lt-ease-move);
+    transition: transform var(--lt-dur-fast) var(--lt-ease-move);
   }
 
   .lt-studio-card:hover {
-    border-color: var(--lt-mark);
     transform: translateY(-1px);
   }
 
@@ -272,12 +267,7 @@ import '../../styles/app-screen.css';
   /* Inside the confirmation, the sentence that says the spend will be refused. */
   .lt-studio-warn {
     padding: var(--lt-space-3);
-    /* The full hairline, not a left rule on its own. This sentence is the one inside the spend
-       confirmation that says the render will be refused, and it wears the same 1px alert border
-       and 10% wash as `.lt-error` and `.lt-turbo-warn` so a customer meets one shape of warning
-       across the app rather than three. */
-    border: 1px solid color-mix(in oklab, var(--lt-alert) 45%, transparent);
-    border-left: 1px solid color-mix(in oklab, var(--lt-alert) 55%, transparent);
+    /* The sentence inside the spend confirmation that says the render will be refused. */
     border-radius: var(--lt-radius-sm);
     background: color-mix(in oklab, var(--lt-alert) 10%, transparent);
     color: var(--lt-ink);

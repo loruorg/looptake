@@ -439,8 +439,7 @@ export default function Analytics() {
       <ViceVoxPrompt surface="analytics" />
 
       <div className="lt-toolbar" role="group" aria-label="Filters">
-        {/* Native radios under one name, so the arrow keys move the choice. The pill slides to
-            the checked option; `--at` is its index. */}
+        {/* Native radios under one name, so the arrow keys move the choice. */}
         <div className="lt-field lt-an-period">
           <span className="lt-an-field-label" id="lt-window-label">
             Period
@@ -450,14 +449,7 @@ export default function Analytics() {
             id="lt-window"
             role="radiogroup"
             aria-labelledby="lt-window-label"
-            style={
-              {
-                '--at': Math.max(0, PERIODS.findIndex((option) => option.id === periodId)),
-                '--count': PERIODS.length,
-              } as CSSProperties
-            }
           >
-            <span className="lt-an-seg-pill" aria-hidden="true" />
             {PERIODS.map((option) => (
               <label key={option.id} className="lt-an-seg-option">
                 <input

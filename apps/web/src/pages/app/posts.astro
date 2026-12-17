@@ -103,17 +103,12 @@ import '../../styles/app-screen.css';
     align-items: center;
     gap: var(--lt-space-2);
     font-size: 1.0625rem;
-    letter-spacing: -0.015em;
   }
 
   .lt-posts-screen .lt-posts-page {
     display: inline-flex;
     align-items: center;
-    min-height: 1.375rem;
-    padding: 0 var(--lt-space-2);
-    border-radius: var(--lt-radius-pill);
-    background: var(--lt-muted);
-    color: var(--lt-ink-dim);
+    color: var(--lt-ink-faint);
     font-size: 0.75rem;
     font-weight: 550;
     letter-spacing: 0;
@@ -128,15 +123,12 @@ import '../../styles/app-screen.css';
 
   .lt-posts-skel {
     overflow: hidden;
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
-    box-shadow: var(--lt-shadow-sm);
+    background: var(--lt-surface);
   }
 
   .lt-posts-skel-head {
     height: 2.25rem;
-    border-bottom: 1px solid var(--lt-line);
     background: var(--lt-surface);
   }
 
@@ -146,7 +138,6 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-3);
     align-items: center;
     padding: 0.625rem var(--lt-space-3);
-    border-bottom: 1px solid var(--lt-line-soft);
   }
 
   .lt-posts-skel-row:last-child {
@@ -305,9 +296,8 @@ import '../../styles/app-screen.css';
     place-items: center;
     width: 1.5rem;
     height: 1.5rem;
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-pill);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
     box-shadow: 0 0 0 2px var(--lt-bg);
     color: var(--lt-ink);
     font-size: 0.75rem;
@@ -422,10 +412,8 @@ import '../../styles/app-screen.css';
   .lt-posts-screen .lt-detail {
     gap: var(--lt-space-5);
     padding: var(--lt-space-4);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
-    box-shadow: var(--lt-shadow-xs);
+    background: var(--lt-surface);
   }
 
   @media (min-width: 80rem) {
@@ -462,7 +450,6 @@ import '../../styles/app-screen.css';
     display: grid;
     gap: var(--lt-space-2);
     padding-top: var(--lt-space-3);
-    border-top: 1px solid var(--lt-line-soft);
   }
 
   .lt-posts-screen .lt-post-comments > .lt-label {
@@ -506,7 +493,6 @@ import '../../styles/app-screen.css';
   .lt-posts-screen .lt-metrics dd {
     font-size: 0.9375rem;
     font-weight: 650;
-    letter-spacing: -0.01em;
   }
 
   /* ── the pager ── */

@@ -19,6 +19,7 @@ import {
 import type { Aspect, ProductionSummary, Series, Template } from '../../../lib/productions';
 import { Failed, Loading } from '../ScreenState';
 import { useLoad } from '../useLoad';
+import { useCostUnit } from '../../../lib/cost';
 
 const STATUS_WORDS: Record<ProductionSummary['status'], string> = {
   idle: 'Paused',
@@ -170,6 +171,7 @@ function StageMarks({ stages }: { readonly stages: ProductionSummary['stages'] }
 }
 
 export default function Productions() {
+  useCostUnit();
   const [creating, setCreating] = useState(false);
   const loaded = useLoad<Lists>(
     async (signal) => {

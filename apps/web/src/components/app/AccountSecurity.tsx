@@ -410,7 +410,6 @@ export default function AccountSecurity() {
 
         {sessions.data !== null && (
           <>
-            <hr className="lt-seam" />
             <p className="lt-dim">
               {liveElsewhere === 0
                 ? 'Nothing else is signed in. There is nothing to end.'

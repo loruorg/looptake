@@ -64,7 +64,6 @@ import '../../styles/app-screen.css';
   .lt-calendar-screen .lt-month {
     font-size: 1.25rem;
     line-height: 1.2;
-    letter-spacing: -0.02em;
   }
 
   .lt-calendar-screen .lt-cal-filter {
@@ -113,30 +112,18 @@ import '../../styles/app-screen.css';
     }
   }
 
-  /* ── the month grid: one card, hairlines inside ── */
+  /* ── the month grid: filled day cells, parted by a few pixels of page ── */
 
-  .lt-calendar-screen .lt-cal-grid {
-    border: 1px solid var(--lt-line);
-    border-radius: var(--lt-radius);
-    background: var(--lt-bg);
-    box-shadow: var(--lt-shadow-sm);
+  .lt-calendar-screen .lt-cal-table {
+    border-collapse: separate;
+    border-spacing: 3px;
   }
 
   .lt-calendar-screen .lt-cal-table th {
     padding: var(--lt-space-2) var(--lt-space-3);
-    border-bottom: 1px solid var(--lt-line);
-    background: var(--lt-surface);
     font-size: 0.75rem;
     font-weight: 550;
     color: var(--lt-ink-faint);
-  }
-
-  .lt-calendar-screen .lt-cal-table thead th:first-child {
-    border-top-left-radius: var(--lt-radius);
-  }
-
-  .lt-calendar-screen .lt-cal-table thead th:last-child {
-    border-top-right-radius: var(--lt-radius);
   }
 
   .lt-calendar-screen .lt-cal-cell,
@@ -144,42 +131,31 @@ import '../../styles/app-screen.css';
     height: 7.5rem;
     padding: var(--lt-space-2);
     border: 0;
-    border-right: 1px solid var(--lt-line-soft);
-    border-bottom: 1px solid var(--lt-line-soft);
+    border-radius: var(--lt-radius-sm);
   }
 
-  .lt-calendar-screen .lt-cal-table td:last-child {
-    border-right: 0;
-  }
-
-  .lt-calendar-screen .lt-cal-table tbody tr:last-child td {
-    border-bottom: 0;
+  .lt-calendar-screen .lt-cal-cell {
+    background: var(--lt-surface);
   }
 
   .lt-calendar-screen .lt-cal-blank {
-    background: repeating-linear-gradient(
-      -45deg,
-      var(--lt-surface),
-      var(--lt-surface) 6px,
-      var(--lt-bg) 6px,
-      var(--lt-bg) 12px
-    );
+    background: transparent;
   }
 
   .lt-calendar-screen .lt-cal-cell:hover {
-    background: color-mix(in oklab, var(--lt-ink) 1.5%, var(--lt-bg));
+    background: var(--lt-muted);
   }
 
   /* Today: a lavender wash on the cell and a filled disc behind its number. */
   .lt-calendar-screen .lt-cal-today,
   .lt-calendar-screen .lt-cal-today:hover {
     box-shadow: none;
-    background: color-mix(in oklab, var(--lt-surface) 40%, var(--lt-bg));
+    background: var(--lt-muted);
   }
 
   .lt-calendar-screen .lt-cal-drop,
   .lt-calendar-screen .lt-cal-drop:hover {
-    background: color-mix(in oklab, var(--lt-surface) 70%, var(--lt-bg));
+    background: var(--lt-muted);
     box-shadow: inset 0 0 0 2px var(--lt-ink);
   }
 
@@ -222,7 +198,6 @@ import '../../styles/app-screen.css';
     gap: 2px;
     min-height: 1.5rem;
     padding: 0 var(--lt-space-2);
-    border-color: var(--lt-line);
     background: var(--lt-bg);
     color: var(--lt-ink-dim);
     font-size: 0.75rem;
@@ -236,7 +211,6 @@ import '../../styles/app-screen.css';
   }
 
   .lt-calendar-screen .lt-cal-add:hover {
-    border-color: var(--lt-mark);
     color: var(--lt-ink);
   }
 
@@ -264,41 +238,17 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-2);
     padding: var(--lt-space-1);
     padding-right: var(--lt-space-2);
-    border-color: var(--lt-line);
     border-radius: 0.5rem;
     background: var(--lt-bg);
-    box-shadow: var(--lt-shadow-xs);
-  }
-
-  .lt-calendar-screen .lt-entry[data-tone='good'] {
-    border-color: color-mix(in oklab, var(--lt-muted) 60%, var(--lt-line));
-    background: color-mix(in oklab, var(--lt-surface) 35%, var(--lt-bg));
-  }
-
-  .lt-calendar-screen .lt-entry[data-tone='warn'] {
-    border-color: color-mix(in oklab, var(--lt-muted) 60%, var(--lt-line));
-    background: color-mix(in oklab, var(--lt-surface) 40%, var(--lt-bg));
-  }
-
-  .lt-calendar-screen .lt-entry[data-tone='bad'] {
-    border-color: color-mix(in oklab, var(--lt-muted) 60%, var(--lt-line));
-    background: color-mix(in oklab, var(--lt-surface) 40%, var(--lt-bg));
-  }
-
-  .lt-calendar-screen .lt-entry[data-tone='live'] {
-    border-color: color-mix(in oklab, var(--lt-muted) 60%, var(--lt-line));
-    background: color-mix(in oklab, var(--lt-surface) 40%, var(--lt-bg));
   }
 
   .lt-calendar-screen .lt-entry:hover {
-    border-color: var(--lt-mark);
+    background: var(--lt-bg);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .lt-calendar-screen .lt-entry {
-      transition:
-        transform var(--lt-dur-fast) var(--lt-ease-move),
-        border-color var(--lt-dur-fast) var(--lt-ease-move);
+      transition: transform var(--lt-dur-fast) var(--lt-ease-move);
     }
 
     .lt-calendar-screen .lt-entry:hover {
@@ -360,10 +310,7 @@ import '../../styles/app-screen.css';
   }
 
   .lt-calendar-screen .lt-agenda-today {
-    border-color: var(--lt-ink);
-    box-shadow:
-      0 0 0 3px color-mix(in oklab, var(--lt-muted) 60%, transparent),
-      var(--lt-shadow-sm);
+    background: var(--lt-muted);
   }
 
   .lt-calendar-screen .lt-agenda-head {
@@ -374,7 +321,6 @@ import '../../styles/app-screen.css';
     align-items: center;
     font-size: 0.9375rem;
     font-weight: 650;
-    letter-spacing: -0.01em;
   }
 
   .lt-calendar-screen .lt-agenda-entries {
@@ -421,11 +367,7 @@ import '../../styles/app-screen.css';
     .lt-cal-skel-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      overflow: hidden;
-      border: 1px solid var(--lt-line);
-      border-radius: var(--lt-radius);
-      background: var(--lt-bg);
-      box-shadow: var(--lt-shadow-sm);
+      gap: 3px;
     }
 
     .lt-cal-skel-agenda {
@@ -435,8 +377,6 @@ import '../../styles/app-screen.css';
 
   .lt-cal-skel-head {
     padding: 0.6875rem var(--lt-space-3);
-    border-bottom: 1px solid var(--lt-line);
-    background: var(--lt-surface);
   }
 
   .lt-cal-skel-head .lt-skel {
@@ -450,16 +390,8 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-2);
     min-height: 7.5rem;
     padding: var(--lt-space-2);
-    border-right: 1px solid var(--lt-line-soft);
-    border-bottom: 1px solid var(--lt-line-soft);
-  }
-
-  .lt-cal-skel-grid > :nth-child(7n) {
-    border-right: 0;
-  }
-
-  .lt-cal-skel-grid > :nth-last-child(-n + 7) {
-    border-bottom: 0;
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-surface);
   }
 
   .lt-cal-skel-num {
@@ -477,10 +409,8 @@ import '../../styles/app-screen.css';
     display: grid;
     gap: var(--lt-space-2);
     padding: var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
-    box-shadow: var(--lt-shadow-sm);
+    background: var(--lt-surface);
   }
 
   .lt-cal-skel-date {

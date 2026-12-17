@@ -2,7 +2,6 @@
 .lt-team-billing > p { max-width: 70ch; }
 .lt-caps { padding-block: 0; }
 .lt-cap-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 1fr); gap: var(--lt-space-6); padding-block: var(--lt-space-5); }
-.lt-cap-row + .lt-cap-row { border-top: 1px solid var(--lt-line); }
 .lt-cap-row h3 { margin: 0 0 var(--lt-space-2); font-size: var(--lt-step-ui); overflow-wrap: anywhere; }
 .lt-cap-row p { margin-block: var(--lt-space-2); }
 .lt-cap-progress { display: block; width: 100%; max-width: 20rem; height: 0.5rem; accent-color: var(--lt-ink); }
