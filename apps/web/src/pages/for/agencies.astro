@@ -1,30 +1,23 @@
 ---
 /** Looptake for agencies. A dedicated page; 'agencies' is not in the industries data. */
 import Base from '../../layouts/Base.astro';
-import Section from '../../components/Section.astro';
-import PageHero from '../../components/PageHero.astro';
+import TextHero from '../../components/site/TextHero.astro';
+import Band from '../../components/site/Band.astro';
+import CloseBand from '../../components/site/CloseBand.astro';
 import FaqList from '../../components/FaqList.astro';
-import Blob from '../../components/Blob.astro';
 import { CLAIMS, TEAM_LIMITS, quotaLabel } from '../../data/plans';
 import { cloudPlan } from '../../data/cloudPlans';
 import { softwareApplicationSchema, faqSchema, type FaqEntry } from '../../lib/schema';
 
-const flow = [
-  { col: 'Draft', items: ['Gym hooks x5', 'Menu reveal'] },
-  { col: 'Client review', items: ['Spring launch', 'Founder story'] },
-  { col: 'Approved', items: ['Top 3 tips'] },
-  { col: 'Scheduled', items: ['Mon 9:00', 'Tue 18:30', 'Wed 12:00'] },
-];
-
 const features = [
-  { icon: '▦', title: 'Client workspaces', body: 'Each client gets its own brand, social accounts, calendar, spend and analytics. Nothing leaks between them.' },
-  { icon: '◐', title: 'Brand kits', body: 'Logo, colours, fonts, voice, caption style and outro per client, applied to every render.' },
-  { icon: '✓', title: 'Approvals', body: 'Send a review link. Clients approve, reject or comment on each video without an account.' },
-  { icon: '◎', title: 'White label', body: 'Review pages and reports under your agency name, logo and colours. Every team has it.' },
-  { icon: '♟', title: 'Roles and seats', body: 'Owner, admin, editor and client roles. Invite by email. Every action goes to the audit log.' },
-  { icon: '▤', title: 'Bulk and automations', body: 'Make a month of videos from a CSV, or let an automation fill each client calendar.' },
-  { icon: '↗', title: 'Reports clients read', body: 'Per-client analytics by post, account and hook, shared as a white-label link.' },
-  { icon: '⌘', title: 'API, CLI and MCP', body: 'Wire Looptake into your own tools, or let an AI agent run the routine work.' },
+  { title: 'Client workspaces', body: 'Each client gets its own brand, social accounts, calendar, spend and analytics. Nothing leaks between them.' },
+  { title: 'Brand kits', body: 'Logo, colours, fonts, voice, caption style and outro per client, applied to every render.' },
+  { title: 'Approvals', body: 'Send a review link. Clients approve, reject or comment on each video without an account.' },
+  { title: 'White label', body: 'Review pages and reports under your agency name, logo and colours. Every team has it.' },
+  { title: 'Roles and seats', body: 'Owner, admin, editor and client roles. Invite by email. Every action goes to the audit log.' },
+  { title: 'Bulk and automations', body: 'Make a month of videos from a CSV, or let an automation fill each client calendar.' },
+  { title: 'Reports clients read', body: 'Per-client analytics by post, account and hook, shared as a white-label link.' },
+  { title: 'API, CLI and MCP', body: 'Wire Looptake into your own tools, or let an AI agent run the routine work.' },
 ];
 
 const steps = [
@@ -71,69 +64,60 @@ const faq: readonly FaqEntry[] = [
   description="Run every client's TikTok, Reels and Shorts from one login: client workspaces, brand kits, approval links, white-label reports, seats and bulk video creation."
   schema={[softwareApplicationSchema(), faqSchema(faq)]}
   crumbs={[{ name: 'Industries', href: '/for' }]}
+  wide
   noCta
 >
-  <PageHero
-    kicker="For agencies"
+  <TextHero
+    label="For agencies"
     title="Short-form video for every client, from one login"
     lede="Make, approve and post viral shorts for twenty brands without twenty logins, twenty editors or twenty email threads."
-    cta={{ href: '/app/sign-up', label: 'Create an account' }}
-    secondary={{ href: '#pricing', label: 'Agency pricing' }}
-    mood="work"
-  />
-
-  <Section title="From brief to posted, with the client in the loop" raised id="flow">
-    <div class="lt-board" data-reveal aria-hidden="true">
-      {
-        flow.map((c, ci) => (
-          <div class="lt-board-col">
-            <p class="lt-label lt-faint">{c.col}</p>
-            {c.items.map((item, ii) => (
-              <span class="lt-board-card" style={`--d:${ci * 3 + ii}`}>{item}</span>
-            ))}
-          </div>
-        ))
-      }
+  >
+    <div class="lt-actions">
+      <a class="lt-btn lt-btn-primary lt-btn-xl" href="/app/sign-up">
+        Create an account <span class="lt-btn-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="lt-btn lt-btn-quiet lt-btn-xl" href="#pricing">Agency pricing</a>
     </div>
-    <ol class="lt-steps" role="list" data-stagger>
+  </TextHero>
+
+  <Band id="flow" title="From brief to posted, with the client in the loop" wide>
+    <ol class="lt-howto" role="list">
       {
-        steps.map((st, i) => (
+        steps.map((st) => (
           <li>
-            <span class="lt-step-n lt-num" aria-hidden="true">{i + 1}</span>
             <h3>{st.title}</h3>
-            <p class="lt-dim">{st.body}</p>
+            <p>{st.body}</p>
           </li>
         ))
       }
     </ol>
-  </Section>
+  </Band>
 
-  <Section title="Everything an agency needs" lede="Built in, not bolted on." id="features">
-    <ul class="lt-feats" role="list" data-stagger>
+  <Band id="features" title="Everything an agency needs" lede="Built in, not bolted on." wide>
+    <ul class="lt-points" role="list">
       {
         features.map((f) => (
-          <li class="lt-card lt-lift">
-            <span class="lt-feat-icon" aria-hidden="true">{f.icon}</span>
+          <li>
             <h3>{f.title}</h3>
-            <p class="lt-dim">{f.body}</p>
+            <p>{f.body}</p>
           </li>
         ))
       }
     </ul>
-  </Section>
+  </Band>
 
-  <Section title="Make every kind of client video" raised id="make">
-    <ul class="lt-make" role="list" data-stagger>
-      <li><a href="/ai-video-generator">AI video generator</a><span class="lt-dim">Videos from one sentence, on brand.</span></li>
-      <li><a href="/viral-video-remix">Viral video remix</a><span class="lt-dim">Trends adapted for each client.</span></li>
-      <li><a href="/clip-long-videos">Clip long videos</a><span class="lt-dim">Client podcasts and webinars into shorts.</span></li>
-      <li><a href="/ai-ugc">AI UGC</a><span class="lt-dim">Ad creatives with AI presenters.</span></li>
-      <li><a href="/tiktok-automation">Automations</a><span class="lt-dim">Calendars that fill themselves.</span></li>
+  <Band id="make" title="Make every kind of client video" tight wide>
+    <ul class="lt-links lt-agency-make" role="list">
+      <li><a href="/ai-video-generator"><b>AI video generator</b><span>Videos from one sentence, on brand.</span></a></li>
+      <li><a href="/viral-video-remix"><b>Viral video remix</b><span>Trends adapted for each client.</span></a></li>
+      <li><a href="/clip-long-videos"><b>Clip long videos</b><span>Client podcasts and webinars into shorts.</span></a></li>
+      <li><a href="/ai-ugc"><b>AI UGC</b><span>Ad creatives with AI presenters.</span></a></li>
+      <li><a href="/tiktok-automation"><b>Automations</b><span>Calendars that fill themselves.</span></a></li>
     </ul>
-  </Section>
+  </Band>
 
-  <Section title="Agency pricing" lede={`${CLAIMS.billing} ${CLAIMS.plans}`} id="pricing">
-    <div class="lt-table-wrap" data-reveal>
+  <Band id="pricing" title="Agency pricing" lede={`${CLAIMS.billing} ${CLAIMS.plans}`} wide>
+    <div class="lt-table-wrap lt-agency-limits">
       <table class="lt-table">
         <caption class="lt-sr-only">Limits for every team</caption>
         <thead>
@@ -147,171 +131,51 @@ const faq: readonly FaqEntry[] = [
             LIMIT_ROWS.map((row) => (
               <tr>
                 <th scope="row">{row.label}</th>
-                <td class="lt-num">{row.value}</td>
+                <td>{row.value}</td>
               </tr>
             ))
           }
         </tbody>
       </table>
     </div>
-    <p class="lt-more">
+    <p class="lt-agency-more">
       One balance pays for every client. Seats and workspaces cost nothing. Parallel jobs depend on
       seats: {cloudPlan('team').parallel} a seat on Team, {cloudPlan('scale').parallel} a seat on Scale. <a href="/pricing">Full pricing</a>.
     </p>
-  </Section>
+  </Band>
 
-  <Section title="Agency questions" narrow raised id="faq">
+  <Band id="faq" title="Agency questions" wide>
     <FaqList entries={faq} />
-  </Section>
+  </Band>
 
-  <Section narrow centered tight>
-    <div class="lt-close" data-reveal>
-      <Blob mood="happy" size={130} track />
-      <h2>Bring your first client over this week.</h2>
-      <div class="lt-cluster" style="justify-content:center">
-        <a class="lt-btn lt-btn-primary" href="/app/sign-up">Create an account</a>
-        <a class="lt-btn lt-btn-quiet" href="/for">Other industries</a>
-      </div>
-    </div>
-  </Section>
+  <CloseBand
+    title="Bring your first client over this week."
+    primary={{ href: '/app/sign-up', label: 'Create an account' }}
+    secondary={{ href: '/for', label: 'Other industries' }}
+  />
 </Base>
 
 <style>
-  .lt-board {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--lt-space-3);
-    margin-bottom: var(--lt-space-12);
-  }
-  .lt-board-col {
-    display: grid;
-    align-content: start;
-    gap: var(--lt-space-2);
-    min-height: 10rem;
-    padding: var(--lt-space-3);
-    border-radius: var(--lt-radius);
-    background: var(--lt-bg);
-    box-shadow: 0 0 0 1px var(--lt-line);
-  }
-  .lt-board-col p {
-    margin: 0 0 var(--lt-space-1);
-  }
-  .lt-board-card {
-    padding: var(--lt-space-2) var(--lt-space-3);
-    border-radius: 10px;
-    background: var(--lt-surface);
-    box-shadow: 0 0 0 1px var(--lt-line);
-    font-size: var(--lt-step-label);
-    font-weight: 600;
-  }
-  .lt-board-col:last-child .lt-board-card {
-    background: var(--lt-surface);
-    box-shadow: 0 0 0 1px var(--lt-muted);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .lt-board-card {
-      animation: lt-card-in 560ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
-      animation-delay: calc(var(--d) * 80ms);
-      animation-timeline: view();
-      animation-range: entry 10% cover 35%;
-    }
-  }
-  @keyframes lt-card-in {
-    from {
-      opacity: 0;
-      transform: translateX(-16px) rotate(-3deg);
-    }
-  }
-  @media (max-width: 44rem) {
-    .lt-board {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Five links: one row on a laptop, three and two on a tablet. */
+  @media (min-width: 48rem) {
+    .lt-agency-make {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  .lt-steps,
-  .lt-feats {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--lt-space-6);
-    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
-  }
-  .lt-feats {
-    gap: var(--lt-space-4);
-    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
-  }
-  .lt-steps h3,
-  .lt-feats h3 {
-    font-size: var(--lt-step-body);
-    margin: 0 0 var(--lt-space-2);
-  }
-  .lt-steps p,
-  .lt-feats p {
-    margin: 0;
-    font-size: var(--lt-step-label);
-  }
-  .lt-step-n {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    margin-bottom: var(--lt-space-3);
-    border-radius: 50%;
-    background: var(--lt-accent);
-    color: var(--lt-accent-ink);
-    font-weight: 700;
-  }
-  .lt-feat-icon {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    margin-bottom: var(--lt-space-3);
-    border-radius: 12px;
-    background: var(--lt-accent);
-    color: var(--lt-accent-ink);
-    font-size: 1.15rem;
-    transition: transform var(--lt-dur-slow) cubic-bezier(0.2, 1.8, 0.4, 1);
-  }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .lt-feats li:hover .lt-feat-icon {
-      transform: rotate(-10deg) scale(1.12);
+  @media (min-width: 80rem) {
+    .lt-agency-make {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
-  .lt-make {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--lt-space-4);
-    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
-  }
-  .lt-make li {
-    display: grid;
-    gap: var(--lt-space-1);
-    padding-left: var(--lt-space-4);
-    border-left: 3px solid var(--lt-accent);
-  }
-  .lt-make a {
-    font-weight: 650;
-  }
-  .lt-make span {
-    font-size: var(--lt-step-label);
+  .lt-agency-limits {
+    max-width: 60rem;
   }
 
-  .lt-row-pick th,
-  .lt-row-pick td {
-    background: color-mix(in oklab, var(--lt-surface) 60%, transparent);
-  }
-  .lt-more {
-    margin-top: var(--lt-space-6);
-  }
-  .lt-close {
-    display: grid;
-    justify-items: center;
-    gap: var(--lt-space-4);
-    text-align: center;
+  .lt-agency-more {
+    max-width: 48rem;
+    margin: var(--lt-space-6) 0 0;
+    color: var(--lt-ink-dim);
   }
 </style>

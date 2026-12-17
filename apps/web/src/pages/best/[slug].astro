@@ -1,9 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import Section from '../../components/Section.astro';
+import TextHero from '../../components/site/TextHero.astro';
+import Band from '../../components/site/Band.astro';
 import FaqList from '../../components/FaqList.astro';
-import LinkCard from '../../components/LinkCard.astro';
 import Prose from '../../components/Prose.astro';
 import { ROUNDUPS } from '../../data/best';
 import type { Roundup } from '../../data/types';
@@ -45,184 +44,196 @@ const related = roundup.related.flatMap((slug) => {
   title={roundup.metaTitle}
   description={roundup.metaDescription}
   crumbs={[{ name: 'Best-of guides', href: '/best' }]}
+  wide
   schema={[
     webPageSchema(roundup.metaTitle, roundup.metaDescription, pagePath),
     itemListSchema(listItems, roundup.title),
     faqSchema(roundup.faq),
   ]}
 >
-  <PageHero title={roundup.title} lede={roundup.lede} kicker={`${roundup.items.length} tools ranked`}>
+  <TextHero title={roundup.title} lede={roundup.lede} label={`${roundup.items.length} tools ranked`}>
     {
       ourRank && (
-        <p class="lt-label lt-faint lt-disclosure">
+        <p class="lt-label lt-faint">
           We make {SITE_NAME}. It is number {ourRank} here, and its limitation is stated like every other.
         </p>
       )
     }
-  </PageHero>
+  </TextHero>
 
-  <Section title="How we ranked them" narrow id="criteria">
-    <ol class="lt-criteria" data-stagger>
+  <Band id="criteria" title="How we ranked them" tight wide>
+    <ol class="lt-criteria" role="list">
       {
-        roundup.criteria.map((criterion, i) => (
+        roundup.criteria.map((criterion) => (
           <li>
-            <span class="lt-criteria-num lt-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span><Prose text={criterion} /></span>
+            <Prose text={criterion} />
           </li>
         ))
       }
     </ol>
-  </Section>
+  </Band>
 
-  <Section title={`The best ${roundup.category}`} raised id="list">
-    <ol class="lt-rank" data-stagger>
+  <Band id="list" title={`The best ${roundup.category}`} wide>
+    <ol class="lt-rank" role="list">
       {
         roundup.items.map((item, i) => (
-          <li class="lt-cell" id={anchorOf(item.name)}>
-            <article class:list={['lt-card', 'lt-lift', 'lt-item', isOurs(item.name) && 'lt-item-ours']}>
-              <div class="lt-item-head">
-                <span class="lt-item-rank lt-num">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{item.name}</h3>
-                {isOurs(item.name) && <span class="lt-pill lt-pill-accent">Our product</span>}
-              </div>
-              <dl class="lt-item-facts">
-                <div>
-                  <dt>Strength</dt>
-                  <dd><Prose text={item.bestFor} /></dd>
-                </div>
-                <div>
-                  <dt>Limitation</dt>
-                  <dd><Prose text={item.limitation} /></dd>
-                </div>
-              </dl>
+          <li id={anchorOf(item.name)}>
+            <div class="lt-rank-name">
+              <h3>
+                <span class="lt-rank-n" aria-hidden="true">{i + 1}</span>
+                {item.name}
+              </h3>
+              {isOurs(item.name) && <p class="lt-label lt-faint">Our product</p>}
               {
                 isOurs(item.name) ? (
-                  <a class="lt-out" href="/ai-video-generator">How {SITE_NAME} works</a>
+                  <a class="lt-rank-out" href="/ai-video-generator">How {SITE_NAME} works</a>
                 ) : item.url ? (
-                  <a class="lt-out" href={item.url} target="_blank" rel="nofollow noopener">
+                  <a class="lt-rank-out" href={item.url} target="_blank" rel="nofollow noopener">
                     {hostOf(item.url)}
                     <span class="lt-sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : null
               }
-            </article>
+            </div>
+            <dl class="lt-rank-facts">
+              <div>
+                <dt>Strength</dt>
+                <dd><Prose text={item.bestFor} /></dd>
+              </div>
+              <div>
+                <dt>Limitation</dt>
+                <dd><Prose text={item.limitation} /></dd>
+              </div>
+            </dl>
           </li>
         ))
       }
     </ol>
-    <p class="lt-dim lt-note">Prices change often, so check each tool's pricing page. Ours is on <a href="/pricing">pricing</a>.</p>
-  </Section>
+    <p class="lt-label lt-faint lt-rank-note">Prices change often, so check each tool's pricing page. Ours is on <a href="/pricing">pricing</a>.</p>
+  </Band>
 
-  <Section title="Questions" narrow id="faq">
+  <Band id="faq" title="Questions" wide>
     <FaqList entries={roundup.faq} />
-  </Section>
+  </Band>
 
-  <Section title="Related guides" id="related">
-    <div class="lt-grid" data-stagger>
+  <Band id="related" title="Related guides" tight wide>
+    <ul class="lt-links" role="list">
       {
         related.map((sibling) => (
-          <div class="lt-cell">
-            <LinkCard href={`/best/${sibling.slug}`} title={sibling.title} blurb={sibling.lede} meta={`${sibling.items.length} tools`} />
-          </div>
+          <li>
+            <a href={`/best/${sibling.slug}`}>
+              <b>{sibling.title}</b>
+              <span>{sibling.lede}</span>
+              <span class="lt-faint">{sibling.items.length} tools</span>
+            </a>
+          </li>
         ))
       }
-    </div>
-    <p class="lt-cluster lt-related-links">
+    </ul>
+    <p class="lt-actions lt-related-links">
       <a class="lt-btn lt-btn-quiet" href="/best">All guides</a>
       <a class="lt-btn lt-btn-ghost" href="/compare">Comparisons</a>
       <a class="lt-btn lt-btn-ghost" href="/ai-video-generator">AI video generator</a>
       <a class="lt-btn lt-btn-ghost" href="/pricing">Pricing</a>
     </p>
-  </Section>
+  </Band>
 </Base>
 
 <style>
-  .lt-cell {
-    display: grid;
-  }
-  .lt-disclosure {
-    margin: 0;
-  }
   .lt-criteria {
-    list-style: none;
-    padding: 0;
-    margin: 0;
     display: grid;
-    gap: var(--lt-space-3);
-  }
-  .lt-criteria li {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
     gap: var(--lt-space-4);
-    align-items: baseline;
+    max-width: 52rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+    line-height: 1.4;
     color: var(--lt-ink-dim);
   }
-  .lt-criteria-num,
-  .lt-item-rank {
-    font-family: var(--lt-font-mono);
-    font-size: var(--lt-step-label);
-    color: var(--lt-accent-text);
-  }
+
   .lt-rank {
-    list-style: none;
-    padding: 0;
-    margin: 0;
     display: grid;
     gap: var(--lt-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
+
+  /* One tool: its rank and name, then the strength and the limit. Side by side from a laptop up. */
   .lt-rank > li {
+    display: grid;
+    gap: var(--lt-space-6) clamp(2rem, 1rem + 3vw, 4rem);
+    padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-surface);
     scroll-margin-top: var(--lt-space-24);
   }
-  .lt-item {
+
+  @media (min-width: 60rem) {
+    .lt-rank > li {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+
+  .lt-rank-name {
     display: grid;
-    gap: var(--lt-space-4);
+    align-content: start;
+    justify-items: start;
+    gap: var(--lt-space-2);
   }
-  .lt-item-ours {
-    border-color: var(--lt-muted);
-    background: color-mix(in oklab, var(--lt-surface) 60%, var(--lt-bg));
+
+  .lt-rank-name > * {
+    margin: 0;
   }
-  .lt-item-head {
-    display: flex;
-    flex-wrap: wrap;
+
+  .lt-rank-n {
+    margin-right: 0.4em;
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-rank-name h3 {
+    font-size: var(--lt-step-title);
+    line-height: 1.1;
+  }
+
+  .lt-rank-out {
+    display: inline-flex;
     align-items: center;
-    gap: var(--lt-space-3);
-  }
-  .lt-item-head h3 {
-    margin: 0;
-  }
-  .lt-item-facts {
-    display: grid;
-    gap: var(--lt-space-4);
-    margin: 0;
-    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
-  }
-  .lt-item-facts dt {
-    font-family: var(--lt-font-mono);
-    font-size: var(--lt-step-label);
-    text-transform: uppercase;
-    letter-spacing: var(--lt-tracking-caps);
-    color: var(--lt-ink-faint);
-    margin-bottom: var(--lt-space-1);
-  }
-  .lt-item-facts dd {
-    margin: 0;
+    min-height: 2.75rem;
+    font-size: var(--lt-step-ui);
     color: var(--lt-ink-dim);
-    line-height: 1.55;
   }
-  .lt-out {
-    justify-self: start;
-    font-family: var(--lt-font-mono);
+
+  .lt-rank-out:hover {
+    color: var(--lt-ink);
+  }
+
+  .lt-rank-facts {
+    display: grid;
+    gap: var(--lt-space-5) clamp(1.5rem, 1rem + 2vw, 3rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    margin: 0;
+  }
+
+  .lt-rank-facts dt {
+    margin-bottom: var(--lt-space-1);
     font-size: var(--lt-step-label);
+    font-weight: 650;
     color: var(--lt-ink-faint);
   }
-  .lt-out:hover {
-    color: var(--lt-accent-text);
+
+  .lt-rank-facts dd {
+    margin: 0;
+    line-height: 1.55;
+    color: var(--lt-ink-dim);
   }
-  .lt-note {
+
+  .lt-rank-note {
     margin: var(--lt-space-6) 0 0;
-    font-size: var(--lt-step-label);
   }
+
   .lt-related-links {
-    margin-top: var(--lt-space-8);
+    margin: var(--lt-space-8) 0 0;
   }
 </style>
