@@ -183,9 +183,6 @@ export default function ToolGuide() {
             <li key={stepItem.title} className="lt-howto-step" style={{ '--i': index } as React.CSSProperties}>
               <div className="lt-howto-art">
                 <Art art={stepItem.art} />
-                <span className="lt-howto-num" aria-hidden="true">
-                  {index + 1}
-                </span>
               </div>
               <p className="lt-howto-step-title">{stepItem.title}</p>
               <p>{stepItem.line}</p>

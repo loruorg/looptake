@@ -3377,21 +3377,6 @@ p.lt-note {
     var(--tone, var(--lt-muted));
 }
 
-.lt-howto-num {
-  position: absolute;
-  top: var(--lt-space-2);
-  left: var(--lt-space-2);
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: var(--lt-bg);
-  box-shadow: var(--lt-shadow-sm);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
 .lt-howto-step .lt-howto-step-title {
   font-size: var(--lt-step-ui);
   font-weight: 650;

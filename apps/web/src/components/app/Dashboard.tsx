@@ -625,7 +625,7 @@ function Loaded({ data, reload }: { readonly data: Core; readonly reload: () => 
               data-next={isNext ? 'true' : 'false'}
             >
               <p className="lt-dash-step-mark" aria-hidden="true">
-                {step.done ? '✓' : index + 1}
+                {step.done ? '✓' : null}
               </p>
 
               <div className="lt-dash-step-body">
