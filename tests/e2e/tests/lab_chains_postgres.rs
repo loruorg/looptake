@@ -234,7 +234,10 @@ async fn a_plan_runs_step_by_step_holds_as_it_goes_and_posts_under_row_level_sec
         .await
         .expect("first look");
     assert_eq!(chain.steps[0].state, StepState::Running);
-    assert_eq!(used(&db, team, &terms).await, 600_000);
+    assert_eq!(
+        used(&db, team, &terms).await,
+        looptake_core::usage::charge_micros(600_000)
+    );
     let video = chain.steps[0].item_id.expect("an item");
     assert!(
         worker
