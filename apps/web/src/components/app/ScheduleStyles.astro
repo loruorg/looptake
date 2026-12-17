@@ -595,9 +595,12 @@
     gap: var(--lt-space-4);
   }
 
+  /* The body's bottom padding would leave a band of scrolling text under a sticky foot at
+     `bottom: 0`, so the foot sticks to the very edge and fills that band itself. */
   .lt-modal-foot {
     position: sticky;
-    bottom: 0;
+    bottom: calc(-1 * var(--lt-space-6));
+    padding-bottom: var(--lt-space-6);
     display: flex;
     flex-wrap: wrap;
     gap: var(--lt-space-3);

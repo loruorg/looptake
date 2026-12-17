@@ -94,12 +94,19 @@
    controls in one row line up whether or not one of them has a hint. */
 .lt-app .lt-field {
   align-content: start;
+  min-width: 0;
 }
 
 /* On touch screens every control is a 44px target. */
 @media (pointer: coarse) {
   .lt-app {
     --lt-control-h: var(--lt-control-h-lg);
+  }
+
+  .lt-app .lt-side-link,
+  .lt-app .lt-nav-pop a,
+  .lt-app .lt-nav-pop button {
+    min-height: 2.75rem;
   }
 }
 
@@ -694,8 +701,9 @@
   gap: 1px;
   min-width: 14rem;
   padding: var(--lt-space-1);
+  border: 1px solid var(--lt-line);
   border-radius: var(--lt-radius);
-  background: var(--lt-bg);
+  background: var(--lt-surface);
   box-shadow: var(--lt-shadow-pop);
   transform-origin: top center;
 }
