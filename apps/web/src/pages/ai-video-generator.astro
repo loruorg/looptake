@@ -304,27 +304,18 @@ const faq: readonly FaqEntry[] = [
     line-height: 1.25;
   }
 
+  /* A plain list in columns: the formats are names, not tags. */
   .lt-chips {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--lt-space-2);
+    columns: 12rem;
+    column-gap: var(--lt-space-8);
   }
   .lt-chips li {
-    padding: 0.4rem var(--lt-space-4);
-    border-radius: 999px;
-    background: var(--lt-bg);
-    box-shadow: 0 0 0 1px var(--lt-line);
-    font-size: var(--lt-step-label);
-    transition: transform var(--lt-dur-fast) var(--lt-ease-move), box-shadow var(--lt-dur-fast) var(--lt-ease-move);
-  }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .lt-chips li:hover {
-      transform: translateY(-2px) rotate(-1.5deg);
-      box-shadow: 0 0 0 1px var(--lt-accent);
-    }
+    break-inside: avoid;
+    padding-block: var(--lt-space-2);
+    color: var(--lt-ink-dim);
   }
 
   .lt-inputs {

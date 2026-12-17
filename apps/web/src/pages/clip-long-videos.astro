@@ -108,8 +108,7 @@ const faq: readonly FaqEntry[] = [
       }
     </ul>
     <p class="lt-more">
-      Agencies clip for many clients from one login. See <a href="/for/agencies">Looptake for agencies</a> or
-      <a href="/use-cases">more use cases</a>.
+      Agencies clip for many clients from one login. See <a href="/for/agencies">Looptake for agencies</a> or <a href="/use-cases">more use cases</a>.
     </p>
   </Section>
 
@@ -175,7 +174,7 @@ const faq: readonly FaqEntry[] = [
     aspect-ratio: 9 / 16;
     padding: var(--lt-space-2);
     border-radius: 10px;
-    background: linear-gradient(160deg, var(--lt-accent), var(--lt-signal));
+    background: var(--lt-accent);
     color: var(--lt-accent-ink);
     font-size: 0.7rem;
     line-height: 1.2;
@@ -216,16 +215,14 @@ const faq: readonly FaqEntry[] = [
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--lt-space-2);
+    columns: 9rem;
+    column-gap: var(--lt-space-6);
   }
+  /* Names in columns, not tags. */
   .lt-sources li {
-    padding: 0.35rem var(--lt-space-4);
-    border-radius: 999px;
-    background: var(--lt-bg);
-    box-shadow: 0 0 0 1px var(--lt-line);
-    font-size: var(--lt-step-label);
+    break-inside: avoid;
+    padding-block: var(--lt-space-1);
+    color: var(--lt-ink-dim);
   }
 
   .lt-steps,
