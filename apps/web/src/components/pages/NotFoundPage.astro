@@ -57,4 +57,8 @@ const links = HREFS.map((href, i) => ({ href: localizeHref(href, lang), ...k.lin
     max-width: 100%;
     overflow-wrap: anywhere;
   }
+  /* Small enough on a phone that the longest CJK phrase keeps to one line. */
+  .lt-404 h1 {
+    font-size: min(var(--lt-step-hero), 12vw);
+  }
 </style>

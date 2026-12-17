@@ -243,10 +243,32 @@ const freeCredits = cloudPlan('free').credits ?? 0;
   .lt-plans {
     display: grid;
     gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
-    grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* Rows always full: two plans a row on a tablet (the third business plan spans it), then every
+     plan of the chosen audience in one row. */
+  @media (min-width: 40rem) {
+    .lt-plans {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lt-plan[data-audience='business']:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lt-plans {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+    .lt-plan[data-audience='business']:last-child {
+      grid-column: auto;
+    }
   }
 
   .lt-pricing:has(input[name='audience'][value='individual']:checked) [data-audience='business'],
@@ -265,8 +287,9 @@ const freeCredits = cloudPlan('free').credits ?? 0;
     background: var(--lt-surface);
   }
 
+  /* The popular plan stands a step lighter. On the black ground a black card loses its edges. */
   .lt-plan.lt-tone-rec {
-    background: var(--lt-bg);
+    background: var(--lt-muted);
   }
 
   .lt-plan-head {
