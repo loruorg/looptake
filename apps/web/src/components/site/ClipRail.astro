@@ -36,8 +36,10 @@ const { clips, label, soundLabel, captions = false } = Astro.props;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    padding-inline: var(--lt-gutter);
-    scroll-padding-inline: var(--lt-gutter);
+    /* The first clip starts on the wide rail's left edge, the row runs to the screen edge. */
+    --lt-rail-edge: max(var(--lt-gutter), (100vw - var(--lt-rail-wide)) / 2 + var(--lt-gutter));
+    padding-inline: var(--lt-rail-edge) var(--lt-gutter);
+    scroll-padding-inline: var(--lt-rail-edge) var(--lt-gutter);
     view-timeline: --lt-rail block;
   }
 
@@ -79,7 +81,7 @@ const { clips, label, soundLabel, captions = false } = Astro.props;
       translate: 0 0;
     }
     to {
-      translate: calc(100vw - 100% - 2 * var(--lt-gutter)) 0;
+      translate: calc(100vw - 100% - var(--lt-rail-edge) - var(--lt-gutter)) 0;
     }
   }
 </style>

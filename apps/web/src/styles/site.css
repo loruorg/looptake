@@ -648,6 +648,12 @@
   background: var(--lt-surface);
 }
 
+/* On a raised section a card or question goes one step lighter, or it vanishes into the ground. */
+.lt-site .lt-section-raised .lt-card,
+.lt-site .lt-section-raised .lt-faq {
+  background: var(--lt-muted);
+}
+
 .lt-site .lt-frame,
 .lt-site .lt-media {
   border: 0;

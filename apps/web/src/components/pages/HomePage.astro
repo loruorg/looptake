@@ -100,7 +100,9 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
 
   <section class="lt-home-part" id="faq" aria-labelledby="faq-title">
     <div class="lt-rail lt-rail-wide">
-      <h2 id="faq-title" class="lt-home-big lt-sweep">{k.faqTitle}</h2>
+      <div class="lt-home-head">
+        <h2 id="faq-title" class="lt-home-big lt-sweep">{k.faqTitle}</h2>
+      </div>
       <FaqList entries={faq} />
     </div>
   </section>
@@ -121,7 +123,8 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
   .lt-home-title {
     margin: 0;
     max-width: 14ch;
-    font-size: clamp(2.5rem, 1.25rem + 5vw, 6.5rem);
+    /* Past the wide rail the copy column stops growing, so the title does too. */
+    font-size: clamp(2.5rem, 1.25rem + 5 * min(1vw, var(--lt-rail-wide) / 100), 6.5rem);
     line-height: 0.92;
     text-transform: uppercase;
   }
@@ -160,6 +163,20 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     font-size: clamp(2.75rem, 1rem + 6.5vw, 8rem);
     line-height: 0.9;
     text-transform: uppercase;
+  }
+
+  /* CJK glyphs fill the em box: at Latin leading the lines touch. */
+  .lt-home-title:is(:lang(ja), :lang(ko), :lang(zh)) {
+    line-height: var(--lt-leading-hero);
+  }
+  .lt-home-big:is(:lang(ja), :lang(ko), :lang(zh)) {
+    line-height: var(--lt-leading-display);
+  }
+  /* Beside the wall, a CJK phrase does not break: the longest one must fit the copy column. */
+  @media (min-width: 64rem) {
+    .lt-home-title:is(:lang(ja), :lang(ko), :lang(zh)) {
+      font-size: calc(4.4 * min(1vw, var(--lt-rail-wide) / 100));
+    }
   }
 
   .lt-home-hint {

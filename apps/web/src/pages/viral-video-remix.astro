@@ -130,8 +130,7 @@ const faq: readonly FaqEntry[] = [
       }
     </ul>
     <p class="lt-more">
-      Trends feed Looptake's hooks too: see <a href="/tiktok-automation">automations</a>, or read the
-      <a href="/viral-content-principles">viral content principles</a> behind the structure.
+      Trends feed Looptake's hooks too: see <a href="/tiktok-automation">automations</a>, or read the <a href="/viral-content-principles">viral content principles</a> behind the structure.
     </p>
   </Section>
 
@@ -224,16 +223,14 @@ const faq: readonly FaqEntry[] = [
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--lt-space-2);
+    columns: 9rem;
+    column-gap: var(--lt-space-6);
   }
+  /* Names in columns, not tags. */
   .lt-keep li {
-    padding: 0.3rem var(--lt-space-3);
-    border-radius: 999px;
-    background: var(--lt-bg);
-    box-shadow: 0 0 0 1px var(--lt-line);
-    font-size: var(--lt-step-label);
+    break-inside: avoid;
+    padding-block: var(--lt-space-1);
+    color: var(--lt-ink-dim);
   }
 
   .lt-steps,

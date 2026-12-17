@@ -71,6 +71,11 @@ const current = LOCALE_INFO[lang];
     cursor: pointer;
     list-style: none;
   }
+  /* In a column of text the globe lines up with the text edge, not the hover fill's. */
+  .lt-lang-footer summary,
+  .lt-lang-sheet summary {
+    margin-inline-start: calc(-1 * var(--lt-space-3));
+  }
   .lt-lang summary::-webkit-details-marker {
     display: none;
   }
@@ -88,7 +93,7 @@ const current = LOCALE_INFO[lang];
     margin: 0;
     padding: var(--lt-space-1);
     list-style: none;
-    background: var(--lt-bg);
+    background: var(--lt-surface);
     border-radius: var(--lt-radius);
     box-shadow: var(--lt-shadow-pop);
     transform-origin: top right;
@@ -116,6 +121,7 @@ const current = LOCALE_INFO[lang];
   }
   .lt-lang-sheet .lt-lang-list {
     position: static;
+    margin-inline-start: calc(-1 * var(--lt-space-3));
     box-shadow: none;
     border: 0;
     padding: 0;
@@ -136,6 +142,13 @@ const current = LOCALE_INFO[lang];
   .lt-lang-list a[aria-current='true'] {
     color: var(--lt-ink);
     font-weight: 600;
-    background: var(--lt-surface);
+    background: var(--lt-muted);
+  }
+  @media (pointer: coarse) {
+    .lt-lang-list a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
   }
 </style>
