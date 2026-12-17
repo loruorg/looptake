@@ -52,4 +52,9 @@ const links = HREFS.map((href, i) => ({ href: localizeHref(href, lang), ...k.lin
   .lt-404 p {
     margin: 0;
   }
+  /* A CJK heading kept whole by phrase is wider than a phone. */
+  .lt-404 > * {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
 </style>

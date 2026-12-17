@@ -80,6 +80,13 @@ const {
     opacity: 0.7;
     pointer-events: none;
   }
+  /* On a phone the bloom's wide inset and blur push the page sideways. */
+  @media (max-width: 40rem) {
+    .lt-phone::before {
+      inset: 8% 0 4%;
+      filter: blur(24px);
+    }
+  }
   .lt-phone-screen {
     position: relative;
     height: 100%;
