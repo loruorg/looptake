@@ -71,7 +71,6 @@ import '../../styles/app-screen.css';
     gap: 2px;
     margin: 0;
     padding: 3px;
-    border: 1px solid var(--lt-line);
     border-radius: calc(var(--lt-radius-sm) + 3px);
     background: var(--lt-surface);
   }
@@ -212,9 +211,8 @@ import '../../styles/app-screen.css';
   .lt-lab-brief-example {
     min-height: 2.125rem;
     padding: var(--lt-space-2) var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-surface);
+    background: var(--lt-muted);
     color: var(--lt-ink);
     font: inherit;
     font-size: var(--lt-step-label);
@@ -223,7 +221,7 @@ import '../../styles/app-screen.css';
   }
 
   .lt-lab-brief-example:hover {
-    border-color: var(--lt-ink-dim);
+    color: var(--lt-ink);
   }
 
   .lt-lab-brief-log {
@@ -286,8 +284,8 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-2);
     min-width: 0;
     padding: var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
+    background: var(--lt-muted);
   }
 
   .lt-lab-brief-card[data-status='dismissed'] {
@@ -466,7 +464,6 @@ import '../../styles/app-screen.css';
     display: grid;
     gap: var(--lt-space-2);
     padding-bottom: var(--lt-space-4);
-    border-bottom: 1px solid var(--lt-line);
   }
 
   .lt-lab-recipes-head .lt-lab-link {
@@ -505,25 +502,17 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-2);
     min-height: 2.125rem;
     padding: 0 var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
     color: var(--lt-ink);
     font-size: 0.8125rem;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
-    transition:
-      border-color var(--lt-dur-fast) var(--lt-ease-move),
-      background-color var(--lt-dur-fast) var(--lt-ease-move);
-  }
-
-  .lt-lab-recipe:hover {
-    border-color: var(--lt-mark);
+    transition: background-color var(--lt-dur-fast) var(--lt-ease-move);
   }
 
   .lt-lab-recipe[aria-pressed='true'] {
-    border-color: var(--lt-ink);
     background: var(--lt-ink);
     color: var(--lt-bg);
   }
@@ -543,9 +532,8 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-3);
     margin-top: var(--lt-space-2);
     padding: var(--lt-space-3) var(--lt-space-4) var(--lt-space-4);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
   }
 
   .lt-lab-recipe-summary {
@@ -783,8 +771,7 @@ import '../../styles/app-screen.css';
   .lt-lab-thumb-mark {
     display: grid;
     place-items: center;
-    border: 1px solid var(--lt-line);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
     font-size: 0.6875rem;
     color: var(--lt-ink-faint);
   }
@@ -808,34 +795,32 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-2);
   }
 
+  /* A choice as plain text: white when on, grey when off. */
   .lt-lab-chip {
     display: inline-flex;
     align-items: center;
     gap: var(--lt-space-2);
     min-height: 2.25rem;
-    padding: 0 var(--lt-space-3);
-    border: 1px solid var(--lt-line);
-    border-radius: 999px;
-    background: var(--lt-bg);
+    padding: 0 var(--lt-space-1);
+    border-radius: var(--lt-radius-xs);
     font-size: var(--lt-step-label);
-    color: var(--lt-ink-dim);
+    color: var(--lt-ink-faint);
     user-select: none;
-    transition:
-      border-color var(--lt-dur-fast) var(--lt-ease-move),
-      color var(--lt-dur-fast) var(--lt-ease-move),
-      background-color var(--lt-dur-fast) var(--lt-ease-move);
+    transition: color var(--lt-dur-fast) var(--lt-ease-move);
   }
 
   .lt-lab-chip:hover {
-    border-color: var(--lt-mark);
-    color: var(--lt-ink);
+    color: var(--lt-ink-dim);
   }
 
   .lt-lab-chip[data-on='true'] {
-    border-color: var(--lt-ink);
-    background: color-mix(in oklab, var(--lt-ink) 9%, var(--lt-bg));
     color: var(--lt-ink);
-    font-weight: 600;
+  }
+
+  @media (max-width: 40rem), (pointer: coarse) {
+    .lt-lab-chip {
+      min-height: 2.75rem;
+    }
   }
 
   /* A move is one of several: a dot that fills says so, where a frame or duration is one of one. */
@@ -904,17 +889,9 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-2);
     align-content: start;
     padding: var(--lt-space-2) var(--lt-space-2) var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
-    transition:
-      border-color var(--lt-dur-fast) var(--lt-ease-move),
-      box-shadow var(--lt-dur-fast) var(--lt-ease-move),
-      transform var(--lt-dur-fast) var(--lt-ease-move);
-  }
-
-  .lt-lab-look:hover {
-    border-color: var(--lt-mark);
+    background: var(--lt-muted);
+    transition: box-shadow var(--lt-dur-fast) var(--lt-ease-move), transform var(--lt-dur-fast) var(--lt-ease-move);
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -924,8 +901,7 @@ import '../../styles/app-screen.css';
   }
 
   .lt-lab-look[data-on='true'] {
-    border-color: var(--lt-ink);
-    box-shadow: 0 0 0 1px var(--lt-ink);
+    box-shadow: 0 0 0 2px var(--lt-ink);
   }
 
   .lt-lab-look[data-on='true']::after {
@@ -975,9 +951,6 @@ import '../../styles/app-screen.css';
   }
 
   .lt-lab-look-badge {
-    padding: 0 0.3rem;
-    border-radius: 4px;
-    border: 1px solid var(--lt-line);
     font-size: 0.6875rem;
     font-weight: 500;
     color: var(--lt-ink-faint);
@@ -994,9 +967,8 @@ import '../../styles/app-screen.css';
     display: grid;
     gap: var(--lt-space-2);
     padding: var(--lt-space-3) var(--lt-space-4);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
   }
 
   .lt-lab-draft-look p {
@@ -1011,7 +983,6 @@ import '../../styles/app-screen.css';
   /* ── disclosures and the prompt preview ──────────────────────────────── */
 
   .lt-lab-disclosure {
-    border-top: 1px solid var(--lt-line);
     padding-top: var(--lt-space-2);
   }
 
@@ -1061,11 +1032,9 @@ import '../../styles/app-screen.css';
   }
 
   .lt-lab-advisor-wrap {
-    border-top: 0;
     padding: var(--lt-space-1) var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
   }
 
   .lt-lab-advisor-wrap[open] {
@@ -1077,9 +1046,8 @@ import '../../styles/app-screen.css';
     padding: var(--lt-space-3) var(--lt-space-4);
     max-height: 18rem;
     overflow: auto;
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
     color: var(--lt-ink-dim);
     font-size: 0.8125rem;
     line-height: 1.6;
@@ -1093,9 +1061,8 @@ import '../../styles/app-screen.css';
     display: grid;
     gap: var(--lt-space-2);
     padding: var(--lt-space-3) var(--lt-space-4);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
   }
 
   .lt-lab-twist-head {
@@ -1142,7 +1109,6 @@ import '../../styles/app-screen.css';
     justify-content: space-between;
     gap: var(--lt-space-2) var(--lt-space-4);
     padding-top: var(--lt-space-2);
-    border-top: 1px solid var(--lt-line);
   }
 
   .lt-lab-twist-raise p {
@@ -1166,9 +1132,8 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-2);
     max-width: 100%;
     padding: 0.25rem;
-    border: 1px solid var(--lt-line);
-    border-radius: 999px;
-    background: var(--lt-bg);
+    border-radius: var(--lt-radius-sm);
+    background: var(--lt-muted);
     font-size: var(--lt-step-label);
   }
 
@@ -1231,7 +1196,6 @@ import '../../styles/app-screen.css';
   .lt-lab-frame-empty {
     display: grid;
     place-items: center;
-    border: 1px solid var(--lt-line);
     background: repeating-linear-gradient(
       135deg,
       transparent 0 5px,
@@ -1281,14 +1245,12 @@ import '../../styles/app-screen.css';
     display: grid;
     grid-template-rows: auto 1fr auto;
     overflow: hidden;
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
-    transition: border-color var(--lt-dur-fast) var(--lt-ease-move);
+    background: var(--lt-muted);
   }
 
   .lt-lab-ref[data-on='true'] {
-    border-color: var(--lt-ink);
+    box-shadow: 0 0 0 2px var(--lt-ink);
   }
 
   .lt-lab-ref > img,
@@ -1370,21 +1332,13 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-1);
     align-content: start;
     padding: var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
-    transition: border-color var(--lt-dur-fast) var(--lt-ease-move);
-  }
-
-  .lt-lab-sheet-kind:hover,
-  .lt-lab-task:hover {
-    border-color: var(--lt-mark);
+    background: var(--lt-muted);
   }
 
   .lt-lab-sheet-kind[data-on='true'],
   .lt-lab-task[data-on='true'] {
-    border-color: var(--lt-ink);
-    box-shadow: 0 0 0 1px var(--lt-ink);
+    box-shadow: 0 0 0 2px var(--lt-ink);
   }
 
   .lt-lab-sheet-diagram {
@@ -1441,31 +1395,31 @@ import '../../styles/app-screen.css';
     }
   }
 
+  /* A filter as plain text: white when on, grey when off. */
   .lt-lab-tag {
     min-height: 2rem;
-    padding: 0 var(--lt-space-3);
-    border: 1px solid var(--lt-line);
-    border-radius: 999px;
+    padding: 0 var(--lt-space-1);
+    border: 0;
+    border-radius: var(--lt-radius-xs);
     background: transparent;
-    color: var(--lt-ink-dim);
+    color: var(--lt-ink-faint);
     font-size: 0.8125rem;
     cursor: pointer;
-    transition:
-      border-color var(--lt-dur-fast) var(--lt-ease-move),
-      color var(--lt-dur-fast) var(--lt-ease-move),
-      background-color var(--lt-dur-fast) var(--lt-ease-move);
+    transition: color var(--lt-dur-fast) var(--lt-ease-move);
   }
 
   .lt-lab-tag:hover {
-    border-color: var(--lt-mark);
-    color: var(--lt-ink);
+    color: var(--lt-ink-dim);
   }
 
   .lt-lab-tag[aria-pressed='true'] {
-    border-color: var(--lt-ink);
-    background: var(--lt-ink);
-    color: var(--lt-bg);
-    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  @media (max-width: 40rem), (pointer: coarse) {
+    .lt-lab-tag {
+      min-height: 2.75rem;
+    }
   }
 
   .lt-lab-none {
@@ -1481,7 +1435,6 @@ import '../../styles/app-screen.css';
     max-height: 32rem;
     overflow-y: auto;
     overscroll-behavior: contain;
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
     background: var(--lt-bg);
     scrollbar-width: thin;
@@ -1493,13 +1446,9 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-1) var(--lt-space-3);
     align-items: start;
     padding: var(--lt-space-3);
-    border-bottom: 1px solid var(--lt-line);
     transition: background-color var(--lt-dur-fast) var(--lt-ease-move);
   }
 
-  .lt-lab-model:last-child {
-    border-bottom: 0;
-  }
 
   .lt-lab-model:hover {
     background: color-mix(in oklab, var(--lt-ink) 3%, transparent);
@@ -1626,9 +1575,8 @@ import '../../styles/app-screen.css';
     display: grid;
     gap: var(--lt-space-1);
     padding: var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-surface);
+    background: var(--lt-muted);
     counter-increment: pick;
   }
 
@@ -1705,7 +1653,6 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-1) var(--lt-space-3);
     align-items: center;
     padding-top: var(--lt-space-3);
-    border-top: 1px solid var(--lt-line);
   }
 
   .lt-lab-toggle > label {
@@ -1811,7 +1758,6 @@ import '../../styles/app-screen.css';
     align-items: baseline;
     gap: var(--lt-space-2);
     padding-left: var(--lt-space-6);
-    border-left: 1px solid var(--lt-line);
     white-space: nowrap;
   }
 
@@ -1906,7 +1852,6 @@ import '../../styles/app-screen.css';
     .lt-lab-balance {
       grid-column: 1 / -1;
       grid-row: 3;
-      padding-left: 0;
       border-left: 0;
     }
 
@@ -2006,13 +1951,8 @@ import '../../styles/app-screen.css';
     grid-template-rows: auto 1fr;
     min-width: 0;
     overflow: hidden;
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     background: var(--lt-surface);
-  }
-
-  .lt-lab-cell[data-status='failed'] {
-    border-color: color-mix(in oklab, var(--lt-alert) 40%, transparent);
   }
 
   .lt-lab-cell-frame {
@@ -2157,7 +2097,6 @@ import '../../styles/app-screen.css';
 
   .lt-lab-cell-error {
     padding: var(--lt-space-2) var(--lt-space-3);
-    border: 1px solid color-mix(in oklab, var(--lt-alert) 40%, transparent);
     border-radius: var(--lt-radius-sm);
     background: color-mix(in oklab, var(--lt-alert) 10%, transparent);
     line-height: 1.45;

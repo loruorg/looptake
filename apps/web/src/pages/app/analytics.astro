@@ -83,30 +83,25 @@ import '../../styles/app-screen.css';
     }
   }
 
-  /* The period: four radios drawn as a segmented control. The white pill slides under the
-     checked one; the radio itself is transparent and covers its label, so it keeps focus,
-     arrow keys and the click target. */
+  /* The period: four radios drawn as plain text, white when checked and grey otherwise. The
+     radio itself is transparent and covers its label, so it keeps focus, arrow keys and the
+     click target. */
   .lt-an-seg {
-    position: relative;
-    isolation: isolate;
-    display: inline-grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    padding: 3px;
-    border-radius: var(--lt-radius-sm);
-    background: var(--lt-muted);
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0 var(--lt-space-2);
   }
 
   .lt-an-seg-option {
     position: relative;
     display: grid;
     place-items: center;
-    min-height: 1.625rem;
-    padding: 0 var(--lt-space-3);
-    border-radius: calc(var(--lt-radius-sm) - 3px);
+    min-height: 1.75rem;
+    padding: 0 var(--lt-space-1);
+    border-radius: var(--lt-radius-xs);
     font-size: var(--lt-step-label);
     font-weight: 550;
-    color: var(--lt-ink-dim);
+    color: var(--lt-ink-faint);
     white-space: nowrap;
     cursor: pointer;
     transition: color var(--lt-dur-fast) var(--lt-ease-move);
@@ -123,33 +118,23 @@ import '../../styles/app-screen.css';
     appearance: none;
   }
 
-  .lt-an-seg-option:hover,
+  .lt-an-seg-option:hover {
+    color: var(--lt-ink-dim);
+  }
+
   .lt-an-seg-option:has(input:checked) {
     color: var(--lt-ink);
+  }
+
+  @media (max-width: 40rem), (pointer: coarse) {
+    .lt-an-seg-option {
+      min-height: 2.75rem;
+    }
   }
 
   .lt-an-seg-option:has(input:focus-visible) {
     outline: var(--lt-focus-width) solid var(--lt-focus-color);
     outline-offset: 1px;
-  }
-
-  .lt-an-seg-pill {
-    position: absolute;
-    z-index: -1;
-    top: 3px;
-    bottom: 3px;
-    left: 3px;
-    width: calc((100% - 6px) / var(--count, 4));
-    border-radius: calc(var(--lt-radius-sm) - 3px);
-    background: var(--lt-bg);
-    box-shadow: var(--lt-shadow-sm);
-    transform: translateX(calc(var(--at, 0) * 100%));
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .lt-an-seg-pill {
-      transition: transform var(--lt-dur-enter) var(--lt-ease-enter);
-    }
   }
 
   @media (max-width: 40rem) {
@@ -290,10 +275,6 @@ import '../../styles/app-screen.css';
     display: inline-flex;
     align-items: center;
     gap: 0.3125rem;
-    min-height: 1.25rem;
-    padding: 0 0.4375rem;
-    border-radius: var(--lt-radius-pill);
-    background: var(--lt-muted);
     color: var(--lt-ink);
     font-weight: 600;
   }
@@ -417,7 +398,6 @@ import '../../styles/app-screen.css';
   .lt-chart-table {
     margin-top: var(--lt-space-3);
     padding-top: var(--lt-space-3);
-    border-top: 1px solid var(--lt-line-soft);
   }
 
   .lt-chart-table summary {
@@ -498,12 +478,10 @@ import '../../styles/app-screen.css';
     align-items: center;
     gap: 2px var(--lt-space-4);
     padding: var(--lt-space-3) 0;
-    border-top: 1px solid var(--lt-line-soft);
   }
 
   .lt-plat-row:first-child {
     padding-top: 0;
-    border-top: 0;
   }
 
   .lt-plat-row:last-child {

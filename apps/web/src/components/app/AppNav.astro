@@ -194,7 +194,6 @@ const STRIP = [{ id: 'explore', label: 'Home', href: '/app', icon: 'explore' as 
             <span class="lt-me-name" data-lt-name>Account</span>
             <span class="lt-me-mail" data-lt-email></span>
           </p>
-          <hr />
           {
             ACCOUNT_LINKS.map((link) => (
               <a href={link.href} aria-current={path === link.href || path.startsWith(`${link.href}/`) ? 'page' : undefined}>
@@ -207,8 +206,7 @@ const STRIP = [{ id: 'explore', label: 'Home', href: '/app', icon: 'explore' as 
             <Icon name="shield" size={15} />
             Admin
           </a>
-          <hr />
-          <a href="/">
+          <a class="lt-me-group" href="/">
             <Icon name="home" size={15} />
             Looptake home page
           </a>

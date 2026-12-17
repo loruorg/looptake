@@ -530,9 +530,7 @@ export default function TotpEnrol() {
             </p>
           )}
 
-          <hr className="lt-seam lt-totp-seam" />
-
-          <h3>Confirm it works</h3>
+          <h3 className="lt-totp-confirm">Confirm it works</h3>
           <p className="lt-dim">
             Enter the six digits the app is showing now. Nothing is turned on until a code from
             your device is accepted, so a mistyped key fails here rather than at the next sign-in.

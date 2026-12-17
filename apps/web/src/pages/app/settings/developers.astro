@@ -68,7 +68,6 @@ import '../../../styles/app-screen.css';
   }
 
   .lt-row-muted .lt-key-mark {
-    border: 1px dashed var(--lt-mark);
     background: var(--lt-bg);
     color: var(--lt-ink-faint);
   }
@@ -86,8 +85,6 @@ import '../../../styles/app-screen.css';
   }
 
   .lt-keys-screen .lt-chip.lt-mono {
-    border: 1px solid var(--lt-line);
-    background: var(--lt-surface);
     color: var(--lt-ink-dim);
     font-size: 0.75rem;
   }
@@ -103,7 +100,6 @@ import '../../../styles/app-screen.css';
     margin: var(--lt-space-5) 0 0;
     padding: var(--lt-space-5) 0 0;
     border: 0;
-    border-top: 1px solid var(--lt-line);
     min-inline-size: 0;
   }
 
@@ -139,14 +135,11 @@ import '../../../styles/app-screen.css';
   }
 
   .lt-key-env .lt-scope {
-    border: 1px solid var(--lt-line);
-    background: var(--lt-bg);
-    box-shadow: var(--lt-shadow-xs);
+    background: var(--lt-muted);
   }
 
   .lt-key-env .lt-scope:has(input:checked) {
-    border-color: var(--lt-ink);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--lt-muted) 60%, transparent);
+    box-shadow: 0 0 0 2px var(--lt-ink);
   }
 
   /* The scope groups: one small card per resource, in columns while there is room. */
@@ -159,7 +152,6 @@ import '../../../styles/app-screen.css';
 
   .lt-scope-groups .lt-scope-group {
     padding: var(--lt-space-2);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     background: var(--lt-surface);
   }

@@ -83,7 +83,6 @@
     width: 2.25rem;
     aspect-ratio: 9 / 16;
     border-radius: var(--lt-radius-sm);
-    border: 1px solid var(--lt-line);
     background: var(--lt-bg);
     overflow: hidden;
   }
@@ -116,19 +115,16 @@
     display: flex;
     gap: var(--lt-space-2);
     padding: var(--lt-space-2);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
     background: var(--lt-surface);
     text-decoration: none;
     color: inherit;
-    transition: border-color var(--lt-dur-fast) var(--lt-ease-move),
-                background-color var(--lt-dur-fast) var(--lt-ease-move);
+    transition: background-color var(--lt-dur-fast) var(--lt-ease-move);
   }
 
   .lt-entry:hover {
-    border-color: var(--lt-mark);
     color: inherit;
-    background: var(--lt-bg);
+    background: var(--lt-muted);
   }
 
   .lt-entry-body {
@@ -202,7 +198,6 @@
     font-size: var(--lt-step-label);
     font-weight: 600;
     color: var(--lt-ink-dim);
-    border-bottom: 1px solid var(--lt-line);
   }
 
   .lt-cal-table th abbr {
@@ -213,7 +208,6 @@
   .lt-cal-blank {
     vertical-align: top;
     padding: var(--lt-space-2);
-    border: 1px solid var(--lt-line);
     height: 7rem;
   }
 
@@ -236,10 +230,6 @@
 
   .lt-entry[draggable='true'] {
     cursor: grab;
-  }
-
-  .lt-alert-ok {
-    border-color: var(--lt-signal);
   }
 
   .lt-cal-daytop {
@@ -272,20 +262,17 @@
     min-height: 1.75rem;
     min-width: 2.5rem;
     padding: 0 var(--lt-space-2);
-    border: 1px solid transparent;
     border-radius: var(--lt-radius-sm);
     background: transparent;
     color: var(--lt-ink-faint);
     font-family: var(--lt-font-body);
     font-size: var(--lt-step-label);
     cursor: pointer;
-    transition: color var(--lt-dur-fast) var(--lt-ease-move),
-                border-color var(--lt-dur-fast) var(--lt-ease-move);
+    transition: color var(--lt-dur-fast) var(--lt-ease-move);
   }
 
   .lt-cal-add:hover {
     color: var(--lt-ink);
-    border-color: var(--lt-mark);
   }
 
   .lt-cal-entries {
@@ -331,14 +318,11 @@
 
   .lt-cal-more .lt-cal-entries {
     margin-top: var(--lt-space-1);
-    padding-top: var(--lt-space-1);
-    border-top: 1px solid var(--lt-line);
   }
 
   /* ─────────────────────────────── the agenda ─────────────────────────────── */
 
   .lt-agenda-day {
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     background: var(--lt-surface);
     padding: var(--lt-space-4);
@@ -475,7 +459,6 @@
     display: grid;
     gap: var(--lt-space-2);
     padding-left: var(--lt-space-3);
-    border-left: 2px solid var(--lt-line);
   }
 
   .lt-detail-caption {
@@ -499,9 +482,8 @@
     gap: var(--lt-space-2);
     justify-items: start;
     padding: var(--lt-space-4);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
     font-size: var(--lt-step-label);
   }
 
@@ -577,7 +559,6 @@
     justify-content: space-between;
     gap: var(--lt-space-4);
     padding: var(--lt-space-4) var(--lt-space-6);
-    border-bottom: 1px solid var(--lt-line);
   }
 
   .lt-modal-title {
@@ -607,7 +588,6 @@
     justify-content: space-between;
     padding-top: var(--lt-space-4);
     margin-top: var(--lt-space-2);
-    border-top: 1px solid var(--lt-line);
     background: var(--lt-surface);
   }
 
@@ -620,11 +600,9 @@
     display: grid;
     gap: var(--lt-space-3);
     padding-top: var(--lt-space-6);
-    border-top: 1px solid var(--lt-line);
   }
 
   .lt-comp-section:first-of-type {
-    border-top: 0;
     padding-top: var(--lt-space-4);
   }
 
@@ -651,9 +629,8 @@
     display: grid;
     gap: var(--lt-space-3);
     padding: var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
   }
 
   .lt-comp-panel {
@@ -690,9 +667,8 @@
     display: grid;
     gap: var(--lt-space-3);
     padding: var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
   }
 
   .lt-comp-perplatform-row {
@@ -704,7 +680,6 @@
     display: grid;
     gap: var(--lt-space-3);
     padding-left: var(--lt-space-4);
-    border-left: 2px solid var(--lt-line);
   }
 
   .lt-comp-perplatform-fields .lt-comp-caption {
@@ -732,16 +707,9 @@
     gap: var(--lt-space-3);
     align-items: start;
     padding: var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
-    background: var(--lt-bg);
+    background: var(--lt-muted);
     cursor: pointer;
-  }
-
-  .lt-choice:hover,
-  .lt-acc:hover,
-  .lt-pick:hover {
-    border-color: var(--lt-mark);
   }
 
   .lt-choice input,
@@ -867,7 +835,6 @@
     gap: var(--lt-space-4);
     align-items: start;
     padding-bottom: var(--lt-space-3);
-    border-bottom: 1px solid var(--lt-line);
   }
 
   .lt-review dt {
@@ -920,9 +887,9 @@
     display: grid;
     gap: var(--lt-space-2);
     padding: var(--lt-space-3);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius-sm);
     min-width: 0;
+    background: var(--lt-muted);
   }
 
   .lt-preview-head {
@@ -946,9 +913,7 @@
     margin: 0;
     font-size: var(--lt-step-label);
     line-height: var(--lt-leading-body);
-    color: var(--lt-ink);
-    border-left: 2px solid var(--lt-alert);
-    padding-left: var(--lt-space-2);
+    color: var(--lt-alert);
   }
 
   /* ── progress ── */
@@ -1004,13 +969,8 @@
     grid-template-columns: minmax(6rem, 8rem) 1fr;
     gap: var(--lt-space-4);
     padding: var(--lt-space-2) var(--lt-space-3);
-    border-left: 1px solid var(--lt-line);
     font-size: var(--lt-step-label);
     color: var(--lt-ink-dim);
-  }
-
-  .lt-stage-done {
-    border-left-color: var(--lt-signal);
   }
 
   .lt-stage-name {

@@ -87,7 +87,6 @@ const LINKS: readonly { readonly id: SettingsSection; readonly href: string; rea
 
   .lt-settings-nav {
     margin-bottom: var(--lt-space-6);
-    border-bottom: 1px solid var(--lt-line);
   }
 
   .lt-settings-tabs {
@@ -206,13 +205,11 @@ const LINKS: readonly { readonly id: SettingsSection; readonly href: string; rea
     page; each rule is opt-in through an `lt-settings-*` class, so nothing reaches another screen.
   */
 
-  /* A list of rows inside one card, split by hairlines. */
+  /* A list of rows inside one card. */
   .lt-rows.lt-settings-list {
     gap: 0;
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
-    box-shadow: var(--lt-shadow-sm);
+    background: var(--lt-surface);
     overflow: hidden;
   }
 
@@ -220,14 +217,8 @@ const LINKS: readonly { readonly id: SettingsSection; readonly href: string; rea
     justify-content: flex-start;
     gap: var(--lt-space-2) var(--lt-space-3);
     padding: var(--lt-space-3) var(--lt-space-4);
-    border: 0;
     border-radius: 0;
-    box-shadow: none;
-  }
-
-  .lt-settings-list > .lt-row + .lt-row,
-  .lt-settings-list > .lt-row + .lt-row:hover {
-    border-top: 1px solid var(--lt-line-soft);
+    background: transparent;
   }
 
   .lt-settings-list .lt-row-main {
@@ -310,10 +301,8 @@ const LINKS: readonly { readonly id: SettingsSection; readonly href: string; rea
     border-radius: var(--lt-radius-sm);
   }
 
-  /* A role or a state in a pastel pill. The word is the signal; the colour repeats it. */
+  /* A role or a state. The word is the signal. */
   .lt-badge[data-tone] {
-    border-color: transparent;
-    background: var(--tone);
     color: var(--lt-ink);
   }
 
@@ -331,7 +320,6 @@ const LINKS: readonly { readonly id: SettingsSection; readonly href: string; rea
     gap: var(--lt-space-2) var(--lt-space-4);
     margin: var(--lt-space-5) calc(-1 * var(--lt-space-5)) calc(-1 * var(--lt-space-5));
     padding: var(--lt-space-3) var(--lt-space-5);
-    border-top: 1px solid var(--lt-line);
     border-radius: 0 0 calc(var(--lt-radius) - 1px) calc(var(--lt-radius) - 1px);
     background: var(--lt-surface);
   }
@@ -347,15 +335,6 @@ const LINKS: readonly { readonly id: SettingsSection; readonly href: string; rea
 
   .lt-settings-foot > :last-child:not(p) {
     margin-left: auto;
-  }
-
-  /* The card for something that cannot be undone: a rose edge, nothing louder. */
-  .lt-panel.lt-settings-danger {
-    border-color: color-mix(in oklab, var(--lt-muted) 70%, var(--lt-line));
-  }
-
-  .lt-panel.lt-settings-danger > .lt-settings-foot {
-    border-top-color: color-mix(in oklab, var(--lt-muted) 45%, var(--lt-line));
   }
 
   /* Empty states inside a settings section are a note, not a screen. */

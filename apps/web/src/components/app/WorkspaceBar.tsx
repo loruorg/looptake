@@ -78,7 +78,6 @@ function UsagePill({ usage }: { readonly usage: Usage }) {
         : 'Credits';
   return (
     <a className="lt-usage-pill" href="/app/settings/billing" data-low={low} title={usageLine(usage)}>
-      <span className="lt-usage-ring" aria-hidden="true" />
       <Icon name="wallet" size={14} />
       <span className="lt-num lt-usage-text">{short}</span>
       {low && <span className="lt-usage-flag">low</span>}

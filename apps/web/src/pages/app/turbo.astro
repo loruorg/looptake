@@ -107,7 +107,6 @@ const limit = RATE_LIMIT_GROUPS[generate.rateLimit];
     display: grid;
     gap: var(--lt-space-6);
     padding: clamp(var(--lt-space-4), 3vw, var(--lt-space-8));
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     background: var(--lt-surface);
   }
@@ -132,7 +131,6 @@ const limit = RATE_LIMIT_GROUPS[generate.rateLimit];
     right: var(--lt-space-3);
     top: var(--lt-space-4);
     bottom: calc(-1 * var(--lt-space-2));
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     background: var(--lt-surface);
   }
@@ -385,8 +383,6 @@ const limit = RATE_LIMIT_GROUPS[generate.rateLimit];
   .lt-turbo-error {
     margin: 0;
     padding: var(--lt-space-3) var(--lt-space-4);
-    border: 1px solid color-mix(in oklab, var(--lt-alert) 45%, transparent);
-    border-left: 1px solid color-mix(in oklab, var(--lt-alert) 55%, transparent);
     border-radius: var(--lt-radius-sm);
     background: color-mix(in oklab, var(--lt-alert) 10%, transparent);
     font-size: var(--lt-step-label);
@@ -405,11 +401,8 @@ const limit = RATE_LIMIT_GROUPS[generate.rateLimit];
   .lt-turbo-blocked {
     margin: 0;
     padding: var(--lt-space-3) var(--lt-space-4);
-    /* A 1px border in the tone plus a tint of it, NOT a thick coloured left edge. The site swept
-       25 of those out earlier: the detector calls the side tab the most recognisable tell of a
-       generated interface, and this one crept back in a later pass. The tone still reads, and
-       the block still carries its own words, so nothing is communicated by colour alone. */
-    border: 1px solid color-mix(in oklab, var(--lt-alert) 70%, transparent);
+    /* A tint of the tone, with no edge. The block carries its own words, so nothing is
+       communicated by colour alone. */
     background: color-mix(in oklab, var(--lt-alert) 14%, transparent);
     border-radius: var(--lt-radius-sm);
     font-size: var(--lt-step-label);

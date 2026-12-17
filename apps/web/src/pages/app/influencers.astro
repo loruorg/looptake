@@ -58,7 +58,6 @@ import '../../styles/app-screen.css';
     font-family: var(--lt-font-mono);
     font-size: var(--lt-step-label);
     padding-left: var(--lt-space-2);
-    border-left: 1px solid color-mix(in oklab, var(--lt-accent-ink) 40%, transparent);
     opacity: 0.85;
   }
 
@@ -127,7 +126,6 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-2);
     margin-top: var(--lt-space-6);
     padding-top: var(--lt-space-4);
-    border-top: 1px solid var(--lt-mark);
   }
 
   .lt-consent p {
@@ -182,15 +180,8 @@ import '../../styles/app-screen.css';
     gap: var(--lt-space-3);
     align-content: start;
     padding: var(--lt-space-4);
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     background: var(--lt-surface);
-    transition: border-color var(--lt-dur-fast) var(--lt-ease-move);
-  }
-
-  .lt-card-row:hover,
-  .lt-card-row:focus-within {
-    border-color: var(--lt-mark);
   }
 
   .lt-card-head {
