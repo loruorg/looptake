@@ -27,6 +27,13 @@ const cta = page.cta ?? { href: START_HREF, label: 'Start free' };
 /** One wide clip is the page's poster: it plays full width under the headline. */
 const wide = page.hero.length === 1 && page.hero[0].aspect === '16:9';
 const secondary = page.secondary ?? { href: '/pricing', label: 'See pricing' };
+/** Example columns that fill every row: all in one row when they fit, else an even split. */
+const nEx = page.examples.length;
+const exCols = {
+  lg: nEx <= 6 ? nEx : ([6, 5, 4, 3].find((c) => nEx % c === 0) ?? 4),
+  md: nEx % 3 === 0 || nEx === 5 ? 3 : 2,
+  sm: Math.min(nEx, 2),
+};
 const howTo = page.steps.length
   ? [howToSchema(page.howToTitle ?? page.title, page.lede, page.steps.map((s) => ({ name: s.title, text: s.body || s.title })))]
   : [];
@@ -36,6 +43,7 @@ const howTo = page.steps.length
   title={page.metaTitle}
   description={page.metaDescription}
   crumbs={crumbs}
+  wide
   schema={[webPageSchema(page.metaTitle, page.metaDescription, path), ...howTo, faqSchema(page.faq), ...schema]}
   noCta
 >
@@ -65,11 +73,12 @@ const howTo = page.steps.length
   </section>
 
   {
-    page.sections.map((section, i) => (
-      <Band tone={section.tone ?? (i % 2 ? 'night' : 'bone')} title={section.clips?.length ? section.title : undefined} tight={!section.clips?.length} wide>
+    page.sections.map((section) => (
+      <Band tight={!section.clips?.length} wide>
         <div class:list={[section.clips?.length ? 'lt-split' : 'lt-family-row']}>
           {!section.clips?.length && <h2 class="lt-family-h2">{section.title}</h2>}
           <div class="lt-family-body">
+            {section.clips?.length ? <h2 class="lt-family-h2">{section.title}</h2> : null}
             {section.body.map((para) => (
               <p>
                 <Prose text={para} />
@@ -90,7 +99,7 @@ const howTo = page.steps.length
             )}
           </div>
           {section.clips && section.clips.length > 0 && (
-            <div class="lt-tiles" data-cols="3">
+            <div class="lt-family-clips" data-n={Math.min(section.clips.length, 3)} style={`--n: ${Math.min(section.clips.length, 3)}`}>
               {section.clips.slice(0, 3).map((clip) => (
                 <ClipTile clip={clip} play="hover" />
               ))}
@@ -106,7 +115,7 @@ const howTo = page.steps.length
   {
     page.examples.length > 0 && (
       <Band title={page.examplesTitle ?? 'Made with Looptake'} lede="Each one is a real run. The prompt under it is the one we used." wide>
-        <ul class="lt-family-examples" role="list">
+        <ul class="lt-family-examples" role="list" style={`--lg: ${exCols.lg}; --md: ${exCols.md}; --sm: ${exCols.sm}`}>
           {page.examples.map((ex) => (
             <li>
               <ClipTile clip={ex.clip} play="hover" />
@@ -179,6 +188,7 @@ const howTo = page.steps.length
 <style>
   .lt-family-hero {
     padding-top: clamp(2.5rem, 1.5rem + 4vw, 6rem);
+    padding-bottom: clamp(1rem, 0.5rem + 2vw, 3rem);
   }
 
   .lt-family-intro {
@@ -222,10 +232,17 @@ const howTo = page.steps.length
     justify-self: center;
   }
 
-  /* A section with one clip shows it large. */
-  .lt-split > .lt-tiles:has(> :only-child) {
-    grid-template-columns: minmax(0, 24rem);
-    justify-content: center;
+  /* A section's clips: one row, as many columns as clips, no wider than they need. */
+  .lt-family-clips {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+    width: min(100%, calc(var(--n) * 15rem));
+    justify-self: center;
+  }
+
+  .lt-family-clips[data-n='1'] {
+    width: min(100%, 24rem);
   }
 
   /* One wide clip takes the whole column. */
@@ -246,11 +263,6 @@ const howTo = page.steps.length
 
   .lt-family-reel[data-n='2'] {
     --n: 2;
-  }
-
-  /* The middle clip sits lower, like frames pinned to a board. */
-  .lt-family-reel > :nth-child(2) {
-    translate: 0 8%;
   }
 
   /* A section with no clips: the heading on the left, the text on the right. */
@@ -278,6 +290,10 @@ const howTo = page.steps.length
     font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   }
 
+  .lt-family-body > .lt-family-h2 {
+    margin-bottom: var(--lt-space-3);
+  }
+
   .lt-family-body > p {
     margin: 0;
     color: var(--lt-ink-dim);
@@ -290,10 +306,23 @@ const howTo = page.steps.length
   .lt-family-examples {
     display: grid;
     gap: var(--lt-space-8) clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
-    grid-template-columns: repeat(auto-fill, minmax(min(13rem, 46%), 1fr));
+    grid-template-columns: repeat(var(--sm), minmax(0, 1fr));
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .lt-family-examples {
+      grid-template-columns: repeat(var(--md), minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lt-family-examples {
+      grid-template-columns: repeat(var(--lg), minmax(0, 1fr));
+      max-width: calc(var(--lg) * 20rem);
+    }
   }
 
   .lt-family-examples li {
