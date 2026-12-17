@@ -648,6 +648,13 @@
   background: var(--lt-surface);
 }
 
+/* On a grey band or a tool panel, a raised thing steps down to the page ground, so a card, a code
+   block or a quiet button does not melt into the grey it sits on. */
+.lt-site .lt-section-raised > .lt-rail,
+.lt-site .lt-tool-panel > * {
+  --lt-surface: var(--lt-bg);
+}
+
 .lt-site .lt-frame,
 .lt-site .lt-media {
   border: 0;

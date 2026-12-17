@@ -253,8 +253,14 @@ small,
   padding-inline: var(--lt-gutter);
 }
 
-.lt-rail-narrow {
-  max-width: 48rem;
+/* A narrow band keeps the page's left edge and narrows only its content. A centred band centres
+   its content in the full rail. */
+.lt-rail-narrow > * {
+  max-width: calc(48rem - 2 * var(--lt-gutter));
+}
+
+.lt-rail-narrow:has(> .lt-section-head-centered) > * {
+  margin-inline: auto;
 }
 
 .lt-rail-wide {
@@ -301,6 +307,50 @@ small,
 
 .lt-grid-2 {
   grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+}
+
+/*
+  A card grid with no empty slot in its last row: one column on a phone, two on a tablet, three
+  from 64rem. A short last row is shared out over the full width.
+*/
+.lt-grid-even {
+  display: grid;
+  gap: var(--lt-space-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (40rem <= width < 64rem) {
+  .lt-grid-even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lt-grid-even > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 64rem) {
+  .lt-grid-even {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .lt-grid-even > * {
+    grid-column: span 2;
+  }
+
+  /* 3n + 2 cards: the last two share a row. 3n + 1 cards: the last four make two rows of two. */
+  .lt-grid-even > :nth-child(3n + 1):nth-last-child(2),
+  .lt-grid-even > :nth-child(3n + 2):last-child,
+  .lt-grid-even > :nth-child(3n + 1):nth-last-child(4),
+  .lt-grid-even > :nth-child(3n + 2):nth-last-child(3),
+  .lt-grid-even > :nth-child(3n):nth-last-child(2),
+  .lt-grid-even > :nth-child(3n + 1):last-child {
+    grid-column: span 3;
+  }
+
+  .lt-grid-even > :only-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .lt-cluster {
@@ -375,6 +425,15 @@ small,
 .lt-prose ul,
 .lt-prose ol {
   padding-left: var(--lt-space-6);
+}
+
+/* Zero specificity: it only undoes the reset, so any list with a class of its own wins. */
+:where(.lt-prose) :where(ul) {
+  list-style: disc;
+}
+
+:where(.lt-prose) :where(ol) {
+  list-style: decimal;
 }
 
 .lt-prose li + li {
@@ -896,6 +955,21 @@ textarea.lt-input {
 .lt-table td.lt-num,
 .lt-table th.lt-num {
   text-align: right;
+}
+
+/* A name in a cell keeps its shape. A table of four or more columns gets a floor, so on a phone it
+   scrolls in its wrapper instead of squeezing every column to a few letters. */
+.lt-table code {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.lt-table:has(> thead > tr > :nth-child(4)) {
+  min-width: 36rem;
+}
+
+.lt-table:has(> thead > tr > :nth-child(5)) {
+  min-width: 44rem;
 }
 
 code {
