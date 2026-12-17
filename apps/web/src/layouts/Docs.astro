@@ -263,6 +263,12 @@ const { prev, next } = docNeighbours(slug);
     text-decoration: none;
   }
 
+  @media (pointer: coarse) {
+    .lt-docs-toc a {
+      min-height: 2.75rem;
+    }
+  }
+
   .lt-docs-toc a:hover {
     color: var(--lt-ink);
   }

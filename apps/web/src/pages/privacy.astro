@@ -585,6 +585,13 @@ const description =
     color: var(--lt-ink);
   }
 
+  @media (pointer: coarse) {
+    .lt-legal-toc a {
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
+
   .lt-clause {
     scroll-margin-top: var(--lt-space-24);
   }
@@ -636,12 +643,12 @@ const description =
   .lt-clause-table :global(.lt-table tbody th) {
     font-weight: 500;
     color: var(--lt-ink);
-    min-width: 16rem;
+    min-width: 11rem;
   }
 
   .lt-clause-table :global(.lt-table td) {
     color: var(--lt-ink-dim);
-    min-width: 12rem;
+    min-width: 11rem;
   }
 
   .lt-clause-see {
@@ -679,7 +686,7 @@ const description =
 
   /* Where the four columns do not fit, each row is a block and every cell sits under its column
      name, instead of a table that scrolls sideways. */
-  @container (width < 52rem) {
+  @container (width < 44rem) {
     .lt-clause-table :global(.lt-table),
     .lt-clause-table :global(.lt-table tbody),
     .lt-clause-table :global(.lt-table tr),

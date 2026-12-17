@@ -418,6 +418,22 @@ const errorSample = `{
     color: var(--lt-accent-text);
   }
 
+  @media (pointer: coarse) {
+    .lt-ref-toc li a {
+      padding-block: 0.75rem;
+    }
+
+    .lt-ref-toc-group h3 a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+
+    .lt-ref-toc ul {
+      gap: 0;
+    }
+  }
+
   /* ── the method badge ─────────────────────────────────────────────── */
 
   /* Reads use ink; only writes get a colour. */

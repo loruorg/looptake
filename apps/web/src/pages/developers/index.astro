@@ -170,6 +170,15 @@ const docList = DOCS.map((d) => ({ name: d.title, href: docHref(d.slug), descrip
     text-decoration: underline;
   }
 
+  @media (pointer: coarse) {
+    .lt-dev-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      margin-top: var(--lt-space-2);
+    }
+  }
+
   .lt-dev-docgroup {
     margin-bottom: var(--lt-space-12);
   }

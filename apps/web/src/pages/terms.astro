@@ -484,6 +484,13 @@ const description =
     color: var(--lt-ink);
   }
 
+  @media (pointer: coarse) {
+    .lt-legal-toc a {
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
+
   .lt-clause {
     /* The anchor target must not land under the sticky header. */
     scroll-margin-top: var(--lt-space-24);
