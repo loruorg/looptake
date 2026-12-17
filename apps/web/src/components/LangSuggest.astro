@@ -84,15 +84,16 @@ const targets = Object.fromEntries(
     position: fixed;
     z-index: 70;
     left: var(--lt-space-4);
-    bottom: var(--lt-space-4);
+    right: var(--lt-space-4);
+    bottom: max(var(--lt-space-4), env(safe-area-inset-bottom));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--lt-space-3);
-    max-width: min(26rem, calc(100vw - 2rem));
+    max-width: 30rem;
     padding: var(--lt-space-3) var(--lt-space-3) var(--lt-space-3) var(--lt-space-4);
     border-radius: var(--lt-radius);
-    background: var(--lt-bg);
+    background: var(--lt-surface);
     box-shadow: var(--lt-shadow-pop);
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -119,8 +120,8 @@ const targets = Object.fromEntries(
   .lt-suggest-close {
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border: 0;
     border-radius: 50%;
     background: var(--lt-muted);

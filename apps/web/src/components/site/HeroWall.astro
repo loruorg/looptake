@@ -50,6 +50,7 @@ const largest = columns[1]?.find((clip, j) => clip.aspect === '9:16' && onScreen
     grid-template-rows: minmax(15rem, 1fr) auto;
     height: var(--lt-hero-h);
     overflow: clip;
+    container-type: inline-size;
   }
 
   .lt-hero-wall {
@@ -125,11 +126,13 @@ const largest = columns[1]?.find((clip, j) => clip.aspect === '9:16' && onScreen
     padding: var(--lt-space-5) var(--lt-gutter) clamp(1.5rem, 1rem + 3vw, 4rem);
   }
 
-  /* Beside the copy: the wall takes the right, the copy the left, and the wall fades into it. */
+  /* Beside the copy: the wall takes the right, the copy the left, and the wall fades into it.
+     Past the wide rail the copy keeps the rail's left edge and the wall runs to the screen edge. */
   @media (min-width: 64rem) {
     .lt-hero {
+      --lt-hero-rail: min(100cqw, var(--lt-rail-wide));
       grid-template-rows: none;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-columns: calc((100cqw - var(--lt-hero-rail)) / 2 + var(--lt-hero-rail) * 5 / 12) minmax(0, 1fr);
     }
     .lt-hero-wall {
       order: 2;
@@ -147,7 +150,7 @@ const largest = columns[1]?.find((clip, j) => clip.aspect === '9:16' && onScreen
     .lt-hero-copy {
       align-content: center;
       padding-block: var(--lt-space-8);
-      padding-inline: var(--lt-gutter) var(--lt-space-8);
+      padding-inline: calc((100cqw - var(--lt-hero-rail)) / 2 + var(--lt-gutter)) var(--lt-space-8);
     }
   }
 </style>

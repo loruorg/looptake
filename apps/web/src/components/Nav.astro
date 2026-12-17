@@ -340,6 +340,8 @@ const drawer = [
 
   .lt-nav-sheet nav {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    align-items: start;
     gap: var(--lt-space-8);
   }
 
@@ -352,8 +354,10 @@ const drawer = [
   }
 
   .lt-nav-sheet a {
-    display: block;
-    padding: var(--lt-space-2) 0;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--lt-space-1) 0;
     text-decoration: none;
     color: var(--lt-ink-dim);
   }
