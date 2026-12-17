@@ -138,11 +138,13 @@
   gap: 0.5rem 0.75rem;
 }
 /* A long option must not widen its column past the panel. */
-.lt-camera-style > * {
+.lt-camera-style > *,
+.lt-camera-style label {
   min-width: 0;
 }
 .lt-camera-style select {
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
 }
 .lt-camera-swatch {
   display: flex;

@@ -237,6 +237,9 @@
 }
 
 .lt-pr-tab {
+  flex: none;
+  min-height: var(--lt-control-h);
+  white-space: nowrap;
   display: inline-flex;
   gap: var(--lt-space-2);
   align-items: center;
