@@ -131,6 +131,42 @@ const list = pages.map((p) => ({ name: p.name, href: p.href, description: p.summ
     aspect-ratio: 4 / 5;
   }
 
+  /* The last entry widens over the empty cells of its row, so every row ends full. */
+  .lt-ph-grid > li:last-child {
+    grid-column: span var(--k, 1);
+  }
+
+  .lt-ph-grid > li:last-child :global(.lt-tile) {
+    aspect-ratio: calc(var(--k, 1) * 4) / 5;
+  }
+
+  @media (max-width: 47.99rem) {
+    .lt-ph-grid > li:last-child:nth-child(odd) {
+      --k: 2;
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 71.99rem) {
+    .lt-ph-grid > li:last-child:nth-child(3n + 1) {
+      --k: 3;
+    }
+    .lt-ph-grid > li:last-child:nth-child(3n + 2) {
+      --k: 2;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .lt-ph-grid > li:last-child:nth-child(4n + 1) {
+      --k: 4;
+    }
+    .lt-ph-grid > li:last-child:nth-child(4n + 2) {
+      --k: 3;
+    }
+    .lt-ph-grid > li:last-child:nth-child(4n + 3) {
+      --k: 2;
+    }
+  }
+
   .lt-ph-more {
     margin-top: var(--lt-space-4);
   }

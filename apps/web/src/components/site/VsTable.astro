@@ -28,8 +28,8 @@ const keys = Object.keys(ROW_LABELS) as (keyof typeof ROW_LABELS)[];
           keys.map((key) => (
             <tr>
               <th scope="row">{ROW_LABELS[key]}</th>
-              <td class="lt-vs-us">{LOOPTAKE_ROW[key]}</td>
-              <td>{theirs[key]}</td>
+              <td class="lt-vs-us" data-label="Looptake">{LOOPTAKE_ROW[key]}</td>
+              <td data-label={rival.name}>{theirs[key]}</td>
             </tr>
           ))
         }
@@ -42,12 +42,51 @@ const keys = Object.keys(ROW_LABELS) as (keyof typeof ROW_LABELS)[];
 </Band>
 
 <style>
-  .lt-vs {
-    min-width: 40rem;
-  }
-
   .lt-vs th[scope='row'] {
     width: 16%;
+  }
+
+  /* On a phone each row stacks: the label, then each side under its own name. */
+  @media (max-width: 39.99rem) {
+    .lt-vs thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .lt-vs,
+    .lt-vs tbody,
+    .lt-vs tr,
+    .lt-vs th[scope='row'],
+    .lt-vs td {
+      display: block;
+      width: auto;
+    }
+
+    .lt-vs tr {
+      padding-block: var(--lt-space-4);
+    }
+
+    .lt-vs th[scope='row'],
+    .lt-vs td {
+      padding-block: var(--lt-space-1);
+      border: 0;
+    }
+
+    .lt-vs th[scope='row'] {
+      font-size: var(--lt-step-label);
+      color: var(--lt-ink-dim);
+    }
+
+    .lt-vs td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: var(--lt-step-label);
+      font-weight: 550;
+      color: var(--lt-ink-faint);
+    }
   }
 
   .lt-vs-us {
