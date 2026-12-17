@@ -87,7 +87,7 @@ const faq: readonly FaqEntry[] = [
   </Section>
 
   <Section title="Built for Reels" id="reels">
-    <ul class="lt-grid ig-list" role="list" data-stagger>
+    <ul class="lt-grid-even ig-list" role="list" data-stagger>
       <li class="lt-card lt-lift">
         <h3 class="ig-h">Vertical by default</h3>
         <p class="lt-dim">Every video renders in 9:16, the frame Reels expects.</p>
@@ -104,7 +104,7 @@ const faq: readonly FaqEntry[] = [
   </Section>
 
   <Section title="Other platforms" raised id="siblings">
-    <div class="lt-grid" data-stagger>
+    <div class="lt-grid-even" data-stagger>
       {otherPlatforms('instagram').map((p) => <LinkCard href={p.page} title={`Auto-post to ${p.short}`} blurb={p.blurb} />)}
       <LinkCard href="/for/agencies" title="For agencies" blurb="Client approvals before every Reel." />
     </div>

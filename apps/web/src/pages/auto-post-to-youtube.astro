@@ -90,7 +90,7 @@ const faq: readonly FaqEntry[] = [
   </Section>
 
   <Section title="Other platforms" id="siblings">
-    <div class="lt-grid" data-stagger>
+    <div class="lt-grid-even" data-stagger>
       {otherPlatforms('youtube').map((p) => <LinkCard href={p.page} title={`Auto-post to ${p.short}`} blurb={p.blurb} />)}
       <LinkCard href="/tiktok-automation" title="Automations" blurb="Shorts every day on a cadence." />
       <LinkCard href="/shorts-to-mp3" title="Shorts to MP3" blurb="Free tool: save the audio of a Short." />

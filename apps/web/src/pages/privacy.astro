@@ -618,6 +618,7 @@ const description =
   }
 
   .lt-clause-table {
+    container-type: inline-size;
     padding-left: 2.5rem;
     margin-top: var(--lt-space-6);
   }
@@ -676,9 +677,9 @@ const description =
     }
   }
 
-  /* A phone gets each row as a block, every cell under its column name, instead of a table four
-     screens wide. */
-  @media (max-width: 40rem) {
+  /* Where the four columns do not fit, each row is a block and every cell sits under its column
+     name, instead of a table that scrolls sideways. */
+  @container (width < 52rem) {
     .lt-clause-table :global(.lt-table),
     .lt-clause-table :global(.lt-table tbody),
     .lt-clause-table :global(.lt-table tr),
