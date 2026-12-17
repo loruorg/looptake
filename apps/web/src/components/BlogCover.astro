@@ -72,7 +72,7 @@ const { clip, topic, tone } = blogCover(id);
   /* The clip fades in over the still once it has a frame to show. */
   .lt-cover video {
     opacity: 0;
-    transition: opacity 240ms var(--lt-ease-out);
+    transition: opacity 240ms var(--lt-ease-enter);
   }
 
   .lt-cover video[src] {
@@ -84,7 +84,7 @@ const { clip, topic, tone } = blogCover(id);
   }
 
   .lt-cover img {
-    transition: scale 480ms var(--lt-ease-out);
+    transition: scale 480ms var(--lt-ease-enter);
   }
 
   :global([data-hover-host]:hover) .lt-cover img {

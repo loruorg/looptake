@@ -797,3 +797,526 @@ textarea.lt-input {
   dot, a mark). The site has no hues, so every tone is the same two greys.
 */
 [data-tone] { --tone: var(--lt-surface); --tone-strong: var(--lt-muted); }
+
+/* A short label beside a value. Plain text: the site draws no pills. */
+.lt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lt-space-2);
+  font-size: var(--lt-step-label);
+  font-weight: 500;
+  letter-spacing: var(--lt-tracking-label);
+  color: var(--lt-ink-dim);
+  white-space: nowrap;
+}
+
+.lt-pill-accent,
+.lt-pill[data-tone] {
+  color: var(--lt-ink);
+}
+
+.lt-pill-signal {
+  color: var(--lt-signal);
+}
+
+.lt-tone-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  flex: none;
+  background: var(--tone-strong, var(--lt-mark));
+}
+
+/*
+  The meter: one ratio against one limit, drawn as a bar. The fill is full width and clipped to
+  the ratio, so animating it never touches layout. `--lt-meter-value` is unitless 0..1.
+*/
+.lt-meter-track {
+  border-radius: 999px;
+  background: var(--lt-muted);
+  overflow: hidden;
+}
+
+.lt-meter-fill {
+  display: block;
+  block-size: 100%;
+  background: var(--lt-accent);
+  clip-path: inset(0 calc(100% - var(--lt-meter-value, 0) * 100%) 0 0 round 999px);
+  transition: clip-path var(--lt-dur-enter) var(--lt-ease-move),
+              background-color var(--lt-dur-fast) var(--lt-ease-move);
+}
+
+/* A wide table scrolls inside its own box, never the page. Edge shades show there is more. */
+.lt-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--lt-radius);
+  background:
+    linear-gradient(to right, var(--lt-bg) 30%, transparent),
+    linear-gradient(to left, var(--lt-bg) 30%, transparent) 100% 0,
+    linear-gradient(to right, color-mix(in oklab, var(--lt-ink) 18%, transparent), transparent 24px),
+    linear-gradient(to left, color-mix(in oklab, var(--lt-ink) 18%, transparent), transparent 24px) 100% 0;
+  background-repeat: no-repeat;
+  background-size: 48px 100%, 48px 100%, 16px 100%, 16px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+.lt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--lt-step-body);
+}
+
+.lt-table th,
+.lt-table td {
+  padding: var(--lt-space-3) var(--lt-space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--lt-line);
+  vertical-align: top;
+}
+
+.lt-table thead th {
+  background: var(--lt-surface);
+  font-size: var(--lt-step-label);
+  color: var(--lt-ink-dim);
+  font-weight: 550;
+  position: sticky;
+  top: 0;
+}
+
+.lt-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (hover: hover) {
+  .lt-table tbody tr:hover {
+    background: var(--lt-surface);
+  }
+}
+
+.lt-table td.lt-num,
+.lt-table th.lt-num {
+  text-align: right;
+}
+
+code {
+  font-family: var(--lt-font-mono);
+  font-size: 0.875em;
+}
+
+:not(pre) > code {
+  background: var(--lt-surface);
+  border-radius: var(--lt-radius-xs);
+  padding: 0.1em 0.35em;
+  word-break: break-word;
+}
+
+pre {
+  border-radius: var(--lt-radius);
+  padding: var(--lt-space-4) var(--lt-space-5);
+  overflow-x: auto;
+  line-height: 1.6;
+  font-size: 0.875rem;
+  tab-size: 2;
+  color: var(--lt-ink);
+  background:
+    linear-gradient(to right, var(--lt-surface) 30%, transparent),
+    linear-gradient(to left, var(--lt-surface) 30%, transparent) 100% 0,
+    linear-gradient(to right, color-mix(in oklab, var(--lt-ink) 16%, transparent), transparent 24px),
+    linear-gradient(to left, color-mix(in oklab, var(--lt-ink) 16%, transparent), transparent 24px) 100% 0,
+    var(--lt-surface);
+  background-repeat: no-repeat;
+  background-size: 48px 100%, 48px 100%, 16px 100%, 16px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Code tokens in three greys and one weight. */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--lt-ink-faint);
+}
+
+.token.punctuation,
+.token.operator,
+.token.string,
+.token.char,
+.token.attr-value,
+.token.inserted {
+  color: var(--lt-ink-dim);
+}
+
+.token.keyword,
+.token.selector,
+.token.important,
+.token.atrule,
+.token.rule,
+.token.bold {
+  font-weight: 650;
+}
+
+.lt-callout {
+  border-radius: var(--lt-radius);
+  background: var(--lt-surface);
+  padding: var(--lt-space-4) var(--lt-space-5);
+  color: var(--lt-ink-dim);
+}
+
+.lt-breadcrumb {
+  font-size: var(--lt-step-label);
+  color: var(--lt-ink-faint);
+}
+
+.lt-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lt-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lt-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: var(--lt-space-2);
+}
+
+.lt-breadcrumb-sep {
+  color: var(--lt-mark);
+  flex: none;
+}
+
+.lt-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .lt-breadcrumb a:hover {
+    color: var(--lt-ink);
+  }
+}
+
+/* The 9:16 frame for every phone-shaped preview on the site. */
+.lt-frame {
+  aspect-ratio: 9 / 16;
+  border-radius: var(--lt-radius-lg);
+  background: var(--lt-muted);
+  overflow: hidden;
+  position: relative;
+}
+
+/* The region a platform's own buttons cover, drawn so a caption can be seen to clear it. */
+.lt-frame-safe::after {
+  content: '';
+  position: absolute;
+  inset: 0 14% 18% 0;
+  pointer-events: none;
+  border: 1px dashed color-mix(in oklab, var(--lt-ink) 35%, transparent);
+  border-radius: var(--lt-radius-sm);
+}
+
+/* The raised panel a free tool sits in. */
+.lt-tool-panel {
+  max-width: 52rem;
+  padding: clamp(var(--lt-space-5), 4vw, var(--lt-space-12));
+  border-radius: var(--lt-radius-xl);
+  background: var(--lt-surface);
+}
+
+.lt-extract {
+  display: grid;
+  gap: var(--lt-space-6);
+}
+
+.lt-extract-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lt-space-3);
+}
+
+.lt-extract-row .lt-input {
+  flex: 1 1 18rem;
+  min-width: 0;
+  font-size: var(--lt-step-body);
+}
+
+.lt-extract-status:empty {
+  display: none;
+}
+
+.lt-extract-working {
+  display: flex;
+  align-items: center;
+  gap: var(--lt-space-3);
+  margin: 0;
+  color: var(--lt-ink-dim);
+  font-size: var(--lt-step-label);
+  line-height: var(--lt-leading-body);
+}
+
+.lt-extract-done,
+.lt-extract-error {
+  display: grid;
+  gap: var(--lt-space-3);
+  padding: var(--lt-space-4) var(--lt-space-5);
+  border-radius: var(--lt-radius);
+  background: var(--lt-muted);
+}
+
+.lt-extract-done-head,
+.lt-extract-error-head {
+  margin: 0;
+  font-family: var(--lt-font-display);
+  font-size: var(--lt-step-body);
+  font-weight: 700;
+  color: var(--lt-ink);
+}
+
+.lt-extract-error-head {
+  color: var(--lt-alert);
+}
+
+.lt-extract-done p,
+.lt-extract-error p {
+  margin: 0;
+}
+
+.lt-extract-meta {
+  word-break: break-word;
+}
+
+/* The loop: a dash travels the path once per `--lt-loop-cycle`. */
+.lt-loop-path {
+  stroke-dasharray: 8 260;
+  animation: lt-loop var(--lt-loop-cycle) linear infinite;
+}
+
+@keyframes lt-loop {
+  to {
+    stroke-dashoffset: -268;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-loop-path {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.5;
+  }
+}
+
+/* A live status dot: a state is current. */
+.lt-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--lt-signal);
+  flex: none;
+  position: relative;
+}
+
+.lt-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: lt-pulse calc(var(--lt-loop-cycle) / 3) var(--lt-ease-exit) infinite;
+}
+
+@keyframes lt-pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-dot::after {
+    animation: none;
+  }
+}
+
+.lt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The whole wrapper activates its one link. The link keeps the name and the focus ring. */
+.lt-linkbox {
+  position: relative;
+}
+
+.lt-linkbox a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Scroll reveal (lib/reveal.ts). Animates `opacity` and `translate`, so it never fights a hover
+   `transform`. Staggered children wait `--lt-stagger`. */
+@media (prefers-reduced-motion: no-preference) {
+  .lt-js [data-reveal]:not([data-in]) {
+    opacity: 0;
+  }
+  .lt-js [data-reveal][data-in] {
+    animation: lt-reveal 720ms var(--lt-ease-enter) var(--lt-stagger, 0ms) both;
+  }
+}
+
+@keyframes lt-reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--lt-reveal-rise, 16px);
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Hover lift for cards and tiles. */
+.lt-lift {
+  transition:
+    transform var(--lt-dur-spring) var(--lt-ease-spring),
+    box-shadow var(--lt-dur-enter) var(--lt-ease-move);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lt-lift:hover {
+    transform: translateY(var(--lt-lift));
+    box-shadow: var(--lt-shadow-lift);
+  }
+}
+
+/* Live captions over a clip: heavy white words with a black outline, the word being said in
+   black on white. The host is a size container, so the type scales with the clip. */
+.lt-cap {
+  position: absolute;
+  inset: 62% 6% auto;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1em 0.04em;
+  font-family: var(--lt-font-display);
+  font-weight: 800;
+  font-size: clamp(0.8125rem, 8cqi, 2rem);
+  line-height: 1.12;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+
+.lt-cap > span {
+  padding: 0.04em 0.16em;
+  border-radius: 0.22em;
+  -webkit-text-stroke: 0.14em #000;
+  paint-order: stroke fill;
+}
+
+.lt-cap > span[data-said] {
+  background: #fff;
+  color: #000;
+  -webkit-text-stroke: 0;
+}
+
+.lt-mesh {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The selected card: a gradient border. */
+.lt-ring {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--lt-ring-fill, var(--lt-bg)), var(--lt-ring-fill, var(--lt-bg))) padding-box,
+    var(--lt-gradient-ring) border-box;
+}
+
+/* A white chip over media. */
+.lt-chip-light {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lt-space-1);
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--lt-radius-pill);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #000;
+  background: rgb(255 255 255 / 0.9);
+  white-space: nowrap;
+}
+
+/*
+  Languages. CJK headings get more leading. Korean breaks between words, Japanese by phrase,
+  Chinese with strict rules. German hyphenates, because its compounds do not fit a phone column.
+*/
+html:lang(ja),
+html:lang(ko),
+html:lang(zh-CN),
+html:lang(zh-TW) {
+  --lt-leading-hero: 1.15;
+  --lt-leading-display: 1.25;
+  --lt-leading-title: 1.35;
+  --lt-leading-body: 1.8;
+}
+
+html:lang(ja) {
+  --lt-font-display: 'Bricolage Grotesque', 'Bricolage Fallback', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
+  --lt-font-body: 'Schibsted Grotesk', 'Schibsted Fallback', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
+  line-break: strict;
+  word-break: auto-phrase;
+}
+
+html:lang(ko) {
+  --lt-font-display: 'Bricolage Grotesque', 'Bricolage Fallback', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  --lt-font-body: 'Schibsted Grotesk', 'Schibsted Fallback', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+html:lang(zh-CN) {
+  --lt-font-display: 'Bricolage Grotesque', 'Bricolage Fallback', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --lt-font-body: 'Schibsted Grotesk', 'Schibsted Fallback', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  line-break: strict;
+}
+
+html:lang(zh-TW) {
+  --lt-font-display: 'Bricolage Grotesque', 'Bricolage Fallback', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --lt-font-body: 'Schibsted Grotesk', 'Schibsted Fallback', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  line-break: strict;
+}
+
+/* Chinese has no spaces: headings break at punctuation, and anywhere only when a clause is wider
+   than the line. */
+html:lang(zh-CN) :where(h1, h2, h3),
+html:lang(zh-TW) :where(h1, h2, h3) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+html:lang(de) main :where(h1, h2, h3, .lt-lede, p, li, dt, dd) {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
