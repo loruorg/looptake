@@ -1,10 +1,8 @@
 ---
 /**
  * The prompt box: the product's front door. Types example prompts as a placeholder, lets the
- * visitor pick platform and length, and hands the prompt to sign-up. Loopy sits on its edge
- * and reacts: thinks while you type, gasps when you submit.
+ * visitor pick a length, and hands the prompt to sign-up.
  */
-import Blob from '../Blob.astro';
 
 interface Props {
   examples?: string[];
@@ -23,9 +21,6 @@ const {
 ---
 
 <form class="lt-prompt" action={action} method="get" data-prompt data-examples={JSON.stringify(examples)}>
-  <div class="lt-prompt-blob">
-    <Blob mood="idle" size={74} track id="lt-prompt-blob" />
-  </div>
   <label class="lt-sr-only" for="lt-prompt-input">Describe your video</label>
   <textarea id="lt-prompt-input" name="prompt" rows="3" maxlength="600" required placeholder=" "></textarea>
   <span class="lt-prompt-ghost" aria-hidden="true"></span>
@@ -33,7 +28,7 @@ const {
     <div class="lt-prompt-opts" role="group" aria-label="Video length">
       {
         ['15s', '30s', '60s'].map((len, i) => (
-          <label class="lt-chip">
+          <label class="lt-prompt-len">
             <input type="radio" name="length" value={len} checked={i === 1} />
             <span>{len}</span>
           </label>
@@ -47,7 +42,7 @@ const {
 </form>
 
 <style>
-  /* A white card with a hairline. Focus swaps the hairline for a turning pastel ring. */
+  /* A filled block on the ground. Focus draws a white ring. */
   .lt-prompt {
     position: relative;
     display: grid;
@@ -55,44 +50,10 @@ const {
     margin-top: var(--lt-space-12);
     padding: var(--lt-space-4);
     border-radius: var(--lt-radius-xl);
-    border: 1px solid var(--lt-line);
-    background: var(--lt-bg);
-    box-shadow: var(--lt-shadow-lift);
+    background: var(--lt-surface);
   }
   .lt-prompt:focus-within {
-    border-color: transparent;
-    background:
-      linear-gradient(var(--lt-bg), var(--lt-bg)) padding-box,
-      var(--lt-gradient-ring) border-box;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .lt-prompt:focus-within {
-      animation: lt-prompt-ring calc(var(--lt-loop-cycle) * 0.75) linear infinite;
-    }
-  }
-  @keyframes lt-prompt-ring {
-    to {
-      --lt-ring-angle: 360deg;
-    }
-  }
-  /* A pastel bloom under the card. */
-  .lt-prompt::before {
-    content: '';
-    position: absolute;
-    inset: 20% 6% -12%;
-    z-index: -1;
-    background:
-      radial-gradient(50% 60% at 25% 50%, var(--lt-muted), transparent 70%),
-      radial-gradient(50% 60% at 75% 50%, var(--lt-muted), transparent 70%);
-    filter: blur(40px);
-    opacity: 0.6;
-    pointer-events: none;
-  }
-  .lt-prompt-blob {
-    position: absolute;
-    right: 28px;
-    top: -58px;
-    pointer-events: auto;
+    box-shadow: 0 0 0 var(--lt-focus-width) var(--lt-focus-color);
   }
   .lt-prompt textarea {
     width: 100%;
@@ -123,7 +84,7 @@ const {
     height: 1.1em;
     margin-left: 2px;
     vertical-align: -0.15em;
-    background: var(--lt-accent-text);
+    background: var(--lt-ink);
     animation: lt-caret 1s steps(1) infinite;
   }
   .lt-prompt textarea:not(:placeholder-shown) + .lt-prompt-ghost {
@@ -138,52 +99,50 @@ const {
   }
   .lt-prompt-opts {
     display: flex;
-    gap: var(--lt-space-2);
   }
-  .lt-chip input {
+  .lt-prompt-len input {
     position: absolute;
     opacity: 0;
   }
-  .lt-chip span {
-    display: inline-block;
-    padding: 0.375rem 0.875rem;
-    border-radius: 999px;
-    box-shadow: inset 0 0 0 1px var(--lt-line);
-    background: var(--lt-bg);
-    color: var(--lt-ink-dim);
-    font-size: var(--lt-step-label);
+  /* Plain text options: the selected length is white and bold, the others grey. */
+  .lt-prompt-len span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--lt-space-2);
+    border-radius: var(--lt-radius-xs);
+    color: var(--lt-ink-faint);
+    font-size: var(--lt-step-ui);
     cursor: pointer;
-    transition:
-      background var(--lt-dur-fast),
-      color var(--lt-dur-fast),
-      transform var(--lt-dur-fast);
+    transition: color var(--lt-dur-fast);
   }
-  .lt-chip input:checked + span {
-    background: var(--lt-accent);
-    color: var(--lt-accent-ink);
-    box-shadow: none;
+  .lt-prompt-len span:hover {
+    color: var(--lt-ink);
   }
-  .lt-chip input:focus-visible + span {
+  .lt-prompt-len input:checked + span {
+    color: var(--lt-ink);
+    font-weight: 700;
+  }
+  .lt-prompt-len input:focus-visible + span {
     outline: var(--lt-focus-width) solid var(--lt-focus-color);
-    outline-offset: var(--lt-focus-offset);
-  }
-  .lt-chip span:active {
-    transform: scale(0.94);
+    outline-offset: calc(var(--lt-focus-offset) * -1);
   }
   @keyframes lt-caret {
     50% {
       opacity: 0;
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .lt-prompt-ghost::after {
+      animation: none;
+    }
+  }
 </style>
 
 <script>
-  import type { LoopBlob } from '../../lib/blob';
-
   for (const form of document.querySelectorAll<HTMLFormElement>('[data-prompt]')) {
     const input = form.querySelector('textarea')!;
     const ghost = form.querySelector<HTMLElement>('.lt-prompt-ghost')!;
-    const blob = form.querySelector('lt-blob') as LoopBlob | null;
     const examples: string[] = JSON.parse(form.dataset.examples ?? '[]');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -212,12 +171,6 @@ const {
     };
     type();
 
-    let idle = 0;
-    input.addEventListener('input', () => {
-      blob?.setAttribute('mood', 'think');
-      clearTimeout(idle);
-      idle = window.setTimeout(() => blob?.setAttribute('mood', input.value ? 'happy' : 'idle'), 900);
-    });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -228,12 +181,7 @@ const {
       if (!input.value.trim()) {
         e.preventDefault();
         input.value = examples[ex] ?? '';
-        blob?.setAttribute('mood', 'wow');
-        return;
       }
-      blob?.setAttribute('mood', 'work');
-      blob?.jump();
     });
-    form.addEventListener('focusin', () => blob?.poke(0.5));
   }
 </script>
