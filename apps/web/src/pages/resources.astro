@@ -131,6 +131,10 @@ const ALL: readonly Entry[] = [...TOOLS, ...GUIDES];
     padding: 0;
     gap: var(--lt-space-4);
   }
+  /* The card fills its cell, so a row of cards ends on one line. */
+  .lt-res-grid > li {
+    display: grid;
+  }
   .lt-res-close {
     display: grid;
     justify-items: center;

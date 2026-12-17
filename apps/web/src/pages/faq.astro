@@ -266,4 +266,8 @@ const next = [
     gap: var(--lt-space-4);
     grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
   }
+  /* The card fills its cell, so a row of cards ends on one line. */
+  .lt-faq-next > li {
+    display: grid;
+  }
 </style>

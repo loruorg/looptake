@@ -122,6 +122,11 @@ const more = [
     grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   }
 
+  /* The card fills its cell, so a row of cards ends on one line. */
+  .lt-more > li {
+    display: grid;
+  }
+
   /* The island renders its own DOM, so its rules are :global. */
   .lt-scorer {
     max-width: 64rem;
