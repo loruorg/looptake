@@ -16,8 +16,8 @@ const ENV_URL: &str = "LOOPTAKE_TEST_DATABASE_URL";
 const APP_ROLE: &str = "looptake_usage_test_app";
 const APP_PASSWORD: &str = "usage-test-app";
 
-/// One job's hold: a ninth of Starter's month.
-const HOLD: i64 = 1_000_000;
+/// A quote whose charge is a tenth of the Starter budget, so exactly ten holds fit.
+const HOLD: i64 = 587_000;
 
 fn app_url(owner: &str) -> String {
     let (_, rest) = owner.split_once("://").unwrap_or(("postgres", owner));
@@ -74,9 +74,10 @@ async fn parallel_holds_stop_at_the_budget_and_a_job_settles_once() {
         .expect("tenant");
     let terms = looptake_e2e::grant_plan(&db, team, PlanId::Starter, now).await;
     let budget = terms.budget.expect("Starter has a budget");
-    assert_eq!(budget, 9_000_000);
+    assert_eq!(budget, 6_200_000);
+    assert_eq!(looptake_core::charge_micros(HOLD) * 10, budget);
 
-    // ── twenty holds at once: exactly nine fit ────────────────────────────
+    // ── twenty holds at once: exactly ten fit ────────────────────────────
     let refs: Vec<uuid::Uuid> = (0..20).map(|_| looptake_core::uuid_v4(&entropy)).collect();
     let holds: Vec<_> = refs
         .iter()
@@ -118,10 +119,10 @@ async fn parallel_holds_stop_at_the_budget_and_a_job_settles_once() {
     }
     assert_eq!(
         held.len(),
-        9,
+        10,
         "the row lock lets exactly the budget through"
     );
-    assert_eq!(refused, 11);
+    assert_eq!(refused, 10);
 
     let mut scope = db.scope(team).await.expect("scope");
     let reading = looptake_db::usage::reading(&mut scope, &terms)
@@ -142,7 +143,8 @@ async fn parallel_holds_stop_at_the_budget_and_a_job_settles_once() {
     )
     .await
     .expect("a settlement");
-    assert_eq!(settled.released(), 600_000);
+    let released = looptake_core::charge_micros(HOLD) - looptake_core::charge_micros(400_000);
+    assert_eq!(settled.released(), released);
     let again = looptake_db::usage::settle(
         &mut scope,
         &terms,
@@ -162,7 +164,7 @@ async fn parallel_holds_stop_at_the_budget_and_a_job_settles_once() {
     let reading = looptake_db::usage::reading(&mut scope, &terms)
         .await
         .expect("a reading");
-    assert_eq!(reading.meter.used, budget - 600_000);
+    assert_eq!(reading.meter.used, budget - released);
 
     // ── the 80% threshold is claimed once ─────────────────────────────────
     let first = looptake_db::usage::claim_threshold(&mut scope, &terms)
