@@ -1,12 +1,8 @@
 ---
 /**
- * The generation pipeline as a track. A pastel light runs along it when it scrolls into view and
- * each stage pops into its tone as the light reaches it; Loopy rides the light. Everything that
- * moves is a transform.
+ * The generation pipeline as a plain list of steps. With motion on, the steps wait in grey below
+ * the fold and turn white one after another when the list scrolls into view.
  */
-import Blob from '../Blob.astro';
-
-const TONES = ['lavender', 'sky', 'mint', 'butter', 'peach', 'rose', 'lavender'];
 const stages = [
   { name: 'Hook', note: '10 hooks scored, best one wins' },
   { name: 'Script', note: 'Paced for retention' },
@@ -18,201 +14,71 @@ const stages = [
 ];
 ---
 
-<div class="lt-pipe" data-pipe style={`--n:${stages.length}`}>
-  <div class="lt-pipe-line" aria-hidden="true"><i></i></div>
-  <div class="lt-pipe-lane" aria-hidden="true"><div class="lt-pipe-rider"><Blob mood="work" size={56} /></div></div>
-  <ol class="lt-pipe-stages">
-    {
-      stages.map((s, i) => (
-        <li style={`--i:${i}`} data-tone={TONES[i % TONES.length]}>
-          <span class="lt-pipe-dot" aria-hidden="true" />
-          <strong>{s.name}</strong>
-          <span class="lt-faint">{s.note}</span>
-        </li>
-      ))
-    }
-  </ol>
-</div>
+<ol class="lt-pipe" role="list" data-pipe>
+  {
+    stages.map((s, i) => (
+      <li style={`--i:${i}`}>
+        <strong>{s.name}</strong>
+        <span>{s.note}</span>
+      </li>
+    ))
+  }
+</ol>
 
 <style>
   .lt-pipe {
-    --run: 4.2s;
-    position: relative;
-    padding-top: 84px;
-  }
-  .lt-pipe-line {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 98px;
-    height: 4px;
-    border-radius: 2px;
-    background: var(--lt-muted);
-    overflow: hidden;
-  }
-  .lt-pipe-line i {
-    display: block;
-    height: 100%;
-    width: 100%;
-    transform-origin: left;
-    transform: scaleX(0);
-    background: linear-gradient(
-      90deg,
-      var(--lt-muted),
-      var(--lt-muted),
-      var(--lt-muted),
-      var(--lt-muted),
-      var(--lt-muted),
-      var(--lt-muted)
-    );
-  }
-  /* The lane is as wide as the track and slides from -100% to 0, so the rider at its right end
-     travels the track on a transform. */
-  .lt-pipe-lane {
-    position: absolute;
-    top: 44px;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: flex-end;
-    transform: translateX(-100%);
-    pointer-events: none;
-  }
-  .lt-pipe-rider {
-    translate: 50% 0;
-  }
-  .lt-pipe-stages {
-    list-style: none;
+    display: grid;
+    gap: var(--lt-space-4);
+    max-width: 44rem;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: var(--lt-space-3);
+    list-style: none;
   }
-  .lt-pipe-stages li {
+  .lt-pipe li {
     display: grid;
-    align-content: start;
-    gap: var(--lt-space-1);
-    font-size: var(--lt-step-label);
-    line-height: 1.4;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--lt-space-1) var(--lt-space-6);
+    align-items: baseline;
   }
-  .lt-pipe-stages strong {
+  .lt-pipe strong {
     font-family: var(--lt-font-display);
-    font-size: 1.05rem;
+    font-size: var(--lt-step-title);
+    line-height: 1.2;
+    color: var(--lt-ink);
   }
-  .lt-pipe-dot {
-    position: relative;
-    width: 18px;
-    height: 18px;
-    margin-bottom: var(--lt-space-3);
-    border-radius: 50%;
-    background: var(--lt-bg);
-    box-shadow: inset 0 0 0 2px var(--lt-line), var(--lt-shadow-xs);
+  .lt-pipe span {
+    color: var(--lt-ink-dim);
   }
-  /* The lit state: the stage's tone, faded in on top of the empty ring. */
-  .lt-pipe-dot::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--lt-ink);
-    box-shadow: 0 0 0 5px var(--tone-strong);
-    opacity: 0;
-  }
-  .lt-pipe[data-run] .lt-pipe-line i {
-    animation: lt-pipe-fill var(--run) linear forwards;
-  }
-  .lt-pipe[data-run] .lt-pipe-lane {
-    animation: lt-pipe-ride var(--run) linear forwards;
-  }
-  .lt-pipe[data-run] .lt-pipe-dot::after {
-    animation: lt-pipe-lit 1ms linear both;
-    animation-delay: calc(var(--run) * (var(--i) + 0.5) / var(--n));
-  }
-  .lt-pipe[data-run] .lt-pipe-dot {
-    animation: lt-pipe-pop 500ms cubic-bezier(0.2, 1.8, 0.4, 1) both;
-    animation-delay: calc(var(--run) * (var(--i) + 0.5) / var(--n));
-  }
-  @keyframes lt-pipe-fill {
-    to {
-      transform: scaleX(1);
-    }
-  }
-  @keyframes lt-pipe-ride {
-    to {
-      transform: none;
-    }
-  }
-  @keyframes lt-pipe-lit {
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes lt-pipe-pop {
-    0% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.6);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-  @media (max-width: 52rem) {
-    .lt-pipe {
-      padding-top: 0;
-    }
-    .lt-pipe-line,
-    .lt-pipe-lane {
-      display: none;
-    }
-    .lt-pipe-stages {
+  @media (max-width: 30rem) {
+    .lt-pipe li {
       grid-template-columns: 1fr;
     }
-    .lt-pipe-stages li {
-      grid-template-columns: auto 1fr;
-      column-gap: var(--lt-space-3);
-    }
-    .lt-pipe-dot {
-      grid-row: span 2;
-      margin: 2px 0 0;
-    }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .lt-pipe-lane {
-      display: none;
-    }
-    .lt-pipe[data-run] .lt-pipe-line i {
-      animation: none;
-      transform: none;
-    }
-    .lt-pipe[data-run] .lt-pipe-dot {
-      animation: none;
-    }
-    .lt-pipe[data-run] .lt-pipe-dot::after {
-      animation: none;
-      opacity: 1;
-    }
+  /* Armed by the script only when motion is allowed and the list is still out of view. */
+  .lt-pipe[data-armed] strong {
+    color: var(--lt-ink-faint);
+    transition: color var(--lt-dur-slow) ease;
+  }
+  .lt-pipe[data-armed][data-run] strong {
+    color: var(--lt-ink);
+    transition-delay: calc(var(--i) * 260ms);
   }
 </style>
 
 <script>
-  for (const pipe of document.querySelectorAll<HTMLElement>('[data-pipe]')) {
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        pipe.dataset.run = '';
-        io.disconnect();
-        const blob = pipe.querySelector('lt-blob');
-        const run = 4200;
-        setTimeout(() => {
-          blob?.setAttribute('mood', 'happy');
-          (blob as { jump?: () => void } | null)?.jump?.();
-        }, run);
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(pipe);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const pipe of document.querySelectorAll<HTMLElement>('[data-pipe]')) {
+      if (pipe.getBoundingClientRect().top < innerHeight) continue;
+      pipe.dataset.armed = '';
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting) return;
+          pipe.dataset.run = '';
+          io.disconnect();
+        },
+        { threshold: 0.4 },
+      );
+      io.observe(pipe);
+    }
   }
 </script>

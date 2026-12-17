@@ -1,8 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import Section from '../../components/Section.astro';
-import LinkCard from '../../components/LinkCard.astro';
+import TextHero from '../../components/site/TextHero.astro';
+import Band from '../../components/site/Band.astro';
 import { ROUNDUPS } from '../../data/best';
 import { itemListSchema, webPageSchema, type ListItemEntry } from '../../lib/schema';
 import { SITE_NAME } from '../../lib/site';
@@ -28,80 +27,73 @@ const RULES = [
     body: `${SITE_NAME} is on ${withUs} of ${ROUNDUPS.length} lists and first on ${firstPlace}. Every guide says who should pick something else.`,
   },
 ];
+
+const RELATED = [
+  { href: '/compare', title: 'Comparisons', blurb: 'Looptake against one tool: verdict, feature table and a clear pick.' },
+  { href: '/alternatives', title: 'Alternatives', blurb: 'Other options for each popular AI video tool.' },
+  { href: '/ai-video-generator', title: 'AI video generator', blurb: 'One sentence in, a finished viral short out.' },
+];
 ---
 
 <Base
   title={TITLE}
   description={DESCRIPTION}
   crumbs={[]}
+  wide
   schema={[itemListSchema(items, `Best-of guides from ${SITE_NAME}`), webPageSchema(TITLE, DESCRIPTION, '/best')]}
 >
-  <PageHero
+  <TextHero
     title="Best AI video tools, ranked"
     lede={`${ROUNDUPS.length} short guides for the tools that make and post TikToks, Reels and Shorts.`}
-    kicker="Best-of guides"
-    mood="happy"
-    cta={{ href: '/app/sign-up', label: 'Try Looptake free' }}
-    secondary={{ href: '/compare', label: 'Comparisons' }}
-  />
+    label="Best-of guides"
+  >
+    <p class="lt-actions">
+      <a class="lt-btn lt-btn-primary" href="/app/sign-up">Try Looptake free <span class="lt-btn-arrow" aria-hidden="true">→</span></a>
+      <a class="lt-btn lt-btn-quiet" href="/compare">Comparisons</a>
+    </p>
+  </TextHero>
 
-  <Section title="All guides" id="all">
-    <div class="lt-grid" data-stagger>
+  <Band id="all" title="All guides" wide>
+    <ul class="lt-links" role="list">
       {
         ROUNDUPS.map((r) => (
-          <div class="lt-cell">
-            <LinkCard href={`/best/${r.slug}`} title={r.title} blurb={r.lede} meta={`${r.items.length} tools`} />
-          </div>
-        ))
-      }
-    </div>
-  </Section>
-
-  <Section title="How we rank" narrow raised id="method">
-    <ul class="lt-rules" role="list" data-stagger>
-      {
-        RULES.map((r) => (
-          <li class="lt-card">
-            <h3>{r.title}</h3>
-            <p class="lt-dim">{r.body}</p>
+          <li>
+            <a href={`/best/${r.slug}`}>
+              <b>{r.title}</b>
+              <span>{r.lede}</span>
+              <span class="lt-faint">{r.items.length} tools</span>
+            </a>
           </li>
         ))
       }
     </ul>
-  </Section>
+  </Band>
 
-  <Section title="Related" id="next">
-    <div class="lt-grid" data-stagger>
-      <div class="lt-cell">
-        <LinkCard href="/compare" title="Comparisons" blurb="Looptake against one tool: verdict, feature table and a clear pick." />
-      </div>
-      <div class="lt-cell">
-        <LinkCard href="/alternatives" title="Alternatives" blurb="Other options for each popular AI video tool." />
-      </div>
-      <div class="lt-cell">
-        <LinkCard href="/ai-video-generator" title="AI video generator" blurb="One sentence in, a finished viral short out." />
-      </div>
-    </div>
-  </Section>
+  <Band id="method" title="How we rank" wide>
+    <ul class="lt-points" role="list">
+      {
+        RULES.map((r) => (
+          <li>
+            <h3>{r.title}</h3>
+            <p>{r.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Band>
+
+  <Band id="next" title="Related" tight wide>
+    <ul class="lt-links" role="list">
+      {
+        RELATED.map((r) => (
+          <li>
+            <a href={r.href}>
+              <b>{r.title}</b>
+              <span>{r.blurb}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Band>
 </Base>
-
-<style>
-  .lt-cell {
-    display: grid;
-  }
-  .lt-rules {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--lt-space-4);
-  }
-  .lt-rules li {
-    display: grid;
-    gap: var(--lt-space-2);
-  }
-  .lt-rules h3,
-  .lt-rules p {
-    margin: 0;
-  }
-</style>
