@@ -277,17 +277,15 @@ const readable = (iso: string) => LONG_DATE.format(new Date(`${iso}T00:00:00Z`))
     margin: 0;
     display: grid;
     gap: var(--lt-space-2);
-    border-left: 1px solid var(--lt-line);
   }
 
   .lt-post-toc li {
-    padding-left: var(--lt-space-4);
     font-size: var(--lt-step-label);
     line-height: var(--lt-leading-label);
   }
 
   .lt-post-toc-sub {
-    padding-left: var(--lt-space-8);
+    padding-left: var(--lt-space-4);
   }
 
   .lt-post-toc a {
@@ -439,7 +437,6 @@ const readable = (iso: string) => LONG_DATE.format(new Date(`${iso}T00:00:00Z`))
       display: flex;
       flex-wrap: wrap;
       gap: var(--lt-space-2) var(--lt-space-4);
-      border-left: 0;
     }
 
     .lt-post-toc li,

@@ -454,9 +454,8 @@ small,
 }
 
 .lt-prose blockquote {
-  border-left: 2px solid var(--lt-muted);
-  background: color-mix(in oklab, var(--lt-surface) 55%, transparent);
-  border-radius: 0 var(--lt-radius-sm) var(--lt-radius-sm) 0;
+  background: var(--lt-surface);
+  border-radius: var(--lt-radius-sm);
   padding: var(--lt-space-3) var(--lt-space-6);
   color: var(--lt-ink);
   font-size: 1.0625em;
@@ -563,11 +562,6 @@ small,
   margin: 0;
   display: grid;
   gap: var(--lt-space-3);
-  border-left: 1px solid var(--lt-line);
-}
-
-.lt-toc-list li {
-  padding-left: var(--lt-space-4);
 }
 
 .lt-toc-list a {
@@ -596,18 +590,12 @@ small,
   .lt-toc {
     position: static;
     padding-bottom: var(--lt-space-4);
-    border-bottom: 1px solid var(--lt-line);
   }
 
   .lt-toc-list {
     display: flex;
     flex-wrap: wrap;
     gap: var(--lt-space-2) var(--lt-space-4);
-    border-left: 0;
-  }
-
-  .lt-toc-list li {
-    padding-left: 0;
   }
 }
 
