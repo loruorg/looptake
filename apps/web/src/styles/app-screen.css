@@ -868,7 +868,7 @@
 .lt-bar-pop {
   position: absolute;
   top: calc(100% + 0.625rem);
-  left: -0.5rem;
+  left: calc(-0.5rem - var(--lt-pop-shift, 0px));
   z-index: 50;
   display: grid;
   grid-template-columns: 15rem 15rem 10.5rem;
@@ -1318,6 +1318,7 @@
 
 .lt-screen {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--lt-space-6);
   align-content: start;
 }
