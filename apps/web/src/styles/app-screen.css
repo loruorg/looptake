@@ -1427,6 +1427,7 @@
 }
 
 .lt-select {
+  min-width: 0;
   max-width: 100%;
   min-height: var(--lt-control-h);
   padding: 0.375rem var(--lt-space-3);
