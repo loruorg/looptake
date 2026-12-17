@@ -1080,7 +1080,7 @@ export default function Composer({
           {/* ── source ── */}
           <section className="lt-comp-section" aria-labelledby={`${ids}-src`}>
             <h3 className="lt-comp-heading" id={`${ids}-src`}>
-              1. What goes in the post
+              What goes in the post
             </h3>
             <p className="lt-comp-note lt-dim">
               One source per post. If you send more than one, Looptake reads them in this order and
@@ -1282,7 +1282,7 @@ export default function Composer({
           {/* ── accounts ── */}
           <section className="lt-comp-section" aria-labelledby={`${ids}-acc`}>
             <h3 className="lt-comp-heading" id={`${ids}-acc`}>
-              2. Where it publishes
+              Where it publishes
             </h3>
 
             <ViceVoxPrompt surface="composer" />
@@ -1362,11 +1362,11 @@ export default function Composer({
           </section>
 
           {/* ── declarations ──
-              Its own numbered step, drawn in every state so step numbers do not skip and an
+              Its own section, drawn in every state so an
               Instagram-only post shows why nothing is asked. */}
           <section className="lt-comp-section" aria-labelledby={`${ids}-decl`}>
             <h3 className="lt-comp-heading" id={`${ids}-decl`}>
-              3. What you are declaring
+              What you are declaring
             </h3>
             <p className="lt-comp-note lt-dim">
               Statements the networks ask of the account holder. ViceVox passes on what you state,
@@ -1386,7 +1386,7 @@ export default function Composer({
           {/* ── when ── */}
           <section className="lt-comp-section" aria-labelledby={`${ids}-when`}>
             <h3 className="lt-comp-heading" id={`${ids}-when`}>
-              4. When
+              When
             </h3>
 
             <fieldset className="lt-choices lt-choices-row">
@@ -1501,7 +1501,7 @@ export default function Composer({
           {/* ── words ── */}
           <section className="lt-comp-section" aria-labelledby={`${ids}-words`}>
             <h3 className="lt-comp-heading" id={`${ids}-words`}>
-              5. Caption and hashtags
+              Caption and hashtags
             </h3>
 
             <div className="lt-field">
