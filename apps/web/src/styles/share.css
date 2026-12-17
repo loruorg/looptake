@@ -4,6 +4,7 @@
 */
 
 .lt-share-main {
+  width: 100%;
   max-width: 58rem;
   margin-inline: auto;
   padding: var(--lt-space-8) var(--lt-gutter) var(--lt-space-12);
