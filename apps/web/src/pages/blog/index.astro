@@ -170,10 +170,11 @@ const platforms = `${PLATFORMS[0]}, ${PLATFORMS[1]} and ${PLATFORMS[2]}`;
     }
   }
 
-  /* Three clips fanned behind each other. */
+  /* Three clips fanned behind each other. The side padding holds the two outer clips, which are
+     moved 5.5rem out and rotated, so they never cover the text beside the fan. */
   .lt-blog-fan {
     display: grid;
-    padding: var(--lt-space-6) var(--lt-space-12) var(--lt-space-6) var(--lt-space-6);
+    padding: var(--lt-space-6) 7rem;
   }
 
   .lt-blog-fan > :global(.lt-cover) {
@@ -196,7 +197,7 @@ const platforms = `${PLATFORMS[0]}, ${PLATFORMS[1]} and ${PLATFORMS[2]}`;
     z-index: 1;
   }
 
-  @media (max-width: 48rem) {
+  @media (max-width: 64rem) {
     .lt-blog-fan {
       display: none;
     }
