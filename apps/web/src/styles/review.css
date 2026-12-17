@@ -69,6 +69,7 @@
 
 .lt-rv {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--lt-space-6);
   align-content: start;
 }

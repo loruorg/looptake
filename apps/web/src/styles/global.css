@@ -942,7 +942,7 @@ textarea.lt-input {
   top: 0;
 }
 
-.lt-table tbody tr:last-child td {
+.lt-table tbody tr:last-child > * {
   border-bottom: 0;
 }
 
