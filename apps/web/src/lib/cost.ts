@@ -1,30 +1,57 @@
 /**
  * What a job costs, as the app shows it: credits on Looptake Cloud, the provider's USD price on a
  * server with billing off. The mode comes from the `usage` document (`billing: 'off'`) and is
- * kept in the browser, so the next page load starts in the right unit.
+ * kept in the browser, so the next page load switches to the right unit once it has hydrated.
  */
+import { useEffect, useSyncExternalStore } from 'react';
 import { creditsFor } from '../data/cloudPlans';
 import { formatUsd } from './catalog';
 
 const KEY = 'lt-billing-off';
 
-let billingOff = (() => {
+/**
+ * Starts as credits on the server and in the browser alike: the first client render must match
+ * the prerendered HTML, or React refuses to hydrate it (error #418). `useCostUnit` applies the
+ * stored mode after that.
+ */
+let billingOff = false;
+const listeners = new Set<() => void>();
+
+function storedOff(): boolean {
   try {
-    return typeof localStorage !== 'undefined' && localStorage.getItem(KEY) === '1';
+    return localStorage.getItem(KEY) === '1';
   } catch {
     return false;
   }
-})();
+}
 
 /** Records the server's billing mode, read from a `usage` document. */
 export function setBillingOff(off: boolean): void {
-  billingOff = off;
   try {
     if (off) localStorage.setItem(KEY, '1');
     else localStorage.removeItem(KEY);
   } catch {
     // Storage blocked: the mode holds for this page only.
   }
+  if (off === billingOff) return;
+  billingOff = off;
+  for (const listener of listeners) listener();
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/**
+ * Call it once at the root of an island that shows prices. It re-renders the island when the unit
+ * changes, and applies the unit the last page load stored once the island has hydrated.
+ */
+export function useCostUnit(): void {
+  useSyncExternalStore(subscribe, () => billingOff, () => false);
+  useEffect(() => {
+    if (storedOff()) setBillingOff(true);
+  }, []);
 }
 
 /** "55 credits", or "$0.52" with billing off. */

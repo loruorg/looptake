@@ -11,6 +11,7 @@ import { Empty, Failed, Loading } from '../ScreenState';
 import { useLoad } from '../useLoad';
 import AppRunner from './AppRunner';
 import PresetCard from './PresetCard';
+import { useCostUnit } from '../../../lib/cost';
 
 const CATEGORIES = [
   { id: 'all', label: 'All' },
@@ -150,6 +151,7 @@ function Directory() {
 }
 
 export default function AppsScreen() {
+  useCostUnit();
   // Read after mount, so the server render and the first client render agree.
   const [id, setId] = useState<string | null | undefined>(undefined);
   useEffect(() => setId(new URLSearchParams(window.location.search).get('id')), []);

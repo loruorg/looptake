@@ -2,13 +2,13 @@
  * Platform admin console. Reads and writes `/api/admin`, which answers 403 for everyone but
  * platform admins. Every mutation asks for a reason, and the API logs it.
  */
-import '../../lib/blob';
 import { useCallback, useId, useState } from 'react';
 import type { ReactNode } from 'react';
 
 type Submit = { preventDefault(): void };
 import { ApiError, apiRequest, field } from '../../lib/api';
 import Confirm from './Confirm';
+import Mascot from './Mascot';
 import { Failed, Loading } from './ScreenState';
 import { useLoad } from './useLoad';
 import type { Loaded } from './useLoad';
@@ -139,7 +139,7 @@ function short(id: string | null): ReactNode {
 type Mood = 'idle' | 'happy' | 'think' | 'work' | 'sleep' | 'wow' | 'sad';
 
 function Blob({ mood, size = 96 }: { readonly mood: Mood; readonly size?: number }) {
-  return <lt-blob mood={mood} size={size} aria-hidden />;
+  return <Mascot mood={mood} size={size} />;
 }
 
 function BlobState({

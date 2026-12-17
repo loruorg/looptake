@@ -28,6 +28,7 @@ import Review from './Review';
 import ScriptEditor from './ScriptEditor';
 import Storyboard from './Storyboard';
 import TimelineEditor from './TimelineEditor';
+import { useCostUnit } from '../../../lib/cost';
 
 type Tab = 'script' | 'storyboard' | 'edit' | 'review';
 
@@ -133,6 +134,7 @@ function StageActions({ production, state, onChange }: StageActionsProps) {
 }
 
 export default function Board() {
+  useCostUnit();
   const [id] = useState(readId);
   const [production, setProduction] = useState<Production | null>(null);
   const [error, setError] = useState<unknown>(null);

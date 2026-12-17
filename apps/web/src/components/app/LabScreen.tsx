@@ -10,6 +10,7 @@ import { TOOLS_BY_ID, type Tool } from '../../data/appTools';
 import { TOOL_MEDIA } from '../../data/toolMedia';
 import { SOON_PATHS, comingSoon } from './soon';
 import { reducedMotion, withCurrentWorkspace } from './media';
+import { useCostUnit } from '../../lib/cost';
 
 function ComingSoon({ tool }: { readonly tool: Tool }) {
   const media = TOOL_MEDIA[tool.id];
@@ -70,6 +71,7 @@ function ComingSoon({ tool }: { readonly tool: Tool }) {
 }
 
 export default function LabScreen() {
+  useCostUnit();
   // The page is prerendered without a query string, so the mode is read after hydration.
   const [soon, setSoon] = useState<Tool | null>(null);
   useEffect(() => {
