@@ -83,7 +83,7 @@ const more = [
   </Section>
 
   <Section title="More free tools" id="more">
-    <div class="lt-grid" data-stagger>
+    <div class="lt-grid-even" data-stagger>
       {
         more.map((m) => (
           <div class="lt-lift">
@@ -146,6 +146,12 @@ const more = [
     font-size: var(--lt-step-label);
   }
 
+  @media (pointer: coarse) {
+    .lt-fit-panel :global(.lt-fit-preset) {
+      min-height: 2.75rem;
+    }
+  }
+
   .lt-fit-panel :global(.lt-fit-results) {
     display: grid;
     gap: var(--lt-space-5);
@@ -160,16 +166,11 @@ const more = [
   }
 
   .lt-fit-panel :global(.lt-fit-row) {
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     background: var(--lt-bg);
     padding: var(--lt-space-4);
     display: grid;
     gap: var(--lt-space-2);
-  }
-
-  .lt-fit-panel :global(.lt-fit-row-over) {
-    border-color: color-mix(in oklab, var(--lt-alert) 45%, var(--lt-line));
   }
 
   .lt-fit-panel :global(.lt-fit-row-head) {
@@ -212,7 +213,6 @@ const more = [
   }
 
   .lt-fit-panel :global(.lt-fit-measure) {
-    border: 1px solid var(--lt-line);
     border-radius: var(--lt-radius);
     background: var(--lt-bg);
     padding: var(--lt-space-4);
@@ -241,8 +241,6 @@ const more = [
     align-items: baseline;
     justify-content: space-between;
     gap: var(--lt-space-3);
-    border-top: 1px solid var(--lt-line);
-    padding-top: var(--lt-space-2);
   }
 
   .lt-fit-panel :global(.lt-fit-units dt) {
