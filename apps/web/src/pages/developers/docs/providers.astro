@@ -136,14 +136,14 @@ const template = `{
     </table>
   </div>
   <p>
-    An OpenAI-compatible server needs a <code>baseUrl</code>, such as
+    An OpenAI-compatible server needs a <code>baseUrl</code>, such as{' '}
     <code>http://localhost:11434/v1</code> for Ollama, <code>http://localhost:8000/v1</code> for
     vLLM or <code>http://localhost:1234/v1</code> for LM Studio. Its <code>settings</code> name what
-    it runs: <code>chatModels</code> (served under their own names), <code>vendor</code>
-    (<code>openai</code> serves <code>openai/gpt-5.5</code> as <code>gpt-5.5</code>), and
+    it runs: <code>chatModels</code> (served under their own names), <code>vendor</code>{' '}
+    (<code>openai</code> serves <code>openai/gpt-5.5</code> as <code>gpt-5.5</code>), and{' '}
     <code>speechModels</code> and <code>transcriptionModels</code>, which map a catalog id to the
-    server’s model name. For OpenAI itself use <code>https://api.openai.com/v1</code> with
-    <code>vendor: "openai"</code>; for xAI, <code>https://api.x.ai/v1</code> with
+    server’s model name. For OpenAI itself use <code>https://api.openai.com/v1</code> with{' '}
+    <code>vendor: "openai"</code>; for xAI, <code>https://api.x.ai/v1</code> with{' '}
     <code>vendor: "x-ai"</code>.
   </p>
   <p>
@@ -167,7 +167,7 @@ const template = `{
   <h2 id="models">Your own models</h2>
   <p>
     A model the catalog does not list (a local chat model, a speech model on your server, a
-    ComfyUI workflow) is added to one connection with <code>POST /providers/&#123;id&#125;/models</code>
+    ComfyUI workflow) is added to one connection with <code>POST /providers/&#123;id&#125;/models</code>{' '}
     or in Settings, Providers, Add a model. It gets the id <code>custom/&lt;slug&gt;</code>, the kind
     you give it (image, video, speech, transcription or music) and the price you set per unit, 0
     for your own hardware.
@@ -177,9 +177,9 @@ const template = `{
   <p>
     Export the workflow with <em>Export (API)</em>. A template wraps it: <code>bind</code> says where
     each of our inputs goes, as a node id and the path inside it, and <code>outputs</code> names the
-    nodes that save the result. Inputs: <code>prompt</code>, <code>seed</code>, <code>width</code>,
-    <code>height</code>, <code>frames</code>, <code>fps</code>, <code>first_frame</code>,
-    <code>image</code>, <code>video</code>. A clip of <em>n</em> seconds has <em>n</em> times
+    nodes that save the result. Inputs: <code>prompt</code>, <code>seed</code>, <code>width</code>,{' '}
+    <code>height</code>, <code>frames</code>, <code>fps</code>, <code>first_frame</code>,{' '}
+    <code>image</code>, <code>video</code>. A clip of <em>n</em> seconds has <em>n</em> times{' '}
     <code>fps</code> frames, plus one with <code>framesPlusOne</code> (Wan).
   </p>
   <Code code={template} lang="json" />
@@ -204,8 +204,8 @@ const template = `{
 
   <h2 id="cloud">Looptake Cloud</h2>
   <p>
-    A self-hosted instance can run models on Looptake Cloud: add a connection of kind
-    <code>looptake_cloud</code> with an API key from your Cloud account (scopes
+    A self-hosted instance can run models on Looptake Cloud: add a connection of kind{' '}
+    <code>looptake_cloud</code> with an API key from your Cloud account (scopes{' '}
     <code>generations:write</code> and <code>generations:read</code>). Jobs run as Lab runs on your
     Cloud plan and its credits, and the models only the
     Cloud serves show on your instance. Inputs must be at URLs the Cloud can read.
@@ -215,7 +215,7 @@ const template = `{
   <p>
     Providers live in the database, so they change without a restart. One key may come from the
     environment: <code>LOOPTAKE_OPENROUTER_API_KEY</code> adds an OpenRouter connection that shows
-    in Settings and changes only in the environment. Keys are sealed with
+    in Settings and changes only in the environment. Keys are sealed with{' '}
     <code>LOOPTAKE_APP_KEY_V1</code>; rotating that key means adding the keys again.
   </p>
 </Docs>
