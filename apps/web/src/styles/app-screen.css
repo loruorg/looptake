@@ -1661,6 +1661,14 @@
   margin-top: var(--lt-space-2);
 }
 
+.lt-state .lt-cluster {
+  justify-content: center;
+}
+
+.lt-state .lt-cluster .lt-btn {
+  margin-top: 0;
+}
+
 /* The error panel: the `apiErrorMessage()` sentence and a way to try again. */
 .lt-error,
 .lt-alert {
@@ -1699,6 +1707,11 @@
   border: 1px solid color-mix(in oklab, var(--lt-muted) 70%, var(--lt-line));
   border-radius: var(--lt-radius-sm);
   background: color-mix(in oklab, var(--lt-surface) 45%, var(--lt-bg));
+}
+
+/* A note that is one paragraph flows as text: a grid would split it at every inline tag. */
+p.lt-note {
+  display: block;
 }
 
 .lt-note p {
@@ -1792,7 +1805,7 @@
 .lt-stats {
   display: grid;
   gap: var(--lt-space-3);
-  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
 }
 
 .lt-stat {
@@ -1806,35 +1819,6 @@
   border-radius: var(--lt-radius);
   background: var(--lt-bg);
   box-shadow: var(--lt-shadow-sm);
-}
-
-/* Each tile in a row takes the next pastel along its top edge. */
-.lt-stat::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--lt-muted);
-}
-
-.lt-stat:nth-child(6n + 2)::before {
-  background: var(--lt-muted);
-}
-
-.lt-stat:nth-child(6n + 3)::before {
-  background: var(--lt-muted);
-}
-
-.lt-stat:nth-child(6n + 4)::before {
-  background: var(--lt-muted);
-}
-
-.lt-stat:nth-child(6n + 5)::before {
-  background: var(--lt-muted);
-}
-
-.lt-stat:nth-child(6n + 6)::before {
-  background: var(--lt-muted);
 }
 
 .lt-stat-label {
