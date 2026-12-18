@@ -103,7 +103,7 @@ Generate in 9:16 from the first run, because cropping a wide clip later cuts the
 
 Then map clip length to script length. A 15 second clip holds about 37 words (2.5 words a second, times 15). The [free AI UGC render](/free-ai-ugc-generator) uses that limit: 1 a day per account, up to 15 seconds, 1080 by 1920 with burned-in captions.
 
-To build a longer short, make several 6 second clips with the same seed routine. Join them with the Lab's Join clips tool, which [joins up to 10 clips over a track](/changelog), then add word-timed captions with the Caption tool. Check your platform's AI-content label settings before you post.
+To build a longer short, make several 6 second clips with the same seed routine. Join them with the Lab's Join clips tool, which joins up to 10 clips over a track, then add word-timed captions with the Caption tool. Check your platform's AI-content label settings before you post.
 
 To go from one sentence to a finished short with script, voice and captions, use the [AI video generator](/ai-video-generator). Or [make your first video](/app/sign-up) and run the routine above in the Lab.
 

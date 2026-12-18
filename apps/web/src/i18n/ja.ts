@@ -165,7 +165,7 @@ export const ja: Dict = {
       },
       {
         label: 'プロダクト',
-        links: ['更新履歴', 'ロードマップ', '料金'],
+        links: ['ロードマップ', '料金'],
       },
       {
         label: '比較',

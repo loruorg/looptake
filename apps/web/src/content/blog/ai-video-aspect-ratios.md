@@ -69,7 +69,7 @@ A short made with the [Looptake AI video generator](/ai-video-generator) is rend
 When the clip or photo is already made, the source decides the fix:
 
 - Vertical source: keep it as is.
-- Wide source with the subject near the center: use Reframe, which [cuts a clip to 9:16, 1:1, 4:5 or 16:9](/changelog), and pick 9:16.
+- Wide source with the subject near the center: use Reframe, which cuts a clip to 9:16, 1:1, 4:5 or 16:9, and pick 9:16.
 - Wide source with the subject near an edge: regenerate the clip in 9:16, because a center crop would cut the subject.
 - A still photo: use Expand to extend it to a new frame. Expand works on photos, not on video.
 

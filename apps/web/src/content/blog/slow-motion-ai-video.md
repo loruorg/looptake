@@ -11,7 +11,7 @@ imageAlt: "A man films a blue splash in a glass bowl with a camera on a tripod i
 draft: false
 ---
 
-For a splash, pour or impact in slow motion AI video, generate the clip slow: put "ultra slow motion" and "frozen mid-air" in the prompt, with backlight and one slow camera move. To slow footage you already have, set [Speed to 0.5x](/changelog), which repeats frames rather than adding them.
+For a splash, pour or impact in slow motion AI video, generate the clip slow: put "ultra slow motion" and "frozen mid-air" in the prompt, with backlight and one slow camera move. To slow footage you already have, set Speed to 0.5x, which repeats frames rather than adding them.
 
 You want a pour, a splash or an impact to look expensive in a TikTok, Reel or Short. You have either a 30 fps phone clip or only a product photo and an idea.
 

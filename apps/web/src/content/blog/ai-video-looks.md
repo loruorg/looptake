@@ -64,7 +64,7 @@ The 14 built-in Looks:
 
 ![One subject in the 14 built-in Looks.](images:looks)
 
-To grade a clip you already have, use the Colour look tool in the Lab, which applies a preset. [Looptake's changelog](/changelog) lists 9 colour looks among the clip tools with no model cost, Film among them: grain, softness and lifted blacks that take the AI sheen off.
+To grade a clip you already have, use the Colour look tool in the Lab, which applies a preset. Looptake has 9 colour looks among the clip tools with no model cost, Film among them: grain, softness and lifted blacks that take the AI sheen off.
 
 Match the Look to the job. Faceless channels need one repeatable style, which the [faceless video guide](/blog/ultimate-guide-to-faceless-video-content) covers, and the [AI video generator](/ai-video-generator) renders it from one sentence.
 

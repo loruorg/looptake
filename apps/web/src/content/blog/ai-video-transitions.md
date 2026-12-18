@@ -20,7 +20,7 @@ Only the scene changes in your shot list need a transition. You will be able to 
 ## Key takeaways
 
 - A generated transition is generated media: it [takes credits](/faq), a failed job returns them, and editing uses none.
-- Five scenes with four bridges make nine clips (2n minus 1), and Join clips [takes up to 10](/changelog).
+- Five scenes with four bridges make nine clips (2n minus 1), and Join clips takes up to 10.
 - Each second of bridge is a second less for the voiceover: about 2.5 words at a rule-of-thumb [150 words per minute](https://en.wikipedia.org/wiki/Words_per_minute).
 - A generated transition can need an AI label on TikTok, Instagram and YouTube. The check section links each platform's page.
 
@@ -93,7 +93,7 @@ You make an AI video transition by generating a short bridging clip from the las
 
 6. Open Speed (0.5x to 2x, pitch kept) when the bridge runs too long or too short. A 2-second bridge at 0.5x runs 4 seconds, and at 2x it runs 1 second. Check the new length against your voiceover budget from step 1.
 
-7. Open Reframe and choose 9:16 if the output differs from your start frame. Reframe [also cuts to 1:1, 4:5 and 16:9](/changelog). The preview should fill the vertical frame with the subject still in view.
+7. Open Reframe and choose 9:16 if the output differs from your start frame. Reframe also cuts to 1:1, 4:5 and 16:9. The preview should fill the vertical frame with the subject still in view.
 
 8. Open Join clips and add the clips in order: scene 1, bridge, scene 2, bridge, scene 3. That is five clips in the example. With room for up to ten clips over one track, Join clips also fits a 60-second short with five scenes and four bridges.
 

@@ -163,7 +163,7 @@ A start frame is the picture the clip begins from, so the composition is fixed b
 
 A tall frame changes how a move reads. A pan sweeps a shorter distance in 9:16, while a tilt up has more height to travel.
 
-Generate at 9:16 when you can. If you already have a 16:9 clip, Reframe [cuts it to 9:16, 1:1, 4:5 or 16:9](/changelog).
+Generate at 9:16 when you can. If you already have a 16:9 clip, Reframe cuts it to 9:16, 1:1, 4:5 or 16:9.
 
 Reframing crops the sides and cuts a pan's travel, while moves along the depth axis survive a crop better. Check that the subject stays centered through the whole move, because a pan that looked fine wide can push the subject out of a tall crop.
 
@@ -171,7 +171,7 @@ Reframing crops the sides and cuts a pan's travel, while moves along the depth a
 2. Pick the input: a start frame for a product that must look exactly right, text-only for loose, handheld moves.
 3. Set 9:16 in the Lab before the run, and give the Video tool either text or a start frame.
 4. Reuse a move that worked. Motion clone in Studio copies the camera path from a reference clip onto your subject. Remix swaps the subject and keeps the shot.
-5. Chain clips. Join clips takes up to ten clips and a track under them, and Speed [changes a clip from 0.5x to 2x](/changelog).
+5. Chain clips. Join clips takes up to ten clips and a track under them, and Speed changes a clip from 0.5x to 2x.
 
 Stacked moves in one clip are the usual reason a model ignores the camera instruction. A cut between two clean moves reads as editing. Our [multi-shot AI video guide](/blog/multi-shot-ai-video) shows how to plan the sequence.
 

@@ -103,7 +103,7 @@ Make a short turns the clip into a post: it adds the hook, script, voiceover, ca
 
 Check the pacing first. Take [150 words per minute](https://en.wikipedia.org/wiki/Words_per_minute) as a rule of thumb: 5 x 150 / 60 gives about 12 spoken words for a 5 second clip.
 
-A line such as "This jar opens with one twist and keeps your coffee fresh" fits. A 30 word script on that clip would rush. Keep the line near 12 words. For a longer line, use Join clips, which [joins up to 10 clips over a track](/changelog).
+A line such as "This jar opens with one twist and keeps your coffee fresh" fits. A 30 word script on that clip would rush. Keep the line near 12 words. For a longer line, use Join clips, which joins up to 10 clips over a track.
 
 To run steps 5 and 6 on your own still, [make your first video](/app/sign-up) and start from the Video lab tool.
 

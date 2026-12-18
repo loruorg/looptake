@@ -173,7 +173,7 @@ export const de: Dict = {
       },
       {
         label: 'Produkt',
-        links: ['Änderungen', 'Roadmap', 'Preise'],
+        links: ['Roadmap', 'Preise'],
       },
       {
         label: 'Vergleich',

@@ -96,7 +96,6 @@ export const FOOTER_SECTIONS: readonly NavSection[] = [
     id: 'product',
     label: 'Product',
     links: [
-      { href: '/changelog', label: 'Changelog' },
       { href: '/roadmap', label: 'Roadmap' },
       { href: '/pricing', label: 'Pricing' },
     ],
@@ -203,7 +202,6 @@ export const STANDALONE_PAGES: readonly NavLink[] = [
   { href: '/integrations', label: 'Integrations' },
   { href: '/faq', label: 'FAQ' },
   { href: '/roadmap', label: 'Roadmap' },
-  { href: '/changelog', label: 'Changelog' },
   { href: '/agents', label: 'For AI agents' },
   { href: '/resources', label: 'Free tools' },
   { href: '/free-ai-ugc-generator', label: 'Free AI UGC generator' },
