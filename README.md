@@ -21,6 +21,8 @@
   </p>
 </div>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-loruorg-looptake-e4800e6c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-loruorg-looptake-e4800e6c)
+
 <p align="center">
   <img src="assets/readme/reel.webp" alt="A 12-second montage of clips made in Looptake: a dancer whose red dress turns to fire, a kraken that pulls down a lighthouse, three vertical clips side by side (a fan character on a rice cooker, a cat next to a fan character, a heist production with captions), and a sneaker that comes apart in layers." width="100%">
 </p>
