@@ -1,0 +1,31 @@
+---
+import ToolPage from '../components/tools/ToolPage.astro';
+import ScriptTimer from '../components/tools/ScriptTimer';
+import { SPEAKING_RATE_WPM, scriptSeconds } from '../data/tools';
+
+const wordsIn = (seconds: number) => Math.floor((SPEAKING_RATE_WPM * seconds) / 60);
+---
+
+<ToolPage
+  slug="script-timer"
+  title="Script timer"
+  metaTitle="Script timer: words to minutes for short videos"
+  metaDescription="Free script timer for TikTok, Reels and Shorts. Paste a script, set your speaking pace, and see how long it runs and how many words to cut for 15, 30 or 60 seconds."
+  lede="Paste a script and see how long it takes to say, what fits 15, 30 or 60 seconds, and what a viewer hears first."
+  howTo="How to time a script"
+  steps={[
+    { title: 'Paste the words you say', body: 'Leave out stage directions. Every word in the box counts as spoken.' },
+    { title: 'Set your pace', body: `The start is ${SPEAKING_RATE_WPM} words a minute. To find yours, read 100 words aloud and time it.` },
+    { title: 'Cut to the length', body: 'Each row says how many words are left, or how many to cut.' },
+  ]}
+  faq={[
+    { q: 'How many words is a 30-second script?', a: `About ${wordsIn(30)} at ${SPEAKING_RATE_WPM} words a minute. A 15-second script is about ${wordsIn(15)}, and a 60-second script about ${wordsIn(60)}.` },
+    { q: 'How long does 100 words take to say?', a: `About ${scriptSeconds(100)} seconds at ${SPEAKING_RATE_WPM} words a minute.` },
+    { q: 'Does it count pauses?', a: 'No. It counts words only. Add a second for each pause you plan.' },
+    { q: 'Is my script stored?', a: 'No. The count runs in your browser. Nothing is sent.' },
+  ]}
+  next={['hook-analyzer', 'video-prompt-builder', 'caption-length-checker', 'ugc-rate-calculator']}
+  close={{ title: 'Script to finished cut.', lede: 'A production in Looptake takes a script through cast, storyboard, shots and edit.', label: 'Start free' }}
+>
+  <ScriptTimer client:load />
+</ToolPage>

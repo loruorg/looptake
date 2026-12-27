@@ -1,0 +1,60 @@
+---
+/** The video prompt builder. The choices are the Director's own, so each writes the same words in the app. */
+import ToolPage from '../components/tools/ToolPage.astro';
+import PromptBuilder from '../components/tools/PromptBuilder';
+import { CAMERA_MOVES } from '../data/cameraMoves';
+import { CAMERA_CONTROLS, DIRECTOR_CONTROLS } from '../lib/presets';
+import type { PromptControl } from '../lib/tools/prompt';
+
+const controls: readonly PromptControl[] = [
+  {
+    key: 'move',
+    label: 'Camera move',
+    part: 'camera',
+    options: [...CAMERA_MOVES]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(({ id, name, prompt }) => ({ id, name, text: prompt })),
+  },
+  ...DIRECTOR_CONTROLS.map(({ key, label, options }) => ({
+    key,
+    label,
+    part: CAMERA_CONTROLS.includes(key) ? ('camera' as const) : ('look' as const),
+    options: options.map(({ id, name, prompt }) => ({ id, name, text: prompt })),
+  })),
+];
+
+const clips = Object.fromEntries(
+  CAMERA_MOVES.flatMap(({ id, preview }) => (preview ? [[id, { preview: preview.preview, poster: preview.poster }]] : [])),
+);
+const choices = controls.reduce((sum, control) => sum + control.options.length, 0);
+---
+
+<ToolPage
+  slug="video-prompt-builder"
+  title="Video prompt builder"
+  metaTitle="AI video prompt builder: camera, lens and light"
+  metaDescription={`Free AI video prompt builder. Pick from ${CAMERA_MOVES.length} camera moves, lenses, lights and film stocks, see the move on a real clip, and copy a prompt for any video model.`}
+  lede="Write what happens, then pick the camera and the look. The prompt says it in words a video model follows."
+  howTo="How to build a video prompt"
+  steps={[
+    { title: 'Write the shot', body: 'One subject, one place, one action. Leave the camera and the light for the menus.' },
+    { title: 'Pick the camera and the look', body: `There are ${choices} choices. Two or three are enough for one shot. Leave the rest at Any.` },
+    { title: 'Copy it into a model', body: 'The prompt is plain text. Paste it into the video model you use.' },
+  ]}
+  faq={[
+    { q: 'Which video models does it work with?', a: 'Any model that takes a text prompt. The camera and look lines are plain sentences, with no codes or tags.' },
+    { q: 'Why describe the camera move in a full sentence?', a: 'A name such as "dolly zoom" can mean different things to a model. A sentence says what the camera and the lens do. Each move has [its own page](/camera-moves).' },
+    { q: 'Are the clips real?', a: 'Yes. Each one is a run in Looptake with that move in its prompt. A move with no clip has none yet.' },
+    { q: 'Is my prompt stored?', a: 'No. The prompt is put together in your browser. Nothing is sent.' },
+  ]}
+  next={['last-frame-extractor', 'script-timer', 'safe-zone-checker', 'hook-analyzer']}
+  close={{ title: 'Run it on six models.', lede: 'Looptake runs one prompt on up to six video models side by side, with each price before you run.', label: 'Start free' }}
+>
+  <PromptBuilder
+    client:load
+    controls={controls}
+    clips={clips}
+    subject="A pug in a courier bag rides a scooter through rush-hour traffic"
+    picks={{ move: 'crash-zoom', body: 'film-35mm' }}
+  />
+</ToolPage>

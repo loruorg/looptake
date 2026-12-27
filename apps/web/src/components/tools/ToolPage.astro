@@ -1,0 +1,79 @@
+---
+/**
+ * The page a browser tool lives on: the name, the tool at once, how to use it, questions, more
+ * tools and one way into Looptake. The tool itself is the default slot.
+ */
+import '../../styles/tools.css';
+import Base from '../../layouts/Base.astro';
+import Band from '../site/Band.astro';
+import CloseBand from '../site/CloseBand.astro';
+import FaqList from '../FaqList.astro';
+import Prose from '../Prose.astro';
+import ToolList from './ToolList.astro';
+import { START_HREF } from '../../data/home';
+import { freeTool } from '../../data/freeTools';
+import { faqSchema, howToSchema, toolSchema, type FaqEntry } from '../../lib/schema';
+
+interface Props {
+  slug: string;
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  lede: string;
+  howTo: string;
+  steps: readonly { readonly title: string; readonly body: string }[];
+  faq: readonly FaqEntry[];
+  /** Slugs of the tools to go to next. */
+  next: readonly string[];
+  close: { readonly title: string; readonly lede: string; readonly label: string; readonly href?: string };
+}
+
+const { slug, title, metaTitle, metaDescription, lede, howTo, steps, faq, next, close } = Astro.props;
+const tool = freeTool(slug);
+---
+
+<Base
+  title={metaTitle}
+  description={metaDescription}
+  crumbs={[]}
+  noCta
+  schema={[
+    toolSchema(tool.name, metaDescription, tool.href),
+    howToSchema(howTo, lede, steps.map((step) => ({ name: step.title, text: step.body }))),
+    faqSchema(faq),
+  ]}
+>
+  <section class="lt-tool-hero">
+    <div class="lt-rail">
+      <h1>{title}</h1>
+      <p class="lt-lede">{lede}</p>
+      <slot />
+    </div>
+  </section>
+
+  <Band title={howTo} tight>
+    <ol class="lt-howto" role="list">
+      {steps.map((step) => (
+        <li>
+          <h3>{step.title}</h3>
+          <p><Prose text={step.body} /></p>
+        </li>
+      ))}
+    </ol>
+  </Band>
+
+  <Band title="Questions" tight>
+    <FaqList entries={faq} />
+  </Band>
+
+  <Band title="More free tools" tight>
+    <ToolList tools={next.map(freeTool)} />
+  </Band>
+
+  <CloseBand
+    title={close.title}
+    lede={close.lede}
+    primary={{ href: close.href ?? START_HREF, label: close.label }}
+    secondary={{ href: '/resources', label: 'All free tools' }}
+  />
+</Base>

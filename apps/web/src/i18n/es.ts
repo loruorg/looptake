@@ -149,7 +149,7 @@ export const es: Dict = {
         ],
       },
     ],
-    links: ['Precios'],
+    links: ['Herramientas gratis', 'Precios'],
   },
 
   footer: {
@@ -241,10 +241,20 @@ export const es: Dict = {
     description:
       'Looptake hace series de vídeo con IA con los mismos personajes en cada episodio. Lleva un guion hasta el montaje final y lo publica con ViceVox.',
     hero: {
-      title: 'Haz series de vídeo con IA.',
+      title: 'Pon a tus {cast} personajes en una {feeds} serie de vídeo con IA.',
       lede: 'Guarda un personaje una vez y se ve igual en cada episodio. Looptake lleva tu guion hasta el montaje final y lo publica con ViceVox.',
       start: 'Empieza gratis',
       reel: 'Clips hechos con Looptake',
+      format: 'Formato',
+      formats: {
+        'micro-drama': 'Microdrama',
+        'series-episode': 'Episodio de serie',
+        'character-skit': 'Sketch de personaje',
+        'music-video': 'Videoclip',
+        'ugc-ad': 'Anuncio UGC',
+        explainer: 'Explicativo',
+      },
+      idea: '¿Qué pasa en el primer episodio?',
     },
     sound: {
       label: 'Sonido',
@@ -268,6 +278,46 @@ export const es: Dict = {
       title: 'Movimientos de cámara como presets.',
       lede: '{count} movimientos, del crash zoom a la bodycam. Probamos cada uno en clips reales antes de publicarlo.',
       cta: 'Todos los movimientos de cámara',
+    },
+    stage: {
+      idea: 'Dos ladrones roban un diamante azul que brilla. En la furgoneta, de él nace un dragón.',
+      board: 'Storyboard',
+      shot: 'Reproducir desde la toma {n}',
+      note: '«Not a diamond»: una idea, dos hojas de personaje, seis tomas. Hecho con IA.',
+    },
+    agent: {
+      title: 'Deja que tu agente dirija.',
+      lede: 'Conecta Claude, Cursor o cualquier cliente MCP. Inicia la producción, ejecuta cada etapa y espera tu aprobación.',
+      cta: 'Conectar un agente',
+      ask: 'Haz el episodio 2 con Mara y Juno. Para en el storyboard.',
+      reply: 'El storyboard está listo. Apruébalo y ruedo las tomas.',
+      example: 'Ejemplo',
+    },
+    redo: {
+      title: 'Cambia una línea. Repite una toma.',
+      lede: 'El guion, el reparto, el storyboard y el montaje son etapas separadas. Edita una línea y solo se repiten las tomas que cambian.',
+      cta: 'Ver producciones',
+      lines: {
+        before: 'Juno grita: «¡Sal de ahí, ya!»',
+        old: 'Mara levanta la piedra.',
+        now: 'Mara corre hacia la persiana.',
+        after: 'Salta a la azotea de al lado.',
+      },
+    },
+    tools: {
+      title: 'Herramientas gratis.',
+      lede: 'Funcionan en tu navegador. Sin cuenta y sin subir nada.',
+      cta: 'Todas las herramientas gratis',
+      names: {
+        'video-prompt-builder': 'Creador de prompts de vídeo',
+        'last-frame-extractor': 'Extractor del último fotograma',
+        'hook-analyzer': 'Analizador de ganchos',
+        'safe-zone-checker': 'Comprobador de zona segura',
+        'script-timer': 'Cronómetro de guion',
+        'caption-length-checker': 'Comprobador de largo del texto',
+        'engagement-rate-calculator': 'Calculadora de engagement',
+        'ugc-rate-calculator': 'Calculadora de tarifas UGC',
+      },
     },
     faqTitle: 'Preguntas',
     faq: [

@@ -149,7 +149,7 @@ export const zhCn: Dict = {
         ],
       },
     ],
-    links: ['价格'],
+    links: ['免费工具', '价格'],
   },
 
   footer: {
@@ -208,10 +208,20 @@ export const zhCn: Dict = {
     description:
       'Looptake 用 AI 做视频剧集，每一集都是同样的角色。它把剧本做成剪好的成片，并通过 ViceVox 发布到各个平台。Free 套餐包含所有模型，无需绑卡。',
     hero: {
-      title: '用 AI 做视频剧集。',
+      title: '让你的{cast}角色主演{feeds}AI 视频剧集。',
       lede: '角色只需保存一次，每一集都长得一样。Looptake 把你的剧本做成剪好的成片，并通过 ViceVox 发布。',
       start: '免费开始',
       reel: '用 Looptake 制作的视频',
+      format: '格式',
+      formats: {
+        'micro-drama': '微短剧',
+        'series-episode': '剧集单集',
+        'character-skit': '角色小品',
+        'music-video': '音乐视频',
+        'ugc-ad': 'UGC 广告',
+        explainer: '讲解视频',
+      },
+      idea: '第一集讲什么？',
     },
     sound: {
       label: '声音',
@@ -235,6 +245,46 @@ export const zhCn: Dict = {
       title: '做成预设的运镜。',
       lede: '从急推到执法记录仪视角，共 {count} 种运镜。每一种都在真实视频上测过才上线。',
       cta: '全部运镜',
+    },
+    stage: {
+      idea: '两个小偷偷走一颗发蓝光的钻石。在车里，它孵出了一条龙。',
+      board: '分镜',
+      shot: '从第 {n} 个镜头播放',
+      note: '《Not a diamond》：一个想法，两张角色设定图，六个镜头。由 AI 制作。',
+    },
+    agent: {
+      title: '让你的智能体来导演。',
+      lede: '连接 Claude、Cursor 或任何 MCP 客户端。它会启动制作、执行每个阶段，并等你批准。',
+      cta: '连接智能体',
+      ask: '用 Mara 和 Juno 做第 2 集。做到分镜就停。',
+      reply: '分镜做好了。你批准后，我就开始拍摄。',
+      example: '示例',
+    },
+    redo: {
+      title: '改一句台词，只重拍一个镜头。',
+      lede: '剧本、选角、分镜和剪辑是各自独立的阶段。改一句，只有受影响的镜头会重新生成。',
+      cta: '查看制作流程',
+      lines: {
+        before: 'Juno 大喊：“快出来！”',
+        old: 'Mara 拿起宝石。',
+        now: 'Mara 冲向卷帘门。',
+        after: '她跳到隔壁楼顶。',
+      },
+    },
+    tools: {
+      title: '免费工具。',
+      lede: '在浏览器里运行。不用注册，也不用上传。',
+      cta: '全部免费工具',
+      names: {
+        'video-prompt-builder': '视频提示词生成器',
+        'last-frame-extractor': '提取最后一帧',
+        'hook-analyzer': '钩子分析器',
+        'safe-zone-checker': '安全区检查',
+        'script-timer': '脚本计时器',
+        'caption-length-checker': '文案长度检查',
+        'engagement-rate-calculator': '互动率计算器',
+        'ugc-rate-calculator': 'UGC 报价计算器',
+      },
     },
     faqTitle: '常见问题',
     faq: [

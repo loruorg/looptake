@@ -3,6 +3,8 @@
  * `scripts/check-links.mjs` reads HUBS to check every hub lists all its children.
  */
 
+import { FREE_TOOLS } from './freeTools';
+
 export interface NavLink {
   readonly href: string;
   readonly label: string;
@@ -62,7 +64,7 @@ export const HEADER_SECTIONS: readonly NavSection[] = [
 export const HEADER_PRICING: NavLink = { href: '/pricing', label: 'Pricing' };
 
 /** Top-level links after the groups. */
-export const HEADER_LINKS: readonly NavLink[] = [HEADER_PRICING];
+export const HEADER_LINKS: readonly NavLink[] = [{ href: '/resources', label: 'Free tools' }, HEADER_PRICING];
 
 export const HEADER_ACTIONS = {
   secondary: { href: '/app/sign-in', label: 'Sign in' },
@@ -204,13 +206,7 @@ export const STANDALONE_PAGES: readonly NavLink[] = [
   { href: '/roadmap', label: 'Roadmap' },
   { href: '/agents', label: 'For AI agents' },
   { href: '/resources', label: 'Free tools' },
-  { href: '/free-ai-ugc-generator', label: 'Free AI UGC generator' },
-  { href: '/hook-analyzer', label: 'Hook analyzer' },
-  { href: '/caption-length-checker', label: 'Caption length checker' },
-  { href: '/stat-video-maker', label: 'Stat video maker' },
-  { href: '/tiktok-to-mp3', label: 'TikTok to MP3' },
-  { href: '/reel-to-mp3', label: 'Reel to MP3' },
-  { href: '/shorts-to-mp3', label: 'Shorts to MP3' },
+  ...FREE_TOOLS.map(({ href, name }) => ({ href, label: name })),
   { href: '/viral-content-principles', label: 'Viral content principles' },
   { href: '/developers', label: 'Developers' },
   { href: '/developers/reference', label: 'API reference' },

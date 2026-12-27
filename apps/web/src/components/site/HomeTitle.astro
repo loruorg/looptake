@@ -1,0 +1,89 @@
+---
+/**
+ * The home page's h1, with the cast's faces and the networks set in the line. The words read as a
+ * whole sentence without them, so both are decoration.
+ */
+import PlatformIcon from '../app/PlatformIcon';
+import { EPISODE } from '../../data/home';
+import { PLATFORM_INFO } from '../../data/platforms';
+import { tokens } from '../../i18n';
+
+interface Props {
+  /** Copy with `{cast}` and `{feeds}` where the pictures go. */
+  title: string;
+}
+
+const parts = tokens(Astro.props.title);
+---
+
+<h1 class="lt-home-title">
+  {
+    parts.map((part) =>
+      'text' in part ? (
+        part.text
+      ) : (
+        <span class="lt-home-set" data-set={part.key} aria-hidden="true">
+          {part.key === 'cast'
+            ? EPISODE.cast.map(({ face }) => <img src={face} alt="" width="176" height="176" />)
+            : PLATFORM_INFO.map(({ id }) => (
+                <span>
+                  <PlatformIcon platform={id} />
+                </span>
+              ))}
+        </span>
+      ),
+    )
+  }
+</h1>
+
+<style>
+  .lt-home-title {
+    margin: 0;
+    font-size: clamp(2.5rem, 0.6rem + 5.6vw, 6rem);
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  /* CJK glyphs fill the em box: at Latin leading the lines touch. */
+  .lt-home-title:is(:lang(ja), :lang(ko), :lang(zh)) {
+    line-height: 1.2;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .lt-home-set {
+    display: inline-flex;
+    vertical-align: -0.09em;
+  }
+
+  /* No word spaces around the sets in CJK copy. */
+  .lt-home-title:is(:lang(ja), :lang(zh)) .lt-home-set {
+    margin-inline: 0.08em;
+  }
+
+  .lt-home-set > * {
+    width: 0.84em;
+    height: 0.84em;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.05em var(--lt-bg);
+  }
+
+  .lt-home-set > * + * {
+    margin-left: -0.2em;
+  }
+
+  /* `contain` drops the icon's own baseline, so both sets sit on the same line. */
+  .lt-home-set > span {
+    contain: layout;
+    display: grid;
+    place-items: center;
+    background: var(--lt-ink);
+    color: var(--lt-bg);
+  }
+
+  .lt-home-set :global(svg) {
+    width: 0.52em;
+    height: 0.52em;
+  }
+</style>

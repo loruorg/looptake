@@ -149,7 +149,7 @@ export const zhTw: Dict = {
         ],
       },
     ],
-    links: ['價格'],
+    links: ['免費工具', '價格'],
   },
 
   footer: {
@@ -208,10 +208,20 @@ export const zhTw: Dict = {
     description:
       'Looptake 用 AI 做影片劇集，每一集都是同樣的角色。它把劇本做成剪好的成片，並透過 ViceVox 發布到各個平台。Free 方案包含所有模型，不需綁卡。',
     hero: {
-      title: '用 AI 做影片劇集。',
+      title: '讓你的{cast}角色主演{feeds}AI 影片劇集。',
       lede: '角色只需儲存一次，每一集都長得一樣。Looptake 把你的劇本做成剪好的成片，並透過 ViceVox 發布。',
       start: '免費開始',
       reel: '用 Looptake 製作的影片',
+      format: '格式',
+      formats: {
+        'micro-drama': '微短劇',
+        'series-episode': '影集單集',
+        'character-skit': '角色短劇',
+        'music-video': '音樂影片',
+        'ugc-ad': 'UGC 廣告',
+        explainer: '解說影片',
+      },
+      idea: '第一集講什麼？',
     },
     sound: {
       label: '聲音',
@@ -235,6 +245,46 @@ export const zhTw: Dict = {
       title: '做成預設的運鏡。',
       lede: '從急推到密錄器視角，共 {count} 種運鏡。每一種都在真實影片上測過才上線。',
       cta: '全部運鏡',
+    },
+    stage: {
+      idea: '兩個小偷偷走一顆發藍光的鑽石。在車裡，它孵出了一條龍。',
+      board: '分鏡',
+      shot: '從第 {n} 個鏡頭播放',
+      note: '《Not a diamond》：一個想法，兩張角色設定圖，六個鏡頭。由 AI 製作。',
+    },
+    agent: {
+      title: '讓你的代理來導演。',
+      lede: '連接 Claude、Cursor 或任何 MCP 用戶端。它會啟動製作、執行每個階段，並等你核准。',
+      cta: '連接代理',
+      ask: '用 Mara 和 Juno 做第 2 集。做到分鏡就停。',
+      reply: '分鏡做好了。你核准後，我就開始拍攝。',
+      example: '範例',
+    },
+    redo: {
+      title: '改一句台詞，只重拍一個鏡頭。',
+      lede: '劇本、選角、分鏡和剪輯是各自獨立的階段。改一句，只有受影響的鏡頭會重新生成。',
+      cta: '查看製作流程',
+      lines: {
+        before: 'Juno 大喊：「快出來！」',
+        old: 'Mara 拿起寶石。',
+        now: 'Mara 衝向鐵捲門。',
+        after: '她跳到隔壁樓頂。',
+      },
+    },
+    tools: {
+      title: '免費工具。',
+      lede: '在瀏覽器裡執行。不用註冊，也不用上傳。',
+      cta: '全部免費工具',
+      names: {
+        'video-prompt-builder': '影片提示詞產生器',
+        'last-frame-extractor': '擷取最後一格',
+        'hook-analyzer': '開場鉤子分析',
+        'safe-zone-checker': '安全區檢查',
+        'script-timer': '腳本計時器',
+        'caption-length-checker': '文案長度檢查',
+        'engagement-rate-calculator': '互動率計算機',
+        'ugc-rate-calculator': 'UGC 報價計算機',
+      },
     },
     faqTitle: '常見問題',
     faq: [

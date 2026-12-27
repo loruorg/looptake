@@ -1,0 +1,28 @@
+---
+import ToolPage from '../components/tools/ToolPage.astro';
+import EngagementRate from '../components/tools/EngagementRate';
+---
+
+<ToolPage
+  slug="engagement-rate-calculator"
+  title="Engagement rate calculator"
+  metaTitle="Engagement rate calculator for TikTok and Reels"
+  metaDescription="Free engagement rate calculator for TikTok, Reels and Shorts. Enter views, likes, comments, shares and saves to get the rate by views and by followers."
+  lede="Copy the numbers from a post’s insights. You get its rate by views and by followers, and the action that carries it."
+  howTo="How to calculate an engagement rate"
+  steps={[
+    { title: 'Open the insights of a post', body: 'Take the views, likes, comments, shares and saves of one video.' },
+    { title: 'Add your followers', body: 'Use the count from the day of the post, if you have it.' },
+    { title: 'Compare your own posts', body: 'Use the same formula for each post. A rate only means something next to your others.' },
+  ]}
+  faq={[
+    { q: 'What is the formula?', a: 'Likes, comments, shares and saves added together, divided by the views, times 100. The second rate divides by the followers.' },
+    { q: 'By views or by followers?', a: 'By views for short videos, because most viewers do not follow you. Brands often ask for the rate by followers, so have both.' },
+    { q: 'What is a good engagement rate?', a: 'One above your own median. Averages differ by app, by niche and by who counts them, so this page gives none.' },
+    { q: 'Can the rate be over 100%?', a: 'By followers, yes. A video that goes far past your followers can collect more actions than you have followers.' },
+  ]}
+  next={['ugc-rate-calculator', 'hook-analyzer', 'caption-length-checker', 'safe-zone-checker']}
+  close={{ title: 'Make the next one better.', lede: 'Looptake writes the hooks, scores each one and makes the video.', label: 'Start free' }}
+>
+  <EngagementRate client:load />
+</ToolPage>

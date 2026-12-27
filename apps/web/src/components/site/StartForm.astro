@@ -1,0 +1,113 @@
+---
+/**
+ * The hero's start bar: pick a format, write the idea, go. A plain GET to sign-up, which carries
+ * both into a new production (`SignUpIsland`), so it works before any script loads.
+ */
+import { START_TEMPLATES } from '../../data/home';
+
+interface Props {
+  formatLabel: string;
+  /** Names by template id. */
+  formats: Readonly<Record<(typeof START_TEMPLATES)[number], string>>;
+  /** The question, as the field's label and its placeholder. */
+  idea: string;
+  submit: string;
+}
+
+const { formatLabel, formats, idea, submit } = Astro.props;
+---
+
+<form class="lt-start" action="/app/sign-up" method="get">
+  <label class="lt-sr-only" for="lt-start-format">{formatLabel}</label>
+  <div class="lt-start-format">
+    <select id="lt-start-format" name="template">
+      {START_TEMPLATES.map((id) => <option value={id}>{formats[id]}</option>)}
+    </select>
+    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+      <path d="m1.5 1.5 4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <label class="lt-sr-only" for="lt-start-idea">{idea}</label>
+  <input id="lt-start-idea" name="idea" type="text" maxlength="600" autocomplete="off" placeholder={idea} />
+  <button class="lt-btn lt-btn-primary" type="submit">
+    {submit} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+  </button>
+</form>
+
+<style>
+  .lt-start {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+    max-width: 44rem;
+    padding: var(--lt-space-2);
+    border-radius: var(--lt-radius-lg);
+    background: var(--lt-surface);
+  }
+
+  /* One ring around the bar, not one per field. The button keeps its own. */
+  .lt-start:has(select:focus-visible, input:focus-visible) {
+    outline: var(--lt-focus-width) solid var(--lt-focus-color);
+    outline-offset: var(--lt-focus-offset);
+  }
+
+  .lt-start select,
+  .lt-start input {
+    min-height: 3rem;
+    border: 0;
+    outline: 0;
+    border-radius: var(--lt-radius);
+    background: transparent;
+    font-size: 1.0625rem;
+  }
+
+  .lt-start-format {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .lt-start-format select {
+    appearance: none;
+    padding: 0 2.25rem 0 var(--lt-space-4);
+    background: var(--lt-muted);
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .lt-start-format svg {
+    position: absolute;
+    right: 0.875rem;
+    pointer-events: none;
+  }
+
+  .lt-start input {
+    width: 100%;
+    padding: 0 var(--lt-space-4);
+    text-overflow: ellipsis;
+    caret-color: var(--lt-ink);
+  }
+
+  .lt-start input::placeholder {
+    color: var(--lt-ink-dim);
+    opacity: 1;
+  }
+
+  .lt-start .lt-btn {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 40rem) {
+    .lt-start {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--lt-space-2);
+    }
+    .lt-start-format select {
+      width: 100%;
+    }
+    .lt-start .lt-btn {
+      justify-content: center;
+    }
+  }
+</style>

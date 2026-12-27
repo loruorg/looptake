@@ -149,7 +149,7 @@ export const de: Dict = {
         ],
       },
     ],
-    links: ['Preise'],
+    links: ['Kostenlose Tools', 'Preise'],
   },
 
   footer: {
@@ -235,10 +235,20 @@ export const de: Dict = {
     description:
       'Looptake macht KI-Videoserien mit denselben Figuren in jeder Folge. Es bringt ein Skript bis zum fertigen Schnitt und postet ihn über ViceVox.',
     hero: {
-      title: 'Mach Videoserien mit KI.',
+      title: 'Mach deine {cast} Figuren zu Stars einer {feeds} KI-Videoserie.',
       lede: 'Speichere eine Figur einmal, und sie sieht in jeder Folge gleich aus. Looptake bringt dein Skript bis zum fertigen Schnitt und postet ihn über ViceVox.',
       start: 'Kostenlos starten',
       reel: 'Mit Looptake gemachte Clips',
+      format: 'Format',
+      formats: {
+        'micro-drama': 'Micro-Drama',
+        'series-episode': 'Serienfolge',
+        'character-skit': 'Figuren-Sketch',
+        'music-video': 'Musikvideo',
+        'ugc-ad': 'UGC-Anzeige',
+        explainer: 'Erklärvideo',
+      },
+      idea: 'Was passiert in Folge eins?',
     },
     sound: {
       label: 'Ton',
@@ -262,6 +272,46 @@ export const de: Dict = {
       title: 'Kamerafahrten als Presets.',
       lede: '{count} Kamerafahrten, vom Crash-Zoom bis zur Bodycam. Wir haben jede an echten Clips getestet, bevor wir sie aufgenommen haben.',
       cta: 'Alle Kamerafahrten',
+    },
+    stage: {
+      idea: 'Zwei Diebe stehlen einen leuchtend blauen Diamanten. Im Van schlüpft daraus ein Drache.',
+      board: 'Storyboard',
+      shot: 'Ab Shot {n} abspielen',
+      note: '„Not a diamond“: eine Idee, zwei Figurenblätter, sechs Shots. Mit KI gemacht.',
+    },
+    agent: {
+      title: 'Lass deinen Agenten Regie führen.',
+      lede: 'Verbinde Claude, Cursor oder einen anderen MCP-Client. Er startet die Produktion, führt jede Phase aus und wartet auf deine Freigabe.',
+      cta: 'Agenten verbinden',
+      ask: 'Mach Folge 2 mit Mara und Juno. Stopp beim Storyboard.',
+      reply: 'Das Storyboard ist fertig. Gib es frei, dann drehe ich die Takes.',
+      example: 'Beispiel',
+    },
+    redo: {
+      title: 'Eine Zeile ändern. Einen Shot neu drehen.',
+      lede: 'Skript, Besetzung, Storyboard und Schnitt sind eigene Phasen. Ändere eine Zeile, und nur die betroffenen Shots laufen noch einmal.',
+      cta: 'Produktionen ansehen',
+      lines: {
+        before: 'Juno ruft: „Raus da, sofort!“',
+        old: 'Mara hebt den Stein hoch.',
+        now: 'Mara rennt zum Rolltor.',
+        after: 'Sie springt auf das nächste Dach.',
+      },
+    },
+    tools: {
+      title: 'Kostenlose Tools.',
+      lede: 'Sie laufen in deinem Browser. Ohne Konto, ohne Upload.',
+      cta: 'Alle kostenlosen Tools',
+      names: {
+        'video-prompt-builder': 'Video-Prompt-Baukasten',
+        'last-frame-extractor': 'Letztes Bild speichern',
+        'hook-analyzer': 'Hook-Analyse',
+        'safe-zone-checker': 'Safe-Zone-Prüfung',
+        'script-timer': 'Skript-Timer',
+        'caption-length-checker': 'Caption-Längenprüfung',
+        'engagement-rate-calculator': 'Engagement-Rate-Rechner',
+        'ugc-rate-calculator': 'UGC-Honorarrechner',
+      },
     },
     faqTitle: 'Fragen',
     faq: [

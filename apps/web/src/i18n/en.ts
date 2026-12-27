@@ -13,6 +13,7 @@
  */
 
 import { SHOWCASE } from '../data/showcase';
+import { BROWSER_TOOLS } from '../data/freeTools';
 import { FOOTER_SECTIONS, HEADER_LINKS, HEADER_SECTIONS } from '../data/nav';
 
 const record = <T, V>(items: readonly T[], key: (item: T) => string, value: (item: T) => V): Record<string, V> =>
@@ -88,7 +89,7 @@ export const en = {
     github: 'GitHub',
     /** The groups in the header, in order: each link's label and blurb. */
     header: HEADER_SECTIONS.map((s) => ({ label: s.label, links: s.links.map((l) => ({ label: l.label, blurb: l.blurb ?? '' })) })),
-    /** Pricing. */
+    /** Free tools and pricing. */
     links: HEADER_LINKS.map((l) => l.label),
   },
 
@@ -120,10 +121,21 @@ export const en = {
     description:
       'Looptake makes AI video series with the same characters in every episode. It takes a script to a finished cut and posts it through ViceVox.',
     hero: {
-      title: 'Make video series with AI.',
+      title: 'Cast your {cast} characters in an AI {feeds} video series.',
       lede: 'Save a character once and it looks the same in every episode. Looptake takes your script to a finished cut and posts it through ViceVox.',
       start: 'Start free',
       reel: 'Clips made with Looptake',
+      /** The start bar: the format picker's name, the formats by template id, and the question. */
+      format: 'Format',
+      formats: {
+        'micro-drama': 'Micro-drama',
+        'series-episode': 'Series episode',
+        'character-skit': 'Character skit',
+        'music-video': 'Music video',
+        'ugc-ad': 'UGC ad',
+        explainer: 'Explainer',
+      },
+      idea: 'What happens in episode one?',
     },
     sound: {
       label: 'Sound',
@@ -147,6 +159,38 @@ export const en = {
       title: 'Camera moves as presets.',
       lede: '{count} moves, from crash zoom to bodycam. We tested each one on real clips before we listed it.',
       cta: 'All camera moves',
+    },
+    stage: {
+      idea: 'Two thieves steal a glowing blue diamond. In the van, it hatches into a dragon.',
+      board: 'Storyboard',
+      shot: 'Play from shot {n}',
+      note: '“Not a diamond”: one idea, two character sheets, six shots. Made with AI.',
+    },
+    agent: {
+      title: 'Let your agent direct.',
+      lede: 'Connect Claude, Cursor or any MCP client. It starts the production, runs each stage and waits for your approval.',
+      cta: 'Connect an agent',
+      ask: 'Make episode 2 with Mara and Juno. Stop at the storyboard.',
+      reply: 'The storyboard is ready. Approve it and I shoot the takes.',
+      example: 'Example',
+    },
+    redo: {
+      title: 'Change one line. Reshoot one shot.',
+      lede: 'The script, cast, storyboard and edit are separate stages. Edit a line, and only the shots it changes run again.',
+      cta: 'See productions',
+      /** Shots 2, 3 and 4: the middle line as it was, then as it is now. */
+      lines: {
+        before: 'Juno shouts: “Get out, now!”',
+        old: 'Mara lifts the stone.',
+        now: 'Mara runs for the shutter.',
+        after: 'She jumps to the next roof.',
+      },
+    },
+    tools: {
+      title: 'Free tools.',
+      lede: 'These run in your browser. No account, no upload.',
+      cta: 'All free tools',
+      names: record(BROWSER_TOOLS, (tool) => tool.slug, (tool) => tool.name),
     },
     faqTitle: 'Questions',
     faq: [

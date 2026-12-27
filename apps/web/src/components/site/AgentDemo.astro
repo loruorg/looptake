@@ -1,0 +1,130 @@
+---
+/**
+ * An agent at work, as a short exchange: the ask, the tools it calls, the storyboard it stops at.
+ * The tool names are the MCP server's own.
+ */
+interface Props {
+  ask: string;
+  reply: string;
+  /** Says that the exchange is an example. */
+  example: string;
+}
+
+const { ask, reply, example } = Astro.props;
+const CALLS = ['looptake_list_series', 'looptake_create_production', 'looptake_get_production'];
+const BOARDS = [1, 2, 3, 4].map((n) => `/media/not-a-diamond-board-${n}.jpg`);
+---
+
+<figure class="lt-agent" data-reveal>
+  <p class="lt-agent-ask">{ask}</p>
+  <ul class="lt-agent-calls" role="list">
+    {CALLS.map((name) => <li><code>{name}</code></li>)}
+  </ul>
+  <p class="lt-agent-reply">{reply}</p>
+  <div class="lt-agent-boards">
+    {BOARDS.map((src) => <img src={src} alt="" width="240" height="426" loading="lazy" decoding="async" />)}
+  </div>
+  <figcaption>{example}</figcaption>
+</figure>
+
+<style>
+  .lt-agent {
+    display: grid;
+    gap: var(--lt-space-5);
+    margin: 0;
+    padding: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+    border-radius: var(--lt-radius-xl);
+    background: var(--lt-surface);
+  }
+
+  .lt-agent p {
+    margin: 0;
+    font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem);
+    line-height: 1.4;
+  }
+
+  .lt-agent-ask {
+    justify-self: end;
+    max-width: 24rem;
+    padding: var(--lt-space-3) var(--lt-space-5);
+    border-radius: var(--lt-radius-xl);
+    background: var(--lt-ink);
+    color: var(--lt-bg);
+    font-weight: 550;
+  }
+
+  .lt-agent-calls {
+    display: grid;
+    gap: var(--lt-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-agent-calls code {
+    padding: 0;
+    background: none;
+    font-size: var(--lt-step-ui);
+    overflow-wrap: anywhere;
+  }
+
+  .lt-agent-boards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.375rem, 0.2rem + 0.6vw, 0.75rem);
+  }
+
+  .lt-agent-boards img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--lt-radius-sm);
+  }
+
+  .lt-agent figcaption {
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-faint);
+  }
+
+  /* The exchange plays once, in order, when it comes on screen. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.lt-js) .lt-agent:not([data-in]) :is(p, li, img) {
+      opacity: 0;
+    }
+    .lt-agent[data-in] :is(p, li, img) {
+      animation: lt-agent-say 480ms var(--lt-ease-enter) var(--at, 0ms) backwards;
+    }
+    .lt-agent-calls li {
+      --at: 700ms;
+    }
+    .lt-agent-calls li:nth-child(2) {
+      --at: 1050ms;
+    }
+    .lt-agent-calls li:nth-child(3) {
+      --at: 1400ms;
+    }
+    .lt-agent .lt-agent-reply {
+      --at: 2000ms;
+    }
+    .lt-agent-boards img {
+      --at: 2300ms;
+    }
+    .lt-agent-boards img:nth-child(2) {
+      --at: 2400ms;
+    }
+    .lt-agent-boards img:nth-child(3) {
+      --at: 2500ms;
+    }
+    .lt-agent-boards img:nth-child(4) {
+      --at: 2600ms;
+    }
+  }
+
+  @keyframes lt-agent-say {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+</style>

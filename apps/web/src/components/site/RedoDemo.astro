@@ -1,0 +1,107 @@
+---
+/**
+ * Three shots with the line each was made from. The middle line is edited, and only that shot is
+ * made again: its new take wipes over the old one. The stills are the production's own takes.
+ */
+interface Props {
+  /** The lines of shots 2, 3 and 4, with the middle one as it was and as it is now. */
+  lines: { readonly before: string; readonly old: string; readonly now: string; readonly after: string };
+}
+
+const { lines } = Astro.props;
+const media = (name: string) => `/media/not-a-diamond-${name}.jpg`;
+---
+
+<ol class="lt-redo" role="list" data-reveal>
+  <li>
+    <img src={media('shot-2')} alt="" width="240" height="426" loading="lazy" decoding="async" />
+    <p>{lines.before}</p>
+  </li>
+  <li data-redo>
+    <div class="lt-redo-takes">
+      <img src={media('board-3')} alt="" width="240" height="426" loading="lazy" decoding="async" />
+      <img src={media('shot-3')} alt="" width="240" height="426" loading="lazy" decoding="async" />
+    </div>
+    <p><s>{lines.old}</s> <b>{lines.now}</b></p>
+  </li>
+  <li>
+    <img src={media('shot-4')} alt="" width="240" height="426" loading="lazy" decoding="async" />
+    <p>{lines.after}</p>
+  </li>
+</ol>
+
+<style>
+  .lt-redo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-redo li {
+    display: grid;
+    align-content: start;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-redo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--lt-radius);
+  }
+
+  .lt-redo li:not([data-redo]) img {
+    filter: brightness(0.6);
+  }
+
+  .lt-redo-takes {
+    display: grid;
+  }
+
+  .lt-redo-takes img {
+    grid-area: 1 / 1;
+  }
+
+  .lt-redo p {
+    margin: 0;
+    font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.125rem);
+    line-height: 1.35;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-redo b {
+    color: var(--lt-ink);
+    font-weight: 650;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.lt-js) .lt-redo:not([data-in]) .lt-redo-takes img:last-child,
+    :global(.lt-js) .lt-redo:not([data-in]) b {
+      opacity: 0;
+    }
+    .lt-redo[data-in] b {
+      animation: lt-redo-line 400ms var(--lt-ease-enter) 900ms backwards;
+    }
+    .lt-redo[data-in] .lt-redo-takes img:last-child {
+      animation: lt-redo-take 900ms var(--lt-ease-in-out) 1500ms backwards;
+    }
+  }
+
+  @keyframes lt-redo-line {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes lt-redo-take {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>

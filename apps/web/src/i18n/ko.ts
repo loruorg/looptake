@@ -149,7 +149,7 @@ export const ko: Dict = {
         ],
       },
     ],
-    links: ['요금'],
+    links: ['무료 도구', '요금'],
   },
 
   footer: {
@@ -208,10 +208,20 @@ export const ko: Dict = {
     description:
       'Looptake는 모든 에피소드에서 같은 캐릭터가 나오는 AI 영상 시리즈를 만듭니다. 대본을 완성된 편집본까지 만들고 ViceVox로 게시합니다.',
     hero: {
-      title: 'AI로 영상 시리즈를 만드세요.',
+      title: '내 {cast} 캐릭터로 {feeds} AI 영상 시리즈를 만드세요.',
       lede: '캐릭터를 한 번 저장하면 모든 에피소드에서 같은 모습입니다. Looptake는 대본을 완성된 편집본으로 만들고 ViceVox로 게시합니다.',
       start: '무료로 시작',
       reel: 'Looptake로 만든 클립',
+      format: '형식',
+      formats: {
+        'micro-drama': '숏드라마',
+        'series-episode': '시리즈 에피소드',
+        'character-skit': '캐릭터 콩트',
+        'music-video': '뮤직비디오',
+        'ugc-ad': 'UGC 광고',
+        explainer: '설명 영상',
+      },
+      idea: '1화에서는 무슨 일이 일어나나요?',
     },
     sound: {
       label: '소리',
@@ -235,6 +245,46 @@ export const ko: Dict = {
       title: '프리셋으로 만든 카메라 무빙.',
       lede: '크래시 줌부터 보디캠까지 {count}가지. 모두 공개 전에 실제 클립으로 테스트했습니다.',
       cta: '모든 카메라 무빙',
+    },
+    stage: {
+      idea: '두 도둑이 푸르게 빛나는 다이아몬드를 훔친다. 밴 안에서 그 돌이 부화해 용이 나온다.',
+      board: '스토리보드',
+      shot: '{n}번 숏부터 재생',
+      note: '“Not a diamond”: 아이디어 하나, 캐릭터 시트 두 장, 여섯 숏. AI로 제작.',
+    },
+    agent: {
+      title: '연출은 에이전트에게.',
+      lede: 'Claude, Cursor 등 MCP 클라이언트를 연결하세요. 제작을 시작하고, 각 단계를 실행하고, 승인을 기다립니다.',
+      cta: '에이전트 연결하기',
+      ask: '마라와 주노로 2화를 만들어 줘. 스토리보드에서 멈춰.',
+      reply: '스토리보드가 준비됐습니다. 승인하면 촬영을 시작합니다.',
+      example: '예시',
+    },
+    redo: {
+      title: '한 줄을 고치면 한 숏만 다시.',
+      lede: '대본, 출연진, 스토리보드, 편집은 각각 별도 단계입니다. 한 줄을 고치면 바뀐 숏만 다시 만듭니다.',
+      cta: '프로덕션 보기',
+      lines: {
+        before: '주노가 외친다. “지금 당장 나와!”',
+        old: '마라가 돌을 들어 올린다.',
+        now: '마라가 셔터로 달린다.',
+        after: '옆 건물 옥상으로 뛰어넘는다.',
+      },
+    },
+    tools: {
+      title: '무료 도구.',
+      lede: '브라우저에서 실행됩니다. 계정도 업로드도 필요 없습니다.',
+      cta: '모든 무료 도구',
+      names: {
+        'video-prompt-builder': '영상 프롬프트 만들기',
+        'last-frame-extractor': '마지막 프레임 추출',
+        'hook-analyzer': '훅 분석기',
+        'safe-zone-checker': '세이프존 확인',
+        'script-timer': '대본 타이머',
+        'caption-length-checker': '캡션 길이 확인',
+        'engagement-rate-calculator': '참여율 계산기',
+        'ugc-rate-calculator': 'UGC 단가 계산기',
+      },
     },
     faqTitle: '자주 묻는 질문',
     faq: [

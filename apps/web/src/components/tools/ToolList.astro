@@ -1,0 +1,21 @@
+---
+/** Free tools as a list of links in poster type, each with what it does. */
+import type { FreeTool } from '../../data/freeTools';
+
+interface Props {
+  tools: readonly Pick<FreeTool, 'href' | 'name' | 'blurb'>[];
+}
+
+const { tools } = Astro.props;
+---
+
+<ul class="lt-links" role="list">
+  {tools.map((tool) => (
+    <li>
+      <a href={tool.href}>
+        <b>{tool.name}</b>
+        <span>{tool.blurb}</span>
+      </a>
+    </li>
+  ))}
+</ul>

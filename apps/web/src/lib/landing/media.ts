@@ -1,9 +1,9 @@
 /**
  * Showcase videos: `<video data-lazy-video data-src>` gets its source when it nears the viewport,
  * plays while it is on screen and pauses when it leaves. Nothing loads before the page has, so the
- * posters paint first. A few play at once (fewer on a phone), the rest show their poster. A
- * `[data-play-max]` container (and `data-play-max-phone`) sets its own limit for the videos in it. Under reduced motion, or with Save-Data, none autoplays: each gets
- * controls instead, except one marked `data-poster-only`, which keeps its poster.
+ * posters paint first. A few play at once (fewer on a phone), the rest show their poster. Under
+ * reduced motion, or with Save-Data, none autoplays: each gets controls instead, except one marked
+ * `data-poster-only`, which keeps its poster.
  *
  * Hover to play: a video that also has `data-hover-play` shows its poster at rest. On a device
  * with a fine pointer that can hover, it loads and plays while the pointer is over its host (the
@@ -19,14 +19,6 @@ export function startMedia(): void {
   else addEventListener('load', runMedia, { once: true });
 }
 
-/** Videos that share one limit: those in one `[data-play-max]` container, or all the others. */
-interface Pool {
-  max: number;
-  playing: Set<HTMLVideoElement>;
-  /** On screen but over the limit: played as soon as a slot frees. */
-  waiting: Set<HTMLVideoElement>;
-}
-
 function runMedia(): void {
   const videos = [...document.querySelectorAll<HTMLVideoElement>('video[data-lazy-video]')];
   if (!videos.length) return;
@@ -34,18 +26,10 @@ function runMedia(): void {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   const still = prefersReducedMotion() || connection?.saveData === true;
   const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const phone = matchMedia('(max-width: 40rem)').matches;
-  const pools = new Map<Element | null, Pool>();
-  const poolOf = (v: HTMLVideoElement): Pool => {
-    const box = v.closest<HTMLElement>('[data-play-max]');
-    let pool = pools.get(box);
-    if (!pool) {
-      const max = Number((phone && box?.dataset.playMaxPhone) || box?.dataset.playMax) || (phone ? 4 : 8);
-      pool = { max, playing: new Set(), waiting: new Set() };
-      pools.set(box, pool);
-    }
-    return pool;
-  };
+  const max = matchMedia('(max-width: 40rem)').matches ? 4 : 8;
+  const playing = new Set<HTMLVideoElement>();
+  /** On screen but over the limit: played as soon as a slot frees. */
+  const waiting = new Set<HTMLVideoElement>();
   const hoverOnly = (v: HTMLVideoElement) => canHover && v.dataset.hoverPlay !== undefined;
 
   const load = (v: HTMLVideoElement) => {
@@ -73,13 +57,11 @@ function runMedia(): void {
   );
 
   const start = (v: HTMLVideoElement) => {
-    const { playing } = poolOf(v);
     load(v);
     playing.add(v);
     v.play().catch(() => playing.delete(v));
   };
   const free = (v: HTMLVideoElement) => {
-    const { playing, waiting } = poolOf(v);
     playing.delete(v);
     v.pause();
     const next = waiting.values().next().value;
@@ -94,7 +76,6 @@ function runMedia(): void {
       for (const entry of entries) {
         const v = entry.target as HTMLVideoElement;
         if (still) continue;
-        const { max, playing, waiting } = poolOf(v);
         if (entry.isIntersecting) {
           if (playing.size < max) start(v);
           else waiting.add(v);
@@ -116,11 +97,9 @@ function runMedia(): void {
     seen.observe(v);
   }
   document.addEventListener('visibilitychange', () => {
-    for (const { playing } of pools.values()) {
-      for (const v of playing) {
-        if (document.hidden) v.pause();
-        else v.play().catch(() => {});
-      }
+    for (const v of playing) {
+      if (document.hidden) v.pause();
+      else v.play().catch(() => {});
     }
   });
 }

@@ -1,0 +1,28 @@
+---
+import ToolPage from '../components/tools/ToolPage.astro';
+import LastFrame from '../components/tools/LastFrame';
+---
+
+<ToolPage
+  slug="last-frame-extractor"
+  title="Last frame extractor"
+  metaTitle="Last frame extractor: save a video's last frame"
+  metaDescription="Free tool to extract the last frame of a video as a full-size PNG. Step through any frame, save it, and use it as the first frame of your next AI video shot."
+  lede="Save the last frame of a clip as a full-size PNG. Give it to a video model as the first frame, and the next shot starts where this one ends."
+  howTo="How to extract the last frame"
+  steps={[
+    { title: 'Open the clip', body: 'Drop the file on the page. It opens on its last frame.' },
+    { title: 'Check the frame', body: 'If the last frame is blurred or a blink, press Back until it is clean.' },
+    { title: 'Save it', body: 'You get a PNG at the size of the video, with no compression added.' },
+  ]}
+  faq={[
+    { q: 'Why save the last frame of an AI clip?', a: 'Most video models make a few seconds at a time. When the next clip starts from the last frame of this one, the place, the light and the face carry over. See [how to make a longer AI video](/blog/make-a-longer-ai-video).' },
+    { q: 'Is my video uploaded?', a: 'No. The browser opens the file from your disk, and the frame is drawn in this tab.' },
+    { q: 'Which files work?', a: 'Every video your browser can play. MP4 with H.264 works in all of them. Some browsers cannot open HEVC files from a phone.' },
+    { q: 'Do the colours change?', a: 'An HDR video can look flatter, because a PNG from the browser is standard range. A standard video keeps its colours.' },
+  ]}
+  next={['video-prompt-builder', 'safe-zone-checker', 'script-timer', 'stat-video-maker']}
+  close={{ title: 'Skip the copying.', lede: 'A production in Looptake makes a first frame for every shot from your character sheets, then cuts the shots together.', label: 'Start free' }}
+>
+  <LastFrame client:load />
+</ToolPage>

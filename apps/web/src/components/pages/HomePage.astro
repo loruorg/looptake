@@ -1,16 +1,22 @@
 ---
 /**
- * The home page: video first and video all the way down, on one black ground. A wall of clips
- * that all play at once, then sections of many clips each (a rail, a tilted band, grids, a closing wall), with the
- * questions between them. Clip lists come from `data/home.ts`, by group.
+ * The home page, on one black ground: a start bar over a real episode and what it was made from,
+ * then sections of many clips each (a rail, a tilted band, grids, a closing wall), with two demos
+ * of how a video gets made, the free tools and the questions between them. Clip lists come from
+ * `data/home.ts`, by group.
  */
 import Base from '../../layouts/Base.astro';
-import HeroWall from '../site/HeroWall.astro';
+import HomeTitle from '../site/HomeTitle.astro';
+import StartForm from '../site/StartForm.astro';
+import EpisodeStage from '../site/EpisodeStage.astro';
+import AgentDemo from '../site/AgentDemo.astro';
+import RedoDemo from '../site/RedoDemo.astro';
 import ClipTile from '../site/ClipTile.astro';
 import ClipWall from '../site/ClipWall.astro';
 import ClipRail from '../site/ClipRail.astro';
 import FaqList from '../FaqList.astro';
-import { HERO_COLUMNS, MASCOTS, VIRAL_ROWS, ADS, MOVES, CLOSING_ROWS, START_HREF } from '../../data/home';
+import { MASCOTS, VIRAL_ROWS, ADS, MOVES, CLOSING_ROWS } from '../../data/home';
+import { BROWSER_TOOLS } from '../../data/freeTools';
 import { CATALOG } from '../../data/catalog.gen';
 import { MOVE_PAGES } from '../../data/presetPages';
 import { softwareApplicationSchema, faqSchema, type FaqEntry } from '../../lib/schema';
@@ -35,16 +41,25 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
 ---
 
 <Base title={k.title} description={k.description} schema={[softwareApplicationSchema(), faqSchema(faq)]}>
-  <HeroWall columns={HERO_COLUMNS} label={k.hero.reel} soundLabel={k.sound.label}>
-    <h1 class="lt-home-title">{k.hero.title}</h1>
-    <p class="lt-home-lede">{k.hero.lede}</p>
-    <div class="lt-actions">
-      <a class="lt-btn lt-btn-primary lt-btn-xl" href={START_HREF}>
-        {k.hero.start} <span class="lt-btn-arrow" aria-hidden="true">→</span>
-      </a>
-      <span class="lt-home-hint">{k.sound.hint}</span>
+  <section class="lt-home-hero">
+    <div class="lt-rail lt-rail-wide lt-home-top">
+      <HomeTitle title={k.hero.title} />
+      <StartForm
+        formatLabel={k.hero.format}
+        formats={k.hero.formats}
+        idea={k.hero.idea}
+        submit={k.hero.start}
+      />
+      <p class="lt-home-lede">{k.hero.lede}</p>
     </div>
-  </HeroWall>
+    <EpisodeStage
+      idea={k.stage.idea}
+      board={k.stage.board}
+      shot={k.stage.shot}
+      note={k.stage.note}
+      soundLabel={k.sound.label}
+    />
+  </section>
 
   {
     MASCOTS.length > 0 && (
@@ -63,6 +78,28 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
       </section>
     )
   }
+
+  <section class="lt-home-part" id="agent" aria-labelledby="agent-title">
+    <div class="lt-rail lt-rail-wide lt-home-row">
+      <div class="lt-home-head">
+        <h2 id="agent-title" class="lt-home-mid">{k.agent.title}</h2>
+        <p>{k.agent.lede}</p>
+        <a class="lt-btn lt-btn-primary" href="/developers/docs/mcp">{k.agent.cta}</a>
+      </div>
+      <AgentDemo ask={k.agent.ask} reply={k.agent.reply} example={k.agent.example} />
+    </div>
+  </section>
+
+  <section class="lt-home-part" id="redo" aria-labelledby="redo-title">
+    <div class="lt-rail lt-rail-wide lt-home-row" data-flip>
+      <div class="lt-home-head">
+        <h2 id="redo-title" class="lt-home-mid">{k.redo.title}</h2>
+        <p>{k.redo.lede}</p>
+        <a class="lt-btn lt-btn-primary" href="/productions">{k.redo.cta}</a>
+      </div>
+      <RedoDemo lines={k.redo.lines} />
+    </div>
+  </section>
 
   <section class="lt-home-part lt-home-band" id="viral" aria-labelledby="viral-title">
     <div class="lt-rail lt-rail-wide lt-home-head">
@@ -98,6 +135,23 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     </div>
   </section>
 
+  <section class="lt-home-part" id="tools" aria-labelledby="tools-title">
+    <div class="lt-rail lt-rail-wide">
+      <div class="lt-home-head">
+        <h2 id="tools-title" class="lt-home-big lt-sweep">{k.tools.title}</h2>
+        <p>{k.tools.lede}</p>
+      </div>
+      <ul class="lt-home-tools" role="list">
+        {BROWSER_TOOLS.map((tool) => (
+          <li>
+            <a href={tool.href}>{k.tools.names[tool.slug] ?? tool.name}</a>
+          </li>
+        ))}
+      </ul>
+      <a class="lt-btn lt-btn-primary" href="/resources">{k.tools.cta}</a>
+    </div>
+  </section>
+
   <section class="lt-home-part" id="faq" aria-labelledby="faq-title">
     <div class="lt-rail lt-rail-wide">
       <div class="lt-home-head">
@@ -120,21 +174,44 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
 </script>
 
 <style>
-  .lt-home-title {
-    margin: 0;
-    max-width: 14ch;
-    /* Past the wide rail the copy column stops growing, so the title does too. */
-    font-size: clamp(2.5rem, 1.25rem + 5 * min(1vw, var(--lt-rail-wide) / 100), 6.5rem);
-    line-height: 0.92;
-    text-transform: uppercase;
+  .lt-home-hero {
+    overflow: clip;
+    padding-top: clamp(1.75rem, 1rem + 2.5vw, 3.5rem);
+  }
+
+  /* The headline across the rail, then the bar with the lede beside it. */
+  .lt-home-top {
+    display: grid;
+    gap: clamp(1.25rem, 1rem + 1vw, 2rem) clamp(2rem, 1rem + 3vw, 4rem);
+    margin-bottom: clamp(2rem, 1.25rem + 2vw, 3.25rem);
   }
 
   .lt-home-lede {
     margin: 0;
     max-width: 34rem;
-    font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.5rem);
-    line-height: 1.3;
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+    line-height: 1.4;
     color: var(--lt-ink-dim);
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 63.99rem) {
+    .lt-home-lede {
+      order: -1;
+    }
+    .lt-home-top > :global(h1) {
+      order: -2;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lt-home-top {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+    }
+    .lt-home-top > :global(h1) {
+      grid-column: 1 / -1;
+    }
   }
 
   /* Sections sit close: the clips carry the rhythm, not empty space. */
@@ -165,17 +242,70 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     text-transform: uppercase;
   }
 
+  .lt-home-mid {
+    margin: 0;
+    max-width: 14ch;
+    font-size: clamp(2.5rem, 1.25rem + 3.6vw, 5rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
   /* CJK glyphs fill the em box: at Latin leading the lines touch. */
-  .lt-home-title:is(:lang(ja), :lang(ko), :lang(zh)) {
-    line-height: var(--lt-leading-hero);
+  :is(.lt-home-big, .lt-home-mid):is(:lang(ja), :lang(ko), :lang(zh)) {
+    line-height: 1.15;
   }
-  .lt-home-big:is(:lang(ja), :lang(ko), :lang(zh)) {
-    line-height: var(--lt-leading-display);
+
+  /* Words beside the demo they describe. */
+  .lt-home-row {
+    display: grid;
+    gap: var(--lt-space-8) clamp(2rem, 1rem + 5vw, 6rem);
+    align-items: center;
   }
-  /* Beside the wall, a CJK phrase does not break: the longest one must fit the copy column. */
-  @media (min-width: 64rem) {
-    .lt-home-title:is(:lang(ja), :lang(ko), :lang(zh)) {
-      font-size: calc(4.4 * min(1vw, var(--lt-rail-wide) / 100));
+
+  .lt-home-row .lt-home-head {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 60rem) {
+    .lt-home-row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+    .lt-home-row[data-flip] {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    }
+    .lt-home-row[data-flip] .lt-home-head {
+      order: 2;
+    }
+  }
+
+  /* The tools as a list of names in poster type. */
+  .lt-home-tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+    gap: 0 clamp(2rem, 1rem + 4vw, 5rem);
+    margin: 0 0 var(--lt-space-8);
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-home-tools a {
+    display: block;
+    padding-block: var(--lt-space-3);
+    font-family: var(--lt-font-display);
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem);
+    font-weight: 800;
+    font-variation-settings: 'wdth' var(--lt-wdth-tight);
+    line-height: 1.1;
+    text-decoration: none;
+    transition: translate var(--lt-dur-enter) var(--lt-ease-enter);
+  }
+
+  @media (hover: hover) {
+    .lt-home-tools:hover a:not(:hover) {
+      color: var(--lt-ink-faint);
+    }
+    .lt-home-tools a:hover {
+      translate: 0.5rem 0;
     }
   }
 

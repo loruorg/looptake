@@ -7,6 +7,7 @@
  * Showcase clips, best-for lines and tags change with the data, so a language may lack one and
  * shows English for it; it may not keep one English no longer has.
  */
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -63,6 +64,12 @@ test('English copy has no dash the copy rules forbid', () => {
   const problems: string[] = [];
   compare(en, en, 'en', problems);
   assert.deepEqual(problems, []);
+});
+
+test('every format of the start bar is a production template', () => {
+  const file = new URL('../../../../crates/core/src/production/templates.json', import.meta.url);
+  const templates = (JSON.parse(readFileSync(file, 'utf8')) as { id: string }[]).map((template) => template.id);
+  for (const id of Object.keys(en.home.hero.formats)) assert.ok(templates.includes(id), id);
 });
 
 test('the product names stay in English in every language', () => {

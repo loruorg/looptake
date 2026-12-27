@@ -149,7 +149,7 @@ export const ja: Dict = {
         ],
       },
     ],
-    links: ['料金'],
+    links: ['無料ツール', '料金'],
   },
 
   footer: {
@@ -208,10 +208,20 @@ export const ja: Dict = {
     description:
       'Looptakeは、どのエピソードでも同じキャラクターが出るAI動画シリーズを作ります。脚本から完成した編集まで仕上げ、ViceVoxで投稿します。',
     hero: {
-      title: 'AIで動画シリーズを作る。',
+      title: 'あなたの{cast}キャラクターで{feeds}AI動画シリーズを作る。',
       lede: 'キャラクターを一度保存すれば、どのエピソードでも同じ姿です。Looptakeは脚本から完成した編集まで仕上げ、ViceVoxで投稿します。',
       start: '無料で始める',
       reel: 'Looptakeで作ったクリップ',
+      format: '形式',
+      formats: {
+        'micro-drama': 'ショートドラマ',
+        'series-episode': 'シリーズの1話',
+        'character-skit': 'キャラクターコント',
+        'music-video': 'ミュージックビデオ',
+        'ugc-ad': 'UGC広告',
+        explainer: '解説動画',
+      },
+      idea: '第1話では何が起きますか？',
     },
     sound: {
       label: 'サウンド',
@@ -235,6 +245,46 @@ export const ja: Dict = {
       title: 'プリセットのカメラワーク。',
       lede: 'クラッシュズームからボディカムまで{count}種類。どれも公開前に実際のクリップで検証しました。',
       cta: 'すべてのカメラワーク',
+    },
+    stage: {
+      idea: '2人の泥棒が青く光るダイヤを盗む。車の中で、そこからドラゴンが生まれる。',
+      board: '絵コンテ',
+      shot: 'ショット{n}から再生',
+      note: '「Not a diamond」：アイデア1つ、キャラクターシート2枚、6ショット。AIで制作。',
+    },
+    agent: {
+      title: '監督はエージェントに。',
+      lede: 'Claude、Cursorなど、MCP対応のクライアントを接続できます。制作を始め、各工程を進め、あなたの承認を待ちます。',
+      cta: 'エージェントを接続',
+      ask: 'マラとジュノで第2話を作って。絵コンテで止めて。',
+      reply: '絵コンテができました。承認すると撮影に進みます。',
+      example: '例',
+    },
+    redo: {
+      title: '1行直して、1ショットだけ撮り直す。',
+      lede: '脚本、キャスト、絵コンテ、編集は別々の工程です。1行直すと、変わったショットだけをもう一度作ります。',
+      cta: 'プロダクションを見る',
+      lines: {
+        before: 'ジュノが叫ぶ。「今すぐ逃げろ！」',
+        old: 'マラが石を持ち上げる。',
+        now: 'マラがシャッターへ走る。',
+        after: '隣の屋上へ飛び移る。',
+      },
+    },
+    tools: {
+      title: '無料ツール。',
+      lede: 'ブラウザで動きます。アカウントもアップロードも不要です。',
+      cta: 'すべての無料ツール',
+      names: {
+        'video-prompt-builder': '動画プロンプト作成',
+        'last-frame-extractor': '最後のフレームを保存',
+        'hook-analyzer': 'フック分析',
+        'safe-zone-checker': 'セーフゾーン確認',
+        'script-timer': '台本タイマー',
+        'caption-length-checker': 'キャプション文字数チェック',
+        'engagement-rate-calculator': 'エンゲージメント率計算',
+        'ugc-rate-calculator': 'UGC料金計算',
+      },
     },
     faqTitle: 'よくある質問',
     faq: [

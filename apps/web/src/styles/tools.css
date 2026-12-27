@@ -1,0 +1,391 @@
+/*
+  The free tool pages: the controls on the ground, the answer beside them in poster type. Fields
+  are fills, as on the start bar. Loaded by `components/tools/ToolPage.astro`.
+*/
+
+.lt-tool-hero {
+  padding-block: clamp(2rem, 1.25rem + 3vw, 4.5rem) clamp(1rem, 0.5rem + 2vw, 3rem);
+}
+
+.lt-tool-hero h1 {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.5rem);
+  line-height: 0.95;
+}
+
+.lt-tool-hero .lt-lede {
+  margin: var(--lt-space-5) 0 clamp(2rem, 1.25rem + 2.5vw, 4rem);
+  max-width: 42rem;
+  color: var(--lt-ink-dim);
+}
+
+/* The hub's list: two columns, so a name stays on one line. */
+.lt-tool-hero > .lt-rail > .lt-links {
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+}
+
+/* ── the tool: controls and answer ────────────────────────────────────────── */
+
+.lt-tool {
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: start;
+}
+
+.lt-tool-in,
+.lt-tool-out {
+  display: grid;
+  gap: var(--lt-space-6);
+  min-width: 0;
+}
+
+@media (min-width: 60rem) {
+  .lt-tool:not([data-empty]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .lt-tool-out {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.lt-tool p {
+  margin: 0;
+}
+
+.lt-tool .lt-field > label,
+.lt-tool-sub {
+  margin: 0;
+  font-family: var(--lt-font-body);
+  font-size: var(--lt-step-ui);
+  font-weight: 600;
+  line-height: var(--lt-leading-label);
+  color: var(--lt-ink-dim);
+}
+
+.lt-tool .lt-input {
+  min-height: 3rem;
+  border-color: transparent;
+  background: var(--lt-surface);
+  font-size: 1.0625rem;
+}
+
+.lt-tool .lt-input:hover {
+  background: var(--lt-muted);
+}
+
+.lt-tool .lt-input:focus-visible {
+  border-color: var(--lt-ink);
+}
+
+.lt-tool select.lt-input {
+  appearance: none;
+  padding-right: 2.25rem;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5' stroke='%23a3a3a3' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+}
+
+.lt-tool-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--lt-space-5) var(--lt-space-4);
+}
+
+.lt-tool-number {
+  position: relative;
+}
+
+.lt-tool-number input {
+  appearance: textfield;
+  font-variant-numeric: tabular-nums;
+}
+
+.lt-tool-number input::-webkit-inner-spin-button {
+  display: none;
+}
+
+.lt-tool-number span {
+  position: absolute;
+  inset: 0 0.875rem 0 auto;
+  display: grid;
+  place-items: center;
+  color: var(--lt-ink-dim);
+  pointer-events: none;
+}
+
+.lt-tool-range {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.lt-tool-range::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  border-radius: var(--lt-radius-pill);
+  background: var(--lt-muted);
+}
+
+.lt-tool-range::-moz-range-track {
+  height: 0.375rem;
+  border-radius: var(--lt-radius-pill);
+  background: var(--lt-muted);
+}
+
+.lt-tool-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: -0.5625rem;
+  border-radius: 50%;
+  background: var(--lt-ink);
+}
+
+.lt-tool-range::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lt-ink);
+}
+
+/* ── the answer ───────────────────────────────────────────────────────────── */
+
+.lt-tool-figure {
+  font-family: var(--lt-font-display);
+  font-size: clamp(4rem, 2.5rem + 6vw, 8rem);
+  font-weight: 800;
+  font-variation-settings: 'wdth' var(--lt-wdth-tight);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+
+.lt-tool-figure + p {
+  font-size: var(--lt-step-title);
+  line-height: 1.3;
+  color: var(--lt-ink-dim);
+}
+
+.lt-tool-lines {
+  display: grid;
+  gap: var(--lt-space-3);
+  margin: 0;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+}
+
+.lt-tool-lines > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--lt-space-6);
+}
+
+.lt-tool-lines dt {
+  color: var(--lt-ink-dim);
+}
+
+.lt-tool-lines dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.lt-tool-lines [data-over] dd,
+.lt-tool-error {
+  color: var(--lt-alert);
+}
+
+.lt-tool-text {
+  margin: 0;
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border: 0;
+  border-radius: var(--lt-radius-lg);
+  background: var(--lt-surface);
+  font-family: var(--lt-font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── media in a tool ──────────────────────────────────────────────────────── */
+
+.lt-tool-clip {
+  position: relative;
+  margin: 0;
+}
+
+.lt-tool-clip video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--lt-radius-lg);
+  background: var(--lt-surface);
+  object-fit: cover;
+}
+
+.lt-tool-clip figcaption {
+  position: absolute;
+  inset: auto auto 0.875rem 1rem;
+  font-family: var(--lt-font-display);
+  font-size: var(--lt-step-title);
+  font-weight: 800;
+  font-variation-settings: 'wdth' var(--lt-wdth-tight);
+  line-height: 1;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.7);
+}
+
+.lt-tool-frame video {
+  display: block;
+  max-width: 100%;
+  max-height: min(70svh, 44rem);
+  margin-inline: auto;
+  border-radius: var(--lt-radius-lg);
+  background: var(--lt-surface);
+}
+
+.lt-tool-drop {
+  display: grid;
+  gap: var(--lt-space-1);
+  justify-items: center;
+  padding: var(--lt-space-8) var(--lt-space-5);
+  border-radius: var(--lt-radius-lg);
+  background: var(--lt-surface);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--lt-dur-ui) var(--lt-ease-move);
+}
+
+.lt-tool-drop:hover,
+.lt-tool-drop[data-over] {
+  background: var(--lt-muted);
+}
+
+.lt-tool-drop:has(:focus-visible) {
+  outline: var(--lt-focus-width) solid var(--lt-focus-color);
+  outline-offset: var(--lt-focus-offset);
+}
+
+.lt-tool-drop b {
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.lt-tool-drop span {
+  color: var(--lt-ink-dim);
+}
+
+/* With no file yet, the drop target is the tool. */
+.lt-tool[data-empty] .lt-tool-drop {
+  padding-block: clamp(5rem, 3rem + 9vw, 10rem);
+}
+
+.lt-tool[data-empty] .lt-tool-drop b {
+  font-family: var(--lt-font-display);
+  font-size: var(--lt-step-title);
+  font-weight: 800;
+}
+
+/* ── the safe zone frame ──────────────────────────────────────────────────── */
+
+.lt-zone {
+  position: relative;
+  width: min(100%, 26rem);
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--lt-radius-lg);
+  background: var(--lt-surface);
+  touch-action: pan-y;
+}
+
+.lt-zone > :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lt-zone-area {
+  position: absolute;
+  background: color-mix(in oklab, var(--lt-alert) 50%, transparent);
+}
+
+.lt-zone-box {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--lt-radius-xs);
+  background: var(--lt-alert);
+  color: var(--lt-status-ink);
+  font-family: var(--lt-font-display);
+  font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lt-zone-box[data-clear] {
+  background: var(--lt-ink);
+}
+
+.lt-zone-box:active {
+  cursor: grabbing;
+}
+
+.lt-zone-apps {
+  display: grid;
+  gap: var(--lt-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lt-zone-apps label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--lt-space-5);
+  padding: var(--lt-space-4) var(--lt-space-5);
+  border-radius: var(--lt-radius);
+  cursor: pointer;
+}
+
+.lt-zone-apps label:has(:checked) {
+  background: var(--lt-surface);
+}
+
+.lt-zone-apps label:has(:focus-visible) {
+  outline: var(--lt-focus-width) solid var(--lt-focus-color);
+}
+
+.lt-zone-apps b {
+  font-family: var(--lt-font-display);
+  font-size: var(--lt-step-title);
+  font-weight: 800;
+  font-variation-settings: 'wdth' var(--lt-wdth-tight);
+  line-height: 1.1;
+}
+
+.lt-zone-apps label:not(:has(:checked)) b {
+  color: var(--lt-ink-faint);
+}
+
+.lt-zone-apps span {
+  color: var(--lt-alert);
+}
+
+.lt-zone-apps span[data-clear] {
+  color: var(--lt-signal);
+}

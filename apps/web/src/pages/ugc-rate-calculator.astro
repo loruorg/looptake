@@ -1,0 +1,28 @@
+---
+import ToolPage from '../components/tools/ToolPage.astro';
+import UgcRate from '../components/tools/UgcRate';
+---
+
+<ToolPage
+  slug="ugc-rate-calculator"
+  title="UGC rate calculator"
+  metaTitle="UGC rate calculator: price your videos and usage"
+  metaDescription="Free UGC rate calculator for creators. Build a quote from your hours, hourly rate, paid usage, rush fee and expenses, then copy it as text for the brand."
+  lede="Build a quote from your own hours and fees, then copy it into your reply to the brand."
+  howTo="How to price a UGC video"
+  steps={[
+    { title: 'Count every hour', body: 'Script, filming, editing, revisions and mail, not only the time with the camera.' },
+    { title: 'Charge for paid usage', body: 'When a brand runs your video as an ad, it uses your face for longer. Charge for each month of it.' },
+    { title: 'Copy the quote', body: 'Each fee is on its own line, so the brand can remove one without a new negotiation.' },
+  ]}
+  faq={[
+    { q: 'Are the starting numbers market rates?', a: 'No. They are an example that shows how the sum works. Put in your own.' },
+    { q: 'How is paid usage counted?', a: 'As a percent of the labour for each month. With $540 of labour, 30% and two months, it is $324.' },
+    { q: 'What is a rush fee?', a: 'A one-time percent of the labour, for a job that moves ahead of your other work.' },
+    { q: 'Should raw footage cost more?', a: 'Many creators charge for it, because the brand can cut new ads from it. Add it to the expenses or raise the hours.' },
+  ]}
+  next={['engagement-rate-calculator', 'script-timer', 'free-ai-ugc-generator', 'hook-analyzer']}
+  close={{ title: 'Need more versions?', lede: 'Looptake makes creator-style ads with AI people from a product photo, each one labelled as AI.', label: 'See UGC ads', href: '/use-cases/ai-ugc-ads' }}
+>
+  <UgcRate client:load />
+</ToolPage>

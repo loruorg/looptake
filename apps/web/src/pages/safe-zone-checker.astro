@@ -1,0 +1,34 @@
+---
+import ToolPage from '../components/tools/ToolPage.astro';
+import SafeZone from '../components/tools/SafeZone';
+import { clipOf } from '../data/showcase';
+import { FRAME, SAFE_ZONES } from '../lib/tools/safeZones';
+
+const [tiktok, reels, shorts] = SAFE_ZONES;
+const margins = ({ margins: m }: (typeof SAFE_ZONES)[number]) => `${m.top} px at the top, ${m.bottom} px at the bottom, ${m.left} px on the left and ${m.right} px on the right`;
+---
+
+<ToolPage
+  slug="safe-zone-checker"
+  title="Safe zone checker"
+  metaTitle="Safe zone checker for TikTok, Reels and Shorts"
+  metaDescription="Free safe zone checker for TikTok, Instagram Reels and YouTube Shorts. Drop a frame, drag your text, see what each app covers, and save the overlay as a PNG."
+  lede="Drop a frame of your video and drag the text. You see what TikTok, Reels and Shorts cover with their buttons and captions."
+  howTo="How to check a safe zone"
+  steps={[
+    { title: 'Add your frame', body: 'An image or a video at 9:16. The sample frame works too.' },
+    { title: 'Drag the text', body: 'Set the box to the size of your caption, then move it where you want it.' },
+    { title: 'Clear all three', body: 'When all three apps say clear, one export works everywhere. Save the overlay to keep it over your timeline.' },
+  ]}
+  faq={[
+    { q: 'What is the TikTok safe zone?', a: `On a ${FRAME.width} by ${FRAME.height} video, keep ${margins(tiktok)} free. From ${tiktok.column?.from} px down, the buttons take ${tiktok.column?.width} px more on the right.` },
+    { q: 'What is the Reels safe zone?', a: `Keep ${margins(reels)} free. Meta gives it as 14% at the top, 35% at the bottom and 6% on each side.` },
+    { q: 'What is the Shorts safe zone?', a: `Keep ${margins(shorts)} free.` },
+    { q: 'Where do the numbers come from?', a: 'From what each platform gives advertisers: the TikTok in-feed template, the Meta guide for Reels ads and the Google guide for vertical video. None of them publishes a safe zone for unpaid posts. Those have no ad button, so they cover less.' },
+    { q: 'Does a long caption change it?', a: 'Yes. On TikTok, a longer caption takes more of the bottom. Keep the caption short or the text higher.' },
+  ]}
+  next={['caption-length-checker', 'hook-analyzer', 'last-frame-extractor', 'script-timer']}
+  close={{ title: 'Captions in the safe zone.', lede: 'Looptake burns in word-timed captions and cuts each video to the size of the feed.', label: 'Start free' }}
+>
+  <SafeZone client:load sample={clipOf('ugc-hot-sauce')!.poster} />
+</ToolPage>
