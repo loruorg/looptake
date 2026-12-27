@@ -92,7 +92,7 @@ export default function AuthForm({ mode, next }: Props) {
   const errorRef = useRef<HTMLParagraphElement>(null);
   // The other auth screen keeps `?next=`. Read after mount: the page is static.
   const [altHref, setAltHref] = useState(copy.altHref);
-  useEffect(() => setAltHref(withNext(copy.altHref)), [copy.altHref]);
+  useEffect(() => setAltHref(withNext(copy.altHref, next)), [copy.altHref, next]);
   const [signUp, setSignUp] = useState<SignUpStatus | null>(null);
   useEffect(() => {
     const controller = new AbortController();

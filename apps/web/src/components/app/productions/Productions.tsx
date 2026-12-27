@@ -5,7 +5,7 @@
  * for them. The form needs a title, a template and an idea; everything else has the template's
  * default.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { apiErrorMessage } from '../../../lib/api';
 import {
@@ -36,10 +36,25 @@ interface Lists {
   series: Series[];
 }
 
-function NewProduction({ templates, series }: { readonly templates: Template[]; readonly series: Series[] }) {
-  const [template, setTemplate] = useState(templates[1]?.id ?? templates[0]?.id ?? '');
+/** What a link asks to start: `?template=` and `?idea=`, from the home page's start bar. */
+interface Ask {
+  readonly template: string | null;
+  readonly idea: string;
+}
+
+function readAsk(): Ask | null {
+  const query = new URLSearchParams(window.location.search);
+  const template = query.get('template');
+  const idea = query.get('idea')?.trim().slice(0, 4000) ?? '';
+  return template || idea ? { template, idea } : null;
+}
+
+function NewProduction({ templates, series, ask }: { readonly templates: Template[]; readonly series: Series[]; readonly ask: Ask | null }) {
+  const [template, setTemplate] = useState(
+    templates.find((entry) => entry.id === ask?.template)?.id ?? templates[1]?.id ?? templates[0]?.id ?? '',
+  );
   const [title, setTitle] = useState('');
-  const [idea, setIdea] = useState('');
+  const [idea, setIdea] = useState(ask?.idea ?? '');
   const [seconds, setSeconds] = useState('');
   const [aspect, setAspect] = useState<Aspect | ''>('');
   const [seriesId, setSeriesId] = useState('');
@@ -173,6 +188,13 @@ function StageMarks({ stages }: { readonly stages: ProductionSummary['stages'] }
 export default function Productions() {
   useCostUnit();
   const [creating, setCreating] = useState(false);
+  const [ask, setAsk] = useState<Ask | null>(null);
+  // Read after mount: the page is static.
+  useEffect(() => {
+    const asked = readAsk();
+    setAsk(asked);
+    if (asked) setCreating(true);
+  }, []);
   const loaded = useLoad<Lists>(
     async (signal) => {
       const [productions, templates, series] = await Promise.all([listProductions(signal), listTemplates(signal), listSeries(signal)]);
@@ -194,7 +216,7 @@ export default function Productions() {
         </button>
       </div>
 
-      {creating && loaded.data && <NewProduction templates={loaded.data.templates} series={loaded.data.series} />}
+      {creating && loaded.data && <NewProduction templates={loaded.data.templates} series={loaded.data.series} ask={ask} />}
 
       {loaded.error !== null && !loaded.data && <Failed error={loaded.error} onRetry={loaded.reload} />}
       {loaded.pending && !loaded.data && <Loading label="Reading your productions" />}

@@ -19,10 +19,11 @@ export function nextParam(): string | null {
 
 /**
  * `path` with the current `?next=` carried over, so a sign-in that detours through sign-up or the
- * second factor still lands where it started (an invite, an app asking for consent).
+ * second factor still lands where it started (an invite, an app asking for consent). `fallback` is
+ * the address to carry when there is no `?next=`.
  */
-export function withNext(path: string): string {
-  const next = nextParam();
-  if (next === null) return path;
+export function withNext(path: string, fallback?: string): string {
+  const next = nextParam() ?? fallback;
+  if (next === undefined) return path;
   return `${path}${path.includes('?') ? '&' : '?'}next=${encodeURIComponent(next)}`;
 }
