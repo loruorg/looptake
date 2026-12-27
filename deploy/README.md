@@ -3,12 +3,13 @@
 This is how looptake.com runs. To run Looptake on your own server, use `docker-compose.yml` at the
 repository root, as the [Quick start](../README.md#quick-start) says.
 
-Deploy in this order:
+Each push to `main` deploys everything:
 
-1. The API, the worker and the migrations, on Dokploy.
-2. The site worker, `workers/web`. A new site can call API routes that only the new API has, so it
-   goes after the API.
-3. The other workers, `workers/cdn`, `workers/email` and `workers/status`, when they change.
+1. Dokploy builds the image and starts the migrations, the API and the worker. It does not wait for
+   the tests.
+2. When all jobs in [ci.yml](../.github/workflows/ci.yml) pass, its `deploy` job deploys the four
+   Cloudflare Workers. A new site can call API routes that only the new API has, so it goes after
+   the API.
 
 ## API, worker and migrations
 
@@ -30,7 +31,8 @@ with a note. `api` and `worker` must have the same `LOOPTAKE_APP_KEY_V1`. The Cl
 
 ## Cloudflare Workers
 
-Run `npx wrangler deploy` in the folder of each worker.
+The `deploy` job uses the secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` of the GitHub
+environment `production`. To deploy by hand, run `npx wrangler deploy` in the folder of the worker.
 
 | Worker | Address | Before you deploy |
 |---|---|---|
