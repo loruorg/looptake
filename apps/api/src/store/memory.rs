@@ -6,7 +6,7 @@
 //! order. Where it cannot reproduce something it fails loudly.
 
 use std::cmp::Reverse;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 
 use chrono::{DateTime, NaiveDate, Utc};
@@ -4298,6 +4298,20 @@ impl super::ScheduleStore for MemoryStore {
         // after the sort, as `limit` applies to the ordered rows.
         rows.truncate(MAX_AUTOMATION_SCAN);
         Ok(rows)
+    }
+
+    async fn thumbnails(
+        &self,
+        team: TeamId,
+        contents: &[ContentId],
+    ) -> Result<HashMap<ContentId, String>> {
+        let inner = self.inner.lock();
+        Ok(inner
+            .contents
+            .iter()
+            .filter(|row| contents.contains(&row.id) && inner.owns(team, row.workspace_id))
+            .filter_map(|row| Some((row.id, row.thumbnail_url.clone()?)))
+            .collect())
     }
 
     async fn targets_for(

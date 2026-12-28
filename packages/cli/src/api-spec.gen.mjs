@@ -7,11 +7,11 @@
 //
 //     node packages/cli/scripts/generate-api-spec.mjs
 //
-// Source sha256: 62a649ede0d02eb742f246b03680091acdfb0f8dadef1564dcc274213b548e0a
+// Source sha256: 24e859982303cee83ab673f2a5d9e029f9126e90fc1e02607dc67c0482fd5d35
 // The helpers at the bottom are the registry's own functions with types erased.
 
 /** sha256 over the TypeScript sources this file was generated from. */
-export const SOURCE_DIGEST = "62a649ede0d02eb742f246b03680091acdfb0f8dadef1564dcc274213b548e0a";
+export const SOURCE_DIGEST = "24e859982303cee83ab673f2a5d9e029f9126e90fc1e02607dc67c0482fd5d35";
 
 export const API_BASE = "https://looptake.com/api/v1";
 
@@ -771,6 +771,7 @@ export const ENDPOINTS = [
             "logoUrl": "https://cdn.looptake.com/91e14cbf-2c80-4b3b-a6bf-776bbde6b54c/logo.png",
             "isDefault": true,
             "archivedAt": null,
+            "approvalRequired": false,
             "brandRefreshedAt": "2026-08-09T06:00:12Z",
             "createdAt": "2026-07-01T13:55:00Z"
           },
@@ -781,6 +782,7 @@ export const ENDPOINTS = [
             "logoUrl": null,
             "isDefault": false,
             "archivedAt": "2026-08-10T09:12:44Z",
+            "approvalRequired": false,
             "brandRefreshedAt": null,
             "createdAt": "2026-07-14T08:30:00Z"
           }
@@ -841,6 +843,7 @@ export const ENDPOINTS = [
           "logoUrl": null,
           "isDefault": false,
           "archivedAt": null,
+          "approvalRequired": false,
           "brandRefreshedAt": null,
           "createdAt": "2026-08-12T11:04:20Z"
         }
@@ -984,6 +987,7 @@ export const ENDPOINTS = [
           "logoUrl": null,
           "isDefault": true,
           "archivedAt": null,
+          "approvalRequired": false,
           "brandRefreshedAt": "2026-08-12T09:00:00Z",
           "createdAt": "2026-07-01T09:00:00Z"
         }
@@ -3105,6 +3109,8 @@ export const ENDPOINTS = [
           {
             "id": "973821cf-5cc7-44f7-8795-e68da31c59ef",
             "contentId": "c02119cb-ed7a-40ed-87fe-c18edc1fa1a2",
+            "caption": "The maths nobody runs before they run out.",
+            "thumbnailUrl": "https://cdn.looptake.com/c02119cb-ed7a-40ed-87fe-c18edc1fa1a2/thumb.jpg",
             "status": "scheduled",
             "renderStatus": "ready",
             "schedule": "scheduled",
@@ -3646,6 +3652,8 @@ export const ENDPOINTS = [
               "posts": [
                 {
                   "id": "973821cf-5cc7-44f7-8795-e68da31c59ef",
+                  "caption": "The maths nobody runs before they run out.",
+                  "thumbnailUrl": "https://cdn.looptake.com/c02119cb-ed7a-40ed-87fe-c18edc1fa1a2/thumb.jpg",
                   "scheduledTime": "2026-09-01T15:00:00Z",
                   "status": "scheduled",
                   "approvalStatus": "pending",
@@ -3670,7 +3678,7 @@ export const ENDPOINTS = [
     },
     "notes": [
       "`from` and `to` are required.",
-      "Each entry has `id`, `scheduledTime`, `status`, `approvalStatus` (`null` if no approval is needed) and `targets`, as on `GET /posts`. Use `GET /posts/{id}` for details."
+      "Each entry has `id`, `caption`, `thumbnailUrl`, `scheduledTime`, `status`, `approvalStatus` (`null` if no approval is needed) and `targets`, as on `GET /posts`. Use `GET /posts/{id}` for details."
     ]
   },
   {
@@ -7384,6 +7392,7 @@ export const ENDPOINTS = [
         "data": [
           {
             "postId": "973821cf-5cc7-44f7-8795-e68da31c59ef",
+            "caption": "The maths nobody runs before they run out.",
             "platform": "tiktok",
             "format": "walloftext",
             "angle": "The cost of one stockout",

@@ -248,6 +248,7 @@ export type WorkspacesListResponse = Array<{
   logoUrl: string | null;
   isDefault: boolean;
   archivedAt: string | null;
+  approvalRequired: boolean;
   brandRefreshedAt: string | null;
   createdAt: string;
 }>;
@@ -272,6 +273,7 @@ export type WorkspacesCreateResponse = {
   logoUrl: unknown;
   isDefault: boolean;
   archivedAt: unknown;
+  approvalRequired: boolean;
   brandRefreshedAt: unknown;
   createdAt: string;
 };
@@ -323,6 +325,7 @@ export type WorkspacesUpdateResponse = {
   logoUrl: unknown;
   isDefault: boolean;
   archivedAt: unknown;
+  approvalRequired: boolean;
   brandRefreshedAt: string;
   createdAt: string;
 };
@@ -1029,6 +1032,8 @@ export interface PostsListParams {
 export type PostsListResponse = Page<Array<{
   id: string;
   contentId: string;
+  caption: string;
+  thumbnailUrl: string;
   status: string;
   renderStatus: string;
   schedule: string;
@@ -1237,6 +1242,8 @@ export type CalendarGetResponse = {
     date: string;
     posts: Array<{
       id: string;
+      caption: string;
+      thumbnailUrl: string;
       scheduledTime: string;
       status: string;
       approvalStatus: string;
@@ -2438,6 +2445,7 @@ export interface AnalyticsPostsListParams {
 /** The `data` of `GET /analytics/posts`, typed from the reference example. */
 export type AnalyticsPostsListResponse = Page<Array<{
   postId: string;
+  caption: string;
   platform: string;
   format: string;
   angle: string;

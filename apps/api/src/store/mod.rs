@@ -5,6 +5,8 @@
 //! CRUD: work that must be atomic is one method, so it can be one transaction. Both implementations
 //! return lists in the published order (newest first).
 
+use std::collections::HashMap;
+
 use chrono::{DateTime, NaiveDate, Utc};
 use looptake_core::{
     AccountId, AccountStatus, ApiKeyId, AssetId, AutomationId, ContentId, Format, GenerationId,
@@ -1530,6 +1532,13 @@ pub trait ScheduleStore: Send + Sync {
         from: DateTime<Utc>,
         to: DateTime<Utc>,
     ) -> Result<Vec<looptake_db::posts::Post>>;
+
+    /// The poster frames of several pieces of content, for a listing of posts.
+    async fn thumbnails(
+        &self,
+        team: TeamId,
+        contents: &[ContentId],
+    ) -> Result<HashMap<ContentId, String>>;
 
     /// The targets of several posts at once, so a listing is two queries rather than one per row.
     async fn targets_for(

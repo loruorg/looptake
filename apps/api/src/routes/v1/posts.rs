@@ -1690,6 +1690,8 @@ pub async fn list(
     let ids: Vec<PostId> = page.items.iter().map(|row| row.id).collect();
     let targets = state.store.targets_for(auth.team, &ids).await?;
     let accounts = target_accounts(&state, auth.team, &targets).await?;
+    let contents: Vec<_> = page.items.iter().filter_map(|row| row.content_id).collect();
+    let thumbnails = state.store.thumbnails(auth.team, &contents).await?;
     Ok(Envelope::respond(
         paged(page, |row| {
             let own: Vec<_> = targets
@@ -1697,7 +1699,11 @@ pub async fn list(
                 .filter(|target| target.post_id == row.id)
                 .cloned()
                 .collect();
-            view::post_row(&row, &own, &accounts)
+            let thumbnail = row
+                .content_id
+                .and_then(|id| thumbnails.get(&id))
+                .map(String::as_str);
+            view::post_row(&row, &own, &accounts, thumbnail)
         }),
         axum::http::StatusCode::OK,
     ))
@@ -2279,6 +2285,8 @@ pub async fn calendar(
     let ids: Vec<PostId> = rows.iter().map(|row| row.id).collect();
     let targets = state.store.targets_for(auth.team, &ids).await?;
     let accounts = target_accounts(&state, auth.team, &targets).await?;
+    let contents: Vec<_> = rows.iter().filter_map(|row| row.content_id).collect();
+    let thumbnails = state.store.thumbnails(auth.team, &contents).await?;
 
     let mut days = Vec::new();
     let mut cursor = from;
@@ -2293,6 +2301,8 @@ pub async fn calendar(
             .map(|row| {
                 serde_json::json!({
                     "id": row.id,
+                    "caption": row.caption,
+                    "thumbnailUrl": row.content_id.and_then(|id| thumbnails.get(&id)),
                     "scheduledTime": row.scheduled_time.map(view::stamp),
                     "status": row.status.as_str(),
                     // Without it, many `scheduled` posts would look like they will publish, and a

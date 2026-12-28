@@ -5,6 +5,8 @@
 //! multi-step use case such as `start_studio` rolls back whole on failure. No SQL lives here: every
 //! query is a `looptake-db` function, enforced because `TeamScope::conn` is not public.
 
+use std::collections::HashMap;
+
 use chrono::{DateTime, NaiveDate, Utc};
 use looptake_core::Clock as _;
 use looptake_core::{
@@ -1623,6 +1625,17 @@ impl super::ScheduleStore for PgStore {
         .await?;
         scope.commit().await?;
         Ok(rows)
+    }
+
+    async fn thumbnails(
+        &self,
+        team: TeamId,
+        contents: &[ContentId],
+    ) -> Result<HashMap<ContentId, String>> {
+        let mut scope = self.db.scope(team).await?;
+        let rows = looptake_db::content::thumbnails(&mut scope, contents).await?;
+        scope.commit().await?;
+        Ok(rows.into_iter().collect())
     }
 
     async fn targets_for(

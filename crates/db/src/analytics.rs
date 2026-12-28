@@ -425,10 +425,6 @@ pub struct PostPerformance {
     /// directly in Studio, which has no suggestion behind it.
     pub angle: Option<String>,
     /// The caption the post published with.
-    /// The caption the post published with.
-    ///
-    /// Used by the CSV export, where a row cannot link to `GET /posts/{id}`; not rendered by
-    /// `GET /analytics/posts`.
     pub caption: String,
     /// When this target went live.
     pub published_at: Option<DateTime<Utc>>,

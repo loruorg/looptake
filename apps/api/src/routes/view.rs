@@ -24,6 +24,7 @@ pub fn workspace(
         "logoUrl": row.logo_url,
         "isDefault": row.is_default,
         "archivedAt": row.archived_at.map(stamp),
+        "approvalRequired": row.approval_required,
         "brandRefreshedAt": brand_refreshed_at,
         "createdAt": stamp(row.created_at),
     })
@@ -205,10 +206,13 @@ pub fn post_row(
     row: &looptake_db::posts::Post,
     targets: &[looptake_db::posts::PostTarget],
     accounts: &[looptake_db::accounts::SocialAccount],
+    thumbnail: Option<&str>,
 ) -> Value {
     json!({
         "id": row.id,
         "contentId": row.content_id,
+        "caption": row.caption,
+        "thumbnailUrl": thumbnail,
         "status": row.status.as_str(),
         "renderStatus": row.render_status.as_str(),
         "schedule": row.schedule_kind.as_str(),
@@ -878,6 +882,7 @@ pub fn totals(row: &looptake_db::analytics::Totals, followers: i64) -> Value {
 pub fn performance(row: &looptake_db::analytics::PostPerformance) -> Value {
     json!({
         "postId": row.post_id,
+        "caption": row.caption,
         "platform": row.network,
         "format": row.format.map(looptake_core::Format::as_str),
         "angle": row.angle,

@@ -335,6 +335,10 @@ select id, workspace_id, generation_id, format, deck, render_status, media, outp
   from content
  where id = $1";
 
+const SELECT_THUMBNAILS: &str = "\
+select id, thumbnail_url from content
+ where id = any($1) and thumbnail_url is not null";
+
 // Limited to `ready` and ordered by `created_at`, so the cache lookup finds the oldest
 // successful render, not a failed attempt with the same hash.
 const SELECT_BY_HASH: &str = "\
@@ -503,6 +507,29 @@ pub async fn fetch(scope: &mut TeamScope<'_>, id: ContentId) -> Result<Content> 
         .fetch_one(scope.conn())
         .await?;
     map(&row)
+}
+
+/// The poster frames of several pieces at once, for a listing. A piece without one is left out.
+pub async fn thumbnails(
+    scope: &mut TeamScope<'_>,
+    ids: &[ContentId],
+) -> Result<Vec<(ContentId, String)>> {
+    if ids.is_empty() {
+        return Ok(Vec::new());
+    }
+    let raw: Vec<Uuid> = ids.iter().map(|id| id.as_uuid()).collect();
+    let rows = sqlx::query(SELECT_THUMBNAILS)
+        .bind(&raw)
+        .fetch_all(scope.conn())
+        .await?;
+    rows.iter()
+        .map(|row| {
+            Ok((
+                ContentId::from_uuid(row.col("id")?),
+                row.col("thumbnail_url")?,
+            ))
+        })
+        .collect()
 }
 
 /// The scoped team's earliest *ready* render of this deck, if it has one.
