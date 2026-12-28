@@ -7,7 +7,7 @@
  * network filter). A custom range is a form with an Apply button, validated by
  * `lib/analyticsRange.ts`.
  */
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import { API_V1, ApiError, apiErrorMessage, apiFile, apiRequest, field } from '../../lib/api';
 import { currentWorkspaceId } from '../../lib/workspace';
@@ -42,7 +42,6 @@ import {
   dateTimeLabel,
   dayKey,
   dayMonthLabel,
-  humanise,
   int,
   qs,
   signed,
@@ -137,6 +136,7 @@ interface Overview {
 
 interface PostRow {
   readonly postId: string;
+  readonly caption: string | null;
   /** The account's ViceVox network, as in `PlatformTotal`. */
   readonly platform: string;
   readonly format: string | null;
@@ -235,6 +235,7 @@ function toPostRows(data: unknown): readonly PostRow[] {
     if (postId === null) continue;
     out.push({
       postId,
+      caption: str(item, 'caption'),
       platform: str(item, 'platform') ?? '',
       format: str(item, 'format'),
       angle: str(item, 'angle'),
@@ -654,10 +655,8 @@ function Headline({
         {/* Says when the period reaches back before this brand existed, so those zeros are not misread. */}
         {!data.coverage.complete && data.coverage.since !== null && (
           <p className="lt-note lt-faint" role="note">
-            Looptake has figures for this brand from{' '}
-            <strong>{dateTimeLabel(data.coverage.since)}</strong>. This period starts before that,
-            and the part before it is empty because nothing was being recorded, not because
-            nothing was published. The comparison against the {compareLabel} is earlier still.
+            Looptake has figures from{' '}
+            <strong>{dateTimeLabel(data.coverage.since)}</strong>.
           </p>
         )}
         <div className={state.pending ? 'lt-stats lt-an-stats lt-refreshing' : 'lt-stats lt-an-stats'}>
@@ -836,7 +835,6 @@ function TrendChart({ days }: { readonly days: readonly Day[] }) {
   // lands the labels somewhere between four and five pixels tall.
   const [node, setNode] = useState<HTMLDivElement | null>(null);
   const [width, setWidth] = useState(0);
-  const fillId = `lt-chart-fill-${useId().replace(/:/g, '')}`;
 
   useEffect(() => {
     if (node === null) return;
@@ -879,12 +877,6 @@ function TrendChart({ days }: { readonly days: readonly Day[] }) {
         >
           {/* The column fill. Stop colours come from CSS, since `var()` does not resolve in an
               attribute. */}
-          <defs>
-            <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
-              <stop className="lt-chart-stop-top" offset="0" />
-              <stop className="lt-chart-stop-base" offset="1" />
-            </linearGradient>
-          </defs>
 
           {/* Three gridlines, solid hairlines, one step off the surface. Nothing is read from
               them that the labels do not also say. */}
@@ -917,7 +909,6 @@ function TrendChart({ days }: { readonly days: readonly Day[] }) {
                   <path
                     className="lt-chart-bar"
                     d={path}
-                    fill={`url(#${fillId})`}
                     style={{ '--i': index } as CSSProperties}
                   />
                 )}
@@ -1116,10 +1107,10 @@ function PostsSection({
                 {list.map((post) => (
                   <tr key={`${post.postId}-${post.platform}`}>
                     <td>
-                      <span className="lt-cell-strong lt-mono">{post.postId}</span>
-                      <span className="lt-cell-sub">
-                        {post.angle ?? (post.format ? humanise(post.format) : 'No angle recorded')}
-                      </span>
+                      <a className="lt-cell-strong lt-an-post" href={`/app/posts?post=${encodeURIComponent(post.postId)}`}>
+                        {post.caption ?? 'No caption'}
+                      </a>
+                      {post.angle && <span className="lt-cell-sub">{post.angle}</span>}
                     </td>
                     <td>
                       <span className="lt-plat-cell">
@@ -1372,9 +1363,7 @@ function ShareSection({
           Share these numbers
         </h2>
         <p className="lt-label lt-faint">
-          A signed link that shows one brand&apos;s published figures for one fixed period to
-          somebody with no Looptake account: no calendar, no drafts, no accounts, no team name, and
-          no way for them to widen the range.
+          A link to these figures for someone without an account.
         </p>
       </div>
 
@@ -1432,8 +1421,7 @@ function ShareSection({
             aria-describedby="lt-share-label-hint"
           />
           <p className="lt-field-hint lt-faint" id="lt-share-label-hint">
-            Required. Whoever opens the link has no account, so this label is the only record of who
-            was sent it.
+            For your own record.
           </p>
         </div>
 
@@ -1457,9 +1445,7 @@ function ShareSection({
         </div>
 
         <p className="lt-field-hint lt-faint lt-an-share-scope">
-          The link will cover {windowLabel}, which is the period this screen is showing, across
-          every network. The network filter above changes this screen and the CSV; it does not
-          change what a link shows.
+          It covers {windowLabel}, on every network.
         </p>
 
         {fieldError !== null && (
@@ -1482,19 +1468,7 @@ function ShareSection({
         </div>
       </form>
 
-      <div className="lt-note">
-        <p>
-          <strong>Looptake cannot list the report links that already exist.</strong> The API makes one
-          and revokes one by id, and there is no endpoint that reads them back, so what follows is
-          only what this browser made in this sitting. Reloading loses the list, and a link a
-          colleague made never appears in it.
-        </p>
-        <p>
-          A stored copy is not offered instead, because a list kept in the browser would go on
-          claiming a link is live after somebody else revoked it or after it expired, and revoking
-          from a list that disagrees with the server is worse than having none.
-        </p>
-      </div>
+      <p className="lt-field-hint lt-faint">Links you make here stay in this list until you leave the page.</p>
 
       {revokeError != null && (
         <Failed error={revokeError} title="That link was not revoked, so it still works." />

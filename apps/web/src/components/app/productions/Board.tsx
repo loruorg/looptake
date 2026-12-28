@@ -251,11 +251,11 @@ export default function Board() {
             type="button"
             role="tab"
             aria-selected={shown === entry.id}
+            aria-keyshortcuts={entry.key}
             className="lt-pr-tab"
             onClick={() => setTab(entry.id)}
           >
             {entry.label}
-            <kbd className="lt-faint">{entry.key}</kbd>
           </button>
         ))}
       </div>

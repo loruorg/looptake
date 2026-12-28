@@ -75,19 +75,19 @@ const GROUPS: readonly { readonly id: GroupId; readonly title: string; readonly 
     id: 'brand',
     title: 'Nothing required',
     blurb:
-      'Written from the brand context Looptake read off your website. A prompt steers one; leaving it out is a valid choice.',
+      'Written from your brand. Add a prompt if you want to steer it.',
   },
   {
     id: 'script',
     title: 'You write the script',
     blurb:
-      'A presenter delivers your words. Write them the way you would say them out loud, not the way you would write them down.',
+      'A presenter says your words. Write them as you speak.',
   },
   {
     id: 'media',
     title: 'You bring the footage',
     blurb:
-      'These build on files you already have. Every URL has to be publicly reachable when you press the button, because that is when Looptake fetches it.',
+      'Made from your files. Each URL must be public.',
   },
 ];
 
@@ -797,9 +797,7 @@ export default function Studio() {
         <div>
           <h1>Content studio</h1>
           <p>
-            {STUDIO_ENDPOINT_COUNT} renders that generate media. Each one uses part of your plan,
-            says how much before you press anything, and uses nothing if it fails. Nothing here
-            publishes to an account.
+            {STUDIO_ENDPOINT_COUNT} formats. You see the price before a render starts, and a failed render costs nothing.
           </p>
         </div>
       </header>
@@ -818,9 +816,6 @@ export default function Studio() {
           ) : (
             <span className="lt-studio-figure lt-studio-unknown">Unknown</span>
           )}
-          <span className="lt-label lt-faint">
-            Re-read after every render
-          </span>
         </p>
 
         <div
@@ -845,8 +840,7 @@ export default function Studio() {
               </p>
             ) : (
               <p className="lt-label lt-faint">
-                No render is running. Nothing runs until you confirm, and a render that fails uses
-                nothing.
+                No render is running.
               </p>
             )
           ) : (

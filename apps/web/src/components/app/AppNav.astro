@@ -3,10 +3,10 @@
  * The app's frame: a top bar of tools and a sidebar of the other sections.
  *
  * The bar holds Home, Create (the Lab), Productions, three menus (Image, Video, Audio) that open
- * on hover or focus with their tools, their featured models and a loop, then single tools that
- * leave the bar as it narrows, then search, the usage pill and the account menu. The sidebar holds
- * the workspace and the Productions, Shorts, Publish and Library sections. Under 64rem the bar
- * gets a second row of tool chips and the sidebar is a drawer.
+ * on hover or focus with their tools, their featured models and a loop, then search, the usage pill
+ * and the account menu. The sidebar holds the workspace and the Productions, Shorts, Publish and
+ * Library sections. Under 64rem the sidebar is a drawer, and the Lab gets a second row of tool
+ * chips.
  *
  * Rendered by the layout on every signed-in screen. Sign-out is a POST button, never a link
  * (prefetchers follow links). The current item has `aria-current="page"` plus weight and a fill,
@@ -15,7 +15,7 @@
 import WorkspaceBar from './WorkspaceBar.tsx';
 import Wordmark from '../Wordmark.astro';
 import Icon from './Icon.astro';
-import { ACCOUNT_LINKS, BAR_GROUPS, BAR_TOOLS, NAV_GROUPS, TOOLS, TOOLS_BY_ID, type NavItem, type Tool } from '../../data/appTools';
+import { ACCOUNT_LINKS, BAR_GROUPS, NAV_GROUPS, TOOLS, TOOLS_BY_ID, type NavItem, type Tool } from '../../data/appTools';
 import { TOOL_MEDIA } from '../../data/toolMedia';
 import { CATALOG } from '../../data/catalog.gen';
 import { SESSION_API } from '../../lib/api';
@@ -70,10 +70,8 @@ const MENUS = BAR_GROUPS.map((group) => ({
   loop: TOOL_MEDIA[group.media],
 }));
 
-const SINGLES = BAR_TOOLS.map((entry) => ({ ...tool(entry.id), hideBelow: entry.hideBelow }));
-
-/** Phones get every tool as a chip, Home first. */
-const STRIP = [{ id: 'explore', label: 'Home', href: '/app', icon: 'explore' as const, pastel: undefined, mode: undefined }, ...TOOLS.filter((entry) => entry.id !== 'lab'), LAB];
+/** On a phone the Lab shows every tool as a chip. */
+const STRIP = [LAB, ...TOOLS.filter((entry) => entry.id !== 'lab')];
 ---
 
 <header class="lt-bar">
@@ -91,7 +89,6 @@ const STRIP = [{ id: 'explore', label: 'Home', href: '/app', icon: 'explore' as 
         </li>
         <li>
           <a class="lt-bar-link" href={LAB.href} data-tools="lab" data-pastel={LAB.pastel}>
-            <span class="lt-bar-dot" aria-hidden="true"></span>
             {LAB.label}
           </a>
         </li>
@@ -111,7 +108,6 @@ const STRIP = [{ id: 'explore', label: 'Home', href: '/app', icon: 'explore' as 
           MENUS.map((menu) => (
             <li class="lt-bar-menu" data-menu={menu.id}>
               <a class="lt-bar-link" href={menu.href} data-tools={menu.tools.join(' ')} data-pastel={menu.pastel} aria-haspopup="true">
-                <span class="lt-bar-dot" aria-hidden="true" />
                 {menu.label}
                 <Icon name="chevron" size={11} class="lt-bar-caret" />
               </a>
@@ -159,17 +155,6 @@ const STRIP = [{ id: 'explore', label: 'Home', href: '/app', icon: 'explore' as 
                   </figcaption>
                 </figure>
               </div>
-            </li>
-          ))
-        }
-        <li class="lt-bar-rule" aria-hidden="true"></li>
-        {
-          SINGLES.map((item) => (
-            <li data-hide-below={item.hideBelow}>
-              <a class="lt-bar-link" href={item.href} data-tools={item.id} data-pastel={item.pastel}>
-                <span class="lt-bar-dot" aria-hidden="true" />
-                {item.label}
-              </a>
             </li>
           ))
         }
@@ -229,24 +214,20 @@ const STRIP = [{ id: 'explore', label: 'Home', href: '/app', icon: 'explore' as 
     </span>
   </div>
 
-  <nav class="lt-bar-strip" aria-label="Tools">
-    {
-      STRIP.map((item) => (
-        <a
-          class="lt-bar-chip"
-          href={item.href}
-          data-tools={item.id}
-          data-pastel={item.pastel}
-          aria-current={item.id === 'explore' && path === '/app' ? 'page' : undefined}
-        >
-          <span class="lt-bar-chip-glyph" aria-hidden="true">
-            <Icon name={item.icon} size={13} />
-          </span>
-          {item.label}
-        </a>
-      ))
-    }
-  </nav>
+  {
+    path === '/app/lab' && (
+      <nav class="lt-bar-strip" aria-label="Tools">
+        {STRIP.map((item) => (
+          <a class="lt-bar-chip" href={item.href} data-tools={item.id}>
+            <span class="lt-bar-chip-glyph" aria-hidden="true">
+              <Icon name={item.icon} size={13} />
+            </span>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    )
+  }
 </header>
 
 <div class="lt-side-scrim" data-lt-drawer-close hidden></div>

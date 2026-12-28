@@ -13,6 +13,9 @@ export type MediaKind = 'image' | 'video' | 'audio';
 /** A document event whose `detail` is a {@link LabSource}: the Lab on the page fills it in. */
 export const SOURCE_EVENT = 'lt:lab-source';
 
+/** A document event whose `detail` is a run: the Lab on the page shows its takes in Compare. */
+export const OPEN_RUN_EVENT = 'lt:lab-open-run';
+
 /** What the file is to the tool it opens in. */
 export type SourceRole =
   | 'firstFrame'

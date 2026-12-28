@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  OPEN_RUN_EVENT,
   SOURCE_EVENT,
   SOURCE_URL_MAX,
   kindOfUrl,
@@ -120,6 +121,7 @@ test('the extension names the kind of file', () => {
 
 test('the event the history sends to the Lab is the app’s own', () => {
   assert.match(SOURCE_EVENT, /^lt:[a-z-]+$/);
+  assert.match(OPEN_RUN_EVENT, /^lt:[a-z-]+$/);
 });
 
 test('the Lab reads back the link it made', () => {

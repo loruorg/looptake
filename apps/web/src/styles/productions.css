@@ -228,8 +228,16 @@
   align-items: center;
 }
 
+/* The change request and its button stay on one line. */
+.lt-pr-revise {
+  flex: 1 1 24rem;
+  flex-wrap: nowrap;
+  max-width: 36rem;
+}
+
 .lt-pr-revise .lt-input {
-  min-width: min(28rem, 100%);
+  flex: 1;
+  min-width: 0;
 }
 
 .lt-pr-tabs {

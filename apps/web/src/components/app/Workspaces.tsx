@@ -37,6 +37,7 @@ interface WorkspaceRow {
   /** Null while the workspace still accepts work. `GET /workspaces` returns archived rows too. */
   readonly archivedAt: string | null;
   readonly brandRefreshedAt: string | null;
+  readonly approvalRequired: boolean;
 }
 
 /** Which lifecycle call a confirm is standing in front of. */
@@ -76,6 +77,7 @@ function toRows(data: unknown): readonly WorkspaceRow[] {
       isDefault: bool(item, 'isDefault'),
       archivedAt: str(item, 'archivedAt'),
       brandRefreshedAt: str(item, 'brandRefreshedAt'),
+      approvalRequired: bool(item, 'approvalRequired', false),
     });
   }
   return out;
@@ -458,12 +460,14 @@ export default function Workspaces() {
       {current !== null && seat.data !== null && (
         <section aria-labelledby="lt-ws-approval">
           <div className="lt-section-head">
-            <h2 id="lt-ws-approval">Approvals: {current.name}</h2>
+            <h2 id="lt-ws-approval">Approvals</h2>
           </div>
           <ApprovalSwitch
             workspaceId={current.id}
+            key={current.id}
             workspaceName={current.name}
             role={seat.data}
+            required={(list.data ?? []).find((row) => row.id === current.id)?.approvalRequired ?? false}
           />
         </section>
       )}

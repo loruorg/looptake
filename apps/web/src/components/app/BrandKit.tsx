@@ -116,7 +116,7 @@ function ColorField({ id, label, value, onChange }: ColorProps) {
   return (
     <div className="lt-field">
       <label htmlFor={id}>{label}</label>
-      <div className="lt-color">
+      <div className="lt-color" data-empty={valid ? undefined : 'true'}>
         <input
           type="color"
           aria-label={`Pick ${label.toLowerCase()}`}

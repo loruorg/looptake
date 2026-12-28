@@ -1,6 +1,6 @@
 /**
  * The Lab, or a note for a tool it cannot run yet. A tool card links `?mode=<tool>`; when the Lab
- * has no such mode, the screen shows the tool's guide (above, from `ToolGuide`), this note with the
+ * has no such mode, the screen shows the tool's guide (below, from `ToolGuide`), this note with the
  * tool's loop, and the tools that work today. Never the Lab's form under another tool's name.
  */
 import { useEffect, useRef, useState } from 'react';
@@ -37,7 +37,7 @@ function ComingSoon({ tool }: { readonly tool: Tool }) {
         </span>
         <h1 id="lt-soon-title">{tool.label}</h1>
         <p>
-          {tool.line}. It is not in the Lab yet. The steps above show how it works. Until it lands, this
+          {tool.line}. It is not in the Lab yet. The steps below show how it works. Until it lands, this
           does the job:
         </p>
         <div className="lt-cluster">

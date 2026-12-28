@@ -336,10 +336,10 @@ export default function Approvals() {
       );
       fresh = parsePost(data);
     } catch {
-      return 'That decision was refused and re-reading the post also failed. Reload the queue before pressing anything else.';
+      return 'That decision was refused and re-reading the post also failed. Refresh before pressing anything else.';
     }
     if (fresh === null) {
-      return 'That decision was refused, and this post could not be read back. Reload the queue.';
+      return 'That decision was refused, and this post could not be read back. Refresh.';
     }
 
     /*
@@ -351,13 +351,13 @@ export default function Approvals() {
 
     const now = approvalState(fresh.approval);
     if (now === null) {
-      return 'This post no longer carries an approval to decide, so it publishes at its time like any other. Reload the queue.';
+      return 'This post no longer carries an approval to decide, so it publishes at its time like any other. Refresh.';
     }
     if (now !== approvalState(post.approval)) {
       const word = approvalWord(fresh.approval);
-      return `Somebody else got here first: it now reads ${word?.label ?? now}. Reload the queue to work from what they said.`;
+      return `Somebody else got here first: it now reads ${word?.label ?? now}. Refresh to work from what they said.`;
     }
-    return 'Looptake refused that decision and the post has not moved. Reload the queue and look at the state it is in.';
+    return 'Looptake refused that decision and the post has not moved. Refresh and look at the state it is in.';
   }, []);
 
   const send = useCallback(
@@ -475,16 +475,7 @@ export default function Approvals() {
         <div>
           <h1>Approvals</h1>
           <p>
-            Everything waiting on a decision, oldest slot first. A post that needs approving does
-            not fail at its time and does not warn anybody: it sits in the calendar and never goes
-            out, so this queue is the only place it becomes visible.{' '}
-            {localZone ? (
-              <>
-                Times are shown in <strong>{localZone}</strong>.
-              </>
-            ) : (
-              'Times are shown in your own timezone.'
-            )}
+            Posts that wait for a decision, oldest first. They publish only after you approve them.
           </p>
         </div>
         <button
@@ -495,31 +486,13 @@ export default function Approvals() {
             setReloadToken((n) => n + 1);
           }}
         >
-          Reload the queue
+          Refresh
         </button>
       </div>
 
       <p className="lt-sr-only" role="status">
         {announcement}
       </p>
-
-      {/* The cost of approving, stated once here rather than confirmed on every row. */}
-      <div className="lt-note lt-ap-rules">
-        <p>
-          <strong>Nothing un-approves a post.</strong> There is no control here or in the API that
-          withdraws a decision, and the stop afterwards is cancelling the post while it is still
-          scheduled. One thing does send an approved post back to this queue: <strong>moving it to
-          a different time</strong>. A decision is about a post at a time, so the post returns as
-          pending and somebody has to release it again, which is reachable by anyone who can edit
-          posts, not only by somebody who can approve. Rejecting is not final, but only
-          somebody who can approve may re-open it, so the author cannot undo a refusal on their own.
-        </p>
-        <p>
-          Every decision here names the person who made it. No API key can approve a post whatever
-          scopes it holds, because a key acts for a team and a decision has to name a human, so
-          there is no scripted or agent path to this queue.
-        </p>
-      </div>
 
       {team.error != null && team.data === null && (
         <Failed
@@ -545,8 +518,8 @@ export default function Approvals() {
         </h2>
         {model && (
           <p className="lt-label lt-faint">
-            <span className="lt-num">{count(waiting)}</span> undecided in the{' '}
-            <span className="lt-num">{count(model.scanned)}</span> posts read
+            <span className="lt-num">{count(waiting)}</span> in the last{' '}
+            <span className="lt-num">{count(model.scanned)}</span> posts
             {model.truncated && (
               <>
                 {'. '}The scan stopped at its ceiling of{' '}
@@ -772,7 +745,7 @@ function QueueRow({
       </div>
 
       <div className="lt-ap-body">
-        <p className="lt-ap-caption">{post.caption ?? post.format ?? 'This post carries no caption yet.'}</p>
+        <p className="lt-ap-caption">{post.caption ?? post.format ?? 'No caption'}</p>
 
         {post.hashtags.length > 0 && (
           <p className="lt-label lt-faint lt-ap-tags">{post.hashtags.join(' ')}</p>
@@ -790,7 +763,7 @@ function QueueRow({
           )}
           {word && <span className={badgeClass(word.tone)}>{word.label}</span>}
           <span className={badgeClass(statusWord.tone)}>{statusWord.label}</span>
-          {renderWord && <span className={badgeClass(renderWord.tone)}>{renderWord.label}</span>}
+          {renderWord && post.renderStatus !== 'ready' && <span className={badgeClass(renderWord.tone)}>{renderWord.label}</span>}
           {post.automationId && <span className="lt-label lt-faint">From an automation</span>}
         </p>
 
@@ -816,15 +789,13 @@ function QueueRow({
 
         {late && (
           <p className="lt-label lt-faint lt-ap-late">
-            This time has already passed and nothing published, because nobody had approved it.
-            Approving now sends it immediately rather than waiting for another slot.
+            This time has passed. If you approve the post now, it publishes at once.
           </p>
         )}
 
         {post.renderStatus !== null && post.renderStatus !== 'ready' && (
           <p className="lt-label lt-faint">
-            The video does not exist yet, so approving this is approving a description of one. It
-            publishes when the render finishes.
+            The video is not rendered yet. The post publishes when it is.
           </p>
         )}
 
@@ -835,17 +806,13 @@ function QueueRow({
           </div>
         )}
 
-        <p className="lt-label lt-faint">
+        <p className="lt-ap-more">
           <a href={`/app/posts?post=${encodeURIComponent(post.id)}`}>
-            Open this post
-            <span className="lt-sr-only"> in the post list</span>
+            Open
+            <span className="lt-sr-only"> this post in the post list</span>
           </a>
-        </p>
-
-        <p className="lt-label">
           <button
             type="button"
-            className="lt-btn lt-btn-ghost lt-btn-sm"
             aria-expanded={commentsOpen}
             onClick={() => setCommentsOpen((open) => !open)}
           >
@@ -1100,9 +1067,7 @@ function ReviewLinks({
           Review links
         </h2>
         <p className="lt-label lt-faint">
-          A signed link that lets somebody with no Looptake account approve or reject exactly the
-          posts you send them, and see nothing else about the workspace: no accounts, no analytics,
-          no other posts, no team name.
+          A link for a reviewer without an account. They see only the posts you send, and approve or reject them.
         </p>
       </div>
 
@@ -1183,8 +1148,7 @@ function ReviewLinks({
                 aria-describedby="lt-ap-label-hint"
               />
               <p className="lt-field-hint lt-faint" id="lt-ap-label-hint">
-                Required, and it is what the decision is recorded against: an external reviewer has
-                no account, so this label is the only name their approval can carry.
+                Their decision is saved under this name.
               </p>
             </div>
 

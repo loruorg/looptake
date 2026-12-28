@@ -113,20 +113,6 @@ export const BAR_GROUPS: readonly BarGroup[] = [
   { id: 'audio', label: 'Audio', href: '/app/lab?mode=speech', icon: 'audio', pastel: 'mint', tools: ['speech', 'voice', 'music'], kinds: ['speech', 'music'], media: 'voice' },
 ];
 
-/**
- * Tools the top bar also shows on their own, after the menus. `hideBelow` is the width in rem
- * under which the item leaves the bar; it stays in its menu and in the palette.
- */
-export const BAR_TOOLS: readonly { readonly id: ToolId; readonly hideBelow?: 80 | 90 | 100 }[] = [
-  { id: 'lipsync', hideBelow: 80 },
-  { id: 'remix', hideBelow: 80 },
-  { id: 'faceswap', hideBelow: 80 },
-  { id: 'influencer', hideBelow: 90 },
-  { id: 'caption', hideBelow: 90 },
-  { id: 'upscale', hideBelow: 90 },
-  { id: 'dub', hideBelow: 100 },
-];
-
 /** A sidebar entry. `covers` lists other screens that light it. */
 export interface NavItem {
   readonly id: string;

@@ -320,9 +320,7 @@ export default function ApiKeys() {
           <Loading label="Loading API keys" rows={2} />
         ) : keys.length === 0 ? (
           <Empty title="No keys yet">
-            A key lets a script, the CLI or an agent act on this team without a password. Create
-            one below with the narrowest set of scopes that does the job: a key that only reads
-            analytics cannot publish, whatever happens to it.
+            A key lets a script, the CLI or an agent act for this team.
           </Empty>
         ) : (
           <ul className={state.pending ? 'lt-rows lt-settings-list lt-refreshing' : 'lt-rows lt-settings-list'}>
@@ -489,8 +487,7 @@ export default function ApiKeys() {
               </p>
             ) : (
               <p className="lt-field-hint lt-faint" id="lt-key-name-hint">
-                Name it after the thing that holds it, not after what it does. When a key has to
-                be revoked in a hurry, the useful question is which machine goes quiet.
+                Name the machine or app that uses it.
               </p>
             )}
           </div>
@@ -498,10 +495,7 @@ export default function ApiKeys() {
           <fieldset className="lt-scopes lt-key-env">
             <legend>Environment</legend>
             <p className="lt-field-hint lt-faint lt-scopes-lede">
-              A test key does everything a live one does: it generates, renders, schedules and
-              settles. The one thing it never does is reach a platform. Its posts are recorded as
-              published and nothing appears on a real account, which makes it the right key to
-              hand an agent or a CI job first.
+              A test key works like a live one, but its posts never reach a real account.
             </p>
             <div className="lt-scope-group">
               {(
@@ -539,16 +533,9 @@ export default function ApiKeys() {
           <fieldset className="lt-scopes">
             <legend>Scopes</legend>
             <p className="lt-field-hint lt-faint lt-scopes-lede">
-              Nothing is selected. Choose only what this key has to do: scopes cannot be added to
-              a key later, and a key with none can still call{' '}
-              <code className="lt-mono">GET /me</code> to prove it is valid.
+              Choose only what this key needs.
             </p>
-            {/* Says why `posts:approve` is not offered. */}
-            <p className="lt-field-hint lt-faint lt-scopes-lede">
-              Approving a post is not on this list. A decision has to name the person who made it,
-              and a key acts for a team, so no key can approve whatever scopes it holds. Reviewers
-              approve while signed in, or through a review link you send them.
-            </p>
+            <p className="lt-field-hint lt-faint lt-scopes-lede">A key cannot approve posts. Only a person can.</p>
 
             <div className="lt-row-actions lt-scopes-presets">
               <button

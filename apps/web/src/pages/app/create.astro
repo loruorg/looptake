@@ -53,11 +53,12 @@ import '../../styles/app-screen.css';
   .lt-create-chip {
     display: inline-flex;
     align-items: center;
-    padding: var(--lt-space-2) var(--lt-space-1);
-    border-radius: var(--lt-radius-xs);
+    min-height: 1.875rem;
+    padding: 0 var(--lt-space-3);
+    border-radius: var(--lt-radius-pill);
     cursor: pointer;
-    font-family: var(--lt-font-mono);
-    color: var(--lt-ink-faint);
+    font-weight: 500;
+    color: var(--lt-ink-dim);
   }
 
   .lt-create-chip input {
@@ -67,6 +68,7 @@ import '../../styles/app-screen.css';
   }
 
   .lt-create-chip[data-on='true'] {
+    background: var(--lt-bg);
     color: var(--lt-ink);
   }
 

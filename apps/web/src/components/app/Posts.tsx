@@ -188,6 +188,10 @@ const DECLARATION_LABEL: Readonly<Record<DeclarationField, string>> = {
   brandOrganic: 'Promotes your own business (TikTok)',
 };
 
+/** What a person calls the post. */
+const titleOf = (post: PostView) => post.caption ?? post.format ?? 'No caption';
+const quoted = (post: PostView) => `“${titleOf(post)}”`;
+
 export default function Posts() {
   const [form, setForm] = useState<Query>(EMPTY_QUERY);
   const [query, setQuery] = useState<Query>(EMPTY_QUERY);
@@ -442,7 +446,7 @@ export default function Posts() {
           // than patched from a guess.
           setMoving(null);
           setReloadToken((n) => n + 1);
-          setAnnouncement(`Post ${post.id} was moved. Reloading the list to show its new time.`);
+          setAnnouncement(`${quoted(post)} was moved. Reloading the list to show its new time.`);
           return;
         }
         patchPostFields(post.id, {
@@ -458,7 +462,7 @@ export default function Posts() {
         const reopened =
           approvalState(post.approval) === 'approved' && approvalState(moved.approval) === 'pending';
         setAnnouncement(
-          `Post ${post.id} now publishes ${formatStamp(moved.scheduledTime, moved.timezone ?? postZone) ?? 'at its new time'}.` +
+          `${quoted(post)} now publishes ${formatStamp(moved.scheduledTime, moved.timezone ?? postZone) ?? 'at its new time'}.` +
             (reopened ? ' Its approval was re-opened, so it will not publish until somebody agrees again.' : ''),
         );
         queueMicrotask(() => document.getElementById(`lt-post-move-${post.id}`)?.focus());
@@ -522,7 +526,7 @@ export default function Posts() {
           // list is reloaded rather than patched from a guess — the same answer the move gives.
           setEditing(null);
           setReloadToken((n) => n + 1);
-          setAnnouncement(`Post ${post.id} was edited. Reloading the list to show its new text.`);
+          setAnnouncement(`${quoted(post)} was edited. Reloading the list to show its new text.`);
           return;
         }
         patchPostFields(post.id, {
@@ -538,7 +542,7 @@ export default function Posts() {
         const reopened =
           approvalState(post.approval) === 'approved' && approvalState(saved.approval) === 'pending';
         setAnnouncement(
-          `Post ${post.id} now reads: ${saved.caption ?? 'no caption'}.` +
+          `${quoted(post)} now reads: ${saved.caption ?? 'no caption'}.` +
             (reopened
               ? ' Its approval was re-opened, so it will not publish until somebody agrees to the new text.'
               : ''),
@@ -565,7 +569,7 @@ export default function Posts() {
         await apiRequest<unknown>('DELETE', `${API_V1}/posts/${encodeURIComponent(post.id)}`);
         patchPost(post.id, 'cancelled');
         setConfirming(null);
-        setAnnouncement(`Post ${post.id} is cancelled. It will not publish.`);
+        setAnnouncement(`${quoted(post)} is cancelled. It will not publish.`);
         // Return focus to the control that started this, now disabled with its reason, so a
         // keyboard user is not dropped at the top of the page.
         queueMicrotask(() => document.getElementById(`lt-post-cancel-${post.id}`)?.focus());
@@ -600,7 +604,7 @@ export default function Posts() {
         const released = parsePost(data);
         if (!released) {
           setReloadToken((n) => n + 1);
-          setAnnouncement(`Post ${post.id} was published. Reloading the list to show where it went.`);
+          setAnnouncement(`${quoted(post)} was published. Reloading the list to show where it went.`);
           return;
         }
         patchPostFields(post.id, {
@@ -615,12 +619,12 @@ export default function Posts() {
         const waiting = isUndecided(released.approval);
         setAnnouncement(
           released.status === 'scheduled'
-            ? `Post ${post.id} is released and publishes ${formatStamp(released.scheduledTime, released.timezone ?? zone) ?? 'at the time on it'}.`
-            : `Post ${post.id} is released and publishes as soon as its render finishes.`,
+            ? `${quoted(post)} is released and publishes ${formatStamp(released.scheduledTime, released.timezone ?? zone) ?? 'at the time on it'}.`
+            : `${quoted(post)} is released and publishes as soon as its render finishes.`,
         );
         if (waiting) {
           setAnnouncement(
-            `Post ${post.id} is released, and it will not publish until somebody with approval rights agrees.`,
+            `${quoted(post)} is released, and it will not publish until somebody with approval rights agrees.`,
           );
         }
         queueMicrotask(() => document.getElementById(`lt-post-publish-${post.id}`)?.focus());
@@ -684,8 +688,7 @@ export default function Posts() {
         <div>
           <h1>Posts</h1>
           <p>
-            Every post and what it did on each account. Open a row for the permalinks, the errors
-            and the analytics the platforms reported.{' '}
+            Every post, and what it did on each account.{' '}
             {localZone ? (
               <>
                 Times are shown in <strong>{localZone}</strong>.
@@ -785,9 +788,8 @@ export default function Posts() {
         <div className="lt-alert lt-posts-waiting" role="note">
           <p>
             {undecidedHere} post
-            {undecidedHere === 1 ? ' on this page is' : 's on this page are'} waiting on a decision.
-            Until somebody makes it, they pass their scheduled times without publishing and without
-            failing. <a href="/app/approvals">Open the approval queue</a>.
+            {undecidedHere === 1 ? ' waits' : 's wait'} for approval and will not publish before it.{' '}
+            <a href="/app/approvals">Open the approval queue</a>.
           </p>
         </div>
       )}
@@ -947,7 +949,7 @@ export default function Posts() {
                           />
                         </svg>
                         <span className="lt-sr-only">
-                          {open ? 'Hide' : 'Show'} the per-account results for {post.id}
+                          {open ? 'Hide' : 'Show'} the results for {titleOf(post)}
                         </span>
                       </button>
                     </td>
@@ -970,9 +972,8 @@ export default function Posts() {
                         </span>
                         <span>
                           <span className="lt-post-caption">
-                            {post.caption ?? post.format ?? 'Untitled post'}
+                            {titleOf(post)}
                           </span>
-                          <span className="lt-label lt-faint lt-mono lt-post-id">{post.id}</span>
                         </span>
                       </div>
                     </td>
@@ -987,7 +988,7 @@ export default function Posts() {
                     <td>
                       <span className="lt-post-badges">
                         <span className={badgeClass(word.tone)}>{word.label}</span>
-                        {renderWord && (
+                        {renderWord && post.renderStatus !== 'ready' && (
                           <span className={badgeClass(renderWord.tone)}>{renderWord.label}</span>
                         )}
                         {/* The approval word, when the payload carried one. No badge means nothing is waiting. */}

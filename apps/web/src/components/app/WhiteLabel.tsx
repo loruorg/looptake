@@ -195,7 +195,7 @@ export default function WhiteLabel() {
         </div>
         <div className="lt-field">
           <label htmlFor="lt-wl-accent">Accent colour</label>
-          <div className="lt-color">
+          <div className="lt-color" data-empty={value.accentColor.trim() === '' ? 'true' : undefined}>
             <input
               type="color"
               aria-label="Pick the accent colour"

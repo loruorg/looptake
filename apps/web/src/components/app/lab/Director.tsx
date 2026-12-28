@@ -507,9 +507,6 @@ export default function Director(props: Props) {
         </fieldset>
       </div>
 
-      {props.recipes}
-      {props.effects}
-
       <form
         className="lt-lab-idea"
         onSubmit={(event) => {
@@ -552,6 +549,14 @@ export default function Director(props: Props) {
           </p>
         )}
       </form>
+
+      {(props.recipes || props.effects) && (
+        <details className="lt-lab-preview">
+          <summary>Start from a recipe or an effect</summary>
+          {props.recipes}
+          {props.effects}
+        </details>
+      )}
 
       {props.twist && <TwistMeter twist={props.twist} onRaise={props.onRaise} busy={props.composing} />}
 

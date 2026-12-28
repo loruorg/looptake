@@ -42,16 +42,6 @@ import '../../styles/app-screen.css';
     background: var(--lt-surface);
   }
 
-  .lt-dash-screen .lt-dash-hero::before {
-    content: '';
-    position: absolute;
-    inset: -20%;
-    z-index: -1;
-    background: var(--lt-bg);
-    opacity: 0.4;
-    filter: blur(28px);
-  }
-
   .lt-dash-hero-text {
     display: grid;
     gap: var(--lt-space-1);
@@ -75,7 +65,7 @@ import '../../styles/app-screen.css';
   }
 
   .lt-dash-screen .lt-dash-done {
-    background: linear-gradient(90deg, var(--lt-muted), var(--lt-muted), var(--lt-muted));
+    background: var(--lt-muted);
   }
 
   .lt-dash-count {
@@ -117,19 +107,7 @@ import '../../styles/app-screen.css';
     object-fit: cover;
   }
 
-  .lt-dash-card figcaption {
-    position: absolute;
-    left: 50%;
-    bottom: var(--lt-space-2);
-    transform: translateX(-50%);
-    font-size: 0.625rem;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    .lt-dash-screen .lt-dash-hero::before {
-      animation: lt-state-drift 18s var(--lt-ease-in-out) infinite alternate;
-    }
-
     .lt-dash-card {
       animation: lt-fan-in var(--lt-dur-slow) var(--lt-ease-spring) both;
       animation-delay: calc(160ms + (var(--i) + 1) * 70ms);
@@ -344,242 +322,106 @@ import '../../styles/app-screen.css';
 
   /* ── the board ──────────────────────────────────────────────────────── */
 
-  .lt-dash-screen .lt-dash-board {
+  .lt-dash-todo {
     display: grid;
-    gap: var(--lt-space-4);
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    align-items: stretch;
-  }
-
-  .lt-dash-card-next {
-    grid-column: span 4;
-  }
-
-  .lt-dash-card-credits {
-    grid-column: span 2;
-  }
-
-  .lt-dash-card-render,
-  .lt-dash-card-best {
-    grid-column: span 3;
-  }
-
-  .lt-dash-card-lab {
-    grid-column: 1 / -1;
-  }
-
-  .lt-dash-screen .lt-dash-board .lt-panel {
-    display: grid;
-    gap: var(--lt-space-3);
-    align-content: start;
-    padding: var(--lt-space-4) var(--lt-space-5);
-  }
-
-  .lt-dash-screen .lt-dash-board .lt-section-head {
-    align-items: center;
-    margin-bottom: 0;
-  }
-
-  .lt-dash-screen .lt-dash-board .lt-section-head h2 {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--lt-space-2);
-    font-size: var(--lt-step-ui);
-    font-weight: 600;
-    letter-spacing: 0;
-  }
-
-  .lt-dash-screen .lt-dash-board .lt-panel p {
     margin: 0;
-    max-width: var(--lt-measure);
+    padding: var(--lt-space-1) var(--lt-space-5);
+    list-style: none;
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
   }
 
-  .lt-dash-screen .lt-dash-link {
-    color: var(--lt-ink-dim);
+  .lt-dash-todo li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lt-space-4);
+    min-height: 2.75rem;
+  }
+
+  .lt-dash-todo a,
+  .lt-dash-link {
     font-weight: 500;
-    text-decoration: none;
-    transition: color var(--lt-dur-fast) var(--lt-ease-move);
-  }
-
-  .lt-dash-screen .lt-dash-link:hover {
     color: var(--lt-ink);
-    text-decoration: underline;
     text-underline-offset: 3px;
   }
 
-  .lt-dash-screen .lt-dash-board .lt-stat-value {
-    /* A timestamp is longer than a number and must not run off the panel. */
-    text-wrap: balance;
-  }
-
-  .lt-dash-sub {
-    color: var(--lt-ink-dim);
-  }
-
-  /* Next up, once there is a next: the hero of the board, on a sky wash. Text on it is ink or
-     the secondary ink only. */
-  .lt-dash-screen .lt-dash-card-next[data-filled='true'] {
-    background:
-      radial-gradient(60% 120% at 100% 0%, color-mix(in oklab, var(--lt-surface) 80%, transparent), transparent 70%),
-      linear-gradient(135deg, var(--lt-surface), color-mix(in oklab, var(--lt-surface) 30%, var(--lt-bg)) 70%);
-  }
-
-  /* The month's usage: a faint mint wash, and the figure held to the foot of the card when its row is
-     taller than it. */
-  .lt-dash-screen .lt-dash-board .lt-dash-card-credits {
-    align-content: space-between;
-    background: linear-gradient(160deg, color-mix(in oklab, var(--lt-surface) 45%, var(--lt-bg)), var(--lt-bg) 60%);
-  }
-
-  .lt-dash-credit-body {
+  /* The next posts as the vertical videos they are. */
+  .lt-dash-posts {
     display: grid;
-    gap: var(--lt-space-2);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--lt-space-4) var(--lt-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .lt-dash-screen .lt-dash-when {
-    font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
-    margin-top: var(--lt-space-2);
-  }
-
-  .lt-dash-screen .lt-dash-lead {
-    display: flex;
-    align-items: center;
-    gap: var(--lt-space-2);
-  }
-
-  .lt-dash-screen .lt-dash-lead .lt-loop-mark {
-    width: 1.375rem;
-    height: 1.375rem;
-  }
-
-  .lt-dash-screen .lt-dash-figure {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--lt-space-1) var(--lt-space-2);
-  }
-
-  .lt-dash-screen .lt-dash-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--lt-space-2) var(--lt-space-3);
-    font-size: var(--lt-step-label);
-  }
-
-  /* A panel's rows sit on the raised ground, flat, so they read as items inside the panel
-     rather than a second stack of cards. */
-  .lt-dash-screen .lt-dash-rows {
-    gap: 0.375rem;
-  }
-
-  .lt-dash-screen .lt-dash-rows .lt-row {
-    flex-wrap: nowrap;
-    padding: var(--lt-space-2) var(--lt-space-3);
-    border-radius: var(--lt-radius-sm);
-    background: var(--lt-surface);
-    box-shadow: none;
-  }
-
-  .lt-dash-screen .lt-dash-rows .lt-row-main {
-    min-width: 0;
-  }
-
-  .lt-dash-screen .lt-dash-rows .lt-row-title {
-    font-size: var(--lt-step-label);
-    font-weight: 500;
-  }
-
-  .lt-dash-screen .lt-dash-rows .lt-row-meta {
-    font-size: 0.75rem;
-  }
-
-  /* A note under a panel's main answer, tinted by what it is about. */
-  .lt-dash-screen .lt-dash-note {
-    padding: var(--lt-space-2) var(--lt-space-3);
-    border-radius: var(--lt-radius-sm);
-    background: color-mix(in oklab, var(--tone) 70%, var(--lt-bg));
-    color: var(--lt-ink);
-  }
-
-  .lt-dash-screen .lt-dash-note a {
-    color: var(--lt-ink);
-    font-weight: 600;
-  }
-
-  .lt-dash-screen .lt-dash-angle {
+  .lt-dash-posts a {
     display: grid;
     gap: 2px;
-    padding: var(--lt-space-2) var(--lt-space-3);
-    border-radius: var(--lt-radius-sm);
-    background: var(--lt-surface);
     color: var(--lt-ink);
+    font-size: var(--lt-step-label);
+    text-decoration: none;
   }
 
-  /* The Lab: a wide card, words on the left and a loop on the right. */
-  .lt-dash-screen .lt-dash-board .lt-dash-card-lab {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--lt-space-6);
+  .lt-dash-post-media {
+    display: block;
     overflow: hidden;
-    background: linear-gradient(100deg, var(--lt-bg) 45%, color-mix(in oklab, var(--lt-surface) 55%, var(--lt-bg)));
-  }
-
-  .lt-dash-lab-text {
-    display: grid;
-    gap: var(--lt-space-3);
-  }
-
-  .lt-dash-lab-media {
-    width: 15rem;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border: 3px solid var(--lt-bg);
+    aspect-ratio: 9 / 16;
+    margin-bottom: var(--lt-space-2);
     border-radius: var(--lt-radius);
-    background: var(--lt-surface);
-    box-shadow: var(--lt-shadow-lift);
-    transform: rotate(-2deg);
+    background: var(--lt-muted);
   }
 
-  .lt-dash-lab-media img,
-  .lt-dash-lab-media video {
+  .lt-dash-post-media img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  /* An empty state inside a panel: no second border, a tighter frame, a smaller fan. */
-  .lt-dash-screen .lt-dash-board .lt-state {
-    border: 0;
-    padding: var(--lt-space-6) var(--lt-space-4);
-    border-radius: var(--lt-radius-sm);
+  .lt-dash-posts time {
+    font-weight: 600;
   }
 
-  .lt-dash-screen .lt-dash-board .lt-state[data-media='true'] {
-    padding-top: var(--lt-space-4);
+  .lt-dash-post-caption {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: var(--lt-ink-dim);
   }
 
-  .lt-dash-screen .lt-dash-board .lt-state p {
-    font-size: var(--lt-step-label);
+  .lt-dash-post-note {
+    font-weight: 500;
   }
 
-  /* A smaller fan, with room under it: the side cards hang below the fan's own box. */
-  .lt-dash-screen .lt-dash-board .lt-state-fan {
-    transform: scale(0.8);
-    transform-origin: 50% 35%;
-    margin: calc(-1 * var(--lt-space-2)) 0 var(--lt-space-2);
-  }
-
-  .lt-dash-screen .lt-dash-expired {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--lt-space-2) var(--lt-space-4);
-  }
-
-  .lt-dash-screen .lt-dash-expired > div {
+  .lt-dash-figures {
     display: grid;
-    gap: 2px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--lt-space-3);
+  }
+
+  .lt-dash-figures .lt-panel {
+    display: grid;
+    align-content: start;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-dash-figures h2 {
+    font-size: var(--lt-step-ui);
+    font-weight: 500;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-dash-figures p {
+    margin: 0;
+  }
+
+  .lt-dash-link {
+    justify-self: start;
+    margin-top: var(--lt-space-2);
+    font-size: var(--lt-step-label);
   }
 
   .lt-dash-failure {
@@ -595,25 +437,18 @@ import '../../styles/app-screen.css';
   }
 
   @media (max-width: 64rem) {
-    .lt-dash-card-next,
-    .lt-dash-card-credits,
-    .lt-dash-card-render,
-    .lt-dash-card-best {
-      grid-column: span 3;
+    .lt-dash-posts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 48rem) {
-    .lt-dash-screen .lt-dash-board {
-      grid-template-columns: minmax(0, 1fr);
+    .lt-dash-posts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .lt-dash-card-next,
-    .lt-dash-card-credits,
-    .lt-dash-card-render,
-    .lt-dash-card-best,
-    .lt-dash-card-lab {
-      grid-column: 1 / -1;
+    .lt-dash-figures {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .lt-dash-screen .lt-dash-hero {
@@ -632,19 +467,6 @@ import '../../styles/app-screen.css';
       width: 4.25rem;
     }
 
-    .lt-dash-screen .lt-dash-board .lt-dash-card-lab {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .lt-dash-lab-media {
-      width: 100%;
-      transform: none;
-    }
-
-    .lt-dash-screen .lt-dash-expired {
-      grid-template-columns: minmax(0, 1fr);
-      justify-items: start;
-    }
   }
 
   @media (max-width: 40rem) {

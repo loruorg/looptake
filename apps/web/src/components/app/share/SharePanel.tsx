@@ -156,7 +156,11 @@ export function SharePanel({ target, prompts }: Props) {
 }
 
 /** A Share button that opens the panel in a dialog. */
-export function ShareButton({ className = 'lt-btn lt-btn-ghost lt-btn-sm', ...props }: Props & { readonly className?: string }) {
+export function ShareButton({
+  className = 'lt-btn lt-btn-ghost lt-btn-sm',
+  iconOnly = false,
+  ...props
+}: Props & { readonly className?: string; readonly iconOnly?: boolean }) {
   const titleId = useId();
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
@@ -168,9 +172,14 @@ export function ShareButton({ className = 'lt-btn lt-btn-ghost lt-btn-sm', ...pr
 
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)}>
-        <Icon name="link" size={14} />
-        Share
+      <button
+        type="button"
+        className={iconOnly ? 'lt-icon-btn' : className}
+        aria-label={iconOnly ? 'Share' : undefined}
+        onClick={() => setOpen(true)}
+      >
+        <Icon name="link" size={iconOnly ? 16 : 14} />
+        {!iconOnly && 'Share'}
       </button>
       {open && (
         <dialog

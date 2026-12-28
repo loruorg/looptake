@@ -60,15 +60,18 @@ export function DownloadTake({
   href,
   onMarked,
   className = 'lt-btn lt-btn-ghost lt-btn-sm',
+  iconOnly = false,
 }: {
   readonly item: LabItem;
   readonly href: string;
   readonly onMarked: Marked;
   readonly className?: string;
+  readonly iconOnly?: boolean;
 }) {
   return (
     <a
-      className={className}
+      className={iconOnly ? 'lt-icon-btn' : className}
+      aria-label={iconOnly ? 'Download' : undefined}
       href={href}
       download
       target="_blank"
@@ -83,8 +86,8 @@ export function DownloadTake({
         );
       }}
     >
-      <Icon name="download" size={14} />
-      Download
+      <Icon name="download" size={iconOnly ? 16 : 14} />
+      {!iconOnly && 'Download'}
     </a>
   );
 }

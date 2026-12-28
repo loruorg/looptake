@@ -1025,6 +1025,9 @@ const LINK_BRIEF_MAX = 400;
 /** Longest slot value a link may carry. */
 export const LINK_VALUE_MAX = 200;
 
+/** Longest `&prompt=` a link may carry: the home page sends a whole idea. */
+export const LINK_PROMPT_MAX = 2000;
+
 /**
  * Reads `?mode=<run kind>`, `?recipe=<id>`, `?from=<slug>`, `?brief=<text>`, `?move=<ids>`,
  * `?effect=<id>` and slot values such as `&product=...`.
@@ -1034,7 +1037,7 @@ export function labLink(search: string): LabLink {
   const values: Record<string, string> = {};
   for (const [key, value] of params) {
     if (LINK_RESERVED.has(key) || !/^[a-z][a-zA-Z]*$/.test(key)) continue;
-    const trimmed = line(value).slice(0, LINK_VALUE_MAX);
+    const trimmed = line(value).slice(0, key === 'prompt' ? LINK_PROMPT_MAX : LINK_VALUE_MAX);
     if (trimmed !== '') values[key] = trimmed;
   }
   const pick = (key: string) => {
@@ -1350,9 +1353,6 @@ export function briefHistory(turns: readonly BriefTurn[]): BriefTurn[] {
 /** Briefs the empty Brief offers, one click each. */
 export const BRIEF_EXAMPLES: readonly string[] = [
   'A 20-second trailer for my coffee brand: music first, four shots cut on the beat, film look, under $8',
-  'Me as the hero of a game cutscene, with my character sheet from Cast & Sets',
   '3 TikTok ads for my orange water bottle, realistic, under $5 total',
-  'One 8-second found-footage clip of a capybara running a board meeting, as cheap as possible',
   'Make a 5 s video of my bottle, caption it, reframe it to 9:16 and post it to TikTok tomorrow at 6 pm',
-  'How did my last post do?',
 ];

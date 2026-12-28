@@ -1,6 +1,5 @@
 /**
- * Results: the Compare grid for one run (a cell per model, or per language for a dub) and the run
- * history under it.
+ * Results: the Compare grid for one run (a cell per model, or per language for a dub).
  *
  * A cell states its status, plays a video muted on hover, plays a sound take in a player, opens a
  * picture or clip in a viewer on click, and shows the quote and then the provider cost. Its actions
@@ -17,8 +16,7 @@ import { isActive } from '../../../lib/lab';
 import { frameLabel } from '../../../lib/lips';
 import type { LabSource } from '../../../lib/labSource';
 import { sourceLinks } from '../../../lib/labSource';
-import { dateTimeLabel } from '../format';
-import { Empty, Failed, LoopMark, Loading } from '../ScreenState.tsx';
+import { Empty, LoopMark, Loading } from '../ScreenState.tsx';
 import { takesSeed } from './Settings';
 import { DownloadTake, LikeTake } from './TakeMarks';
 import { ShareButton } from '../share/SharePanel';
@@ -554,144 +552,6 @@ export function Compare({ run, meta, now, actions, headingRef, modKey }: Compare
         output={viewing?.output ?? null}
         prompt={prompt}
       />
-    </section>
-  );
-}
-
-export type HistoryState =
-  | { readonly kind: 'loading' }
-  | { readonly kind: 'ready'; readonly runs: readonly LabRun[]; readonly more: boolean }
-  | { readonly kind: 'error'; readonly error: unknown; readonly message: string; readonly notLive: boolean };
-
-interface HistoryProps {
-  readonly state: HistoryState;
-  /** Runs started from this tab, shown first when the API has not listed them yet. */
-  readonly session: readonly LabRun[];
-  readonly page: number;
-  readonly onPage: (page: number) => void;
-  readonly onOpen: (run: LabRun) => void;
-  readonly onReload: () => void;
-  readonly currentId: string | null;
-}
-
-export function History({ state, session, page, onPage, onOpen, onReload, currentId }: HistoryProps) {
-  const ids = useId();
-  const listed = state.kind === 'ready' ? state.runs : [];
-  const known = new Set(listed.map((run) => run.id));
-  const rows = page === 1 ? [...session.filter((run) => !known.has(run.id)), ...listed] : listed;
-
-  return (
-    <section className="lt-lab-history" aria-labelledby={`${ids}-head`}>
-      <div className="lt-section-head">
-        <h2 id={`${ids}-head`}>History</h2>
-        <button type="button" className="lt-btn lt-btn-ghost lt-btn-sm" onClick={onReload}>
-          Refresh
-        </button>
-      </div>
-
-      {state.kind === 'loading' && rows.length === 0 && <Loading label="Reading past runs." rows={3} height="3.5rem" />}
-      {state.kind === 'error' && !state.notLive && (
-        <Failed error={state.error} title="Past runs could not load." message={state.message} onRetry={onReload} />
-      )}
-      {state.kind === 'error' && state.notLive && rows.length === 0 && (
-        <Empty title="History is not live yet">Runs you start from this tab are listed here until it is.</Empty>
-      )}
-      {state.kind !== 'loading' && rows.length === 0 && state.kind !== 'error' && (
-        <Empty title="No runs yet">Every run lands here with its models, its price and its takes.</Empty>
-      )}
-
-      {rows.length > 0 && (
-        <ul className="lt-rows lt-lab-history-rows">
-          {rows.map((run) => {
-            const status = STATUS[run.status];
-            const cost = run.items.reduce((sum, item) => sum + (item.lane === 'relaxed' ? 0 : (item.providerUsd ?? 0)), 0);
-            const first = run.items.find((item) => item.outputs[0] && displayable(item.outputs[0].url))?.outputs[0] ?? null;
-            const languages = run.items.flatMap((item) => (item.params.language ? [languageName(item.params.language)] : []));
-            const label = run.kind === 'dub' && languages.length > 0 ? `Into ${languages.join(', ')}` : promptTitle(run.prompt);
-            return (
-              <li key={run.id} className={run.id === currentId ? 'lt-row lt-row-current' : 'lt-row'}>
-                {first ? (
-                  first.kind === 'video' ? (
-                    <video className="lt-lab-history-thumb" src={poster(first.url)} muted playsInline preload="metadata" aria-hidden="true" />
-                  ) : first.kind === 'audio' ? (
-                    <span className="lt-lab-history-thumb lt-lab-history-sound" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                        <rect x="3" y="9" width="2.5" height="6" rx="1.25" />
-                        <rect x="8" y="5" width="2.5" height="14" rx="1.25" />
-                        <rect x="13" y="8" width="2.5" height="8" rx="1.25" />
-                        <rect x="18" y="10" width="2.5" height="4" rx="1.25" />
-                      </svg>
-                    </span>
-                  ) : (
-                    <img className="lt-lab-history-thumb" src={first.url} alt="" width={48} height={48} loading="lazy" />
-                  )
-                ) : (
-                  <span className="lt-lab-history-thumb" aria-hidden="true" />
-                )}
-                <div className="lt-row-main">
-                  <p className="lt-row-title">
-                    <span className={status.tone}>{status.label}</span>
-                    <span className="lt-lab-history-prompt">{label ?? (run.kind ? KIND_LABELS[run.kind] : 'Run')}</span>
-                  </p>
-                  <p className="lt-row-meta">
-                    {run.kind && <span>{KIND_LABELS[run.kind]}</span>}
-                    <span>
-                      <span className="lt-num">{run.items.length}</span> {run.items.length === 1 ? 'model' : 'models'}
-                    </span>
-                    {run.draft && <span>Draft</span>}
-                    {cost > 0 && (
-                      <span>
-                        <span className="lt-num">{formatCost(cost)}</span>
-                      </span>
-                    )}
-                    {run.createdAt && <span>{dateTimeLabel(run.createdAt)}</span>}
-                  </p>
-                </div>
-                <div className="lt-row-actions">
-                  <button
-                    type="button"
-                    className="lt-btn lt-btn-quiet lt-btn-sm"
-                    aria-pressed={run.id === currentId}
-                    onClick={() => onOpen(run)}
-                  >
-                    {run.id === currentId ? 'In Compare' : 'Open'}
-                  </button>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-
-      {state.kind === 'ready' && (page > 1 || state.more) && (
-        <nav className="lt-pager" aria-label="History pages">
-          <div className="lt-cluster">
-            <button
-              type="button"
-              className="lt-btn lt-btn-quiet lt-btn-sm"
-              aria-disabled={page === 1}
-              onClick={() => {
-                if (page > 1) onPage(page - 1);
-              }}
-            >
-              Previous
-            </button>
-            <button
-              type="button"
-              className="lt-btn lt-btn-quiet lt-btn-sm"
-              aria-disabled={!state.more}
-              onClick={() => {
-                if (state.more) onPage(page + 1);
-              }}
-            >
-              Next
-            </button>
-          </div>
-          <p className="lt-pager-count">
-            Page <span className="lt-num">{page}</span>
-          </p>
-        </nav>
-      )}
     </section>
   );
 }

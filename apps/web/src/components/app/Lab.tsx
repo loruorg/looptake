@@ -134,9 +134,9 @@ import type { AdviceState } from './lab/Models';
 import Settings, { hasSettings, takesSeed } from './lab/Settings';
 import RunBar from './lab/RunBar';
 import type { LabSource, SourceRole } from '../../lib/labSource';
-import { SOURCE_EVENT, readSource } from '../../lib/labSource';
-import { Compare, History } from './lab/Results';
-import type { CellActions, HistoryState, RunMeta } from './lab/Results';
+import { OPEN_RUN_EVENT, SOURCE_EVENT, readSource } from '../../lib/labSource';
+import { Compare } from './lab/Results';
+import type { CellActions, RunMeta } from './lab/Results';
 import type { Attached, AudioTask, EditTask, LabSettings, Mode, Place } from './lab/shared';
 import {
   DEFAULT_SETTINGS,
@@ -158,7 +158,7 @@ const POLL_BASE_MS = 4_000;
 /** The slowest a quiet run is polled, and the slowest after repeated failures. */
 const POLL_MAX_MS = 20_000;
 const POLL_ERROR_MAX_MS = 60_000;
-const HISTORY_PAGE_SIZE = 10;
+const RECENT_RUNS = 10;
 const NOTICE_MS = 6_000;
 
 /** What the screen says after a file was put in a tool. */
@@ -404,9 +404,9 @@ export default function Lab() {
   const [runError, setRunError] = useState<{ message: string; short: boolean } | null>(null);
   const lastAttempt = useRef<{ json: string; key: string | null } | null>(null);
 
-  const [history, setHistory] = useState<HistoryState>({ kind: 'loading' });
-  const [historyPage, setHistoryPage] = useState(1);
-  const [historyNonce, setHistoryNonce] = useState(0);
+  /** The newest runs, for the takes a lipsync can speak. */
+  const [recent, setRecent] = useState<readonly LabRun[]>([]);
+  const [recentNonce, setRecentNonce] = useState(0);
 
   // ── the browser ──────────────────────────────────────────────────────────
   const [workspace, setWorkspace] = useState<{ id: string | null } | null>(null);
@@ -484,16 +484,13 @@ export default function Lab() {
   useEffect(() => {
     if (workspace === null) return;
     const controller = new AbortController();
-    setHistory((previous) => (previous.kind === 'ready' ? previous : { kind: 'loading' }));
-    listRuns(historyPage, HISTORY_PAGE_SIZE, workspace.id, controller.signal).then(
-      (page) => setHistory({ kind: 'ready', runs: page.runs, more: page.more }),
-      (error: unknown) => {
-        if (error instanceof DOMException && error.name === 'AbortError') return;
-        setHistory({ kind: 'error', error, message: labErrorMessage(error), notLive: notLive(error) });
-      },
+    listRuns(1, RECENT_RUNS, workspace.id, controller.signal).then(
+      (page) => setRecent(page.runs),
+      // The list under the Lab reports a failed read.
+      () => {},
     );
     return () => controller.abort();
-  }, [workspace, historyPage, historyNonce]);
+  }, [workspace, recentNonce]);
 
   // ── derived ──────────────────────────────────────────────────────────────
 
@@ -1087,7 +1084,7 @@ export default function Lab() {
         if (settled.length > 0) {
           refreshUsage();
           if (settled.some((run) => meta.current[run.id]?.purpose === 'sheet')) setReferencesNonce((n) => n + 1);
-          if (historyPage === 1) setHistoryNonce((n) => n + 1);
+          setRecentNonce((n) => n + 1);
         }
       } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') return;
@@ -1099,7 +1096,7 @@ export default function Lab() {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [activeKey, visible, pollTick, refreshUsage, historyPage]);
+  }, [activeKey, visible, pollTick, refreshUsage]);
 
   const anyRunning = Object.values(runs).some((run) => run.items.some((item) => item.status === 'running'));
   useEffect(() => {
@@ -1358,7 +1355,7 @@ export default function Lab() {
   }
 
   // A deep link: `?recipe=<id>` with slot values, `?from=<showcase slug>`, `?model=<id>` with an
-  // optional `&prompt=`, `?mode=<run kind>` for a tool, or a tool with `&as=&src=` to fill in.
+  // optional `&prompt=`, `?mode=<run kind>` for a tool (the home page adds `&prompt=`), or a tool with `&as=&src=` to fill in.
   // Read once, on mount.
   useEffect(() => {
     const link = labLink(window.location.search);
@@ -1406,19 +1403,29 @@ export default function Lab() {
     }
     const picked = link.values.model ? MODELS_BY_ID.get(link.values.model) : undefined;
     if (picked) openModel(picked, link.values.prompt ?? null);
+    else if (link.values.prompt) {
+      setRaw(link.values.prompt);
+      setRawAppend(false);
+      setPromptMode('raw');
+    }
     // Once, with the values the address bar had when the screen opened.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // A history card's "Use in", from the guide above the Lab.
+  // A history card's "Use in", from the list under the Lab.
   useEffect(() => {
     const onSource = (event: Event) => {
       const { detail } = event as CustomEvent<LabSource | undefined>;
       if (detail) applySource(detail);
     };
     document.addEventListener(SOURCE_EVENT, onSource);
-    return () => document.removeEventListener(SOURCE_EVENT, onSource);
-    // The handler only calls state setters, which never change.
+    const onOpenRun = (event: Event) => void openRun((event as CustomEvent<LabRun>).detail);
+    document.addEventListener(OPEN_RUN_EVENT, onOpenRun);
+    return () => {
+      document.removeEventListener(SOURCE_EVENT, onSource);
+      document.removeEventListener(OPEN_RUN_EVENT, onOpenRun);
+    };
+    // The handlers only call state setters, which never change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -1927,7 +1934,7 @@ export default function Lab() {
   const voices = references.kind === 'ready' ? references.references.filter((entry) => entry.kind === 'voice') : [];
   const pictures = references.kind === 'ready' ? references.references.filter((entry) => entry.imageUrl !== null) : [];
   const transcript = findTranscript([current, ...session], (id) => meta.current[id]?.body?.sourceVideoUrl ?? null);
-  const takes = speechTakes([current, ...session, ...(history.kind === 'ready' ? history.runs : [])]);
+  const takes = speechTakes([current, ...session, ...recent]);
   /** Modes with their own model choice: the picker and settings are not shown. */
   const solo = mode === 'influencer' || mode === 'product' || mode === 'cliptools';
   const toolSource = { url: edit.sourceUrl, seconds: edit.seconds };
@@ -1963,9 +1970,7 @@ export default function Lab() {
         <div>
           <h1>Lab</h1>
           <p>
-            <span className="lt-num">{LAB_MODEL_COUNT}</span> image, video and audio models, each price
-            shown before you run. Compare up to six on one prompt, draft at the cheapest tier, and
-            finish the take you keep.
+            <span className="lt-num">{LAB_MODEL_COUNT}</span> models. Run one prompt on up to six and keep the best take.
           </p>
         </div>
         <fieldset className="lt-lab-modes">
@@ -2324,16 +2329,6 @@ export default function Lab() {
         actions={cellActions}
         headingRef={resultsHeading}
         modKey={modKey}
-      />
-
-      <History
-        state={history}
-        session={session}
-        page={historyPage}
-        onPage={setHistoryPage}
-        onOpen={(run) => void openRun(run)}
-        onReload={() => setHistoryNonce((n) => n + 1)}
-        currentId={currentId}
       />
 
       {removing !== null && (

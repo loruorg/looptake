@@ -12,6 +12,7 @@ import { API_V1, apiErrorMessage, apiRequest, field } from '../../lib/api';
 import { currentWorkspaceId, withWorkspace } from '../../lib/workspace';
 import { EMPTY_MEDIA } from '../../data/toolMedia';
 import { socialPlatformName } from '../../data/platforms';
+import { displayable } from './media';
 import { Empty, Failed, Loading, Working } from './ScreenState';
 import Confirm from './Confirm';
 import { useLoad } from './useLoad';
@@ -252,12 +253,21 @@ function wordsIn(text: string): number {
   return trimmed.length === 0 ? 0 : trimmed.split(/\s+/).length;
 }
 
-/**
- * Two initials in place of a portrait, since the CSP blocks object-store images.
- */
-function Monogram({ name, large = false }: { readonly name: string; readonly large?: boolean }) {
-  return (
-    <span className={large ? 'lt-mono-mark lt-mono-mark-lg' : 'lt-mono-mark'} aria-hidden="true">
+/** The portrait, or two initials when there is none that this page may load. */
+function Portrait({
+  name,
+  url,
+  large = false,
+}: {
+  readonly name: string;
+  readonly url: string | null;
+  readonly large?: boolean;
+}) {
+  const className = large ? 'lt-mono-mark lt-mono-mark-lg' : 'lt-mono-mark';
+  return url !== null && displayable(url) ? (
+    <img className={className} src={url} alt="" loading="lazy" decoding="async" />
+  ) : (
+    <span className={className} aria-hidden="true">
       {initials(name)}
     </span>
   );
@@ -437,9 +447,7 @@ function InfluencerList({
             AI influencers
           </h1>
           <p>
-            Characters you create once and reuse: a face, a voice and a description every later
-            video is rendered from. Creating one and each second of video use part of your plan, and
-            the screen says how much before the button.
+            A face, a voice and a description that you use again in each video.
           </p>
         </div>
         <div className="lt-cluster">
@@ -501,10 +509,6 @@ function InfluencerList({
           )}
         </div>
 
-        <p className="lt-label lt-faint lt-toolbar-spacer" id={`${ids}-search-hint`}>
-          Both filters are sent to the API, so this is the workspace&rsquo;s answer rather than the
-          page&rsquo;s.
-        </p>
       </form>
 
       {first ? (
@@ -550,10 +554,7 @@ function InfluencerList({
               </button>
             }
           >
-            An influencer is a reusable presenter. Give it a name, a reference portrait and a
-            description, and Looptake renders a preview of the character. After that, videos use
-            the plan by the second and posts can publish from the character&rsquo;s own accounts
-            instead of your brand&rsquo;s.
+            Give one a name and a portrait, then use the same face and voice in each video.
           </Empty>
         )
       ) : (
@@ -572,7 +573,7 @@ function InfluencerList({
             {list.map((influencer) => (
               <li key={influencer.id} className="lt-card-row">
                 <div className="lt-card-head">
-                  <Monogram name={influencer.name} />
+                  <Portrait name={influencer.name} url={influencer.imageUrl} />
                   <div className="lt-row-main">
                     <h3 className="lt-row-title">
                       <button type="button" className="lt-linkish" onClick={() => onOpen(influencer.id)}>
@@ -595,15 +596,6 @@ function InfluencerList({
 
                 {influencer.description && <p className="lt-card-desc">{influencer.description}</p>}
 
-                {influencer.tags.length > 0 && (
-                  <ul className="lt-chips">
-                    {influencer.tags.map((tag) => (
-                      <li className="lt-chip" key={tag}>
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </li>
             ))}
           </ul>
@@ -635,10 +627,6 @@ function InfluencerList({
             </div>
             <p className="lt-pager-count">
               Page <span className="lt-num">{page}</span>
-              {' · '}
-              {list.length === LIST_LIMIT
-                ? `a full page of ${LIST_LIMIT} came back, so there is at least one more`
-                : 'last page: fewer came back than a full page holds'}
             </p>
           </nav>
         </section>
@@ -764,9 +752,7 @@ function InfluencerCreate({
             New influencer
           </h1>
           <p>
-            Looptake renders a preview of the character from the portrait and the attributes below.
-            That preview is what every later video is built from, so the face is worth choosing
-            before you spend on it.
+            Looptake makes a preview from the portrait. Each later video starts from it.
           </p>
         </div>
       </header>
@@ -1399,7 +1385,7 @@ function InfluencerDetail({
             </button>
           </p>
           <div className="lt-inf-title">
-            <Monogram name={influencer.name} large />
+            <Portrait name={influencer.name} url={influencer.imageUrl} large />
             <div>
               <h1 ref={headingRef} tabIndex={-1}>
                 {influencer.name}
@@ -1408,7 +1394,6 @@ function InfluencerDetail({
                 <span className={influencer.status === 'ready' ? 'lt-badge lt-badge-good' : 'lt-badge'}>
                   {influencer.status}
                 </span>{' '}
-                <span className="lt-mono lt-faint">{influencer.id}</span>
               </p>
             </div>
           </div>
@@ -1842,7 +1827,6 @@ function InfluencerDetail({
                       </p>
                       {video.script && <p className="lt-video-script">{video.script}</p>}
                       <p className="lt-row-meta">
-                        <span className="lt-mono">{video.id}</span>
                         <span>{dateLabel(video.createdAt)}</span>
                       </p>
                     </div>
@@ -1898,10 +1882,6 @@ function InfluencerDetail({
               </div>
               <p className="lt-pager-count">
                 Page <span className="lt-num">{videoPage}</span>
-                {' · '}
-                {list.length === VIDEO_LIMIT
-                  ? `a full page of ${VIDEO_LIMIT} came back, so there is at least one more`
-                  : 'last page: fewer came back than a full page holds'}
               </p>
             </nav>
           </>

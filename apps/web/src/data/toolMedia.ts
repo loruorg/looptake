@@ -45,29 +45,26 @@ export const TOOL_MEDIA: Record<ToolId, { poster: string; preview?: string }> = 
   product: loop('product'),
 };
 
-/** A card in an empty state's fan: a poster, a loop for the middle card, a label and a pastel. */
+/** A card in an empty state's fan: a poster, and a loop for the middle card. */
 export interface EmptyMedia {
   readonly poster: string;
   readonly preview?: string;
-  readonly label?: string;
-  readonly tone?: string;
 }
 
-const card = (id: ToolId, label: string, tone: string): EmptyMedia => ({ ...TOOL_MEDIA[id], label, tone });
-const clip = (slug: string, label?: string): EmptyMedia => ({
-  poster: `${CDN}/${slug}-360.jpg`,
-  preview: `${CDN}/${slug}-360.mp4`,
-  label,
+/** Named by file, not looked up in `SHOWCASE`: the list would ship to every screen. */
+const clip = (file: string): EmptyMedia => ({
+  poster: `${CDN}/v5/${file}-360.jpg`,
+  preview: `${CDN}/v5/${file}-360.mp4`,
 });
 
 /** What each screen fills with, fanned in its empty state. */
 export const EMPTY_MEDIA = {
-  posts: [clip('doorbell-bear', 'TikTok'), clip('cat-grwm', 'Reels'), clip('penguin-reporter', 'Shorts')],
-  calendar: [clip('grandma-dj', 'Mon 9:00'), clip('raccoon-barista', 'Wed 18:30'), clip('knight-drive-thru', 'Fri 12:00')],
-  analytics: [clip('cat-grwm', '12.4k views'), clip('doorbell-bear', '48.1k views'), clip('grandpa-kickflip', '9.7k views')],
-  assets: [card('image', 'Image', 'image'), card('video', 'Video', 'video'), card('music', 'Music', 'music')],
-  generations: [card('video', 'Video', 'video'), card('lipsync', 'Lipsync', 'lipsync'), card('image', 'Image', 'image')],
-  runs: [card('image', 'Image', 'image'), card('video', 'Video', 'video'), card('speech', 'Speech', 'audio')],
-  influencers: [card('faceswap', 'Face', 'lipsync'), card('influencer', 'Presenter', 'lipsync'), card('lipsync', 'Lipsync', 'lipsync')],
-  automations: [clip('grandma-dj', 'Daily'), clip('cat-grwm', 'Auto'), clip('raccoon-barista', 'Weekly')],
+  posts: [clip('cast-gym-right'), clip('viral-bear-delivery'), clip('cast-tornado-tub-b')],
+  calendar: [clip('cast-night-drift'), clip('cast-kaiju-harbor-b'), clip('viral-one-fry')],
+  analytics: [clip('viral-granny-chase'), clip('cast-sub-agents'), clip('promo-burger-drop')],
+  assets: [clip('promo-storm-can'), clip('cast-subway-drums'), clip('ugc-dragon-sauce')],
+  generations: [clip('cast-goose-rider'), clip('viral-trex-wash-b'), clip('cast-penalty-b')],
+  runs: [clip('cast-banana-dive'), clip('cast-gpus-melting'), clip('cast-train-duel')],
+  influencers: [clip('ugc-jet-vacuum'), clip('ugc-dragon-sauce'), clip('viral-one-fry')],
+  automations: [clip('cast-doorbell-rice'), clip('cast-gym-right'), clip('viral-duck-roll')],
 } as const satisfies Record<string, readonly EmptyMedia[]>;

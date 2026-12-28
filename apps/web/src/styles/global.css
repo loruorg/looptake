@@ -68,14 +68,14 @@ canvas {
   height: auto;
 }
 
-/* An image without dimensions is a layout shift waiting for a slow connection. This makes the
-   omission visible in review rather than in the field. */
 ::selection {
   background: var(--lt-muted);
   color: var(--lt-ink);
 }
 
-img:not([width]):not([height]) {
+/* An image without dimensions gets a frame, so it does not shift the page when it loads. No
+   weight, so any rule that sizes an image wins. */
+:where(img:not([width]):not([height])) {
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }

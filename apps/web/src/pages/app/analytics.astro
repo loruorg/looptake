@@ -16,8 +16,7 @@ import '../../styles/app-screen.css';
     <div>
       <h1>Analytics</h1>
       <p>
-        Read through ViceVox. Figures lag the networks by a few hours, which is why a post
-        published this morning can show zero and still be working.
+        The networks report a few hours late.
       </p>
     </div>
   </div>
@@ -89,16 +88,16 @@ import '../../styles/app-screen.css';
   .lt-an-seg {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 0 var(--lt-space-2);
+    gap: 0 2px;
   }
 
   .lt-an-seg-option {
     position: relative;
     display: grid;
     place-items: center;
-    min-height: 1.75rem;
-    padding: 0 var(--lt-space-1);
-    border-radius: var(--lt-radius-xs);
+    min-height: 1.875rem;
+    padding: 0 var(--lt-space-3);
+    border-radius: var(--lt-radius-pill);
     font-size: var(--lt-step-label);
     font-weight: 500;
     color: var(--lt-ink-faint);
@@ -123,6 +122,7 @@ import '../../styles/app-screen.css';
   }
 
   .lt-an-seg-option:has(input:checked) {
+    background: var(--lt-muted);
     color: var(--lt-ink);
   }
 
@@ -328,17 +328,18 @@ import '../../styles/app-screen.css';
     padding: var(--lt-space-4) var(--lt-space-5) var(--lt-space-4);
   }
 
-  /* The fill is a vertical pastel gradient (`<linearGradient>` in the island); the stops are set
-     here. A column dims under the pointer; its `<title>` names the day. */
-  .lt-chart-stop-top {
-    stop-color: var(--lt-muted);
-  }
-
-  .lt-chart-stop-base {
-    stop-color: var(--lt-muted);
+  /* A column dims under the pointer; its `<title>` names the day. */
+  .lt-an-post {
+    display: block;
+    max-width: 17rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-decoration: none;
   }
 
   .lt-chart-bar {
+    fill: var(--lt-ink);
     transition: opacity var(--lt-dur-fast) var(--lt-ease-move);
   }
 
@@ -495,23 +496,14 @@ import '../../styles/app-screen.css';
     font-weight: 600;
   }
 
-  /* Shape and travel come from `.lt-meter-track` / `.lt-meter-fill` in `global.css`. Each row
-     takes the next pastel pair. */
+  /* Shape and travel come from `.lt-meter-track` / `.lt-meter-fill` in `global.css`. */
   .lt-plat-bar {
     height: 0.5rem;
     background: var(--lt-muted);
   }
 
   .lt-plat-bar .lt-meter-fill {
-    background: linear-gradient(90deg, var(--lt-muted), var(--lt-muted));
-  }
-
-  .lt-plat-row:nth-child(3n + 2) .lt-meter-fill {
-    background: linear-gradient(90deg, var(--lt-muted), var(--lt-muted));
-  }
-
-  .lt-plat-row:nth-child(3n + 3) .lt-meter-fill {
-    background: linear-gradient(90deg, var(--lt-muted), var(--lt-muted));
+    background: var(--lt-ink);
   }
 
   .lt-plat-value {
@@ -555,6 +547,10 @@ import '../../styles/app-screen.css';
     align-items: center;
     gap: var(--lt-space-2);
     white-space: nowrap;
+  }
+
+  .lt-plat-cell > svg {
+    flex: none;
   }
 
   .lt-an-screen .lt-table td {

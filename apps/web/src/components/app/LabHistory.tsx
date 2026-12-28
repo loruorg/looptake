@@ -29,8 +29,8 @@ import {
   writeHistory,
 } from '../../lib/labHistory';
 import type { LabSource } from '../../lib/labSource';
-import { sourceLinks } from '../../lib/labSource';
-import { dollars } from '../../lib/catalog';
+import { OPEN_RUN_EVENT, sourceLinks } from '../../lib/labSource';
+import { formatCost } from '../../lib/cost';
 import { currentWorkspaceId } from '../../lib/workspace';
 import Icon from './Icon';
 import { displayable, pastelOfKind, reducedMotion } from './media';
@@ -187,6 +187,12 @@ export function useLabHistory(open: ToolId): LabHistoryState {
   }, []);
 
   const reload = useCallback(() => setNonce((value) => value + 1), []);
+
+  // The Lab reports each run that starts or finishes.
+  useEffect(() => {
+    window.addEventListener('lt:usage', reload);
+    return () => window.removeEventListener('lt:usage', reload);
+  }, [reload]);
 
   return { query, open, list, update, loadMore, reload, marked };
 }
@@ -499,14 +505,18 @@ function RunCard({
         {live && <span className="lt-run-bar lt-hist-run" />}
       </div>
       <div className="lt-hist-body">
-        <p className="lt-hist-prompt">{run.prompt?.replace(/\s+/g, ' ').trim() || 'Untitled run'}</p>
+        <p className="lt-hist-prompt">
+          <button type="button" onClick={() => document.dispatchEvent(new CustomEvent(OPEN_RUN_EVENT, { detail: run }))}>
+            {run.prompt?.replace(/\s+/g, ' ').trim() || 'Untitled run'}
+          </button>
+        </p>
         <p className="lt-hist-meta">
           <span>
             {names.slice(0, 2).join(', ')}
             {names.length > 2 ? ` +${names.length - 2}` : ''}
           </span>
           <span>
-            {live ? (run.status === 'queued' ? 'Queued' : 'Running') : run.status === 'failed' ? 'Failed' : cost > 0 ? dollars(cost) : ''}
+            {live ? (run.status === 'queued' ? 'Queued' : 'Running') : run.status === 'failed' ? 'Failed' : cost > 0 ? formatCost(cost) : ''}
             {' · '}
             {ago(run.createdAt)}
           </span>
@@ -514,9 +524,9 @@ function RunCard({
         {finished && take && (
           <div className="lt-hist-actions">
             <LikeTake item={take.item} onMarked={onMarked} className="lt-icon-btn lt-take-like" />
-            <UseIn links={sourceLinks(take.output.kind, take.output.url, take.output.seconds)} onUse={onUse} />
-            <DownloadTake item={take.item} href={take.output.url} onMarked={onMarked} className="lt-btn lt-btn-ghost lt-btn-sm" />
-            <ShareButton target={{ kind: 'take', id: take.item.id }} prompts />
+            <UseIn iconOnly links={sourceLinks(take.output.kind, take.output.url, take.output.seconds)} onUse={onUse} />
+            <DownloadTake iconOnly item={take.item} href={take.output.url} onMarked={onMarked} />
+            <ShareButton iconOnly target={{ kind: 'take', id: take.item.id }} prompts />
           </div>
         )}
       </div>

@@ -1,5 +1,5 @@
 /**
- * The tool guide above the Lab: "How it works" for the tool `?mode=` names, with three animated
+ * The tool guide under the Lab: "How it works" for the tool `?mode=` names, with three animated
  * steps and showcase media, and a History tab of past runs with filters.
  *
  * The Lab opens in the mode `?mode=` names; the guide follows the Lab's own switch afterwards, so
@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { toolForMode, type Tool } from '../../data/appTools';
 import { GUIDES, type GuideArt } from '../../data/toolGuides';
+import { useCostUnit } from '../../lib/cost';
 import type { LabSource } from '../../lib/labSource';
 import { SOURCE_EVENT } from '../../lib/labSource';
 import Icon from './Icon';
@@ -65,6 +66,7 @@ function readHidden(): boolean {
 }
 
 export default function ToolGuide() {
+  useCostUnit();
   const ids = useId();
   // The page is prerendered without a query string, so the link is read after hydration.
   const [mode, setMode] = useState<string | null>(null);
@@ -146,17 +148,15 @@ export default function ToolGuide() {
 
   return (
     <section className="lt-howto" data-pastel={tool.pastel} data-hidden={hidden} aria-labelledby={`${ids}-title`}>
-      <div className="lt-howto-mesh" aria-hidden="true" />
       <header className="lt-howto-head">
         <span className="lt-howto-glyph" aria-hidden="true">
           <Icon name={tool.icon} size={18} />
         </span>
         <div className="lt-howto-titles">
-          {/* Not a heading: the guide sits above the Lab's h1, which opens the page's outline. */}
-          <p className="lt-howto-title" id={`${ids}-title`}>
-            {tab === 'how' ? guide.title : `${tool.label} history`}
-          </p>
-          {!hidden && <p>{tab === 'how' ? guide.line : 'Every run in this workspace, newest first.'}</p>}
+          <h2 className="lt-howto-title" id={`${ids}-title`}>
+            {tab === 'how' ? guide.title : 'History'}
+          </h2>
+          {!hidden && <p>{tab === 'how' ? guide.line : 'Your runs, newest first.'}</p>}
         </div>
         {!hidden && (
           <div className="lt-seg" role="tablist" aria-label="Show">

@@ -386,7 +386,7 @@ export default function Create() {
                 checked={length === value}
                 onChange={() => setLength(value)}
               />
-              {value}
+              {value.replace('s', ' s')}
             </label>
           ))}
         </div>

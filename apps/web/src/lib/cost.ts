@@ -15,6 +15,12 @@ const KEY = 'lt-billing-off';
  * stored mode after that.
  */
 let billingOff = false;
+
+/**
+ * The unit the island on screen draws in, set only by its root's render. An island that hydrates
+ * after another one read the mode still draws its first render in credits.
+ */
+let shownOff = false;
 const listeners = new Set<() => void>();
 
 function storedOff(): boolean {
@@ -48,7 +54,7 @@ function subscribe(listener: () => void): () => void {
  * changes, and applies the unit the last page load stored once the island has hydrated.
  */
 export function useCostUnit(): void {
-  useSyncExternalStore(subscribe, () => billingOff, () => false);
+  shownOff = useSyncExternalStore(subscribe, () => billingOff, () => false);
   useEffect(() => {
     if (storedOff()) setBillingOff(true);
   }, []);
@@ -56,7 +62,7 @@ export function useCostUnit(): void {
 
 /** "55 credits", or "$0.52" with billing off. */
 export function formatCost(usd: number): string {
-  if (billingOff) return formatUsd(usd);
+  if (shownOff) return formatUsd(usd);
   const n = creditsFor(usd);
   return `${n.toLocaleString('en-US')} ${n === 1 ? 'credit' : 'credits'}`;
 }

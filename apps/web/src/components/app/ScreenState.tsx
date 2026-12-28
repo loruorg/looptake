@@ -143,13 +143,12 @@ function Fan({ media }: { readonly media: readonly EmptyMedia[] }) {
   return (
     <div className="lt-state-fan" data-count={cards.length} aria-hidden="true">
       {cards.map((item, index) => (
-        <figure key={item.poster} className="lt-state-card" data-tone={item.tone} style={{ '--i': index - middle } as React.CSSProperties}>
+        <figure key={item.poster} className="lt-state-card" style={{ '--i': index - middle } as React.CSSProperties}>
           {index === middle && item.preview ? (
             <video ref={ref} src={item.preview} poster={item.poster} muted loop playsInline preload="none" />
           ) : (
             <img src={item.poster} alt="" loading="lazy" decoding="async" />
           )}
-          {item.label && <figcaption className="lt-chip-light">{item.label}</figcaption>}
         </figure>
       ))}
     </div>

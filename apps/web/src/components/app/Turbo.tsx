@@ -524,8 +524,7 @@ export default function Turbo({ countMin, countMax, countDefault, batchLimit, ba
         <div>
           <h1>Turbo review</h1>
           <p>
-            One suggestion at a time. Keep the ones worth posting, skip the rest. Generating is
-            free, so throwing most of a batch away is the normal way to use this.
+            One suggestion at a time. Keep it or skip it.
           </p>
         </div>
         <a className="lt-btn lt-btn-quiet" href="/app/generations">

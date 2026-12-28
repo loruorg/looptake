@@ -209,7 +209,7 @@ export default function Productions() {
       <div className="lt-screen-head">
         <div>
           <h1>Productions</h1>
-          <p>Videos with more than one shot. The Director writes the script and plans the shots; you approve, and every take runs on the model you pick.</p>
+          <p>Videos with more than one shot, from an idea to the final cut.</p>
         </div>
         <button type="button" className="lt-btn lt-btn-primary" onClick={() => setCreating((open) => !open)} aria-expanded={creating}>
           {creating ? 'Close' : 'New production'}

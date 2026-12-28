@@ -13,6 +13,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  LINK_PROMPT_MAX,
   LINK_VALUE_MAX,
   MAX_MODELS,
   HOLD_FACTOR,
@@ -732,6 +733,7 @@ test('a Lab link refuses ids that are not slugs and caps every value', () => {
   assert.equal(link.recipe, null);
   assert.equal(link.from, null);
   assert.equal(link.values.product.length, LINK_VALUE_MAX);
+  assert.equal(labLink(`?mode=video&prompt=${'a'.repeat(3000)}`).values.prompt.length, LINK_PROMPT_MAX);
   assert.deepEqual(Object.keys(link.values), ['product']);
   assert.deepEqual(labLink(''), { mode: null, recipe: null, from: null, brief: null, moves: [], effect: null, values: {} });
   const brief = labLink(`?brief=${encodeURIComponent('Make 3 clips\n about  cats')}`);
@@ -883,7 +885,7 @@ test('the history sent is the last 30 turns, opening with the customer, each cap
 });
 
 test('the empty Brief offers five example briefs the API takes', () => {
-  assert.equal(BRIEF_EXAMPLES.length, 6);
+  assert.equal(BRIEF_EXAMPLES.length, 3);
   for (const example of BRIEF_EXAMPLES) assert.ok(example.length > 20 && example.length <= BRIEF_MAX_CHARS);
 });
 

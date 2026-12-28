@@ -1,6 +1,6 @@
 /**
  * The home screen: a four-step checklist for a team that is not set up yet, otherwise a status
- * board (next publish, rendering, the month's usage, last week's best post).
+ * board (what needs a person, the next posts, last week's best post, the month's usage).
  *
  * `GET /me` and `GET /workspaces` load first, since a new team has no workspace. It avoids
  * `GET /generations` (a tight rate-limit group) and reads posts instead. Calendar and analytics
@@ -10,25 +10,21 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, FormEvent, ReactNode } from 'react';
 import { API_V1, apiErrorMessage, apiRequest, field, needsAccount } from '../../lib/api';
 import { currentWorkspaceId, withWorkspace, workspaceHref } from '../../lib/workspace';
-import { formatName } from '../../lib/generations';
-import {
-  badgeClass,
-  browserTimeZone,
-  formatStamp,
-  postStatusWord,
-  renderStatusWord,
-  type Tone,
-} from '../../lib/posts';
+import { badgeClass, browserTimeZone, formatStamp, type Tone } from '../../lib/posts';
+import { socialPlatformName } from '../../data/platforms';
 import { OUT_OF_USAGE, credits, isUsedUp, parseUsage, usageLine } from '../../lib/usage';
 import type { Usage } from '../../lib/usage';
-import { EMPTY_MEDIA, TOOL_MEDIA } from '../../data/toolMedia';
+import { EMPTY_MEDIA } from '../../data/toolMedia';
 import type { EmptyMedia } from '../../data/toolMedia';
-import { Empty, Failed, Loading, LoopMark, Working } from './ScreenState';
+import { Empty, Failed, Loading, Working } from './ScreenState';
 import { dateLabel, daysAgoDate, int, todayDate } from './format';
 import { reducedMotion } from './media';
 
 /** How far ahead the schedule panel looks. Two weeks is a cadence, not a calendar. */
 const CALENDAR_DAYS = 14;
+
+/** The most posts the "Next posts" row shows. */
+const NEXT_POSTS = 6;
 
 /** The window the best-post panel reads. Seven days, as the panel says out loud. */
 const ANALYTICS_DAYS = 7;
@@ -84,20 +80,18 @@ interface Core {
 interface ScheduledPost {
   readonly id: string;
   readonly scheduledTime: string;
-  readonly status: string;
-  readonly format: string | null;
+  readonly caption: string | null;
+  readonly thumbnailUrl: string | null;
+  readonly waiting: boolean;
 }
 
 interface Schedule {
   readonly timezone: string | null;
-  readonly next: ScheduledPost | null;
-  readonly count: number;
+  readonly posts: readonly ScheduledPost[];
 }
 
 interface BestPost {
   readonly platform: string;
-  readonly format: string | null;
-  readonly angle: string | null;
   readonly publishedAt: string | null;
   readonly views: number;
   readonly likes: number | null;
@@ -161,18 +155,6 @@ function automationsOf(value: unknown): readonly AutomationRow[] {
 }
 
 // ─────────────────────────────── small helpers ───────────────────────────────
-
-/** "in 3 hours", "in 2 days". Coarse on purpose: it answers "soon?" and invites no arithmetic. */
-function relative(iso: string): string | null {
-  const then = new Date(iso).getTime();
-  if (Number.isNaN(then)) return null;
-  const minutes = Math.round((then - Date.now()) / 60_000);
-  if (minutes <= 0) return 'due now';
-  if (minutes < 60) return `in ${minutes} min`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 48) return `in ${hours} ${hours === 1 ? 'hour' : 'hours'}`;
-  return `in ${Math.round(hours / 24)} days`;
-}
 
 /**
  * What the person typed, as a URL. Only a missing scheme is added; the API validates the rest.
@@ -256,7 +238,6 @@ function DashFan({ media }: { readonly media: readonly EmptyMedia[] }) {
       {cards.map((item, index) => (
         <figure key={item.poster} className="lt-dash-card" style={{ '--i': index - middle } as CSSProperties}>
           {index === middle ? <Loop poster={item.poster} preview={item.preview} /> : <img src={item.poster} alt="" loading="lazy" decoding="async" />}
-          {item.label && <figcaption className="lt-chip-light">{item.label}</figcaption>}
         </figure>
       ))}
     </div>
@@ -525,7 +506,7 @@ function Loaded({ data, reload }: { readonly data: Core; readonly reload: () => 
       id: 'accounts',
       title: 'Connect an account',
       done: data.accounts.length > 0,
-      body: 'Looptake posts through ViceVox. Connect ViceVox on the Accounts page, then choose the TikTok, Instagram, YouTube and other accounts to post to. Nothing is posted by connecting them.',
+      body: 'Connect ViceVox, then choose your TikTok, Instagram and YouTube accounts.',
       cta: 'Connect an account',
       href: '/app/accounts',
       detail:
@@ -546,7 +527,7 @@ function Loaded({ data, reload }: { readonly data: Core; readonly reload: () => 
       id: 'website',
       title: 'Add your website',
       done: data.websiteUrl !== null,
-      body: 'Looptake reads the site once and derives a brand context from it: what you sell, who for, the tone, and the angles worth making videos about. Every suggestion after this is written from that reading.',
+      body: 'Looptake reads it once to learn what you sell, who buys it and how you talk.',
       cta: 'Read my site',
       href: null,
       detail:
@@ -562,7 +543,7 @@ function Loaded({ data, reload }: { readonly data: Core; readonly reload: () => 
       id: 'batch',
       title: 'Approve your first batch',
       done: data.posts.length > 0,
-      body: 'Turbo writes suggestions from the brand context, each with its hook, its caption and the deck that renders it. Keep the ones that sound like you and throw the rest away. Generating uses a little of the plan for the writing, and scheduling costs none.',
+      body: 'Turbo writes suggestions for your brand. Keep the good ones and skip the rest.',
       cta: 'Open Turbo',
       href: '/app/turbo',
     },
@@ -570,7 +551,7 @@ function Loaded({ data, reload }: { readonly data: Core; readonly reload: () => 
       id: 'automation',
       title: 'Launch an automation',
       done: launched.length > 0,
-      body: 'An automation fills a calendar at the cadence you set, writes every post in it, and then waits. Nothing reaches an audience until you read the run and press launch.',
+      body: 'It fills your calendar at the rhythm you set. Nothing publishes until you press launch.',
       cta: 'Create an automation',
       href: '/app/automations',
     },
@@ -580,14 +561,7 @@ function Loaded({ data, reload }: { readonly data: Core; readonly reload: () => 
   const doneCount = steps.filter((step) => step.done).length;
 
   if (nextStep === null) {
-    return (
-      <Board
-        data={data}
-        connected={connected}
-        expired={expired}
-        reload={reload}
-      />
-    );
+    return <Board data={data} expired={expired} />;
   }
 
   return (
@@ -596,8 +570,7 @@ function Loaded({ data, reload }: { readonly data: Core; readonly reload: () => 
         <div className="lt-dash-hero-text">
           <h1>Set up Looptake</h1>
           <p>
-            Four steps between here and a calendar that fills itself. The first three take about
-            five minutes; the fourth is the one that keeps posting after you close the tab.
+            Four steps. The first three take about five minutes.
           </p>
           <p className="lt-dash-progress">
             <span className="lt-meter-track lt-dash-track" aria-hidden="true">
@@ -783,12 +756,10 @@ function WebsiteStep({
 
 interface BoardProps {
   readonly data: Core;
-  readonly connected: readonly AccountRow[];
   readonly expired: readonly AccountRow[];
-  readonly reload: () => void;
 }
 
-function Board({ data, connected, expired, reload }: BoardProps) {
+function Board({ data, expired }: BoardProps) {
   const [schedule, setSchedule] = useState<Load<Schedule>>({ kind: 'loading' });
   const [best, setBest] = useState<Load<BestPost | null>>({ kind: 'loading' });
   const workspaceId = data.workspaceId;
@@ -812,11 +783,13 @@ function Board({ data, connected, expired, reload }: BoardProps) {
             const id = str(post, 'id');
             const scheduledTime = str(post, 'scheduledTime');
             if (id === null || scheduledTime === null) continue;
+            if (str(post, 'status') === 'cancelled') continue;
             posts.push({
               id,
               scheduledTime,
-              status: str(post, 'status') ?? 'scheduled',
-              format: str(post, 'format'),
+              caption: str(post, 'caption'),
+              thumbnailUrl: str(post, 'thumbnailUrl'),
+              waiting: str(post, 'approvalStatus') === 'pending',
             });
           }
         }
@@ -825,15 +798,14 @@ function Board({ data, connected, expired, reload }: BoardProps) {
         const now = Date.now();
         const upcoming = posts.filter((post) => {
           const at = new Date(post.scheduledTime).getTime();
-          return !Number.isNaN(at) && at >= now && post.status !== 'cancelled';
+          return !Number.isNaN(at) && at >= now;
         });
 
         setSchedule({
           kind: 'ready',
           value: {
             timezone: str(payload, 'timezone'),
-            next: upcoming[0] ?? null,
-            count: upcoming.length,
+            posts: upcoming,
           },
         });
       } catch (error) {
@@ -867,8 +839,6 @@ function Board({ data, connected, expired, reload }: BoardProps) {
           kind: 'ready',
           value: {
             platform: str(top, 'platform') ?? 'unknown',
-            format: str(top, 'format'),
-            angle: str(top, 'angle'),
             publishedAt: str(top, 'publishedAt'),
             views: num(top, 'views') ?? 0,
             likes: num(top, 'likes'),
@@ -902,217 +872,104 @@ function Board({ data, connected, expired, reload }: BoardProps) {
 
   const zone = schedule.kind === 'ready' ? (schedule.value.timezone ?? browserTimeZone()) : browserTimeZone();
 
+  /** What needs a person or is still on its way, each with the screen that deals with it. */
+  const todo = [
+    { count: expired.length, one: 'account is not connected', many: 'accounts are not connected', href: '/app/accounts#vicevox-connect', act: 'Connect' },
+    { count: attention.length, one: 'post failed', many: 'posts failed', href: '/app/posts', act: 'Open' },
+    { count: reviewing.length, one: 'automation waits for your review', many: 'automations wait for your review', href: '/app/automations', act: 'Review' },
+    { count: rendering.length, one: 'video is rendering', many: 'videos are rendering', href: '/app/posts', act: 'Open' },
+  ].filter((entry) => entry.count > 0);
+
   return (
     <div className="lt-screen lt-dash-screen">
       <header className="lt-screen-head">
-        <div>
-          <h1>{data.workspaceName ?? 'Dashboard'}</h1>
-          <p>What publishes next, what is still rendering, and what last week actually did.</p>
-        </div>
+        <h1>{data.workspaceName ?? 'Dashboard'}</h1>
         <p className="lt-cluster">
-          <a className="lt-btn lt-btn-quiet lt-btn-sm" href="/app/calendar">
-            Open the calendar
+          <a className="lt-btn lt-btn-quiet" href="/app/calendar">
+            Calendar
           </a>
-          <button type="button" className="lt-btn lt-btn-quiet lt-btn-sm" onClick={reload}>
-            Refresh
-          </button>
+          <a className="lt-btn lt-btn-primary" href="/app/create">
+            New video
+          </a>
         </p>
       </header>
 
-      {expired.length > 0 && (
-        <div className="lt-error lt-dash-expired" role="alert">
-          <div>
-            <p className="lt-error-title">
-              {expired.length} {expired.length === 1 ? 'account is' : 'accounts are'} not connected.
-            </p>
-            <p>
-              A post scheduled against {expired.length === 1 ? 'it' : 'them'} is not rejected up
-              front. It fails at publish time, per account, with the rest of the post going out.
-            </p>
-          </div>
-          <a className="lt-btn lt-btn-quiet lt-btn-sm" href="/app/accounts#vicevox-connect">
-            Connect again
-          </a>
-        </div>
+      {todo.length > 0 && (
+        <ul className="lt-dash-todo">
+          {todo.map((entry) => (
+            <li key={entry.one}>
+              <span>
+                <strong>{entry.count}</strong> {entry.count === 1 ? entry.one : entry.many}
+              </span>
+              <a href={entry.href}>{entry.act}</a>
+            </li>
+          ))}
+        </ul>
       )}
 
-      <div className="lt-dash-board">
-        <section className="lt-panel lt-dash-card-next" data-filled={schedule.kind === 'ready' && schedule.value.next !== null ? 'true' : undefined}>
-          <div className="lt-section-head">
-            <h2>
-              <span className="lt-tone-dot" data-tone="sky" aria-hidden="true" />
-              Next up
-            </h2>
-            {schedule.kind === 'ready' && schedule.value.next !== null && (
-              <a className="lt-label lt-dash-link" href="/app/calendar">
-                Calendar
-              </a>
-            )}
-          </div>
-
-          {schedule.kind === 'loading' && <Loading label="Reading the calendar." rows={2} height="2.25rem" />}
-
-          {schedule.kind === 'error' && (
-            <Failed
-              error={schedule.error}
-              title="The calendar could not be read."
-              onRetry={() => void loadSchedule()}
-            />
-          )}
-
-          {schedule.kind === 'ready' && schedule.value.next === null && (
-            <Empty
-              title="Nothing is scheduled"
-              media={EMPTY_MEDIA.calendar}
-              action={
-                <span className="lt-cluster">
-                  <a className="lt-btn lt-btn-primary lt-btn-sm" href="/app/automations">
-                    Create an automation
-                  </a>
-                  <a className="lt-btn lt-btn-quiet lt-btn-sm" href="/app/turbo">
-                    Write one post
-                  </a>
-                </span>
-              }
-            >
-              The next {CALENDAR_DAYS} days are empty. An automation is how this panel stops
-              emptying: it fills the calendar at a cadence and writes every post in it before
-              anything publishes.
-            </Empty>
-          )}
-
-          {schedule.kind === 'ready' && schedule.value.next !== null && (
-            <>
-              <p className="lt-stat-value lt-dash-when">
-                <time dateTime={schedule.value.next.scheduledTime}>
-                  {formatStamp(schedule.value.next.scheduledTime, zone) ??
-                    schedule.value.next.scheduledTime}
-                </time>
-              </p>
-              <p className="lt-dash-meta">
-                <Badge
-                  label={postStatusWord(schedule.value.next.status).label}
-                  tone={postStatusWord(schedule.value.next.status).tone}
-                />
-                <span className="lt-dim">{relative(schedule.value.next.scheduledTime)}</span>
-                {schedule.value.next.format !== null && (
-                  <span className="lt-dim">{formatName(schedule.value.next.format)}</span>
-                )}
-              </p>
-              <p className="lt-label lt-dim lt-dash-sub">
-                {schedule.value.count} {schedule.value.count === 1 ? 'post is' : 'posts are'}{' '}
-                scheduled in the next {CALENDAR_DAYS} days, timed in{' '}
-                <span className="lt-mono">{zone}</span>.
-              </p>
-            </>
-          )}
-        </section>
-
-        <section className="lt-panel lt-dash-card-credits">
-          <div className="lt-section-head">
-            <h2>
-              <span className="lt-tone-dot" data-tone="mint" aria-hidden="true" />
-              This month
-            </h2>
-            <a className="lt-label lt-dash-link" href="/app/settings/billing">
-              Plan
-            </a>
-          </div>
-
-          <div className="lt-dash-credit-body">
-            {data.usage === null ? (
-              <p className="lt-dim">The month&rsquo;s usage could not be read.</p>
-            ) : data.usage.billing === 'off' ? (
-              <p className="lt-stat-value">{usageLine(data.usage)}</p>
-            ) : (
-              <>
-                <p className="lt-stat-value">
-                  {data.usage.balance ? `${credits(data.usage.balance.left)} credits left` : 'Credits'}
-                </p>
-                {isUsedUp(data.usage) ? (
-                  <p className="lt-dim">{OUT_OF_USAGE}</p>
-                ) : (
-                  <p className="lt-dim lt-dash-sub">{usageLine(data.usage)}</p>
-                )}
-              </>
-            )}
-          </div>
-        </section>
-
-        <section className="lt-panel lt-dash-card-render">
-          <div className="lt-section-head">
-            <h2>
-              <span className="lt-tone-dot" data-tone="peach" aria-hidden="true" />
-              Rendering
-            </h2>
-          </div>
-
-          {rendering.length === 0 ? (
-            <Empty title="Nothing is rendering" media={EMPTY_MEDIA.posts}>
-              Every accepted piece in the last {POSTS_SAMPLE} posts has finished. A render that fails
-              uses nothing, so this panel is the only place you need to watch
-              one.
-            </Empty>
-          ) : (
-            <>
-              <p className="lt-dash-lead">
-                <LoopMark />
-                <span className="lt-stat-value">{rendering.length}</span>
-                <span className="lt-label lt-faint">
-                  {rendering.length === 1 ? 'piece in flight' : 'pieces in flight'}
-                </span>
-              </p>
-              <ul className="lt-rows lt-dash-rows">
-                {rendering.slice(0, 3).map((post) => {
-                  const word = renderStatusWord(post.renderStatus ?? 'pending');
-                  return (
-                    <li key={post.id} className="lt-row">
-                      <span className="lt-row-main">
-                        <span className="lt-row-title lt-mono">{post.id}</span>
-                        {post.scheduledTime !== null && (
-                          <span className="lt-row-meta">
-                            <span>{formatStamp(post.scheduledTime, zone) ?? post.scheduledTime}</span>
-                          </span>
-                        )}
-                      </span>
-                      <Badge label={word.label} tone={word.tone} />
-                    </li>
-                  );
-                })}
-              </ul>
-            </>
-          )}
-
-          {attention.length > 0 && (
-            <p className="lt-label lt-dash-note" data-tone="rose">
-              {attention.length} {attention.length === 1 ? 'post needs' : 'posts need'} attention: a
-              target failed, or a render did. <a href="/app/calendar">Review them</a>
+      <section aria-labelledby="lt-dash-next">
+        <div className="lt-section-head">
+          <h2 id="lt-dash-next">Next posts</h2>
+          {schedule.kind === 'ready' && schedule.value.posts.length > 0 && (
+            <p className="lt-faint">
+              {schedule.value.posts.length} in the next {CALENDAR_DAYS} days
             </p>
           )}
+        </div>
 
-          {reviewing.length > 0 && (
-            <p className="lt-label lt-dash-note" data-tone="butter">
-              {reviewing.length}{' '}
-              {reviewing.length === 1 ? 'automation is' : 'automations are'} waiting for review.
-              Nothing in {reviewing.length === 1 ? 'it' : 'them'} publishes until you launch it.{' '}
-              <a href="/app/automations">Review</a>
-            </p>
-          )}
-        </section>
+        {schedule.kind === 'loading' && <Loading label="Reading the calendar." rows={1} height="16rem" />}
 
-        <section className="lt-panel lt-dash-card-best">
-          <div className="lt-section-head">
-            <h2>
-              <span className="lt-tone-dot" data-tone="butter" aria-hidden="true" />
-              Best post, last {ANALYTICS_DAYS} days
-            </h2>
-            <a className="lt-label lt-dash-link" href="/app/analytics">
-              Analytics
-            </a>
-          </div>
+        {schedule.kind === 'error' && (
+          <Failed
+            error={schedule.error}
+            title="The calendar could not be read."
+            onRetry={() => void loadSchedule()}
+          />
+        )}
 
-          {best.kind === 'loading' && <Loading label="Reading performance." rows={2} height="2.25rem" />}
+        {schedule.kind === 'ready' && schedule.value.posts.length === 0 && (
+          <Empty
+            title="Nothing is scheduled"
+            media={EMPTY_MEDIA.calendar}
+            action={
+              <span className="lt-cluster">
+                <a className="lt-btn lt-btn-primary lt-btn-sm" href="/app/automations">
+                  Create an automation
+                </a>
+                <a className="lt-btn lt-btn-quiet lt-btn-sm" href="/app/turbo">
+                  Write one post
+                </a>
+              </span>
+            }
+          >
+            An automation writes the posts and fills the calendar.
+          </Empty>
+        )}
 
+        {schedule.kind === 'ready' && schedule.value.posts.length > 0 && (
+          <ul className="lt-dash-posts">
+            {schedule.value.posts.slice(0, NEXT_POSTS).map((post) => (
+              <li key={post.id}>
+                <a href={`/app/posts?post=${encodeURIComponent(post.id)}`}>
+                  <span className="lt-dash-post-media" aria-hidden="true">
+                    {post.thumbnailUrl !== null && <img src={post.thumbnailUrl} alt="" loading="lazy" decoding="async" />}
+                  </span>
+                  <time dateTime={post.scheduledTime}>
+                    {formatStamp(post.scheduledTime, zone) ?? post.scheduledTime}
+                  </time>
+                  <span className="lt-dash-post-caption">{post.caption ?? 'No caption'}</span>
+                  {post.waiting && <span className="lt-dash-post-note">Waits for approval</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <div className="lt-dash-figures">
+        <section className="lt-panel" aria-labelledby="lt-dash-best">
+          <h2 id="lt-dash-best">Best post, last {ANALYTICS_DAYS} days</h2>
+          {best.kind === 'loading' && <Loading label="Reading performance." rows={1} height="3rem" />}
           {best.kind === 'error' && (
             <Failed
               error={best.error}
@@ -1120,81 +977,43 @@ function Board({ data, connected, expired, reload }: BoardProps) {
               onRetry={() => void loadBest()}
             />
           )}
-
-          {best.kind === 'ready' && best.value === null && (
-            <Empty
-              title="Nothing published yet this week"
-              media={EMPTY_MEDIA.analytics}
-              action={
-                <a className="lt-btn lt-btn-quiet lt-btn-sm" href="/app/analytics">
-                  Open analytics
-                </a>
-              }
-            >
-              Each platform reports a few hours after a post goes out, so this panel fills itself
-              once the calendar starts running.
-            </Empty>
-          )}
-
-          {best.kind === 'ready' && best.value !== null && (
-            <>
-              <p className="lt-dash-figure">
-                <span className="lt-stat-value">{int(best.value.views)}</span>
-                <span className="lt-dim">
-                  views
-                  {best.value.likes !== null && <> and {int(best.value.likes)} likes</>}
-                </span>
-              </p>
-              <p className="lt-dash-meta">
-                <span className="lt-chip">{best.value.platform}</span>
-                {best.value.format !== null && (
-                  <span className="lt-chip">{formatName(best.value.format)}</span>
-                )}
-                {best.value.publishedAt !== null && (
-                  <span className="lt-label lt-faint">{dateLabel(best.value.publishedAt)}</span>
-                )}
-              </p>
-              {best.value.angle !== null && (
-                <p className="lt-dash-angle">
-                  <span className="lt-label lt-dim">Angle</span>
-                  {best.value.angle}
+          {best.kind === 'ready' &&
+            (best.value === null ? (
+              <p className="lt-dim">Nothing published this week.</p>
+            ) : (
+              <>
+                <p className="lt-stat-value">{int(best.value.views)} views</p>
+                <p className="lt-dim">
+                  {socialPlatformName(best.value.platform)}
+                  {best.value.likes !== null && `, ${int(best.value.likes)} likes`}
+                  {best.value.publishedAt !== null && `, ${dateLabel(best.value.publishedAt)}`}
                 </p>
-              )}
+              </>
+            ))}
+          <a className="lt-dash-link" href="/app/analytics">
+            Analytics
+          </a>
+        </section>
+
+        <section className="lt-panel" aria-labelledby="lt-dash-usage">
+          <h2 id="lt-dash-usage">This month</h2>
+          {data.usage === null ? (
+            <p className="lt-dim">The month&rsquo;s usage could not be read.</p>
+          ) : data.usage.billing === 'off' ? (
+            <p className="lt-stat-value">{usageLine(data.usage).replace(' this month', '')}</p>
+          ) : (
+            <>
+              <p className="lt-stat-value">
+                {data.usage.balance ? `${credits(data.usage.balance.left)} credits left` : 'Credits'}
+              </p>
+              <p className="lt-dim">{isUsedUp(data.usage) ? OUT_OF_USAGE : usageLine(data.usage)}</p>
             </>
           )}
-        </section>
-
-        <section className="lt-panel lt-dash-card-lab">
-          <div className="lt-dash-lab-text">
-            <div className="lt-section-head">
-              <h2>
-                <span className="lt-tone-dot" data-tone="lavender" aria-hidden="true" />
-                Lab
-              </h2>
-            </div>
-            <p className="lt-dim">
-              Every image, video and audio model. Run one prompt on up to six of them, draft at the
-              cheapest tier, and finish the take you keep.
-            </p>
-            <p>
-              <a className="lt-btn lt-btn-quiet lt-btn-sm" href="/app/lab">
-                Open the Lab
-              </a>
-            </p>
-          </div>
-          <div className="lt-dash-lab-media" aria-hidden="true">
-            <Loop poster={TOOL_MEDIA.lab.poster} preview={TOOL_MEDIA.lab.preview} />
-          </div>
+          <a className="lt-dash-link" href="/app/settings/billing">
+            Plan and billing
+          </a>
         </section>
       </div>
-
-      <p className="lt-label lt-faint lt-dash-foot">
-        {connected.length}{' '}
-        {connected.length === 1 ? 'account is' : 'accounts are'} connected. Publishing reaches a
-        real audience under your brand and cannot be taken back, so nothing on this screen
-        publishes: a post is scheduled from <a href="/app/turbo">Turbo</a> or launched from{' '}
-        <a href="/app/automations">Automations</a>, and both state what they are about to do first.
-      </p>
     </div>
   );
 }

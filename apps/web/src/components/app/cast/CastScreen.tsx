@@ -53,7 +53,7 @@ export default function CastScreen() {
       <header className="lt-screen-head">
         <div>
           <h1>Cast</h1>
-          <p>Characters, places, props, products, outfits, voices and styles. Write @handle in any prompt to use one.</p>
+          <p>Characters, places and products to use again. Write @name in a prompt.</p>
         </div>
         <button type="button" className="lt-btn lt-btn-primary" aria-expanded={creating} onClick={() => setCreating((value) => !value)}>
           {creating ? 'Close' : 'New element'}

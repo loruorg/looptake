@@ -431,8 +431,7 @@ function RunList({
             Automations
           </h1>
           <p>
-            A cadence that fills your calendar. Draft the rhythm, generate the posts, read the
-            whole batch together, then launch it. Nothing publishes until you say so.
+            Set a rhythm, generate the posts, read them, then launch.
           </p>
         </div>
         <button type="button" className="lt-btn lt-btn-primary" onClick={onCreate}>
@@ -470,21 +469,13 @@ function RunList({
               </button>
             }
           >
-            An automation is a cadence and a target set: how many posts a day, for how many days,
-            at which times, to which accounts. It fills a calendar in one pass so you approve a
-            month at a time instead of a post at a time. Creating one writes nothing and publishes
-            nothing. It takes three more presses to reach an audience, and this screen names each
-            of them.
+            It writes and schedules a month of posts. You read them before anything publishes.
           </Empty>
         )
       ) : (
         <section aria-labelledby="lt-auto-runs">
           <div className="lt-section-head">
-            <h2 id="lt-auto-runs">Every run</h2>
-            <p className="lt-label lt-faint">
-              The status says which call is legal next: a draft generates, a reviewed run launches,
-              a launched run extends or cancels.
-            </p>
+            <h2 id="lt-auto-runs">Your automations</h2>
           </div>
 
           <div
@@ -517,7 +508,6 @@ function RunList({
                         <button type="button" className="lt-linkish" onClick={() => onOpen(run.id)}>
                           {run.name}
                         </button>
-                        <span className="lt-cell-sub lt-mono">{run.id}</span>
                       </th>
                       <td>
                         <Badge label={word.label} tone={word.tone} />
@@ -565,10 +555,6 @@ function RunList({
             </div>
             <p className="lt-pager-count">
               Page <span className="lt-num">{page}</span>
-              {' · '}
-              {runs.length === LIST_LIMIT
-                ? `a full page of ${LIST_LIMIT} came back, so there is at least one more`
-                : 'last page: fewer rows came back than a full page holds'}
             </p>
           </nav>
         </section>
@@ -1560,10 +1546,7 @@ function RunDetail({
             {automation.name}
           </h1>
           <p>
-            <Badge label={word.label} tone={word.tone} />{' '}
-            <span className="lt-mono lt-faint">{automation.id}</span>
-            <br />
-            {word.next}
+            {word.label}. {word.next}
           </p>
         </div>
       </header>
@@ -2416,7 +2399,6 @@ function PostRow({
         </div>
         <p className="lt-row-meta">
           <span>{formatName(post.format)}</span>
-          <span className="lt-mono">{post.id}</span>
           <Badge label={word.label} tone={word.tone} />
         </p>
 

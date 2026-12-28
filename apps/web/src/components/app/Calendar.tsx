@@ -390,7 +390,7 @@ export default function Calendar() {
         <div>
           <h1>Calendar</h1>
           <p>
-            Everything scheduled, publishing and published, one month at a time.{' '}
+            
             {model ? (
               <>
                 Times are shown in <strong>{model.timezone}</strong>, the workspace timezone.
@@ -453,10 +453,8 @@ export default function Calendar() {
         <div className="lt-alert lt-cal-waiting" role="status">
           <p>
             {undecidedInMonth} post
-            {undecidedInMonth === 1 ? ' in' : 's in'} {label} will not publish at{' '}
-            {undecidedInMonth === 1 ? 'its time' : 'their times'}, because{' '}
-            {undecidedInMonth === 1 ? 'it is' : 'they are'} still waiting on a decision or have been
-            refused. Nothing fails and nothing warns: the slot simply passes.{' '}
+            {undecidedInMonth === 1 ? ' in' : 's in'} {label} {undecidedInMonth === 1 ? 'is' : 'are'} not approved and
+            will not publish.{' '}
             <a href="/app/approvals">Open the approval queue</a>.
           </p>
         </div>
@@ -558,10 +556,8 @@ export default function Calendar() {
             </div>
           }
         >
-          {status === 'all'
-            ? 'A post gets here in one of two ways: you create one, or an automation fills a month of them for you. Creating one takes a suggestion, an account and a time.'
-            : `No posts in this month have the status ${status}. Set the filter back to every status to see the rest.`}
-        </Empty>
+            Create a post, or let an automation fill the month.
+          </Empty>
       )}
 
       {load.kind === 'ready' && load.model.total > 0 && (

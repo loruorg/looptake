@@ -20,11 +20,7 @@ import '../../../styles/app-screen.css';
   <div class="lt-screen-head">
     <div>
       <h1>API keys</h1>
-      <p>
-        A key authenticates the API, the CLI and the MCP server. It carries the scopes you give
-        it and no others, and scopes cannot be added to a key later, so the narrow key you create
-        for one job stays narrow for the rest of its life.
-      </p>
+      <p>For the API, the CLI and the MCP server. You cannot add a scope to a key later.</p>
     </div>
   </div>
 
@@ -63,7 +59,7 @@ import '../../../styles/app-screen.css';
     width: 2rem;
     height: 2rem;
     border-radius: var(--lt-radius-sm);
-    background: linear-gradient(135deg, var(--lt-surface), var(--lt-surface));
+    background: var(--lt-surface);
     color: var(--lt-ink);
   }
 

@@ -171,8 +171,7 @@ export default function Generations({ statuses, pageSize }: Props) {
         <div>
           <h1>Suggestion queue</h1>
           <p>
-            Everything Looptake has written for this brand, newest first. Reading is free; only
-            keeping a Studio suggestion uses the plan, and that happens in Turbo.
+            What Looptake wrote for this brand, newest first.
           </p>
         </div>
         <a className="lt-btn lt-btn-primary" href="/app/turbo">
@@ -246,9 +245,7 @@ export default function Generations({ statuses, pageSize }: Props) {
         </div>
 
         <p className="lt-gen-hint lt-faint" id={`${formatId}-hint`}>
-          Status is applied by Looptake across the whole queue. Format narrows the{' '}
-          <span className="lt-num">{pageSize}</span> rows on this page, because the endpoint takes
-          no format parameter.
+          The format filter covers this page only.
         </p>
       </div>
 
@@ -273,9 +270,8 @@ export default function Generations({ statuses, pageSize }: Props) {
             </a>
           }
         >
-          Looptake writes suggestions from your website, and generating them uses a little of the plan
-          for the writing. Run a batch in Turbo and every suggestion in it, kept or skipped, shows up here.
-        </Empty>
+            Turbo writes suggestions from your website. Each one shows up here.
+          </Empty>
       )}
 
       {error === null && rows !== null && rows.length === 0 && (filtered || page > 1) && (

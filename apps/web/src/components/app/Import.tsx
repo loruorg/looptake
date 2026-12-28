@@ -230,9 +230,7 @@ export default function Import() {
         <div>
           <h1>Import a spreadsheet</h1>
           <p>
-            A CSV of captions, video URLs and times becomes a calendar in one go. Up to {IMPORT_MAX_ROWS} rows,{' '}
-            {IMPORT_MAX_KIB} KB. It is all of the file or none of it: one bad row imports nothing and every bad row
-            is named, so you fix the file rather than working out where it stopped.
+            A CSV with up to {IMPORT_MAX_ROWS} rows and {IMPORT_MAX_KIB} KB. One wrong row stops the whole file, and each wrong row is named.
           </p>
         </div>
       </header>
@@ -244,10 +242,9 @@ export default function Import() {
       {/* ── the file ─────────────────────────────────────────────── */}
       <section className="lt-panel lt-import-step" aria-labelledby={`${idPrefix}-file`}>
         <h2 id={`${idPrefix}-file`}>The file</h2>
-        <p className="lt-note">
-          Columns are <code>caption</code> and <code>videoUrl</code>, which every row needs, plus optional{' '}
-          <code>scheduledTime</code> and <code>hashtags</code>. Order is free. A column we do not know is refused
-          rather than ignored, so a heading nobody reads cannot be filled in {IMPORT_MAX_ROWS} times for nothing.
+        <p className="lt-field-hint lt-dim">
+          <code>caption</code> and <code>videoUrl</code> are required. Optional:{' '}
+          <code>scheduledTime</code> and <code>hashtags</code>. Any order. Other columns are refused.
         </p>
         <div className="lt-cluster">
           <label className="lt-btn lt-btn-quiet" htmlFor={`${idPrefix}-picker`}>
@@ -284,16 +281,15 @@ export default function Import() {
       {/* ── where it goes ────────────────────────────────────────── */}
       <section className="lt-panel lt-import-step" aria-labelledby={`${idPrefix}-where`}>
         <h2 id={`${idPrefix}-where`}>Where every row publishes</h2>
-        <p className="lt-note">
-          One set of accounts for the whole file. A file names captions, dates and videos; two sets of accounts
-          are two uploads.
+        <p className="lt-field-hint lt-dim">
+          The whole file goes to the accounts you pick.
         </p>
         {accountsError ? (
           <Failed error={accountsError} title="Those accounts did not load." />
         ) : accounts === null ? (
           <Loading label="Reading your connected accounts" rows={2} />
         ) : accounts.length === 0 ? (
-          <p className="lt-note">
+          <p className="lt-field-hint lt-dim">
             No accounts are connected to this workspace yet. <a href="/app/accounts">Connect one</a> and come back.
           </p>
         ) : (
@@ -334,10 +330,8 @@ export default function Import() {
             ))}
           </select>
         </label>
-        <p className="lt-note">
-          A time in a spreadsheet is a wall clock until somebody names the zone. Nothing is guessed: this is the
-          zone every <code>scheduledTime</code> is read in and the zone the posts are stored in. A cell written as
-          a full ISO 8601 instant carries its own offset and is read as itself.
+        <p className="lt-field-hint lt-dim">
+          A full ISO 8601 time keeps its own offset.
         </p>
 
         <fieldset className="lt-field lt-import-mode">
@@ -373,7 +367,7 @@ export default function Import() {
       {chosenPlatforms.length > 0 ? (
         <section className="lt-panel lt-import-step" aria-labelledby={`${idPrefix}-states`}>
           <h2 id={`${idPrefix}-states`}>What you are stating</h2>
-          <p className="lt-note">
+          <p className="lt-field-hint lt-dim">
             One answer for the file. A declaration is about the account holder and how the video was made, and a
             file is one kind of content.
           </p>
@@ -404,7 +398,7 @@ export default function Import() {
           {busy === 'import' ? 'Importing…' : schedule === 'draft' ? `Import as drafts` : 'Import and schedule'}
         </button>
       </div>
-      <p className="lt-note">
+      <p className="lt-field-hint lt-dim">
         Check first. A file can be wholly valid and wholly wrong: the commonest way to mis-schedule a quarter is a
         correct file read in the wrong zone, and every row of that file passes every check there is. Checking
         writes nothing and answers with the exact instant each row resolved to.
