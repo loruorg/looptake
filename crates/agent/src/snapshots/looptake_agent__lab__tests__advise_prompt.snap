@@ -37,6 +37,8 @@ MODELS
 - bytedance/seedance-1-5-pro | Seedance 1.5 Pro by ByteDance | budget, audio, image-to-video | Low-cost clips with optional audio | $0.4147 for this job
 - bytedance/seedance-2.0-fast | Seedance 2.0 Fast by ByteDance | realism, fast, audio, image-to-video | Fast realistic drafts | $0.7258 for this job
 - bytedance/seedance-2.0-mini | Seedance 2.0 Mini by ByteDance | realism, budget, remix, audio, image-to-video | Cheap realistic clips with sound | $0.6048 for this job
+- bytedance/seedance-2.6 | Seedance 2.6 by ByteDance | realism, dialogue, multi-shot, audio, long, image-to-video | The steadiest characters and physics, up to 30 seconds in one take | $2.0218 for this job
+- bytedance/seedance-2.6-flash | Seedance 2.6 Flash by ByteDance | realism, dialogue, budget, audio, long, image-to-video | Realistic takes with sound at under half the price of 2.6 | $0.8122 for this job
 - google/veo-3.1-fast | Veo 3.1 Fast by Google | cinematic, audio, image-to-video | Cinematic shots with sound, faster and cheaper | $0.8000 for this job
 - google/veo-3.1-lite | Veo 3.1 Lite by Google | audio, budget, image-to-video | Talking shots with sound for less | $0.4000 for this job
 - kwaivgi/kling-v3.0-pro | Kling 3.0 Pro by Kling | product, realism, audio, image-to-video | Sharp, stable motion and good product shots | $1.3440 for this job
@@ -77,6 +79,8 @@ MODELS
               "bytedance/seedance-1-5-pro",
               "bytedance/seedance-2.0-fast",
               "bytedance/seedance-2.0-mini",
+              "bytedance/seedance-2.6",
+              "bytedance/seedance-2.6-flash",
               "google/veo-3.1-fast",
               "google/veo-3.1-lite",
               "kwaivgi/kling-v3.0-pro"
