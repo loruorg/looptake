@@ -32,8 +32,8 @@ Three things to take from it, every time:
    (`influencers:write` is absent), so workflow 3 is impossible with it and saying so now costs
    nothing.
 2. **`usage.balance`** — the month's credits: used, total and left. `GET /usage` adds the credits
-   of a few common jobs and about how many more fit. Turbo video and the plan's unlimited models
-   take no credits.
+   of a few common jobs and about how many more fit. Turbo video takes no
+   credits.
 3. **`defaultWorkspace.id`** — the brand you are writing for. Pass `workspaceId` explicitly as soon
    as a team has more than one (`GET /workspaces`).
 

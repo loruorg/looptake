@@ -424,7 +424,7 @@ function buildErrorRegion() {
   }
   out.push(
     '',
-    'Every other endpoint is free. Publishing is free. When the month is used up, run an unlimited model, use your own provider keys, upgrade, or wait for the reset.',
+    'Every other endpoint is free. Publishing is free. When the month is used up, use your own provider keys, upgrade, or wait for the reset.',
   );
 
   out.push(

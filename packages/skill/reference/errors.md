@@ -65,7 +65,7 @@ messages to enumerate accounts. Do not try to infer which part was wrong from th
 - `POST /productions/{id}/stages/{stage}/approve` — per take, at the provider’s price
 - `POST /productions/{id}/takes` — per take, at the provider’s price
 
-Every other endpoint is free. Publishing is free. When the month is used up, run an unlimited model, use your own provider keys, upgrade, or wait for the reset.
+Every other endpoint is free. Publishing is free. When the month is used up, use your own provider keys, upgrade, or wait for the reset.
 
 **Calls that honour `Idempotency-Key`.** Send one on every request in this list; a retry without one is a second charge or a second post:
 
@@ -190,8 +190,7 @@ would be passed. **Nothing runs and nothing is queued** — the call is refused 
 starts, so there is no half-spent state to clean up.
 
 **Do:** stop and tell the user. `GET /usage` gives the plan, the share of the month used and when
-it resets (`period.end`). The alternatives are: run on an unlimited model of the plan (it never
-counts), use the team's own provider keys, upgrade the plan, wait for the reset, or use a Turbo
+it resets (`period.end`). The alternatives are: use the team's own provider keys, upgrade the plan, wait for the reset, or use a Turbo
 format — `walloftext`, `slideshow`, `greenscreen` — which uses nothing.
 
 ### `429 quota_exceeded`
@@ -329,7 +328,7 @@ types above so the two ways of calling Looptake stay one contract:
 | 3 | AUTH | `unauthorized`, `forbidden_scope` | The key is missing, wrong, or lacks the scope. Stop and ask for a key with the scope named in the message. |
 | 4 | NOT_FOUND | `not_found` | The id does not exist or belongs to another team. Do not retry. |
 | 5 | CONFLICT | `conflict` | Already scheduled, already published, or the same idempotency key with a different body. Read the current state before acting again. |
-| 6 | USAGE_LIMIT | `usage_limit_reached` | Stop. Retrying fixes nothing. Report the month's usage and the four ways on: an unlimited model, own keys, upgrade, or wait for the reset. |
+| 6 | USAGE_LIMIT | `usage_limit_reached` | Stop. Retrying fixes nothing. Report the month's usage and the three ways on: own keys, upgrade, or wait for the reset. |
 | 7 | QUOTA | `quota_exceeded` | A monthly team limit. Retrying will NOT clear it — report it and stop; looping burns the rate limit for nothing. |
 | 8 | RATE_LIMITED | `rate_limited` | A burst limit whose `Retry-After` has already been respected once. A later run clears it. |
 | 9 | TIMEOUT | — | `--wait` gave up while the job was still running. The job is NOT cancelled; poll `GET /posts/{id}` or `GET /content/{id}` to find out how it ended. |

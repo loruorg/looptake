@@ -9,7 +9,7 @@ Rules that will save you a turn:
 - Generation is free and publishing is not undoable. Generate widely, present the options, and stop before publishing.
 - Tools whose description begins IRREVERSIBLE refuse to run without \`confirm: true\`. Do not set it on your own judgement; set it after the person you are working for has agreed to that specific call.
 - Anything that answers 202 is queued, not done. Poll the tool named in the response until the status is terminal: a post is ${TERMINAL_STATUSES.post.join(', ')} (or any status once renderStatus is failed), a render is ${TERMINAL_STATUSES.render.join(' or ')}, a video is ${TERMINAL_STATUSES.video.join(' or ')}.
-- Errors carry a machine-readable \`type\`: ${ERROR_TYPES.map((e) => e.type).join(', ')}. Read it rather than the message. \`invalid_input\` never succeeds on retry; \`rate_limited\` does after \`retryAfterSeconds\`; \`usage_limit_reached\` (402) does not until the plan's period resets, so offer an unlimited model or the team's own keys; \`quota_exceeded\` does not until the month rolls over.`;
+- Errors carry a machine-readable \`type\`: ${ERROR_TYPES.map((e) => e.type).join(', ')}. Read it rather than the message. \`invalid_input\` never succeeds on retry; \`rate_limited\` does after \`retryAfterSeconds\`; \`usage_limit_reached\` (402) does not until the plan's period resets, so offer the team's own provider keys or an upgrade; \`quota_exceeded\` does not until the month rolls over.`;
 
 /** Hosted at /mcp: the key arrives as a Bearer header, so there is no env sentence. */
 export const HOSTED_INSTRUCTIONS = BODY;

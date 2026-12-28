@@ -1,13 +1,14 @@
 ---
 name: looptake
-description: Turn a brand's website into daily short-form video with the Looptake API — generate, schedule and auto-post AI short-form video, UGC and AI-influencer talking heads to TikTok, Instagram Reels and YouTube Shorts through ViceVox, run a content calendar or a month-long automation, and read performance back. Use whenever the user mentions Looptake, an `lt_live_`/`lt_test_` key or `LOOPTAKE_API_KEY`, short-form video generation, TikTok/Reels/Shorts auto-posting or scheduling, AI UGC, AI influencers or avatars, a content calendar, or "make videos from my website".
+description: Make AI videos with the Looptake API — whole productions from one idea (script, cast, storyboard, shots, edit, render), single clips and images on every top model, UGC ads and talking heads, then schedule and post to TikTok, Instagram Reels and YouTube Shorts through ViceVox, and read performance back. Use whenever the user mentions Looptake, an `lt_live_`/`lt_test_` key or `LOOPTAKE_API_KEY`, short-form video generation, TikTok/Reels/Shorts auto-posting or scheduling, AI UGC, AI influencers or avatars, a content calendar, or "make videos from my website".
 ---
 
 # Looptake
 
-Looptake reads a brand's website, derives a brand context, generates ready-to-post short-form
-videos, schedules them, posts them through ViceVox to TikTok, Instagram, YouTube and other
-networks, and feeds the resulting performance back into the next batch.
+Looptake is an open-source AI video studio. A production takes one idea through script, cast,
+storyboard, shots, sound, edit and render, and stops where you want to approve. It can also read a
+brand's website, write a month of short videos from it, post them through ViceVox to TikTok,
+Instagram, YouTube and other networks, and feed the performance back into the next batch.
 
 You drive that loop over a REST API. Base URL `https://looptake.com/api/v1`. Everything below is
 relative to it.
@@ -44,7 +45,7 @@ A plan gives credits every month. `POST /generations` takes a few, counted at th
 receipt. Accepting, scheduling and publishing take none. A content studio render, an AI influencer
 and each second of talking-head video take more. `POST /models/quote` answers the credits of a job
 before it runs and "about N more like this"; `GET /usage` answers the month as credits used, total
-and left. Some models are unlimited on paid plans and take no credits. So: generate liberally, spend deliberately. Ask
+and left. No plan has an unlimited queue. So: generate liberally, spend deliberately. Ask
 for ten suggestions, read them, and spend on the one that earned it. `errors.md` lists every call
 that uses the plan.
 
@@ -127,7 +128,7 @@ These are the failure modes that damage the customer rather than the request.
 ## Formats: Turbo is free, Studio uses the plan
 
 Two tiers. The **Turbo** formats (`walloftext`, `slideshow`, `greenscreen`) render from a deck with
-no AI media spend, so they are unlimited on every plan. Every other format is **Studio**: it
+no AI media spend, so they take no credits for the render. Every other format is **Studio**: it
 generates media and uses the plan. `reference/api.md` enumerates every format id on the `format`
 parameter of `POST /generations`, which is the list to read rather than a count to remember.
 
