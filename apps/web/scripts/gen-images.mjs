@@ -1,4 +1,5 @@
-// Renders favicon.ico (from favicon.svg), apple-touch-icon.png, icon-512.png and the OG cards.
+// Renders favicon.ico (from favicon.svg), apple-touch-icon.png, icon-512.png, the 400 px logo and
+// the social cards, from the pictures in scripts/og/.
 // Run: npm run images
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -72,35 +73,46 @@ function escape(text) {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function og(title, kicker) {
-  const lines = [];
+/** A picture from `scripts/og/` as a data URI, which resvg can draw. */
+const picture = async (name) =>
+  `data:image/${name.endsWith('.png') ? 'png' : 'jpeg'};base64,${(await readFile(join(web, 'scripts/og', name))).toString('base64')}`;
+
+/** A 9:16 clip with round corners, turned round its middle. */
+async function clip(name, x, y, w, turn, id) {
+  const h = (w * 16) / 9;
+  return `<g transform="rotate(${turn} ${x + w / 2} ${y + h / 2})">
+    <clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22"/></clipPath>
+    <image href="${await picture(`${name}.jpg`)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>
+  </g>`;
+}
+
+/** The title in lines of about `room` characters. */
+function lines(title, room) {
+  const out = [];
   for (const word of title.split(' ')) {
-    const last = lines[lines.length - 1];
-    if (last && (last + ' ' + word).length <= 22) lines[lines.length - 1] = last + ' ' + word;
-    else lines.push(word);
+    const last = out[out.length - 1];
+    if (last && `${last} ${word}`.length <= room) out[out.length - 1] = `${last} ${word}`;
+    else out.push(word);
   }
-  const text = lines
-    .slice(0, 3)
-    .map((l, i) => `<tspan x="80" dy="${i === 0 ? 0 : 96}">${escape(l)}</tspan>`)
-    .join('');
+  return out;
+}
+
+/** A card: the title and the name on the left, three clips on the right, a character in front. */
+async function og({ title, clips, cast, room = 17 }) {
+  const text = lines(title, room);
+  const size = text.length > 4 ? 62 : 70;
+  const top = 315 - ((text.length - 1) * size * 1.1) / 2 - 30;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-    <defs>
-      <radialGradient id="g" cx="0.85" cy="0.15" r="0.9">
-        <stop offset="0" stop-color="#c8b6ff" stop-opacity="0.55"/>
-        <stop offset="1" stop-color="#e9e3ff" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="h" cx="0.55" cy="1" r="0.7">
-        <stop offset="0" stop-color="#9fe5c2" stop-opacity="0.4"/>
-        <stop offset="1" stop-color="#d3f5e4" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
     <rect width="1200" height="630" fill="${BG}"/>
-    <rect width="1200" height="630" fill="url(#g)"/>
-    <rect width="1200" height="630" fill="url(#h)"/>
-    <text x="80" y="110" font-family="Bricolage Grotesque" font-size="34" font-weight="700" fill="#52525b">${escape(kicker)}</text>
-    <text x="80" y="250" font-family="Bricolage Grotesque" font-size="88" font-weight="800" fill="${INK}" letter-spacing="-2">${text}</text>
-    <text x="80" y="570" font-family="Bricolage Grotesque" font-size="34" font-weight="700" fill="${INK}">looptake.com</text>
-    ${blob(1000, 430, 280, { shadow: true })}
+    ${await clip(clips[0], 640, 70, 230, -7, 'a')}
+    ${await clip(clips[2], 948, 70, 230, 7, 'c')}
+    ${await clip(clips[1], 782, 60, 268, 0, 'b')}
+    <text font-family="Bricolage Grotesque" font-size="${size}" font-weight="600" fill="${INK}">${text
+      .map((line, i) => `<tspan x="64" y="${top + i * size * 1.1}">${escape(line)}</tspan>`)
+      .join('')}</text>
+    ${blob(92, 560, 56)}
+    <text x="134" y="571" font-family="Bricolage Grotesque" font-size="34" font-weight="600" fill="${INK}">Looptake</text>
+    <image href="${await picture(`${cast.name}.png`)}" x="${cast.x}" y="${630 - cast.height + (cast.drop ?? 0)}" height="${cast.height}" width="${cast.width}"/>
   </svg>`;
 }
 
@@ -109,15 +121,21 @@ const favicon = await readFile(join(pub, 'favicon.svg'), 'utf8');
 await writeFile(join(pub, 'favicon.ico'), ico([16, 32, 48].map((size) => ({ size, data: png(favicon, size) }))));
 await writeFile(join(pub, 'apple-touch-icon.png'), png(icon(180, { rounded: false }), 180));
 await writeFile(join(pub, 'icon-512.png'), png(icon(512), 512));
+// The square logo that MCP directories ask for.
+await writeFile(join(web, '../../assets/logo-400.png'), png(icon(400, { rounded: false }), 400));
 
+const DEEPSEEK = { name: 'deepseek-sit', x: 470, width: 187, height: 260 };
+const GPT = { name: 'gpt-type', x: 470, width: 214, height: 234 };
+const CLAUDE = { name: 'claude-tea', x: 520, width: 145, height: 270 };
+const GROK = { name: 'grok-lean', x: 520, width: 126, height: 280 };
 const cards = {
-  default: ['Describe it. Get a viral video.', 'AI video for TikTok, Reels, Shorts'],
-  product: ['One sentence in. A finished short out.', 'How Looptake works'],
-  pricing: ['Credits never expire. Top up from $5.', 'Pricing'],
-  developers: ['API, CLI and MCP for video.', 'Developers'],
-  blog: ['Short-form that gets watched.', 'Blog'],
+  home: { title: 'Open-source AI video studio with every Higgsfield feature', clips: ['gym', 'kaiju', 'fry'], cast: DEEPSEEK },
+  productions: { title: 'One idea, a finished episode', clips: ['agents', 'rice', 'tub'], cast: DEEPSEEK },
+  pricing: { title: 'Monthly credits on every model', clips: ['can', 'granny', 'drums'], cast: CLAUDE },
+  developers: { title: 'Make whole videos from code', room: 12, clips: ['tub', 'agents', 'gym'], cast: GPT },
+  blog: { title: 'Guides to AI video that people watch', clips: ['bear', 'drums', 'granny'], cast: GROK },
 };
-for (const [name, [title, kicker]] of Object.entries(cards)) {
-  await writeFile(join(pub, 'og', `${name}.png`), png(og(title, kicker), 1200));
+for (const [name, card] of Object.entries(cards)) {
+  await writeFile(join(pub, 'og', `${name}.png`), png(await og(card), 1200));
 }
-process.stdout.write('wrote favicon.ico, apple-touch-icon.png, icon-512.png, og/*.png\n');
+process.stdout.write('wrote favicon.ico, apple-touch-icon.png, icon-512.png, assets/logo-400.png, og/*.png\n');
