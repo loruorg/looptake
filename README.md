@@ -45,7 +45,7 @@ model server, in Settings > Providers.
 
 You need Docker with Compose v2, 2 CPU cores and 4 GB of RAM. The image
 [`loruorg/looptake`](https://hub.docker.com/r/loruorg/looptake) is for linux/amd64 and
-linux/arm64. Each release has the tags `0.3.0` and `0.3`, and `latest` follows `main`.
+linux/arm64. Each release has the tags `0.3.1` and `0.3`, and `latest` follows `main`.
 
 > [!IMPORTANT]
 > Looptake keeps media in S3-compatible storage. The compose file bundles MinIO, which works with
@@ -259,7 +259,7 @@ A self-hosted server reads a `.env` file next to `docker-compose.yml`. Each vari
 |---|---|---|
 | `LOOPTAKE_PUBLIC_URL` | `http://localhost:8080` | The address that people open. Links in mail and share pages use it. |
 | `POSTGRES_PASSWORD` | `looptake` | The Postgres password. Change it before the first start. |
-| `LOOPTAKE_VERSION` | `latest` | The image tag. In production, pin a release such as `0.3.0`, or `0.3` for its fixes. |
+| `LOOPTAKE_VERSION` | `latest` | The image tag. In production, pin a release such as `0.3.1`, or `0.3` for its fixes. |
 | `LOOPTAKE_ADMIN_EMAILS` | Not set | Emails that become admins at sign-in |
 | `LOOPTAKE_S3_ENDPOINT`, `_REGION`, `_BUCKET`, `_KEY_ID`, `_SECRET` | The bundled MinIO | Your own bucket |
 | `LOOPTAKE_SMTP_URL`, `LOOPTAKE_SMTP_FROM` | Not set | Mail for verification, password reset and invites |

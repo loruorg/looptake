@@ -2304,7 +2304,7 @@ dependencies = [
 
 [[package]]
 name = "looptake-agent"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2325,7 +2325,7 @@ dependencies = [
 
 [[package]]
 name = "looptake-api"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "argon2",
  "async-trait",
@@ -2369,7 +2369,7 @@ dependencies = [
 
 [[package]]
 name = "looptake-cli"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2384,7 +2384,7 @@ dependencies = [
 
 [[package]]
 name = "looptake-core"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -2401,7 +2401,7 @@ dependencies = [
 
 [[package]]
 name = "looptake-db"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "chrono",
  "looptake-core",
@@ -2418,7 +2418,7 @@ dependencies = [
 
 [[package]]
 name = "looptake-e2e"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -2445,7 +2445,7 @@ dependencies = [
 
 [[package]]
 name = "looptake-providers"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -2474,7 +2474,7 @@ dependencies = [
 
 [[package]]
 name = "looptake-render"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "async-trait",
  "fontdue",
@@ -2495,7 +2495,7 @@ dependencies = [
 
 [[package]]
 name = "looptake-server"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "clap",
  "dotenvy",
@@ -2510,7 +2510,7 @@ dependencies = [
 
 [[package]]
 name = "looptake-storage"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "async-trait",
  "aws-sdk-s3",
@@ -2530,7 +2530,7 @@ dependencies = [
 
 [[package]]
 name = "looptake-worker"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "async-trait",
  "bytes",
