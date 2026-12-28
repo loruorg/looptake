@@ -71,7 +71,7 @@ export const COMPETITORS: readonly Competitor[] = [
     prices: `Starter $${HIGGSFIELD_PLANS.starter.monthly}. Plus $${HIGGSFIELD_PLANS.plus.monthly} ($${HIGGSFIELD_PLANS.plus.yearly} yearly). Ultra $${HIGGSFIELD_PLANS.ultra.monthly} ($${HIGGSFIELD_PLANS.ultra.yearly} yearly) for 3,000 credits. Team $${HIGGSFIELD_PLANS.team.monthly} a seat.`,
     unlimited: 'Selected models for set periods, on the website only, in the standard queue. MCP and CLI always use credits.',
     strength: 'Packaged studios and one-click apps over many third-party models and its own.',
-    features: 'Cinema Studio, Marketing Studio, Elements, 94 apps, hosted MCP, CLI and a developer API.',
+    features: 'Cinema Studio, Marketing Studio, Elements, one-click apps, hosted MCP, CLI and a developer API.',
     bestFor: 'Creators who want one-click apps and trend effects.',
     pickThemWhen: 'You want their one-click apps and effects, and credits that reset each month suit how you work.',
     pickUsWhen: 'You make videos with more than one shot, with one cast, and you want the same credits in the app, the API and MCP.',
