@@ -75,7 +75,8 @@ test('every format of the start bar is a production template', () => {
 test('the product names stay in English in every language', () => {
   for (const lang of LOCALES) {
     const dict = DICTIONARIES[lang];
-    assert.match(dict.home.ads.lede, /UGC/, lang);
+    assert.match(dict.home.hero.formats['ugc-ad'], /UGC/, lang);
+    assert.match(dict.home.hero.title, /Higgsfield/, lang);
     assert.match(dict.pricing.features.paid.join(' '), /ViceVox/, lang);
   }
 });

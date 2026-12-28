@@ -1,0 +1,146 @@
+---
+/**
+ * A week of posts. As the section scrolls in, Gemini-chan runs along the days and each clip lands
+ * on its day as she passes, under the icon of the network it goes to.
+ */
+import AppIcon from './AppIcon.astro';
+import CastLoop from './CastLoop.astro';
+import { WEEK } from '../../data/home';
+import type { Locale } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+// 2026-01-05 was a Monday.
+const weekday = new Intl.DateTimeFormat(Astro.props.lang, { weekday: 'short', timeZone: 'UTC' });
+const days = WEEK.map((entry, i) => ({ ...entry, day: weekday.format(Date.UTC(2026, 0, 5 + i)) }));
+---
+
+<div class="lt-week" aria-hidden="true">
+  <div class="lt-week-runner"><CastLoop name="gemini-run" /></div>
+  <ol role="list">
+    {
+      days.map(({ clip, network, day }, i) => (
+        <li style={`--i: ${i}`}>
+          <span class="lt-week-day">{day}</span>
+          <span class="lt-week-post">
+            <img src={clip.thumb} alt="" width="360" height="640" loading="lazy" decoding="async" />
+            <AppIcon network={network} />
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .lt-week {
+    position: relative;
+    padding-top: clamp(5.5rem, 4rem + 7vw, 11rem);
+    view-timeline: --lt-week block;
+  }
+
+  .lt-week ol {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--lt-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-week li {
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-week-day {
+    order: 2;
+    font-size: var(--lt-step-ui);
+    color: var(--lt-ink-faint);
+    text-align: center;
+  }
+
+  .lt-week-post {
+    position: relative;
+    display: block;
+    border-radius: var(--lt-radius);
+  }
+
+  .lt-week-post > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: var(--lt-radius);
+  }
+
+  .lt-week-post > :global(.lt-appicon) {
+    position: absolute;
+    right: -0.18em;
+    bottom: -0.18em;
+    font-size: clamp(2.25rem, 1.5rem + 2vw, 3.75rem);
+    box-shadow: 0 0 0 0.08em var(--lt-bg);
+  }
+
+  .lt-week-runner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+  }
+
+  .lt-week-runner > :global(.lt-cast) {
+    height: clamp(6rem, 4.25rem + 7.5vw, 12rem);
+  }
+
+  @media (max-width: 40rem) {
+    .lt-week ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .lt-week li:nth-child(n + 5) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .lt-week-runner {
+        animation: lt-run linear both;
+        animation-timeline: --lt-week;
+        animation-range: cover 18% cover 68%;
+      }
+      .lt-week-post {
+        animation: lt-land linear both;
+        animation-timeline: --lt-week;
+        animation-range: cover calc(20% + var(--i) * 5.6%) cover calc(28% + var(--i) * 5.6%);
+      }
+    }
+  }
+
+  @keyframes lt-run {
+    from {
+      translate: -16rem 0;
+    }
+    to {
+      translate: calc(50% + 50vw) 0;
+    }
+  }
+
+  @keyframes lt-land {
+    from {
+      opacity: 0;
+      transform: translateY(-3rem) rotate(calc((var(--i) - 3) * 3deg)) scale(0.7);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

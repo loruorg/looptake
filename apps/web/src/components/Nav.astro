@@ -1,9 +1,10 @@
 ---
 /** Site header. No JavaScript: CSS hover menus and a details-based mobile sheet. */
-import { HEADER_SECTIONS, HEADER_ACTIONS, HEADER_LINKS } from '../data/nav';
+import { GITHUB_URL, HEADER_SECTIONS, HEADER_ACTIONS, HEADER_LINKS } from '../data/nav';
 import { SITE_NAME } from '../lib/site';
 import Wordmark from './Wordmark.astro';
 import LangSwitch from './LangSwitch.astro';
+import GitHubMark from './GitHubMark.astro';
 import { fmt, localizeHref, splitPath, t } from '../i18n';
 
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
@@ -78,6 +79,7 @@ const drawer = [
 
     <div class="lt-nav-actions">
       <div class="lt-nav-lang"><LangSwitch /></div>
+      <a class="lt-btn lt-btn-ghost lt-nav-github" href={GITHUB_URL} rel="noopener" aria-label={words.github}><GitHubMark /></a>
       <a class="lt-btn lt-btn-ghost lt-nav-signin" href={signIn.href}>
         {signIn.label}
       </a>
@@ -119,7 +121,7 @@ const drawer = [
 </header>
 
 <style>
-  /* Solid black: a blur over moving video would repaint every frame. */
+  /* Solid: a blur over moving video would repaint every frame. */
   .lt-nav {
     position: sticky;
     top: 0;
@@ -259,7 +261,7 @@ const drawer = [
     display: block;
     color: var(--lt-ink);
     font-size: var(--lt-step-ui);
-    font-weight: 550;
+    font-weight: 500;
   }
 
   .lt-nav-panel-blurb {

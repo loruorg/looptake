@@ -1,0 +1,40 @@
+---
+/**
+ * A character cut out of its background, moving on the page itself. The still shows first;
+ * `lib/landing/cast.ts` draws the loop over it. The parent gives it a height.
+ */
+import { CAST_LOOPS, type CastLoopId } from '../../data/home';
+
+interface Props {
+  name: CastLoopId;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const { width, height } = CAST_LOOPS[name];
+---
+
+<span class:list={['lt-cast', className]} data-cast={`/media/cast/${name}.mp4`} style={`aspect-ratio: ${width} / ${height}`} aria-hidden="true">
+  <img src={`/media/cast/${name}.webp`} alt="" width={width} height={height} loading="lazy" decoding="async" />
+</span>
+
+<style>
+  .lt-cast {
+    display: block;
+    position: relative;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .lt-cast > img,
+  .lt-cast > :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .lt-cast[data-live] > img {
+    visibility: hidden;
+  }
+</style>

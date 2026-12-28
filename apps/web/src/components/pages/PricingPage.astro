@@ -63,10 +63,11 @@ const freeCredits = cloudPlan('free').credits ?? 0;
   title={k.title}
   description={fmt(k.description, { price: from })}
   schema={[softwareApplicationSchema(), faqSchema(faq)]}
+  ogImage="/og/pricing.png"
   noCta
 >
   <div class="lt-pricing">
-    <section class="lt-band lt-tone-night lt-price-hero">
+    <section class="lt-band lt-price-hero">
       <div class="lt-rail lt-rail-wide">
         <h1>{k.heading}</h1>
         <p class="lt-price-compared">{fmt(k.compared, { date: comparedOn })}</p>
@@ -87,7 +88,7 @@ const freeCredits = cloudPlan('free').credits ?? 0;
       </div>
     </section>
 
-    <section class="lt-band lt-tone-night lt-band-tight lt-price-plans" aria-label={k.heading}>
+    <section class="lt-band lt-band-tight lt-price-plans" aria-label={k.heading}>
       <div class="lt-rail lt-rail-wide">
         <ul class="lt-plans" role="list">
           {
@@ -198,7 +199,7 @@ const freeCredits = cloudPlan('free').credits ?? 0;
     margin: 0;
     padding: 0.25rem;
     border: 0;
-    border-radius: 0.75rem;
+    border-radius: var(--lt-radius-pill);
     background: var(--lt-surface);
   }
 
@@ -218,8 +219,9 @@ const freeCredits = cloudPlan('free').credits ?? 0;
   .lt-switch span {
     display: block;
     padding: 0.625rem 1.125rem;
-    border-radius: 0.5rem;
-    font-weight: 650;
+    border-radius: var(--lt-radius-pill);
+    font-size: var(--lt-step-ui);
+    font-weight: 500;
     color: var(--lt-ink-dim);
     transition: background-color var(--lt-dur-fast) var(--lt-ease-move), color var(--lt-dur-fast) var(--lt-ease-move);
   }
@@ -236,7 +238,7 @@ const freeCredits = cloudPlan('free').credits ?? 0;
 
   .lt-price-save {
     margin: 0;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--lt-accent-text);
   }
 
@@ -307,7 +309,7 @@ const freeCredits = cloudPlan('free').credits ?? 0;
   .lt-plan-flag {
     margin: 0;
     font-size: var(--lt-step-label);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .lt-plan p:not(.lt-plan-price) {
@@ -327,7 +329,7 @@ const freeCredits = cloudPlan('free').credits ?? 0;
 
   .lt-plan-price b {
     font-family: var(--lt-font-display);
-    font-weight: 800;
+    font-weight: 600;
     font-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
     line-height: 0.9;
     font-variation-settings: 'wdth' var(--lt-wdth-tight);
@@ -341,7 +343,7 @@ const freeCredits = cloudPlan('free').credits ?? 0;
 
   .lt-plan-credits {
     font-family: var(--lt-font-display);
-    font-weight: 800;
+    font-weight: 600;
     font-size: var(--lt-step-title);
     line-height: 1.1;
   }
@@ -360,7 +362,7 @@ const freeCredits = cloudPlan('free').credits ?? 0;
     margin: 0;
     font-family: var(--lt-font-body);
     font-size: var(--lt-step-label);
-    font-weight: 700;
+    font-weight: 600;
     color: var(--lt-ink);
   }
 
@@ -380,7 +382,7 @@ const freeCredits = cloudPlan('free').credits ?? 0;
 
   .lt-plan-block li::before {
     content: '+ ';
-    font-weight: 700;
+    font-weight: 600;
     color: var(--lt-accent-text);
   }
 </style>

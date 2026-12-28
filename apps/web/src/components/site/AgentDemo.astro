@@ -3,6 +3,8 @@
  * An agent at work, as a short exchange: the ask, the tools it calls, the storyboard it stops at.
  * The tool names are the MCP server's own.
  */
+import { EPISODE } from '../../data/home';
+
 interface Props {
   ask: string;
   reply: string;
@@ -12,7 +14,7 @@ interface Props {
 
 const { ask, reply, example } = Astro.props;
 const CALLS = ['looptake_list_series', 'looptake_create_production', 'looptake_get_production'];
-const BOARDS = [1, 2, 3, 4].map((n) => `/media/not-a-diamond-board-${n}.jpg`);
+const BOARDS = EPISODE.scenes.slice(0, 4).map((scene) => scene.still);
 ---
 
 <figure class="lt-agent" data-reveal>
@@ -22,7 +24,7 @@ const BOARDS = [1, 2, 3, 4].map((n) => `/media/not-a-diamond-board-${n}.jpg`);
   </ul>
   <p class="lt-agent-reply">{reply}</p>
   <div class="lt-agent-boards">
-    {BOARDS.map((src) => <img src={src} alt="" width="240" height="426" loading="lazy" decoding="async" />)}
+    {BOARDS.map((src) => <img src={src} alt="" width="270" height="480" loading="lazy" decoding="async" />)}
   </div>
   <figcaption>{example}</figcaption>
 </figure>
@@ -39,8 +41,7 @@ const BOARDS = [1, 2, 3, 4].map((n) => `/media/not-a-diamond-board-${n}.jpg`);
 
   .lt-agent p {
     margin: 0;
-    font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem);
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .lt-agent-ask {
@@ -50,7 +51,7 @@ const BOARDS = [1, 2, 3, 4].map((n) => `/media/not-a-diamond-board-${n}.jpg`);
     border-radius: var(--lt-radius-xl);
     background: var(--lt-ink);
     color: var(--lt-bg);
-    font-weight: 550;
+    font-weight: 500;
   }
 
   .lt-agent-calls {

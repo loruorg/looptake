@@ -1,0 +1,353 @@
+---
+/**
+ * The hero: a feed that swipes by itself. The clip in the middle wears the network's app icon,
+ * hearts, and comments from the cast. `lib/landing/feed.ts` moves the cards and plays the clips.
+ */
+import AppIcon from './AppIcon.astro';
+import { CAST, FEED } from '../../data/home';
+import { PLATFORM_INFO } from '../../data/platforms';
+import { placeOf } from '../../lib/landing/feed';
+
+interface Props {
+  label: string;
+  soundLabel: string;
+  pauseLabel: string;
+  /** Clip titles in the page's language, by slug. */
+  titles: Readonly<Record<string, { title: string }>>;
+}
+
+const { label, soundLabel, pauseLabel, titles } = Astro.props;
+---
+
+<div class="lt-feed" data-feed role="region" aria-label={label}>
+  <ul role="list">
+    {
+      FEED.map(({ clip, network }, i) => (
+        <li data-card data-place={placeOf(i, 0, FEED.length)} data-middle={i === 0 ? '' : undefined} data-network={network}>
+          <button type="button" aria-label={titles[clip.slug]?.title ?? clip.title}>
+            <img src={i === 0 ? clip.poster : clip.thumb} alt="" width="540" height="960" loading="eager" fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+            <video data-preview={clip.preview} data-medium={clip.medium} data-full={clip.video} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="lt-feed-chrome" data-chrome data-network={FEED[0].network}>
+    <span class="lt-feed-network">{PLATFORM_INFO.map(({ id }) => <AppIcon network={id} />)}</span>
+    <div class="lt-feed-hearts" aria-hidden="true">
+      {Array.from({ length: 5 }, () => (
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 21C5 15.5 2.5 12 2.5 8.4A5 5 0 0 1 12 6a5 5 0 0 1 9.5 2.4C21.5 12 19 15.5 12 21Z" fill="currentColor" /></svg>
+      ))}
+    </div>
+    {
+      FEED.map(({ chat }, i) => (
+        <ol class="lt-feed-chat" role="list" data-chat hidden={i !== 0} aria-hidden="true">
+          {chat.map(([who, text]) => (
+            <li>
+              <img src={CAST[who].face} alt="" width="64" height="64" decoding="async" />
+              <span><b>{CAST[who].name}</b> {text}</span>
+            </li>
+          ))}
+        </ol>
+      ))
+    }
+    <div class="lt-feed-buttons">
+      <button type="button" data-feed-pause aria-pressed="false" aria-label={pauseLabel}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path class="lt-off" d="M8 5.5h2.5v13H8zM13.5 5.5H16v13h-2.5z" fill="currentColor" />
+          <path class="lt-on" d="M8 5v14l11-7z" fill="currentColor" />
+        </svg>
+      </button>
+      <button type="button" data-feed-sound aria-pressed="false" aria-label={soundLabel}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+          <path class="lt-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path class="lt-off" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { startFeed } from '../../lib/landing/feed';
+  startFeed();
+</script>
+
+<style>
+  .lt-feed {
+    --w: clamp(14.5rem, 11rem + 11vw, 21rem);
+    --gap: clamp(0.5rem, 0.3rem + 0.6vw, 1rem);
+    position: relative;
+    height: calc(var(--w) * 16 / 9);
+    overflow-x: clip;
+    overflow-clip-margin: 0;
+  }
+
+  .lt-feed ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-feed li[data-card] {
+    position: absolute;
+    inset: 0 auto auto 50%;
+    width: var(--w);
+    aspect-ratio: 9 / 16;
+    margin-left: calc(var(--w) / -2);
+    transform: translateX(var(--x, 0)) scale(var(--s, 1));
+    transition:
+      transform 900ms var(--lt-ease-spring),
+      opacity 300ms linear;
+  }
+
+  /* Each place is the sum of the cards between it and the middle, at their own sizes. */
+  li[data-place='1'],
+  li[data-place='-1'] {
+    --s: 0.86;
+    --x: calc(var(--w) * 0.93 + var(--gap));
+  }
+  li[data-place='2'],
+  li[data-place='-2'] {
+    --s: 0.74;
+    --x: calc(var(--w) * 1.73 + var(--gap) * 2);
+  }
+  li[data-place='3'],
+  li[data-place='-3'] {
+    --s: 0.64;
+    --x: calc(var(--w) * 2.42 + var(--gap) * 3);
+  }
+  li[data-place='-1'] {
+    --x: calc(var(--w) * -0.93 - var(--gap));
+  }
+  li[data-place='-2'] {
+    --x: calc(var(--w) * -1.73 - var(--gap) * 2);
+  }
+  li[data-place='-3'] {
+    --x: calc(var(--w) * -2.42 - var(--gap) * 3);
+  }
+
+  .lt-feed li[data-wrap] {
+    transition: none;
+  }
+
+  .lt-feed li[data-card] > button {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background: var(--lt-surface);
+    cursor: pointer;
+  }
+
+  .lt-feed li[data-card] :is(img, video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lt-feed video {
+    opacity: 0;
+    transition: opacity var(--lt-dur-ui) linear;
+  }
+
+  .lt-feed video[data-on] {
+    opacity: 1;
+  }
+
+  /* What the network draws over the clip in the middle. Taps go through it to the clip. */
+  .lt-feed-chrome {
+    position: absolute;
+    inset: 0 auto auto 50%;
+    width: var(--w);
+    aspect-ratio: 9 / 16;
+    margin-left: calc(var(--w) / -2);
+    pointer-events: none;
+    color: #ffffff;
+  }
+
+  .lt-feed-network {
+    position: absolute;
+    top: -1.75rem;
+    left: 50%;
+    width: 1em;
+    height: 1em;
+    margin-left: -0.5em;
+    font-size: clamp(3.5rem, 3rem + 1.5vw, 4.5rem);
+    filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.25));
+  }
+
+  /* The icon of the network in turn drops in with a turn; the others wait behind it. */
+  .lt-feed-network > :global(.lt-appicon) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(-60%) rotate(-40deg) scale(0.4);
+    transition:
+      transform 180ms var(--lt-ease-exit),
+      opacity 120ms linear;
+  }
+
+  .lt-feed-chrome[data-network='tiktok'] :global(.lt-appicon[data-network='tiktok']),
+  .lt-feed-chrome[data-network='instagram'] :global(.lt-appicon[data-network='instagram']),
+  .lt-feed-chrome[data-network='youtube'] :global(.lt-appicon[data-network='youtube']) {
+    opacity: 1;
+    transform: rotate(-6deg);
+    transition:
+      transform 700ms var(--lt-ease-spring) 160ms,
+      opacity 120ms linear 160ms;
+  }
+
+  .lt-feed-chat {
+    position: absolute;
+    inset: auto 4.5rem 1rem 0.875rem;
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .lt-feed-chat[hidden] {
+    display: none;
+  }
+
+  .lt-feed-chat li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: start;
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+    border-radius: 1.25rem;
+    background: rgb(0 0 0 / 0.55);
+  }
+
+  .lt-feed-chat img {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+  }
+
+  .lt-feed-chat b {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  .lt-feed-buttons {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 1rem;
+    display: grid;
+    gap: 0.5rem;
+    pointer-events: auto;
+  }
+
+  .lt-feed-buttons button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.55);
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  .lt-feed-buttons button:active {
+    transform: scale(0.94);
+  }
+
+  .lt-feed-buttons button[aria-pressed='true'] {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  button[aria-pressed='false'] .lt-on,
+  button[aria-pressed='true'] .lt-off {
+    display: none;
+  }
+
+  .lt-feed-hearts {
+    position: absolute;
+    right: 1.375rem;
+    bottom: 8rem;
+  }
+
+  .lt-feed-hearts svg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: #fe2c55;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-feed:not([data-paused]) .lt-feed-hearts svg {
+      animation: lt-heart 2600ms ease-out infinite;
+    }
+    .lt-feed-hearts svg:nth-child(2) {
+      --drift: -1.5rem;
+      animation-delay: 420ms !important;
+      color: #ff7a00;
+    }
+    .lt-feed-hearts svg:nth-child(3) {
+      --drift: 0.5rem;
+      animation-delay: 980ms !important;
+    }
+    .lt-feed-hearts svg:nth-child(4) {
+      --drift: -2.25rem;
+      animation-delay: 1500ms !important;
+      color: #d6249f;
+    }
+    .lt-feed-hearts svg:nth-child(5) {
+      --drift: -0.25rem;
+      animation-delay: 2050ms !important;
+    }
+    .lt-feed-chat:not([hidden]) li {
+      animation: lt-say 420ms var(--lt-ease-spring) 700ms backwards;
+    }
+    .lt-feed-chat:not([hidden]) li + li {
+      animation-delay: 2100ms;
+    }
+  }
+
+  @keyframes lt-heart {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(0.3);
+    }
+    12% {
+      opacity: 1;
+      transform: translate(calc(var(--drift, -0.75rem) * 0.2), -1rem) scale(1.15);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--drift, -0.75rem), -13rem) scale(0.8) rotate(14deg);
+    }
+  }
+
+  @keyframes lt-say {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.9);
+    }
+  }
+</style>

@@ -1,13 +1,14 @@
 ---
 /**
- * Site footer, rendered from nav.ts: the closing call to action, the link columns, one line that
- * Looptake is open source, and the name in poster type across the bottom.
+ * Site footer, rendered from nav.ts: the closing call to action, the link columns and one line that
+ * Looptake is open source, with the code on GitHub.
  */
 import { FOOTER_SECTIONS, GITHUB_URL } from '../data/nav';
 import { START_HREF } from '../data/home';
 import { SITE_NAME, SUPPORT_CONTACT_EMAIL, FOUNDED_YEAR } from '../lib/site';
 import Wordmark from './Wordmark.astro';
 import LangSwitch from './LangSwitch.astro';
+import GitHubMark from './GitHubMark.astro';
 import CloseBand from './site/CloseBand.astro';
 import { fmt, localizeHref, splitPath, t } from '../i18n';
 
@@ -46,7 +47,11 @@ const sections = FOOTER_SECTIONS.map((section, i) => ({
     <div class="lt-footer-top">
       <div class="lt-footer-brand">
         <a href={href('/')} aria-label={fmt(dict.nav.brand, { site: SITE_NAME })}><Wordmark /></a>
-        <p class="lt-faint lt-label">{words.promise}</p>
+        <p class="lt-faint lt-label">{words.openSource}</p>
+        <a class="lt-btn lt-btn-quiet lt-footer-github" href={GITHUB_URL} rel="noopener">
+          <GitHubMark />
+          {words.github}
+        </a>
       </div>
 
       <nav class="lt-footer-nav" aria-label={words.nav}>
@@ -68,10 +73,6 @@ const sections = FOOTER_SECTIONS.map((section, i) => ({
       </nav>
     </div>
 
-    <p class="lt-label lt-faint lt-footer-source">
-      {words.openSource} <a href={GITHUB_URL} rel="noopener">{words.github}</a>
-    </p>
-
     <div class="lt-footer-bottom">
       <p class="lt-label lt-faint">{fmt(words.rights, { years: yearRange, site: SITE_NAME })}</p>
       <LangSwitch variant="footer" />
@@ -84,12 +85,11 @@ const sections = FOOTER_SECTIONS.map((section, i) => ({
       </p>
     </div>
   </div>
-  <p class="lt-footer-name" aria-hidden="true">{SITE_NAME}</p>
 </footer>
 
 <style>
   .lt-footer {
-    padding-top: var(--lt-space-16);
+    padding-block: var(--lt-space-16) var(--lt-space-8);
     margin-top: auto;
     background: var(--lt-bg);
     overflow: clip;
@@ -145,10 +145,6 @@ const sections = FOOTER_SECTIONS.map((section, i) => ({
     color: var(--lt-accent-text);
   }
 
-  .lt-footer-source {
-    margin: var(--lt-space-4) 0 0;
-  }
-
   .lt-footer-bottom {
     display: flex;
     flex-wrap: wrap;
@@ -173,19 +169,6 @@ const sections = FOOTER_SECTIONS.map((section, i) => ({
 
   .lt-footer-bottom a {
     text-decoration: none;
-  }
-
-  /* The name across the full width, cut off by the bottom edge. */
-  .lt-footer-name {
-    margin: var(--lt-space-8) 0 -0.22em;
-    font-family: var(--lt-font-display);
-    font-weight: 800;
-    font-size: 23.5vw;
-    line-height: 0.8;
-    text-align: center;
-    color: var(--lt-surface);
-    font-variation-settings: 'wdth' var(--lt-wdth-tight);
-    user-select: none;
   }
 
   @media (max-width: 60rem) {

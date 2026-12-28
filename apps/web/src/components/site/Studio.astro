@@ -1,0 +1,269 @@
+---
+/** What the studio does, as six moving pictures: each tile shows its feature at work. */
+import ClipTile from './ClipTile.astro';
+import ClipWall from './ClipWall.astro';
+import { STUDIO } from '../../data/home';
+import { IMAGE_COMPARE, IMAGE_COMPARE_PROMPT } from '../../data/showcase';
+import { fmt } from '../../i18n';
+
+interface Item {
+  title: string;
+  body: string;
+}
+
+interface Props {
+  title: string;
+  items: Record<'cast' | 'moves' | 'dub' | 'compare' | 'effects' | 'ads', Item>;
+}
+
+const { title, items } = Astro.props;
+const { counts } = STUDIO;
+---
+
+<section class="lt-studio lt-rail lt-rail-wide" id="studio" aria-labelledby="studio-title">
+  <h2 id="studio-title">{title}</h2>
+  <ul role="list">
+    <li data-tile="cast">
+      <div class="lt-studio-words"><h3>{items.cast.title}</h3><p>{items.cast.body}</p></div>
+      <div class="lt-studio-cast" data-reveal>
+        <img src={STUDIO.sheet} alt="" width="1100" height="614" loading="lazy" decoding="async" />
+        {STUDIO.castClips.map((clip) => <ClipTile clip={clip} title="" />)}
+      </div>
+    </li>
+    <li data-tile="moves">
+      <a class="lt-studio-words" href="/camera-moves"><h3>{fmt(items.moves.title, { count: counts.moves })}</h3><p>{items.moves.body}</p></a>
+      <div class="lt-studio-moves">
+        {STUDIO.moves.map((move) => move.clip && <ClipTile clip={move.clip} title={move.name} />)}
+      </div>
+    </li>
+    <li data-tile="dub">
+      <div class="lt-studio-words"><h3>{items.dub.title}</h3><p>{items.dub.body}</p></div>
+      <div class="lt-studio-dub">
+        <ClipTile clip={{ ...STUDIO.dub, preview: STUDIO.dub.medium ?? STUDIO.dub.preview }} title="" />
+        <div class="lt-studio-lines" aria-hidden="true">
+          {STUDIO.dubLines.map(({ lang, text }, i) => <span lang={lang} style={`--i: ${i}`}>{text}</span>)}
+        </div>
+      </div>
+    </li>
+    <li data-tile="compare">
+      <div class="lt-studio-words"><h3>{items.compare.title}</h3><p>{items.compare.body}</p></div>
+      <div class="lt-studio-compare" role="img" aria-label={IMAGE_COMPARE_PROMPT}>
+        {IMAGE_COMPARE.map((image) => <img src={image.thumb} alt="" width="512" height="512" loading="lazy" decoding="async" />)}
+      </div>
+    </li>
+    <li data-tile="effects">
+      <a class="lt-studio-words" href="/effects"><h3>{fmt(items.effects.title, { apps: counts.apps, effects: counts.effects })}</h3><p>{items.effects.body}</p></a>
+      <ClipWall rows={[STUDIO.effects]} label={fmt(items.effects.title, { apps: counts.apps, effects: counts.effects })} speed={46} />
+    </li>
+    <li data-tile="ads">
+      <a class="lt-studio-words" href="/use-cases/ai-ugc-ads"><h3>{items.ads.title}</h3><p>{items.ads.body}</p></a>
+      <ClipTile clip={{ ...STUDIO.ad, preview: STUDIO.ad.medium ?? STUDIO.ad.preview }} title="" />
+    </li>
+  </ul>
+</section>
+
+<style>
+  .lt-studio h2 {
+    margin: 0 0 var(--lt-space-6);
+  }
+
+  .lt-studio > ul {
+    display: grid;
+    gap: var(--lt-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-studio > ul > li {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--lt-space-5);
+    min-width: 0;
+    height: 28rem;
+    padding: var(--lt-space-5);
+    border-radius: var(--lt-radius-xl);
+    background: var(--lt-surface);
+    overflow: hidden;
+  }
+
+  @media (min-width: 48rem) {
+    .lt-studio > ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    li[data-tile='cast'],
+    li[data-tile='effects'] {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .lt-studio > ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    li[data-tile='cast'],
+    li[data-tile='effects'] {
+      grid-column: span 2;
+    }
+  }
+
+  .lt-studio-words {
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+  }
+
+  .lt-studio h3 {
+    margin: 0 0 var(--lt-space-1);
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .lt-studio-words p {
+    margin: 0;
+    max-width: 26rem;
+    font-size: var(--lt-step-ui);
+    line-height: 1.45;
+    color: var(--lt-ink-dim);
+  }
+
+  /* The sheet on top, and the clips made from it fanned out below. */
+  .lt-studio-cast {
+    position: relative;
+  }
+
+  .lt-studio-cast > img {
+    width: min(70%, 24rem);
+    border-radius: var(--lt-radius);
+  }
+
+  .lt-studio-cast > :global(.lt-tile) {
+    position: absolute;
+    bottom: -3.5rem;
+    width: clamp(7rem, 24%, 9.5rem);
+    transform-origin: 50% 120%;
+    transition: transform var(--lt-dur-spring) var(--lt-ease-spring);
+  }
+
+  .lt-studio-cast > :global(.lt-tile:nth-of-type(1)) {
+    right: 38%;
+    transform: rotate(-9deg);
+  }
+
+  .lt-studio-cast > :global(.lt-tile:nth-of-type(2)) {
+    right: 19%;
+    transform: translateY(-1rem);
+  }
+
+  .lt-studio-cast > :global(.lt-tile:nth-of-type(3)) {
+    right: 0;
+    transform: rotate(9deg);
+  }
+
+  .lt-studio-moves {
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: var(--lt-space-2);
+  }
+
+  .lt-studio-moves > :global(.lt-tile) {
+    aspect-ratio: auto;
+  }
+
+  .lt-studio-moves :global(figcaption) {
+    padding-block: 1.5rem 0.5rem;
+  }
+
+  .lt-studio-moves :global(.lt-tile-title) {
+    font-family: var(--lt-font-body);
+    font-size: var(--lt-step-ui);
+    font-weight: 500;
+  }
+
+  .lt-studio-dub,
+  li[data-tile='ads'] > :global(.lt-tile) {
+    position: absolute;
+    inset: 7rem var(--lt-space-5) var(--lt-space-5);
+  }
+
+  .lt-studio-dub > :global(.lt-tile),
+  li[data-tile='ads'] > :global(.lt-tile) {
+    width: auto;
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  .lt-studio-dub > :global(.lt-tile) {
+    height: 100%;
+  }
+
+  .lt-studio-lines span {
+    position: absolute;
+    left: 50%;
+    top: var(--lt-space-4);
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    padding: 0.5rem 0.875rem;
+    border-radius: 1.25rem;
+    background: #ffffff;
+    color: #000000;
+    font-size: var(--lt-step-ui);
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    transform: translateX(-50%);
+    opacity: 0;
+  }
+
+  .lt-studio-lines span:first-child {
+    opacity: 1;
+  }
+
+  /* Six languages, 1.6 s each. */
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-studio-lines span {
+      animation: lt-dub 9.6s calc(var(--i) * 1.6s) infinite both;
+    }
+  }
+
+  @keyframes lt-dub {
+    0% {
+      opacity: 0;
+      transform: translateX(-50%) translateY(0.75rem) scale(0.8);
+    }
+    2.5%,
+    15% {
+      opacity: 1;
+      transform: translateX(-50%);
+    }
+    17%,
+    100% {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-0.5rem) scale(0.96);
+    }
+  }
+
+  .lt-studio-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: var(--lt-space-2);
+  }
+
+  .lt-studio-compare img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 0.625rem;
+  }
+
+  li[data-tile='effects'] > :global(.lt-wall) {
+    margin-inline: calc(-1 * var(--lt-space-5));
+  }
+
+  li[data-tile='effects'] :global(.lt-wall-row > .lt-tile) {
+    width: 11.5rem;
+  }
+</style>

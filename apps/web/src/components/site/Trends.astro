@@ -1,0 +1,224 @@
+---
+/**
+ * Clips to recreate: a dense wall with tabs. The tabs are radio buttons and `:has()`, so they work
+ * with no script. "Recreate" opens sign-up with the clip's idea filled in.
+ */
+import ClipTile from './ClipTile.astro';
+import { TRENDS, TREND_TABS, recreateHref, type TrendTab } from '../../data/home';
+import { CATALOG } from '../../data/catalog.gen';
+import { creditsFor } from '../../data/cloudPlans';
+import { fmt, num, type Locale } from '../../i18n';
+
+interface Props {
+  title: string;
+  tabs: Readonly<Record<TrendTab, string>>;
+  tabsLabel: string;
+  recreate: string;
+  /** "{n} credits". */
+  credits: string;
+  soundLabel: string;
+  titles: Readonly<Record<string, { title: string; hook: string }>>;
+  lang: Locale;
+}
+
+const { title, tabs, tabsLabel, recreate, credits, soundLabel, titles, lang } = Astro.props;
+const modelName = (id: string) => CATALOG.models.find((model) => model.id === id)?.name ?? id;
+---
+
+<section class="lt-trends lt-rail lt-rail-wide" id="recreate" aria-labelledby="recreate-title">
+  <div class="lt-trends-head">
+    <h2 id="recreate-title">{title}</h2>
+    <fieldset class="lt-tabs">
+      <legend class="lt-sr-only">{tabsLabel}</legend>
+      {
+        TREND_TABS.map((tab, i) => (
+          <label>
+            <input type="radio" name="trend" value={tab} checked={i === 0} />
+            <span>{tabs[tab]}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+  </div>
+  <ul role="list">
+    {
+      TRENDS.map(({ clip, tabs: tags }) => {
+        const words = titles[clip.slug] ?? clip;
+        return (
+          <li data-tabs={tags.join(' ')}>
+            <ClipTile clip={{ ...clip, preview: clip.medium ?? clip.preview }} title="" sound soundLabel={`${soundLabel}: ${words.title}`} />
+            <a class="lt-btn lt-trends-recreate" href={recreateHref(clip)}>
+              {recreate}
+              <span class="lt-sr-only">: {words.title}</span>
+            </a>
+            <p class="lt-trends-name">{words.title}</p>
+            <p class="lt-trends-meta" title={modelName(clip.model)}>{fmt(credits, { n: num(creditsFor(clip.usd), lang) })}</p>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .lt-trends-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lt-space-4);
+    margin-bottom: var(--lt-space-6);
+  }
+
+  .lt-trends h2 {
+    margin: 0;
+  }
+
+  .lt-tabs {
+    display: flex;
+    margin: 0;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: var(--lt-radius-pill);
+    background: var(--lt-surface);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .lt-tabs label {
+    position: relative;
+    flex: none;
+    cursor: pointer;
+  }
+
+  .lt-tabs input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .lt-tabs span {
+    display: grid;
+    place-items: center;
+    min-height: 2.25rem;
+    padding-inline: var(--lt-space-4);
+    border-radius: var(--lt-radius-pill);
+    font-size: var(--lt-step-ui);
+    font-weight: 500;
+    color: var(--lt-ink-dim);
+    transition:
+      background-color var(--lt-dur-ui) var(--lt-ease-move),
+      color var(--lt-dur-ui) var(--lt-ease-move);
+  }
+
+  .lt-tabs input:checked + span {
+    background: var(--lt-ink);
+    color: var(--lt-bg);
+  }
+
+  .lt-tabs input:focus-visible + span {
+    outline: var(--lt-focus-width) solid var(--lt-focus-color);
+    outline-offset: -4px;
+  }
+
+  @media (pointer: coarse) {
+    .lt-tabs span {
+      min-height: 2.75rem;
+    }
+  }
+
+  .lt-trends ul {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--lt-space-6) var(--lt-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 64rem) {
+    .lt-trends ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .lt-trends ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .lt-trends li {
+    position: relative;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--lt-dur-enter) var(--lt-ease-enter),
+      transform var(--lt-dur-spring) var(--lt-ease-spring);
+  }
+
+  /* A clip that comes in with a tab pops up from a little smaller. */
+  @starting-style {
+    .lt-trends li {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+
+  .lt-trends:has([value='all']:checked) li:not([data-tabs~='all']),
+  .lt-trends:has([value='anime']:checked) li:not([data-tabs~='anime']),
+  .lt-trends:has([value='chaos']:checked) li:not([data-tabs~='chaos']),
+  .lt-trends:has([value='ads']:checked) li:not([data-tabs~='ads']) {
+    display: none;
+  }
+
+  .lt-trends p {
+    margin: 0;
+    font-size: var(--lt-step-label);
+    line-height: 1.4;
+  }
+
+  .lt-trends .lt-trends-name {
+    margin-top: var(--lt-space-2);
+    font-size: var(--lt-step-ui);
+    font-weight: 500;
+  }
+
+  .lt-trends-meta {
+    color: var(--lt-ink-faint);
+  }
+
+  .lt-trends .lt-trends-recreate {
+    position: absolute;
+    top: var(--lt-space-2);
+    right: var(--lt-space-2);
+    z-index: 4;
+    min-height: 2.25rem;
+    padding: 0 var(--lt-space-4);
+    background: #ffffff;
+    color: #000000;
+  }
+
+  @media (hover: hover) {
+    .lt-trends .lt-trends-recreate {
+      opacity: 0;
+      transform: translateY(-0.375rem) scale(0.96);
+      transition:
+        opacity var(--lt-dur-fast) linear,
+        transform var(--lt-dur-ui) var(--lt-ease-enter);
+    }
+    .lt-trends li:hover .lt-trends-recreate,
+    .lt-trends-recreate:focus-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .lt-trends .lt-trends-recreate {
+      min-height: 2.75rem;
+    }
+  }
+</style>

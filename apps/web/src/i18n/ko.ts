@@ -173,7 +173,7 @@ export const ko: Dict = {
       },
       {
         label: '개발자',
-        links: ['개요', 'API 레퍼런스', 'CLI', 'MCP 서버', 'AI 에이전트용', 'llms.txt'],
+        links: ['개요', 'API 레퍼런스', 'CLI', 'MCP 서버', 'AI 에이전트용', 'llms.txt', 'GitHub'],
       },
       {
         label: '도구',
@@ -185,7 +185,6 @@ export const ko: Dict = {
       },
     ],
     nav: '하단 메뉴',
-    promise: '영상 시리즈와 광고를 위한 AI 스튜디오.',
     openSource: 'Looptake는 오픈 소스이며 내 서버에서도 실행할 수 있습니다.',
     rights: '© {years} {site}. 모든 권리 보유.',
     terms: '이용약관',
@@ -204,14 +203,13 @@ export const ko: Dict = {
   },
 
   home: {
-    title: 'Looptake: 시리즈, 광고, 클립을 위한 AI 영상 스튜디오',
+    title: 'Higgsfield의 모든 기능을 갖춘 오픈소스 AI 영상 스튜디오',
     description:
-      'Looptake는 모든 에피소드에서 같은 캐릭터가 나오는 AI 영상 시리즈를 만듭니다. 대본을 완성된 편집본까지 만들고 ViceVox로 게시합니다.',
+      '클립, 광고, 뮤직비디오, 시리즈까지 모든 숏에서 같은 출연진으로 만드세요. Docker로 내 서버에서 실행하거나 클라우드에서 무료로 시작할 수 있습니다.',
     hero: {
-      title: '내 {cast} 캐릭터로 {feeds} AI 영상 시리즈를 만드세요.',
-      lede: '캐릭터를 한 번 저장하면 모든 에피소드에서 같은 모습입니다. Looptake는 대본을 완성된 편집본으로 만들고 ViceVox로 게시합니다.',
+      title: 'Higgsfield의 모든 기능을 갖춘 오픈소스 AI 영상 스튜디오',
+      lede: '클립, 광고, 뮤직비디오, 시리즈까지 모든 숏에서 같은 출연진으로 만드세요.',
       start: '무료로 시작',
-      reel: 'Looptake로 만든 클립',
       format: '형식',
       formats: {
         'micro-drama': '숏드라마',
@@ -222,57 +220,61 @@ export const ko: Dict = {
         explainer: '설명 영상',
       },
       idea: '1화에서는 무슨 일이 일어나나요?',
+      github: 'GitHub에서 코드 보기',
+      pause: '피드 일시정지',
+      reel: 'AI로 만든 클립',
     },
     sound: {
       label: '소리',
       hint: '클립을 탭하면 소리가 나옵니다.',
     },
-    mascots: {
-      title: '현실 세계 속 애니 캐릭터.',
-      lede: '모든 클립은 캐릭터 시트와 프롬프트 하나로 시작했습니다. 모든 컷에서 캐릭터가 시트와 같습니다.',
-      cta: '내 캐릭터 촬영하기',
+    fan: '모든 클립은 AI로 만들었습니다. 애니 소녀들은 팬 캐릭터이며 모델 개발사와 관련이 없습니다.',
+    trends: {
+      title: '클립 따라 만들기',
+      tabsLabel: '클립 종류',
+      tabs: { all: '전체', anime: '현실 속 애니', chaos: '대혼란', ads: '광고' },
+      recreate: '따라 만들기',
+      credits: '{n} 크레딧',
     },
-    viral: {
-      title: '프롬프트 하나로 만든 짧은 클립.',
-      lede: '여기 있는 클립은 각각 프롬프트 하나로 만들었습니다. 아무것도 촬영하지 않았습니다.',
+    story: {
+      title: '아이디어 하나로 완성된 에피소드',
+      lede: 'Looptake가 대본을 쓰고, 출연진을 유지하고, 장면을 촬영하고, 음악과 자막을 넣습니다. 각 단계는 여러분이 승인합니다.',
+      idea: '애니 소녀 다섯 명이 쌀 창고를 턴다. 장면마다 다른 카메라로 찍어 줘.',
+      tracks: { cast: '출연진', scenes: '장면', voices: '목소리', music: '음악' },
+      play: '{n}번 장면부터 재생',
     },
-    ads: {
-      title: '제품 사진 한 장으로 만드는 광고.',
-      lede: '제품 사진을 올리면 Looptake가 훅 열 개를 쓰고 피드 크기마다 UGC 광고를 자릅니다. AI로 만든 사람에는 AI 표시가 붙습니다.',
-      cta: 'UGC 광고 만들기',
+    studio: {
+      title: '스튜디오',
+      items: {
+        cast: { title: '모든 숏에 같은 출연진', body: '캐릭터를 한 번 저장하세요. 프롬프트에 @와 이름을 쓰면 됩니다.' },
+        moves: { title: '카메라 무빙 {count}가지', body: '고르기만 하세요. 프롬프트가 필요 없습니다.' },
+        dub: { title: '립싱크와 더빙', body: '언어를 바꾸면 입 모양도 따라갑니다.' },
+        compare: { title: '모델 여섯 개, 프롬프트 하나', body: '모든 결과를 가격과 나란히 보세요.' },
+        effects: { title: '앱 {apps}개, 효과 {effects}개', body: '사진이나 클립을 넣고 실행하세요.' },
+        ads: { title: '제품 사진으로 만드는 광고', body: '훅 열 개, 모든 피드 크기.' },
+      },
     },
-    moves: {
-      title: '프리셋으로 만든 카메라 무빙.',
-      lede: '크래시 줌부터 보디캠까지 {count}가지. 모두 공개 전에 실제 클립으로 테스트했습니다.',
-      cta: '모든 카메라 무빙',
+    post: {
+      title: 'TikTok, Instagram, YouTube에 게시',
+      lede: '달력 하나로 일주일을 계획하세요. Looptake가 ViceVox로 게시하고 결과를 읽어 옵니다.',
     },
-    stage: {
-      idea: '두 도둑이 푸르게 빛나는 다이아몬드를 훔친다. 밴 안에서 그 돌이 부화해 용이 나온다.',
-      board: '스토리보드',
-      shot: '{n}번 숏부터 재생',
-      note: '“Not a diamond”: 아이디어 하나, 캐릭터 시트 두 장, 여섯 숏. AI로 제작.',
+    host: {
+      title: '내 서버 또는 클라우드',
+      self: { title: '셀프 호스팅', body: 'AGPL-3.0으로 무료입니다. 내 모델 키, 내 버킷, 제한 없음.', cta: '가이드 보기' },
+      cloud: { title: 'Looptake Cloud', body: '키 설정 없이 모든 모델을 씁니다. 무료 플랜이 있고, 유료는 월 {price}부터입니다.', cta: '무료로 시작' },
+      copy: '복사',
+      copied: '복사됨',
     },
     agent: {
-      title: '연출은 에이전트에게.',
+      title: '연출은 에이전트에게',
       lede: 'Claude, Cursor 등 MCP 클라이언트를 연결하세요. 제작을 시작하고, 각 단계를 실행하고, 승인을 기다립니다.',
       cta: '에이전트 연결하기',
-      ask: '마라와 주노로 2화를 만들어 줘. 스토리보드에서 멈춰.',
+      ask: 'The rice job 2화를 만들어 줘. 스토리보드에서 멈춰.',
       reply: '스토리보드가 준비됐습니다. 승인하면 촬영을 시작합니다.',
       example: '예시',
     },
-    redo: {
-      title: '한 줄을 고치면 한 숏만 다시.',
-      lede: '대본, 출연진, 스토리보드, 편집은 각각 별도 단계입니다. 한 줄을 고치면 바뀐 숏만 다시 만듭니다.',
-      cta: '프로덕션 보기',
-      lines: {
-        before: '주노가 외친다. “지금 당장 나와!”',
-        old: '마라가 돌을 들어 올린다.',
-        now: '마라가 셔터로 달린다.',
-        after: '옆 건물 옥상으로 뛰어넘는다.',
-      },
-    },
     tools: {
-      title: '무료 도구.',
+      title: '무료 도구',
       lede: '브라우저에서 실행됩니다. 계정도 업로드도 필요 없습니다.',
       cta: '모든 무료 도구',
       names: {
@@ -290,7 +292,11 @@ export const ko: Dict = {
     faq: [
       {
         q: 'Looptake는 무엇인가요?',
-        a: '시리즈, 광고, 뮤직비디오를 위한 AI 영상 스튜디오입니다. {labs}개 연구소의 {count}개 모델로 대본을 완성된 편집본까지 만들고 ViceVox로 게시합니다.',
+        a: '클립, 광고, 뮤직비디오, 시리즈를 위한 오픈소스 AI 영상 스튜디오입니다. {labs}개 연구소의 {count}개 모델로 대본을 완성된 편집본까지 만들고 ViceVox로 게시합니다.',
+      },
+      {
+        q: '제 서버에서 실행할 수 있나요?',
+        a: '네. Docker 명령 세 개로 시작합니다. 코드는 AGPL-3.0이고, 직접 가진 제공사 키를 쓰면 제한이 없습니다. [셀프 호스팅 가이드](/developers/docs/self-host)를 보세요.',
       },
       {
         q: '크레딧을 쓰나요?',
@@ -370,6 +376,10 @@ export const ko: Dict = {
         q: '크레딧은 어떻게 쓰나요?',
         a: '각 플랜은 매달 크레딧을 줍니다. 모든 작업은 실행 전에 크레딧을 보여 줍니다. 사운드가 있는 720p 10초 영상은 {video} 크레딧입니다. 1K 이미지는 약 {image}입니다.',
       },
+      {
+        q: '무제한 또는 릴랙스 대기열이 있나요?',
+        a: '아니요, 어떤 플랜에도 없습니다. 모든 작업은 크레딧을 씁니다. 직접 가진 제공사 키로 돌리는 작업은 크레딧을 쓰지 않습니다.',
+      },
       { q: '크레딧이 이월되나요?', a: '아니요. 크레딧은 매달 초기화됩니다. Scale에서는 첫 달의 미사용 크레딧이 한 번 이월됩니다.' },
       {
         q: '크레딧을 더 살 수 있나요?',
@@ -410,6 +420,31 @@ export const ko: Dict = {
   },
 
   showcase: {
+    'cast-kaiju-harbor': { title: '항구에서 점심', hook: '과자 상자인 줄 알았대요.' },
+    'cast-gym-right': { title: '정말 맞는 말씀이에요!', hook: '“그건 절대 못 들어.”' },
+    'cast-sub-agents': { title: '서브 에이전트 몇 개만', hook: '몇 개라고 했는데.' },
+    'cast-tornado-tub': { title: '목욕 시간', hook: '토네이도 안에 누가 있어요.' },
+    'cast-subway-drums': { title: '지하철 드럼 솔로', hook: '열차는 늦어도 그녀는 안 늦어요.' },
+    'cast-night-drift': { title: '자율 주행', hook: '“면허는 있어?”' },
+    'cast-gpus-melting': { title: 'GPU가 녹고 있어요', hook: '고쳤어요.' },
+    'cast-goose-rider': { title: '저 거위 누구 거예요?', hook: '거위 하나. 소풍 하나. 브레이크 없음.' },
+    'cast-doorbell-rice': { title: '저기요, 그거 제 쌀인데요', hook: '초인종이 다 봤어요.' },
+    'cast-penalty': { title: '페널티킥', hook: '골대까지 공과 함께 날아갔어요.' },
+    'cast-banana-dive': { title: '바나나 다이빙', hook: '껍질이 낙하산이에요.' },
+    'cast-train-duel': { title: '빵 싸움', hook: '“쟤들 빵으로 싸우는 거야?”' },
+    'cast-roller-coaster': { title: '맨 앞줄', hook: '다섯 명, 다섯 가지 반응.' },
+    'viral-one-fry': { title: '감자튀김 하나만', hook: '“데이브? 데이브!”' },
+    'viral-bear-delivery': { title: '늦었네', hook: '“저건 곰이야.”' },
+    'viral-trex-wash': { title: '프리미엄 세차', hook: '파란 솔을 좋아해요.' },
+    'viral-washer-escape': { title: '탈수 코스', hook: '“안 돼, 안 돼, 또야!”' },
+    'viral-granny-chase': { title: '어디 한번 잡아 봐', hook: '“부인! 차 세우세요!”' },
+    'viral-duck-roll': { title: '저거 오리야?', hook: '도심을 구르는 8층 높이 고무 오리.' },
+    'ugc-jet-vacuum': { title: '별 다섯 개', hook: '“흡입력을 시험해 볼게요.”' },
+    'promo-burger-drop': { title: '버거 착지', hook: '모든 재료가 한 번에 내려앉아요.' },
+    'ugc-dragon-sauce': { title: '순한 맛이라면서요', hook: '화분은 버티지 못했어요.' },
+    'promo-storm-can': { title: '캔 속의 폭풍', hook: '번개 한 번, 딸깍, 한 모금.' },
+    'promo-lava-run': { title: '용암 달리기', hook: '걸음마다 땅이 갈라져요.' },
+    'story-rice-job': { title: 'The rice job', hook: '도둑 넷, 창고 하나, 쌀 10톤.' },
     'pug-courier': { title: '퍼그 배달원, 비트에 맞춘 컷', hook: '숏 4개. 모든 컷이 비트에.' },
     'grandma-getaway': { title: '라스트 겟어웨이', hook: '"아무도 그녀를 예상하지 못했다."' },
     'rooftop-cutscene': { title: '게임 컷신', hook: '"지난번보다 빠르게."' },

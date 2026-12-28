@@ -1,0 +1,192 @@
+---
+/** Your server or ours: the three commands beside the Cloud plan, with a character on each. */
+import CastLoop from './CastLoop.astro';
+
+interface Card {
+  title: string;
+  body: string;
+  cta: string;
+}
+
+interface Props {
+  self: Card;
+  cloud: Card;
+  copy: string;
+  copied: string;
+  selfHref: string;
+  cloudHref: string;
+}
+
+const { self, cloud, copy, copied, selfHref, cloudHref } = Astro.props;
+const COMMANDS = [
+  'mkdir looptake && cd looptake',
+  'curl -O https://raw.githubusercontent.com/loruorg/looptake/main/docker-compose.yml',
+  'docker compose up -d',
+];
+---
+
+<div class="lt-hosting">
+  <article data-side="self">
+    <CastLoop name="gpt-type" class="lt-hosting-cast" />
+    <h3>{self.title}</h3>
+    <p>{self.body}</p>
+    <pre data-reveal><code set:html={COMMANDS.map((line) => `<span>${line.replaceAll('&', '&amp;')}</span>`).join('')} /></pre>
+    <div class="lt-actions">
+      <button class="lt-btn" type="button" data-copy={COMMANDS.join('\n')} data-copied={copied}>{copy}</button>
+      <a class="lt-btn" href={selfHref}>{self.cta}</a>
+    </div>
+  </article>
+  <article data-side="cloud">
+    <CastLoop name="claude-tea" class="lt-hosting-cast" />
+    <h3>{cloud.title}</h3>
+    <p>{cloud.body}</p>
+    <div class="lt-actions">
+      <a class="lt-btn lt-btn-primary" href={cloudHref}>{cloud.cta}</a>
+    </div>
+  </article>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const label = button.textContent ?? '';
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(button.dataset.copy ?? '');
+      button.textContent = button.dataset.copied ?? label;
+      setTimeout(() => (button.textContent = label), 1600);
+    });
+  }
+</script>
+
+<style>
+  /* The characters sit on the top edge of their cards. */
+  .lt-hosting {
+    display: grid;
+    gap: var(--lt-space-3);
+    padding-top: 10rem;
+  }
+
+  .lt-hosting article {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: var(--lt-space-3);
+    min-width: 0;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+    border-radius: var(--lt-radius-xl);
+    background: var(--lt-surface);
+  }
+
+  .lt-hosting article + article {
+    margin-top: 9rem;
+  }
+
+  @media (min-width: 60rem) {
+    .lt-hosting {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    .lt-hosting article + article {
+      margin-top: 0;
+    }
+  }
+
+  .lt-hosting [data-side='self'] {
+    background: var(--lt-ink);
+    color: var(--lt-bg);
+  }
+
+  .lt-hosting :global(.lt-hosting-cast) {
+    position: absolute;
+    right: clamp(1rem, 6%, 3rem);
+    height: 12rem;
+  }
+
+  .lt-hosting [data-side='self'] :global(.lt-hosting-cast) {
+    top: -11.5rem;
+  }
+
+  /* Her seat is at 71% of her height: the legs hang over the card. */
+  .lt-hosting [data-side='cloud'] :global(.lt-hosting-cast) {
+    top: -8.6rem;
+  }
+
+  .lt-hosting h3 {
+    margin: 0;
+    font-size: var(--lt-step-title);
+  }
+
+  .lt-hosting p {
+    margin: 0;
+    max-width: 28rem;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-hosting .lt-actions {
+    grid-row: 4;
+  }
+
+  .lt-hosting [data-side='cloud'] p {
+    max-width: 18rem;
+  }
+
+  .lt-hosting [data-side='self'] p {
+    color: #b5b5b5;
+  }
+
+  .lt-hosting pre {
+    align-self: end;
+    margin: var(--lt-space-3) 0;
+    padding: 0;
+    background: none;
+    color: #ffffff;
+    font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.9375rem);
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .lt-hosting pre :global(span) {
+    display: block;
+  }
+
+  .lt-hosting pre :global(span)::before {
+    content: '$ ';
+    color: #8a8a8a;
+  }
+
+  /* The commands type themselves, one after another. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.lt-js) .lt-hosting pre:not([data-in]) :global(span) {
+      clip-path: inset(0 100% 0 0);
+    }
+    .lt-hosting pre[data-in] {
+      animation: none;
+    }
+    .lt-hosting pre[data-in] :global(span) {
+      animation: lt-type 700ms steps(28) both;
+    }
+    .lt-hosting pre[data-in] :global(span:nth-of-type(2)) {
+      animation: lt-type 1200ms steps(60) 900ms both;
+    }
+    .lt-hosting pre[data-in] :global(span:nth-of-type(3)) {
+      animation: lt-type 600ms steps(20) 2300ms both;
+    }
+  }
+
+  @keyframes lt-type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  .lt-hosting [data-side='self'] .lt-btn {
+    background: #333333;
+    color: #ffffff;
+  }
+
+  .lt-hosting [data-side='self'] .lt-btn:hover {
+    background: #4a4a4a;
+  }
+</style>

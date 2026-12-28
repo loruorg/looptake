@@ -1,0 +1,310 @@
+---
+/**
+ * A finished episode on the timeline it was cut on. The playhead follows the video, the voice and
+ * the scene on air light up, and a tap on a scene plays from there (`lib/landing/timeline.ts`).
+ */
+import { CAST, EPISODE } from '../../data/home';
+
+interface Props {
+  idea: string;
+  tracks: { cast: string; scenes: string; voices: string; music: string };
+  /** "Play scene {n}". */
+  play: string;
+  soundLabel: string;
+}
+
+const { idea, tracks, play, soundLabel } = Astro.props;
+const { clip, cast, scenes, lines, peaks } = EPISODE;
+const total = clip.seconds;
+const pct = (seconds: number) => `${((seconds / total) * 100).toFixed(2)}%`;
+const end = (i: number) => scenes[i + 1]?.at ?? total;
+---
+
+<div class="lt-episode" data-timeline data-seconds={total}>
+  <figure class="lt-tile" data-hover-host data-sound-host>
+    <img src={clip.poster} alt={clip.hook} width="540" height="960" loading="lazy" decoding="async" />
+    <video data-lazy-video data-src={clip.medium} data-sound-src={clip.video} data-poster-only muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <button class="lt-tile-sound" type="button" data-sound aria-pressed="false" aria-label={soundLabel}>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+        <path class="lt-sound-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <path class="lt-sound-off" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </figure>
+
+  <div class="lt-episode-desk">
+    <p class="lt-episode-idea">{idea}</p>
+
+    <div class="lt-episode-cast">
+      <h3>{tracks.cast}</h3>
+      <ul role="list">
+        {
+          cast.map((id) => (
+            <li>
+              <img src={CAST[id].face} alt="" width="192" height="192" loading="lazy" decoding="async" />
+              <span>{CAST[id].name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="lt-episode-tracks">
+      <h3>{tracks.scenes}</h3>
+      <div class="lt-lane lt-lane-scenes">
+        {
+          scenes.map(({ at, still }, i) => (
+            <button type="button" data-scene={at} aria-pressed="false" aria-label={play.replace('{n}', String(i + 1))} style={`left: ${pct(at)}; width: ${pct(end(i) - at)}`}>
+              <img src={still} alt="" width="270" height="480" loading="lazy" decoding="async" />
+            </button>
+          ))
+        }
+      </div>
+      <h3>{tracks.voices}</h3>
+      <div class="lt-lane lt-lane-voices">
+        {
+          lines.map(({ at, to, who, text }) => (
+            <p data-line={at} data-to={to + 0.4} data-flip={at / total > 0.6 ? '' : undefined} style={`left: ${pct(at)}; min-width: ${pct(to - at)}`}>
+              {who ? (
+                <img src={CAST[who].face} alt="" width="64" height="64" loading="lazy" decoding="async" />
+              ) : (
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></svg>
+              )}
+              <span>{text}</span>
+            </p>
+          ))
+        }
+      </div>
+      <h3>{tracks.music}</h3>
+      <div class="lt-lane lt-lane-music" aria-hidden="true">
+        {peaks.map((peak) => <i style={`height: ${Math.max(peak, 4)}%`} />)}
+      </div>
+      <span class="lt-episode-head" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { startTimeline } from '../../lib/landing/timeline';
+  startTimeline();
+</script>
+
+<style>
+  .lt-episode {
+    --at: 0;
+    display: grid;
+    gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+    align-items: center;
+  }
+
+  .lt-episode > figure {
+    width: min(100%, 22rem);
+    margin-inline: auto;
+    border-radius: var(--lt-radius-xl);
+  }
+
+  @media (min-width: 60rem) {
+    .lt-episode {
+      grid-template-columns: 22rem minmax(0, 1fr);
+    }
+  }
+
+  .lt-episode-desk {
+    display: grid;
+    gap: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+    min-width: 0;
+  }
+
+  .lt-episode h3 {
+    margin: 0;
+    font-family: var(--lt-font-body);
+    font-size: var(--lt-step-label);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--lt-ink-faint);
+  }
+
+  /* The playhead passes behind the labels. */
+  .lt-episode-tracks h3 {
+    position: relative;
+    z-index: 3;
+    justify-self: start;
+    padding-right: var(--lt-space-2);
+    background: var(--lt-bg);
+  }
+
+  .lt-episode-idea {
+    justify-self: start;
+    margin: 0;
+    padding: var(--lt-space-3) var(--lt-space-5);
+    border-radius: var(--lt-radius-xl);
+    background: var(--lt-ink);
+    color: var(--lt-bg);
+    text-wrap: balance;
+  }
+
+  .lt-episode-cast {
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+
+  .lt-episode-cast ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 6rem));
+    gap: var(--lt-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lt-episode-cast li {
+    display: grid;
+    gap: var(--lt-space-2);
+    justify-items: center;
+    min-width: 0;
+    font-size: clamp(0.625rem, 0.55rem + 0.3vw, 0.75rem);
+    white-space: nowrap;
+  }
+
+  .lt-episode-cast img {
+    width: clamp(3.25rem, 2.5rem + 2.5vw, 5rem);
+    height: auto;
+    border-radius: 28%;
+  }
+
+  /* The labels sit over the lanes, so the lanes and the playhead share one width. */
+  .lt-episode-tracks {
+    position: relative;
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .lt-episode-tracks h3:not(:first-child) {
+    margin-top: var(--lt-space-3);
+  }
+
+  .lt-lane {
+    position: relative;
+  }
+
+  .lt-lane-scenes {
+    height: clamp(4.5rem, 3rem + 5vw, 7rem);
+  }
+
+  .lt-lane-scenes button {
+    position: absolute;
+    inset-block: 0;
+    padding: 0;
+    border: 1px solid var(--lt-bg);
+    border-radius: 0.625rem;
+    overflow: hidden;
+    background: var(--lt-muted);
+    cursor: pointer;
+    transition: transform var(--lt-dur-spring) var(--lt-ease-spring);
+  }
+
+  .lt-lane-scenes img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 62%;
+    opacity: 0.55;
+    transition: opacity var(--lt-dur-ui) linear;
+  }
+
+  .lt-lane-scenes button:is([aria-pressed='true'], :hover) img {
+    opacity: 1;
+  }
+
+  .lt-lane-scenes button[aria-pressed='true'] {
+    z-index: 1;
+    transform: translateY(-0.25rem) scale(1.04);
+  }
+
+  .lt-lane-voices {
+    height: 2.5rem;
+  }
+
+  /* At rest a line is the face of who says it; on air it opens to the words. */
+  .lt-lane-voices p {
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 2.5rem;
+    margin: 0;
+    border-radius: 1.25rem;
+    background: var(--lt-surface);
+    font-size: var(--lt-step-ui);
+    white-space: nowrap;
+  }
+
+  .lt-lane-voices img {
+    width: 2rem;
+    height: 2rem;
+    margin: 0.25rem;
+    border-radius: 50%;
+  }
+
+  .lt-lane-voices svg {
+    margin: 0.625rem;
+  }
+
+  .lt-lane-voices span {
+    display: none;
+    padding: 0 0.875rem 0 0.25rem;
+  }
+
+  .lt-lane-voices p[data-on] {
+    z-index: 3;
+    background: var(--lt-ink);
+    color: var(--lt-bg);
+  }
+
+  .lt-lane-voices p[data-on] span {
+    display: block;
+  }
+
+  .lt-lane-voices p[data-flip][data-on] {
+    translate: calc(-100% + 2.5rem) 0;
+  }
+
+  .lt-lane-music {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    height: 3.5rem;
+  }
+
+  .lt-lane-music i {
+    flex: 1;
+    border-radius: 1px;
+    background: var(--lt-mark);
+  }
+
+  .lt-episode-head {
+    position: absolute;
+    inset-block: 1.25rem 0;
+    left: calc(var(--at) * 100%);
+    z-index: 2;
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: #ff0033;
+    pointer-events: none;
+  }
+
+  .lt-episode-head::before {
+    content: '';
+    position: absolute;
+    top: -0.25rem;
+    left: 50%;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-left: -0.375rem;
+    border-radius: 50%;
+    background: inherit;
+  }
+</style>

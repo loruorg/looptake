@@ -1,0 +1,64 @@
+---
+/** A network as its app icon, in the network's own colours. The name is text beside it, so this is decoration. */
+import type { NetworkId } from '../../data/platforms';
+
+interface Props {
+  network: NetworkId;
+}
+
+const { network } = Astro.props;
+---
+
+<span class="lt-appicon" data-network={network} aria-hidden="true">
+  <svg viewBox="0 0 48 48" width="48" height="48">
+    {
+      network === 'tiktok' ? (
+        <>
+          <path transform="translate(-1.4 -1.1)" fill="#25f4ee" d="M26 10h5.2c.4 3.9 3.5 7 7.4 7.4v5.2a13 13 0 0 1-7.4-2.6v10.9a9.9 9.9 0 1 1-8.4-9.8v5.4a4.7 4.7 0 1 0 3.2 4.4z" />
+          <path transform="translate(1.4 1.1)" fill="#fe2c55" d="M26 10h5.2c.4 3.9 3.5 7 7.4 7.4v5.2a13 13 0 0 1-7.4-2.6v10.9a9.9 9.9 0 1 1-8.4-9.8v5.4a4.7 4.7 0 1 0 3.2 4.4z" />
+          <path fill="#fff" d="M26 10h5.2c.4 3.9 3.5 7 7.4 7.4v5.2a13 13 0 0 1-7.4-2.6v10.9a9.9 9.9 0 1 1-8.4-9.8v5.4a4.7 4.7 0 1 0 3.2 4.4z" />
+        </>
+      ) : network === 'instagram' ? (
+        <g fill="none" stroke="#fff" stroke-width="3">
+          <rect x="10.5" y="10.5" width="27" height="27" rx="8" />
+          <circle cx="24" cy="24" r="6.4" />
+          <circle cx="31.7" cy="16.3" r="1.7" fill="#fff" stroke="none" />
+        </g>
+      ) : (
+        <>
+          <rect x="7" y="13" width="34" height="23" rx="7" fill="#ff0033" />
+          <path d="M20.5 19.2v10.6l9-5.3z" fill="#fff" />
+        </>
+      )
+    }
+  </svg>
+</span>
+
+<style>
+  .lt-appicon {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    border-radius: 24%;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .lt-appicon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .lt-appicon[data-network='tiktok'] {
+    background: #000000;
+  }
+
+  .lt-appicon[data-network='instagram'] {
+    background: radial-gradient(circle at 28% 108%, #ffd76a 0 8%, #fd5949 42%, #d6249f 62%, #285aeb 96%);
+  }
+
+  .lt-appicon[data-network='youtube'] {
+    box-shadow: inset 0 0 0 1px var(--lt-line);
+  }
+</style>

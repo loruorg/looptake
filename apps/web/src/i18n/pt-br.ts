@@ -187,7 +187,7 @@ export const ptBr: Dict = {
       },
       {
         label: 'Desenvolvedores',
-        links: ['Visão geral', 'Referência da API', 'CLI', 'Servidor MCP', 'Para agentes de IA', 'llms.txt'],
+        links: ['Visão geral', 'Referência da API', 'CLI', 'Servidor MCP', 'Para agentes de IA', 'llms.txt', 'GitHub'],
       },
       {
         label: 'Ferramentas',
@@ -218,7 +218,6 @@ export const ptBr: Dict = {
       },
     ],
     nav: 'Rodapé',
-    promise: 'Um estúdio de IA para séries de vídeo e anúncios.',
     openSource: 'O Looptake é open source e pode rodar no seu próprio servidor.',
     rights: '© {years} {site}. Todos os direitos reservados.',
     terms: 'Termos',
@@ -237,14 +236,13 @@ export const ptBr: Dict = {
   },
 
   home: {
-    title: 'Looptake: estúdio de vídeo com IA para séries e anúncios',
+    title: 'Estúdio de vídeo com IA open source com tudo do Higgsfield',
     description:
-      'O Looptake faz séries de vídeo com IA com os mesmos personagens em cada episódio. Leva um roteiro até a edição final e publica pelo ViceVox.',
+      'Faça clipes, anúncios, clipes musicais e séries inteiras com o mesmo elenco em cada tomada. Rode o Looptake no seu servidor com Docker ou comece grátis.',
     hero: {
-      title: 'Coloque seus {cast} personagens em uma {feeds} série de vídeo com IA.',
-      lede: 'Salve um personagem uma vez e ele fica igual em cada episódio. O Looptake leva seu roteiro até a edição final e publica pelo ViceVox.',
+      title: 'Estúdio de vídeo com IA open source com tudo do Higgsfield',
+      lede: 'Faça clipes, anúncios, clipes musicais e séries inteiras com o mesmo elenco em cada tomada.',
       start: 'Comece grátis',
-      reel: 'Clipes feitos com o Looptake',
       format: 'Formato',
       formats: {
         'micro-drama': 'Microdrama',
@@ -255,57 +253,61 @@ export const ptBr: Dict = {
         explainer: 'Explicativo',
       },
       idea: 'O que acontece no primeiro episódio?',
+      github: 'Código no GitHub',
+      pause: 'Pausar o feed',
+      reel: 'Clipes feitos com IA',
     },
     sound: {
       label: 'Som',
       hint: 'Toque num clipe para ouvir.',
     },
-    mascots: {
-      title: 'Personagens de anime no mundo real.',
-      lede: 'Cada clipe saiu de fichas de personagem e um prompt. Os personagens batem com suas fichas em cada plano.',
-      cta: 'Filme seu personagem',
+    fan: 'Todos os clipes são feitos com IA. As garotas de anime são personagens de fãs, sem ligação com os criadores dos modelos.',
+    trends: {
+      title: 'Recrie um clipe',
+      tabsLabel: 'Tipo de clipe',
+      tabs: { all: 'Todos', anime: 'Anime na vida real', chaos: 'Caos', ads: 'Anúncios' },
+      recreate: 'Recriar',
+      credits: '{n} créditos',
     },
-    viral: {
-      title: 'Clipes curtos de um só prompt.',
-      lede: 'Cada clipe aqui saiu de um prompt escrito. Ninguém filmou nada.',
+    story: {
+      title: 'Uma ideia, um episódio pronto',
+      lede: 'O Looptake escreve o roteiro, mantém o elenco, filma cada cena e coloca a música e as legendas. Você aprova cada etapa.',
+      idea: 'Cinco garotas de anime roubam um depósito de arroz. Filme cada cena com uma câmera diferente.',
+      tracks: { cast: 'Elenco', scenes: 'Cenas', voices: 'Vozes', music: 'Música' },
+      play: 'Reproduzir a partir da cena {n}',
     },
-    ads: {
-      title: 'Anúncios a partir de uma foto do produto.',
-      lede: 'Envie uma foto do produto. O Looptake escreve dez ganchos e corta um anúncio UGC para cada formato de feed. Pessoas feitas com IA levam o rótulo de IA.',
-      cta: 'Faça anúncios UGC',
+    studio: {
+      title: 'O estúdio',
+      items: {
+        cast: { title: 'O mesmo elenco em cada tomada', body: 'Salve um personagem uma vez. Escreva @ e o nome em qualquer prompt.' },
+        moves: { title: '{count} movimentos de câmera', body: 'Escolha um. Sem prompt.' },
+        dub: { title: 'Lip-sync e dublagem', body: 'Troque o idioma e os lábios acompanham.' },
+        compare: { title: 'Seis modelos, um prompt', body: 'Veja cada resultado ao lado do preço.' },
+        effects: { title: '{apps} apps, {effects} efeitos', body: 'Adicione uma foto ou um clipe e rode.' },
+        ads: { title: 'Anúncios a partir de uma foto do produto', body: 'Dez ganchos, todos os formatos de feed.' },
+      },
     },
-    moves: {
-      title: 'Movimentos de câmera como presets.',
-      lede: '{count} movimentos, do crash zoom à bodycam. Testamos cada um em clipes reais antes de publicar.',
-      cta: 'Todos os movimentos de câmera',
+    post: {
+      title: 'Publique no TikTok, Instagram e YouTube',
+      lede: 'Planeje a semana em um calendário. O Looptake publica pelo ViceVox e lê os resultados.',
     },
-    stage: {
-      idea: 'Dois ladrões roubam um diamante azul que brilha. Na van, dele nasce um dragão.',
-      board: 'Storyboard',
-      shot: 'Reproduzir a partir da tomada {n}',
-      note: '“Not a diamond”: uma ideia, duas fichas de personagem, seis tomadas. Feito com IA.',
+    host: {
+      title: 'O seu servidor ou o nosso',
+      self: { title: 'No seu servidor', body: 'Grátis sob AGPL-3.0. Suas chaves de modelos, seu bucket, sem limites.', cta: 'Ler o guia' },
+      cloud: { title: 'Looptake Cloud', body: 'Todos os modelos, sem configurar chaves. Um plano grátis e depois a partir de {price} por mês.', cta: 'Comece grátis' },
+      copy: 'Copiar',
+      copied: 'Copiado',
     },
     agent: {
-      title: 'Deixe seu agente dirigir.',
+      title: 'Deixe seu agente dirigir',
       lede: 'Conecte o Claude, o Cursor ou qualquer cliente MCP. Ele inicia a produção, roda cada etapa e espera a sua aprovação.',
       cta: 'Conectar um agente',
-      ask: 'Faça o episódio 2 com a Mara e o Juno. Pare no storyboard.',
+      ask: 'Faça o episódio 2 de The rice job. Pare no storyboard.',
       reply: 'O storyboard está pronto. Aprove e eu filmo as tomadas.',
       example: 'Exemplo',
     },
-    redo: {
-      title: 'Mude uma linha. Refaça uma tomada.',
-      lede: 'Roteiro, elenco, storyboard e edição são etapas separadas. Edite uma linha e só as tomadas que ela muda rodam de novo.',
-      cta: 'Ver produções',
-      lines: {
-        before: 'Juno grita: “Saia daí, agora!”',
-        old: 'Mara levanta a pedra.',
-        now: 'Mara corre para o portão.',
-        after: 'Ela pula para o telhado ao lado.',
-      },
-    },
     tools: {
-      title: 'Ferramentas grátis.',
+      title: 'Ferramentas grátis',
       lede: 'Rodam no seu navegador. Sem conta e sem enviar arquivos.',
       cta: 'Todas as ferramentas grátis',
       names: {
@@ -323,7 +325,11 @@ export const ptBr: Dict = {
     faq: [
       {
         q: 'O que é o Looptake?',
-        a: 'Um estúdio de vídeo com IA para séries, anúncios e videoclipes. Leva um roteiro até a edição final com {count} modelos de {labs} laboratórios e publica pelo ViceVox.',
+        a: 'Um estúdio de vídeo com IA de código aberto para clipes, anúncios, clipes musicais e séries. Leva um roteiro até a edição final com {count} modelos de {labs} laboratórios e publica pelo ViceVox.',
+      },
+      {
+        q: 'Posso rodar no meu próprio servidor?',
+        a: 'Sim. Três comandos do Docker iniciam tudo. O código está sob AGPL-3.0 e, com suas próprias chaves de provedor, não há limites. Veja [o guia para hospedar você mesmo](/developers/docs/self-host).',
       },
       {
         q: 'Vocês usam créditos?',
@@ -403,6 +409,10 @@ export const ptBr: Dict = {
         q: 'Como funcionam os créditos?',
         a: 'Cada plano dá créditos todo mês. Cada trabalho mostra seus créditos antes de rodar. Um vídeo de 10 segundos em 720p com som custa {video} créditos. Uma imagem 1K, cerca de {image}.',
       },
+      {
+        q: 'Existe uma fila ilimitada ou relaxada?',
+        a: 'Não, em nenhum plano. Cada trabalho usa créditos. Trabalhos com suas próprias chaves de provedor não usam nenhum.',
+      },
       { q: 'Os créditos acumulam?', a: 'Não. Os créditos zeram todo mês. No Scale, créditos não usados do primeiro mês passam uma vez.' },
       {
         q: 'Posso comprar mais créditos?',
@@ -443,6 +453,31 @@ export const ptBr: Dict = {
   },
 
   showcase: {
+    'cast-kaiju-harbor': { title: 'Almoço no porto', hook: 'Ela achou que era uma caixa de lanche.' },
+    'cast-gym-right': { title: 'Você está coberto de razão!', hook: '“Você não levanta isso nunca.”' },
+    'cast-sub-agents': { title: 'Abra uns subagentes', hook: 'Ele disse uns poucos.' },
+    'cast-tornado-tub': { title: 'Hora do banho', hook: 'Tem alguém no tornado.' },
+    'cast-subway-drums': { title: 'Solo no metrô', hook: 'O trem está atrasado. Ela não.' },
+    'cast-night-drift': { title: 'Piloto automático', hook: '“Você tem carteira, pelo menos?”' },
+    'cast-gpus-melting': { title: 'As GPUs estão derretendo', hook: 'Resolvido.' },
+    'cast-goose-rider': { title: 'De quem é esse ganso?', hook: 'Um ganso. Um piquenique. Sem freio.' },
+    'cast-doorbell-rice': { title: 'Ei, esse arroz é meu', hook: 'A campainha viu tudo.' },
+    'cast-penalty': { title: 'Pênalti', hook: 'O gol foi embora com a bola.' },
+    'cast-banana-dive': { title: 'Salto de banana', hook: 'A casca é o paraquedas.' },
+    'cast-train-duel': { title: 'Briga de pão', hook: '“Eles estão brigando com pão?”' },
+    'cast-roller-coaster': { title: 'Primeira fila', hook: 'Cinco passageiras, cinco reações.' },
+    'viral-one-fry': { title: 'Só uma batatinha', hook: '“Dave? DAVE!”' },
+    'viral-bear-delivery': { title: 'Ele está atrasado', hook: '“Isso é um urso.”' },
+    'viral-trex-wash': { title: 'Lavagem premium', hook: 'Ele gosta das escovas azuis.' },
+    'viral-washer-escape': { title: 'Centrifugação', hook: '“Não, não, não, de novo não!”' },
+    'viral-granny-chase': { title: 'Me obrigue, querido', hook: '“Senhora! Pare o veículo!”' },
+    'viral-duck-roll': { title: 'Isso é um pato?', hook: 'Oito andares de borracha no centro da cidade.' },
+    'ugc-jet-vacuum': { title: 'Cinco estrelas', hook: '“Vamos testar a sucção.”' },
+    'promo-burger-drop': { title: 'Queda do hambúrguer', hook: 'Todas as camadas caem de uma vez.' },
+    'ugc-dragon-sauce': { title: 'Disseram que era suave', hook: 'A planta não resistiu.' },
+    'promo-storm-can': { title: 'Tempestade na lata', hook: 'Um raio, um estalo, um gole.' },
+    'promo-lava-run': { title: 'Corrida na lava', hook: 'Cada passo racha o chão.' },
+    'story-rice-job': { title: 'The rice job', hook: 'Quatro ladras, um depósito, dez toneladas de arroz.' },
     'pug-courier': { title: 'Pug entregador, cortado na batida', hook: 'Quatro tomadas. Cada corte na batida.' },
     'grandma-getaway': { title: 'A última fuga', hook: '"Ninguém a viu chegando."' },
     'rooftop-cutscene': { title: 'Cutscene de game', hook: '"Mais rápido que da última vez."' },

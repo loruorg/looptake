@@ -96,7 +96,6 @@ export const en = {
   footer: {
     sections: FOOTER_SECTIONS.map((s) => ({ label: s.label, links: s.links.map((l) => l.label) })),
     nav: 'Footer',
-    promise: 'An AI studio for video series and ads.',
     /** One plain line, with a link to the code. */
     openSource: 'Looptake is open source and can run on your own server.',
     rights: '© {years} {site}. All rights reserved.',
@@ -117,15 +116,14 @@ export const en = {
   },
 
   home: {
-    title: 'Looptake: AI video studio for series, ads and clips',
+    title: 'Open-source AI video studio with every Higgsfield feature',
     description:
-      'Looptake makes AI video series with the same characters in every episode. It takes a script to a finished cut and posts it through ViceVox.',
+      'Make clips, ads, music videos and whole series with the same cast in every shot. Run Looptake on your own server with Docker, or start free in the cloud.',
     hero: {
-      title: 'Cast your {cast} characters in an AI {feeds} video series.',
-      lede: 'Save a character once and it looks the same in every episode. Looptake takes your script to a finished cut and posts it through ViceVox.',
+      title: 'Open-source AI video studio with every Higgsfield feature',
+      lede: 'Make clips, ads, music videos and whole series with the same cast in every shot.',
       start: 'Start free',
-      reel: 'Clips made with Looptake',
-      /** The start bar: the format picker's name, the formats by template id, and the question. */
+      /** The start bar: the format picker, the formats by template id, and the question. */
       format: 'Format',
       formats: {
         'micro-drama': 'Micro-drama',
@@ -136,58 +134,62 @@ export const en = {
         explainer: 'Explainer',
       },
       idea: 'What happens in episode one?',
+      github: 'Code on GitHub',
+      pause: 'Pause the feed',
+      reel: 'Clips made with AI',
     },
     sound: {
       label: 'Sound',
       hint: 'Tap a clip for sound.',
     },
-    mascots: {
-      title: 'Anime characters in the real world.',
-      lede: 'Each clip started from character sheets and one prompt. The characters match their sheets in every shot.',
-      cta: 'Film your character',
+    /** Under the hero feed. */
+    fan: 'Every clip is made with AI. The anime girls are fan characters, not affiliated with the model makers.',
+    trends: {
+      title: 'Recreate a clip',
+      tabsLabel: 'Kind of clip',
+      tabs: { all: 'All', anime: 'Anime in real life', chaos: 'Chaos', ads: 'Ads' },
+      recreate: 'Recreate',
+      credits: '{n} credits',
     },
-    viral: {
-      title: 'Short clips from one prompt.',
-      lede: 'Each clip here came from one written prompt. Nobody filmed anything.',
+    story: {
+      title: 'One idea, a finished episode',
+      lede: 'Looptake writes the script, keeps the cast, shoots each scene and adds the music and the captions. You approve each stage.',
+      idea: 'Five anime girls rob a rice warehouse. Film every scene with a different camera.',
+      tracks: { cast: 'Cast', scenes: 'Scenes', voices: 'Voices', music: 'Music' },
+      play: 'Play from scene {n}',
     },
-    ads: {
-      title: 'Ads from a product photo.',
-      lede: 'Add a product photo. Looptake writes ten hooks and cuts a UGC ad for each feed size. People made by AI are labelled as AI.',
-      cta: 'Make UGC ads',
+    studio: {
+      title: 'The studio',
+      items: {
+        cast: { title: 'The same cast in every shot', body: 'Save a character once. Write @ and the name in any prompt.' },
+        moves: { title: '{count} camera moves', body: 'Pick one. No prompt needed.' },
+        dub: { title: 'Lip-sync and dubbing', body: 'Swap the language and the lips follow.' },
+        compare: { title: 'Six models, one prompt', body: 'See every result beside its price.' },
+        effects: { title: '{apps} apps, {effects} effects', body: 'Add a photo or a clip and run.' },
+        ads: { title: 'Ads from a product photo', body: 'Ten hooks, every feed size.' },
+      },
     },
-    moves: {
-      title: 'Camera moves as presets.',
-      lede: '{count} moves, from crash zoom to bodycam. We tested each one on real clips before we listed it.',
-      cta: 'All camera moves',
+    post: {
+      title: 'Post to TikTok, Instagram and YouTube',
+      lede: 'Plan the week on one calendar. Looptake posts through ViceVox and reads the results back.',
     },
-    stage: {
-      idea: 'Two thieves steal a glowing blue diamond. In the van, it hatches into a dragon.',
-      board: 'Storyboard',
-      shot: 'Play from shot {n}',
-      note: '“Not a diamond”: one idea, two character sheets, six shots. Made with AI.',
+    host: {
+      title: 'Your server or ours',
+      self: { title: 'Self-host', body: 'Free under AGPL-3.0. Your own model keys, your own bucket, no limits.', cta: 'Read the guide' },
+      cloud: { title: 'Looptake Cloud', body: 'Every model, with no keys to set up. A Free plan, then from {price} a month.', cta: 'Start free' },
+      copy: 'Copy',
+      copied: 'Copied',
     },
     agent: {
-      title: 'Let your agent direct.',
+      title: 'Let your agent direct',
       lede: 'Connect Claude, Cursor or any MCP client. It starts the production, runs each stage and waits for your approval.',
       cta: 'Connect an agent',
-      ask: 'Make episode 2 with Mara and Juno. Stop at the storyboard.',
+      ask: 'Make episode 2 of The rice job. Stop at the storyboard.',
       reply: 'The storyboard is ready. Approve it and I shoot the takes.',
       example: 'Example',
     },
-    redo: {
-      title: 'Change one line. Reshoot one shot.',
-      lede: 'The script, cast, storyboard and edit are separate stages. Edit a line, and only the shots it changes run again.',
-      cta: 'See productions',
-      /** Shots 2, 3 and 4: the middle line as it was, then as it is now. */
-      lines: {
-        before: 'Juno shouts: “Get out, now!”',
-        old: 'Mara lifts the stone.',
-        now: 'Mara runs for the shutter.',
-        after: 'She jumps to the next roof.',
-      },
-    },
     tools: {
-      title: 'Free tools.',
+      title: 'Free tools',
       lede: 'These run in your browser. No account, no upload.',
       cta: 'All free tools',
       names: record(BROWSER_TOOLS, (tool) => tool.slug, (tool) => tool.name),
@@ -196,7 +198,11 @@ export const en = {
     faq: [
       {
         q: 'What is Looptake?',
-        a: 'An AI video studio for series, ads and music videos. It takes a script to a finished cut on {count} models from {labs} labs, and posts it through ViceVox.',
+        a: 'An open-source AI video studio for clips, ads, music videos and series. It takes a script to a finished cut on {count} models from {labs} labs, and posts it through ViceVox.',
+      },
+      {
+        q: 'Can I run it on my own server?',
+        a: 'Yes. Three Docker commands start it. The code is under AGPL-3.0, and with your own provider keys there are no limits. See [the self-host guide](/developers/docs/self-host).',
       },
       {
         q: 'Do you use credits?',
@@ -280,6 +286,10 @@ export const en = {
       {
         q: 'How do credits work?',
         a: 'Each plan gives credits every month. Every job shows its credits before it runs. A 10-second 720p video with sound is {video} credits. A 1K image is about {image}.',
+      },
+      {
+        q: 'Is there an unlimited or relaxed queue?',
+        a: 'No. No plan has one. Every job takes credits. Jobs on your own provider keys take none.',
       },
       { q: 'Do credits roll over?', a: 'No. Credits reset each month. On Scale, unused credits from the first month roll over once.' },
       {

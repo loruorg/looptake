@@ -173,7 +173,7 @@ export const ja: Dict = {
       },
       {
         label: '開発者',
-        links: ['概要', 'APIリファレンス', 'CLI', 'MCPサーバー', 'AIエージェント向け', 'llms.txt'],
+        links: ['概要', 'APIリファレンス', 'CLI', 'MCPサーバー', 'AIエージェント向け', 'llms.txt', 'GitHub'],
       },
       {
         label: 'ツール',
@@ -185,7 +185,6 @@ export const ja: Dict = {
       },
     ],
     nav: 'フッター',
-    promise: '動画シリーズと広告のためのAIスタジオ。',
     openSource: 'Looptakeはオープンソースで、自分のサーバーでも動かせます。',
     rights: '© {years} {site}. 無断転載を禁じます。',
     terms: '利用規約',
@@ -204,14 +203,13 @@ export const ja: Dict = {
   },
 
   home: {
-    title: 'Looptake：シリーズ、広告、クリップのAI動画スタジオ',
+    title: 'Higgsfieldの全機能を備えたオープンソースのAI動画スタジオ',
     description:
-      'Looptakeは、どのエピソードでも同じキャラクターが出るAI動画シリーズを作ります。脚本から完成した編集まで仕上げ、ViceVoxで投稿します。',
+      'クリップ、広告、ミュージックビデオ、シリーズを、どのショットも同じキャストで制作。Dockerで自分のサーバーでも、クラウドでも無料で始められます。',
     hero: {
-      title: 'あなたの{cast}キャラクターで{feeds}AI動画シリーズを作る。',
-      lede: 'キャラクターを一度保存すれば、どのエピソードでも同じ姿です。Looptakeは脚本から完成した編集まで仕上げ、ViceVoxで投稿します。',
+      title: 'Higgsfieldの全機能を備えたオープンソースのAI動画スタジオ',
+      lede: 'クリップ、広告、ミュージックビデオ、シリーズまで。どのショットも同じキャストで作れます。',
       start: '無料で始める',
-      reel: 'Looptakeで作ったクリップ',
       format: '形式',
       formats: {
         'micro-drama': 'ショートドラマ',
@@ -222,57 +220,61 @@ export const ja: Dict = {
         explainer: '解説動画',
       },
       idea: '第1話では何が起きますか？',
+      github: 'GitHubのコード',
+      pause: 'フィードを一時停止',
+      reel: 'AIで作ったクリップ',
     },
     sound: {
       label: 'サウンド',
       hint: 'タップで音が出ます。',
     },
-    mascots: {
-      title: 'アニメのキャラクターが現実の世界に。',
-      lede: 'どのクリップも、キャラクターシートとプロンプト1つから作りました。どのカットでもキャラクターはシートと同じです。',
-      cta: 'キャラクターを撮る',
+    fan: 'すべてのクリップはAIで制作しています。アニメの女の子たちはファンキャラクターで、モデルの開発元とは関係ありません。',
+    trends: {
+      title: 'クリップを再現する',
+      tabsLabel: 'クリップの種類',
+      tabs: { all: 'すべて', anime: '現実世界のアニメ', chaos: 'カオス', ads: '広告' },
+      recreate: '再現する',
+      credits: '{n}クレジット',
     },
-    viral: {
-      title: 'プロンプト1つで作った短いクリップ。',
-      lede: 'ここのクリップはそれぞれ、書いたプロンプト1つから生まれました。撮影は一切していません。',
+    story: {
+      title: 'アイデア1つから、完成したエピソードへ',
+      lede: 'Looptakeが脚本を書き、キャストを保ち、各シーンを撮影し、音楽と字幕を付けます。各段階はあなたが承認します。',
+      idea: 'アニメの女の子5人が米の倉庫に忍び込む。シーンごとに別のカメラで撮って。',
+      tracks: { cast: 'キャスト', scenes: 'シーン', voices: '声', music: '音楽' },
+      play: 'シーン{n}から再生',
     },
-    ads: {
-      title: '商品写真1枚から広告を。',
-      lede: '商品写真を追加すると、Looptakeがフックを10個書き、フィードのサイズごとにUGC広告をカットします。AIで作った人物にはAI表示が付きます。',
-      cta: 'UGC広告を作る',
+    studio: {
+      title: 'スタジオ',
+      items: {
+        cast: { title: 'どのショットも同じキャスト', body: 'キャラクターは一度保存するだけ。プロンプトに@と名前を書きます。' },
+        moves: { title: 'カメラワーク{count}種類', body: '選ぶだけ。プロンプトは不要です。' },
+        dub: { title: 'リップシンクと吹き替え', body: '言語を変えると、口の動きも合います。' },
+        compare: { title: '6つのモデルに1つのプロンプト', body: 'すべての結果を価格と並べて見られます。' },
+        effects: { title: 'アプリ{apps}種、エフェクト{effects}種', body: '写真かクリップを追加して実行。' },
+        ads: { title: '商品写真から広告', body: 'フック10本、すべてのフィードサイズ。' },
+      },
     },
-    moves: {
-      title: 'プリセットのカメラワーク。',
-      lede: 'クラッシュズームからボディカムまで{count}種類。どれも公開前に実際のクリップで検証しました。',
-      cta: 'すべてのカメラワーク',
+    post: {
+      title: 'TikTok、Instagram、YouTubeに投稿',
+      lede: '1つのカレンダーで1週間を計画。LooptakeがViceVox経由で投稿し、結果を読み取ります。',
     },
-    stage: {
-      idea: '2人の泥棒が青く光るダイヤを盗む。車の中で、そこからドラゴンが生まれる。',
-      board: '絵コンテ',
-      shot: 'ショット{n}から再生',
-      note: '「Not a diamond」：アイデア1つ、キャラクターシート2枚、6ショット。AIで制作。',
+    host: {
+      title: '自分のサーバーでも、クラウドでも',
+      self: { title: 'セルフホスト', body: 'AGPL-3.0で無料。自分のモデルキーと自分のバケットで、制限なし。', cta: 'ガイドを読む' },
+      cloud: { title: 'Looptake Cloud', body: 'キーの設定なしで全モデル。無料プランがあり、有料は月{price}から。', cta: '無料で始める' },
+      copy: 'コピー',
+      copied: 'コピーしました',
     },
     agent: {
-      title: '監督はエージェントに。',
+      title: '監督はエージェントに',
       lede: 'Claude、Cursorなど、MCP対応のクライアントを接続できます。制作を始め、各工程を進め、あなたの承認を待ちます。',
       cta: 'エージェントを接続',
-      ask: 'マラとジュノで第2話を作って。絵コンテで止めて。',
+      ask: '「The rice job」の第2話を作って。絵コンテで止めて。',
       reply: '絵コンテができました。承認すると撮影に進みます。',
       example: '例',
     },
-    redo: {
-      title: '1行直して、1ショットだけ撮り直す。',
-      lede: '脚本、キャスト、絵コンテ、編集は別々の工程です。1行直すと、変わったショットだけをもう一度作ります。',
-      cta: 'プロダクションを見る',
-      lines: {
-        before: 'ジュノが叫ぶ。「今すぐ逃げろ！」',
-        old: 'マラが石を持ち上げる。',
-        now: 'マラがシャッターへ走る。',
-        after: '隣の屋上へ飛び移る。',
-      },
-    },
     tools: {
-      title: '無料ツール。',
+      title: '無料ツール',
       lede: 'ブラウザで動きます。アカウントもアップロードも不要です。',
       cta: 'すべての無料ツール',
       names: {
@@ -290,7 +292,11 @@ export const ja: Dict = {
     faq: [
       {
         q: 'Looptakeとは？',
-        a: 'シリーズ、広告、MVのためのAI動画スタジオです。{labs}社の{count}モデルで脚本から完成した編集まで仕上げ、ViceVoxで投稿します。',
+        a: 'クリップ、広告、ミュージックビデオ、シリーズのためのオープンソースのAI動画スタジオです。{labs}のラボの{count}モデルで脚本を完成した映像に仕上げ、ViceVox経由で投稿します。',
+      },
+      {
+        q: '自分のサーバーで動かせますか？',
+        a: 'はい。Dockerのコマンド3つで起動します。コードはAGPL-3.0で、自分のプロバイダーキーを使えば制限はありません。[セルフホストのガイド](/developers/docs/self-host)をご覧ください。',
       },
       {
         q: 'クレジットはありますか？',
@@ -370,6 +376,10 @@ export const ja: Dict = {
         q: 'クレジットの仕組みは？',
         a: '各プランは毎月クレジットを付与します。すべてのジョブは実行前にクレジットを表示します。720p・音声つきの10秒動画は{video}クレジット。1K画像はおよそ{image}です。',
       },
+      {
+        q: '無制限またはリラックスキューはありますか？',
+        a: 'いいえ、どのプランにもありません。すべてのジョブがクレジットを使います。自分のプロバイダーキーで動くジョブは使いません。',
+      },
       { q: 'クレジットは繰り越せますか？', a: 'いいえ。クレジットは毎月リセットされます。Scaleでは初月の未使用クレジットを一度だけ繰り越せます。' },
       {
         q: 'クレジットを追加購入できますか？',
@@ -410,6 +420,31 @@ export const ja: Dict = {
   },
 
   showcase: {
+    'cast-kaiju-harbor': { title: '港でランチ', hook: 'おやつの箱だと思った。' },
+    'cast-gym-right': { title: 'まったくその通りです！', hook: '「それは絶対に持ち上がらないって。」' },
+    'cast-sub-agents': { title: 'サブエージェントを少し起動', hook: '「少し」と言ったのに。' },
+    'cast-tornado-tub': { title: 'お風呂の時間', hook: '竜巻の中に誰かいる。' },
+    'cast-subway-drums': { title: '地下鉄ドラムソロ', hook: '電車は遅れても、彼女は遅れない。' },
+    'cast-night-drift': { title: '自動運転', hook: '「そもそも免許持ってるの？」' },
+    'cast-gpus-melting': { title: 'GPUが溶けてる', hook: '直しました。' },
+    'cast-goose-rider': { title: 'あのガチョウ、誰の？', hook: 'ガチョウ1羽。ピクニック1つ。ブレーキなし。' },
+    'cast-doorbell-rice': { title: 'それ、うちの米だよ', hook: 'ドアホンは全部見ていた。' },
+    'cast-penalty': { title: 'PK', hook: 'ゴールごと飛んでいった。' },
+    'cast-banana-dive': { title: 'バナナダイブ', hook: '皮がパラシュート。' },
+    'cast-train-duel': { title: 'パンの決闘', hook: '「あれ、パンで戦ってる？」' },
+    'cast-roller-coaster': { title: '最前列', hook: '5人乗って、5通りの反応。' },
+    'viral-one-fry': { title: 'ポテト1本だけ', hook: '「デイブ？ デイブ！」' },
+    'viral-bear-delivery': { title: '遅刻だね', hook: '「あれはクマだ。」' },
+    'viral-trex-wash': { title: 'プレミアム洗車', hook: '青いブラシがお気に入り。' },
+    'viral-washer-escape': { title: '脱水コース', hook: '「だめだめだめ、またか！」' },
+    'viral-granny-chase': { title: 'やってごらん、坊や', hook: '「奥さん！止まってください！」' },
+    'viral-duck-roll': { title: 'あれ、アヒル？', hook: '8階建てのゴムのアヒルが街を転がる。' },
+    'ugc-jet-vacuum': { title: '星5つ', hook: '「吸引力を試してみよう。」' },
+    'promo-burger-drop': { title: 'バーガー、着地', hook: 'すべての具材が一度に決まる。' },
+    'ugc-dragon-sauce': { title: 'マイルドって聞いたのに', hook: '観葉植物は助からなかった。' },
+    'promo-storm-can': { title: '缶の中の嵐', hook: '稲妻、開栓、ひと口。' },
+    'promo-lava-run': { title: '溶岩ラン', hook: '一歩ごとに地面が割れる。' },
+    'story-rice-job': { title: 'The rice job', hook: '泥棒4人、倉庫1つ、米10トン。' },
     'pug-courier': { title: 'パグの配達員、ビートでカット', hook: '4ショット。すべてのカットがビートに。' },
     'grandma-getaway': { title: 'ラスト・ゲッタウェイ', hook: '「誰も彼女に気づかなかった。」' },
     'rooftop-cutscene': { title: 'ゲームのカットシーン', hook: '「前回より速く。」' },

@@ -173,7 +173,7 @@ export const zhTw: Dict = {
       },
       {
         label: '開發者',
-        links: ['概覽', 'API參考', 'CLI', 'MCP伺服器', '給 AI 代理', 'llms.txt'],
+        links: ['概覽', 'API參考', 'CLI', 'MCP伺服器', '給 AI 代理', 'llms.txt', 'GitHub'],
       },
       {
         label: '工具',
@@ -185,7 +185,6 @@ export const zhTw: Dict = {
       },
     ],
     nav: '頁尾',
-    promise: '做影片劇集和廣告的 AI 工作室。',
     openSource: 'Looptake 是開源的，也可以在你自己的伺服器上執行。',
     rights: '© {years} {site}。保留所有權利。',
     terms: '條款',
@@ -204,14 +203,13 @@ export const zhTw: Dict = {
   },
 
   home: {
-    title: 'Looptake：做劇集、廣告和短影片的 AI 影片工作室',
+    title: '開源 AI 影片工作室，Higgsfield 的功能全都有',
     description:
-      'Looptake 用 AI 做影片劇集，每一集都是同樣的角色。它把劇本做成剪好的成片，並透過 ViceVox 發布到各個平台。Free 方案包含所有模型，不需綁卡。',
+      '用同一批角色製作短片、廣告、MV 和整部影集，每個鏡頭都一致。用 Docker 在自己的伺服器上執行 Looptake，也可以在雲端免費開始，不需要綁定信用卡。',
     hero: {
-      title: '讓你的{cast}角色主演{feeds}AI 影片劇集。',
-      lede: '角色只需儲存一次，每一集都長得一樣。Looptake 把你的劇本做成剪好的成片，並透過 ViceVox 發布。',
+      title: '開源 AI 影片工作室，Higgsfield 的功能全都有',
+      lede: '用同一批角色製作短片、廣告、MV 和整部影集，每個鏡頭都一致。',
       start: '免費開始',
-      reel: '用 Looptake 製作的影片',
       format: '格式',
       formats: {
         'micro-drama': '微短劇',
@@ -222,57 +220,61 @@ export const zhTw: Dict = {
         explainer: '解說影片',
       },
       idea: '第一集講什麼？',
+      github: 'GitHub 上的程式碼',
+      pause: '暫停播放',
+      reel: '用 AI 製作的短片',
     },
     sound: {
       label: '聲音',
       hint: '點一下聽聲音。',
     },
-    mascots: {
-      title: '動漫角色走進現實世界。',
-      lede: '每支影片都來自角色設定圖和一句提示詞。每個鏡頭裡的角色都和設定圖一致。',
-      cta: '拍你的角色',
+    fan: '所有短片均由 AI 製作。這些動漫女孩是同人角色，與模型廠商無關。',
+    trends: {
+      title: '照著做一支',
+      tabsLabel: '短片類型',
+      tabs: { all: '全部', anime: '現實中的動漫', chaos: '混亂現場', ads: '廣告' },
+      recreate: '照著做',
+      credits: '{n} 點',
     },
-    viral: {
-      title: '一句提示詞做出的短影片。',
-      lede: '這裡的每支影片都來自一句寫好的提示詞。沒有任何實拍。',
+    story: {
+      title: '一個點子，一集完成的影片',
+      lede: 'Looptake 寫劇本、保持角色一致、拍攝每個場景，並加上音樂和字幕。每個階段由你核准。',
+      idea: '五個動漫女孩搶劫米倉。每個場景用不同的攝影機拍。',
+      tracks: { cast: '角色', scenes: '場景', voices: '配音', music: '音樂' },
+      play: '從場景 {n} 播放',
     },
-    ads: {
-      title: '用一張產品圖做廣告。',
-      lede: '上傳一張產品圖。Looptake 寫出十個開頭，並按每種動態消息尺寸剪出UGC廣告。AI 生成的人物都標註為 AI。',
-      cta: '做UGC廣告',
+    studio: {
+      title: '工作室',
+      items: {
+        cast: { title: '每個鏡頭都是同一批角色', body: '角色只需儲存一次。在提示詞裡寫 @ 加名字即可。' },
+        moves: { title: '{count} 種運鏡', body: '選一個就好，不用寫提示詞。' },
+        dub: { title: '對嘴與配音', body: '換一種語言，嘴型也會跟上。' },
+        compare: { title: '六個模型，一則提示詞', body: '每個結果旁邊都有價格。' },
+        effects: { title: '{apps} 個應用，{effects} 種特效', body: '加一張照片或一段影片就能執行。' },
+        ads: { title: '用一張產品照做廣告', body: '十句開場文案，符合所有動態尺寸。' },
+      },
     },
-    moves: {
-      title: '做成預設的運鏡。',
-      lede: '從急推到密錄器視角，共 {count} 種運鏡。每一種都在真實影片上測過才上線。',
-      cta: '全部運鏡',
+    post: {
+      title: '發佈到 TikTok、Instagram 和 YouTube',
+      lede: '在一個行事曆裡安排一週。Looptake 透過 ViceVox 發佈，並讀回數據。',
     },
-    stage: {
-      idea: '兩個小偷偷走一顆發藍光的鑽石。在車裡，它孵出了一條龍。',
-      board: '分鏡',
-      shot: '從第 {n} 個鏡頭播放',
-      note: '《Not a diamond》：一個想法，兩張角色設定圖，六個鏡頭。由 AI 製作。',
+    host: {
+      title: '用你的伺服器，或用我們的',
+      self: { title: '自行託管', body: 'AGPL-3.0 授權，免費。用自己的模型金鑰和儲存空間，沒有限制。', cta: '閱讀指南' },
+      cloud: { title: 'Looptake Cloud', body: '所有模型，不必設定金鑰。有免費方案，付費每月 {price} 起。', cta: '免費開始' },
+      copy: '複製',
+      copied: '已複製',
     },
     agent: {
-      title: '讓你的代理來導演。',
+      title: '讓你的代理來導演',
       lede: '連接 Claude、Cursor 或任何 MCP 用戶端。它會啟動製作、執行每個階段，並等你核准。',
       cta: '連接代理',
-      ask: '用 Mara 和 Juno 做第 2 集。做到分鏡就停。',
+      ask: '製作《The rice job》第 2 集。到分鏡就停。',
       reply: '分鏡做好了。你核准後，我就開始拍攝。',
       example: '範例',
     },
-    redo: {
-      title: '改一句台詞，只重拍一個鏡頭。',
-      lede: '劇本、選角、分鏡和剪輯是各自獨立的階段。改一句，只有受影響的鏡頭會重新生成。',
-      cta: '查看製作流程',
-      lines: {
-        before: 'Juno 大喊：「快出來！」',
-        old: 'Mara 拿起寶石。',
-        now: 'Mara 衝向鐵捲門。',
-        after: '她跳到隔壁樓頂。',
-      },
-    },
     tools: {
-      title: '免費工具。',
+      title: '免費工具',
       lede: '在瀏覽器裡執行。不用註冊，也不用上傳。',
       cta: '全部免費工具',
       names: {
@@ -290,7 +292,11 @@ export const zhTw: Dict = {
     faq: [
       {
         q: 'Looptake是什麼？',
-        a: '做劇集、廣告和 MV 的 AI 影片工作室。它用 {labs} 家實驗室的 {count} 個模型把劇本做成成片，並透過 ViceVox 發布。',
+        a: '一個開源 AI 影片工作室，用於短片、廣告、MV 和影集。它用 {labs} 家實驗室的 {count} 個模型把劇本做成完成的影片，並透過 ViceVox 發佈。',
+      },
+      {
+        q: '可以在自己的伺服器上執行嗎？',
+        a: '可以。三個 Docker 指令就能啟動。程式碼採用 AGPL-3.0 授權，用自己的供應商金鑰時沒有限制。請看[自行託管指南](/developers/docs/self-host)。',
       },
       {
         q: '你們用點數嗎？',
@@ -370,6 +376,10 @@ export const zhTw: Dict = {
         q: '點數怎麼用？',
         a: '每個方案每月發放點數。每個工作執行前都會顯示所需點數。一支 720p 有聲音的 10 秒影片是 {video} 點。一張 1K 圖片約 {image}。',
       },
+      {
+        q: '有無限量或慢速排隊模式嗎？',
+        a: '沒有，任何方案都沒有。每個工作都會用到點數。用你自己的供應商金鑰執行的工作不用點數。',
+      },
       { q: '點數會結轉嗎？', a: '不會。點數每月重置。在 Scale 方案中，首月未用的點數可結轉一次。' },
       {
         q: '能買更多點數嗎？',
@@ -410,6 +420,31 @@ export const zhTw: Dict = {
   },
 
   showcase: {
+    'cast-kaiju-harbor': { title: '港口午餐', hook: '她以為那是零食盒。' },
+    'cast-gym-right': { title: '你說得完全正確！', hook: '「這個你一定舉不起來。」' },
+    'cast-sub-agents': { title: '開幾個子代理', hook: '他說的是「幾個」。' },
+    'cast-tornado-tub': { title: '泡澡時間', hook: '龍捲風裡有人。' },
+    'cast-subway-drums': { title: '地鐵鼓手獨奏', hook: '列車會誤點，她不會。' },
+    'cast-night-drift': { title: '自動駕駛', hook: '「你到底有沒有駕照？」' },
+    'cast-gpus-melting': { title: 'GPU 要融化了', hook: '修好了。' },
+    'cast-goose-rider': { title: '那是誰的鵝？', hook: '一隻鵝，一場野餐，沒有煞車。' },
+    'cast-doorbell-rice': { title: '喂，那是我的米', hook: '門鈴全都看見了。' },
+    'cast-penalty': { title: '十二碼罰球', hook: '球門跟著球一起飛了。' },
+    'cast-banana-dive': { title: '香蕉跳傘', hook: '香蕉皮就是降落傘。' },
+    'cast-train-duel': { title: '麵包大戰', hook: '「他們在用麵包打架？」' },
+    'cast-roller-coaster': { title: '第一排', hook: '五個乘客，五種反應。' },
+    'viral-one-fry': { title: '就一根薯條', hook: '「戴夫？戴夫！」' },
+    'viral-bear-delivery': { title: '他遲到了', hook: '「那是一頭熊。」' },
+    'viral-trex-wash': { title: '頂級洗車', hook: '他喜歡藍色的刷子。' },
+    'viral-washer-escape': { title: '脫水模式', hook: '「不要不要，怎麼又來了！」' },
+    'viral-granny-chase': { title: '有本事來追我', hook: '「女士！請停車！」' },
+    'viral-duck-roll': { title: '那是鴨子嗎？', hook: '八層樓高的橡皮鴨滾過市中心。' },
+    'ugc-jet-vacuum': { title: '五星好評', hook: '「來試試吸力。」' },
+    'promo-burger-drop': { title: '漢堡落地', hook: '每一層同時到位。' },
+    'ugc-dragon-sauce': { title: '他們說不辣', hook: '那盆植物沒撐過來。' },
+    'promo-storm-can': { title: '罐中風暴', hook: '一道閃電，一聲開罐，一口。' },
+    'promo-lava-run': { title: '熔岩奔跑', hook: '每一步都讓地面裂開。' },
+    'story-rice-job': { title: 'The rice job', hook: '四個小賊，一座倉庫，十噸白米。' },
     'pug-courier': { title: '巴哥快遞員，踩點剪輯', hook: '四個鏡頭，每一刀都踩在節拍上。' },
     'grandma-getaway': { title: '最後的逃亡', hook: '「沒人料到她會來。」' },
     'rooftop-cutscene': { title: '遊戲過場動畫', hook: '「比上次更快。」' },

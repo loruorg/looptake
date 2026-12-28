@@ -1,24 +1,30 @@
 ---
 /**
- * The home page, on one black ground: a start bar over a real episode and what it was made from,
- * then sections of many clips each (a rail, a tilted band, grids, a closing wall), with two demos
- * of how a video gets made, the free tools and the questions between them. Clip lists come from
- * `data/home.ts`, by group.
+ * The home page: the headline and the start bar over a feed that swipes by itself, clips to
+ * recreate, a finished episode on its timeline, the studio in moving tiles, a week of posts, your
+ * server or ours, and an agent at work. The fan characters move on the page itself. What each
+ * section shows comes from `data/home.ts`.
  */
 import Base from '../../layouts/Base.astro';
-import HomeTitle from '../site/HomeTitle.astro';
 import StartForm from '../site/StartForm.astro';
-import EpisodeStage from '../site/EpisodeStage.astro';
+import CastLoop from '../site/CastLoop.astro';
+import Feed from '../site/Feed.astro';
+import Trends from '../site/Trends.astro';
+import Timeline from '../site/Timeline.astro';
+import Studio from '../site/Studio.astro';
+import Week from '../site/Week.astro';
+import Hosting from '../site/Hosting.astro';
 import AgentDemo from '../site/AgentDemo.astro';
-import RedoDemo from '../site/RedoDemo.astro';
-import ClipTile from '../site/ClipTile.astro';
+import AppIcon from '../site/AppIcon.astro';
 import ClipWall from '../site/ClipWall.astro';
-import ClipRail from '../site/ClipRail.astro';
 import FaqList from '../FaqList.astro';
-import { MASCOTS, VIRAL_ROWS, ADS, MOVES, CLOSING_ROWS } from '../../data/home';
+import GitHubMark from '../GitHubMark.astro';
+import { CLOSING_ROWS, START_HREF } from '../../data/home';
 import { BROWSER_TOOLS } from '../../data/freeTools';
 import { CATALOG } from '../../data/catalog.gen';
-import { MOVE_PAGES } from '../../data/presetPages';
+import { FROM_USD } from '../../data/cloudPlans';
+import { GITHUB_URL } from '../../data/nav';
+import { PLATFORM_INFO } from '../../data/platforms';
 import { softwareApplicationSchema, faqSchema, type FaqEntry } from '../../lib/schema';
 import { t, fmt, localizeHref, type Locale } from '../../i18n';
 
@@ -27,7 +33,8 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
-const k = t(lang).home;
+const dict = t(lang);
+const k = dict.home;
 const href = (path: string) => localizeHref(path, lang);
 
 const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
@@ -40,310 +47,285 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
 }));
 ---
 
-<Base title={k.title} description={k.description} schema={[softwareApplicationSchema(), faqSchema(faq)]}>
+<Base title={k.title} description={k.description} schema={[softwareApplicationSchema(), faqSchema(faq)]} noCta>
   <section class="lt-home-hero">
     <div class="lt-rail lt-rail-wide lt-home-top">
-      <HomeTitle title={k.hero.title} />
-      <StartForm
-        formatLabel={k.hero.format}
-        formats={k.hero.formats}
-        idea={k.hero.idea}
-        submit={k.hero.start}
-      />
-      <p class="lt-home-lede">{k.hero.lede}</p>
+      <h1>{k.hero.title}</h1>
+      <p class="lt-lede">{k.hero.lede}</p>
+      <div class="lt-home-start">
+        <CastLoop name="deepseek-sit" class="lt-home-sitter" />
+        <StartForm formatLabel={k.hero.format} formats={k.hero.formats} idea={k.hero.idea} submit={k.hero.start} />
+      </div>
+      <a class="lt-btn lt-btn-ghost" href={GITHUB_URL} rel="noopener">
+        <GitHubMark />
+        {k.hero.github}
+      </a>
     </div>
-    <EpisodeStage
-      idea={k.stage.idea}
-      board={k.stage.board}
-      shot={k.stage.shot}
-      note={k.stage.note}
-      soundLabel={k.sound.label}
+    <Feed label={k.hero.reel} soundLabel={k.sound.label} pauseLabel={k.hero.pause} titles={dict.showcase} />
+    <p class="lt-home-note lt-rail">{k.fan}</p>
+  </section>
+
+  <div class="lt-home-part">
+    <Trends title={k.trends.title} tabs={k.trends.tabs} tabsLabel={k.trends.tabsLabel} recreate={k.trends.recreate} credits={k.trends.credits} soundLabel={k.sound.label} titles={dict.showcase} lang={lang} />
+  </div>
+
+  <section class="lt-home-part lt-rail lt-rail-wide" id="episode" aria-labelledby="episode-title">
+    <div class="lt-home-head">
+      <h2 id="episode-title">{k.story.title}</h2>
+      <p>{k.story.lede}</p>
+    </div>
+    <Timeline idea={k.story.idea} tracks={k.story.tracks} play={k.story.play} soundLabel={k.sound.label} />
+  </section>
+
+  <div class="lt-home-part">
+    <Studio title={k.studio.title} items={k.studio.items} />
+  </div>
+
+  <section class="lt-home-part lt-home-week" id="post" aria-labelledby="post-title">
+    <div class="lt-rail lt-rail-wide">
+      <div class="lt-home-head">
+        <p class="lt-home-icons" data-stagger>{PLATFORM_INFO.map(({ id }) => <span><AppIcon network={id} /></span>)}</p>
+        <h2 id="post-title">{k.post.title}</h2>
+        <p>{k.post.lede}</p>
+      </div>
+      <Week lang={lang} />
+    </div>
+  </section>
+
+  <section class="lt-home-part lt-rail lt-rail-wide" id="self-host" aria-labelledby="host-title">
+    <div class="lt-home-head">
+      <h2 id="host-title">{k.host.title}</h2>
+    </div>
+    <Hosting
+      self={k.host.self}
+      cloud={{ ...k.host.cloud, body: fmt(k.host.cloud.body, { price: `$${FROM_USD}` }) }}
+      copy={k.host.copy}
+      copied={k.host.copied}
+      selfHref="/developers/docs/self-host"
+      cloudHref={START_HREF}
     />
   </section>
 
-  {
-    MASCOTS.length > 0 && (
-      <section class="lt-home-part" id="anime" aria-labelledby="anime-title">
-        <div class="lt-rail lt-rail-wide lt-home-head">
-          <h2 id="anime-title" class="lt-home-big lt-sweep">{k.mascots.title}</h2>
-          <p>{k.mascots.lede}</p>
-          <div class="lt-actions">
-            <a class="lt-btn lt-btn-primary" href="/use-cases/anime-character-in-real-life">
-              {k.mascots.cta} <span class="lt-btn-arrow" aria-hidden="true">→</span>
-            </a>
-            <span class="lt-home-hint">{k.sound.hint}</span>
-          </div>
-        </div>
-        <ClipRail clips={MASCOTS} label={k.mascots.title} soundLabel={k.sound.label} />
-      </section>
-    )
-  }
-
-  <section class="lt-home-part" id="agent" aria-labelledby="agent-title">
-    <div class="lt-rail lt-rail-wide lt-home-row">
-      <div class="lt-home-head">
-        <h2 id="agent-title" class="lt-home-mid">{k.agent.title}</h2>
-        <p>{k.agent.lede}</p>
-        <a class="lt-btn lt-btn-primary" href="/developers/docs/mcp">{k.agent.cta}</a>
-      </div>
-      <AgentDemo ask={k.agent.ask} reply={k.agent.reply} example={k.agent.example} />
+  <section class="lt-home-part lt-rail lt-rail-wide lt-home-agent" id="agent" aria-labelledby="agent-title">
+    <div class="lt-home-head">
+      <h2 id="agent-title">{k.agent.title}</h2>
+      <p>{k.agent.lede}</p>
+      <a class="lt-btn lt-btn-primary" href="/developers/docs/mcp">{k.agent.cta}</a>
     </div>
+    <AgentDemo ask={k.agent.ask} reply={k.agent.reply} example={k.agent.example} />
   </section>
 
-  <section class="lt-home-part" id="redo" aria-labelledby="redo-title">
-    <div class="lt-rail lt-rail-wide lt-home-row" data-flip>
-      <div class="lt-home-head">
-        <h2 id="redo-title" class="lt-home-mid">{k.redo.title}</h2>
-        <p>{k.redo.lede}</p>
-        <a class="lt-btn lt-btn-primary" href="/productions">{k.redo.cta}</a>
-      </div>
-      <RedoDemo lines={k.redo.lines} />
+  <section class="lt-home-part lt-rail lt-rail-wide" id="tools" aria-labelledby="tools-title">
+    <div class="lt-home-head">
+      <h2 id="tools-title">{k.tools.title}</h2>
+      <p>{k.tools.lede}</p>
     </div>
+    <ul class="lt-home-tools" role="list">
+      {BROWSER_TOOLS.map((tool) => <li><a class="lt-btn lt-btn-quiet" href={tool.href}>{k.tools.names[tool.slug] ?? tool.name}</a></li>)}
+      <li><a class="lt-btn lt-btn-ghost" href="/resources">{k.tools.cta}</a></li>
+    </ul>
   </section>
 
-  <section class="lt-home-part lt-home-band" id="viral" aria-labelledby="viral-title">
-    <div class="lt-rail lt-rail-wide lt-home-head">
-      <h2 id="viral-title" class="lt-home-big lt-sweep">{k.viral.title}</h2>
-      <p>{k.viral.lede}</p>
+  <section class="lt-home-part lt-rail lt-rail-wide" id="faq" aria-labelledby="faq-title">
+    <div class="lt-home-head">
+      <h2 id="faq-title">{k.faqTitle}</h2>
     </div>
-    <ClipWall rows={VIRAL_ROWS} label={k.viral.title} speed={110} tilt soundLabel={k.sound.label} />
+    <FaqList entries={faq} />
   </section>
 
-  <section class="lt-home-part" id="ads" aria-labelledby="ads-title">
+  <section class="lt-home-part lt-home-close" aria-labelledby="close-title">
     <div class="lt-rail lt-rail-wide">
-      <div class="lt-home-head">
-        <h2 id="ads-title" class="lt-home-big lt-sweep">{k.ads.title}</h2>
-        <p>{k.ads.lede}</p>
-        <a class="lt-btn lt-btn-primary" href="/use-cases/ai-ugc-ads">{k.ads.cta}</a>
+      <div>
+        <h2 id="close-title">{dict.footer.ctaTitle}</h2>
+        <p>{dict.footer.ctaLede}</p>
+        <a class="lt-btn lt-btn-primary lt-btn-xl" href={START_HREF}>
+          {dict.footer.start} <span class="lt-btn-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
-      <div class="lt-tiles">
-        {ADS.map((clip) => <ClipTile clip={clip} title={clip.hook} sound soundLabel={k.sound.label} />)}
-      </div>
+      <CastLoop name="grok-lean" class="lt-home-closer" />
     </div>
-  </section>
-
-  <section class="lt-home-part" id="moves" aria-labelledby="moves-title">
-    <div class="lt-rail lt-rail-wide">
-      <div class="lt-home-head">
-        <h2 id="moves-title" class="lt-home-big lt-sweep">{k.moves.title}</h2>
-        <p>{fmt(k.moves.lede, { count: MOVE_PAGES.length })}</p>
-        <a class="lt-btn lt-btn-primary" href="/camera-moves">{k.moves.cta}</a>
-      </div>
-      <div class="lt-tiles" data-cols="5">
-        {MOVES.map((move) => move.clip && <ClipTile clip={move.clip} label={move.name} title="" href={move.href} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="lt-home-part" id="tools" aria-labelledby="tools-title">
-    <div class="lt-rail lt-rail-wide">
-      <div class="lt-home-head">
-        <h2 id="tools-title" class="lt-home-big lt-sweep">{k.tools.title}</h2>
-        <p>{k.tools.lede}</p>
-      </div>
-      <ul class="lt-home-tools" role="list">
-        {BROWSER_TOOLS.map((tool) => (
-          <li>
-            <a href={tool.href}>{k.tools.names[tool.slug] ?? tool.name}</a>
-          </li>
-        ))}
-      </ul>
-      <a class="lt-btn lt-btn-primary" href="/resources">{k.tools.cta}</a>
-    </div>
-  </section>
-
-  <section class="lt-home-part" id="faq" aria-labelledby="faq-title">
-    <div class="lt-rail lt-rail-wide">
-      <div class="lt-home-head">
-        <h2 id="faq-title" class="lt-home-big lt-sweep">{k.faqTitle}</h2>
-      </div>
-      <FaqList entries={faq} />
-    </div>
-  </section>
-
-  <section class="lt-home-band lt-home-closing" aria-label={k.hero.reel}>
-    <ClipWall rows={CLOSING_ROWS} label={k.hero.reel} speed={245} tilt />
+    <ClipWall rows={CLOSING_ROWS} label={k.hero.reel} speed={120} />
   </section>
 </Base>
 
 <script>
   import { startMedia, startSound } from '../../lib/landing/media';
+  import { startCast } from '../../lib/landing/cast';
 
   startMedia();
   startSound();
+  startCast();
 </script>
 
 <style>
   .lt-home-hero {
-    overflow: clip;
-    padding-top: clamp(1.75rem, 1rem + 2.5vw, 3.5rem);
+    overflow-x: clip;
+    padding-top: clamp(1.75rem, 1rem + 3vw, 4rem);
   }
 
-  /* The headline across the rail, then the bar with the lede beside it. */
   .lt-home-top {
     display: grid;
-    gap: clamp(1.25rem, 1rem + 1vw, 2rem) clamp(2rem, 1rem + 3vw, 4rem);
-    margin-bottom: clamp(2rem, 1.25rem + 2vw, 3.25rem);
+    justify-items: center;
+    gap: var(--lt-space-4);
+    margin-bottom: clamp(2.75rem, 2.25rem + 1.5vw, 3.75rem);
+    text-align: center;
   }
 
-  .lt-home-lede {
+  .lt-home-top > * {
     margin: 0;
-    max-width: 34rem;
-    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
-    line-height: 1.4;
-    color: var(--lt-ink-dim);
-    text-wrap: pretty;
   }
 
-  @media (max-width: 63.99rem) {
-    .lt-home-lede {
-      order: -1;
-    }
-    .lt-home-top > :global(h1) {
-      order: -2;
+  .lt-home-top h1 {
+    max-width: 62rem;
+    font-size: clamp(2.375rem, 1.3rem + 4vw, 4.5rem);
+  }
+
+  .lt-home-top .lt-lede {
+    max-width: 27rem;
+  }
+
+  /* She eats behind the bar: it hides her from the seat down. */
+  .lt-home-start {
+    --sit: clamp(7.25rem, 5.5rem + 3.5vw, 9rem);
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 44rem);
+    text-align: left;
+  }
+
+  .lt-home-start > :global(.lt-home-sitter) {
+    position: absolute;
+    right: 0.5rem;
+    bottom: calc(100% - var(--sit) * 0.3);
+    z-index: -1;
+    height: var(--sit);
+  }
+
+  @media (max-width: 48rem) {
+    .lt-home-top > .lt-home-start {
+      margin-top: calc(var(--sit) * 0.62);
     }
   }
 
-  @media (min-width: 64rem) {
-    .lt-home-top {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: center;
-    }
-    .lt-home-top > :global(h1) {
-      grid-column: 1 / -1;
-    }
+  .lt-home-note {
+    margin-top: var(--lt-space-5);
+    font-size: var(--lt-step-label);
+    color: var(--lt-ink-faint);
+    text-align: center;
   }
 
-  /* Sections sit close: the clips carry the rhythm, not empty space. */
   .lt-home-part {
-    padding-block: clamp(3rem, 2rem + 4vw, 7rem) 0;
+    padding-top: clamp(4.5rem, 3rem + 6vw, 8rem);
   }
 
   .lt-home-head {
     display: grid;
     justify-items: start;
-    gap: var(--lt-space-4);
-    margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+    gap: var(--lt-space-3);
+    max-width: 44rem;
+    margin-bottom: clamp(1.5rem, 1.25rem + 1vw, 2.5rem);
+  }
+
+  .lt-home-head > * {
+    margin: 0;
   }
 
   .lt-home-head p {
-    margin: 0;
-    max-width: 40rem;
-    font-size: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
-    line-height: 1.35;
+    max-width: 38rem;
     color: var(--lt-ink-dim);
   }
 
-  .lt-home-big {
-    margin: 0;
-    max-width: 16ch;
-    font-size: clamp(2.75rem, 1rem + 6.5vw, 8rem);
-    line-height: 0.9;
-    text-transform: uppercase;
+  .lt-home-week {
+    overflow-x: clip;
   }
 
-  .lt-home-mid {
-    margin: 0;
-    max-width: 14ch;
-    font-size: clamp(2.5rem, 1.25rem + 3.6vw, 5rem);
-    line-height: 0.95;
-    text-transform: uppercase;
+  .lt-home-icons {
+    display: flex;
+    gap: 0.16em;
+    font-size: clamp(4rem, 3rem + 3vw, 6rem);
+    line-height: 1;
   }
 
-  /* CJK glyphs fill the em box: at Latin leading the lines touch. */
-  :is(.lt-home-big, .lt-home-mid):is(:lang(ja), :lang(ko), :lang(zh)) {
-    line-height: 1.15;
+  .lt-home-icons span {
+    display: block;
+    line-height: 0;
+    transition: transform var(--lt-dur-spring) var(--lt-ease-spring);
   }
 
-  /* Words beside the demo they describe. */
-  .lt-home-row {
-    display: grid;
-    gap: var(--lt-space-8) clamp(2rem, 1rem + 5vw, 6rem);
-    align-items: center;
+  .lt-home-icons > span:nth-child(1) {
+    transform: rotate(-7deg);
   }
 
-  .lt-home-row .lt-home-head {
-    margin-bottom: 0;
+  .lt-home-icons > span:nth-child(2) {
+    transform: translateY(-6%) rotate(3deg);
+  }
+
+  .lt-home-icons > span:nth-child(3) {
+    transform: rotate(8deg);
+  }
+
+  @media (hover: hover) {
+    .lt-home-icons > span:hover {
+      transform: translateY(-14%) scale(1.08);
+    }
   }
 
   @media (min-width: 60rem) {
-    .lt-home-row {
+    .lt-home-agent {
+      display: grid;
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(2rem, 1rem + 5vw, 6rem);
+      align-items: center;
     }
-    .lt-home-row[data-flip] {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    }
-    .lt-home-row[data-flip] .lt-home-head {
-      order: 2;
+    .lt-home-agent .lt-home-head {
+      margin: 0;
     }
   }
 
-  /* The tools as a list of names in poster type. */
   .lt-home-tools {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
-    gap: 0 clamp(2rem, 1rem + 4vw, 5rem);
-    margin: 0 0 var(--lt-space-8);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .lt-home-tools a {
-    display: block;
-    padding-block: var(--lt-space-3);
-    font-family: var(--lt-font-display);
-    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem);
-    font-weight: 800;
-    font-variation-settings: 'wdth' var(--lt-wdth-tight);
-    line-height: 1.1;
-    text-decoration: none;
-    transition: translate var(--lt-dur-enter) var(--lt-ease-enter);
+  /* He stands on the wall of clips. */
+  .lt-home-close {
+    overflow-x: clip;
   }
 
-  @media (hover: hover) {
-    .lt-home-tools:hover a:not(:hover) {
-      color: var(--lt-ink-faint);
-    }
-    .lt-home-tools a:hover {
-      translate: 0.5rem 0;
-    }
+  .lt-home-close > :global(.lt-rail) {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--lt-space-6);
   }
 
-  .lt-home-hint {
-    font-size: var(--lt-step-ui);
+  .lt-home-close h2 {
+    margin: 0 0 var(--lt-space-3);
+    font-size: var(--lt-step-hero);
+    line-height: var(--lt-leading-hero);
+    max-width: 12ch;
+  }
+
+  .lt-home-close p {
+    margin: 0 0 var(--lt-space-6);
     color: var(--lt-ink-dim);
   }
 
-  /* The tilted bands run over the section edges: they clip sideways only. */
-  .lt-home-band {
-    overflow-x: clip;
-    padding-bottom: clamp(2rem, 1rem + 4vw, 5rem);
+  .lt-home-close > :global(.lt-rail) > div {
+    padding-bottom: clamp(2rem, 1rem + 4vw, 4rem);
   }
 
-
-  .lt-home-closing {
-    padding-top: clamp(4rem, 2rem + 6vw, 9rem);
+  .lt-home-close :global(.lt-home-closer) {
+    flex: none;
+    height: clamp(9rem, 5rem + 17vw, 22rem);
+    margin-right: clamp(0rem, 6vw, 6rem);
   }
 
-  .lt-home-closing :global(.lt-wall-row > .lt-tile) {
-    width: clamp(18rem, 10rem + 24vw, 34rem);
-  }
-
-  /* Scroll-driven: headings sweep in from the side. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .lt-sweep {
-        animation: lt-home-sweep linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 30%;
-      }
-    }
-  }
-
-  @keyframes lt-home-sweep {
-    from {
-      opacity: 0;
-      translate: -12vw 0;
-    }
+  .lt-home-close :global(.lt-wall-row > .lt-tile) {
+    width: clamp(16rem, 10rem + 20vw, 30rem);
   }
 </style>

@@ -21,7 +21,7 @@ export interface NavSection {
 
 // ── header ──
 
-/** The source code. Linked once, from the footer's open-source line. */
+/** The source code. */
 export const GITHUB_URL = 'https://github.com/loruorg/looptake';
 
 export const HEADER_SECTIONS: readonly NavSection[] = [
@@ -124,6 +124,7 @@ export const FOOTER_SECTIONS: readonly NavSection[] = [
       { href: '/developers/docs/mcp', label: 'MCP server' },
       { href: '/agents', label: 'For AI agents' },
       { href: '/llms.txt', label: 'llms.txt' },
+      { href: GITHUB_URL, label: 'GitHub' },
     ],
   },
   {

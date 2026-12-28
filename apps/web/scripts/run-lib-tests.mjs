@@ -53,6 +53,7 @@ const SUITE = [
   { file: 'test/lib/spend.test.ts', subject: '../../src/lib/spend', module: 'src/lib/spend.ts', tests: 23 },
   { file: 'test/lib/trends.test.ts', subject: '../../src/lib/trends', module: 'src/lib/trends.ts', tests: 5 },
   { file: 'test/lib/locales.test.ts', subject: '../../src/i18n/locales', module: 'src/i18n/locales.ts', tests: 8 },
+  { file: 'test/lib/landing.test.ts', subject: '../../src/lib/landing/feed', module: 'src/lib/landing/feed.ts', tests: 3 },
   { file: 'test/lib/i18n.test.ts', subject: '../../src/i18n/index', module: 'src/i18n/index.ts', tests: 15 },
   { file: 'test/lib/palette.test.ts', subject: '../../src/lib/palette', module: 'src/lib/palette.ts', tests: 7 },
   { file: 'test/lib/uploads.test.ts', subject: '../../src/lib/uploads', module: 'src/lib/uploads.ts', tests: 15 },
@@ -78,7 +79,7 @@ const SUITE = [
 ];
 
 /** The total. At least the sum of the rows above, and it is asserted to be, below. */
-const MIN_TESTS = 605;
+const MIN_TESTS = 608;
 
 /**
  * The value exports of a covered module that no test imports, asserted exactly in both
@@ -173,6 +174,8 @@ const NOT_EXERCISED = {
   'src/lib/shareLinks.ts': ['getEmbedCode', 'getShareLink', 'putShareLink', 'revokeShareLink'],
   // Every value export is reached. The live captions' cue rules.
   'src/lib/landing/cues.ts': [],
+  // `startFeed` needs a DOM.
+  'src/lib/landing/feed.ts': ['startFeed'],
   // Every value export is reached. `broll.ts` decides what the Create forms send and show as held.
   'src/lib/broll.ts': [],
   // The six requests need a `fetch`.
@@ -249,6 +252,7 @@ const MIN_EXPORTS = {
   'src/lib/chain.ts': 12,
   'src/lib/shareLinks.ts': 8,
   'src/lib/landing/cues.ts': 11,
+  'src/lib/landing/feed.ts': 2,
   'src/lib/broll.ts': 7,
   'src/lib/vicevox.ts': 21,
   'src/lib/elements.ts': 29,

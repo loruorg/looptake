@@ -26,7 +26,7 @@ function runMedia(): void {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   const still = prefersReducedMotion() || connection?.saveData === true;
   const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const max = matchMedia('(max-width: 40rem)').matches ? 4 : 8;
+  const max = matchMedia('(max-width: 40rem)').matches ? 4 : 12;
   const playing = new Set<HTMLVideoElement>();
   /** On screen but over the limit: played as soon as a slot frees. */
   const waiting = new Set<HTMLVideoElement>();

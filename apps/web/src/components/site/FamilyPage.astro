@@ -43,6 +43,7 @@ const howTo = page.steps.length
   title={page.metaTitle}
   description={page.metaDescription}
   crumbs={crumbs}
+  ogImage={page.ogImage}
   wide
   schema={[webPageSchema(page.metaTitle, page.metaDescription, path), ...howTo, faqSchema(page.faq), ...schema]}
   noCta
@@ -211,8 +212,8 @@ const howTo = page.steps.length
 
   .lt-family-intro h1 {
     margin: 0;
-    font-size: clamp(2.75rem, 1.2rem + 5.5vw, 6.5rem);
-    line-height: 0.92;
+    font-size: var(--lt-step-hero);
+    line-height: var(--lt-leading-hero);
   }
 
   .lt-family-intro .lt-lede {
