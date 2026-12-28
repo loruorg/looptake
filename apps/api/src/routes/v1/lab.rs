@@ -2753,7 +2753,10 @@ mod tests {
             .request_from_ip("10.1.0.1", "GET", "/api/v1/models")
             .await;
         assert_eq!(all.status, 200, "no credential needed");
-        assert_eq!(all.data()["models"].as_array().map(Vec::len), Some(154));
+        assert_eq!(
+            all.data()["models"].as_array().map(Vec::len),
+            Some(looptake_core::catalog::Catalog::get().models.len())
+        );
 
         let images = harness
             .request_from_ip("10.1.0.2", "GET", "/api/v1/models?kind=image&tag=vector")
