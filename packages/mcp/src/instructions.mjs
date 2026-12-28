@@ -1,7 +1,7 @@
 /** What the client tells the model before it calls anything. Shared by stdio and hosted. */
 import { ERROR_TYPES, RATE_LIMIT_GROUPS, TERMINAL_STATUSES } from './registry.mjs';
 
-const BODY = `Looptake is an AI video studio. These tools make images, videos, speech and music on any model in its catalog, make videos with more than one shot, and post them through ViceVox to TikTok, Instagram, YouTube and other networks. Every account is a ViceVox account: put its id under \`selectedAccounts.vicevox\`.
+const BODY = `Looptake is the open-source AI video studio, hosted at looptake.com or on your own server. These tools make images, videos, speech and music on any model in its catalog, make videos with more than one shot, and post them through ViceVox to TikTok, Instagram, YouTube and other networks. Every account is a ViceVox account: put its id under \`selectedAccounts.vicevox\`.
 
 Start with looptake_get_me: it answers the workspace, the credits left and the scopes of the key. Then pick one of three ways to work:
 - One clip, picture or sound: looptake_advise_models or looptake_list_models → looptake_quote_model → looptake_start_lab_run → looptake_get_lab_run.
