@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE — DO NOT EDIT.
  *
- * Source:      apps/web/src/data/api-spec.ts (sha256 250e07b292007599…)
+ * Source:      apps/web/src/data/api-spec.ts (sha256 d1dda6de8990e8fb…)
  * Regenerate:  node scripts/generate-registry.mjs
  * Verify:      node scripts/generate-registry.mjs --check
  *
@@ -10,7 +10,7 @@
  */
 
 /** The sha256 of the registry this file was generated from, so `--check` can be exact. */
-export const SOURCE_SHA256 = "250e07b292007599648e8bc58f59ab932c97b6fed77266ca744d5f69e1595fc4";
+export const SOURCE_SHA256 = "d1dda6de8990e8fb34aad168f0c13a242a2e2de8906b785eae5265a9a1e97fb9";
 
 /** Base URL of the public REST API. Overridable at runtime by LOOPTAKE_API_BASE. */
 export const API_BASE = "https://looptake.com/api/v1";
@@ -615,6 +615,7 @@ export const ENDPOINTS = [
             "logoUrl": "https://cdn.looptake.com/91e14cbf-2c80-4b3b-a6bf-776bbde6b54c/logo.png",
             "isDefault": true,
             "archivedAt": null,
+            "approvalRequired": false,
             "brandRefreshedAt": "2026-08-09T06:00:12Z",
             "createdAt": "2026-07-01T13:55:00Z"
           },
@@ -625,6 +626,7 @@ export const ENDPOINTS = [
             "logoUrl": null,
             "isDefault": false,
             "archivedAt": "2026-08-10T09:12:44Z",
+            "approvalRequired": false,
             "brandRefreshedAt": null,
             "createdAt": "2026-07-14T08:30:00Z"
           }
@@ -685,6 +687,7 @@ export const ENDPOINTS = [
           "logoUrl": null,
           "isDefault": false,
           "archivedAt": null,
+          "approvalRequired": false,
           "brandRefreshedAt": null,
           "createdAt": "2026-08-12T11:04:20Z"
         }
@@ -828,6 +831,7 @@ export const ENDPOINTS = [
           "logoUrl": null,
           "isDefault": true,
           "archivedAt": null,
+          "approvalRequired": false,
           "brandRefreshedAt": "2026-08-12T09:00:00Z",
           "createdAt": "2026-07-01T09:00:00Z"
         }
@@ -2949,6 +2953,8 @@ export const ENDPOINTS = [
           {
             "id": "973821cf-5cc7-44f7-8795-e68da31c59ef",
             "contentId": "c02119cb-ed7a-40ed-87fe-c18edc1fa1a2",
+            "caption": "The maths nobody runs before they run out.",
+            "thumbnailUrl": "https://cdn.looptake.com/c02119cb-ed7a-40ed-87fe-c18edc1fa1a2/thumb.jpg",
             "status": "scheduled",
             "renderStatus": "ready",
             "schedule": "scheduled",
@@ -3490,6 +3496,8 @@ export const ENDPOINTS = [
               "posts": [
                 {
                   "id": "973821cf-5cc7-44f7-8795-e68da31c59ef",
+                  "caption": "The maths nobody runs before they run out.",
+                  "thumbnailUrl": "https://cdn.looptake.com/c02119cb-ed7a-40ed-87fe-c18edc1fa1a2/thumb.jpg",
                   "scheduledTime": "2026-09-01T15:00:00Z",
                   "status": "scheduled",
                   "approvalStatus": "pending",
@@ -3514,7 +3522,7 @@ export const ENDPOINTS = [
     },
     "notes": [
       "`from` and `to` are required.",
-      "Each entry has `id`, `scheduledTime`, `status`, `approvalStatus` (`null` if no approval is needed) and `targets`, as on `GET /posts`. Use `GET /posts/{id}` for details."
+      "Each entry has `id`, `caption`, `thumbnailUrl`, `scheduledTime`, `status`, `approvalStatus` (`null` if no approval is needed) and `targets`, as on `GET /posts`. Use `GET /posts/{id}` for details."
     ]
   },
   {
@@ -7228,6 +7236,7 @@ export const ENDPOINTS = [
         "data": [
           {
             "postId": "973821cf-5cc7-44f7-8795-e68da31c59ef",
+            "caption": "The maths nobody runs before they run out.",
             "platform": "tiktok",
             "format": "walloftext",
             "angle": "The cost of one stockout",
