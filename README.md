@@ -1,34 +1,35 @@
 <div align="center">
   <img src="apps/web/public/favicon.svg" alt="Looptake logo" width="88">
   <h1>Looptake</h1>
-  <h3>Make the whole video.</h3>
+  <h3>Open-source AI video studio with every Higgsfield feature</h3>
   <p>
-    The open-source AI studio for videos with more than one shot: series, ads, skits, music videos
-    and explainers.<br>
-    Script, cast, storyboard, shots, edit and post in one place.
+    Make clips, ads, music videos and whole series with the same cast in every shot.<br>
+    Run it on your own server with Docker, or use Looptake Cloud.
   </p>
   <p>
     <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
     <a href="https://hub.docker.com/r/loruorg/looptake"><img alt="Docker pulls" src="https://img.shields.io/docker/pulls/loruorg/looptake"></a>
+    <a href="https://hub.docker.com/r/loruorg/looptake/tags"><img alt="Docker version" src="https://img.shields.io/docker/v/loruorg/looptake?sort=semver&label=version"></a>
     <a href="https://github.com/loruorg/looptake/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/loruorg/looptake?label=stars"></a>
+    <a href="https://glama.ai/mcp/connectors/com.looptake/looptake"><img alt="Looptake on Glama" src="https://img.shields.io/badge/MCP-Glama-black"></a>
   </p>
   <p>
     <a href="#quick-start">Quick start</a> ·
     <a href="#self-host-or-cloud">Self-host or Cloud</a> ·
     <a href="#features">Features</a> ·
+    <a href="#connect-an-agent-mcp">MCP</a> ·
     <a href="https://looptake.com/developers">Docs</a> ·
     <a href="https://looptake.com">Website</a>
   </p>
 </div>
 
 <p align="center">
-  <img src="assets/readme/reel.webp" alt="A 12-second montage of clips made in Looptake: a dancer whose red dress turns to fire, a kraken that pulls down a lighthouse, three vertical clips side by side (a fan character on a rice cooker, a cat next to a fan character, a heist production with captions), and a sneaker that comes apart in layers." width="100%">
+  <img src="assets/readme/reel.webp" alt="Fifteen vertical clips in three sets: a giant anime girl eats the containers off a cargo ship, a tiny one lifts a barbell in a real gym, seagulls carry a man away, a bear delivers pizza on a moped, a crew surfs out of a warehouse on a wave of rice, and more." width="100%">
 </p>
-<p align="center"><sub>Every clip was made in Looptake. The people are AI-made. The rice cooker and cat clips show fan characters, not affiliated with the model makers.</sub></p>
+<p align="center"><sub>Every clip is made with AI. The anime girls are fan characters, not affiliated with the model makers.</sub></p>
 
-One AI clip is easy. A whole video needs a script, the same faces in every shot, sound, a cut and
-a place to post it. Looptake does each step in one app, with every top model, on your own server
-or in Looptake Cloud.
+A video with more than one shot needs a script, the same faces in every shot, sound, a cut and a
+place to post it. Looptake does each step in one app, with every top model.
 
 ## Quick start
 
@@ -44,7 +45,7 @@ model server, in Settings > Providers.
 
 You need Docker with Compose v2, 2 CPU cores and 4 GB of RAM. The image
 [`loruorg/looptake`](https://hub.docker.com/r/loruorg/looptake) is for linux/amd64 and
-linux/arm64.
+linux/arm64. Each release has the tags `0.3.0` and `0.3`, and `latest` follows `main`.
 
 > [!IMPORTANT]
 > Looptake keeps media in S3-compatible storage. The compose file bundles MinIO, which works with
@@ -77,31 +78,31 @@ runs generations on your Cloud plan, with no other model keys.
 <table>
   <tr>
     <td align="center" width="33%">
-      <a href="https://looptake.com/use-cases/ai-micro-drama"><img src="assets/readme/micro-drama.jpg" width="180" alt="A frame from Not a diamond: two thieves and a crystal that breaks"></a><br>
+      <a href="https://looptake.com/use-cases/ai-micro-drama"><img src="assets/readme/micro-drama.jpg" width="180" alt="A frame from The rice job: four anime thieves on a wave of rice"></a><br>
       <a href="https://looptake.com/use-cases/ai-micro-drama">Micro-dramas</a><br>
-      <sub>Not a diamond: 6 shots, 2 actors, 1 heist</sub>
+      <sub>The rice job: 6 scenes, 5 characters, 1 heist</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://looptake.com/use-cases/anime-character-in-real-life"><img src="assets/readme/fan-characters.jpg" width="180" alt="A fan character sits on a rice cooker in a kitchen"></a><br>
+      <a href="https://looptake.com/use-cases/anime-character-in-real-life"><img src="assets/readme/fan-characters.jpg" width="180" alt="A giant anime girl holds an empty cargo ship in a real harbour"></a><br>
       <a href="https://looptake.com/use-cases/anime-character-in-real-life">Characters in real life</a><br>
       <sub>Fan characters, not affiliated</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://looptake.com/use-cases/ai-ugc-ads"><img src="assets/readme/ugc-ad.jpg" width="180" alt="A man holds up a bottle of hot sauce to the camera"></a><br>
+      <a href="https://looptake.com/use-cases/ai-ugc-ads"><img src="assets/readme/ugc-ad.jpg" width="180" alt="A man with a taco breathes fire at a house plant"></a><br>
       <a href="https://looptake.com/use-cases/ai-ugc-ads">UGC ads</a><br>
       <sub>A creator ad for an invented hot sauce</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <a href="https://looptake.com/use-cases/ai-product-video"><img src="assets/readme/product-video.jpg" width="180" alt="A perfume bottle in a splash of amber liquid"></a><br>
+      <a href="https://looptake.com/use-cases/ai-product-video"><img src="assets/readme/product-video.jpg" width="180" alt="Lightning strikes a purple drink can"></a><br>
       <a href="https://looptake.com/use-cases/ai-product-video">Product videos</a><br>
-      <sub>An invented perfume, from one photo</sub>
+      <sub>One can, one bolt of lightning</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://looptake.com/use-cases/ai-music-video"><img src="assets/readme/music-video.jpg" width="180" alt="A pug with a helmet and a bag on a city street"></a><br>
+      <a href="https://looptake.com/use-cases/ai-music-video"><img src="assets/readme/music-video.jpg" width="180" alt="An anime girl jumps over a drum kit on a subway platform"></a><br>
       <a href="https://looptake.com/use-cases/ai-music-video">Music videos</a><br>
-      <sub>Pug courier: 4 shots, each cut on the beat</sub>
+      <sub>A drum solo on a real platform</sub>
     </td>
     <td align="center" width="33%">
       <a href="https://looptake.com/use-cases/explainer-videos"><img src="assets/readme/explainer.jpg" width="180" alt="A phone in the snow with the caption Broken"></a><br>
@@ -111,7 +112,7 @@ runs generations on your Cloud plan, with no other model keys.
   </tr>
 </table>
 
-Every person and brand in these clips is AI-made.
+Every person and brand in these clips is AI-made. The drink and the sauce do not exist.
 
 ## Features
 
@@ -167,7 +168,66 @@ server's app key.
 
 See [Providers](https://looptake.com/developers/docs/providers) for each setting.
 
-## For agents and developers
+## Connect an agent (MCP)
+
+<img src="assets/logo-400.png" alt="Looptake" width="100" align="right">
+
+Looptake has a hosted MCP server at `https://looptake.com/mcp` (Streamable HTTP). Your client opens
+Looptake in the browser, you sign in and approve it. You need no API key.
+
+**Claude Code**, with the skill:
+
+```sh
+/plugin install looptake --marketplace loruorg/looptake
+```
+
+Or the server only:
+
+```sh
+claude mcp add --transport http looptake https://looptake.com/mcp
+```
+
+**Gemini CLI**
+
+```sh
+gemini extensions install https://github.com/loruorg/looptake
+```
+
+**Codex**
+
+```sh
+codex mcp add looptake --url https://looptake.com/mcp
+codex mcp login looptake
+```
+
+**Cursor and other clients**
+
+```json
+{ "mcpServers": { "looptake": { "url": "https://looptake.com/mcp" } } }
+```
+
+**Local, over stdio**, with an [API key](https://looptake.com/developers/docs/authentication):
+
+```json
+{
+  "mcpServers": {
+    "looptake": {
+      "command": "npx",
+      "args": ["-y", "@looptake/mcp"],
+      "env": { "LOOPTAKE_API_KEY": "lt_live_..." }
+    }
+  }
+}
+```
+
+On your own server, use `https://studio.example.com/mcp`, or set `LOOPTAKE_API_BASE` for the local
+one. Then ask: "Make a 30-second micro-drama about a lost umbrella. Stop at the storyboard."
+
+The [MCP docs](https://looptake.com/developers/docs/mcp) list each tool and scope. Looptake is also
+on [Glama](https://glama.ai/mcp/connectors/com.looptake/looptake) and in the
+[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.looptake/looptake).
+
+## For developers
 
 | Tool | Use |
 |---|---|
@@ -199,7 +259,7 @@ A self-hosted server reads a `.env` file next to `docker-compose.yml`. Each vari
 |---|---|---|
 | `LOOPTAKE_PUBLIC_URL` | `http://localhost:8080` | The address that people open. Links in mail and share pages use it. |
 | `POSTGRES_PASSWORD` | `looptake` | The Postgres password. Change it before the first start. |
-| `LOOPTAKE_VERSION` | `latest` | The image tag. Pin a release tag in production. |
+| `LOOPTAKE_VERSION` | `latest` | The image tag. In production, pin a release such as `0.3.0`, or `0.3` for its fixes. |
 | `LOOPTAKE_ADMIN_EMAILS` | Not set | Emails that become admins at sign-in |
 | `LOOPTAKE_S3_ENDPOINT`, `_REGION`, `_BUCKET`, `_KEY_ID`, `_SECRET` | The bundled MinIO | Your own bucket |
 | `LOOPTAKE_SMTP_URL`, `LOOPTAKE_SMTP_FROM` | Not set | Mail for verification, password reset and invites |
@@ -287,7 +347,7 @@ crates/agent      The Director, scripts and brand analysis
 packages/sdk      TypeScript SDK (MIT)
 packages/cli      npm CLI, no runtime dependencies (MIT)
 packages/mcp      MCP server over stdio (MIT)
-packages/skill    Claude agent skill (MIT)
+packages/skill    Agent skill (MIT)
 workers/          Cloudflare Workers for Looptake Cloud: site, media, email, status
 deploy/           Looptake Cloud deploy, see deploy/README.md
 tests/e2e         End-to-end tests against Postgres
