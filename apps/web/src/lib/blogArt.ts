@@ -29,7 +29,7 @@ const COVERS: Record<string, [slug: string, topic: BlogTopic]> = {
   'ai-video-looks': ['glass-strawberry', 'AI video'],
   'best-niches-for-faceless-channels': ['capybara-spa', 'Faceless'],
   'best-time-to-post-instagram-reels': ['seagull-interview', 'Posting'],
-  'best-time-to-post-on-tiktok': ['dog-chef-cam', 'Posting'],
+  'best-time-to-post-on-tiktok': ['viral-washer-escape', 'Posting'],
   'camera-moves-for-ai-video': ['bodycam-leopard', 'AI video'],
   'character-set-prop-sheets': ['knight-drive-thru', 'AI video'],
   'draft-then-finish-ai-video': ['bulldog-final', 'AI video'],

@@ -87,6 +87,8 @@ const MUSIC = {
 
 /** Curated notes. Anything not listed still ships, with tags derived from its capabilities. */
 const NOTES = {
+  'bytedance/seedance-2.6': { bestFor: 'The steadiest characters and physics, up to 30 seconds in one take', tags: ['realism', 'dialogue', 'multi-shot'] },
+  'bytedance/seedance-2.6-flash': { bestFor: 'Realistic takes with sound at under half the price of 2.6', tags: ['realism', 'dialogue', 'budget'] },
   'bytedance/seedance-2.5': { bestFor: 'The most realistic motion, multi-shot scenes and dialogue', tags: ['realism', 'dialogue', 'multi-shot'], featured: true },
   'bytedance/seedance-2.0': { bestFor: 'Realism close to 2.5 for less, up to 4K', tags: ['realism'], featured: true },
   'bytedance/seedance-2.0-fast': { bestFor: 'Fast realistic drafts', tags: ['realism', 'fast'] },
@@ -559,7 +561,7 @@ async function build() {
       inputs: ['text', ...frames, 'reference'].filter((x, i, a) => a.indexOf(x) === i),
       resolutions: v.supported_resolutions ?? [],
       aspectRatios: v.supported_aspect_ratios ?? [],
-      durations: v.supported_durations ?? [],
+      durations: (v.supported_durations ?? []).filter((seconds) => seconds > 0),
       audio: v.generate_audio === true || Boolean(price.audioRates),
       // Video takes style references; edit and avatar take one image (the swap-in or the portrait).
       maxReferences: { video: 4, edit: 1, avatar: 1 }[kind] ?? 0,

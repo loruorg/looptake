@@ -604,8 +604,8 @@ mod tests {
     #[test]
     fn the_committed_file_parses_whole() {
         let catalog: Catalog = serde_json::from_str(CATALOG_JSON).expect("catalog.json parses");
-        assert_eq!(catalog.models.len(), 154);
-        assert_eq!(catalog.of_kind(ModelKind::Video).count(), 26);
+        assert_eq!(catalog.models.len(), 156);
+        assert_eq!(catalog.of_kind(ModelKind::Video).count(), 28);
         assert_eq!(catalog.of_kind(ModelKind::Image).count(), 58);
         assert_eq!(catalog.of_kind(ModelKind::Edit).count(), 2);
         assert_eq!(catalog.of_kind(ModelKind::Avatar).count(), 1);
@@ -615,7 +615,7 @@ mod tests {
         assert_eq!(catalog.of_kind(ModelKind::Music).count(), 2);
         assert_eq!(
             Catalog::get().models.len(),
-            154,
+            156,
             "the lazy copy is the same file"
         );
         let ids: std::collections::BTreeSet<&str> =

@@ -3,7 +3,7 @@
     "slug": "prod-not-a-diamond",
     "title": "Not a diamond",
     "hook": "The perfect heist. The wrong stone.",
-    "group": "production",
+    "group": "archive",
     "model": "google/veo-3.1-fast",
     "tier": "720p",
     "seconds": 34,

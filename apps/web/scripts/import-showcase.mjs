@@ -11,7 +11,7 @@
  * order) and `replaces` (the slug of an older clip: the new clip takes its place on every page).
  *
  * A clip needs every field of `ShowcaseClip`, a group from `GROUPS`, a catalog model and media on
- * the CDN under `media/showcase/v3/` or `v4/`. An image (`kind: "image"`) needs its own smaller set. A bad
+ * the CDN under `media/showcase/v3/`, `v4/` or `v5/`. An image (`kind: "image"`) needs its own smaller set. A bad
  * entry stops the import with its file and slug; nothing is half written.
  */
 import { readFile, readdir, writeFile } from 'node:fs/promises';
@@ -23,7 +23,7 @@ const web = dirname(here);
 const OUT = join(web, 'src/data/showcase-v3.gen.ts');
 const CATALOG = join(web, '../../crates/core/src/catalog.json');
 /** Showcase media lives under one of these. */
-const CDN = ['https://cdn.looptake.com/media/showcase/v3/', 'https://cdn.looptake.com/media/showcase/v4/'];
+const CDN = ['v3', 'v4', 'v5'].map((batch) => `https://cdn.looptake.com/media/showcase/${batch}/`);
 
 /** The groups a clip may have. Each is a named slot on the site (see `src/data/home.ts`); `archive`
  * keeps a clip for the pages that name it by slug, off every slot. */

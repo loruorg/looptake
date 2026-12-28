@@ -87,7 +87,7 @@ scopes! {
     ProvidersRead => "providers:read",
     /// Add, change, test and remove AI provider connections and routes. Holds provider keys.
     ProvidersWrite => "providers:write",
-    /// Read the plan, the period's usage and the relaxed queue.
+    /// Read the plan and the period's usage.
     UsageRead => "usage:read",
     /// Manage webhook subscriptions.
     WebhooksWrite => "webhooks:write",

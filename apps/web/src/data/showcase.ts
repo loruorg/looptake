@@ -353,23 +353,6 @@ const LEGACY: readonly ShowcaseClip[] = [
     ]
   },
   {
-    "slug": "dog-chef-cam",
-    "title": "Pancake dog",
-    "hook": "He heard the keys.",
-    "group": "viral",
-    "model": "google/veo-3.1-lite",
-    "tier": "720p",
-    "seconds": 8,
-    "usd": 0.4,
-    "aspect": "9:16",
-    "video": "https://cdn.looptake.com/media/showcase/dog-chef-cam.mp4",
-    "preview": "https://cdn.looptake.com/media/showcase/dog-chef-cam-360.mp4",
-    "poster": "https://cdn.looptake.com/media/showcase/dog-chef-cam.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/dog-chef-cam-360.jpg",
-    "prompt": "Indoor home security camera footage from a high corner of a sunny kitchen, wide angle, slightly grainy. From the very first frame a golden retriever stands on its hind legs at the stove in a small apron, flipping a pancake high out of a frying pan with a flick of its paws on the handle; the pancake lands perfectly. Suddenly keys jingle and the front door lock clicks off-screen. The dog instantly drops onto all fours, flops down flat on the kitchen floor and pretends to sleep, one eye open, tail thumping once. Sound: butter sizzling, the pancake flip, keys jingling, the lock turning, a cheerful 'I'm home!' from the hallway. No on-screen text, no timestamp.",
-    "look": "security-cam"
-  },
-  {
     "slug": "seagull-interview",
     "title": "Street interview",
     "hook": "\"Define... stolen.\"",
