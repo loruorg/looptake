@@ -1,0 +1,14 @@
+{
+  "name": "looptake",
+  "version": "0.3.0",
+  "description": "Make AI videos from your agent: whole productions from one idea, single clips on every top model, edits, and posts to TikTok, Instagram and YouTube.",
+  "contextFileName": "packages/skill/SKILL.md",
+  "mcpServers": {
+    "looptake": {
+      "httpUrl": "https://looptake.com/mcp",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}

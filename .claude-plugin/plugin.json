@@ -1,0 +1,29 @@
+{
+  "name": "looptake",
+  "version": "0.3.0",
+  "description": "Make AI videos from your agent: whole productions from one idea, single clips on every top model, edits, and posts to TikTok, Instagram and YouTube.",
+  "author": {
+    "name": "Looptake",
+    "email": "contact@looptake.com",
+    "url": "https://looptake.com"
+  },
+  "homepage": "https://looptake.com/developers/docs/mcp",
+  "repository": "https://github.com/loruorg/looptake",
+  "privacyPolicyUrl": "https://looptake.com/privacy",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "ai-video",
+    "video-generation",
+    "tiktok",
+    "instagram",
+    "youtube"
+  ],
+  "skills": "./packages",
+  "mcpServers": {
+    "looptake": {
+      "type": "http",
+      "url": "https://looptake.com/mcp"
+    }
+  }
+}

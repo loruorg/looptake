@@ -1,0 +1,16 @@
+{
+  "name": "looptake",
+  "description": "The Looptake plugin for Claude",
+  "owner": {
+    "name": "Looptake",
+    "email": "contact@looptake.com",
+    "url": "https://looptake.com"
+  },
+  "plugins": [
+    {
+      "name": "looptake",
+      "source": "./",
+      "description": "The Looptake MCP server and the skill that teaches an agent to make a whole video"
+    }
+  ]
+}
