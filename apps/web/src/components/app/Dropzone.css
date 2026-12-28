@@ -197,7 +197,7 @@
   margin: 0;
   overflow: hidden;
   font-size: var(--lt-step-label);
-  font-weight: 550;
+  font-weight: 500;
   white-space: nowrap;
   text-overflow: ellipsis;
 }

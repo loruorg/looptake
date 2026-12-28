@@ -10,7 +10,7 @@
 .lt-tool-hero h1 {
   margin: 0;
   max-width: 18ch;
-  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.5rem);
+  font-size: var(--lt-step-hero);
   line-height: 0.95;
 }
 
@@ -159,8 +159,8 @@
 
 .lt-tool-figure {
   font-family: var(--lt-font-display);
-  font-size: clamp(4rem, 2.5rem + 6vw, 8rem);
-  font-weight: 800;
+  font-size: clamp(3rem, 2.25rem + 3vw, 5rem);
+  font-weight: 600;
   font-variation-settings: 'wdth' var(--lt-wdth-tight);
   font-variant-numeric: tabular-nums;
   line-height: 0.9;
@@ -193,7 +193,7 @@
 
 .lt-tool-lines dd {
   margin: 0;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .lt-tool-lines [data-over] dd,
@@ -235,7 +235,7 @@
   inset: auto auto 0.875rem 1rem;
   font-family: var(--lt-font-display);
   font-size: var(--lt-step-title);
-  font-weight: 800;
+  font-weight: 600;
   font-variation-settings: 'wdth' var(--lt-wdth-tight);
   line-height: 1;
   text-shadow: 0 1px 12px rgb(0 0 0 / 0.7);
@@ -274,7 +274,7 @@
 
 .lt-tool-drop b {
   font-size: 1.0625rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .lt-tool-drop span {
@@ -289,7 +289,7 @@
 .lt-tool[data-empty] .lt-tool-drop b {
   font-family: var(--lt-font-display);
   font-size: var(--lt-step-title);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* ── the safe zone frame ──────────────────────────────────────────────────── */
@@ -329,7 +329,7 @@
   color: var(--lt-status-ink);
   font-family: var(--lt-font-display);
   font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   cursor: grab;
   touch-action: none;
@@ -373,7 +373,7 @@
 .lt-zone-apps b {
   font-family: var(--lt-font-display);
   font-size: var(--lt-step-title);
-  font-weight: 800;
+  font-weight: 600;
   font-variation-settings: 'wdth' var(--lt-wdth-tight);
   line-height: 1.1;
 }

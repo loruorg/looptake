@@ -2,19 +2,16 @@
   The marketing site's design system. Loaded by `Base.astro` only, after global.css. Every value
   is a token from theme.css.
 
-  Rules: video is the material, type is the poster, one black ground runs through every section.
-  No borders on containers, no rules between sections, no pills, no italics.
+  Rules: video is the material and the only colour. One white ground runs through every section.
+  Controls are pills, containers have 16px corners. No borders on containers, no rules between
+  sections, no italics, no uppercase.
 */
 
 /* ── base ──────────────────────────────────────────────────────────────────── */
 
-.lt-site :where(h1, h2, h3) {
-  font-weight: 800;
-}
-
 .lt-site .lt-lede {
-  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
-  line-height: 1.45;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.5;
 }
 
 .lt-site ::selection {
@@ -25,23 +22,7 @@
 /* ── buttons ───────────────────────────────────────────────────────────────── */
 
 .lt-site .lt-btn {
-  min-height: 3rem;
-  padding: 0.75rem 1.375rem;
   border: 0;
-  border-radius: 0.625rem;
-  font-size: 1rem;
-  font-weight: 650;
-  letter-spacing: 0;
-}
-
-.lt-site .lt-btn-primary {
-  background: var(--lt-accent);
-  color: var(--lt-accent-ink);
-  box-shadow: none;
-}
-
-.lt-site .lt-btn-primary:hover {
-  background: #d4d4d4;
 }
 
 .lt-site .lt-btn-quiet {
@@ -51,15 +32,14 @@
 }
 
 .lt-site .lt-btn-quiet:hover {
-  background: var(--lt-ink);
-  color: var(--lt-bg);
+  background: var(--lt-muted);
 }
 
 /* A large call to action: the hero and the closing band. */
-.lt-btn-xl {
-  min-height: 3.5rem;
-  padding-inline: 1.75rem;
-  font-size: 1.125rem;
+.lt-site .lt-btn-xl {
+  min-height: 3rem;
+  padding-inline: var(--lt-space-6);
+  font-size: 1rem;
 }
 
 .lt-actions {
@@ -69,23 +49,23 @@
   align-items: center;
 }
 
-/* ── band: a full-bleed section on the one black ground ── */
+/* ── band: a full-bleed section on the one white ground ── */
 
 .lt-band {
   position: relative;
-  padding-block: clamp(4.5rem, 3rem + 7vw, 10rem);
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
   overflow: clip;
 }
 
 .lt-band-tight {
-  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
 }
 
 .lt-band-head {
   display: grid;
-  gap: var(--lt-space-5);
-  max-width: 68rem;
-  margin-bottom: clamp(2.5rem, 1.5rem + 3.5vw, 5rem);
+  gap: var(--lt-space-3);
+  max-width: 44rem;
+  margin-bottom: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
 }
 
 .lt-band-head h2 {
@@ -96,9 +76,7 @@
 
 .lt-band-head p {
   margin: 0;
-  max-width: 42rem;
-  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
-  line-height: 1.45;
+  max-width: 38rem;
   color: var(--lt-ink-dim);
 }
 
@@ -192,7 +170,7 @@
 
 .lt-tile-title {
   font-family: var(--lt-font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem);
   line-height: 1.15;
   font-variation-settings: 'wdth' var(--lt-wdth-tight);
@@ -201,7 +179,7 @@
 .lt-tile-meta {
   font-size: 0.75rem;
   line-height: 1.3;
-  color: var(--lt-ink-dim);
+  color: #ffffff;
 }
 
 /* A label that names what the tile shows: a camera move, a step. Sits top left. */
@@ -211,7 +189,7 @@
   z-index: 1;
   margin: 0;
   font-family: var(--lt-font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(1.125rem, 0.9rem + 1vw, 1.75rem);
   line-height: 1;
   color: #ffffff;
@@ -371,9 +349,9 @@
   overflow: hidden;
   white-space: nowrap;
   font-family: var(--lt-font-display);
-  font-weight: 800;
-  font-size: clamp(2.5rem, 1.2rem + 6vw, 7.5rem);
-  line-height: 1.05;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.2rem + 3vw, 4rem);
+  line-height: 1.15;
   font-variation-settings: 'wdth' var(--lt-wdth-tight);
 }
 
@@ -433,9 +411,9 @@
 
 .lt-figure b {
   font-family: var(--lt-font-display);
-  font-weight: 800;
-  font-size: clamp(3.5rem, 2rem + 6vw, 8rem);
-  line-height: 0.9;
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--lt-accent-text);
   font-variation-settings: 'wdth' var(--lt-wdth-tight);
@@ -467,13 +445,14 @@
   margin: 0;
   color: var(--lt-ink-dim);
   max-width: 34rem;
+  font-size: var(--lt-step-ui);
 }
 
 /* ── FAQ ───────────────────────────────────────────────────────────────────── */
 
 .lt-site .lt-faq-list {
   border-top: 0;
-  max-width: 60rem;
+  max-width: 48rem;
   display: grid;
   gap: var(--lt-space-2);
 }
@@ -482,16 +461,14 @@
   border-bottom: 0;
   border-radius: var(--lt-radius);
   background: var(--lt-surface);
-  padding-inline: clamp(1rem, 0.6rem + 1.5vw, 1.75rem);
+  padding-inline: var(--lt-space-5);
 }
 
 .lt-site .lt-faq summary {
-  padding-block: var(--lt-space-5);
-  font-family: var(--lt-font-display);
-  font-weight: 700;
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
-  line-height: 1.2;
-  font-variation-settings: 'wdth' var(--lt-wdth-tight);
+  padding-block: var(--lt-space-4);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
 .lt-site .lt-faq-mark {
@@ -499,7 +476,7 @@
 }
 
 .lt-site .lt-faq > *:not(summary) {
-  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  font-size: var(--lt-step-ui);
 }
 
 /* ── steps: how to make it, in order ──────────────────────────────────────── */
@@ -553,7 +530,7 @@
   background: transparent;
   font-family: var(--lt-font-display);
   font-size: var(--lt-step-ui);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--lt-ink);
 }
 
@@ -562,7 +539,7 @@
 }
 
 .lt-site .lt-table tbody th {
-  font-weight: 650;
+  font-weight: 600;
   text-align: left;
 }
 
@@ -586,7 +563,7 @@
 
 .lt-links a b {
   font-family: var(--lt-font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: var(--lt-step-title);
   line-height: 1.1;
   font-variation-settings: 'wdth' var(--lt-wdth-tight);
@@ -605,29 +582,23 @@
 /* ── the closing band ─────────────────────────────────────────────────────── */
 
 .lt-close-band {
-  padding-block: clamp(5rem, 3rem + 9vw, 12rem);
+  padding-block: clamp(4rem, 3rem + 4vw, 7rem);
 }
 
 .lt-close-band h2 {
-  margin: 0 0 var(--lt-space-8);
+  margin: 0 0 var(--lt-space-3);
   font-size: var(--lt-step-hero);
   line-height: var(--lt-leading-hero);
-  max-width: 14ch;
+  max-width: 18ch;
 }
 
 .lt-close-band p {
   margin: 0 0 var(--lt-space-8);
   max-width: 38rem;
-  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
   color: var(--lt-ink-dim);
 }
 
-/* ── older pages: the same poster type and no pills ───────────────────────── */
-
-.lt-site .lt-hero-inner h1 {
-  font-size: clamp(2.75rem, 1.2rem + 5.5vw, 6.5rem);
-  line-height: 0.92;
-}
+/* ── older pages ──────────────────────────────────────────────────────────── */
 
 /* A pill is a label, so it is set as one: accent text, no capsule. */
 .lt-site .lt-pill {
@@ -635,7 +606,7 @@
   border: 0;
   background: none;
   color: var(--lt-accent-text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .lt-site .lt-tone-dot {

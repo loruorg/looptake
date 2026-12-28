@@ -14,7 +14,7 @@ import VerifyBanner from '../components/app/VerifyBanner.tsx';
 import PlanBanner from '../components/app/PlanBanner.tsx';
 import CommandPalette from '../components/app/CommandPalette.tsx';
 import { SITE_NAME, SITE_ORIGIN, SUPPORT_CONTACT_EMAIL } from '../lib/site';
-import { SHOWCASE } from '../data/showcase';
+import { inSlot } from '../data/showcase';
 import { graph, organizationSchema, websiteSchema } from '../lib/schema';
 
 interface Props {
@@ -40,7 +40,7 @@ const canonical = `${SITE_ORIGIN}${canonicalPath.replace(/\/$/, '')}`;
 const jsonLd = graph([organizationSchema(), websiteSchema()]);
 
 /** Three slow reels of real runs beside the signed-out forms, on wide screens only. */
-const REEL_POSTERS = SHOWCASE.filter((clip) => clip.group === 'viral').map((clip) => clip.thumb);
+const REEL_POSTERS = [...inSlot('mascots'), ...inSlot('viral')].filter((clip) => clip.aspect === '9:16').map((clip) => clip.thumb);
 const REELS = [0, 1, 2].map((column) => REEL_POSTERS.filter((_, index) => index % 3 === column).slice(0, 5));
 ---
 
@@ -71,7 +71,7 @@ const REELS = [0, 1, 2].map((column) => REEL_POSTERS.filter((_, index) => index 
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
 
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />

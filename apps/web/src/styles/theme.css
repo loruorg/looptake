@@ -1,46 +1,51 @@
 /*
   The theme: every colour, size, duration and easing on the site and the app is a token here.
 
-  One palette: black ground, white ink, grey only for secondary text and raised grounds. The action
-  colour is white with black ink. There is no hue except the two status colours, which the app
-  uses for "it worked" and "it failed". Text pairings are at least 4.5:1 (WCAG 2.1).
+  One palette: white ground, near-black ink, two greys for raised grounds. The action colour is the
+  ink with white on it. There is no hue except the two status colours, which the app uses for "it
+  worked" and "it failed"; colour on a page comes from the media. Text pairings are at least 4.5:1
+  (WCAG 2.1).
+
+  Shape: every control is a pill, every container has 16px corners, and one soft shadow lifts what
+  floats.
 */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* `bg` is the page. `surface` is anything raised off it: a panel, a field, a code block.
      `muted` is one step more: a hover wash, a meter track, a selected row. */
-  --lt-bg: #000000;
-  --lt-surface: #141414;
-  --lt-muted: #242424;
-  --lt-ink: #ffffff;       /* 21:1 on bg, 18.7:1 on surface */
-  --lt-ink-dim: #a3a3a3;   /* 8.6:1 on bg, 7.7:1 on surface */
-  --lt-ink-faint: #8f8f8f; /* 6.6:1 on bg, 5.9:1 on surface */
+  --lt-bg: #ffffff;
+  --lt-surface: #f5f5f5;
+  --lt-muted: #ebebeb;
+  --lt-ink: #171717;       /* 17.9:1 on bg, 16.4:1 on surface */
+  --lt-ink-dim: #525252;   /* 7.8:1 on bg, 7.2:1 on surface */
+  --lt-ink-faint: #666666; /* 5.7:1 on bg, 5.3:1 on surface, 4.8:1 on muted */
 
-  --lt-accent: #ffffff;
-  --lt-accent-ink: #000000;
-  --lt-accent-text: #ffffff; /* a link reads by its underline */
-  --lt-blob: #ffffff;        /* Loopy, the mascot: a white body */
-  --lt-blob-face: #000000;
+  --lt-accent: #171717;
+  --lt-accent-ink: #ffffff;
+  --lt-accent-hover: #404040;
+  --lt-accent-text: #171717; /* a link reads by its underline */
+  --lt-blob: #171717;        /* Loopy, the mascot: a black body */
+  --lt-blob-face: #ffffff;
 
-  --lt-signal: #4ade80;    /* 11.9:1 on bg; black ink on it */
-  --lt-alert: #f87171;     /* 7.6:1 on bg; black ink on it */
-  --lt-status-ink: #000000;
+  --lt-signal: #15803d;    /* 5.0:1 on bg; white ink on it */
+  --lt-alert: #b91c1c;     /* 6.5:1 on bg; white ink on it */
+  --lt-status-ink: #ffffff;
 
-  --lt-mark: #737373;      /* 4.4:1 on bg: field outlines and chart marks */
-  --lt-line: #242424;      /* the edge of a field. Nothing is read from it. */
-  --lt-line-soft: #242424;
+  --lt-mark: #8a8a8a;      /* 3.5:1 on bg: field outlines and chart marks */
+  --lt-line: #e5e5e5;      /* the edge of a field. Nothing is read from it. */
+  --lt-line-soft: #ebebeb;
 
   /* The border of a selected card: set it as a background on a padding-box/border-box pair, or
      rotate `--lt-ring-angle`. */
   --lt-ring-angle: 0deg;
   --lt-gradient-ring: conic-gradient(from var(--lt-ring-angle), var(--lt-ink), var(--lt-mark), var(--lt-ink));
-  --lt-gradient-shimmer: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.08) 50%, transparent 80%);
+  --lt-gradient-shimmer: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.7) 50%, transparent 80%);
 
   /* ── fonts ────────────────────────────────────────────────────────────────
-     Display: Bricolage Grotesque (variable: optical size, width, weight). Body: Schibsted
-     Grotesk, built for long text at small sizes. Mono: JetBrains Mono, only where characters
+     Display: Bricolage Grotesque (variable: optical size, width, weight), at medium weight. Body:
+     Schibsted Grotesk, built for long text at small sizes. Mono: JetBrains Mono, only where characters
      are data (keys, counts, JSON, curl).
 
      Each stack names its metric-overridden fallback from fonts.css first; generic families are
@@ -53,15 +58,15 @@
      Five steps. Elements take a step, not a size. Every step is a clamp, so no breakpoint jumps.
      `--lt-step-body` has a 1rem floor so iOS does not zoom focused inputs. `--lt-step-ui` is the
      compact control text (14px). */
-  --lt-step-hero: clamp(2.5rem, 1.2rem + 5.6vw, 5rem);
-  --lt-step-display: clamp(1.875rem, 1.3rem + 2.5vw, 3rem);
-  --lt-step-title: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);
+  --lt-step-hero: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+  --lt-step-display: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
+  --lt-step-title: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
   --lt-step-body: clamp(1rem, 0.97rem + 0.14vw, 1.0625rem);
   --lt-step-ui: 0.875rem;
   --lt-step-label: 0.8125rem;
 
-  --lt-leading-hero: 0.98;
-  --lt-leading-display: 1.06;
+  --lt-leading-hero: 1.04;
+  --lt-leading-display: 1.12;
   --lt-leading-title: 1.2;
   --lt-leading-body: 1.6;
   --lt-leading-label: 1.4;
@@ -97,10 +102,10 @@
   --lt-space-32: 8rem;
 
   /* ── measure and gutter ─────────────────────────────────────────────────── */
-  --lt-gutter: clamp(1.25rem, 5vw, 4rem);
-  --lt-rail: 76rem;
+  --lt-gutter: clamp(1.25rem, 4vw, 3rem);
+  --lt-rail: 72rem;
   /* The wide rail: reference tables, the comparison grid and the application frame. */
-  --lt-rail-wide: 88rem;
+  --lt-rail-wide: 80rem;
   --lt-measure: 66ch;
 
   /* ── controls ─────────────────────────────────────────────────────────────
@@ -110,22 +115,22 @@
   --lt-control-h-lg: 2.75rem; /* 44px page action */
 
   /* ── surfaces ─────────────────────────────────────────────────────────────
-     Depth is a step of grey; shadows only lift popovers. `shadow-sm` on raised cards, `shadow` on
-     panels, `shadow-lift` on a hovered card, `shadow-pop` on popovers, menus and dialogs. */
+     Depth is a step of grey; one soft shadow lifts what floats. `radius-sm` is for rows inside a
+     floating panel, `radius` for containers, `radius-pill` for controls. */
   --lt-radius-xs: 0.375rem;
-  --lt-radius-sm: 0.625rem;
-  --lt-radius: 0.75rem;
+  --lt-radius-sm: 0.5rem;
+  --lt-radius: 1rem;
   --lt-radius-lg: 1rem;
   --lt-radius-xl: 1.5rem;
   --lt-radius-pill: 999px;
 
   --lt-shadow-xs: none;
   --lt-shadow-sm: none;
-  --lt-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.8);
-  --lt-shadow-lift: 0 28px 56px -24px rgb(0 0 0 / 0.9);
-  --lt-shadow-pop: 0 16px 40px -8px rgb(0 0 0 / 0.8);
+  --lt-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.12);
+  --lt-shadow-lift: 0 12px 28px -10px rgb(0 0 0 / 0.18);
+  --lt-shadow-pop: 0 0 0 1px rgb(0 0 0 / 0.05), 0 8px 24px -8px rgb(0 0 0 / 0.18);
 
-  /* Focus: white 2px with an offset, 21:1 against the ground. */
+  /* Focus: ink, 2px with an offset, 17.9:1 against the ground. */
   --lt-focus-width: 2px;
   --lt-focus-offset: 2px;
   --lt-focus-color: var(--lt-ink);
@@ -160,16 +165,13 @@
   --lt-loop-cycle: 8s;
 }
 
-/* Display type runs big on the marketing site: the headline is the poster. `Base.astro` puts
-   `lt-site` on `<html>`; `/app` keeps the compact steps above. */
+/* The marketing site runs one size up from the app. `Base.astro` puts `lt-site` on `<html>`. */
 html.lt-site {
   /* One column for the whole site, so the logo, the breadcrumb and every section share a left edge. */
   --lt-rail: var(--lt-rail-wide);
-  --lt-step-hero: clamp(3.25rem, 1.2rem + 8vw, 9rem);
-  --lt-step-display: clamp(2.25rem, 1.1rem + 4.6vw, 5.5rem);
-  --lt-step-title: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
-  --lt-leading-hero: 0.9;
-  --lt-leading-display: 0.95;
+  --lt-step-hero: clamp(2.5rem, 1.55rem + 4vw, 4.75rem);
+  --lt-step-display: clamp(1.75rem, 1.35rem + 1.8vw, 3rem);
+  --lt-step-title: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
 }
 
 /* `--lt-ring-angle` is typed so a selected card's gradient border can rotate. */
