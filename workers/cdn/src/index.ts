@@ -22,17 +22,19 @@ export default {
     const url = new URL(request.url);
     if (!KEY.test(url.pathname) || url.pathname.includes('..')) return new Response('not found', { status: 404 });
 
+    const head = request.method === 'HEAD';
     const ranged = request.headers.has('range');
     const cache = caches.default;
     const cacheKey = new Request(url.origin + url.pathname, { method: 'GET' });
     if (!ranged) {
       const hit = await cache.match(cacheKey);
-      if (hit) return request.method === 'HEAD' ? new Response(null, hit) : hit;
+      if (hit) return head ? new Response(null, hit) : hit;
     }
 
+    // Always a GET: Cloudflare sends a HEAD to the origin as a GET, which breaks a signature made for
+    // HEAD, and the bucket then answers 403.
     const aws = new AwsClient({ accessKeyId: env.S3_KEY_ID, secretAccessKey: env.S3_SECRET, service: 's3', region: env.S3_REGION });
     const origin = await aws.fetch(`${env.S3_ENDPOINT}/${env.S3_BUCKET}${url.pathname}`, {
-      method: request.method,
       headers: ranged ? { range: request.headers.get('range')! } : {},
     });
     if (origin.status === 404 || origin.status === 403) return new Response('not found', { status: 404 });
@@ -45,8 +47,12 @@ export default {
     headers.set('cache-control', 'public, max-age=31536000, immutable');
     headers.set('access-control-allow-origin', '*');
     headers.set('x-content-type-options', 'nosniff');
+    if (head) {
+      ctx.waitUntil(origin.body?.cancel() ?? Promise.resolve());
+      return new Response(null, { status: origin.status, headers });
+    }
     const response = new Response(origin.body, { status: origin.status, headers });
-    if (!ranged && origin.status === 200 && request.method === 'GET') ctx.waitUntil(cache.put(cacheKey, response.clone()));
+    if (!ranged && origin.status === 200) ctx.waitUntil(cache.put(cacheKey, response.clone()));
     return response;
   },
 };
