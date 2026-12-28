@@ -3160,7 +3160,7 @@ img.lt-mono-mark {
   overflow: hidden;
   display: grid;
   gap: var(--lt-space-4);
-  margin-bottom: var(--lt-space-6);
+  margin-top: var(--lt-space-6);
   padding: var(--lt-space-4) var(--lt-space-5) var(--lt-space-5);
   border-radius: var(--lt-radius-xl);
   background: var(--lt-surface);
