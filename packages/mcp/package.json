@@ -15,6 +15,11 @@
   ],
   "homepage": "https://looptake.com/developers/docs/mcp",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loruorg/looptake.git",
+    "directory": "packages/mcp"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

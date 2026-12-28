@@ -1,0 +1,19 @@
+# looptake
+
+Command line interface for [Looptake](https://looptake.com), the open-source AI video studio. Each
+command is one call to the public API, on Looptake Cloud or on your own server.
+
+```sh
+npx looptake login      # asks for an API key and stores it on this machine
+npx looptake whoami     # team, credits and scopes
+npx looptake generate --count 5 --prompt "September launch"
+npx looptake --help     # every command
+```
+
+Needs Node.js 22 or later and an [API key](https://looptake.com/developers/docs/authentication). In CI,
+set `LOOPTAKE_API_KEY` instead of `login`. For your own server, set `LOOPTAKE_API_BASE`, for example
+`https://studio.example.com/api/v1`.
+
+Add `--json` for output that a script can read.
+
+[Commands and exit codes](https://looptake.com/developers/docs/cli) · [Source](https://github.com/loruorg/looptake)

@@ -149,3 +149,20 @@ jobs:
           for url in https://looptake.com/ https://looptake.com/app/sign-in https://status.looptake.com/; do
             curl -fsS -o /dev/null -w '%{http_code} %{url}\n' --retry 5 --retry-all-errors "$url"
           done
+
+  # Publishes the npm packages that changed, after the API they describe is live. npm trusts this file
+  # and this environment (trusted publishing), so there is no token.
+  npm:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: node scripts/publish-packages.mjs

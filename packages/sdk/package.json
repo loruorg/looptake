@@ -11,6 +11,11 @@
   ],
   "homepage": "https://looptake.com/developers/docs/sdk",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loruorg/looptake.git",
+    "directory": "packages/sdk"
+  },
   "author": "Looptake",
   "type": "module",
   "engines": {

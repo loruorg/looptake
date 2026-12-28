@@ -18,6 +18,11 @@
     "url": "https://looptake.com/developers"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loruorg/looptake.git",
+    "directory": "packages/cli"
+  },
   "author": "Looptake",
   "type": "module",
   "engines": {

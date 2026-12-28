@@ -43,6 +43,16 @@ environment `production`. To deploy by hand, run `npx wrangler deploy` in the fo
 
 Set a secret with `npx wrangler secret put NAME` in the worker's folder.
 
+## npm packages
+
+After each deploy, the `npm` job of [ci.yml](../.github/workflows/ci.yml) runs
+`scripts/publish-packages.mjs`. It publishes `looptake`, `@looptake/sdk` and `@looptake/mcp` when their
+content is not what npm has, as the next patch version. For a minor or a major release, raise the
+version in the `package.json` of the package. npm trusts the workflow file and the GitHub environment
+`npm`, which only `main` can use, so there is no token.
+
+`node scripts/publish-packages.mjs --dry-run` says what it would publish.
+
 ## Stripe
 
 `scripts/stripe-plans.mjs` creates or updates the plan products, the prices and the Customer Portal
