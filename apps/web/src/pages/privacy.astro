@@ -5,6 +5,8 @@ import Section from '../components/Section.astro';
 import Callout from '../components/Callout.astro';
 import LinkCard from '../components/LinkCard.astro';
 import {
+  COMPANY_NAME,
+  CONTACT_EMAIL,
   SITE_NAME,
   SITE_ORIGIN,
   PLATFORMS,
@@ -76,6 +78,7 @@ const CLAUSES: readonly Clause[] = [
     id: 'scope',
     title: 'Who this covers, and in what role',
     body: [
+      `${SITE_NAME} is a product of ${COMPANY_NAME}. In this notice, “we”, “us” and “our” mean ${COMPANY_NAME}. Write to ${CONTACT_EMAIL}.`,
       `This notice covers ${SITE_ORIGIN}, the ${SITE_NAME} application for AI short-form video generation and auto-posting, client review pages and reports, the REST API, the command line tool (CLI) and the MCP server. It explains what personal data is processed, why, who else handles it, how long it is kept, and what you can ask us to do about it.`,
       'For your account, your team and your billing we are the controller: we decide what is collected and for what purpose. For the content inside a workspace, including prompts, uploads, a crawl of your website, brand kits, client feedback and the media generated from them, we are the processor and you are the controller. An agency that runs workspaces for its clients is the controller toward those clients. If personal data about somebody else ends up in a workspace because you put it there, it stays yours and we act on your instructions with it.',
       `If you need a data processing agreement, or a copy of ours, write to ${PRIVACY_CONTACT_EMAIL} and we will put one in place.`,

@@ -6,7 +6,7 @@ import LinkCard from '../components/LinkCard.astro';
 import FaqList from '../components/FaqList.astro';
 import Code from '../components/Code.astro';
 import { ENDPOINT_COUNT, KEY_SCOPES, MCP_TOOL_COUNT, MCP_TOOLS } from '../data/api-spec';
-import { API_KEY_PREFIX, MCP_PACKAGE, MCP_URL, SITE_NAME } from '../lib/site';
+import { API_ACCESS, API_KEY_PREFIX, MCP_PACKAGE, MCP_URL, SITE_NAME } from '../lib/site';
 import { webPageSchema, faqSchema, type FaqEntry } from '../lib/schema';
 
 const TITLE = 'Looptake for AI agents: MCP, llms.txt and OpenAPI';
@@ -55,7 +55,7 @@ const TIPS = [
 const faq: readonly FaqEntry[] = [
   {
     q: 'Hosted or local MCP?',
-    a: `Hosted: point a client at ${MCP_URL} with your API key as a Bearer token, nothing to install. Local: run npx ${MCP_PACKAGE} with LOOPTAKE_API_KEY set, and the key stays on your machine. Same tools.`,
+    a: `Hosted: point a client at ${MCP_URL} and sign in with OAuth, or send an API key as a Bearer token. Nothing to install. Local: run npx ${MCP_PACKAGE} with LOOPTAKE_API_KEY set, and the key stays on your machine. Same tools.`,
   },
   {
     q: 'Can an agent publish without a person?',
@@ -63,7 +63,7 @@ const faq: readonly FaqEntry[] = [
   },
   {
     q: 'Is agent access on every account?',
-    a: 'Yes. The API, CLI and MCP server are on every account, with no extra fee.',
+    a: API_ACCESS,
   },
 ];
 ---

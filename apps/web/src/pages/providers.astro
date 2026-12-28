@@ -5,7 +5,7 @@ import { clipsOf } from '../data/showcase';
 import { examplesOf, type FamilyPage as Page } from '../data/family';
 import { CATALOG } from '../data/catalog.gen';
 
-const clips = clipsOf(['office-safari', 'penguin-reporter', 'grandpa-kickflip']);
+const clips = clipsOf(['viral-duck-roll', 'cast-night-drift', 'viral-bear-delivery']);
 const labs = new Set(CATALOG.models.map((m) => m.lab)).size;
 
 const page: Page = {
@@ -24,7 +24,7 @@ const page: Page = {
       title: 'Two ways to pay for models',
       body: [],
       points: [
-        { title: 'Looptake credits', body: 'Your plan gives monthly credits for every model, and an unlimited relaxed queue. See [pricing](/pricing).' },
+        { title: 'Looptake credits', body: 'Your plan gives monthly credits for every model. See [pricing](/pricing).' },
         { title: 'Your own keys', body: 'Add your own provider keys on any paid plan. Jobs on your keys use no credits.' },
       ],
       tone: 'bone',

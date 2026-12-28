@@ -1,10 +1,8 @@
 ---
 import Docs from '../../../layouts/Docs.astro';
 import Code from '../../../components/Code.astro';
-import { API_BASE, API_KEY_PREFIX } from '../../../lib/site';
+import { API_BASE, API_KEY_PREFIX, SDK_PACKAGE } from '../../../lib/site';
 import { ENDPOINT_COUNT, IDEMPOTENT_ENDPOINTS } from '../../../data/api-spec';
-
-const SDK_PACKAGE = '@looptake/sdk';
 
 const toc = [
   { id: 'install', label: 'Install' },

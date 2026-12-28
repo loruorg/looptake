@@ -28,6 +28,8 @@ export interface FamilyLink {
 export interface FamilyPage extends PageSeed {
   /** Up to three clips in the hero. */
   readonly hero: readonly ShowcaseClip[];
+  /** The social card, when the page has its own. */
+  readonly ogImage?: string;
   /** A short line under the hero buttons: an AI label, a source note. */
   readonly note?: string;
   readonly cta?: { readonly href: string; readonly label: string };

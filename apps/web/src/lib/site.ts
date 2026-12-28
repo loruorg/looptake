@@ -4,17 +4,21 @@ export const SITE_ORIGIN = 'https://looptake.com';
 
 export const SITE_NAME = 'Looptake';
 
-export const SITE_TAGLINE = 'Make the whole video.';
+/** The company behind Looptake: the other party to the terms and the data controller. */
+export const COMPANY_NAME = 'Internet Technology Services LLC';
 
-/** Footer, OG card and llms.txt header. */
-export const SITE_PROMISE = 'The AI studio for series, ads and stories.';
+export const SITE_TAGLINE = 'Open-source AI video studio with every Higgsfield feature.';
+
+/** The second line, after the tagline. */
+export const SITE_PROMISE = 'Make clips, ads, music videos and whole series with the same cast in every shot.';
 
 /** Fallback meta description. check-meta fails a page that uses it unchanged on two pages. */
 export const SITE_DESCRIPTION =
-  'Looptake is the open-source AI studio for series, ads and stories: script, cast, storyboard, shots, edit and posting, on every top model. Start free.';
+  'Looptake is the open-source AI video studio with every Higgsfield feature: script, cast, storyboard, shots, edit and posting, on every top model. Start free.';
 
 export const PRIVACY_CONTACT_EMAIL = 'privacy@looptake.com';
 export const SUPPORT_CONTACT_EMAIL = 'support@looptake.com';
+export const CONTACT_EMAIL = 'contact@looptake.com';
 /** Also published at /.well-known/security.txt. */
 export const SECURITY_CONTACT_EMAIL = 'security@looptake.com';
 
@@ -30,6 +34,13 @@ export const CLI_BINARIES = ['looptake'] as const;
 /** Hosted MCP endpoint (Streamable HTTP, Bearer API key) and the local stdio package. */
 export const MCP_URL = `${SITE_ORIGIN}/mcp`;
 export const MCP_PACKAGE = '@looptake/mcp';
+
+/** The TypeScript SDK on npm. */
+export const SDK_PACKAGE = '@looptake/sdk';
+
+/** Who can use the API and MCP, in one sentence, for every page that says it. */
+export const API_ACCESS =
+  'API keys come with every paid plan and every self-hosted server. The hosted MCP server also takes an OAuth sign-in, on every account.';
 
 /** Publishing targets, in reading order. */
 export const PLATFORMS = ['TikTok', 'Instagram Reels', 'YouTube Shorts'] as const;
@@ -50,7 +61,7 @@ export const MEDIA_RETENTION = 'until you delete it or ask us to remove it';
 export const LOG_RETENTION_DAYS = 30;
 
 /** Last change to the Terms and privacy notice, and the notice period for material changes. */
-export const POLICY_LAST_UPDATED = '2026-12-14';
+export const POLICY_LAST_UPDATED = '2026-12-28';
 export const POLICY_LAST_UPDATED_LABEL = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'long',
@@ -60,7 +71,7 @@ export const POLICY_LAST_UPDATED_LABEL = new Intl.DateTimeFormat('en-GB', {
 export const POLICY_CHANGE_NOTICE_DAYS = 30;
 
 /** Social card image. */
-export const DEFAULT_OG_IMAGE: string | null = '/og/default.png';
+export const DEFAULT_OG_IMAGE: string | null = '/og/home.png';
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
 /** Square brand mark for Organization.logo. Not the social card. */

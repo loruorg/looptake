@@ -5,6 +5,8 @@ import Section from '../components/Section.astro';
 import Callout from '../components/Callout.astro';
 import LinkCard from '../components/LinkCard.astro';
 import {
+  COMPANY_NAME,
+  CONTACT_EMAIL,
   SITE_NAME,
   SITE_ORIGIN,
   PLATFORMS,
@@ -69,7 +71,8 @@ const CLAUSES: readonly Clause[] = [
     id: 'agreement',
     title: 'This agreement',
     body: [
-      `These terms are the agreement between you and ${SITE_NAME} for use of ${SITE_ORIGIN}, the ${SITE_NAME} application, client review pages, the REST API, the command line tool (CLI) and the MCP server. They apply from the moment an account is created and for as long as it exists.`,
+      `${SITE_NAME} is a product of ${COMPANY_NAME}. In these terms, “we”, “us” and “our” mean ${COMPANY_NAME}.`,
+      `These terms are the agreement between you and ${COMPANY_NAME} for use of ${SITE_ORIGIN}, the ${SITE_NAME} application, client review pages, the REST API, the command line tool (CLI) and the MCP server. They apply from the moment an account is created and for as long as it exists.`,
       'A team is the billing entity. It holds the seats, the plan, the usage and the invoices, and the person who created it is its owner. A workspace is one brand or one client inside a team. Anyone the team invites, as admin, editor or client, acts for the team, and the team is responsible for what they do with it, including what they publish and what they spend.',
       '“You” means the person accepting these terms and the team they accept them for. If you are accepting for a company, you confirm you are authorised to bind it.',
       'You must be old enough to enter a contract where you live, and at least 16 years old. This is a business tool and it is not offered to children.',
@@ -258,6 +261,7 @@ const CLAUSES: readonly Clause[] = [
     id: 'contact',
     title: 'Contact',
     body: [
+      `${COMPANY_NAME}, ${CONTACT_EMAIL}.`,
       `Questions about these terms, about billing, or about whether something is allowed: ${SUPPORT_CONTACT_EMAIL}.`,
       `Privacy requests, including access and deletion: ${PRIVACY_CONTACT_EMAIL}.`,
       `Security reports: ${SECURITY_CONTACT_EMAIL}, and the disclosure policy is published at /.well-known/security.txt.`,
@@ -387,7 +391,7 @@ const description =
       <LinkCard
         href="/pricing"
         title="Plans"
-        blurb="Every plan side by side, its unlimited models, and which actions use nothing at all."
+        blurb="Every plan side by side, and the credits it gives each month."
         meta="Pricing"
       />
       <LinkCard

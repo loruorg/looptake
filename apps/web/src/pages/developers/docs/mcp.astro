@@ -2,7 +2,7 @@
 import Docs from '../../../layouts/Docs.astro';
 import Code from '../../../components/Code.astro';
 import Callout from '../../../components/Callout.astro';
-import { API_KEY_PREFIX, MCP_PACKAGE, MCP_URL, SITE_ORIGIN } from '../../../lib/site';
+import { API_ACCESS, API_KEY_PREFIX, MCP_PACKAGE, MCP_URL, SITE_ORIGIN } from '../../../lib/site';
 import { MCP_TOOLS, MCP_TOOL_COUNT, KEY_SCOPES } from '../../../data/api-spec';
 
 const toc = [
@@ -105,7 +105,7 @@ const CONFIRM_LABEL = { publish: 'Publishes', spend: 'Uses the plan', destructiv
   </ul>
   <p>
     Both expose the same tools as the REST API, with the same scopes and errors. A tool is listed
-    only if the key has its scope. Included on every account.
+    only if the key has its scope. {API_ACCESS}
   </p>
 
   <h2 id="oauth">Connect with OAuth</h2>

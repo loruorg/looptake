@@ -1,12 +1,14 @@
 /** Builds /llms.txt (short index) and /llms-full.txt (whole API plus every page) from the data modules. */
 import { getCollection } from 'astro:content';
 import {
+  API_ACCESS,
   API_BASE,
   API_KEY_PREFIX,
   CLI_PACKAGE,
   MCP_PACKAGE,
   MCP_URL,
   PLATFORMS,
+  SDK_PACKAGE,
   SITE_NAME,
   SITE_ORIGIN,
   SITE_PROMISE,
@@ -48,7 +50,11 @@ import { INDUSTRIES } from '../data/industries';
 import { USE_CASES } from '../data/usecases';
 import { ROUNDUPS } from '../data/best';
 import { ALTERNATIVES_PAGES, COMPARE_PAGES } from '../data/competitors';
-import { HEADER_SECTIONS, STANDALONE_PAGES } from '../data/nav';
+import { GITHUB_URL, HEADER_SECTIONS, STANDALONE_PAGES } from '../data/nav';
+import { APPS } from '../data/apps';
+import { CATALOG } from '../data/catalog.gen';
+import { EFFECTS } from '../data/effects';
+import { MOVE_PAGES } from '../data/presetPages';
 
 const FENCE = '```';
 const LLMS_URL = `${SITE_ORIGIN}/llms.txt`;
@@ -114,19 +120,23 @@ function endpointBlock(endpoint: Endpoint): string {
 // ── shared copy ──
 
 const WHAT_IT_IS = [
-  `${SITE_NAME}: describe the video you want in one sentence and get a short-form video built to go viral on ${PLATFORMS.join(', ')}.`,
-  'Inputs: a prompt, a website URL (brand-aware videos), a viral video link to remix, a long video to clip into shorts, or a CSV for bulk.',
-  'Pipeline: hook and script, viral format, visuals (AI clips and images, AI avatars), voiceover, word-timed animated captions, music, 9:16 render, viral score, scene editor, then scheduling and auto-posting. Analytics and trends feed the next batch.',
-  'Teams and agencies get client workspaces, brand kits, roles, approvals with client review links, white-label reports, seats and an audit log.',
-].join(' ');
+  `${SITE_NAME} is an AI video studio for videos with more than one shot, and for single clips. The code is open source under AGPL-3.0: ${GITHUB_URL}. Run it on your own server with Docker and your own model keys, or use Looptake Cloud at ${SITE_ORIGIN}.`,
+  'A production takes one idea, a script or a video to remake through ten stages: brief, script, cast, storyboard, shots, sound, edit, render, review and publish. Each stage runs on by itself or waits for an approval. A series keeps its cast, places and story between episodes.',
+  `Create runs ${CATALOG.models.length} image, video, voice, transcription and music models from ${new Set(CATALOG.models.map((m) => m.lab)).size} labs, and compares up to 6 on one prompt. ${MOVE_PAGES.length} camera moves, ${APPS.length} apps, ${EFFECTS.length} effects, lip-sync, dubbing, upscale, captions, face swap, relight and background removal.`,
+  'Elements are saved characters, places, props, products and voices. Write @ and the name in a prompt, and every shot uses the same sheet.',
+  `Posting goes through ViceVox to ${PLATFORMS.join(', ')} and other networks. Analytics feed the next batch.`,
+  'Teams get workspaces, brand kits, review links, an audit log and the roles owner, admin, editor, client, reviewer and contributor.',
+].join('\n\n');
 
 const DEV_SURFACE = [
   `REST API: ${API_BASE}. Header \`Authorization: Bearer ${API_KEY_PREFIX}...\` (or \`X-API-Key\`). Test keys start lt_test_ and never post.`,
   `CLI: \`npx ${CLI_PACKAGE}\` (binary \`looptake\`), with --json, --wait and stable exit codes.`,
-  `MCP, hosted: Streamable HTTP at ${MCP_URL} with \`Authorization: Bearer <API key>\`.`,
+  `MCP, hosted: Streamable HTTP at ${MCP_URL}. Sign in with OAuth, or send \`Authorization: Bearer <API key>\`.`,
   `MCP, local: \`npx -y ${MCP_PACKAGE}\` over stdio with LOOPTAKE_API_KEY in the environment.`,
+  `TypeScript SDK: \`npm install ${SDK_PACKAGE}\`.`,
   `OpenAPI 3.1: ${OPENAPI_URL}.`,
-  `All of it is open to every team. Model calls and language-model calls (ideas, briefs, captions) use the plan. Scheduling and posting use nothing.`,
+  `Self-hosted servers have the same API and MCP. Set LOOPTAKE_API_BASE to the server's address, such as https://studio.example.com/api/v1.`,
+  `${API_ACCESS} Model calls and language-model calls (scripts, ideas, captions) use the plan. Scheduling and posting use nothing.`,
 ];
 
 const limit = (q: number | 'unlimited'): string => quotaLabel(q).toLowerCase();
@@ -138,20 +148,20 @@ function planLine(plan: (typeof CLOUD_PLANS)[number]): string {
   if (plan.monthly === null) return `${plan.name}: custom credits, agreed with sales.`;
   const seat = plan.audience === 'business' ? ' a seat' : '';
   const price = plan.monthly === 0 ? 'free' : `$${plan.monthly}${seat} a month, or $${plan.yearly}${seat} a month billed yearly`;
-  const about = plan.about.map((a) => `about ${a.count} ${JOB_WORDS[a.job.id]}`).join(', ');
-  return `${plan.name}: ${price}; ${(plan.credits ?? 0).toLocaleString('en-US')} credits a month${seat}; ${plan.parallel} jobs at once${seat}; that is ${about}${seat ? ' per seat' : ''}.`;
+  const about = plan.about.filter((a) => a.count > 1).map((a) => `about ${a.count} ${JOB_WORDS[a.job.id]}`).join(' or ');
+  return `${plan.name}: ${price}; ${(plan.credits ?? 0).toLocaleString('en-US')} credits a month${seat}; ${plural(plan.parallel ?? 0, 'job')} at once${seat}; that is ${about}${seat ? ' per seat' : ''}.`;
 }
 
 /** The plans in a few lines, for both files. */
 const PRICING = [
-  CLAIMS.models,
   CLAIMS.billing,
   CLAIMS.plans,
-  list(CLOUD_PLANS.map(planLine)),
+  ...CLOUD_PLANS.map(planLine),
   CREDIT_RULE_TEXT,
+  'No plan has an unlimited or relaxed queue. Jobs on your own provider keys take no credits.',
   'Every job shows its credits before it runs. A failed job uses nothing. When the month\'s credits are used up, a model or language-model call answers 402 usage_limit_reached: use your own provider keys, upgrade, or wait for the reset. There is no overage, no top-up and no credit pack.',
   `Billing is by Stripe, monthly or yearly. Upgrades apply now, downgrades at the period end. A failed payment keeps the plan ${PAST_DUE_GRACE_DAYS} days, then the team moves to Free.`,
-  'Self-hosted: no plans and no limits. Usage is recorded at the provider cost, and optional USD spend caps apply per team and workspace.',
+  'Self-hosted: free, with no plans and no limits. Usage is recorded at the provider cost, and optional USD spend caps apply per team and workspace.',
   `The same limits apply to every team and only stop abuse: ${limit(TEAM_LIMITS.workspaces)} workspaces, ${limit(TEAM_LIMITS.accounts)} connected accounts, ${limit(TEAM_LIMITS.automationsPerMonth)} automations a month, ${limit(TEAM_LIMITS.contentPiecesPerMonth)} content pieces and ${limit(TEAM_LIMITS.turboPostsPerMonth)} Turbo posts a month, ${TEAM_LIMITS.influencers} AI avatars, ${limit(TEAM_LIMITS.scriptCharacters)}-character scripts, up to ${TEAM_LIMITS.maxResolution.toUpperCase()}. Free exports carry a watermark; paid plans do not.`,
 ];
 
@@ -220,16 +230,16 @@ const NAV_BLURBS = new Map<string, string>(
 
 async function siteFamilies(): Promise<PageFamily[]> {
   const families: PageFamily[] = [
-    { hub: '/for', label: 'Industries', purpose: 'Short-form video for one industry each.', pages: seedPages(INDUSTRIES, (s) => `/for/${s}`) },
+    { hub: '/for', label: 'Industries', purpose: 'AI video for one industry each.', pages: seedPages(INDUSTRIES, (s) => `/for/${s}`) },
     { hub: '/use-cases', label: 'Use cases', purpose: 'One job each, shown in the product.', pages: seedPages(USE_CASES, (s) => `/use-cases/${s}`) },
     { hub: '/compare', label: 'Comparisons', purpose: 'Looptake against one named tool.', pages: seedPages(COMPARE_PAGES.map((c) => c.compare), (s) => `/compare/${s}`) },
     { hub: '/alternatives', label: 'Alternatives', purpose: 'Options when leaving a named tool.', pages: seedPages(ALTERNATIVES_PAGES.map((c) => c.alternatives), (s) => `/alternatives/${s}`) },
     { hub: '/best', label: 'Best-of guides', purpose: 'Ranked roundups with stated criteria.', pages: seedPages(ROUNDUPS, (s) => `/best/${s}`) },
-    { hub: '/blog', label: 'Blog', purpose: 'Hooks, formats and running a short-form channel.', pages: await blogPages() },
+    { hub: '/blog', label: 'Blog', purpose: 'Models, techniques, formats and running a channel.', pages: await blogPages() },
     {
       hub: '/developers',
       label: 'Developer docs',
-      purpose: 'REST API, CLI and MCP. Full content is in llms-full.txt.',
+      purpose: 'REST API, SDK, CLI, MCP and self-hosting. Full content is in llms-full.txt.',
       pages: [
         ...seedPages(DOCS, docHref),
         { href: REFERENCE.href, title: REFERENCE.label, description: NAV_BLURBS.get(REFERENCE.href) ?? '' },
@@ -307,7 +317,7 @@ export async function buildLlmsTxt(): Promise<string> {
     index.standalone.map(pageLine).join('\n'),
     '## Docs',
     DOCS.map((d) => `- [${d.title}](${SITE_ORIGIN}${docHref(d.slug)}): ${d.lede}`).join('\n'),
-    list([`[Developer overview](${DEVELOPERS_URL})`, `[API reference](${REFERENCE_URL})`, `Support: ${SUPPORT_CONTACT_EMAIL}`]),
+    list([`[Developer overview](${DEVELOPERS_URL})`, `[API reference](${REFERENCE_URL})`, `[Source code](${GITHUB_URL})`, `Support: ${SUPPORT_CONTACT_EMAIL}`]),
   ]);
 }
 

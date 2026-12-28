@@ -20,10 +20,10 @@ const L = {
   models: { href: '/ai-video-generator', title: 'AI video generator', blurb: 'One idea in, a finished video out.' },
 };
 
-const dramaClips = clipsOf(['prod-not-a-diamond', 'rooftop-cutscene', 'grandma-getaway', 'knight-drive-thru']);
-const seriesClips = clipsOf(['prod-not-a-diamond', 'pug-courier', 'penguin-reporter', 'bigfoot-vlog', 'office-safari']);
-const trendClips = clipsOf(['not-for-sale', 'absolutely-right', 'server-busy', 'gpus-melting', 'more-tokens', 'nano-banana']);
-const musicClips = clipsOf(['pug-courier', 'grandma-dj', 'grandma-getaway', 'kaiju-cat']);
+const dramaClips = clipsOf(['story-rice-job', 'cast-doorbell-rice', 'cast-gpus-melting', 'prod-not-a-diamond']);
+const seriesClips = clipsOf(['story-rice-job', 'cast-kaiju-harbor', 'cast-tornado-tub', 'cast-doorbell-rice', 'cast-night-drift']);
+const trendClips = clipsOf(['cast-gym-right', 'cast-kaiju-harbor', 'cast-sub-agents', 'cast-goose-rider', 'cast-train-duel', 'cast-banana-dive']);
+const musicClips = clipsOf(['cast-subway-drums', 'pug-courier', 'grandma-dj', 'story-rice-job']);
 const ugcClips = slotClips('ugc-ads', ['ugc-serum', 'pug-translator'], 6);
 const productClips = slotClips('promos', ['ugc-hot-sauce', 'ugc-storm-jacket', 'toaster-trailer', 'glass-strawberry'], 6);
 const explainerClips = slotClips('explainers', ['office-safari', 'penguin-reporter', 'seagull-interview'], 5);

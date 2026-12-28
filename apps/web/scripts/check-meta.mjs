@@ -4,6 +4,8 @@
  * Fails on a missing or duplicate title or description, a title over 60 characters, a
  * description outside 130-165, zero or several h1s, and a canonical that disagrees with the path.
  *
+ * Also fails on a page whose stylesheets lack the `.lt-sr-only` rule.
+ *
  *   node scripts/check-meta.mjs
  */
 import { readdir, readFile } from 'node:fs/promises';
@@ -100,6 +102,12 @@ if (files.length === 0) {
 
 const errors = [];
 const warnings = [];
+
+/** Stylesheets that hold the screen-reader-only rule. Without it, hidden labels show on the page. */
+const SR_ONLY = new Set();
+for (const name of await readdir(join(dist, '_astro'))) {
+  if (name.endsWith('.css') && (await readFile(join(dist, '_astro', name), 'utf8')).includes('.lt-sr-only{')) SR_ONLY.add(name);
+}
 const titles = new Map();
 const descriptions = new Map();
 
@@ -107,6 +115,9 @@ for (const file of files) {
   const html = await readFile(file, 'utf8');
   const path = urlPathOf(file);
   const at = (msg) => `${path}: ${msg}`;
+
+  const sheets = [...html.matchAll(/\/_astro\/([^"']+\.css)/g)].map((m) => m[1]);
+  if (!sheets.some((name) => SR_ONLY.has(name))) errors.push(at('loads no stylesheet with .lt-sr-only'));
 
   // Pages under /app are an application surface. They are exempt from the length rules —
   // their titles are UI labels — but not from having a title, a description or one h1.

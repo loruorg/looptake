@@ -33,8 +33,8 @@ export const DIFFERENT = [
   { title: 'One credit table', body: 'Images and video take credits by the same rule, in the app, the API and MCP.' },
 ];
 
-const HERO = clipsOf(['rooftop-cutscene', 'pug-courier', 'grandma-dj']);
-const EXAMPLES = examplesOf(clipsOf(['grandma-getaway', 'office-safari', 'dragon-night-market', 'bodycam-leopard']));
+const HERO = clipsOf(['cast-kaiju-harbor', 'viral-one-fry', 'promo-storm-can']);
+const EXAMPLES = examplesOf(clipsOf(['viral-granny-chase', 'cast-gym-right', 'viral-trex-wash', 'cast-night-drift']));
 
 export const sourceNote = (c: Competitor): string =>
   `${c.name} facts are from ${c.official ? 'its own pricing page' : 'a 2026 review'}, read on ${c.checked}.`;
@@ -76,7 +76,7 @@ export function compareFamily(c: Competitor): FamilyPage {
     note: sourceNote(c),
     sections: [
       { title: `Where ${c.name} is strong`, body: [c.strength, `It also has: ${c.features}`, `Best for: ${c.bestFor}`] },
-      { title: 'Where Looptake is different', body: [], points: DIFFERENT, clips: clipsOf(['pug-courier', 'grandma-getaway']) },
+      { title: 'Where Looptake is different', body: [], points: DIFFERENT, clips: clipsOf(['story-rice-job', 'cast-sub-agents']) },
       {
         title: 'Which one to pick',
         body: [],
@@ -113,7 +113,7 @@ export function alternativesFamily(c: Competitor): FamilyPage {
           `Its prices: ${c.prices} Unlimited: ${c.unlimited}`,
         ],
       },
-      { title: 'Why Looptake is first on this list', body: [], points: DIFFERENT, clips: clipsOf(['pug-courier', 'grandma-getaway']) },
+      { title: 'Why Looptake is first on this list', body: [], points: DIFFERENT, clips: clipsOf(['story-rice-job', 'cast-sub-agents']) },
     ],
     examples: EXAMPLES,
     howToTitle: `How to move from ${c.name} to Looptake`,

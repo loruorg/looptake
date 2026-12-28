@@ -1,11 +1,11 @@
 ---
-/** Productions: the multi-scene project, with "Not a diamond" as the proof. */
+/** Productions: the multi-scene project, with "The rice job" as the proof. */
 import FamilyPage from '../components/site/FamilyPage.astro';
 import { clipsOf } from '../data/showcase';
 import { examplesOf, type FamilyPage as Page } from '../data/family';
 
-const [proof] = clipsOf(['prod-not-a-diamond']);
-const more = clipsOf(['pug-courier', 'grandma-getaway', 'rooftop-cutscene']);
+const [proof] = clipsOf(['story-rice-job']);
+const more = clipsOf(['prod-not-a-diamond', 'pug-courier', 'cast-doorbell-rice']);
 const START = `/app/sign-up?next=${encodeURIComponent('/app/productions')}`;
 
 const page: Page = {
@@ -16,15 +16,16 @@ const page: Page = {
     'A Looptake production holds a multi-scene video from script to post: cast, storyboard, shots on every top model, edit, review and posting, with one cast throughout.',
   lede: 'A production is a multi-scene project: script, cast, storyboard, shots, edit, review and post. Every scene reads the same cast, so episode 12 looks like episode 1.',
   hero: proof ? [proof, ...more.slice(0, 2)] : more,
-  note: 'Not a diamond: six shots, two characters, one cut. AI-made.',
+  note: 'The rice job: six scenes, five characters, one cut. AI-made fan characters, not affiliated with the model makers.',
+  ogImage: '/og/productions.png',
   cta: { href: START, label: 'Start a production' },
   secondary: { href: '/use-cases/ai-series', label: 'Make a series' },
   sections: [
     {
-      title: 'The proof: Not a diamond',
+      title: 'The rice job, scene by scene',
       body: [
-        'A 35-second heist: two thieves steal a glowing blue diamond, run over the rooftops, and in the van it hatches into a tiny dragon.',
-        'Six shots at 720p, with native dialogue and sound. Two character sheets, and every first frame made from them, so Mara and Juno keep their faces in every shot. A 120 BPM track, cuts on the two-second bars, captions word by word.',
+        'A 43-second heist: four thieves sneak into a rice warehouse in a cardboard box, press the wrong key, and surf out on the rice.',
+        'Six scenes at 720p, with native dialogue and sound, and each one filmed by another camera: a phone, CCTV, a head lamp, a dashcam. Five character sheets keep the crew the same in every scene. The music breaks when the door does.',
       ],
       clips: proof ? [proof] : [],
     },

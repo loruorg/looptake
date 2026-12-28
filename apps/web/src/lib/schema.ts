@@ -1,5 +1,6 @@
 /** JSON-LD: one @graph per page. Every claim here must also appear in the page text. */
 import {
+  COMPANY_NAME,
   SITE_ORIGIN,
   SITE_NAME,
   SITE_TAGLINE,
@@ -31,6 +32,7 @@ export function organizationSchema(): object {
     '@type': 'Organization',
     '@id': ORG_ID,
     name: SITE_NAME,
+    legalName: COMPANY_NAME,
     url: SITE_ORIGIN,
     description: SITE_TAGLINE,
     foundingDate: String(FOUNDED_YEAR),
