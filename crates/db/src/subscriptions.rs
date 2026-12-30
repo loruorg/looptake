@@ -48,10 +48,10 @@ returning plan";
 const UPSERT_PREPAID: &str = "\
 insert into subscriptions (team_id, plan, billing_interval, seats, status, prepaid, started_at,
                            period_start, period_end)
-values ($1, $2, $3, $4, 'active', true, $5, $6, $7)
+values ($1, $2, $3, $4, $8, true, $5, $6, $7)
 on conflict (team_id) do update
    set plan = excluded.plan, billing_interval = excluded.billing_interval,
-       seats = excluded.seats, status = 'active', past_due_since = null,
+       seats = excluded.seats, status = excluded.status, past_due_since = null,
        stripe_subscription_id = null, prepaid = true, started_at = excluded.started_at,
        period_start = excluded.period_start, period_end = excluded.period_end,
        budget_override_micros = null, parallel_jobs_override = null, note = null
@@ -169,8 +169,8 @@ pub async fn save_stripe(scope: &mut TeamScope<'_>, subscription: &Subscription)
     Ok(())
 }
 
-/// Save the plan a payment bought. It replaces whatever the team had but a live Stripe
-/// subscription.
+/// Save the plan a payment bought, or what a refund left of it. It replaces whatever the team had
+/// but a live Stripe subscription.
 ///
 /// # Errors
 ///
@@ -184,6 +184,7 @@ pub async fn save_prepaid(scope: &mut TeamScope<'_>, subscription: &Subscription
         .bind(subscription.started_at)
         .bind(subscription.period_start)
         .bind(subscription.period_end)
+        .bind(subscription.status.as_str())
         .fetch_optional(scope.conn())
         .await?;
     row.map(|_| ()).ok_or_else(|| DbError::Conflict {

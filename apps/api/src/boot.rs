@@ -80,7 +80,11 @@ async fn boot(config: &Config) -> Result<(AppState, looptake_storage::Storage), 
             std::env::var(name).ok()
         })?;
     // With no provider set up, every model call is refused until an admin adds one in Settings.
-    let router = Arc::new(looptake_providers::Router::new(Arc::new(builder)));
+    let router = Arc::new(
+        looptake_providers::Router::new(Arc::new(builder)).with_traces(
+            looptake_providers::traces::Traces::from_env("looptake-api")?,
+        ),
+    );
     crate::providers::boot(store.as_ref(), &router, environment, watched).await?;
     // Callers ask for a `ChatTask`; the router picks the model and the provider.
     let chat: Arc<dyn looptake_providers::ChatProvider> =

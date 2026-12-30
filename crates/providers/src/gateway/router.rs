@@ -26,6 +26,7 @@ use super::adapter::{Adapter, LiveModels, Target};
 use super::build::AdapterFactory;
 use super::handle::JobHandle;
 use crate::error::{ProviderError, ProviderResult};
+use crate::traces::Traces;
 
 /// One live connection.
 #[derive(Debug, Clone)]
@@ -152,6 +153,7 @@ pub struct Router {
     /// What each provider serves now, by connection. Kept across reloads.
     live: Mutex<BTreeMap<ConnectionId, LiveModels>>,
     factory: Arc<dyn AdapterFactory>,
+    pub(super) traces: Traces,
 }
 
 impl Router {
@@ -162,7 +164,15 @@ impl Router {
             routes: RwLock::new(Arc::new(Routes::default())),
             live: Mutex::new(BTreeMap::new()),
             factory,
+            traces: Traces::default(),
         }
+    }
+
+    /// The same router, with its language-model calls traced.
+    #[must_use]
+    pub fn with_traces(mut self, traces: Traces) -> Self {
+        self.traces = traces;
+        self
     }
 
     /// Build `config` and make it current. A connection that cannot be built is skipped and

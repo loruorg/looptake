@@ -1,5 +1,5 @@
 //! `POST /api/billing/crypto-webhook`: the payment server's events, verified on the raw body. A
-//! finished payment gives its order's plan once.
+//! finished payment gives its order's plan once, and a refund takes its time back.
 
 use axum::body::Bytes;
 use axum::extract::State;
@@ -10,12 +10,12 @@ use looptake_db::orders::Payment;
 use looptake_db::teams::members::Role;
 use looptake_providers::email::templates;
 
-use crate::billing::{Finished, parse_order_reference};
+use crate::billing::{Outcome, Settled, parse_order_reference};
 use crate::envelope::ok;
 use crate::error::ApiError;
 use crate::state::AppState;
 
-/// Verify an event and pay the order it names.
+/// Verify an event and pay or refund the order it names.
 ///
 /// Every verified event answers 200, or the server sends it again: a payment that is not final, an
 /// order this instance does not know, and an order paid before change nothing.
@@ -45,14 +45,25 @@ pub async fn webhook(
     let event: serde_json::Value =
         serde_json::from_slice(&body).map_err(|_| ApiError::Invalid("The body is not JSON."))?;
 
-    let paid = Finished::read(&event);
-    let Some((paid, (team, order))) = paid
+    let settled = Settled::read(&event);
+    let Some((paid, (team, order))) = settled
         .and_then(|paid| parse_order_reference(&paid.order_id).map(|reference| (paid, reference)))
     else {
         return Ok(answer(false));
     };
     let entropy = state.entropy.as_ref();
     let job_ids = std::array::from_fn(|_| JobId::generate(entropy));
+    if paid.outcome == Outcome::Refunded {
+        let left = state
+            .store
+            .refund_order(team, order, paid.amount_cents, now, job_ids)
+            .await;
+        return match left {
+            Ok(left) => Ok(answer(left.is_some())),
+            Err(looptake_db::DbError::NotFound) => Ok(answer(false)),
+            Err(other) => Err(other.into()),
+        };
+    }
     let payment = match state
         .store
         .pay_order(team, order, paid.amount_cents, now, job_ids)
@@ -200,6 +211,42 @@ mod tests {
             jobs.iter().any(|job| job.kind == crate::mail::EMAIL_SEND
                 && job.payload["subject"] == "Your Looptake Plus plan is paid"),
             "the owner gets a receipt"
+        );
+    }
+
+    #[tokio::test]
+    async fn a_refund_ends_the_plan_once_and_leaves_the_history() {
+        let harness = Harness::new().await;
+        harness.store.drop_subscription(harness.team);
+        let invoice = order(
+            &harness,
+            json!({ "plan": "plus", "interval": "monthly", "method": "crypto" }),
+        )
+        .await;
+        let refunded = event(&invoice.order_id, "refunded", 2_900);
+        let early = harness.post_crypto(&refunded, None).await;
+        assert_eq!(early.data()["applied"], false, "nothing was paid yet");
+        harness
+            .post_crypto(&event(&invoice.order_id, "finished", 2_900), None)
+            .await;
+        assert_eq!(harness.allowance().await.plan(), Some(PlanId::Plus));
+
+        let reply = harness.post_crypto(&refunded, None).await;
+        assert_eq!(reply.data()["applied"], true, "{}", reply.text());
+        assert_eq!(harness.allowance().await.plan(), Some(PlanId::Free));
+        let again = harness.post_crypto(&refunded, None).await;
+        assert_eq!(again.data()["applied"], false);
+        let late = harness
+            .post_crypto(&event(&invoice.order_id, "finished", 2_900), None)
+            .await;
+        assert_eq!(late.data()["applied"], false, "a refunded order stays so");
+        let history = harness
+            .get_as_session(&harness.session, "/api/session/billing/invoices")
+            .await;
+        assert!(
+            history.data()["receipts"]
+                .as_array()
+                .is_some_and(|rows| rows.iter().all(|row| row["method"] != "crypto"))
         );
     }
 

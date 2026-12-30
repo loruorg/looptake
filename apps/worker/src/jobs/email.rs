@@ -1,7 +1,7 @@
 //! `email.send` sends one message. `email.notify` fans a team event out to the members who want
 //! it, as one `email.send` each.
 //!
-//! Retries come from the queue: a timeout, `429` or `5xx` from the email worker is retriable, a
+//! Retries come from the queue: a timeout, `429` or `5xx` from the mail service is retriable, a
 //! refused message is not. With no mailer configured the message is logged and dropped.
 
 use looptake_core::{TeamId, UserId, WorkspaceId};

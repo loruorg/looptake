@@ -20,7 +20,7 @@ pub use looptake_providers::stripe::{
     FakeStripe, PRODUCT_TAG, StripeApi, StripeCall, StripeError, StripeHttp, pair,
 };
 pub use looptake_providers::turmite::{
-    FakeTurmite, Finished, NewInvoice, TurmiteApi, TurmiteError, TurmiteHttp,
+    FakeTurmite, NewInvoice, Outcome, Settled, TurmiteApi, TurmiteError, TurmiteHttp,
 };
 use serde_json::Value;
 use uuid::Uuid;

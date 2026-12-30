@@ -165,7 +165,12 @@ fn providers(
             std::env::var(name).ok()
         })
         .map_err(|error| format!("the provider key could not be sealed: {error}"))?;
-    let router = Arc::new(Router::new(Arc::new(builder)));
+    let router = Arc::new(
+        Router::new(Arc::new(builder)).with_traces(
+            looptake_providers::traces::Traces::from_env("looptake-worker")
+                .map_err(|error| error.to_string())?,
+        ),
+    );
     router.load(&looptake_providers::gateway::with_environment(
         looptake_core::ProviderConfig::default(),
         environment.as_ref(),

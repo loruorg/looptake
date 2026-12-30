@@ -24,6 +24,7 @@ pub mod site;
 pub mod social;
 pub mod speech;
 pub mod stripe;
+pub mod traces;
 pub mod transcribe;
 pub mod trends;
 pub mod turmite;
@@ -37,7 +38,7 @@ pub use chat::{
 };
 pub use completions::{CompletionsChat, Dialect, OpenRouterChat};
 pub use email::{
-    EmailMessage, FakeMailer, HttpMailer, LogMailer, MailTransport, Mailer, SmtpMailer,
+    CloudflareMailer, EmailMessage, FakeMailer, LogMailer, MailTransport, Mailer, SmtpMailer,
     looks_like_address,
 };
 pub use error::{BlockReason, ProviderError, ProviderResult};
