@@ -24,6 +24,7 @@ hkdf = { workspace = true }
 # Webhook signing (HMAC-SHA-256 over `<timestamp>.<body>`), in `webhook.rs`.
 hmac = { workspace = true }
 lettre = { workspace = true }
+mcpd-sdk = { workspace = true }
 percent-encoding = { workspace = true }
 reqwest = { workspace = true }
 serde = { workspace = true }
