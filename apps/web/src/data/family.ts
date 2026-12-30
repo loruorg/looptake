@@ -14,6 +14,8 @@ export interface FamilySection {
   readonly points?: readonly { readonly title: string; readonly body: string }[];
   /** Up to three clips beside the text. */
   readonly clips?: readonly ShowcaseClip[];
+  /** A screen of the app, 1600x1075, under the text. */
+  readonly screen?: { readonly src: string; readonly alt: string };
   /** Text shown as written, in mono: the prompt words a preset adds. */
   readonly code?: string;
   readonly tone?: 'night' | 'bone' | 'ink';

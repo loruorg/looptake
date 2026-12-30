@@ -172,6 +172,7 @@ export const USE_CASES: readonly FamilyPage[] = [
           { title: 'Products and outfits', body: 'The real product, from your photos, in each ad.' },
           { title: 'Voices', body: 'One voice per character, so episode 5 sounds like episode 1.' },
         ],
+        screen: { src: '/media/app/cast.webp', alt: 'The Cast screen of Looptake: two characters, three places and a prop, each with a picture and a name to use in prompts' },
       },
       {
         title: 'When a face still drifts',
