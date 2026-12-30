@@ -60,6 +60,10 @@
 /blog/4k-ai-video  /blog/draft-then-finish-ai-video  301
 /blog/ai-video-cost-per-second  /pricing  301
 
+# One page says how Looptake works.
+/go-viral  /how-it-works  301
+/product-demo  /how-it-works  301
+
 # No changelog page.
 /changelog  /  301
 /changelog/  /  301

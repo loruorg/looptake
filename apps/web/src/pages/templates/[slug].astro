@@ -1,0 +1,199 @@
+---
+/** One planning template: the download, what goes in each part, and a filled example. */
+import Base from '../../layouts/Base.astro';
+import Band from '../../components/site/Band.astro';
+import CloseBand from '../../components/site/CloseBand.astro';
+import FaqList from '../../components/FaqList.astro';
+import Prose from '../../components/Prose.astro';
+import TextHero from '../../components/site/TextHero.astro';
+import { START_HREF } from '../../data/home';
+import { TEMPLATES, downloadHref, type Template } from '../../data/templates';
+import { faqSchema, howToSchema, webPageSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return TEMPLATES.map((template) => ({ params: { slug: template.slug }, props: { template } }));
+}
+
+interface Props {
+  readonly template: Template;
+}
+
+const { template } = Astro.props;
+const path = `/templates/${template.slug}`;
+const parts = template.kind === 'table' ? template.columns : template.fields;
+const howTo = `How to use the ${template.name.replace(/^(?!UGC)./, (letter) => letter.toLowerCase())} template`;
+---
+
+<Base
+  title={template.metaTitle}
+  description={template.metaDescription}
+  crumbs={[{ name: 'Templates', href: '/templates' }]}
+  wide
+  noCta
+  schema={[
+    webPageSchema(template.metaTitle, template.metaDescription, path),
+    howToSchema(howTo, template.lede, template.steps.map((step) => ({ name: step.title, text: step.body }))),
+    faqSchema(template.faq),
+  ]}
+>
+  <TextHero title={template.title} lede={template.lede}>
+    <p class="lt-actions">
+      <a class="lt-btn lt-btn-primary lt-btn-xl" href={downloadHref(template)} download>
+        Download {template.kind === 'table' ? 'the CSV' : 'the text file'}
+      </a>
+      <a class="lt-btn lt-btn-quiet lt-btn-xl" href="#example">See the example</a>
+    </p>
+  </TextHero>
+
+  <Band title={template.kind === 'table' ? 'The columns' : 'The parts'} tight wide>
+    <dl class="tp-parts">
+      {parts.map((part) => (
+        <div>
+          <dt>{part.name}</dt>
+          <dd>{part.help}</dd>
+        </div>
+      ))}
+    </dl>
+  </Band>
+
+  <Band id="example" title={template.exampleTitle} lede={template.exampleLede} tight wide>
+    {
+      template.kind === 'table' && template.stills && (
+        <ol class="tp-stills" role="list">
+          {template.stills.map((still) => (
+            <li>
+              <img src={still.src} alt={still.alt} width="270" height="480" loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ol>
+      )
+    }
+    {
+      template.kind === 'table' ? (
+        <div class="lt-table-wrap" tabindex="0" role="region" aria-label={template.exampleTitle}>
+          <table class="lt-table">
+            <thead>
+              <tr>
+                {template.columns.map((column) => (
+                  <th scope="col">{column.name}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {template.example.map((row) => (
+                <tr>
+                  {row.map((value, i) => (i === 0 ? <th scope="row">{value}</th> : <td>{value}</td>))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <dl class="tp-parts">
+          {template.fields.map((field) => (
+            <div>
+              <dt>{field.name}</dt>
+              <dd>{field.example}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+  </Band>
+
+  <Band title={howTo} tight wide>
+    <ol class="lt-howto" role="list">
+      {template.steps.map((step) => (
+        <li>
+          <h3>{step.title}</h3>
+          <p><Prose text={step.body} /></p>
+        </li>
+      ))}
+    </ol>
+  </Band>
+
+  <Band title={template.advice.title} tight wide>
+    <div class="tp-prose">
+      {template.advice.body.map((para) => (
+        <p><Prose text={para} /></p>
+      ))}
+    </div>
+  </Band>
+
+  <Band title="Questions" tight wide>
+    <FaqList entries={template.faq} />
+  </Band>
+
+  <Band title="Next" tight wide>
+    <ul class="lt-links" role="list">
+      {template.related.map((link) => (
+        <li>
+          <a href={link.href}>
+            <b>{link.title}</b>
+            <span>{link.blurb}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Band>
+
+  <CloseBand
+    title="Plan it here, make it there."
+    lede="Paste the plan in Looptake and make the shots, with the same cast in each one."
+    primary={{ href: START_HREF, label: 'Start free' }}
+    secondary={{ href: '/how-it-works', label: 'How it works' }}
+  />
+</Base>
+
+<style>
+  .tp-parts {
+    display: grid;
+    gap: var(--lt-space-6) clamp(2rem, 1rem + 3vw, 4rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    margin: 0;
+  }
+
+  .tp-parts dt {
+    font-weight: 600;
+  }
+
+  .tp-parts dd {
+    margin: var(--lt-space-1) 0 0;
+    line-height: 1.55;
+    color: var(--lt-ink-dim);
+  }
+
+  .tp-stills {
+    display: grid;
+    gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 0 var(--lt-space-8);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 60rem) {
+    .tp-stills {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .tp-stills img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--lt-radius-lg);
+  }
+
+  .tp-prose {
+    display: grid;
+    gap: var(--lt-space-4);
+    max-width: 52rem;
+  }
+
+  .tp-prose p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--lt-ink-dim);
+  }
+</style>

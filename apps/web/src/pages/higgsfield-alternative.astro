@@ -12,8 +12,14 @@ import { competitorBySlug } from '../data/competitors';
 import { DIFFERENT } from '../data/rivalPages';
 import { cloudPlan } from '../data/cloudPlans';
 import { HIGGSFIELD_CHECKED, HIGGSFIELD_RULES, HIGGSFIELD_SOURCES as SRC } from '../data/higgsfield';
+import { APPS } from '../data/apps';
+import { CAMERA_MOVES } from '../data/cameraMoves';
+import { EFFECTS } from '../data/effects';
+import { COMPOSE_COMMANDS } from '../data/selfHost';
 
 const rival = competitorBySlug('higgsfield');
+const free = cloudPlan('free');
+const starter = cloudPlan('starter');
 const plus = cloudPlan('plus');
 
 /** Their rule, its source, and what Looptake does. */
@@ -64,11 +70,10 @@ const ROWS = [
 
 const page: Page = {
   slug: 'higgsfield-alternative',
-  title: 'The Higgsfield alternative with one credit table.',
-  metaTitle: 'Higgsfield Alternative: One Credit Table | Looptake',
-  metaDescription:
-    'Looptake is the Higgsfield alternative with one credit table for images and video, the same credits in the app, API and MCP, and jobs you can cancel.',
-  lede: 'Higgsfield’s unlimited runs only on its website, and its agents always pay. Looptake prices every job from one credit table, the same in the app, the API and MCP, and shows the credits before it runs.',
+  title: 'The open-source Higgsfield alternative',
+  metaTitle: 'Open-Source Higgsfield Alternative, Free to Self-Host',
+  metaDescription: `Looptake is an open-source Higgsfield alternative with every Higgsfield feature. Run it free on your own server, or use the hosted version from $${starter.yearly} a month.`,
+  lede: 'Looptake has every Higgsfield feature, and its code is public. Run it on your own server with your own keys or local models. Or use the hosted version, where each job shows its credits before it runs.',
   hero: clipsOf(['cast-gym-right', 'viral-one-fry', 'cast-kaiju-harbor']),
   note: `Higgsfield facts are from its pricing page and help center, read on ${HIGGSFIELD_CHECKED}.`,
   sections: [
@@ -76,8 +81,28 @@ const page: Page = {
       title: 'Why people look for a Higgsfield alternative',
       body: [
         'Higgsfield packs many models and one-click apps into one site. The friction is in the rules around them: packs that expire, an unlimited mode that only works on the website, and agents that always pay.',
-        'Looptake answers each of those rules, below, with the source of each Higgsfield fact.',
+        'It is also a closed service: your characters, your work and your price depend on one company. With an open-source studio you can keep all of it on your own server.',
       ],
+    },
+    {
+      title: 'The same features, in the open',
+      body: [],
+      points: [
+        { title: 'Cinema controls', body: `[${CAMERA_MOVES.length} camera moves](/camera-moves), with lenses, camera bodies, eras, lights and colour grades.` },
+        { title: 'Apps and effects', body: `[${APPS.length} one-click apps](/apps) and [${EFFECTS.length} effects](/effects), from a headshot to a building that melts.` },
+        { title: 'Characters that stay the same', body: 'Elements hold a sheet for each character, place, product and voice. Write @ and the name in a prompt. See [consistent characters](/use-cases/consistent-characters).' },
+        { title: 'Ads', body: 'Ten hooks from one product photo, cut for each feed size. See [AI UGC ads](/use-cases/ai-ugc-ads).' },
+        { title: 'Whole videos', body: 'A [production](/productions) goes from one idea to script, cast, storyboard, shots, sound and cut.' },
+        { title: 'Agents', body: 'A [hosted MCP server](/developers/docs/mcp), a CLI and a REST API. Your own server has them too.' },
+      ],
+    },
+    {
+      title: 'Run it on your own server',
+      body: [
+        'You need Docker, 2 CPU cores and 4 GB of RAM. These three commands start the studio. Then add your provider keys, or a local model server, in Settings.',
+        'There are no limits on seats or use, and you pay each provider its own price. The [self-host guide](/developers/docs/self-host) has storage, email and upgrades.',
+      ],
+      code: COMPOSE_COMMANDS,
     },
     { title: 'What Looptake does instead', body: [], points: DIFFERENT, clips: clipsOf(['story-rice-job', 'cast-subway-drums']) },
   ],
@@ -90,22 +115,31 @@ const page: Page = {
     { title: 'Pick a plan', body: 'Start on the Free plan or choose a plan on [pricing](/pricing).' },
   ],
   faq: [
+    {
+      q: 'Is there an open-source Higgsfield alternative on GitHub?',
+      a: 'Yes. Looptake is at github.com/loruorg/looptake under AGPL-3.0. Its SDK, CLI and MCP server are MIT. We compare it with eight other projects in [the best open-source AI video generators](/best/open-source-ai-video-generators).',
+    },
+    {
+      q: 'Is there a free Higgsfield alternative?',
+      a: `Looptake is free on your own server. You pay only for the models: your provider’s price, or nothing with local models. The hosted version has a free plan with ${free.credits} credits a month and a watermark.`,
+    },
     ...rival.faq,
-    { q: 'How do Looptake prices compare?', a: `Looptake Plus is $${plus.monthly} a month, or $${plus.yearly} billed yearly. A credit buys different things on each site, so compare the price of the video you make: every Looptake job shows its credits before it runs. See [pricing](/pricing).` },
+    { q: 'How do Looptake prices compare?', a: `Each paid plan of the hosted version costs less than half of the matching Higgsfield plan at its list price. Plus is $${plus.monthly} a month, or $${plus.yearly} billed yearly. See [pricing](/pricing).` },
     { q: 'Does Looptake have unlimited generations?', a: 'No. Every job takes credits from one table, images and video alike, in the app, the API and MCP.' },
     { q: 'Can my agent use Looptake?', a: 'Yes. The REST API, the MCP server and the CLI use the same credits as the app. See [the developer docs](/developers).' },
   ],
   related: [
     { href: '/compare/looptake-vs-higgsfield', title: 'Looptake vs Higgsfield', blurb: 'Plan by plan.' },
     { href: '/pricing', title: 'Pricing', blurb: 'Monthly credits on every model.' },
-    { href: '/alternatives', title: 'Other alternatives', blurb: 'Every studio we compare.' },
+    { href: '/best/open-source-ai-video-generators', title: 'Open-source AI video generators', blurb: 'Nine tools you can run yourself.' },
+    { href: '/alternatives', title: 'Other alternatives', blurb: 'A short list for each studio.' },
   ],
-  close: 'One credit table. Start free.',
+  close: 'Run it yourself, or start free in the cloud.',
 };
 ---
 
 <FamilyPage page={page} path="/higgsfield-alternative" crumbs={[{ name: 'Alternatives', href: '/alternatives' }]}>
-  <Band tone="bone" title="Their rule, our answer." lede="Each Higgsfield rule below is quoted from its own help center or pricing page. Follow the link to check it." wide>
+  <Band tone="bone" title="Higgsfield’s rules and Looptake’s" lede="Each Higgsfield rule links to the page of its help center that states it." wide>
     <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Higgsfield rules and Looptake answers">
       <table class="lt-table lt-hf">
         <thead>

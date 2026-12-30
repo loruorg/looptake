@@ -1,0 +1,191 @@
+---
+/** What AI video costs: a calculator, and the price per second across the catalog's video models. */
+import ToolPage from '../components/tools/ToolPage.astro';
+import VideoCost from '../components/tools/VideoCost';
+import Band from '../components/site/Band.astro';
+import Prose from '../components/Prose.astro';
+import { CATALOG } from '../data/catalog.gen';
+import { jobCredits } from '../data/cloudPlans';
+import { formatUsd } from '../lib/catalog';
+import { costLabel, generatedSeconds, median, priceRows, type Resolution } from '../lib/tools/videoCost';
+
+const video = CATALOG.models.filter((model) => model.kind === 'video');
+const labs = new Set(video.map((model) => model.lab)).size;
+const rows = priceRows(CATALOG.models);
+const rowOf = (resolution: Resolution, sound: boolean) => {
+  const row = rows.find((entry) => entry.resolution === resolution && entry.sound === sound);
+  if (!row) throw new Error(`ai-video-cost: no ${resolution} price in the catalog`);
+  return row;
+};
+const hd = rowOf('720p', false);
+const full = rowOf('1080p', false);
+const hdSound = rowOf('720p', true);
+const cheapest = Math.min(...rows.map((row) => row.low));
+const dearest = Math.max(...rows.map((row) => row.high));
+
+/** How much more a model charges for 1080p than for 720p, on the models that have both. */
+const stepUp = median(
+  video.flatMap(({ price: { rates } }) => (rates['720p'] && rates['1080p'] ? [rates['1080p'] / rates['720p']] : [])),
+);
+/** The extra that models charge for sound, on those with a price of its own for it. */
+const soundExtra = video.flatMap(({ price }) =>
+  Object.entries(price.audioRates ?? {}).flatMap(([tier, rate]) => (price.rates[tier] ? [rate / price.rates[tier] - 1] : [])),
+);
+const percent = (value: number) => `${Math.round(value * 100)}%`;
+const minute = (takes: number) => costLabel(hdSound.median * generatedSeconds(60, takes));
+const images = CATALOG.models.filter((model) => model.kind === 'image').map((model) => Math.min(...Object.values(model.price.rates)));
+
+const examples = [
+  { what: 'One 5-second clip', seconds: 5, takes: 1 },
+  { what: 'A 15-second ad, 3 takes of each shot', seconds: 15, takes: 3 },
+  { what: 'A 60-second episode, 2 takes', seconds: 60, takes: 2 },
+  { what: 'A 3-minute short film, 3 takes', seconds: 180, takes: 3 },
+];
+
+const findings = [
+  {
+    title: 'The model matters most',
+    body: `At 720p the most expensive model costs ${Math.round(hd.high / hd.low)} times the cheapest. Pick the cheap one for drafts and the good one for the takes you keep. See [draft, then finish](/blog/draft-then-finish-ai-video).`,
+  },
+  {
+    title: '1080p costs more than it shows',
+    body: `The same model charges ${stepUp.toFixed(2)} times as much for 1080p as for 720p, at the median. On a phone the difference is hard to see, so upscale only the final cut.`,
+  },
+  {
+    title: 'Sound can be extra',
+    body: `${video.filter((model) => model.audio).length} of the ${video.length} models make sound. Some include it. Others add ${percent(Math.min(...soundExtra))} to ${percent(Math.max(...soundExtra))}. If you replace the voice in the edit, turn it off.`,
+  },
+  {
+    title: 'You pay for the takes you delete',
+    body: `A 60-second video at 720p with sound costs ${minute(1)} with one take of each shot and ${minute(4)} with four. A storyboard is cheaper: a still costs ${formatUsd(median(images))} at the median.`,
+  },
+];
+---
+
+<ToolPage
+  slug="ai-video-cost"
+  title="AI video cost calculator"
+  metaTitle="AI Video Cost Calculator: Price per Second"
+  metaDescription={`What AI video costs: from ${formatUsd(cheapest)} to ${formatUsd(dearest)} a second across ${video.length} video models. Set the length, resolution and takes to see the range for your video.`}
+  lede={`A second of AI video costs from ${formatUsd(cheapest)} to ${formatUsd(dearest)}. Set the length, the resolution and the takes, and see what your video costs at provider prices.`}
+  howTo="How to estimate the cost of an AI video"
+  steps={[
+    { title: 'Count the finished seconds', body: 'Time the script first. The [script timer](/script-timer) does it.' },
+    { title: 'Add the takes', body: 'Two takes of each shot is a careful plan. Three or four is common for people and fast action.' },
+    { title: 'Pick the resolution', body: '720p is enough for a draft and for most feeds. Set it higher only for the final takes.' },
+    { title: 'Add the rest', body: 'Voice, music and stills are small next to the video. An image model that draws the storyboard costs cents.' },
+  ]}
+  faq={[
+    {
+      q: 'How much does an AI video cost?',
+      a: `At provider prices, a 60-second video at 720p with sound costs about ${minute(2)} on the middle model, with two takes of each shot. The cheapest model does it for ${costLabel(hdSound.low * generatedSeconds(60, 2))}, and the most expensive for ${costLabel(hdSound.high * generatedSeconds(60, 2))}.`,
+    },
+    {
+      q: 'How much does AI video cost per second?',
+      a: `${formatUsd(hd.median)} at 720p and ${formatUsd(full.median)} at 1080p, at the median, without sound.`,
+    },
+    {
+      q: 'What does it cost in Looptake?',
+      a: `On your own server you pay the provider price. With your own GPU there is no price per job. The hosted version uses monthly credits: a 10-second video at 720p with sound takes ${jobCredits('video')}, and you see the number before you run it. See [pricing](/pricing).`,
+    },
+    {
+      q: 'Is it cheaper to run a model on my own GPU?',
+      a: 'It is when the card is busy. For a few videos a month, a provider costs less than the card. See the [self-host guide](/developers/docs/self-host).',
+    },
+  ]}
+  next={['script-timer', 'video-prompt-builder', 'last-frame-extractor', 'ugc-rate-calculator']}
+  close={{ title: 'See the price before you run it.', lede: 'Looptake shows what each job takes, on every model.', label: 'Start free' }}
+>
+  <VideoCost client:load rows={rows} />
+
+  <Fragment slot="more">
+    <Band title="Price per second, by resolution" tight wide>
+      <div class="lt-table-wrap" tabindex="0" role="region" aria-label="AI video price per second by resolution">
+        <table class="lt-table">
+          <thead>
+            <tr>
+              <th scope="col">Resolution</th>
+              <th scope="col">Sound</th>
+              <th scope="col" class="lt-num">Models</th>
+              <th scope="col" class="lt-num">Cheapest</th>
+              <th scope="col" class="lt-num">Median</th>
+              <th scope="col" class="lt-num">Most expensive</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.resolution}</th>
+                  <td>{row.sound ? 'With sound' : 'Without'}</td>
+                  <td class="lt-num">{row.models}</td>
+                  <td class="lt-num">{formatUsd(row.low)}</td>
+                  <td class="lt-num">{formatUsd(row.median)}</td>
+                  <td class="lt-num">{formatUsd(row.high)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="lt-label lt-faint vc-note">
+        US dollars for one second of output. Provider list prices of {video.length} video models from {labs} labs, read on {CATALOG.syncedAt}.
+        You may use this table with a link to this page.
+      </p>
+    </Band>
+
+    <Band title="What that means for a video" tight wide>
+      <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Example costs at 720p with sound">
+        <table class="lt-table">
+          <thead>
+            <tr>
+              <th scope="col">Video, 720p with sound</th>
+              <th scope="col" class="lt-num">Seconds made</th>
+              <th scope="col" class="lt-num">Cheapest</th>
+              <th scope="col" class="lt-num">Median</th>
+              <th scope="col" class="lt-num">Most expensive</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              examples.map((example) => {
+                const made = generatedSeconds(example.seconds, example.takes);
+                return (
+                  <tr>
+                    <th scope="row">{example.what}</th>
+                    <td class="lt-num">{made}</td>
+                    <td class="lt-num">{costLabel(hdSound.low * made)}</td>
+                    <td class="lt-num">{costLabel(hdSound.median * made)}</td>
+                    <td class="lt-num">{costLabel(hdSound.high * made)}</td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+    </Band>
+
+    <Band title="What changes the price" tight wide>
+      <ul class="lt-points" role="list">
+        {
+          findings.map((finding) => (
+            <li>
+              <h3>{finding.title}</h3>
+              <p>
+                <Prose text={finding.body} />
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </Band>
+  </Fragment>
+</ToolPage>
+
+<style>
+  .vc-note {
+    max-width: 52rem;
+    margin: var(--lt-space-6) 0 0;
+  }
+</style>

@@ -6,9 +6,9 @@ import ClipTile from '../../components/site/ClipTile.astro';
 import { USE_CASES } from '../../data/usecases';
 import { itemListSchema, webPageSchema } from '../../lib/schema';
 
-const title = 'AI Video Use Cases: Dramas, Series, Ads | Looptake';
+const title = 'AI Video Use Cases: Films, Series, Ads | Looptake';
 const description =
-  'What to make with Looptake: AI micro-dramas, series, anime characters in real life, music videos, UGC ads, product videos and explainers, each with real clips.';
+  'What to make with Looptake: AI short films, micro-dramas, series, music videos, UGC ads, product videos and explainers, each with real clips and their prompts.';
 const items = USE_CASES.map((u) => ({ name: u.title, href: `/use-cases/${u.slug}`, description: u.lede }));
 ---
 
@@ -20,8 +20,8 @@ const items = USE_CASES.map((u) => ({ name: u.title, href: `/use-cases/${u.slug}
 >
   <Band wide>
     <header class="lt-band-head">
-      <h1 class="lt-uc-title">What will you make?</h1>
-      <p>Seven kinds of video with more than one shot. Each page shows real clips, the prompts behind them and the steps.</p>
+      <h1 class="lt-uc-title">AI video use cases</h1>
+      <p>Films, series, ads and explainers with more than one shot. Each page shows real clips, the prompts behind them and the steps.</p>
     </header>
     <ul class="lt-uc" role="list">
       {

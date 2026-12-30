@@ -64,6 +64,15 @@ export interface Roundup extends PageSeed {
   /** How the list is ordered. Accepts `[words](/path)`. */
   readonly criteria: readonly string[];
   readonly items: readonly RoundupItem[];
+  /** The facts readers choose on, side by side. One cell per column, one row per item. */
+  readonly table?: {
+    readonly caption: string;
+    readonly columns: readonly string[];
+    readonly rows: readonly { readonly name: string; readonly cells: readonly string[] }[];
+    readonly note: string;
+  };
+  /** Sections after the list. Paragraphs accept `[words](/path)`. */
+  readonly sections?: readonly { readonly title: string; readonly body: readonly string[] }[];
   readonly faq: readonly FaqEntry[];
   readonly related: readonly string[];
 }

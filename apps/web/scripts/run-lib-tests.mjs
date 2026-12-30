@@ -79,11 +79,12 @@ const SUITE = [
   { file: 'test/lib/tools/script.test.ts', subject: '../../../src/lib/tools/script', module: 'src/lib/tools/script.ts', tests: 5 },
   { file: 'test/lib/tools/engagement.test.ts', subject: '../../../src/lib/tools/engagement', module: 'src/lib/tools/engagement.ts', tests: 4 },
   { file: 'test/lib/tools/ugcRate.test.ts', subject: '../../../src/lib/tools/ugcRate', module: 'src/lib/tools/ugcRate.ts', tests: 3 },
+  { file: 'test/lib/tools/videoCost.test.ts', subject: '../../../src/lib/tools/videoCost', module: 'src/lib/tools/videoCost.ts', tests: 4 },
   { file: 'test/lib/tools/frames.test.ts', subject: '../../../src/lib/tools/frames', module: 'src/lib/tools/frames.ts', tests: 3 },
 ];
 
 /** The total. At least the sum of the rows above, and it is asserted to be, below. */
-const MIN_TESTS = 628;
+const MIN_TESTS = 632;
 
 /**
  * The value exports of a covered module that no test imports, asserted exactly in both
@@ -224,6 +225,7 @@ const NOT_EXERCISED = {
   'src/lib/tools/script.ts': [],
   'src/lib/tools/engagement.ts': [],
   'src/lib/tools/ugcRate.ts': [],
+  'src/lib/tools/videoCost.ts': [],
   'src/lib/tools/frames.ts': [],
   'test/helpers.ts': [],
 };
@@ -267,6 +269,7 @@ const MIN_EXPORTS = {
   'src/lib/tools/script.ts': 5,
   'src/lib/tools/engagement.ts': 3,
   'src/lib/tools/ugcRate.ts': 2,
+  'src/lib/tools/videoCost.ts': 5,
   'src/lib/tools/frames.ts': 3,
   'test/helpers.ts': 3,
 };

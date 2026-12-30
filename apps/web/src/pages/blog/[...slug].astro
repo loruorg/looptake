@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import BlogCover from '../../components/BlogCover.astro';
 import Section from '../../components/Section.astro';
 import { getCollection, render } from 'astro:content';
+import { topicOf } from '../../data/blogTopics';
 import { blogPostingSchema } from '../../lib/schema';
 import type { InferGetStaticPropsType } from 'astro';
 
@@ -28,6 +29,8 @@ export async function getStaticPaths() {
     // Approximate: counts raw markdown tokens.
     const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
 
+    const topic = topicOf(post.id);
+
     // Unknown slugs and self-references are skipped.
     const related = post.data.related
       .filter((slug) => slug !== post.id)
@@ -47,6 +50,15 @@ export async function getStaticPaths() {
         newer: index > 0 ? summary(posts[index - 1]) : null,
         older: index < posts.length - 1 ? summary(posts[index + 1]) : null,
         related,
+        cluster: topic
+          ? {
+              ...topic,
+              posts: topic.posts
+                .filter((slug) => slug !== post.id)
+                .flatMap((slug) => posts.find((entry) => entry.id === slug) ?? [])
+                .map(summary),
+            }
+          : null,
       },
     };
   });
@@ -54,7 +66,7 @@ export async function getStaticPaths() {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { post, publishedIso, updatedIso, wordCount, readMinutes, newer, older, related } =
+const { post, publishedIso, updatedIso, wordCount, readMinutes, newer, older, related, cluster } =
   Astro.props;
 
 const path = `/blog/${post.id}`;
@@ -157,13 +169,13 @@ const readable = (iso: string) => LONG_DATE.format(new Date(`${iso}T00:00:00Z`))
 
       <aside class="lt-post-cta" aria-label="Try Looptake" data-reveal>
         <p class="lt-label lt-faint">Looptake</p>
-        <p class="lt-post-cta-title">Describe a video in one sentence. Get a short built to go viral.</p>
+        <p class="lt-post-cta-title">The open-source AI video studio.</p>
         <p class="lt-dim">
-          Hook, script, visuals, voiceover, captions and music, rendered for TikTok, Reels and
-          Shorts, then posted on schedule.
+          Clips, ads and whole series with the same cast in every shot. Run it on your own server, or
+          start free in the cloud.
         </p>
         <div class="lt-cluster">
-          <a class="lt-btn lt-btn-primary lt-btn-sm" href="/ai-video-generator">Try the AI video generator</a>
+          <a class="lt-btn lt-btn-primary lt-btn-sm" href="/ai-video-generator">See the AI video generator</a>
           <a class="lt-btn lt-btn-quiet lt-btn-sm" href="/pricing">Pricing</a>
         </div>
       </aside>
@@ -211,6 +223,20 @@ const readable = (iso: string) => LONG_DATE.format(new Date(`${iso}T00:00:00Z`))
           <a href="/blog">All posts</a> · <a href="/resources">Free tools</a> ·{' '}
           <a href="/faq">FAQ</a>
         </p>
+      </Section>
+    )
+  }
+
+  {
+    cluster && cluster.posts.length > 0 && (
+      <Section title={cluster.title} tight id="topic">
+        <ul class="lt-post-topic" role="list">
+          {cluster.posts.map((sibling) => (
+            <li>
+              <a href={`/blog/${sibling.slug}`}>{sibling.title}</a>
+            </li>
+          ))}
+        </ul>
       </Section>
     )
   }
@@ -313,6 +339,19 @@ const readable = (iso: string) => LONG_DATE.format(new Date(`${iso}T00:00:00Z`))
   /* Markdown tables at label size to fit the reading column. */
   .lt-prose :global(.lt-table) {
     font-size: var(--lt-step-label);
+  }
+
+  .lt-post-topic {
+    margin: 0;
+    padding: 0;
+    columns: 22rem;
+    column-gap: var(--lt-space-8);
+    list-style: none;
+  }
+
+  .lt-post-topic li {
+    padding-block: var(--lt-space-2);
+    break-inside: avoid;
   }
 
   /* ── sequence ────────────────────────────────────────────────────────── */

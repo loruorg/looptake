@@ -1,0 +1,92 @@
+---
+/** How Looptake works: the ten stages of a production, what starts one and what takes credits. */
+import FamilyPage from '../components/site/FamilyPage.astro';
+import { examplesOf, type FamilyPage as Page } from '../data/family';
+import { FORMAT_COUNT } from '../data/formats';
+import { clipsOf } from '../data/showcase';
+
+const page: Page = {
+  slug: 'how-it-works',
+  title: 'How Looptake works',
+  metaTitle: 'How Looptake Works: From an Idea to a Finished Video',
+  metaDescription:
+    'How Looptake turns one idea into a finished video: ten stages from brief and script to shots, cut, review and post, and where you approve or change things.',
+  lede: 'You give Looptake one idea. It goes through ten stages, from a brief to a finished video, and stops wherever you want to check the work.',
+  hero: clipsOf(['story-rice-job', 'cast-doorbell-rice', 'cast-gpus-melting']),
+  note: 'AI-made fan characters, not affiliated with the model makers.',
+  ogImage: '/og/productions.png',
+  secondary: { href: '/productions', label: 'See a production' },
+  sections: [
+    {
+      title: 'What you can start from',
+      body: [],
+      points: [
+        { title: 'An idea', body: 'One line is enough: who wants what, and what stops them. Pick a template, such as an episode, an ad or a music video.' },
+        { title: 'A script', body: 'Paste your own scenes and lines. Looptake keeps them and plans the shots.' },
+        { title: 'A video to remake', body: 'Give a link. The new video copies the shape of the old one, not its words.' },
+        { title: 'A long video', body: 'A podcast or a webinar becomes [short captioned clips](/clip-long-videos).' },
+        { title: 'A list', body: `A CSV with up to 100 prompts makes a batch of short videos in ${FORMAT_COUNT} formats.` },
+      ],
+    },
+    {
+      title: 'The ten stages',
+      body: ['Each stage runs on by itself or waits for your approval. If you change one, only the stages after it run again.'],
+      points: [
+        { title: '1. Brief', body: 'The idea, the length, the format and the look.' },
+        { title: '2. Script', body: 'The Director agent writes the scenes and the lines. A series also has a [bible](/templates/series-bible) that each episode reads.' },
+        { title: '3. Cast', body: 'A [reference sheet](/blog/character-set-prop-sheets) for each person, place and prop, saved as an Element.' },
+        { title: '4. Storyboard', body: 'One still for each shot. It is the cheapest place to change your mind.' },
+        { title: '5. Shots', body: 'Each still becomes a video take, on the model and with the [camera move](/camera-moves) that you choose.' },
+        { title: '6. Sound', body: 'Voices, music and [sound effects](/blog/ai-sound-effects).' },
+        { title: '7. Edit', body: 'A timeline with trims, transitions, title cards, captions from the voice, and music that gets quieter under speech.' },
+        { title: '8. Render', body: 'The finished MP4. You can also export audio stems and the project.' },
+        { title: '9. Review', body: 'Looptake checks the loudness, black or frozen frames and silence. Your team can comment.' },
+        { title: '10. Publish', body: 'Download it, or post it through ViceVox to TikTok, Instagram, YouTube and other networks.' },
+      ],
+    },
+    {
+      title: 'What takes credits',
+      body: [
+        'On the hosted version, a job takes credits when a model runs: scripts, images, shots, voices and music. You see the number before you start it, and a failed job costs nothing. Editing, scheduling and posting take no credits.',
+        'On your own server there are no credits. You pay your provider for each job, or nothing with local models. See [pricing](/pricing) and [what AI video costs](/ai-video-cost).',
+      ],
+    },
+  ],
+  examples: examplesOf(clipsOf(['story-rice-job', 'cast-gym-right', 'promo-storm-can', 'ugc-jet-vacuum'])),
+  examplesTitle: 'Made this way',
+  howToTitle: 'Your first video',
+  steps: [
+    { title: 'Write one line', body: 'For example: "A lost umbrella tries to get home. 30 seconds, vertical."' },
+    { title: 'Stop at the storyboard', body: 'Read the script and look at the stills. Change the lines or the framing now.' },
+    { title: 'Make the shots', body: 'Run them all, or one at a time. Run a shot again until you like it.' },
+    { title: 'Export or post', body: 'Check the cut, then download the video or schedule it.' },
+  ],
+  faq: [
+    {
+      q: 'How long does it take to make a video?',
+      a: 'The script and the storyboard are the quick part. The shots take longest, because each one is a separate job on a video model. Several can run at the same time.',
+    },
+    {
+      q: 'Do I have to approve each stage?',
+      a: 'No. Set a stage to run on by itself and it does. Most people stop at the storyboard, because the shots cost the most.',
+    },
+    {
+      q: 'Can I change one shot without the rest?',
+      a: 'Yes. Edit its line, its still or its prompt and run it again. The other shots stay.',
+    },
+    {
+      q: 'Can an agent run these stages?',
+      a: 'Yes, through the [MCP server](/developers/docs/mcp), the CLI or the API, with the same approval stops. See [productions in the docs](/developers/docs/productions).',
+    },
+  ],
+  related: [
+    { href: '/productions', title: 'Productions', blurb: 'The example above, scene by scene.' },
+    { href: '/ai-video-generator', title: 'AI video generator', blurb: 'Clips and whole videos.' },
+    { href: '/templates', title: 'Free templates', blurb: 'Plan the shots before you open the app.' },
+    { href: '/developers/docs/self-host', title: 'Self-host', blurb: 'Three commands with Docker.' },
+  ],
+  close: 'Start with one line.',
+};
+---
+
+<FamilyPage page={page} path="/how-it-works" crumbs={[]} />
