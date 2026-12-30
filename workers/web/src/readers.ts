@@ -75,7 +75,7 @@ const escape = (text: string): string =>
  * (`NotFoundPage.astro`), so its markup and its styles stay in one file.
  */
 export function withSimilar(html: string, pages: readonly Page[]): string {
-  const card = /<template data-similar-card>([\s\S]*?)<\/template>/.exec(html)?.[1];
+  const card = /<template data-similar-card[^>]*>([\s\S]*?)<\/template>/.exec(html)?.[1];
   if (!card || pages.length === 0) return html;
   const cards = pages
     .map((page) =>
@@ -135,7 +135,7 @@ async function missingPage(request: Request, url: URL, file: Response, assets: A
   // The same address without its ending, its capitals or its last slash can be a page or a rule in `_redirects`.
   const bare = address.replace(/\.(?:html?|mdx?|php)$/, '');
   if (bare && bare !== url.pathname) {
-    const known = await assets.fetch(new Request(new URL(bare, url)));
+    const known = await assets.fetch(new Request(new URL(bare, url), { redirect: 'manual' }));
     const location = known.headers.get('location');
     if (known.ok) return redirect(url, markdown ? copyPath(bare) : bare);
     if (known.status >= 300 && known.status < 400 && location) {

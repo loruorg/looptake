@@ -21,7 +21,7 @@ const PAGES = pageIndex([
 ]);
 
 const NOT_FOUND =
-  '<h1>Page not found</h1><!--similar--><a href="/faq">FAQ</a><!--/similar--><template data-similar-card><a href="/">%title%</a><p>%line%</p></template>';
+  '<h1>Page not found</h1><!--similar--><a href="/faq">FAQ</a><!--/similar--><template data-similar-card data-astro-cid-x><a href="/">%title%</a><p>%line%</p></template>';
 
 const FILES: Record<string, string> = {
   '/': '<main>home</main>',
@@ -35,8 +35,11 @@ const MOVED: Record<string, string> = { '/plans': '/pricing', '/open-source': '/
 const assets: Assets = {
   async fetch(request) {
     const { pathname } = new URL(request.url);
+    // As the assets binding does: a rule is followed unless the request says not to.
+    const moved = MOVED[pathname];
+    if (moved?.startsWith('/') && request.redirect === 'follow') return assets.fetch(new Request(new URL(moved, request.url)));
     if (MOVED[pathname]) return new Response(null, { status: 301, headers: { location: MOVED[pathname] } });
-    if (pathname.length > 1 && pathname.endsWith('/')) return new Response(null, { status: 307, headers: { location: pathname.slice(0, -1) } });
+    if (pathname.length > 1 && pathname.endsWith('/') && FILES[pathname.slice(0, -1)]) return new Response(null, { status: 307, headers: { location: pathname.slice(0, -1) } });
     const file = FILES[pathname];
     const type = pathname.endsWith('.json') ? 'application/json' : pathname.endsWith('.md') ? 'text/markdown' : 'text/html';
     return file === undefined
@@ -46,7 +49,7 @@ const assets: Assets = {
 };
 
 async function get(path: string, accept = '*/*', method = 'GET'): Promise<Response> {
-  const request = new Request(`https://looptake.com${path}`, { method, headers: { accept } });
+  const request = new Request(`https://looptake.com${path}`, { method, headers: { accept }, redirect: 'manual' });
   return forReader(request, await assets.fetch(request), assets);
 }
 const BROWSER = 'text/html,application/xhtml+xml,*/*;q=0.8';
@@ -81,6 +84,7 @@ test('an address in other words goes to its page, and its .md form to the copy',
     ['/Pricing.html', '/pricing'],
     ['/PRICING.md', '/pricing.md'],
     ['/plans.md', '/pricing.md'],
+    ['/plans/', '/pricing'],
     ['/open-source.md', '/developers/docs/webhooks.md'],
     ['/docs/webhooks', '/developers/docs/webhooks'],
     ['/webhooks.md', '/developers/docs/webhooks.md'],
