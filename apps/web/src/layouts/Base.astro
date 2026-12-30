@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE_NAME, SITE_ORIGIN, DEFAULT_OG_IMAGE, OG_IMAGE_SIZE, TWITTER_HANDLE } from '../lib/site';
 import { graph, organizationSchema, websiteSchema, breadcrumbSchema, type Crumb } from '../lib/schema';
+import { copyPath } from '../../../../workers/web/src/similar.ts';
 import LangSuggest from '../components/LangSuggest.astro';
 import { LOCALE_INFO, alternates, splitPath, t } from '../i18n';
 
@@ -81,7 +82,7 @@ const jsonLd = graph([
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="alternate" type="text/markdown" href={copyPath(canonicalPath(Astro.url.pathname) || '/')} />}
     {twins.map((twin) => <link rel="alternate" hreflang={twin.hreflang} href={absolute(twin.href)} />)}
 
     <link rel="preload" href="/fonts/bricolage.180843e2.woff2" as="font" type="font/woff2" crossorigin />

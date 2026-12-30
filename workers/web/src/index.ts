@@ -4,7 +4,11 @@
  * (`/.well-known/oauth-*`, `/.well-known/openid-configuration`), and the share pages, their player
  * and `/oembed`, which the API renders. Same origin keeps the session cookie first-party, which the
  * OAuth consent step reads. `/.well-known/security.txt` stays static.
+ *
+ * Static pages have a Markdown copy, and a wrong address gets the closest pages (`readers.ts`).
  */
+import { forReader } from './readers.ts';
+
 interface Env {
   ASSETS: Fetcher;
   API_ORIGIN: string;
@@ -65,7 +69,10 @@ async function stars(): Promise<number | null> {
 
 /** The page, with the present number of stars on its GitHub button. */
 async function page(request: Request, env: Env): Promise<Response> {
-  const [response, count] = await Promise.all([env.ASSETS.fetch(request), request.headers.get('accept')?.includes('text/html') ? stars() : null]);
+  const [response, count] = await Promise.all([
+    env.ASSETS.fetch(request).then((file) => forReader(request, file, env.ASSETS)),
+    request.headers.get('accept')?.includes('text/html') ? stars() : null,
+  ]);
   if (count === null || !response.headers.get('content-type')?.startsWith('text/html')) return response;
   return new HTMLRewriter()
     .on('.lt-nav-stars', { element: (el) => void el.removeAttribute('hidden') })

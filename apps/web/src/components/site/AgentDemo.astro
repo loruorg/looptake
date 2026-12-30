@@ -18,7 +18,7 @@ const CALLS = ['looptake_list_series', 'looptake_create_production', 'looptake_g
 const BOARDS = EPISODE.scenes.slice(0, 4);
 ---
 
-<figure class="lt-agent" data-reveal>
+<figure class="lt-agent" data-reveal data-no-copy>
   <p class="lt-agent-ask">{ask}</p>
   <ul class="lt-agent-calls" role="list">
     {CALLS.map((name) => <li><code>{name}</code></li>)}

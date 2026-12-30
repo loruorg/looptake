@@ -20,6 +20,7 @@ run "npm cli tests"   bash -c 'cd packages/cli && node --test'
 run "mcp tests"       bash -c 'cd packages/mcp && node --test'
 run "sdk tests"       bash -c 'cd packages/sdk && node scripts/generate.mjs --check && node --test'
 run "skill reference" node packages/skill/scripts/build-reference.mjs --check
+run "web worker tests" bash -c 'cd workers/web && node --test'
 run "web lib tests"   node apps/web/scripts/run-lib-tests.mjs
 run "web typecheck"   bash -c "cd apps/web && npm run check"
 if [[ $FAST -eq 0 ]]; then
