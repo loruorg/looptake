@@ -226,6 +226,7 @@ export const ko: Dict = {
     },
     sound: {
       label: '소리',
+      page: '페이지 전체 소리',
       hint: '클립을 탭하면 소리가 나옵니다.',
     },
     fan: '모든 클립은 AI로 만들었습니다. 애니 소녀들은 팬 캐릭터이며 모델 개발사와 관련이 없습니다.',
@@ -239,12 +240,19 @@ export const ko: Dict = {
     story: {
       title: '아이디어 하나로 완성된 에피소드',
       lede: 'Looptake가 대본을 쓰고, 출연진을 유지하고, 장면을 촬영하고, 음악과 자막을 넣습니다. 각 단계는 여러분이 승인합니다.',
-      idea: '애니 소녀 다섯 명이 쌀 창고를 턴다. 장면마다 다른 카메라로 찍어 줘.',
+      episodes: {
+        'rice-job': { title: 'The rice job', idea: '애니 소녀 다섯 명이 쌀 창고를 턴다. 장면마다 다른 카메라로 찍어 줘.' },
+        'drop-it': { title: 'Drop it', idea: '애니 소녀 다섯 명이 박물관에서 뼈 하나를 훔친다. 나머지 공룡이 뼈를 찾으러 온다. 장면마다 다른 카메라로 찍어 줘.' },
+        'one-more-try': { title: 'One more try', idea: '애니 소녀 네 명이 인형 뽑기 기계에서 친구를 구하려 한다. 장면마다 다른 카메라로 찍어 줘.' },
+      },
       tracks: { cast: '출연진', scenes: '장면', voices: '목소리', music: '음악' },
       play: '{n}번 장면부터 재생',
+      pause: '일시정지',
     },
     studio: {
       title: '스튜디오',
+      pick: '캐릭터',
+      turn: '캐릭터 돌리기',
       items: {
         cast: { title: '모든 숏에 같은 출연진', body: '캐릭터를 한 번 저장하세요. 프롬프트에 @와 이름을 쓰면 됩니다.' },
         moves: { title: '카메라 무빙 {count}가지', body: '고르기만 하세요. 프롬프트가 필요 없습니다.' },
@@ -269,7 +277,7 @@ export const ko: Dict = {
       title: '연출은 에이전트에게',
       lede: 'Claude, Cursor 등 MCP 클라이언트를 연결하세요. 제작을 시작하고, 각 단계를 실행하고, 승인을 기다립니다.',
       cta: '에이전트 연결하기',
-      ask: 'The rice job 2화를 만들어 줘. 스토리보드에서 멈춰.',
+      ask: '{title} 2화를 만들어 줘. 스토리보드에서 멈춰.',
       reply: '스토리보드가 준비됐습니다. 승인하면 촬영을 시작합니다.',
       example: '예시',
     },

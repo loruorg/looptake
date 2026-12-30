@@ -1,7 +1,8 @@
 ---
 /**
  * Clips to recreate: a dense wall with tabs. The tabs are radio buttons and `:has()`, so they work
- * with no script. "Recreate" opens sign-up with the clip's idea filled in.
+ * with no script. "Recreate" opens sign-up with the clip's idea filled in. Each tab has its own
+ * scene on the first row of cards (`lib/landing/gags/trends.ts`).
  */
 import ClipTile from './ClipTile.astro';
 import { TRENDS, TREND_TABS, recreateHref, type TrendTab } from '../../data/home';
@@ -25,7 +26,7 @@ const { title, tabs, tabsLabel, recreate, credits, soundLabel, titles, lang } = 
 const modelName = (id: string) => CATALOG.models.find((model) => model.id === id)?.name ?? id;
 ---
 
-<section class="lt-trends lt-rail lt-rail-wide" id="recreate" aria-labelledby="recreate-title">
+<section class="lt-trends lt-rail lt-rail-wide" id="recreate" aria-labelledby="recreate-title" data-trends>
   <div class="lt-trends-head">
     <h2 id="recreate-title">{title}</h2>
     <fieldset class="lt-tabs">
@@ -46,7 +47,7 @@ const modelName = (id: string) => CATALOG.models.find((model) => model.id === id
         const words = titles[clip.slug] ?? clip;
         return (
           <li data-tabs={tags.join(' ')}>
-            <ClipTile clip={{ ...clip, preview: clip.medium ?? clip.preview }} title="" sound soundLabel={`${soundLabel}: ${words.title}`} />
+            <ClipTile clip={{ ...clip, preview: clip.medium ?? clip.preview }} title="" name={words.title} sound soundLabel={`${soundLabel}: ${words.title}`} />
             <a class="lt-btn lt-trends-recreate" href={recreateHref(clip)}>
               {recreate}
               <span class="lt-sr-only">: {words.title}</span>
@@ -62,12 +63,13 @@ const modelName = (id: string) => CATALOG.models.find((model) => model.id === id
 
 <style>
   .lt-trends-head {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--lt-space-4);
-    margin-bottom: var(--lt-space-6);
+    margin-bottom: 4rem;
   }
 
   .lt-trends h2 {
@@ -75,6 +77,7 @@ const modelName = (id: string) => CATALOG.models.find((model) => model.id === id
   }
 
   .lt-tabs {
+    position: relative;
     display: flex;
     margin: 0;
     padding: 0.25rem;
@@ -100,6 +103,8 @@ const modelName = (id: string) => CATALOG.models.find((model) => model.id === id
   }
 
   .lt-tabs span {
+    position: relative;
+    z-index: 1;
     display: grid;
     place-items: center;
     min-height: 2.25rem;
@@ -130,6 +135,8 @@ const modelName = (id: string) => CATALOG.models.find((model) => model.id === id
   }
 
   .lt-trends ul {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: var(--lt-space-6) var(--lt-space-3);

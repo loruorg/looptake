@@ -8,23 +8,10 @@
  * the eyes lead and the face follows. Hover stretches it up, hover and keyboard focus make it
  * smile, press squashes it, and reduced motion shows the rest pose.
  *
- * The keyframes are computed here at build time and ship as static markup.
+ * The keyframes are computed here at build time and ship as static markup. The outline is in
+ * `lib/logo/shape.ts`; with a script, a solid Loopy of the same outline takes over (`lib/logo`).
  */
-type Pt = readonly [number, number];
-
-/** The rest outline: a move, then four cubics as control, control, anchor. */
-const REST: readonly Pt[] = [
-  [18.4, 3.8],
-  [26.2, 3.8], [30.9, 9], [30.9, 17.2],
-  [30.9, 25.4], [29.4, 28.1], [16, 28.1],
-  [2.8, 28.1], [1.1, 25.9], [1.1, 20.4],
-  [1.1, 13.4], [9.6, 3.8], [18.4, 3.8],
-];
-const FLOOR = 28.1;
-const MID: Pt = [16, 16.6];
-const HEIGHT = FLOOR - 3.8;
-/** Where the face sits on the body. */
-const FACE: Pt = [19.4, 14.6];
+import { FACE, FLOOR, HEIGHT, MID, REST, type Pt } from '../lib/logo/shape';
 
 const LOOP_S = 8;
 /** Sampled phases per loop; the morph is linear between them. */
@@ -133,6 +120,7 @@ const dur = `${LOOP_S}s`;
 
 <style>
   .lt-wordmark {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--lt-space-2);
@@ -146,6 +134,10 @@ const dur = `${LOOP_S}s`;
   }
   .lt-mark {
     overflow: visible;
+  }
+  /* The solid one stands in its place. */
+  .lt-wordmark[data-solid] .lt-mark {
+    visibility: hidden;
   }
   .lt-mark-body {
     fill: var(--lt-blob, #09090b);

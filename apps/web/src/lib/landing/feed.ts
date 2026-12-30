@@ -2,14 +2,21 @@
  * The hero feed: one clip in the middle, its neighbours beside it, and a swipe to the next one every
  * few seconds. Each card carries `data-place`, its distance from the middle, and the stylesheet
  * moves it. A tap on a neighbour brings it to the middle. With sound on, a clip plays to its end and
- * then the feed swipes on.
+ * then the feed swipes on; `sound.ts` owns the sound.
  *
  * It waits while the pointer is over it, while it is paused, off screen or in a hidden tab. Under
  * reduced motion or Save-Data nothing plays by itself: the visitor taps.
  */
 import { prefersReducedMotion } from '../motion';
+import { sound, type Source } from './sound';
 
 const STAY_MS = 6500;
+
+/** What `lt-feed` tells the characters: how many cards the feed moved, and who moved it. */
+export interface FeedMove {
+  readonly steps: number;
+  readonly asked: boolean;
+}
 
 /** The signed distance from `at` to `index` around a ring of `count`: -3 to 3 for seven cards. */
 export function placeOf(index: number, at: number, count: number): number {
@@ -34,18 +41,18 @@ export function startFeed(): void {
   const reach = small ? 1 : 2;
 
   let at = 0;
-  let loud = false;
   let paused = still;
   let hovered = false;
   let onScreen = false;
   let timer = 0;
 
   const running = () => onScreen && !document.hidden;
+  const loud = () => sound.has(cards[at]);
 
   const schedule = () => {
     clearTimeout(timer);
-    if (paused || hovered || loud || !running()) return;
-    timer = window.setTimeout(() => go(at + 1), STAY_MS);
+    if (paused || hovered || loud() || !running()) return;
+    timer = window.setTimeout(() => go(at + 1, false), STAY_MS);
   };
 
   const play = (video: HTMLVideoElement) => {
@@ -54,26 +61,26 @@ export function startFeed(): void {
   };
 
   const sync = () => {
-    cards.forEach((card, index) => {
-      const video = videos[index];
-      const place = placeOf(index, at, cards.length);
-      const active = place === 0;
-      if (active && loud) {
-        const full = video.dataset.full ?? '';
-        if (video.getAttribute('src') !== full) video.src = full;
-        video.muted = false;
-        video.loop = false;
-      } else {
-        video.muted = true;
-        video.loop = true;
-      }
-      if (running() && Math.abs(place) <= reach && (!paused || (active && loud))) play(video);
-      else video.pause();
+    cards.forEach((_, index) => {
+      if (running() && !paused && Math.abs(placeOf(index, at, cards.length)) <= reach) play(videos[index]);
+      else videos[index].pause();
     });
     schedule();
   };
 
-  const go = (next: number) => {
+  const sources = cards.map((card, index): Source => ({
+    host: card,
+    preview: videos[index],
+    full: videos[index].dataset.full ?? '',
+    title: card.dataset.title ?? '',
+    ready: () => index === at && !paused,
+    ended: () => index === at && go(at + 1, false),
+  }));
+  sources.forEach(sound.add);
+
+  const go = (next: number, asked: boolean) => {
+    const heard = loud();
+    const steps = placeOf(((next % cards.length) + cards.length) % cards.length, at, cards.length);
     at = ((next % cards.length) + cards.length) % cards.length;
     cards.forEach((card, index) => {
       const place = placeOf(index, at, cards.length);
@@ -84,33 +91,34 @@ export function startFeed(): void {
     });
     chats.forEach((chat, index) => (chat.hidden = index !== at));
     chrome.dataset.network = cards[at].dataset.network;
-    if (loud) videos[at].currentTime = 0;
+    if (heard) sound.hear(sources[at], 0);
     sync();
-  };
-
-  const setLoud = (on: boolean) => {
-    loud = on;
-    soundButton.setAttribute('aria-pressed', String(on));
-    feed.toggleAttribute('data-loud', on);
-    if (on) videos[at].currentTime = 0;
-    sync();
+    feed.dispatchEvent(new CustomEvent<FeedMove>('lt-feed', { detail: { steps, asked } }));
   };
 
   const setPaused = (on: boolean) => {
     paused = on;
     pauseButton.setAttribute('aria-pressed', String(on));
     feed.toggleAttribute('data-paused', on);
-    if (on && loud) return setLoud(false);
+    if (on && loud()) sound.hush();
     sync();
   };
 
+  const toggle = () => {
+    if (paused && !still) setPaused(false);
+    sound.toggle(sources[at]);
+  };
   cards.forEach((card, index) => {
     videos[index].addEventListener('playing', () => (videos[index].dataset.on = ''), { once: true });
-    videos[index].addEventListener('ended', () => index === at && loud && go(at + 1));
-    card.addEventListener('click', () => (index === at ? setLoud(!loud) : go(index)));
+    card.addEventListener('click', () => (index === at ? toggle() : go(index, true)));
   });
-  soundButton.addEventListener('click', () => setLoud(!loud));
+  soundButton.addEventListener('click', toggle);
   pauseButton.addEventListener('click', () => setPaused(!paused));
+  document.addEventListener('lt-sound', () => {
+    soundButton.setAttribute('aria-pressed', String(loud()));
+    feed.toggleAttribute('data-loud', loud());
+    schedule();
+  });
 
   if (matchMedia('(hover: hover)').matches) {
     feed.addEventListener('pointerenter', () => ((hovered = true), schedule()));
@@ -120,7 +128,7 @@ export function startFeed(): void {
   feed.addEventListener('touchstart', (event) => (touch = event.touches[0].clientX), { passive: true });
   feed.addEventListener('touchend', (event) => {
     const moved = event.changedTouches[0].clientX - touch;
-    if (Math.abs(moved) > 40) go(at + (moved < 0 ? 1 : -1));
+    if (Math.abs(moved) > 40) go(at + (moved < 0 ? 1 : -1), true);
   });
 
   feed.toggleAttribute('data-paused', paused);
@@ -130,8 +138,7 @@ export function startFeed(): void {
     new IntersectionObserver(
       ([entry]) => {
         onScreen = entry.isIntersecting;
-        if (!onScreen && loud) setLoud(false);
-        else sync();
+        sync();
       },
       { threshold: 0.2 },
     ).observe(feed);

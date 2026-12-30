@@ -1,0 +1,38 @@
+---
+/**
+ * A story that is not on the home page, in the episode section as a storyboard. Only the dev server
+ * has this page: the built site has no path for it.
+ */
+import Base from '../../layouts/Base.astro';
+import Timeline from '../../components/site/Timeline.astro';
+import SoundControl from '../../components/site/SoundControl.astro';
+import { EPISODES, LIVE_EPISODE, type EpisodeId } from '../../data/episodes';
+import { t } from '../../i18n';
+
+export function getStaticPaths() {
+  if (import.meta.env.PROD) return [];
+  return (Object.keys(EPISODES) as EpisodeId[]).filter((id) => id !== LIVE_EPISODE).map((episode) => ({ params: { episode } }));
+}
+
+const episode = EPISODES[Astro.params.episode as EpisodeId];
+const k = t('en').home;
+const words = k.story.episodes[episode.id];
+---
+
+<Base title={`Storyboard: ${words.title}`} description="A story preview for the home page. It is not part of the site." noindex noCta>
+  <section class="lt-rail lt-rail-wide" style="padding-block: 5rem">
+    <h1 style="font-size: var(--lt-step-display); margin: 0 0 2rem">{k.story.title}</h1>
+    <Timeline episode={episode} title={words.title} idea={words.idea} tracks={k.story.tracks} play={k.story.play} playLabel={k.story.pause} soundLabel={k.sound.label} />
+  </section>
+  <SoundControl label={k.sound.page} />
+</Base>
+
+<script>
+  import { startMedia } from '../../lib/landing/media';
+  import { startSound } from '../../lib/landing/sound';
+  import { startGags } from '../../lib/landing/gags';
+
+  startMedia();
+  startSound();
+  startGags();
+</script>

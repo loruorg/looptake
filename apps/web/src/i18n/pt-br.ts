@@ -259,6 +259,7 @@ export const ptBr: Dict = {
     },
     sound: {
       label: 'Som',
+      page: 'Som da página inteira',
       hint: 'Toque num clipe para ouvir.',
     },
     fan: 'Todos os clipes são feitos com IA. As garotas de anime são personagens de fãs, sem ligação com os criadores dos modelos.',
@@ -272,12 +273,19 @@ export const ptBr: Dict = {
     story: {
       title: 'Uma ideia, um episódio pronto',
       lede: 'O Looptake escreve o roteiro, mantém o elenco, filma cada cena e coloca a música e as legendas. Você aprova cada etapa.',
-      idea: 'Cinco garotas de anime roubam um depósito de arroz. Filme cada cena com uma câmera diferente.',
+      episodes: {
+        'rice-job': { title: 'The rice job', idea: 'Cinco garotas de anime roubam um depósito de arroz. Filme cada cena com uma câmera diferente.' },
+        'drop-it': { title: 'Drop it', idea: 'Cinco garotas de anime roubam um osso de um museu. O resto do dinossauro quer o osso de volta. Filme cada cena com uma câmera diferente.' },
+        'one-more-try': { title: 'One more try', idea: 'Quatro garotas de anime tentam tirar a amiga de uma máquina de pegar bichinhos. Filme cada cena com uma câmera diferente.' },
+      },
       tracks: { cast: 'Elenco', scenes: 'Cenas', voices: 'Vozes', music: 'Música' },
       play: 'Reproduzir a partir da cena {n}',
+      pause: 'Pausar',
     },
     studio: {
       title: 'O estúdio',
+      pick: 'Personagem',
+      turn: 'Girar o personagem',
       items: {
         cast: { title: 'O mesmo elenco em cada tomada', body: 'Salve um personagem uma vez. Escreva @ e o nome em qualquer prompt.' },
         moves: { title: '{count} movimentos de câmera', body: 'Escolha um. Sem prompt.' },
@@ -302,7 +310,7 @@ export const ptBr: Dict = {
       title: 'Deixe seu agente dirigir',
       lede: 'Conecte o Claude, o Cursor ou qualquer cliente MCP. Ele inicia a produção, roda cada etapa e espera a sua aprovação.',
       cta: 'Conectar um agente',
-      ask: 'Faça o episódio 2 de The rice job. Pare no storyboard.',
+      ask: 'Faça o episódio 2 de {title}. Pare no storyboard.',
       reply: 'O storyboard está pronto. Aprove e eu filmo as tomadas.',
       example: 'Exemplo',
     },

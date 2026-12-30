@@ -140,6 +140,8 @@ export const en = {
     },
     sound: {
       label: 'Sound',
+      /** The button that stays in the corner. */
+      page: 'Sound for the whole page',
       hint: 'Tap a clip for sound.',
     },
     /** Under the hero feed. */
@@ -154,12 +156,20 @@ export const en = {
     story: {
       title: 'One idea, a finished episode',
       lede: 'Looptake writes the script, keeps the cast, shoots each scene and adds the music and the captions. You approve each stage.',
-      idea: 'Five anime girls rob a rice warehouse. Film every scene with a different camera.',
+      /** By episode id (`data/episodes.ts`). The titles stay in English. */
+      episodes: {
+        'rice-job': { title: 'The rice job', idea: 'Five anime girls rob a rice warehouse. Film every scene with a different camera.' },
+        'drop-it': { title: 'Drop it', idea: 'Five anime girls steal a bone from a museum. The rest of the dinosaur wants it back. Film every scene with a different camera.' },
+        'one-more-try': { title: 'One more try', idea: 'Four anime girls try to win their friend back from an arcade claw machine. Film every scene with a different camera.' },
+      },
       tracks: { cast: 'Cast', scenes: 'Scenes', voices: 'Voices', music: 'Music' },
       play: 'Play from scene {n}',
+      pause: 'Pause',
     },
     studio: {
       title: 'The studio',
+      pick: 'Character',
+      turn: 'Turn the character',
       items: {
         cast: { title: 'The same cast in every shot', body: 'Save a character once. Write @ and the name in any prompt.' },
         moves: { title: '{count} camera moves', body: 'Pick one. No prompt needed.' },
@@ -184,7 +194,7 @@ export const en = {
       title: 'Let your agent direct',
       lede: 'Connect Claude, Cursor or any MCP client. It starts the production, runs each stage and waits for your approval.',
       cta: 'Connect an agent',
-      ask: 'Make episode 2 of The rice job. Stop at the storyboard.',
+      ask: 'Make episode 2 of {title}. Stop at the storyboard.',
       reply: 'The storyboard is ready. Approve it and I shoot the takes.',
       example: 'Example',
     },

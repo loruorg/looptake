@@ -3,7 +3,8 @@
  * An agent at work, as a short exchange: the ask, the tools it calls, the storyboard it stops at.
  * The tool names are the MCP server's own.
  */
-import { EPISODE } from '../../data/home';
+import Board from './Board.astro';
+import { EPISODE } from '../../data/episodes';
 
 interface Props {
   ask: string;
@@ -14,7 +15,7 @@ interface Props {
 
 const { ask, reply, example } = Astro.props;
 const CALLS = ['looptake_list_series', 'looptake_create_production', 'looptake_get_production'];
-const BOARDS = EPISODE.scenes.slice(0, 4).map((scene) => scene.still);
+const BOARDS = EPISODE.scenes.slice(0, 4);
 ---
 
 <figure class="lt-agent" data-reveal>
@@ -23,8 +24,8 @@ const BOARDS = EPISODE.scenes.slice(0, 4).map((scene) => scene.still);
     {CALLS.map((name) => <li><code>{name}</code></li>)}
   </ul>
   <p class="lt-agent-reply">{reply}</p>
-  <div class="lt-agent-boards">
-    {BOARDS.map((src) => <img src={src} alt="" width="270" height="480" loading="lazy" decoding="async" />)}
+  <div class="lt-agent-boards" data-boards>
+    {BOARDS.map(({ still, board }) => <span>{still ? <img src={still} alt="" width="270" height="480" loading="lazy" decoding="async" /> : board && <Board board={board} />}</span>)}
   </div>
   <figcaption>{example}</figcaption>
 </figure>
@@ -71,16 +72,25 @@ const BOARDS = EPISODE.scenes.slice(0, 4).map((scene) => scene.still);
   }
 
   .lt-agent-boards {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(0.375rem, 0.2rem + 0.6vw, 0.75rem);
   }
 
+  .lt-agent-boards > span {
+    position: relative;
+    display: block;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--lt-radius-sm);
+    overflow: hidden;
+  }
+
   .lt-agent-boards img {
     display: block;
     width: 100%;
-    height: auto;
-    border-radius: var(--lt-radius-sm);
+    height: 100%;
+    object-fit: cover;
   }
 
   .lt-agent figcaption {
@@ -90,10 +100,10 @@ const BOARDS = EPISODE.scenes.slice(0, 4).map((scene) => scene.still);
 
   /* The exchange plays once, in order, when it comes on screen. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(.lt-js) .lt-agent:not([data-in]) :is(p, li, img) {
+    :global(.lt-js) .lt-agent:not([data-in]) :is(p, li, .lt-agent-boards > span) {
       opacity: 0;
     }
-    .lt-agent[data-in] :is(p, li, img) {
+    .lt-agent[data-in] :is(p, li, .lt-agent-boards > span) {
       animation: lt-agent-say 480ms var(--lt-ease-enter) var(--at, 0ms) backwards;
     }
     .lt-agent-calls li {
@@ -108,16 +118,16 @@ const BOARDS = EPISODE.scenes.slice(0, 4).map((scene) => scene.still);
     .lt-agent .lt-agent-reply {
       --at: 2000ms;
     }
-    .lt-agent-boards img {
+    .lt-agent-boards > span {
       --at: 2300ms;
     }
-    .lt-agent-boards img:nth-child(2) {
+    .lt-agent-boards > span:nth-child(2) {
       --at: 2400ms;
     }
-    .lt-agent-boards img:nth-child(3) {
+    .lt-agent-boards > span:nth-child(3) {
       --at: 2500ms;
     }
-    .lt-agent-boards img:nth-child(4) {
+    .lt-agent-boards > span:nth-child(4) {
       --at: 2600ms;
     }
   }

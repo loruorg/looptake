@@ -253,6 +253,7 @@ export const de: Dict = {
     },
     sound: {
       label: 'Ton',
+      page: 'Ton für die ganze Seite',
       hint: 'Tippe auf einen Clip für Ton.',
     },
     fan: 'Jeder Clip ist mit KI gemacht. Die Anime-Mädchen sind Fan-Figuren ohne Verbindung zu den Modellherstellern.',
@@ -266,12 +267,19 @@ export const de: Dict = {
     story: {
       title: 'Eine Idee, eine fertige Folge',
       lede: 'Looptake schreibt das Skript, behält die Besetzung, dreht jede Szene und legt Musik und Untertitel dazu. Du gibst jede Phase frei.',
-      idea: 'Fünf Anime-Mädchen rauben ein Reislager aus. Filme jede Szene mit einer anderen Kamera.',
+      episodes: {
+        'rice-job': { title: 'The rice job', idea: 'Fünf Anime-Mädchen rauben ein Reislager aus. Filme jede Szene mit einer anderen Kamera.' },
+        'drop-it': { title: 'Drop it', idea: 'Fünf Anime-Mädchen klauen einen Knochen aus einem Museum. Der Rest des Dinosauriers will ihn zurück. Filme jede Szene mit einer anderen Kamera.' },
+        'one-more-try': { title: 'One more try', idea: 'Vier Anime-Mädchen wollen ihre Freundin aus einem Greifautomaten zurückgewinnen. Filme jede Szene mit einer anderen Kamera.' },
+      },
       tracks: { cast: 'Besetzung', scenes: 'Szenen', voices: 'Stimmen', music: 'Musik' },
       play: 'Ab Szene {n} abspielen',
+      pause: 'Pause',
     },
     studio: {
       title: 'Das Studio',
+      pick: 'Figur',
+      turn: 'Figur drehen',
       items: {
         cast: { title: 'Dieselbe Besetzung in jedem Shot', body: 'Speichere eine Figur einmal. Schreib @ und den Namen in einen Prompt.' },
         moves: { title: '{count} Kamerafahrten', body: 'Such eine aus. Ganz ohne Prompt.' },
@@ -296,7 +304,7 @@ export const de: Dict = {
       title: 'Lass deinen Agenten Regie führen',
       lede: 'Verbinde Claude, Cursor oder einen anderen MCP-Client. Er startet die Produktion, führt jede Phase aus und wartet auf deine Freigabe.',
       cta: 'Agenten verbinden',
-      ask: 'Mach Folge 2 von The rice job. Stopp beim Storyboard.',
+      ask: 'Mach Folge 2 von {title}. Stopp beim Storyboard.',
       reply: 'Das Storyboard ist fertig. Gib es frei, dann drehe ich die Takes.',
       example: 'Beispiel',
     },

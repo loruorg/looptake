@@ -14,11 +14,14 @@ interface Props {
   speed?: number;
   label: string;
   tilt?: boolean;
-  /** Offer sound on tap; pass the speaker button's name. */
+  /** Offer sound on tap; pass the speaker button's name. Every copy of a clip has its own speaker. */
   soundLabel?: string;
+  /** Clip titles in the page's language, by slug. */
+  titles?: Readonly<Record<string, { title: string }>>;
 }
 
-const { rows, speed = 90, label, tilt = false, soundLabel } = Astro.props;
+const { rows, speed = 90, label, tilt = false, soundLabel, titles = {} } = Astro.props;
+const nameOf = (clip: ShowcaseClip) => titles[clip.slug]?.title ?? clip.title;
 ---
 
 <div class:list={['lt-wall', tilt && 'lt-wall-tilt']} role="region" aria-label={label} style={`--lt-wall-speed: ${speed}s`}>
@@ -28,10 +31,10 @@ const { rows, speed = 90, label, tilt = false, soundLabel } = Astro.props;
       .map((row, i) => (
         <div class="lt-wall-row" data-reverse={i % 2 ? '' : undefined}>
           {row.map((clip) => (
-            <ClipTile clip={clip} title="" sound={Boolean(soundLabel)} soundLabel={soundLabel} />
+            <ClipTile clip={clip} title="" name={nameOf(clip)} sound={Boolean(soundLabel)} soundLabel={`${soundLabel}: ${nameOf(clip)}`} />
           ))}
           {row.map((clip) => (
-            <ClipTile clip={clip} title="" copy />
+            <ClipTile clip={clip} title="" name={nameOf(clip)} sound={Boolean(soundLabel)} copy />
           ))}
         </div>
       ))

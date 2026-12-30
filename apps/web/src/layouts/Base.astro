@@ -140,6 +140,10 @@ const jsonLd = graph([
     <LangSuggest />
     <script>
       import '../lib/reveal';
+      import { startLogo } from '../lib/logo';
+
+      if (document.readyState === 'complete') startLogo();
+      else addEventListener('load', startLogo, { once: true });
     </script>
 
     {/* JSON-LD sits in body so the stylesheet links come first in head. */}

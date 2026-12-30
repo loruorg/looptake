@@ -226,6 +226,7 @@ export const zhCn: Dict = {
     },
     sound: {
       label: '声音',
+      page: '整页声音',
       hint: '点一下听声音。',
     },
     fan: '所有短片均由 AI 制作。这些动漫女孩是同人角色，与模型厂商无关。',
@@ -239,12 +240,19 @@ export const zhCn: Dict = {
     story: {
       title: '一个点子，一集成片',
       lede: 'Looptake 写剧本、保持角色一致、拍摄每个场景，并加上音乐和字幕。每个阶段由你批准。',
-      idea: '五个动漫女孩抢劫大米仓库。每个场景用不同的摄像机拍。',
+      episodes: {
+        'rice-job': { title: 'The rice job', idea: '五个动漫女孩抢劫大米仓库。每个场景用不同的摄像机拍。' },
+        'drop-it': { title: 'Drop it', idea: '五个动漫女孩从博物馆偷走一根骨头，恐龙剩下的骨架追了上来。每个场景用不同的摄像机拍。' },
+        'one-more-try': { title: 'One more try', idea: '四个动漫女孩想把朋友从抓娃娃机里救出来。每个场景用不同的摄像机拍。' },
+      },
       tracks: { cast: '角色', scenes: '场景', voices: '配音', music: '音乐' },
       play: '从场景 {n} 播放',
+      pause: '暂停',
     },
     studio: {
       title: '工作室',
+      pick: '角色',
+      turn: '转动角色',
       items: {
         cast: { title: '每个镜头都是同一批角色', body: '角色只需保存一次。在提示词里写 @ 加名字即可。' },
         moves: { title: '{count} 种运镜', body: '选一个就行，不用写提示词。' },
@@ -269,7 +277,7 @@ export const zhCn: Dict = {
       title: '让你的智能体来导演',
       lede: '连接 Claude、Cursor 或任何 MCP 客户端。它会启动制作、执行每个阶段，并等你批准。',
       cta: '连接智能体',
-      ask: '制作《The rice job》第 2 集。到分镜就停。',
+      ask: '制作《{title}》第 2 集。到分镜就停。',
       reply: '分镜做好了。你批准后，我就开始拍摄。',
       example: '示例',
     },

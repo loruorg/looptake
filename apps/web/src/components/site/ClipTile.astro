@@ -2,7 +2,8 @@
 /**
  * One clip: the poster at once, the silent preview when it nears the screen (or on hover). With
  * `sound`, a clip that has sound gets a speaker button: a tap plays it with sound, and once sound
- * is on, hovering another clip moves the sound there. `lib/landing/media.ts` plays it.
+ * is on, hovering another clip moves the sound there. `lib/landing/media.ts` plays the preview and
+ * `lib/landing/sound.ts` the sound.
  */
 import type { ShowcaseClip } from '../../data/showcase';
 
@@ -21,16 +22,18 @@ interface Props {
   eager?: boolean;
   /** For the likely largest paint: its poster loads before the other images. */
   priority?: boolean;
-  /** A copy for a drifting wall: hidden from assistive tech and from reduced motion. */
+  /** A copy for a drifting wall: hidden from assistive tech, from the keyboard and from reduced motion. */
   copy?: boolean;
+  /** The clip's name in the page's language, for the page's sound control. */
+  name?: string;
   /** Offer the clip's sound. The page must run `startSound`. */
   sound?: boolean;
   /** The speaker button's names, in the page's language. */
   soundLabel?: string;
 }
 
-const { clip, label, title = clip.title, meta, href, play = 'view', eager = false, priority = false, copy = false, sound = false, soundLabel = 'Sound' } = Astro.props;
-const audible = sound && !clip.silent && !copy;
+const { clip, label, title = clip.title, meta, href, play = 'view', eager = false, priority = false, copy = false, sound = false, soundLabel = 'Sound', name = clip.title } = Astro.props;
+const audible = sound && !clip.silent;
 ---
 
 <figure
@@ -38,7 +41,9 @@ const audible = sound && !clip.silent && !copy;
   data-hover-host
   data-aspect={clip.aspect}
   data-copy={copy ? '' : undefined}
+  data-clip={clip.slug}
   data-sound-host={audible ? '' : undefined}
+  data-title={audible ? name : undefined}
   aria-hidden={copy ? 'true' : undefined}>
   <img src={clip.thumb} alt={clip.hook} width="360" height={clip.aspect === '16:9' ? 203 : clip.aspect === '1:1' ? 360 : 640} loading={eager || priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
   <video
@@ -65,7 +70,7 @@ const audible = sound && !clip.silent && !copy;
   {href && !copy && <a class="lt-tile-link" href={href} aria-label={title || clip.hook}></a>}
   {
     audible && (
-      <button class="lt-tile-sound" type="button" data-sound aria-pressed="false" aria-label={soundLabel}>
+      <button class="lt-tile-sound" type="button" data-sound aria-pressed="false" aria-label={copy ? undefined : soundLabel} tabindex={copy ? -1 : undefined}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
           <path class="lt-sound-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />

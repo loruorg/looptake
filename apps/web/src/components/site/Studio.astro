@@ -1,9 +1,14 @@
 ---
-/** What the studio does, as six moving pictures: each tile shows its feature at work. */
+/**
+ * What the studio does, as six tiles. In each one a character meets the feature: she turns on the
+ * sheet, a camera move flies round her, an effect hits her (`lib/landing/gags/studio.ts`).
+ */
+import Chibi from '../cast/Chibi.astro';
 import ClipTile from './ClipTile.astro';
 import ClipWall from './ClipWall.astro';
-import { STUDIO } from '../../data/home';
+import { CAST, CAST_IDS, STUDIO } from '../../data/home';
 import { IMAGE_COMPARE, IMAGE_COMPARE_PROMPT } from '../../data/showcase';
+import { ART } from '../../lib/cast/art.gen';
 import { fmt } from '../../i18n';
 
 interface Item {
@@ -14,50 +19,92 @@ interface Item {
 interface Props {
   title: string;
   items: Record<'cast' | 'moves' | 'dub' | 'compare' | 'effects' | 'ads', Item>;
+  /** The names of the two controls of the sheet: who, and which side. */
+  pick: string;
+  turn: string;
+  soundLabel: string;
+  titles: Readonly<Record<string, { title: string }>>;
 }
 
-const { title, items } = Astro.props;
+const { title, items, pick, turn, soundLabel, titles } = Astro.props;
 const { counts } = STUDIO;
+const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallback;
 ---
 
-<section class="lt-studio lt-rail lt-rail-wide" id="studio" aria-labelledby="studio-title">
+<section class="lt-studio lt-rail lt-rail-wide" id="studio" aria-labelledby="studio-title" data-studio>
   <h2 id="studio-title">{title}</h2>
   <ul role="list">
     <li data-tile="cast">
       <div class="lt-studio-words"><h3>{items.cast.title}</h3><p>{items.cast.body}</p></div>
-      <div class="lt-studio-cast" data-reveal>
-        <img src={STUDIO.sheet} alt="" width="1100" height="614" loading="lazy" decoding="async" />
-        {STUDIO.castClips.map((clip) => <ClipTile clip={clip} title="" />)}
+      <div class="lt-sheet" data-sheet>
+        <div class="lt-sheet-stage" data-sheet-stage>
+          <Chibi pose="deepseek/front" part="sheet" class="lt-sheet-cast" />
+        </div>
+        <div class="lt-sheet-shots" data-sheet-shots>
+          {
+            CAST_IDS.map((id) => {
+              const [width, height] = ART[`${id}/scene`];
+              return <img src={`/media/cast/${id}/scene.webp`} alt="" data-shot={id} width={width} height={height} loading="lazy" decoding="async" />;
+            })
+          }
+        </div>
+        <fieldset class="lt-sheet-pick">
+          <legend class="lt-sr-only">{pick}</legend>
+          {
+            CAST_IDS.map((id, i) => (
+              <label>
+                <input type="radio" name="sheet" value={id} checked={i === 0} />
+                <img src={CAST[id].face} alt={CAST[id].name} width="192" height="192" loading="lazy" decoding="async" />
+              </label>
+            ))
+          }
+        </fieldset>
+        <input class="lt-sheet-turn" type="range" min="0" max="360" step="15" value="0" aria-label={turn} data-sheet-turn />
       </div>
     </li>
     <li data-tile="moves">
       <a class="lt-studio-words" href="/camera-moves"><h3>{fmt(items.moves.title, { count: counts.moves })}</h3><p>{items.moves.body}</p></a>
       <div class="lt-studio-moves">
-        {STUDIO.moves.map((move) => move.clip && <ClipTile clip={move.clip} title={move.name} />)}
+        <Chibi pose="gemini/cheer" part="moves" class="lt-studio-gemini" />
+        {
+          STUDIO.moves.map(
+            (move) => move.clip && <div data-move={move.href.split('/').pop()}><ClipTile clip={move.clip} title={move.name} sound soundLabel={`${soundLabel}: ${move.name}`} /></div>,
+          )
+        }
       </div>
     </li>
     <li data-tile="dub">
       <div class="lt-studio-words"><h3>{items.dub.title}</h3><p>{items.dub.body}</p></div>
       <div class="lt-studio-dub">
-        <ClipTile clip={{ ...STUDIO.dub, preview: STUDIO.dub.medium ?? STUDIO.dub.preview }} title="" />
-        <div class="lt-studio-lines" aria-hidden="true">
+        <Chibi pose="claude/push" part="dub" class="lt-studio-claude" />
+        <ClipTile clip={{ ...STUDIO.dub, preview: STUDIO.dub.medium ?? STUDIO.dub.preview }} title="" sound soundLabel={`${soundLabel}: ${nameOf(STUDIO.dub.slug, STUDIO.dub.title)}`} name={nameOf(STUDIO.dub.slug, STUDIO.dub.title)} />
+        <div class="lt-studio-lines" data-dub-lines aria-hidden="true">
           {STUDIO.dubLines.map(({ lang, text }, i) => <span lang={lang} style={`--i: ${i}`}>{text}</span>)}
         </div>
       </div>
     </li>
     <li data-tile="compare">
       <div class="lt-studio-words"><h3>{items.compare.title}</h3><p>{items.compare.body}</p></div>
-      <div class="lt-studio-compare" role="img" aria-label={IMAGE_COMPARE_PROMPT}>
+      <div class="lt-studio-compare" role="img" aria-label={IMAGE_COMPARE_PROMPT} data-compare>
         {IMAGE_COMPARE.map((image) => <img src={image.thumb} alt="" width="512" height="512" loading="lazy" decoding="async" />)}
+        <Chibi pose="gpt/sit" part="compare" class="lt-studio-gpt" />
       </div>
     </li>
     <li data-tile="effects">
       <a class="lt-studio-words" href="/effects"><h3>{fmt(items.effects.title, { apps: counts.apps, effects: counts.effects })}</h3><p>{items.effects.body}</p></a>
-      <ClipWall rows={[STUDIO.effects]} label={fmt(items.effects.title, { apps: counts.apps, effects: counts.effects })} speed={46} />
+      <div class="lt-studio-effects">
+        <Chibi pose="deepseek/stand" part="effects" class="lt-studio-deepseek" />
+        <ClipWall rows={[STUDIO.effects]} label={fmt(items.effects.title, { apps: counts.apps, effects: counts.effects })} speed={46} soundLabel={soundLabel} titles={titles} />
+      </div>
     </li>
     <li data-tile="ads">
       <a class="lt-studio-words" href="/use-cases/ai-ugc-ads"><h3>{items.ads.title}</h3><p>{items.ads.body}</p></a>
-      <ClipTile clip={{ ...STUDIO.ad, preview: STUDIO.ad.medium ?? STUDIO.ad.preview }} title="" />
+      <div class="lt-studio-ad" data-ad>
+        <div data-ad-frame>
+          <ClipTile clip={{ ...STUDIO.ad, preview: STUDIO.ad.medium ?? STUDIO.ad.preview }} title="" sound soundLabel={`${soundLabel}: ${nameOf(STUDIO.ad.slug, STUDIO.ad.title)}`} name={nameOf(STUDIO.ad.slug, STUDIO.ad.title)} />
+        </div>
+        <Chibi pose="gpt/push" part="ad" hidden flip class="lt-studio-pusher" />
+      </div>
     </li>
   </ul>
 </section>
@@ -78,6 +125,7 @@ const { counts } = STUDIO;
   .lt-studio > ul > li {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     gap: var(--lt-space-5);
     min-width: 0;
@@ -128,47 +176,142 @@ const { counts } = STUDIO;
     color: var(--lt-ink-dim);
   }
 
-  /* The sheet on top, and the clips made from it fanned out below. */
-  .lt-studio-cast {
+  /* The sheet: she turns on the left, and the shot made from her drawing is on the right. */
+  .lt-sheet {
     position: relative;
+    min-height: 0;
   }
 
-  .lt-studio-cast > img {
-    width: min(70%, 24rem);
-    border-radius: var(--lt-radius);
-  }
-
-  .lt-studio-cast > :global(.lt-tile) {
+  .lt-sheet-stage {
     position: absolute;
-    bottom: -3.5rem;
-    width: clamp(7rem, 24%, 9.5rem);
-    transform-origin: 50% 120%;
+    inset: 0 42% 3.75rem 0;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .lt-sheet-stage:active {
+    cursor: grabbing;
+  }
+
+  .lt-sheet-stage > :global(.lt-sheet-cast) {
+    --stand: clamp(12.5rem, 11rem + 4vw, 15.5rem);
+    left: 50%;
+    bottom: 0.5rem;
+  }
+
+  .lt-sheet-shots {
+    position: absolute;
+    inset: -4.25rem 0 0 auto;
+    width: min(42%, 15.5rem);
+    aspect-ratio: 3 / 4;
+    margin-block: auto;
+    border-radius: var(--lt-radius);
+    overflow: hidden;
+    rotate: 3deg;
+    pointer-events: none;
+  }
+
+  .lt-sheet-shots img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    visibility: hidden;
+  }
+
+  .lt-sheet:not(:has(input:checked)) [data-shot='deepseek'],
+  .lt-sheet:has([value='deepseek']:checked) [data-shot='deepseek'],
+  .lt-sheet:has([value='claude']:checked) [data-shot='claude'],
+  .lt-sheet:has([value='gpt']:checked) [data-shot='gpt'],
+  .lt-sheet:has([value='gemini']:checked) [data-shot='gemini'],
+  .lt-sheet:has([value='grok']:checked) [data-shot='grok'] {
+    visibility: visible;
+  }
+
+  .lt-sheet-pick {
+    position: absolute;
+    left: -0.375rem;
+    bottom: 0;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .lt-sheet-pick label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .lt-sheet-pick input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .lt-sheet-pick img {
+    width: 2.5rem;
+    height: 2.5rem;
     transition: transform var(--lt-dur-spring) var(--lt-ease-spring);
   }
 
-  .lt-studio-cast > :global(.lt-tile:nth-of-type(1)) {
-    right: 38%;
-    transform: rotate(-9deg);
+  .lt-sheet-pick label:has(input:checked) {
+    background: var(--lt-ink);
   }
 
-  .lt-studio-cast > :global(.lt-tile:nth-of-type(2)) {
-    right: 19%;
-    transform: translateY(-1rem);
+  .lt-sheet-pick label:has(input:focus-visible) {
+    outline: var(--lt-focus-width) solid var(--lt-focus-color);
+    outline-offset: 2px;
   }
 
-  .lt-studio-cast > :global(.lt-tile:nth-of-type(3)) {
-    right: 0;
-    transform: rotate(9deg);
+  .lt-sheet-pick label:hover img {
+    transform: translateY(-0.25rem) scale(1.08);
+  }
+
+  /* The keyboard's way to turn her. The pointer drags. */
+  .lt-sheet-turn {
+    position: absolute;
+    left: 15rem;
+    bottom: 0.75rem;
+    width: min(9rem, calc(58% - 15.5rem));
+    min-width: 0;
+    accent-color: var(--lt-ink);
   }
 
   .lt-studio-moves {
+    position: relative;
     display: grid;
     grid-template-rows: repeat(3, minmax(0, 1fr));
     gap: var(--lt-space-2);
   }
 
-  .lt-studio-moves > :global(.lt-tile) {
+  li[data-tile='moves'],
+  li[data-tile='compare'] {
+    gap: 4.25rem;
+  }
+
+  .lt-studio-moves > :global(.lt-studio-gemini) {
+    --stand: 6rem;
+    right: 4rem;
+    top: 0.1rem;
+    z-index: 3;
+  }
+
+  .lt-studio-moves > div {
+    min-height: 0;
+  }
+
+  .lt-studio-moves > div > :global(.lt-tile) {
     aspect-ratio: auto;
+    height: 100%;
   }
 
   .lt-studio-moves :global(figcaption) {
@@ -181,38 +324,66 @@ const { counts } = STUDIO;
     font-weight: 500;
   }
 
-  .lt-studio-dub,
-  li[data-tile='ads'] > :global(.lt-tile) {
+  /* The caption stands on the top edge of the clip, and Claude beside it. */
+  .lt-studio-dub {
     position: absolute;
-    inset: 7rem var(--lt-space-5) var(--lt-space-5);
-  }
-
-  .lt-studio-dub > :global(.lt-tile),
-  li[data-tile='ads'] > :global(.lt-tile) {
-    width: auto;
-    height: auto;
-    aspect-ratio: auto;
+    inset: 10.75rem var(--lt-space-5) var(--lt-space-5);
   }
 
   .lt-studio-dub > :global(.lt-tile) {
     height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .lt-studio-dub > :global(.lt-studio-claude) {
+    --stand: 5.5rem;
+    left: 0;
+    top: 0.1rem;
+    z-index: 3;
+  }
+
+  /* Beside the first line, until the script reads its width. */
+  .lt-studio-dub > :global(.lt-studio-claude:not([data-live])) {
+    left: 13.5rem;
+  }
+
+  .lt-studio-ad {
+    position: absolute;
+    inset: 7rem var(--lt-space-5) var(--lt-space-5);
+  }
+
+  .lt-studio-ad > div {
+    height: 100%;
+    margin-right: auto;
+  }
+
+  .lt-studio-ad > div > :global(.lt-tile) {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .lt-studio-ad > :global(.lt-studio-pusher) {
+    --stand: 8.5rem;
+    left: 0;
+    bottom: 0.4rem;
+    z-index: 3;
   }
 
   .lt-studio-lines span {
     position: absolute;
-    left: 50%;
-    top: var(--lt-space-4);
+    left: 0;
+    bottom: calc(100% + 1px);
+    z-index: 2;
     width: max-content;
-    max-width: calc(100% - 2rem);
-    padding: 0.5rem 0.875rem;
-    border-radius: 1.25rem;
-    background: #ffffff;
-    color: #000000;
-    font-size: var(--lt-step-ui);
+    max-width: calc(100% - 4rem);
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.875rem;
+    background: var(--lt-ink);
+    color: var(--lt-bg);
+    font-size: var(--lt-step-label);
     font-weight: 500;
     line-height: 1.3;
-    text-align: center;
-    transform: translateX(-50%);
+    transform-origin: 0 100%;
     opacity: 0;
   }
 
@@ -220,31 +391,36 @@ const { counts } = STUDIO;
     opacity: 1;
   }
 
-  /* Six languages, 1.6 s each. */
+  /* Six languages, 1.8 s each. */
   @media (prefers-reduced-motion: no-preference) {
     .lt-studio-lines span {
-      animation: lt-dub 9.6s calc(var(--i) * 1.6s) infinite both;
+      animation: lt-dub 10.8s calc(var(--i) * 1.8s) infinite both;
     }
   }
 
   @keyframes lt-dub {
     0% {
       opacity: 0;
-      transform: translateX(-50%) translateY(0.75rem) scale(0.8);
+      transform: scale(0.7, 0.4);
     }
-    2.5%,
-    15% {
+    1.2% {
       opacity: 1;
-      transform: translateX(-50%);
+      transform: scale(1.06, 1.1);
     }
-    17%,
+    2.6%,
+    16% {
+      opacity: 1;
+      transform: none;
+    }
+    16.6%,
     100% {
       opacity: 0;
-      transform: translateX(-50%) translateY(-0.5rem) scale(0.96);
+      transform: translateX(-0.75rem) scale(0.9);
     }
   }
 
   .lt-studio-compare {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
@@ -257,13 +433,54 @@ const { counts } = STUDIO;
     min-height: 0;
     object-fit: cover;
     border-radius: 0.625rem;
+    transition: transform var(--lt-dur-spring) var(--lt-ease-spring);
   }
 
-  li[data-tile='effects'] > :global(.lt-wall) {
+  .lt-studio-compare > :global(.lt-chibi > img) {
+    width: auto;
+    border-radius: 0;
+    object-fit: fill;
+  }
+
+  .lt-studio-compare > :global(.lt-studio-gpt) {
+    --stand: 5.5rem;
+    left: 76%;
+    top: 0.25rem;
+    z-index: 2;
+  }
+
+  /* She stands on the row of clips. The clip that passes under her feet hits her with its effect. */
+  .lt-studio-effects {
+    position: relative;
+    align-self: end;
     margin-inline: calc(-1 * var(--lt-space-5));
   }
 
+  .lt-studio-effects > :global(.lt-studio-deepseek) {
+    --stand: 8.75rem;
+    left: 80%;
+    top: 0.2rem;
+    z-index: 3;
+  }
+
+  li[data-tile='effects'] {
+    gap: 0;
+  }
+
+  li[data-tile='effects'] .lt-studio-words {
+    max-width: calc(100% - 9rem);
+  }
+
   li[data-tile='effects'] :global(.lt-wall-row > .lt-tile) {
-    width: 11.5rem;
+    width: 9.75rem;
+  }
+
+  @media (max-width: 71.99rem) {
+    .lt-sheet-turn {
+      display: none;
+    }
+    .lt-sheet-turn:focus-visible {
+      display: block;
+    }
   }
 </style>

@@ -1,0 +1,80 @@
+---
+/**
+ * The sound of the page: one button that stays in the corner. It starts the clip in the middle of the
+ * screen, names the clip that sounds, and turns everything off. `lib/landing/sound.ts` runs it.
+ */
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<button class="lt-page-sound" type="button" data-page-sound aria-pressed="false" aria-label={label}>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"></path>
+    <path class="lt-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    <path class="lt-off" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+  </svg>
+  <span data-page-sound-title aria-hidden="true"></span>
+</button>
+
+<style>
+  .lt-page-sound {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: var(--lt-space-2);
+    min-width: 3rem;
+    height: 3rem;
+    padding: 0 0.8125rem;
+    border: 0;
+    border-radius: var(--lt-radius-pill);
+    background: var(--lt-ink);
+    color: var(--lt-bg);
+    box-shadow: var(--lt-shadow-lift);
+    font-size: var(--lt-step-ui);
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform var(--lt-dur-fast) var(--lt-ease-move);
+  }
+
+  :global(html:not(.lt-js)) .lt-page-sound {
+    display: none;
+  }
+
+  .lt-page-sound:active {
+    transform: scale(0.95);
+  }
+
+  .lt-page-sound span {
+    max-width: 11rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lt-page-sound span:empty {
+    display: none;
+  }
+
+  .lt-page-sound[aria-pressed='false'] .lt-on,
+  .lt-page-sound[aria-pressed='true'] .lt-off {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-page-sound[aria-pressed='true'] .lt-on {
+      animation: lt-page-sound 700ms ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes lt-page-sound {
+    from {
+      opacity: 0.45;
+    }
+  }
+</style>

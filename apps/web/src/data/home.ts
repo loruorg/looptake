@@ -5,6 +5,7 @@
 import { APPS } from './apps';
 import { EFFECTS } from './effects';
 import { MOVE_PAGES, type PresetPage } from './presetPages';
+import type { CastId } from './episodes';
 import type { NetworkId } from './platforms';
 import { clipOf, type ShowcaseClip } from './showcase';
 
@@ -23,26 +24,17 @@ const clip = (slug: string): ShowcaseClip => {
 
 // ── the cast ──
 
-export type CastId = 'deepseek' | 'claude' | 'gpt' | 'gemini' | 'grok';
+export type { CastId };
 
 /** The fan characters. Their names stay as they are in every language. */
 export const CAST: Readonly<Record<CastId, { readonly name: string; readonly face: string }>> = {
-  deepseek: { name: 'DeepSeek-chan', face: '/media/cast/deepseek-face.webp' },
-  claude: { name: 'Claude-chan', face: '/media/cast/claude-face.webp' },
-  gpt: { name: 'GPT-chan', face: '/media/cast/gpt-face.webp' },
-  gemini: { name: 'Gemini-chan', face: '/media/cast/gemini-face.webp' },
-  grok: { name: 'Grok-chan', face: '/media/cast/grok-face.webp' },
+  deepseek: { name: 'DeepSeek-chan', face: '/media/cast/deepseek/avatar.webp' },
+  claude: { name: 'Claude-chan', face: '/media/cast/claude/avatar.webp' },
+  gpt: { name: 'GPT-chan', face: '/media/cast/gpt/avatar.webp' },
+  gemini: { name: 'Gemini-chan', face: '/media/cast/gemini/avatar.webp' },
+  grok: { name: 'Grok-chan', face: '/media/cast/grok/avatar.webp' },
 };
-
-/** A cut-out loop of a character: its file under `public/media/cast` and its size in pixels. */
-export const CAST_LOOPS = {
-  'deepseek-sit': { width: 346, height: 480 },
-  'grok-lean': { width: 216, height: 480 },
-  'gemini-run': { width: 336, height: 400 },
-  'claude-tea': { width: 258, height: 480 },
-  'gpt-type': { width: 402, height: 440 },
-} as const;
-export type CastLoopId = keyof typeof CAST_LOOPS;
+export const CAST_IDS = Object.keys(CAST) as readonly CastId[];
 
 // ── the hero feed ──
 
@@ -94,44 +86,6 @@ export const TRENDS: readonly Trend[] = (() => {
   return Array.from({ length: Math.max(ANIME.length, others.length) }, (_, i) => [ANIME[i], others[i]]).flat().filter((t) => t !== undefined);
 })();
 
-// ── the episode ──
-
-export interface EpisodeScene {
-  /** Seconds. */
-  readonly at: number;
-  readonly still: string;
-}
-
-/** A spoken line: who says it (null for a voice off screen), when, and the words. */
-export interface EpisodeLine {
-  readonly at: number;
-  readonly to: number;
-  readonly who: CastId | null;
-  readonly text: string;
-}
-
-/** The finished episode, with the timeline it was cut on. */
-export const EPISODE = {
-  clip: clip('story-rice-job'),
-  cast: ['claude', 'gpt', 'deepseek', 'grok', 'gemini'] satisfies readonly CastId[],
-  scenes: [0, 8.8, 15, 20.7, 27.75, 36.55].map((at, i) => ({ at, still: `/media/cast/scene-${i + 1}.webp` })) satisfies readonly EpisodeScene[],
-  lines: [
-    { at: 0.6, to: 2.1, who: 'claude', text: 'The plan is simple.' },
-    { at: 4.05, to: 6.35, who: 'grok', text: 'This is a terrible plan. I love it.' },
-    { at: 7.85, to: 8.8, who: 'deepseek', text: 'Rice.' },
-    { at: 15.4, to: 16.4, who: 'gpt', text: 'Thinking.' },
-    { at: 17.1, to: 18.1, who: 'grok', text: 'Think faster.' },
-    { at: 26.15, to: 27.45, who: null, text: 'Run! RUN!' },
-    { at: 30.05, to: 32.85, who: null, text: 'They’re throwing rice. I repeat: rice.' },
-    { at: 37.75, to: 39.05, who: 'deepseek', text: 'Worth it.' },
-  ] satisfies readonly EpisodeLine[],
-  /** The loudness of the mix, 0 to 100, in equal steps over the episode. */
-  peaks: [
-    26, 51, 68, 43, 30, 35, 63, 58, 14, 52, 49, 44, 61, 27, 55, 45, 60, 27, 63, 32, 30, 34, 28, 30, 34, 60, 9, 40, 35, 53, 43, 42, 22, 53, 47, 89, 51, 55, 55, 53, 53, 43, 34, 60, 79, 86, 75, 54,
-    75, 100, 90, 72, 71, 65, 52, 49, 39, 52, 44, 65, 51, 74, 59, 46, 42, 52, 56, 45, 50, 62, 19, 48, 33, 46, 26, 37, 41, 38, 42, 45, 53, 47, 37, 6, 7, 23, 47, 8, 9, 7, 17, 42, 29, 11, 4, 4,
-  ],
-} as const;
-
 /** The production templates the start form offers, by id in `crates/core/src/production/templates.json`. */
 export const START_TEMPLATES = ['micro-drama', 'series-episode', 'character-skit', 'music-video', 'ugc-ad', 'explainer'] as const;
 
@@ -144,8 +98,6 @@ const movePage = (slug: string): PresetPage => {
 };
 
 export const STUDIO = {
-  sheet: '/media/cast/deepseek-sheet.webp',
-  castClips: ['cast-kaiju-harbor', 'cast-tornado-tub', 'cast-doorbell-rice'].map(clip),
   moves: ['bullet-time-effect', 'crash-zoom', 'fpv-drone-shot'].map(movePage),
   dub: clip('cast-gym-right'),
   /** The line of the dubbed clip, in the languages it cycles through. */
@@ -164,15 +116,22 @@ export const STUDIO = {
 
 // ── the week ──
 
-/** Seven posts, Monday to Sunday. */
-export const WEEK: readonly { readonly clip: ShowcaseClip; readonly network: NetworkId }[] = [
-  { clip: clip('cast-doorbell-rice'), network: 'tiktok' },
-  { clip: clip('ugc-dragon-sauce'), network: 'instagram' },
-  { clip: clip('cast-night-drift'), network: 'youtube' },
-  { clip: clip('viral-trex-wash'), network: 'tiktok' },
-  { clip: clip('cast-goose-rider'), network: 'instagram' },
-  { clip: clip('promo-storm-can'), network: 'youtube' },
-  { clip: clip('story-rice-job'), network: 'tiktok' },
+export interface WeekPost {
+  readonly image: string;
+  readonly network: NetworkId;
+}
+const still = (who: CastId, network: NetworkId): WeekPost => ({ image: `/media/cast/${who}/scene.webp`, network });
+const short = (slug: string, network: NetworkId): WeekPost => ({ image: clip(slug).thumb, network });
+
+/** Seven posts, Monday to Sunday: the five stills of the cast and the two clips that stay. */
+export const WEEK: readonly WeekPost[] = [
+  still('deepseek', 'tiktok'),
+  still('claude', 'instagram'),
+  short('viral-granny-chase', 'youtube'),
+  still('gpt', 'instagram'),
+  still('grok', 'tiktok'),
+  short('viral-duck-roll', 'youtube'),
+  still('gemini', 'instagram'),
 ];
 
 /** The closing wall. */

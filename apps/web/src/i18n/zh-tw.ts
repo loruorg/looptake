@@ -226,6 +226,7 @@ export const zhTw: Dict = {
     },
     sound: {
       label: '聲音',
+      page: '整頁聲音',
       hint: '點一下聽聲音。',
     },
     fan: '所有短片均由 AI 製作。這些動漫女孩是同人角色，與模型廠商無關。',
@@ -239,12 +240,19 @@ export const zhTw: Dict = {
     story: {
       title: '一個點子，一集完成的影片',
       lede: 'Looptake 寫劇本、保持角色一致、拍攝每個場景，並加上音樂和字幕。每個階段由你核准。',
-      idea: '五個動漫女孩搶劫米倉。每個場景用不同的攝影機拍。',
+      episodes: {
+        'rice-job': { title: 'The rice job', idea: '五個動漫女孩搶劫米倉。每個場景用不同的攝影機拍。' },
+        'drop-it': { title: 'Drop it', idea: '五個動漫女孩從博物館偷走一根骨頭，恐龍剩下的骨架追了上來。每個場景用不同的攝影機拍。' },
+        'one-more-try': { title: 'One more try', idea: '四個動漫女孩想把朋友從夾娃娃機裡救出來。每個場景用不同的攝影機拍。' },
+      },
       tracks: { cast: '角色', scenes: '場景', voices: '配音', music: '音樂' },
       play: '從場景 {n} 播放',
+      pause: '暫停',
     },
     studio: {
       title: '工作室',
+      pick: '角色',
+      turn: '轉動角色',
       items: {
         cast: { title: '每個鏡頭都是同一批角色', body: '角色只需儲存一次。在提示詞裡寫 @ 加名字即可。' },
         moves: { title: '{count} 種運鏡', body: '選一個就好，不用寫提示詞。' },
@@ -269,7 +277,7 @@ export const zhTw: Dict = {
       title: '讓你的代理來導演',
       lede: '連接 Claude、Cursor 或任何 MCP 用戶端。它會啟動製作、執行每個階段，並等你核准。',
       cta: '連接代理',
-      ask: '製作《The rice job》第 2 集。到分鏡就停。',
+      ask: '製作《{title}》第 2 集。到分鏡就停。',
       reply: '分鏡做好了。你核准後，我就開始拍攝。',
       example: '範例',
     },

@@ -1,37 +1,68 @@
 ---
 /**
- * A finished episode on the timeline it was cut on. The playhead follows the video, the voice and
- * the scene on air light up, and a tap on a scene plays from there (`lib/landing/timeline.ts`).
+ * An episode on the timeline it was cut on. The playhead follows the video, the voice and the scene on
+ * air light up, and a tap on a scene plays from there (`lib/landing/timeline.ts`). A story with no
+ * footage yet runs as a storyboard on the same clock, and says so.
  */
-import { CAST, EPISODE } from '../../data/home';
+import Board from './Board.astro';
+import Chibi from '../cast/Chibi.astro';
+import { CAST } from '../../data/home';
+import type { CastId, Episode } from '../../data/episodes';
 
 interface Props {
+  episode: Episode;
+  title: string;
   idea: string;
   tracks: { cast: string; scenes: string; voices: string; music: string };
   /** "Play scene {n}". */
   play: string;
+  playLabel: string;
   soundLabel: string;
 }
 
-const { idea, tracks, play, soundLabel } = Astro.props;
-const { clip, cast, scenes, lines, peaks } = EPISODE;
-const total = clip.seconds;
+const { episode, title, idea, tracks, play, playLabel, soundLabel } = Astro.props;
+const { clip, cast, faces, scenes, lines, peaks, cues, seconds: total } = episode;
 const pct = (seconds: number) => `${((seconds / total) * 100).toFixed(2)}%`;
 const end = (i: number) => scenes[i + 1]?.at ?? total;
+const face = (id: CastId) => (faces === 'chibi' ? CAST[id].face : `/media/cast/${id}-face.webp`);
 ---
 
 <div class="lt-episode" data-timeline data-seconds={total}>
-  <figure class="lt-tile" data-hover-host data-sound-host>
-    <img src={clip.poster} alt={clip.hook} width="540" height="960" loading="lazy" decoding="async" />
-    <video data-lazy-video data-src={clip.medium} data-sound-src={clip.video} data-poster-only muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <button class="lt-tile-sound" type="button" data-sound aria-pressed="false" aria-label={soundLabel}>
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-        <path class="lt-sound-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        <path class="lt-sound-off" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      </svg>
-    </button>
-  </figure>
+  <div class="lt-episode-player">
+    <Chibi pose="claude/crossed" part="episode-claude" hidden class="lt-episode-claude" />
+    <figure class="lt-tile" data-hover-host data-title={title} data-sound-host={clip ? '' : undefined} data-storyboard={clip ? undefined : ''}>
+      {
+        clip ? (
+          <>
+            <img src={clip.poster} alt={clip.hook} width="540" height="960" loading="lazy" decoding="async" />
+            <video data-lazy-video data-src={clip.medium} data-sound-src={clip.video} data-poster-only muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
+            <noscript>
+              <video src={clip.video} poster={clip.poster} controls playsinline preload="none" />
+            </noscript>
+            <button class="lt-tile-sound" type="button" data-sound aria-pressed="false" aria-label={`${soundLabel}: ${title}`}>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+                <path class="lt-sound-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path class="lt-sound-off" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </>
+        ) : (
+          <>
+            {scenes.map(({ board }, i) => board && <span data-board hidden={i > 0}><Board board={board} /></span>)}
+            {lines.map(({ at, to, text }) => <span class="lt-episode-caption" data-line={at} data-to={to + 0.4}>{text}</span>)}
+            <figcaption class="lt-episode-draft">Storyboard. This episode is not shot yet.</figcaption>
+          </>
+        )
+      }
+      <button class="lt-tile-sound lt-episode-play" type="button" data-episode-play aria-pressed="false" aria-label={`${playLabel}: ${title}`}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path class="lt-playing" d="M8 5.5h2.5v13H8zM13.5 5.5H16v13h-2.5z" fill="currentColor" />
+          <path class="lt-paused" d="M8 5v14l11-7z" fill="currentColor" />
+        </svg>
+      </button>
+    </figure>
+  </div>
 
   <div class="lt-episode-desk">
     <p class="lt-episode-idea">{idea}</p>
@@ -41,8 +72,8 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
       <ul role="list">
         {
           cast.map((id) => (
-            <li>
-              <img src={CAST[id].face} alt="" width="192" height="192" loading="lazy" decoding="async" />
+            <li data-portrait={id}>
+              <img src={face(id)} alt="" width="192" height="192" loading="lazy" decoding="async" />
               <span>{CAST[id].name}</span>
             </li>
           ))
@@ -50,13 +81,13 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
       </ul>
     </div>
 
-    <div class="lt-episode-tracks">
+    <div class="lt-episode-tracks" data-tracks>
       <h3>{tracks.scenes}</h3>
       <div class="lt-lane lt-lane-scenes">
         {
-          scenes.map(({ at, still }, i) => (
+          scenes.map(({ at, still, board }, i) => (
             <button type="button" data-scene={at} aria-pressed="false" aria-label={play.replace('{n}', String(i + 1))} style={`left: ${pct(at)}; width: ${pct(end(i) - at)}`}>
-              <img src={still} alt="" width="270" height="480" loading="lazy" decoding="async" />
+              {still ? <img src={still} alt="" width="270" height="480" loading="lazy" decoding="async" /> : board && <span class="lt-lane-board"><Board board={board} /></span>}
             </button>
           ))
         }
@@ -65,9 +96,9 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
       <div class="lt-lane lt-lane-voices">
         {
           lines.map(({ at, to, who, text }) => (
-            <p data-line={at} data-to={to + 0.4} data-flip={at / total > 0.6 ? '' : undefined} style={`left: ${pct(at)}; min-width: ${pct(to - at)}`}>
+            <p data-line={at} data-to={to + 0.4} data-who={who ?? undefined} data-flip={at / total > 0.6 ? '' : undefined} style={`left: ${pct(at)}; min-width: ${pct(to - at)}`}>
               {who ? (
-                <img src={CAST[who].face} alt="" width="64" height="64" loading="lazy" decoding="async" />
+                <img src={face(who)} alt="" width="64" height="64" loading="lazy" decoding="async" />
               ) : (
                 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></svg>
               )}
@@ -77,10 +108,19 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
         }
       </div>
       <h3>{tracks.music}</h3>
-      <div class="lt-lane lt-lane-music" aria-hidden="true">
-        {peaks.map((peak) => <i style={`height: ${Math.max(peak, 4)}%`} />)}
-      </div>
-      <span class="lt-episode-head" aria-hidden="true"></span>
+      {
+        peaks ? (
+          <div class="lt-lane lt-lane-music" aria-hidden="true">
+            {peaks.map((peak) => <i style={`height: ${Math.max(peak, 4)}%`} />)}
+          </div>
+        ) : (
+          <div class="lt-lane lt-lane-voices lt-lane-cues">
+            {cues?.map(({ at, text }) => <p data-line={at} data-to={at + 1.6} data-flip={at / total > 0.6 ? '' : undefined} style={`left: ${pct(at)}`}><i></i><span>{text}</span></p>)}
+          </div>
+        )
+      }
+      <span class="lt-episode-head" data-head aria-hidden="true"></span>
+      <Chibi pose="deepseek/dive" part="episode-deepseek" hidden class="lt-episode-diver" />
     </div>
   </div>
 </div>
@@ -98,10 +138,108 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
     align-items: center;
   }
 
-  .lt-episode > figure {
+  .lt-episode-player {
+    position: relative;
+    isolation: isolate;
     width: min(100%, 22rem);
     margin-inline: auto;
+  }
+
+  .lt-episode-player > figure {
     border-radius: var(--lt-radius-xl);
+  }
+
+  /* She stands behind the player. Only what is above its top edge shows. */
+  .lt-episode-player > :global(.lt-episode-claude) {
+    --stand: 10.5rem;
+    left: 26%;
+    top: 0;
+    z-index: -1;
+  }
+
+  .lt-episode-tracks > :global(.lt-episode-diver) {
+    --stand: 6.5rem;
+    left: 0;
+    top: 1.35rem;
+    z-index: 4;
+  }
+
+  .lt-episode-player .lt-episode-play {
+    inset-inline: 0.625rem auto;
+  }
+
+  .lt-episode-play .lt-paused,
+  .lt-episode-play[aria-pressed='true'] .lt-playing {
+    display: none;
+  }
+
+  .lt-episode-play[aria-pressed='true'] .lt-paused {
+    display: inline;
+  }
+
+  .lt-episode-player noscript > video {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lt-episode-caption {
+    position: absolute;
+    inset: auto 1rem 26%;
+    z-index: 2;
+    display: none;
+    color: #ffffff;
+    font-family: var(--lt-font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    -webkit-text-stroke: 0.35em #000000;
+    paint-order: stroke fill;
+  }
+
+  .lt-episode-caption[data-on] {
+    display: block;
+  }
+
+  .lt-episode-player > figure > .lt-episode-draft {
+    z-index: 2;
+    padding: 0.75rem 4rem 1.25rem;
+    background: none;
+    color: #171717;
+    font-size: var(--lt-step-label);
+    text-align: center;
+  }
+
+  .lt-lane-board {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    transition: opacity var(--lt-dur-ui) linear;
+  }
+
+  .lt-lane-scenes button:is([aria-pressed='true'], :hover) .lt-lane-board {
+    opacity: 1;
+  }
+
+  .lt-lane-cues i {
+    width: 0.75rem;
+    height: 0.75rem;
+    margin: 0.875rem;
+    border-radius: 50%;
+    background: var(--lt-mark);
+  }
+
+  /* Who speaks steps out of the row. */
+  .lt-episode-cast li > img {
+    transition: transform var(--lt-dur-spring) var(--lt-ease-spring);
+  }
+
+  .lt-episode-cast li[data-on] > img {
+    transform: translateY(-0.375rem) scale(1.18);
   }
 
   @media (min-width: 60rem) {
@@ -168,6 +306,7 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
   }
 
   .lt-episode-cast img {
+    background: var(--lt-surface);
     width: clamp(3.25rem, 2.5rem + 2.5vw, 5rem);
     height: auto;
     border-radius: 28%;
@@ -204,7 +343,7 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
     transition: transform var(--lt-dur-spring) var(--lt-ease-spring);
   }
 
-  .lt-lane-scenes img {
+  .lt-lane-scenes button > img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -213,7 +352,7 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
     transition: opacity var(--lt-dur-ui) linear;
   }
 
-  .lt-lane-scenes button:is([aria-pressed='true'], :hover) img {
+  .lt-lane-scenes button:is([aria-pressed='true'], :hover) > img {
     opacity: 1;
   }
 

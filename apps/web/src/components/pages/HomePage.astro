@@ -2,12 +2,12 @@
 /**
  * The home page: the headline and the start bar over a feed that swipes by itself, clips to
  * recreate, a finished episode on its timeline, the studio in moving tiles, a week of posts, your
- * server or ours, and an agent at work. The fan characters move on the page itself. What each
- * section shows comes from `data/home.ts`.
+ * server or ours, and an agent at work. The fan characters live on the page itself and act on its
+ * parts (`lib/landing/gags/`). What each section shows comes from `data/home.ts` and `data/episodes.ts`.
  */
 import Base from '../../layouts/Base.astro';
 import StartForm from '../site/StartForm.astro';
-import CastLoop from '../site/CastLoop.astro';
+import Chibi from '../cast/Chibi.astro';
 import Feed from '../site/Feed.astro';
 import Trends from '../site/Trends.astro';
 import Timeline from '../site/Timeline.astro';
@@ -17,9 +17,11 @@ import Hosting from '../site/Hosting.astro';
 import AgentDemo from '../site/AgentDemo.astro';
 import AppIcon from '../site/AppIcon.astro';
 import ClipWall from '../site/ClipWall.astro';
+import SoundControl from '../site/SoundControl.astro';
 import FaqList from '../FaqList.astro';
 import GitHubMark from '../GitHubMark.astro';
 import { CLOSING_ROWS, START_HREF } from '../../data/home';
+import { EPISODE } from '../../data/episodes';
 import { BROWSER_TOOLS } from '../../data/freeTools';
 import { CATALOG } from '../../data/catalog.gen';
 import { FROM_USD } from '../../data/cloudPlans';
@@ -35,6 +37,7 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const dict = t(lang);
 const k = dict.home;
+const story = k.story.episodes[EPISODE.id];
 const href = (path: string) => localizeHref(path, lang);
 
 const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
@@ -52,8 +55,8 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     <div class="lt-rail lt-rail-wide lt-home-top">
       <h1>{k.hero.title}</h1>
       <p class="lt-lede">{k.hero.lede}</p>
-      <div class="lt-home-start">
-        <CastLoop name="deepseek-sit" class="lt-home-sitter" />
+      <div class="lt-home-start" data-start>
+        <Chibi pose="gemini/pin" part="start" eager class="lt-home-sitter" />
         <StartForm formatLabel={k.hero.format} formats={k.hero.formats} idea={k.hero.idea} submit={k.hero.start} />
       </div>
       <a class="lt-btn lt-btn-ghost" href={GITHUB_URL} rel="noopener">
@@ -74,11 +77,11 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
       <h2 id="episode-title">{k.story.title}</h2>
       <p>{k.story.lede}</p>
     </div>
-    <Timeline idea={k.story.idea} tracks={k.story.tracks} play={k.story.play} soundLabel={k.sound.label} />
+    <Timeline episode={EPISODE} title={story.title} idea={story.idea} tracks={k.story.tracks} play={k.story.play} playLabel={k.story.pause} soundLabel={k.sound.label} />
   </section>
 
   <div class="lt-home-part">
-    <Studio title={k.studio.title} items={k.studio.items} />
+    <Studio title={k.studio.title} items={k.studio.items} pick={k.studio.pick} turn={k.studio.turn} soundLabel={k.sound.label} titles={dict.showcase} />
   </div>
 
   <section class="lt-home-part lt-home-week" id="post" aria-labelledby="post-title">
@@ -112,7 +115,7 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
       <p>{k.agent.lede}</p>
       <a class="lt-btn lt-btn-primary" href="/developers/docs/mcp">{k.agent.cta}</a>
     </div>
-    <AgentDemo ask={k.agent.ask} reply={k.agent.reply} example={k.agent.example} />
+    <AgentDemo ask={fmt(k.agent.ask, { title: story.title })} reply={k.agent.reply} example={k.agent.example} />
   </section>
 
   <section class="lt-home-part lt-rail lt-rail-wide" id="tools" aria-labelledby="tools-title">
@@ -120,7 +123,7 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
       <h2 id="tools-title">{k.tools.title}</h2>
       <p>{k.tools.lede}</p>
     </div>
-    <ul class="lt-home-tools" role="list">
+    <ul class="lt-home-tools" role="list" data-tools>
       {BROWSER_TOOLS.map((tool) => <li><a class="lt-btn lt-btn-quiet" href={tool.href}>{k.tools.names[tool.slug] ?? tool.name}</a></li>)}
       <li><a class="lt-btn lt-btn-ghost" href="/resources">{k.tools.cta}</a></li>
     </ul>
@@ -142,19 +145,23 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
           {dict.footer.start} <span class="lt-btn-arrow" aria-hidden="true">→</span>
         </a>
       </div>
-      <CastLoop name="grok-lean" class="lt-home-closer" />
+      </div>
+    <div class="lt-home-strip" data-strip>
+      <Chibi pose="grok/squint" part="strip" class="lt-home-closer" />
+      <ClipWall rows={CLOSING_ROWS} label={k.hero.reel} speed={120} soundLabel={k.sound.label} titles={dict.showcase} />
     </div>
-    <ClipWall rows={CLOSING_ROWS} label={k.hero.reel} speed={120} />
   </section>
+  <SoundControl label={k.sound.page} />
 </Base>
 
 <script>
-  import { startMedia, startSound } from '../../lib/landing/media';
-  import { startCast } from '../../lib/landing/cast';
+  import { startMedia } from '../../lib/landing/media';
+  import { startSound } from '../../lib/landing/sound';
+  import { startGags } from '../../lib/landing/gags';
 
   startMedia();
   startSound();
-  startCast();
+  startGags();
 </script>
 
 <style>
@@ -184,26 +191,23 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     max-width: 27rem;
   }
 
-  /* She eats behind the bar: it hides her from the seat down. */
+  /* Gemini lies on the top edge of the bar and watches the caret. */
   .lt-home-start {
-    --sit: clamp(7.25rem, 5.5rem + 3.5vw, 9rem);
     position: relative;
-    isolation: isolate;
     width: min(100%, 44rem);
     text-align: left;
   }
 
   .lt-home-start > :global(.lt-home-sitter) {
-    position: absolute;
-    right: 0.5rem;
-    bottom: calc(100% - var(--sit) * 0.3);
-    z-index: -1;
-    height: var(--sit);
+    --stand: clamp(6.75rem, 5.5rem + 3vw, 8.5rem);
+    right: 4.75rem;
+    top: 0.3rem;
+    z-index: 1;
   }
 
   @media (max-width: 48rem) {
     .lt-home-top > .lt-home-start {
-      margin-top: calc(var(--sit) * 0.62);
+      margin-top: 3.5rem;
     }
   }
 
@@ -291,16 +295,20 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     list-style: none;
   }
 
-  /* He stands on the wall of clips. */
+  /* Grok stands on the row of clips and rides it. */
   .lt-home-close {
     overflow-x: clip;
   }
 
-  .lt-home-close > :global(.lt-rail) {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--lt-space-6);
+  .lt-home-strip {
+    position: relative;
+  }
+
+  .lt-home-strip > :global(.lt-home-closer) {
+    --stand: clamp(8.5rem, 4.5rem + 15vw, 20rem);
+    left: 78%;
+    top: 0.35rem;
+    z-index: 2;
   }
 
   .lt-home-close h2 {
@@ -317,12 +325,6 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
 
   .lt-home-close > :global(.lt-rail) > div {
     padding-bottom: clamp(2rem, 1rem + 4vw, 4rem);
-  }
-
-  .lt-home-close :global(.lt-home-closer) {
-    flex: none;
-    height: clamp(9rem, 5rem + 17vw, 22rem);
-    margin-right: clamp(0rem, 6vw, 6rem);
   }
 
   .lt-home-close :global(.lt-wall-row > .lt-tile) {
