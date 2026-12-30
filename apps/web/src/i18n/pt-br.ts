@@ -174,7 +174,7 @@ export const ptBr: Dict = {
       },
       {
         label: 'Produto',
-        links: ['Roadmap', 'Preços'],
+        links: ['Roadmap', 'Preços', 'Sobre'],
       },
       {
         label: 'Comparar',

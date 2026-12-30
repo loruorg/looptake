@@ -95,7 +95,7 @@ const readable = (iso: string) => LONG_DATE.format(new Date(`${iso}T00:00:00Z`))
 ---
 
 <Base
-  title={post.data.metaTitle}
+  title={post.data.metaTitle ?? post.data.title}
   description={post.data.description}
   crumbs={[{ name: 'Blog', href: '/blog' }]}
   ogType="article"

@@ -56,6 +56,10 @@ export const ORGANIZATION_LOGO = '/icon-512.png';
 export const TWITTER_HANDLE: string | null = null;
 
 /** Organization sameAs. Only URLs that resolve. */
-export const SOCIAL_PROFILES: readonly string[] = [];
+export const SOCIAL_PROFILES: readonly string[] = [
+  'https://github.com/loruorg/looptake',
+  'https://hub.docker.com/r/loruorg/looptake',
+  'https://www.npmjs.com/package/looptake',
+];
 
 export const FOUNDED_YEAR = 2026;

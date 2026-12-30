@@ -166,7 +166,7 @@ export const zhTw: Dict = {
       },
       {
         label: '產品',
-        links: ['路線圖', '價格'],
+        links: ['路線圖', '價格', '關於'],
       },
       {
         label: '對比',
