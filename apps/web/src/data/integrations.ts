@@ -232,12 +232,12 @@ export const INTEGRATIONS: readonly Integration[] = [
       },
     ],
     example: {
-      title: 'Example: a voice note for each new article',
-      lede: 'Three steps in one flow.',
+      title: 'Example: a vertical version of each new clip',
+      lede: 'The picture above is a real run of this flow.',
       steps: [
-        { title: 'RSS starts the flow', body: 'The RSS piece starts it for each new item of your feed.' },
-        { title: 'Looptake speaks the summary', body: 'Generate Speech takes the summary of the item and gives an MP3.' },
-        { title: 'Telegram sends it', body: 'The Telegram Bot piece sends the file to your channel.' },
+        { title: 'A webhook starts the flow', body: 'It brings the ID of a clip that is ready in Looptake.' },
+        { title: 'Get a Run or Production', body: 'It reads the clip and gives its URL to the next step.' },
+        { title: 'Run an App', body: 'The app Vertical reframe makes the clip 9:16, for Shorts and Reels.' },
       ],
     },
     limits: [
@@ -245,6 +245,12 @@ export const INTEGRATIONS: readonly Integration[] = [
       'The URLs of the files can expire. Save a file in the same flow when you need it later.',
       'The trigger needs a public https address of your Activepieces.',
     ],
+    image: {
+      src: '/media/integrations/activepieces.webp',
+      alt: 'A finished Activepieces flow: a webhook, a Looptake step that reads a clip and a Looptake step that makes it vertical, each marked as succeeded',
+      width: 1540,
+      height: 1460,
+    },
   },
   {
     slug: 'dify',
@@ -291,7 +297,7 @@ export const INTEGRATIONS: readonly Integration[] = [
     ],
     example: {
       title: 'Example: a clip from one line about a product',
-      lede: 'A workflow with two tools.',
+      lede: 'The picture above shows a real run: the picture took 40 seconds and the clip 60.',
       steps: [
         { title: 'Generate an image', body: 'It takes the line as its prompt.' },
         { title: 'Generate a video', body: 'It takes the url of the image as its first frame.' },
@@ -303,6 +309,12 @@ export const INTEGRATIONS: readonly Integration[] = [
       'Dify stops a tool after 10 minutes by default. Make a production gives its ID at once, and Get a result reads it later.',
       'Dify must reach your Looptake and its storage to copy the files.',
     ],
+    image: {
+      src: '/media/integrations/dify.webp',
+      alt: 'The trace of a finished Dify workflow: product picture 39.7 seconds, clip from the picture 59.6 seconds, each marked as done',
+      width: 800,
+      height: 620,
+    },
   },
   {
     slug: 'open-webui',
@@ -362,10 +374,10 @@ export const INTEGRATIONS: readonly Integration[] = [
     ],
     example: {
       title: 'Example: from an idea to a clip in one chat',
-      lede: 'Each step is one message.',
+      lede: 'Each step is one message. The picture above is a real chat.',
       steps: [
-        { title: 'Ask for a picture', body: 'Make a photo of a green mug on a wet stone, for a phone screen.' },
-        { title: 'Turn it into a clip', body: 'Use that picture as the first frame. Steam rises and the camera moves in slowly.' },
+        { title: 'Ask for a picture', body: 'Make a photo of a corgi in a yellow raincoat on a rainy pier, 9:16.' },
+        { title: 'Turn it into a clip', body: 'Now make a 4 second clip that starts on that picture. The corgi shakes off the rain.' },
         { title: 'Add a voice', body: 'Speak this line in a warm voice: Fresh beans every morning.' },
       ],
     },
@@ -374,5 +386,11 @@ export const INTEGRATIONS: readonly Integration[] = [
       'The chat model must support function calling.',
       'The tool does not run in the Tool Sandbox of Open WebUI, which has no HTTP package.',
     ],
+    image: {
+      src: '/media/integrations/open-webui.webp',
+      alt: 'A chat in Open WebUI: the user asks for a 4 second clip that starts on a picture, and the clip of a corgi in a yellow raincoat plays in the chat',
+      width: 1910,
+      height: 1312,
+    },
   },
 ];
