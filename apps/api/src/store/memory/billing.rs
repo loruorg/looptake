@@ -17,6 +17,7 @@ pub(super) struct Order {
     purchase: Purchase,
     amount_cents: i64,
     paid_at: Option<DateTime<Utc>>,
+    refunded_at: Option<DateTime<Utc>>,
 }
 
 #[async_trait::async_trait]
@@ -138,6 +139,7 @@ impl BillingStore for MemoryStore {
             purchase,
             amount_cents,
             paid_at: None,
+            refunded_at: None,
         });
         Ok(())
     }
@@ -186,6 +188,38 @@ impl BillingStore for MemoryStore {
         Ok(Payment::Applied(bought))
     }
 
+    async fn refund_order(
+        &self,
+        team: TeamId,
+        id: Uuid,
+        amount_cents: i64,
+        now: DateTime<Utc>,
+        job_ids: [JobId; crate::jobs::PLAN_ENDING_DAYS.len()],
+    ) -> Result<Option<Subscription>> {
+        let mut inner = self.inner.lock();
+        let Some(order) = inner.orders.iter_mut().find(|row| {
+            row.id == id
+                && row.team == team
+                && row.amount_cents == amount_cents
+                && row.paid_at.is_some()
+                && row.refunded_at.is_none()
+        }) else {
+            return Ok(None);
+        };
+        order.refunded_at = Some(now);
+        let purchase = order.purchase;
+        let held = inner.subscriptions.get(&team).cloned();
+        let Some(held) = held.filter(|held| held.source == looptake_core::Source::Prepaid) else {
+            return Ok(None);
+        };
+        let left = purchase.taken_from(&held, now);
+        inner.subscriptions.insert(team, left.clone());
+        for job in crate::jobs::plan_ending_after(job_ids, &left, team, now) {
+            inner.queue(team, job, now);
+        }
+        Ok(Some(left))
+    }
+
     async fn order_receipts(
         &self,
         team: TeamId,
@@ -196,7 +230,7 @@ impl BillingStore for MemoryStore {
             .lock()
             .orders
             .iter()
-            .filter(|row| row.team == team)
+            .filter(|row| row.team == team && row.refunded_at.is_none())
             .filter_map(|row| {
                 Some(looptake_db::billing::Receipt {
                     id: row.id,

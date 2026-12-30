@@ -111,19 +111,34 @@ impl TurmiteApi for TurmiteHttp {
     }
 }
 
-/// A payment that the server reports as final.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Finished {
-    pub order_id: String,
-    pub amount_cents: i64,
+/// What the server reports about an order's payment.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Outcome {
+    /// The whole price is in, with its confirmations.
+    Finished,
+    /// The operator gave the money back.
+    Refunded,
 }
 
-impl Finished {
+/// A payment that came to an end.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Settled {
+    pub order_id: String,
+    pub amount_cents: i64,
+    pub outcome: Outcome,
+}
+
+impl Settled {
     /// Read a verified webhook body. `None` for every other state of a payment: a part of the
-    /// price, a payment without its confirmations, a refund.
+    /// price, or a payment without its confirmations.
     #[must_use]
     pub fn read(event: &Value) -> Option<Self> {
-        if event["payment_status"] != "finished" || event["price_currency"] != "usd" {
+        let outcome = match event["payment_status"].as_str()? {
+            "finished" => Outcome::Finished,
+            "refunded" => Outcome::Refunded,
+            _ => return None,
+        };
+        if event["price_currency"] != "usd" {
             return None;
         }
         let price = &event["price_amount"];
@@ -138,6 +153,7 @@ impl Finished {
         Some(Self {
             order_id: event["order_id"].as_str()?.to_owned(),
             amount_cents,
+            outcome,
         })
     }
 }
@@ -245,39 +261,43 @@ mod tests {
     }
 
     #[test]
-    fn only_a_finished_payment_in_dollars_pays_an_order() {
+    fn only_a_finished_or_refunded_payment_in_dollars_settles_an_order() {
         let body = |status: &str, amount: Value, currency: &str| {
             json!({ "payment_status": status, "price_amount": amount, "price_currency": currency,
                     "order_id": "order-1" })
         };
-        let paid = |amount_cents| {
-            Some(Finished {
+        let settled = |amount_cents, outcome| {
+            Some(Settled {
                 order_id: "order-1".to_owned(),
                 amount_cents,
+                outcome,
             })
         };
         assert_eq!(
-            Finished::read(&body("finished", json!(29), "usd")),
-            paid(2_900)
+            Settled::read(&body("finished", json!(29), "usd")),
+            settled(2_900, Outcome::Finished)
         );
         assert_eq!(
-            Finished::read(&body("finished", json!("478.8"), "usd")),
-            paid(47_880)
+            Settled::read(&body("finished", json!("478.8"), "usd")),
+            settled(47_880, Outcome::Finished)
+        );
+        assert_eq!(
+            Settled::read(&body("refunded", json!(29), "usd")),
+            settled(2_900, Outcome::Refunded)
         );
         for status in [
             "waiting",
             "confirming",
             "confirmed",
             "partially_paid",
-            "refunded",
             "expired",
         ] {
             assert_eq!(
-                Finished::read(&body(status, json!(29), "usd")),
+                Settled::read(&body(status, json!(29), "usd")),
                 None,
                 "{status}"
             );
         }
-        assert_eq!(Finished::read(&body("finished", json!(29), "eur")), None);
+        assert_eq!(Settled::read(&body("finished", json!(29), "eur")), None);
     }
 }

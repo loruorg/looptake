@@ -50,11 +50,12 @@ export async function reportAgent(
   response: Response,
   startedAt: number,
   ingestKey: string | undefined,
-  send: typeof fetch = fetch,
+  /** For tests. The client binds the global `fetch` itself: Workers refuse one that is passed around. */
+  send?: typeof fetch,
 ): Promise<void> {
   const userAgent = request.headers.get('user-agent') ?? '';
   if (!ingestKey || !isAgent(userAgent)) return;
-  const client = new Micaforge({ host: HOST, siteId: SITE_ID, ingestKey, fetch: send });
+  const client = new Micaforge({ host: HOST, siteId: SITE_ID, ingestKey, ...(send && { fetch: send }) });
   client.agentHit({
     userAgent,
     url: request.url,

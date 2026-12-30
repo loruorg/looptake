@@ -7,7 +7,7 @@ Each push to `main` deploys everything:
 
 1. Dokploy builds the image and starts the migrations, the API and the worker. It does not wait for
    the tests.
-2. When all jobs in [ci.yml](../.github/workflows/ci.yml) pass, its `deploy` job deploys the four
+2. When all jobs in [ci.yml](../.github/workflows/ci.yml) pass, its `deploy` job deploys the three
    Cloudflare Workers. A new site can call API routes that only the new API has, so it goes after
    the API. `apps/web/scripts/sitemap-dates.mjs` first dates the pages whose text changed since the
    last deploy.
@@ -29,7 +29,9 @@ with a note. `api` and `worker` must have the same `LOOPTAKE_APP_KEY_V1`. The Cl
 - `LOOPTAKE_STRIPE_SECRET_KEY` and `LOOPTAKE_STRIPE_WEBHOOK_SECRET`, which turn billing on.
 - `LOOPTAKE_TURMITE_URL`, `LOOPTAKE_TURMITE_API_KEY` and `LOOPTAKE_TURMITE_IPN_SECRET`, for crypto
   payments (`api` only).
-- `LOOPTAKE_EMAIL_URL` and `LOOPTAKE_EMAIL_TOKEN`, for the email worker.
+- `LOOPTAKE_CLOUDFLARE_ACCOUNT_ID` and `LOOPTAKE_CLOUDFLARE_EMAIL_TOKEN`, for mail from
+  hello@looptake.com. The token has the permission Email Sending Write only.
+- `LOOPTAKE_MCPD_PROJECT` and `LOOPTAKE_MCPD_API_KEY`, for traces of the language-model calls.
 - `LOOPTAKE_CDN_BASE`, for public media through `workers/cdn`.
 
 ## Cloudflare Workers
@@ -41,7 +43,6 @@ environment `production`. To deploy by hand, run `npx wrangler deploy` in the fo
 |---|---|---|
 | `workers/web` | looptake.com | Build the site: `cd apps/web && npm ci && npm run build`. The worker serves `apps/web/dist` and sends `/api`, `/go`, `/mcp` and the OAuth paths to the API. |
 | `workers/cdn` | cdn.looptake.com | Set the secrets `S3_KEY_ID` and `S3_SECRET`: a key that can read the media bucket. |
-| `workers/email` | its workers.dev address | Set the secret `EMAIL_TOKEN` to the value of `LOOPTAKE_EMAIL_TOKEN`. Mail goes out from mail.looptake.com. |
 | `workers/status` | status.looptake.com | Nothing. It checks the services every 5 minutes. |
 
 Set a secret with `npx wrangler secret put NAME` in the worker's folder.

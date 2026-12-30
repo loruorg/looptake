@@ -141,7 +141,7 @@ jobs:
           node scripts/sitemap-dates.mjs
       - name: Install the workers
         run: |
-          for worker in web cdn email status; do
+          for worker in web cdn status; do
             npm ci --prefix "workers/$worker"
           done
       - name: Deploy the workers
@@ -149,7 +149,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          for worker in web cdn email status; do
+          for worker in web cdn status; do
             (cd "workers/$worker" && npx wrangler deploy)
           done
       - name: Check the live pages
