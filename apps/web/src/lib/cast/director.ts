@@ -120,7 +120,8 @@ export async function play(stage: Element, gag: Gag, asked = true): Promise<bool
   if (running) {
     waiting += 1;
     running.cut.drop();
-    await running.done;
+    // A gag that still loads its drawing cleans up when it has it. The new one does not wait for that.
+    await Promise.race([running.done, new Promise((resolve) => setTimeout(resolve, 250))]);
     waiting -= 1;
     // The visitor did something newer while the old gag cleaned up.
     if (mine !== turn) return false;

@@ -293,14 +293,13 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
     gap: var(--lt-space-2);
   }
 
-  li[data-tile='moves'],
-  li[data-tile='compare'] {
-    gap: 4.25rem;
+  .lt-studio > ul > li:is([data-tile='moves'], [data-tile='compare']) {
+    gap: 5rem;
   }
 
   .lt-studio-moves > :global(.lt-studio-gemini) {
-    --stand: 6rem;
-    right: 4rem;
+    --stand: 5.25rem;
+    right: 3.5rem;
     top: 0.1rem;
     z-index: 3;
   }
@@ -463,7 +462,7 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
     z-index: 3;
   }
 
-  li[data-tile='effects'] {
+  .lt-studio > ul > li[data-tile='effects'] {
     gap: 0;
   }
 

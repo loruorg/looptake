@@ -10,6 +10,10 @@ export async function enter(root: ParentNode, part: string, ...later: PoseId[]):
   const pose = host.dataset.pose as PoseId;
   const actor = new Actor(host);
   await actor.pose(pose, 0);
+  if (!actor.current) {
+    actor.remove();
+    return null;
+  }
   warm(...later);
   return actor;
 }

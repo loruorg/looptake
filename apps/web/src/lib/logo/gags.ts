@@ -235,7 +235,6 @@ const hide = ({ loopy, size }: Stand): Gag => async (cut) => {
 
 const GAGS = [slide, hang, stop, hide];
 let turn = 0;
-export const skip = () => (turn += 1);
 
 export async function next(loopy: Loopy, asked: boolean): Promise<void> {
   if (loopy.held) return;

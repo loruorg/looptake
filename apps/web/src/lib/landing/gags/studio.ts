@@ -386,8 +386,10 @@ async function ads(root: HTMLElement): Promise<void> {
         now = next;
       }
       await cut.wait(260);
+      // She points at the narrow frame, which is on her left.
+      her.flip = false;
       await her.pose('gpt/point', 0.7);
-      her.at.x = slim + her.size * 0.36;
+      her.at.x = slim + her.size * 0.52;
       await cut.wait(760);
       // The frame springs back and takes her along.
       await her.pose('gpt/hang', 0);

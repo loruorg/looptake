@@ -115,7 +115,7 @@ const face = (id: CastId) => (faces === 'chibi' ? CAST[id].face : `/media/cast/$
           </div>
         ) : (
           <div class="lt-lane lt-lane-voices lt-lane-cues">
-            {cues?.map(({ at, text }) => <p data-line={at} data-to={at + 1.6} data-flip={at / total > 0.6 ? '' : undefined} style={`left: ${pct(at)}`}><i></i><span>{text}</span></p>)}
+            {cues?.map(({ at, text }) => <p data-line={at} data-to={at + 1.6} data-flip={at / total > 0.6 ? '' : undefined} style={`left: min(${pct(at)}, 100% - 2.5rem)`}><i></i><span>{text}</span></p>)}
           </div>
         )
       }

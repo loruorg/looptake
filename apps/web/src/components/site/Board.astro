@@ -13,7 +13,7 @@ const figure = (pose: PoseId, x: number, y: number, size: number, turn = 0, flip
   const [w, h] = ART[pose];
   const { foot } = RIGS[pose];
   const em = (n: number) => `${(n / STAND).toFixed(3)}em`;
-  return `font-size: ${size}cqh; left: calc(${x}cqw - ${em((foot[0] / 10) * w)}); top: calc(${y}cqh - ${em((foot[1] / 10) * h)}); width: ${em(w)}; transform-origin: ${foot[0] * 10}% ${foot[1] * 10}%; transform: rotate(${turn}rad) scaleX(${flip ? -1 : 1})`;
+  return `font-size: ${size}cqh; left: calc(${x}cqw - ${em((foot[0] / 10) * w)}); top: calc(${y}cqh - ${em((foot[1] / 10) * h)}); width: ${em(w)}; height: ${em(h)}; object-fit: fill; inset-inline-end: auto; inset-block-end: auto; transform-origin: ${foot[0] * 10}% ${foot[1] * 10}%; transform: rotate(${turn}rad) scaleX(${flip ? -1 : 1})`;
 };
 ---
 
@@ -84,7 +84,6 @@ const figure = (pose: PoseId, x: number, y: number, size: number, turn = 0, flip
   .lt-board > img {
     position: absolute;
     max-width: none;
-    height: auto;
   }
 
   .lt-board-camera {

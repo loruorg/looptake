@@ -113,14 +113,22 @@ function compile(): Program | null {
 /** The file of a drawing. */
 export const artUrl = (id: string): string => `/media/cast/${id}.webp`;
 
+/** A drawing that takes longer comes too late for its gag. */
+const LOAD_MS = 4000;
+
 /** Loads a drawing once. */
 export function load(pose: PoseId): Promise<HTMLImageElement> {
   const known = images.get(pose);
   if (known) return known;
   const image = new Image();
   image.decoding = 'async';
+  // The clips fill the connection. A drawing that waits behind them misses its moment.
+  image.fetchPriority = 'high';
   image.src = artUrl(pose);
-  const ready = image.decode().then(() => image);
+  const ready = Promise.race([
+    image.decode().then(() => image),
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error(`cast: ${pose} did not load in ${LOAD_MS} ms`)), LOAD_MS)),
+  ]);
   images.set(pose, ready);
   ready.catch(() => images.delete(pose));
   return ready;

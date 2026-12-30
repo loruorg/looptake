@@ -76,6 +76,8 @@ export class Actor {
   private painted = 0;
   private hidden = false;
   private height: number;
+  /** Her foot point in the canvas. */
+  private readonly foot = { x: 0, y: 0 };
 
   constructor(readonly host: HTMLElement) {
     this.target = this.canvas.getContext('2d')!;
@@ -100,10 +102,13 @@ export class Actor {
     this.fit();
   }
 
-  /** Changes the drawing. The first one replaces the still. A change comes with a small squash, so it reads as one move. */
+  /**
+   * Changes the drawing. The first one replaces the still. A change comes with a small squash, so it
+   * reads as one move. If a drawing does not load, she keeps the one she has.
+   */
   async pose(pose: PoseId, pop = 0.9): Promise<void> {
-    const image = await load(pose);
-    this.use(pose, image, pop);
+    const image = await load(pose).catch(() => null);
+    if (image) this.use(pose, image, pop);
   }
 
   /** The same for a drawing that is loaded already: no wait, so a run cycle keeps its beat. */
@@ -170,7 +175,9 @@ export class Actor {
     this.canvas.height = Math.round(tall * dpr);
     const fx = ((foot[0] / 10) * w + room) * k;
     const fy = ((foot[1] / 10) * h + room) * k;
-    Object.assign(this.canvas.style, { width: `${wide}px`, height: `${tall}px`, left: `${-fx}px`, top: `${-fy}px`, transformOrigin: `${fx}px ${fy}px` });
+    Object.assign(this.canvas.style, { width: `${wide}px`, height: `${tall}px`, left: '0', top: '0', transformOrigin: `${fx}px ${fy}px` });
+    // A transform, so a new drawing does not count as a shift of the layout.
+    Object.assign(this.foot, { x: fx, y: fy });
     this.painted = 0;
   }
 
@@ -203,7 +210,7 @@ export class Actor {
     // At rest a breath needs 30 pictures a second and a move needs them all. Clay moves in steps.
     const calm = Math.abs(last.vx) + Math.abs(last.vy) < 0.01 && Math.abs(this.squashSpeed) < 0.05 && this.effect === 'none';
     const gap = this.effect === 'clay' ? 0.14 : calm ? 0.03 : 0;
-    if (!still && time - this.painted >= gap) {
+    if (!this.painted || (!still && time - this.painted >= gap)) {
       const dpr = this.canvas.width / Number.parseFloat(this.canvas.style.width);
       figure.paint(this.target, (this.height / STAND) * dpr, this.effect, this.amount, time);
       this.painted = time;
@@ -211,7 +218,7 @@ export class Actor {
     const breath = this.stiff ? 0 : Math.sin(time * 2.1 + this.height) * 0.006;
     const tall = at.tall * (1 + this.squash + breath);
     const wide = at.wide * (1 - this.squash * 0.75 - breath * 0.6) * (this.flip ? -1 : 1);
-    this.canvas.style.transform = `translate(${at.x.toFixed(2)}px, ${at.y.toFixed(2)}px) rotate(${at.turn.toFixed(4)}rad) scale(${wide.toFixed(4)}, ${tall.toFixed(4)})`;
+    this.canvas.style.transform = `translate(${(at.x - this.foot.x).toFixed(2)}px, ${(at.y - this.foot.y).toFixed(2)}px) rotate(${at.turn.toFixed(4)}rad) scale(${wide.toFixed(4)}, ${tall.toFixed(4)})`;
     const alpha = at.alpha.toFixed(3);
     if (this.canvas.style.opacity !== alpha) this.canvas.style.opacity = alpha;
   }

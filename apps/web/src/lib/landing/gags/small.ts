@@ -7,6 +7,13 @@ import { dip, dismiss, edges, summon } from './stage';
 export async function tools(root: HTMLElement): Promise<void> {
   const pills = [...root.querySelectorAll<HTMLElement>('a')];
   const her = await summon(root, 'gemini/pin', '4.75rem');
+  /** Lower rows have no room above them, so she goes to the pill of the first row that is nearest. */
+  const above = (i: number) => {
+    if (pills[i].offsetTop === pills[0].offsetTop) return i;
+    const x = edges(her, pills[i]).mid;
+    const first = pills.filter((pill) => pill.offsetTop === pills[0].offsetTop);
+    return first.reduce((best, pill, j) => (Math.abs(edges(her, pill).mid - x) < Math.abs(edges(her, first[best]).mid - x) ? j : best), 0);
+  };
   let on = 0;
   const place = (i: number) => {
     const { mid, top } = edges(her, pills[i]);
@@ -16,6 +23,7 @@ export async function tools(root: HTMLElement): Promise<void> {
   rest();
   addEventListener('resize', () => {
     her.measure();
+    on = above(on);
     rest();
   });
 
@@ -41,14 +49,15 @@ export async function tools(root: HTMLElement): Promise<void> {
   pills.forEach((pill, i) => {
     const call = () => {
       clearTimeout(timer);
-      if (i !== on) timer = window.setTimeout(() => void play(root, hop(i)), 70);
+      const to = above(i);
+      if (to !== on) timer = window.setTimeout(() => void play(root, hop(to)), 70);
     };
     pill.addEventListener('pointerenter', call);
     pill.addEventListener('focus', call);
   });
   onFirstView(root, () => {
     void play(root, async (cut) => {
-      for (const i of [1, 2, 3].filter((n) => n < pills.length)) await hop(i)(cut);
+      for (const i of [1, 2, 3].filter((n) => n < pills.length && above(n) === n)) await hop(i)(cut);
     }, false);
   }, 0.6);
 }

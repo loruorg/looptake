@@ -71,7 +71,9 @@ const BOARDS = EPISODE.scenes.slice(0, 4);
     overflow-wrap: anywhere;
   }
 
+  /* The room above the frames is for DeepSeek, who ends up on the last one. */
   .lt-agent-boards {
+    margin-top: clamp(3.5rem, 2.5rem + 2vw, 5rem);
     position: relative;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

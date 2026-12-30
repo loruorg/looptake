@@ -38,7 +38,7 @@ export async function sheet(root: HTMLElement): Promise<void> {
 
   const views = (id: CastId) => (['front', 'side', 'back'] as const).map((view): PoseId => `${id}/${view}`);
   const pictures = new Map<PoseId, HTMLImageElement>();
-  const ready = (id: CastId) => Promise.all(views(id).map(async (pose) => pictures.set(pose, await load(pose))));
+  const ready = (id: CastId) => Promise.allSettled(views(id).map(async (pose) => pictures.set(pose, await load(pose))));
   await ready(who);
 
   const draw = () => {

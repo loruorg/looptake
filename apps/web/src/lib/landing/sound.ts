@@ -30,16 +30,26 @@ export interface View {
 }
 
 /** A clip loses the sound when less than this is on screen. */
-export const KEEP = 0.3;
+export const KEEP = 0.15;
 const TAKE = 0.6;
+/** A click this soon after the sound came to a clip by itself means "sound", not "off". */
+const CAME_MS = 1000;
 
-/** The clip to hear: the one that has the sound while enough of it shows, else the most central one. */
-export function choose(views: readonly View[], now: number): number {
+/**
+ * The clip to hear: the one that has the sound while enough of it shows, else the most central one.
+ * `asked` says that the visitor pressed the control: then a clip that only partly shows will do.
+ */
+export function choose(views: readonly View[], now: number, asked = false): number {
   if (now >= 0 && (views[now]?.share ?? 0) >= KEEP) return now;
   let best = -1;
   views.forEach((view, i) => {
     if (view.share >= TAKE && (best < 0 || view.away < views[best].away)) best = i;
   });
+  if (best < 0 && asked) {
+    views.forEach((view, i) => {
+      if (view.share >= KEEP && (best < 0 || view.share > views[best].share)) best = i;
+    });
+  }
   return best;
 }
 
@@ -55,6 +65,8 @@ function viewOf(host: HTMLElement): View {
 const sources: Source[] = [];
 let player: HTMLVideoElement | null = null;
 let current: Source | null = null;
+/** When the sound came to its clip with no click: by a scroll or under the pointer. */
+let came = -CAME_MS;
 /** The visitor wants sound on this page. */
 let on = false;
 /** The browser refused to start the sound. The next tap tries again. */
@@ -132,16 +144,19 @@ function hush(): void {
 }
 
 /** Looks at the screen and moves the sound if its clip has left. */
-function follow(): void {
+function follow(asked = false): void {
   if (!on || document.hidden) return;
   const able = sources.filter((source) => source === current || (source.ready?.() ?? true));
-  const next = choose(able.map(({ host }) => viewOf(host)), current ? able.indexOf(current) : -1);
+  const next = choose(able.map(({ host }) => viewOf(host)), current ? able.indexOf(current) : -1, asked);
   if (next < 0) {
     if (current) {
       release();
       show();
     }
-  } else if (able[next] !== current && !refused) hear(able[next]);
+  } else if (able[next] !== current && !refused) {
+    came = performance.now();
+    hear(able[next]);
+  }
 }
 
 export const sound = {
@@ -150,9 +165,10 @@ export const sound = {
   },
   hear,
   hush,
-  toggle(source: Source, at?: number): void {
-    if (current?.host === source.host) hush();
-    else hear(source, at);
+  /** A click at `when`, on the clock of the page. */
+  toggle(source: Source, when: number): void {
+    if (current?.host !== source.host) hear(source);
+    else if (when - came >= CAME_MS) hush();
   },
   /** Whether this clip has the sound now. */
   has: (host: Element): boolean => current?.host === host,
@@ -173,9 +189,15 @@ export function startSound(): void {
     const source: Source = { host, preview, full, title: host.dataset.title ?? '', button: host.querySelector<HTMLButtonElement>('[data-sound]') };
     sound.add(source);
     host.addEventListener('click', (event) => {
-      if (!(event.target as Element).closest('a')) sound.toggle(source);
+      if (!(event.target as Element).closest('a')) sound.toggle(source, event.timeStamp);
     });
-    if (canHover) host.addEventListener('pointerenter', () => on && current?.host !== host && hear(source));
+    if (canHover) {
+      host.addEventListener('pointerenter', (event) => {
+        if (!on || current === source) return;
+        came = event.timeStamp;
+        hear(source);
+      });
+    }
   }
 
   control = document.querySelector<HTMLButtonElement>('[data-page-sound]');
@@ -183,7 +205,7 @@ export function startSound(): void {
     if (on && !refused) return hush();
     on = true;
     refused = false;
-    follow();
+    follow(true);
     show();
   });
 
@@ -191,9 +213,9 @@ export function startSound(): void {
   let timer = 0;
   addEventListener('scroll', () => {
     clearTimeout(timer);
-    timer = window.setTimeout(follow, 140);
+    timer = window.setTimeout(() => follow(), 140);
   }, { passive: true });
-  setInterval(follow, 700);
+  setInterval(() => follow(), 700);
   document.addEventListener('visibilitychange', () => {
     if (!player || !current) return;
     if (document.hidden) player.pause();

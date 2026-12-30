@@ -104,13 +104,13 @@ export function startFeed(): void {
     sync();
   };
 
-  const toggle = () => {
+  const toggle = (event: Event) => {
     if (paused && !still) setPaused(false);
-    sound.toggle(sources[at]);
+    sound.toggle(sources[at], event.timeStamp);
   };
   cards.forEach((card, index) => {
     videos[index].addEventListener('playing', () => (videos[index].dataset.on = ''), { once: true });
-    card.addEventListener('click', () => (index === at ? toggle() : go(index, true)));
+    card.addEventListener('click', (event) => (index === at ? toggle(event) : go(index, true)));
   });
   soundButton.addEventListener('click', toggle);
   pauseButton.addEventListener('click', () => setPaused(!paused));

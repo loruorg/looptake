@@ -5,7 +5,7 @@
 import type { Actor } from '../../cast/actor';
 import { ease, play, type Cut, type Gag } from '../../cast/director';
 import type { PoseId } from '../../cast/rigs';
-import { dip, dismiss, edges, firstRow, shove, summon } from './stage';
+import { dip, dismiss, edges, firstRow, shove, summon, warm } from './stage';
 
 const STAND = 'clamp(6rem, 4.5rem + 3vw, 7.5rem)';
 /** How far the highlight slides past the last tab, in pixels. */
@@ -16,6 +16,7 @@ export function trends(root: HTMLElement): void {
   const tabs = root.querySelector<HTMLElement>('.lt-tabs')!;
   const pills = [...tabs.querySelectorAll<HTMLInputElement>('input')];
   let old = pills.find((pill) => pill.checked)!;
+  warm('deepseek/stand', 'deepseek/tail', 'gemini/cheer', 'gemini/pin', 'claude/push', 'claude/calm', 'deepseek/front', 'gpt/front', 'gemini/front', 'grok/lost');
 
   const cards = () => firstRow(list).map((item) => item.querySelector<HTMLElement>('figure')!);
 
