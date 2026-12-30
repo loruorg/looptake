@@ -68,16 +68,17 @@ export async function logoutDryRun() {
 export async function mcpDryRun(ctx) {
   const { auth, forwarded } = ctx;
   const { entry, source } = await resolveMcpEntry();
+  const { command, args } = mcpProcess(entry);
   const data = {
     dryRun: true,
-    wouldSpawn: [process.execPath, entry, ...forwarded],
+    wouldSpawn: [command, ...args, ...forwarded],
     entrySource: source,
     // Redacted, always. A dry run is the output most likely to be pasted into an issue.
     env: { LOOPTAKE_API_BASE: auth.apiBase, LOOPTAKE_API_KEY: auth.apiKey ? redactKey(auth.apiKey) : null },
   };
   return {
     envelope: { success: true, data },
-    human: `Would run ${process.execPath} ${entry} against ${auth.apiBase}. Nothing has been started.`,
+    human: `Would run ${[command, ...args].join(' ')} against ${auth.apiBase}. Nothing has been started.`,
   };
 }
 
@@ -292,10 +293,13 @@ export async function resolveMcpEntry({ from = PACKAGE_ROOT, cwd = process.cwd()
     }
   }
 
-  throw failure(
-    'no MCP server found',
-    `Install @looptake/mcp, or set LOOPTAKE_MCP_ENTRY to its entry point. Looked in ${resolve(from, '../mcp')} and in node_modules.`,
-  );
+  return { entry: null, source: 'npx' };
+}
+
+/** What starts the server: Node with the entry point found, else npx with the published package. */
+function mcpProcess(entry) {
+  if (entry) return { command: process.execPath, args: [entry] };
+  return { command: process.platform === 'win32' ? 'npx.cmd' : 'npx', args: ['-y', NODE_MODULES_PACKAGES[0]] };
 }
 
 function nodeModulesChain(start) {
@@ -312,9 +316,10 @@ function nodeModulesChain(start) {
 export async function mcpCommand(ctx) {
   const { output, auth, values, forwarded } = ctx;
   const { entry, source } = await resolveMcpEntry();
+  const { command, args } = mcpProcess(entry);
 
   if (values.printEntry) {
-    return { envelope: { success: true, data: { entry, source } }, human: entry };
+    return { envelope: { success: true, data: { entry, source } }, human: entry ?? args.at(-1) };
   }
 
   // The server reads the same two environment variables the CLI does, so a key that was stored
@@ -323,11 +328,12 @@ export async function mcpCommand(ctx) {
   const env = { ...process.env, LOOPTAKE_API_BASE: auth.apiBase };
   if (auth.apiKey) env.LOOPTAKE_API_KEY = auth.apiKey;
 
-  output.note(`starting MCP server: ${entry}`);
-  const child = spawn(process.execPath, [entry, ...forwarded], { stdio: 'inherit', env });
+  output.note(`starting MCP server: ${entry ?? args.at(-1)}`);
+  // A .cmd file starts only through a shell on Windows. The arguments are our own and the caller's.
+  const child = spawn(command, [...args, ...forwarded], { stdio: 'inherit', env, shell: command.endsWith('.cmd') });
 
   const code = await new Promise((resolvePromise, rejectPromise) => {
-    child.on('error', (err) => rejectPromise(failure(`cannot start the MCP server: ${err.message}`, entry)));
+    child.on('error', (err) => rejectPromise(failure(`cannot start the MCP server: ${err.message}`, entry ?? 'Install it: npm i -g @looptake/mcp')));
     child.on('exit', (exitCode, signal) => resolvePromise(signal ? EXIT.FAILURE : (exitCode ?? EXIT.FAILURE)));
   });
 

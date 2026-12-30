@@ -732,7 +732,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
             billing: 'plans',
             plan: { id: 'plus', name: 'Plus', interval: 'monthly', seats: 1, status: 'active' },
             period: { start: '2026-08-04T10:00:00Z', end: '2026-09-04T10:00:00Z' },
-            balance: { used: 820, total: 2200, left: 1380 },
+            balance: { used: 820, total: 1800, left: 980 },
             costUsd: null,
             parallelJobs: 4,
             seats: 1,

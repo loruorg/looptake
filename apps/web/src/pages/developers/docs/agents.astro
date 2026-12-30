@@ -1,0 +1,14 @@
+---
+/** The guide for coding agents: the text that `looptake instructions` prints. */
+import Docs from '../../../layouts/Docs.astro';
+import { Content, getHeadings } from '../../../content/agents/instructions.md';
+
+// The anchor plugin adds a "#" to the text of each heading.
+const toc = getHeadings()
+  .filter((heading) => heading.depth === 2)
+  .map(({ slug, text }) => ({ id: slug, label: text.replace(/#$/, '') }));
+---
+
+<Docs slug="agents" toc={toc}>
+  <Content />
+</Docs>

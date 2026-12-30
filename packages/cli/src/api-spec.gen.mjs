@@ -7,11 +7,11 @@
 //
 //     node packages/cli/scripts/generate-api-spec.mjs
 //
-// Source sha256: 24e859982303cee83ab673f2a5d9e029f9126e90fc1e02607dc67c0482fd5d35
+// Source sha256: ff7a7660ffb6532a7e8250696aaba1d235323b0b081449e272cabc85e6fa6e07
 // The helpers at the bottom are the registry's own functions with types erased.
 
 /** sha256 over the TypeScript sources this file was generated from. */
-export const SOURCE_DIGEST = "24e859982303cee83ab673f2a5d9e029f9126e90fc1e02607dc67c0482fd5d35";
+export const SOURCE_DIGEST = "ff7a7660ffb6532a7e8250696aaba1d235323b0b081449e272cabc85e6fa6e07";
 
 export const API_BASE = "https://looptake.com/api/v1";
 
@@ -566,8 +566,8 @@ export const ENDPOINTS = [
             },
             "balance": {
               "used": 820,
-              "total": 2200,
-              "left": 1380
+              "total": 1800,
+              "left": 980
             },
             "costUsd": null,
             "parallelJobs": 4,

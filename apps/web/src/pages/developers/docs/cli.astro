@@ -8,6 +8,7 @@ const toc = [
   { id: 'install', label: 'Install' },
   { id: 'auth', label: 'Log in' },
   { id: 'loop', label: 'Create and post' },
+  { id: 'agents', label: 'For agents' },
   { id: 'commands', label: 'Commands' },
   { id: 'scripting', label: 'Scripting' },
   { id: 'exit', label: 'Exit codes' },
@@ -36,6 +37,10 @@ looptake posts create \\
   --at 2026-09-01T15:00:00Z --timezone Europe/Lisbon \\
   --wait`;
 
+const agents = `npx ${CLI_PACKAGE} instructions
+npx ${CLI_PACKAGE} check --json
+npx ${CLI_PACKAGE} init`;
+
 const scripting = `# Pick the best hook from a fresh batch and post it now
 best=$(looptake generate --count 10 --json | jq -r 'max_by(.score).id')
 looptake posts create --suggestion-id "$best" \\
@@ -46,7 +51,15 @@ looptake posts cancel 973821cf-5cc7-44f7-8795-e68da31c59ef --dry-run`;
 
 const COMMANDS = [
   { command: 'login | logout | whoami', does: 'Store, remove and check the key.' },
-  { command: 'generate', does: 'Generate video ideas. Free.' },
+  { command: 'instructions | check | init', does: 'The guide for coding agents, what the setup still needs, and a skill for this project.' },
+  { command: 'create | remix | edit | clip | bulk', does: 'Make a video from a sentence, a link, new scenes, a long video or a CSV file.' },
+  { command: 'productions templates | create | get | run | approve | export | publish', does: 'A video with many shots, stage by stage.' },
+  { command: 'series list | create | get | update', does: 'Episodes with the same cast and story.' },
+  { command: 'models list | quote', does: 'The models, and the credits of a job before you run it.' },
+  { command: 'lab run | get | runs | finish | plan', does: 'One clip, picture or sound on up to six models, and the edit tools.' },
+  { command: 'elements list | create | from-prompt | from-photos | sheet', does: 'Characters, places, props and voices for @handles.' },
+  { command: 'apps list | run | effects | camera-moves', does: 'One-click apps and effects.' },
+  { command: 'generate', does: 'Write post ideas. Takes a few credits.' },
   { command: 'generations list | get | accept | variants', does: 'Read, accept and A/B ideas.' },
   { command: 'posts create | preview | import | list | get | edit | reschedule | publish | cancel', does: 'Schedule, check and change posts.' },
   { command: 'calendar', does: 'Posts grouped by local day.' },
@@ -72,7 +85,6 @@ const EXITS = [
   { code: 5, meaning: 'conflict.' },
   { code: 6, meaning: 'usage_limit_reached. Nothing ran.' },
   { code: 7, meaning: 'quota_exceeded. A monthly team limit.' },
-  { code: 7, meaning: 'usage_limit_reached. A team limit; retrying does not help.' },
   { code: 8, meaning: 'rate_limited after Retry-After. Try later.' },
   { code: 9, meaning: '--wait timed out. The job is still running: do not re-run, poll it.' },
 ];
@@ -97,6 +109,14 @@ export LOOPTAKE_API_BASE="${API_BASE}"`;
     repeated. <code>--wait</code> polls until the job ends.
   </p>
   <Code code={loop} lang="bash" title="Generate and schedule" />
+
+  <h2 id="agents">For agents</h2>
+  <p>
+    <code>instructions</code> prints the <a href="/developers/docs/agents">guide for coding agents</a>.{' '}
+    <code>check</code> says what the setup still needs and exits 0 when the key can make videos. <code>init</code>{' '}
+    adds a short skill to <code>.claude/skills</code> and <code>.agents/skills</code> of the project.
+  </p>
+  <Code code={agents} lang="bash" title="Terminal" />
 
   <h2 id="commands">Commands</h2>
   <p>One command per endpoint. Run <code>looptake &lt;command&gt; --help</code> for flags.</p>

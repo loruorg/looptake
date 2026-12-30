@@ -72,7 +72,11 @@ export function rootHelp({ version, width = terminalWidth() } = {}) {
   out.push(twoColumn(EXIT_CODES.map((e) => [`  ${e.code}  ${e.name}`, e.meaning]), width));
   out.push('');
 
-  out.push(heading('AGENT CONTRACT'));
+  out.push(heading('FOR AGENTS'));
+  out.push(
+    wrap('Run `looptake instructions` first. It is a short guide for coding agents: setup, one example for each job, the MCP server and what only a person can do. `looptake check` says what the setup still needs.', width, '  '),
+  );
+  out.push('');
   out.push(
     wrap('--json prints only the API envelope on stdout: {"success":true,"data":…} on success, {"success":false,"error":{"type","message"}} on failure. Progress, warnings and errors are written to stderr, so stdout is always parseable. The exit code above tells you what happened without reading either.', width, '  '),
   );

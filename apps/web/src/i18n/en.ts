@@ -12,6 +12,7 @@
  * as it is.
  */
 
+import { KEY_FACTS } from '../data/keyFacts';
 import { SHOWCASE } from '../data/showcase';
 import { BROWSER_TOOLS } from '../data/freeTools';
 import { FOOTER_SECTIONS, HEADER_LINKS, HEADER_SECTIONS } from '../data/nav';
@@ -213,6 +214,22 @@ export const en = {
         a: 'An open-source AI video studio for clips, ads, music videos and series. It takes a script to a finished cut on {count} models from {labs} labs, and posts it through ViceVox.',
       },
       {
+        q: 'Who is it for?',
+        a: 'People who make series, micro-dramas, music videos, ads and explainers, alone or in a team. Agencies get a workspace for each client. Developers and AI agents use the API, the CLI and MCP.',
+      },
+      {
+        q: 'How is it different from other AI video tools?',
+        a: 'The code is open source, and it runs on your own server too. It makes the whole video, with one cast through the script, storyboard, shots, sound, edit and render. See [the comparisons](/compare).',
+      },
+      {
+        q: 'What does it cost?',
+        a: 'Self-hosting is free: you pay only your model providers. Looptake Cloud has a Free plan with {credits} credits a month and no card. Paid plans cost from {monthly} a month, or {yearly} a month billed yearly. See [pricing]({pricingHref}).',
+      },
+      {
+        q: 'How do I start?',
+        a: '[Sign up](/app/sign-up) for the Free plan, write one idea and pick a format. To use your own server, follow [the self-host guide](/developers/docs/self-host).',
+      },
+      {
         q: 'Can I run it on my own server?',
         a: 'Yes. Three Docker commands start it. The code is under AGPL-3.0, and with your own provider keys there are no limits. See [the self-host guide](/developers/docs/self-host).',
       },
@@ -293,6 +310,26 @@ export const en = {
     start: 'Start free',
     choose: 'Choose {plan}',
     contact: 'Contact sales',
+    /** Every plan in one table. `{n}` is a count. */
+    table: {
+      title: 'All plans in one table',
+      plan: 'Plan',
+      monthly: 'A month, billed monthly',
+      yearly: 'A month, billed yearly',
+      credits: 'Credits a month',
+      videos: 'Videos, 10 s, 720p, with sound',
+      images: 'Images, 1K',
+      parallel: 'Jobs at once',
+      seats: 'Seats',
+      includes: 'Includes',
+      perSeat: '{n} per seat',
+      about: 'about {n}',
+      anySeats: 'any number',
+    },
+    example: {
+      title: 'What an episode costs',
+      text: 'For example, a 40-second episode with {shots} shots. Each shot needs a first frame at 1K ({image} credits) and a 5-second 720p video with sound ({short} credits), so one take of every shot is {total} credits. {plan} has {credits} credits a month, enough for about {count} such episodes. The script, the voices and the music take credits too.',
+    },
     faqTitle: 'Pricing questions',
     faq: [
       {
@@ -321,6 +358,9 @@ export const en = {
       lede: 'The Free plan gives {n} credits a month on every model. No card.',
     },
   },
+
+  /** The facts that several pages say in the same words (`data/keyFacts.ts`). */
+  keyFacts: KEY_FACTS,
 
   notFound: {
     title: 'Page not found on Looptake',

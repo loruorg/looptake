@@ -331,6 +331,22 @@ export const de: Dict = {
         a: 'Ein Open-Source-KI-Videostudio für Clips, Ads, Musikvideos und Serien. Es bringt ein Skript mit {count} Modellen von {labs} Laboren bis zum fertigen Schnitt und postet ihn über ViceVox.',
       },
       {
+        q: 'Für wen ist es?',
+        a: 'Für alle, die Serien, Micro-Dramas, Musikvideos, Ads und Erklärvideos machen, allein oder im Team. Agenturen bekommen einen Workspace pro Kunde. Entwickler und KI-Agenten nutzen die API, die CLI und MCP.',
+      },
+      {
+        q: 'Was unterscheidet es von anderen KI-Videotools?',
+        a: 'Der Code ist Open Source und läuft auch auf deinem eigenen Server. Looptake macht das ganze Video, mit einer Besetzung von Skript und Storyboard bis zu Einstellungen, Ton, Schnitt und Rendern. Siehe [die Vergleiche](/compare).',
+      },
+      {
+        q: 'Was kostet es?',
+        a: 'Selbst hosten ist kostenlos: Du bezahlst nur deine Modellanbieter. Looptake Cloud hat einen Free-Plan mit {credits} Credits im Monat, ohne Karte. Bezahlte Pläne kosten ab {monthly} im Monat, oder {yearly} im Monat bei Jahreszahlung. Siehe [Preise]({pricingHref}).',
+      },
+      {
+        q: 'Wie fange ich an?',
+        a: '[Registriere dich](/app/sign-up) für den Free-Plan, schreib eine Idee auf und wähle ein Format. Für deinen eigenen Server folge [der Anleitung zum Selbsthosten](/developers/docs/self-host).',
+      },
+      {
         q: 'Kann ich es auf meinem eigenen Server betreiben?',
         a: 'Ja. Drei Docker-Befehle starten es. Der Code steht unter AGPL-3.0, und mit eigenen Anbieter-Schlüsseln gibt es keine Limits. Siehe [die Anleitung zum Selbsthosten](/developers/docs/self-host).',
       },
@@ -406,6 +422,25 @@ export const de: Dict = {
     start: 'Kostenlos starten',
     choose: '{plan} wählen',
     contact: 'Vertrieb kontaktieren',
+    table: {
+      title: 'Alle Pläne im Vergleich',
+      plan: 'Plan',
+      monthly: 'Pro Monat, monatlich bezahlt',
+      yearly: 'Pro Monat, jährlich bezahlt',
+      credits: 'Credits im Monat',
+      videos: 'Videos, 10 s, 720p, mit Ton',
+      images: 'Bilder, 1K',
+      parallel: 'Jobs gleichzeitig',
+      seats: 'Plätze',
+      includes: 'Enthält',
+      perSeat: '{n} pro Platz',
+      about: 'etwa {n}',
+      anySeats: 'unbegrenzt',
+    },
+    example: {
+      title: 'Was eine Folge kostet',
+      text: 'Ein Beispiel: eine Folge von 40 Sekunden mit {shots} Einstellungen. Jede Einstellung braucht ein erstes Bild in 1K ({image} Credits) und ein 5-Sekunden-Video in 720p mit Ton ({short} Credits). Ein Take pro Einstellung kostet also {total} Credits. {plan} hat {credits} Credits im Monat, genug für etwa {count} solche Folgen. Skript, Stimmen und Musik kosten auch Credits.',
+    },
     faqTitle: 'Fragen zu den Preisen',
     faq: [
       {
@@ -433,6 +468,32 @@ export const de: Dict = {
       title: 'Kostenlos starten. Plan später wählen.',
       lede: 'Der Free-Plan gibt {n} Credits im Monat für jedes Modell. Keine Karte.',
     },
+  },
+
+  keyFacts: {
+    title: 'Kurz und knapp',
+    rows: [
+      {
+        label: 'Was es ist',
+        text: 'Ein Open-Source-KI-Videostudio mit jeder Higgsfield-Funktion. Es macht Clips, Ads, Musikvideos und ganze Serien mit derselben Besetzung in jeder Einstellung.',
+      },
+      {
+        label: 'Selbst hosten',
+        text: 'Kostenlos unter AGPL-3.0, mit Docker, deinen eigenen Anbieter-Schlüsseln oder lokalen Modellen. Es gibt keine Limits. Siehe [die Anleitung zum Selbsthosten](/developers/docs/self-host).',
+      },
+      {
+        label: 'Looptake Cloud',
+        text: 'Die gehostete Version. Der Free-Plan hat {credits} Credits im Monat und ein Wasserzeichen und braucht keine Karte. Bezahlte Pläne kosten ab {monthly} im Monat, oder {yearly} im Monat bei Jahreszahlung. Siehe [Preise](/pricing).',
+      },
+      {
+        label: 'So startest du',
+        text: 'Starte drei Docker-Befehle auf deinem Server oder [registriere dich](/app/sign-up) für den Free-Plan. Ein Agent verbindet sich mit deiner Anmeldung über https://looptake.com/mcp oder nutzt die CLI: npx looptake instructions.',
+      },
+      {
+        label: 'Was anders ist',
+        text: 'Eine Produktion bringt eine Idee bis zum fertigen Video: Skript, Besetzung, Storyboard, Einstellungen, Ton, Schnitt und Rendern. Jeder Job zeigt seine Credits, bevor er läuft, und ein fehlgeschlagener Job kostet nichts.',
+      },
+    ],
   },
 
   notFound: {

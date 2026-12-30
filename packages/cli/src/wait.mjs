@@ -114,6 +114,29 @@ export const WAITERS = Object.freeze({
     failed: (data) => !GENERATED_AUTOMATION_STATUSES.includes(data.status),
     progress: (data) => `status ${data.status}`,
   },
+  /** A run in the Lab (`lab run`, `lab get`). */
+  labRun: {
+    id: 'labRun',
+    noun: 'run',
+    endpoint: 'get-lab-run',
+    poll: (data) => ({ method: 'GET', path: `/lab/runs/${data.id}` }),
+    terminal: (data) => typeof data?.status === 'string' && !['queued', 'running'].includes(data.status),
+    failed: (data) => data.status === 'failed',
+    progress: (data) => `status ${data.status}`,
+  },
+  /** A production works while it is `running`. `approval` ends the wait: a person has to look. */
+  production: {
+    id: 'production',
+    noun: 'production',
+    endpoint: 'get-production',
+    poll: (data) => ({ method: 'GET', path: `/productions/${data.id}` }),
+    terminal: (data) => typeof data?.status === 'string' && data.status !== 'running',
+    failed: (data) => data.status === 'failed',
+    progress: (data) => {
+      const stage = data.stages?.find((s) => ['queued', 'running'].includes(s.status))?.stage;
+      return `status ${data.status}${stage ? `, stage ${stage}` : ''}`;
+    },
+  },
   brand: {
     id: 'brand',
     noun: 'brand analysis',

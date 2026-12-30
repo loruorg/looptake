@@ -1,0 +1,147 @@
+/**
+ * The commands for coding agents: `instructions` prints the guide, `check` says what the setup still
+ * needs, and `init` adds a short skill to a project.
+ */
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { redactKey, isTestKey } from './config.mjs';
+import { CliError, EXIT, failure } from './exit.mjs';
+
+const GUIDE = new URL('./instructions.md', import.meta.url);
+const SKILL = new URL('./skill/SKILL.md', import.meta.url);
+
+/** Where coding agents look for the skills of a project. */
+export const SKILL_FILES = Object.freeze(['.claude/skills/looptake/SKILL.md', '.agents/skills/looptake/SKILL.md']);
+
+export async function instructionsCommand() {
+  const text = await readFile(GUIDE, 'utf8');
+  return { envelope: { success: true, data: { markdown: text } }, human: text.trimEnd() };
+}
+
+// ─────────────────────────────── check ───────────────────────────────
+
+/** What a key needs for each job. */
+const JOBS = Object.freeze([
+  { id: 'make', name: 'make videos', scopes: ['generations:read', 'generations:write', 'content:write'] },
+  { id: 'post', name: 'post them', scopes: ['accounts:read', 'posts:read', 'posts:write'] },
+]);
+
+export async function checkDryRun({ auth }) {
+  const requests = [`GET ${auth.apiBase}/me`, `GET ${auth.apiBase}/accounts`];
+  return {
+    envelope: { success: true, data: { dryRun: true, wouldRequest: requests } },
+    human: `Would send ${requests.join(' and ')}, and change nothing.`,
+  };
+}
+
+/** One line of the report. `next` is the command or the page that fixes it. */
+const step = (id, ok, detail, next = null) => ({ id, ok, detail, next: ok ? null : next });
+
+export async function checkCommand(ctx) {
+  const { auth, request } = ctx;
+  // A self-hosted server has the same pages at its own address.
+  const app = `${new URL(auth.apiBase).origin}/app`;
+  const developers = `${app}/settings/developers`;
+  const steps = [];
+  const done = (ready) => report(auth, steps, ready);
+
+  if (!auth.apiKey) {
+    steps.push(
+      step('key', false, 'no API key', `Ask the user to make a key at ${developers} (a paid plan or their own server), then: export LOOPTAKE_API_KEY=lt_live_...`),
+    );
+    return done({ make: false, post: false });
+  }
+
+  let me;
+  try {
+    me = (await request({ method: 'GET', path: '/me' })).envelope?.data ?? {};
+  } catch (error) {
+    if (!(error instanceof CliError) || error.type !== 'unauthorized') throw error;
+    steps.push(step('key', false, `${redactKey(auth.apiKey)} is not accepted by ${auth.apiBase}`, `Ask the user for a new key from ${developers}`));
+    return done({ make: false, post: false });
+  }
+  const team = me.team?.name ? ` for ${me.team.name}` : '';
+  steps.push(step('key', true, `${redactKey(auth.apiKey)} works${team}${isTestKey(auth.apiKey) ? ' (a test key: it never posts)' : ''}`));
+
+  const held = new Set(me.key?.scopes ?? []);
+  const ready = {};
+  for (const job of JOBS) {
+    const missing = job.scopes.filter((scope) => !held.has(scope));
+    ready[job.id] = missing.length === 0;
+    steps.push(
+      step(
+        `scopes:${job.id}`,
+        missing.length === 0,
+        missing.length === 0 ? `the key can ${job.name}` : `the key cannot ${job.name}: it has no ${missing.join(', ')}`,
+        `A key keeps its scopes. Ask the user for a new key with ${job.scopes.join(', ')} from ${developers}`,
+      ),
+    );
+  }
+
+  // A self-hosted server has no plans, so it has no balance.
+  const balance = me.usage?.balance;
+  if (balance) {
+    const plan = me.usage?.plan?.name;
+    const some = balance.left > 0;
+    if (!some) ready.make = false;
+    steps.push(
+      step('credits', some, `${balance.left} of ${balance.total} credits left${plan ? ` on the ${plan} plan` : ''}`, `Ask the user to change the plan at ${app}/settings/billing, or wait for the next period`),
+    );
+  }
+
+  if (ready.post) {
+    const accounts = (await request({ method: 'GET', path: '/accounts' })).envelope?.data ?? [];
+    const connected = accounts.filter((account) => account.status === 'connected');
+    ready.post = connected.length > 0;
+    steps.push(
+      step(
+        'accounts',
+        connected.length > 0,
+        connected.length > 0 ? `${connected.length} connected: ${connected.map((account) => account.vicevoxPlatform ?? account.platform).join(', ')}` : 'no connected account to post to',
+        `Only for posting. Ask the user to connect ViceVox at ${app}/accounts`,
+      ),
+    );
+  }
+  return done(ready);
+}
+
+function report(auth, steps, ready) {
+  const lines = steps.flatMap((s) => [`${s.ok ? 'ok     ' : 'missing'}  ${s.detail}`, ...(s.next ? [`         ${s.next}`] : [])]);
+  const answer = ready.make ? 'Ready to make videos. Next: looptake create "one sentence" --wait --json' : 'Not ready to make videos.';
+  return {
+    envelope: { success: true, data: { ready, apiBase: auth.apiBase, steps } },
+    human: [...lines, '', answer].join('\n'),
+    exitCode: ready.make ? EXIT.OK : EXIT.AUTH,
+  };
+}
+
+// ─────────────────────────────── init ───────────────────────────────
+
+const targets = (values) => {
+  const root = values.global ? homedir() : resolve(values.dir ?? '.');
+  return SKILL_FILES.map((file) => join(root, file));
+};
+
+export async function initDryRun({ values }) {
+  const files = targets(values);
+  return { envelope: { success: true, data: { dryRun: true, wouldWrite: files } }, human: `Would write:\n${files.map((file) => `  ${file}`).join('\n')}` };
+}
+
+export async function initCommand({ values }) {
+  const skill = await readFile(SKILL, 'utf8');
+  const files = targets(values);
+  const present = await Promise.all(files.map((file) => readFile(file, 'utf8').catch(() => null)));
+  const changed = files.filter((_, i) => present[i] !== null && present[i] !== skill);
+  if (changed.length > 0 && !values.force) {
+    throw failure(`${changed.join(' and ')} has other text`, 'Add --force to replace it.');
+  }
+  for (const file of files) {
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, skill);
+  }
+  return {
+    envelope: { success: true, data: { written: files } },
+    human: `Wrote the Looptake skill:\n${files.map((file) => `  ${file}`).join('\n')}\nNext: looptake check`,
+  };
+}

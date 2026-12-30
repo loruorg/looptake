@@ -2,25 +2,31 @@
 import Docs from '../../../layouts/Docs.astro';
 import Code from '../../../components/Code.astro';
 import Callout from '../../../components/Callout.astro';
-import { API_BASE, API_KEY_PREFIX, CLI_PACKAGE } from '../../../lib/site';
+import KeyFacts from '../../../components/KeyFacts.astro';
+import { API_ACCESS, API_BASE, API_KEY_PREFIX, CLI_PACKAGE, MCP_URL } from '../../../lib/site';
+import { KEY_FACTS } from '../../../data/keyFacts';
 import { RATE_LIMIT_GROUPS } from '../../../data/api-spec';
 import { howToSchema } from '../../../lib/schema';
 
 const toc = [
   { id: 'key', label: 'Get a key' },
   { id: 'check', label: 'Check the key' },
-  { id: 'generate', label: 'Generate' },
+  { id: 'video', label: 'Make a video' },
+  { id: 'agent', label: 'Connect an agent' },
+  { id: 'generate', label: 'Write post ideas' },
   { id: 'schedule', label: 'Schedule' },
   { id: 'poll', label: 'Poll' },
   { id: 'cli', label: 'From the CLI' },
+  { id: 'facts', label: KEY_FACTS.title },
 ];
 
 const howTo = howToSchema(
-  'Schedule your first video with the Looptake API',
-  'Create an API key, generate video ideas, and schedule one to an account connected through ViceVox.',
+  'Make and schedule your first video with the Looptake API',
+  'Create an API key, make a video, write post ideas, and schedule one to an account connected through ViceVox.',
   [
-    { name: 'Create an API key', text: 'In the dashboard, create a key with generations:write, posts:write and accounts:read. It is shown once.' },
+    { name: 'Create an API key', text: 'In Settings, Developers, create a key with generations:read, generations:write, content:write, posts:read, posts:write and accounts:read. It is shown once.' },
     { name: 'Check the key', text: 'Call GET /me. It needs no scope.' },
+    { name: 'Make a video', text: 'POST /videos with a prompt, then read GET /videos/{id} until its status is ready.' },
     { name: 'Generate ideas', text: 'POST /generations with a count and a format. Generation uses a little of the plan.' },
     { name: 'Schedule a post', text: 'POST /posts with the suggestion id, the target accounts and a future time.' },
     { name: 'Poll the post', text: 'GET /posts/{id} until the status is posted, partial, failed or cancelled.' },
@@ -35,6 +41,27 @@ const check = `curl "${API_BASE}/me" -H "Authorization: Bearer $LOOPTAKE_API_KEY
 
 # Account ids to post to
 curl "${API_BASE}/accounts" -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const video = `curl -X POST "${API_BASE}/videos" \\
+  -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: $(uuidgen)" \\
+  -d '{"prompt": "Three mistakes new runners make, and the fix for each", "length": "30s"}'
+
+# Read it with the id from the answer, until "status" is "ready" or "failed"
+curl "${API_BASE}/videos/$ID" -H "Authorization: Bearer $LOOPTAKE_API_KEY"
+
+# The file, with "outputs[0].contentId" of the finished video
+curl "${API_BASE}/content/$CONTENT_ID/download" -H "Authorization: Bearer $LOOPTAKE_API_KEY"`;
+
+const videoCli = `npx ${CLI_PACKAGE} create "Three mistakes new runners make, and the fix for each" --length 30s --wait --json`;
+
+const agent = `# Hosted MCP: you sign in with a browser, no key needed
+claude mcp add --transport http looptake ${MCP_URL}
+
+# Or the CLI: the guide for coding agents, then what the setup still needs
+npx ${CLI_PACKAGE} instructions
+npx ${CLI_PACKAGE} check`;
 
 const generate = `curl -X POST "${API_BASE}/generations" \\
   -H "Authorization: Bearer $LOOPTAKE_API_KEY" \\
@@ -67,9 +94,9 @@ npx ${CLI_PACKAGE} posts create \\
 <Docs slug="getting-started" toc={toc} schema={[howTo]}>
   <h2 id="key">Get a key</h2>
   <p>
-    Create a key in the dashboard under Settings, Developers. For this guide, give it{' '}
-    <code>generations:write</code>, <code>posts:write</code> and <code>accounts:read</code>. The
-    key is shown once. Live keys start with <code>{API_KEY_PREFIX}</code>; test keys start with{' '}
+    Create a key in the app under <a href="/app/settings/developers">Settings, Developers</a>. {API_ACCESS} For
+    this guide, give it <code>generations:read</code>, <code>generations:write</code>, <code>content:write</code>,{' '}
+    <code>posts:read</code>, <code>posts:write</code> and <code>accounts:read</code>. The key is shown once. Live keys start with <code>{API_KEY_PREFIX}</code>; test keys start with{' '}
     <code>lt_test_</code> and never post.
   </p>
   <Code code={setup} lang="bash" title="Shell" />
@@ -82,7 +109,28 @@ npx ${CLI_PACKAGE} posts create \\
   </p>
   <Code code={check} lang="bash" title="Requests" />
 
-  <h2 id="generate">Generate ideas</h2>
+  <h2 id="video">Make a video</h2>
+  <p>
+    <code>POST /videos</code> takes one sentence and answers at once. The video goes through the hook, the script,
+    the pictures, the voice, the captions, the music and the render. A failed video uses nothing.
+  </p>
+  <Code code={video} lang="bash" title="Requests" />
+  <p>The same in one command:</p>
+  <Code code={videoCli} lang="bash" title="CLI" />
+  <p>
+    For a video with many shots and one cast, start a <a href="/developers/docs/productions">production</a>. For one
+    clip or picture on a model you choose, use <a href="/developers/docs/lab">the Lab</a>.
+  </p>
+
+  <h2 id="agent">Connect an agent</h2>
+  <p>
+    A coding agent can use the MCP server or the CLI. The hosted MCP server works on every plan, also Free. Other
+    clients: <a href="/developers/docs/mcp">MCP setup</a>. The text of <code>instructions</code> is the{' '}
+    <a href="/developers/docs/agents">guide for coding agents</a>.
+  </p>
+  <Code code={agent} lang="bash" title="Terminal" />
+
+  <h2 id="generate">Write post ideas</h2>
   <p>
     <code>POST /generations</code> returns finished ideas: hook, caption, hashtags and a hook score.
     It uses a little of the plan. It is limited to {gen.limit} requests per {gen.windowSeconds} seconds, and
@@ -126,4 +174,7 @@ npx ${CLI_PACKAGE} posts create \\
     <a href="/developers/docs/mcp">MCP for agents</a>, or the{' '}
     <a href="/developers/reference">full reference</a>.
   </p>
+
+  <h2 id="facts">{KEY_FACTS.title}</h2>
+  <KeyFacts />
 </Docs>

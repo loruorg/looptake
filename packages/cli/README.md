@@ -10,6 +10,14 @@ npx looptake generate --count 5 --prompt "September launch"
 npx looptake --help     # every command
 ```
 
+For a coding agent:
+
+```sh
+npx looptake instructions   # the guide: setup, one example for each job, MCP
+npx looptake check          # what the setup still needs, with the fix for each
+npx looptake init           # adds a short skill to .claude/skills and .agents/skills
+```
+
 Needs Node.js 22 or later and an [API key](https://looptake.com/developers/docs/authentication). In CI,
 set `LOOPTAKE_API_KEY` instead of `login`. For your own server, set `LOOPTAKE_API_BASE`, for example
 `https://studio.example.com/api/v1`.

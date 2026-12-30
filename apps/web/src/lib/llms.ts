@@ -39,8 +39,12 @@ import {
   quotaLabel,
 } from '../data/plans';
 import { CLOUD_PLANS } from '../data/cloudPlans';
-import { DOCS, REFERENCE, docHref } from '../data/docs';
+import { DOCS, REFERENCE, docBySlug, docHref } from '../data/docs';
+import { KEY_FACTS, KEY_FACT_VALUES } from '../data/keyFacts';
+import { fmt } from '../i18n';
 import { doc, endpointBlock, fence, list } from './apiMarkdown';
+import { copyPath } from './pageIndex';
+import { INLINE_LINK } from './prose';
 import { INDUSTRIES } from '../data/industries';
 import { USE_CASES } from '../data/usecases';
 import { ROUNDUPS } from '../data/best';
@@ -54,9 +58,7 @@ import { MOVE_PAGES } from '../data/presetPages';
 const LLMS_URL = `${SITE_ORIGIN}/llms.txt`;
 const LLMS_FULL_URL = `${SITE_ORIGIN}/llms-full.txt`;
 const OPENAPI_URL = `${SITE_ORIGIN}/openapi/v1.json`;
-const DEVELOPERS_URL = `${SITE_ORIGIN}/developers`;
 const REFERENCE_URL = `${SITE_ORIGIN}${REFERENCE.href}`;
-const EXAMPLES_PER_FAMILY = 3;
 
 // ── primitives ──
 
@@ -94,7 +96,7 @@ function planLine(plan: (typeof CLOUD_PLANS)[number]): string {
   if (plan.monthly === null) return `${plan.name}: custom credits, agreed with sales.`;
   const seat = plan.audience === 'business' ? ' a seat' : '';
   const price = plan.monthly === 0 ? 'free' : `$${plan.monthly}${seat} a month, or $${plan.yearly}${seat} a month billed yearly`;
-  const about = plan.about.filter((a) => a.count > 1).map((a) => `about ${a.count} ${JOB_WORDS[a.job.id]}`).join(' or ');
+  const about = plan.about.filter((a) => a.count > 1).map((a) => `about ${a.count.toLocaleString('en-US')} ${JOB_WORDS[a.job.id]}`).join(' or ');
   return `${plan.name}: ${price}; ${(plan.credits ?? 0).toLocaleString('en-US')} credits a month${seat}; ${plural(plan.parallel ?? 0, 'job')} at once${seat}; that is ${about}${seat ? ' per seat' : ''}.`;
 }
 
@@ -224,47 +226,71 @@ function pageLine(page: SitePage): string {
 
 // ── llms.txt ──
 
+/** The address of a page's Markdown copy. */
+const copyUrl = (href: string): string => `${SITE_ORIGIN}${copyPath(href)}`;
+const copyLine = (title: string, href: string, note: string): string => `- [${title}](${copyUrl(href)}): ${note}`;
+const docLine = (slug: string): string => {
+  const page = docBySlug(slug);
+  return copyLine(page.title, docHref(slug), page.lede);
+};
+
+/** The docs that the first list has already. */
+const FIRST_DOCS = ['getting-started', 'agents', 'self-host', 'cli', 'mcp', 'sdk'];
+
 export async function buildLlmsTxt(): Promise<string> {
   const index = await siteIndex();
-
-  const familyLines = index.families
-    .map((f) =>
-      [
-        `- [${f.label}](${pageUrl(f.hub)}): ${plural(f.pages.length, 'page')}. ${f.purpose}`,
-        ...f.pages.slice(0, EXAMPLES_PER_FAMILY).map((p) => `  - [${p.title}](${pageUrl(p.href)})`),
-      ].join('\n'),
-    )
-    .join('\n');
+  const others = index.families.filter((f) => f.hub !== '/developers');
 
   return doc([
     `# ${SITE_NAME}`,
     `> ${SITE_TAGLINE} ${SITE_PROMISE}`,
-    WHAT_IT_IS,
-    '## Developers and agents',
+    list(KEY_FACTS.rows.map(({ label, text }) => `${label}: ${absoluteLinks(fmt(text, KEY_FACT_VALUES))}`)),
+    'Each page has a Markdown copy at its address plus `.md`. A page also answers `Accept: text/markdown`.',
+    '## Start',
+    [
+      docLine('getting-started'),
+      docLine('agents'),
+      copyLine('Pricing', '/pricing', 'every plan in one table, with its credits, limits and an example.'),
+      docLine('self-host'),
+      docLine('mcp'),
+      docLine('cli'),
+      docLine('sdk'),
+      copyLine('API reference', REFERENCE.href, `${ENDPOINT_COUNT} endpoints in ${RESOURCES.length} groups, each group with its own copy.`),
+      `- [OpenAPI 3.1](${OPENAPI_URL}): the same API for a client generator.`,
+    ].join('\n'),
+    '## Connect',
     list(DEV_SURFACE),
-    `Whole API in one file: [llms-full.txt](${LLMS_FULL_URL}). Setup: [MCP](${SITE_ORIGIN}${docHref('mcp')}), [CLI](${SITE_ORIGIN}${docHref('cli')}), [for agents](${SITE_ORIGIN}/agents).`,
-    '## API essentials',
-    ENVELOPE,
-    list([
-      `Errors: ${ERROR_TYPES.map((e) => `${e.type} (${e.status})`).join(', ')}.`,
-      `Rate limits per key: ${Object.values(RATE_LIMIT_GROUPS).map((g) => `${g.label.toLowerCase()} ${g.limit} per ${g.windowSeconds} s`).join(', ')}.`,
-      'Async work returns 202 with a statusUrl to poll.',
-      'Send Idempotency-Key on every POST that publishes or uses the plan.',
-    ]),
-    `${ENDPOINT_COUNT} endpoints in ${RESOURCES.length} groups:`,
-    list(RESOURCES.map((r) => `**${r.name}** (${endpointsFor(r.id).length}): ${r.blurb}`)),
     '## Pricing',
-    list(PRICING),
-    `Details: ${SITE_ORIGIN}/pricing`,
-    '## Site map',
-    `${index.total} pages. Each hub links all of its pages; ${LLMS_FULL_URL} lists every page with its description.`,
-    familyLines,
-    'Other pages:',
-    index.standalone.map(pageLine).join('\n'),
+    list([...CLOUD_PLANS.map(planLine), CREDIT_RULE_TEXT, 'When the credits of a month are used up, jobs answer 402 usage_limit_reached. There is no overage and no top-up. Jobs on your own provider keys take no credits.', 'Self-hosted: free, with no plans and no limits.']),
+    '## API',
+    list([
+      'Answers are `{"success":true,"data":...}` or `{"success":false,"error":{"type","message"}}`. Branch on `error.type`.',
+      'Slow work answers 202. Poll the resource until its status is final.',
+      'Send Idempotency-Key on each POST that publishes or uses the plan.',
+      `Rate limits per key: ${Object.values(RATE_LIMIT_GROUPS).map((g) => `${g.label.toLowerCase()} ${g.limit} per ${g.windowSeconds} s`).join(', ')}.`,
+    ]),
     '## Docs',
-    DOCS.map((d) => `- [${d.title}](${SITE_ORIGIN}${docHref(d.slug)}): ${d.lede}`).join('\n'),
-    list([`[Developer overview](${DEVELOPERS_URL})`, `[API reference](${REFERENCE_URL})`, `[Source code](${GITHUB_URL})`, `Support: ${SUPPORT_CONTACT_EMAIL}`]),
+    DOCS.filter((d) => !FIRST_DOCS.includes(d.slug)).map((d) => docLine(d.slug)).join('\n'),
+    '## Product',
+    [
+      copyLine('Productions', '/productions', 'one idea to a finished video with many shots, stage by stage.'),
+      copyLine('Integrations', '/integrations', 'what Looptake connects to.'),
+      copyLine('FAQ', '/faq', 'models, plans, self-hosting, rights and data.'),
+      copyLine('Free tools', '/resources', 'browser tools that need no account.'),
+      ...others.map((f) => copyLine(f.label, f.hub, `${plural(f.pages.length, 'page')}. ${f.purpose}`)),
+    ].join('\n'),
+    '## More',
+    list([
+      `[llms-full.txt](${LLMS_FULL_URL}): the whole API and a line for each of the ${index.total} pages, in one large file.`,
+      `[Source code](${GITHUB_URL})`,
+      `Support: ${SUPPORT_CONTACT_EMAIL}`,
+    ]),
   ]);
+}
+
+/** Site links as full addresses, to the Markdown copy where the page has one. */
+function absoluteLinks(text: string): string {
+  return text.replace(INLINE_LINK, (_, words: string, href: string) => `[${words}](${href.startsWith('/app/') ? SITE_ORIGIN + href : copyUrl(href)})`);
 }
 
 // ── llms-full.txt ──

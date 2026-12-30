@@ -1100,3 +1100,137 @@ test('remix, clip and bulk turn their argument into the body', async () => {
   assert.equal(bulk.path, '/videos/bulk');
   assert.deepEqual(bulk.body, { csv: 'prompt\nHello\n', validateOnly: true });
 });
+
+// ─────────────────────────────── coding agents ───────────────────────────────
+
+const ME = {
+  team: { id: 't', name: 'Northwind Labs' },
+  usage: { plan: { id: 'plus', name: 'Plus' }, balance: { used: 820, total: 1800, left: 980 } },
+  key: { id: 'k', scopes: ['generations:read', 'generations:write', 'content:write', 'accounts:read', 'posts:read', 'posts:write'] },
+};
+
+test('the guide for coding agents is the text of the site', async () => {
+  const site = await readFile(fileURLToPath(new URL('../../../apps/web/src/content/agents/instructions.md', import.meta.url)), 'utf8');
+  const { code, stdout } = await cli(['instructions'], { home: tmpdir() });
+  assert.equal(code, EXIT.OK);
+  assert.equal(stdout, site);
+});
+
+test('every command of the guide is one that the CLI takes', async () => {
+  const guide = await readFile(fileURLToPath(new URL('../src/instructions.md', import.meta.url)), 'utf8');
+  const lines = [...guide.matchAll(/```sh\n([\s\S]*?)```/g)].flatMap(([, block]) => block.split('\n')).filter((line) => line.startsWith('npx looptake '));
+  assert.ok(lines.length >= 15, `only ${lines.length} commands in the guide`);
+  await withServer({}, async ({ base, home, seen }) => {
+    const runs = lines.map(async (line) => {
+      const args = [...line.slice('npx looptake '.length).matchAll(/"([^"]*)"|(\S+)/g)].map(([, quoted, bare]) => quoted ?? bare);
+      const { code, stderr } = await cli([...args, '--dry-run'], { base, home, env: { LOOPTAKE_API_KEY: KEY } });
+      assert.equal(code, EXIT.OK, `${line}\n${stderr}`);
+    });
+    await Promise.all(runs);
+    assert.equal(seen.length, 0, 'a dry run sent a request');
+  });
+});
+
+test('check names what is missing and how to get it', async () => {
+  await withServer({ 'GET /api/v1/me': () => fail(401, 'unauthorized') }, async ({ base, home }) => {
+    const none = await cli(['check', '--json'], { base, home });
+    assert.equal(none.code, EXIT.AUTH);
+    const report = JSON.parse(none.stdout).data;
+    assert.deepEqual(report.ready, { make: false, post: false });
+    assert.match(report.steps[0].next, /\/app\/settings\/developers.*LOOPTAKE_API_KEY/);
+
+    const refused = await cli(['check'], { base, home, env: { LOOPTAKE_API_KEY: KEY } });
+    assert.equal(refused.code, EXIT.AUTH);
+    assert.match(refused.stdout, /missing .*is not accepted/);
+    assert.doesNotMatch(refused.stdout, new RegExp(KEY), 'the key is printed');
+  });
+});
+
+test('check says when the key can make videos and when it can post', async () => {
+  const account = { id: 'a', status: 'connected', vicevoxPlatform: 'tiktok' };
+  const routes = {
+    'GET /api/v1/me': [() => ok(ME), () => ok(ME), () => ok({ ...ME, key: { scopes: ['generations:read', 'posts:read'] } }), () => ok({ ...ME, usage: { ...ME.usage, balance: { used: 1800, total: 1800, left: 0 } } })],
+    'GET /api/v1/accounts': [() => ok([account]), () => ok([{ ...account, status: 'revoked' }])],
+  };
+  await withServer(routes, async ({ base, home }) => {
+    const run = async () => {
+      const { code, stdout } = await cli(['check', '--json'], { base, home, env: { LOOPTAKE_API_KEY: KEY } });
+      return { code, ...JSON.parse(stdout).data };
+    };
+    const all = await run();
+    assert.equal(all.code, EXIT.OK);
+    assert.deepEqual(all.ready, { make: true, post: true });
+    assert.ok(all.steps.every((s) => s.ok && s.next === null));
+
+    const noAccount = await run();
+    assert.equal(noAccount.code, EXIT.OK, 'posting is optional');
+    assert.deepEqual(noAccount.ready, { make: true, post: false });
+
+    const noScope = await run();
+    assert.equal(noScope.code, EXIT.AUTH);
+    assert.match(noScope.steps.find((s) => s.id === 'scopes:make').detail, /generations:write/);
+
+    const noCredits = await run();
+    assert.equal(noCredits.code, EXIT.AUTH);
+    assert.match(noCredits.steps.find((s) => s.id === 'credits').next, /billing/);
+  });
+});
+
+test('init writes the skill for both kinds of agent and keeps text that is not ours', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'looptake-init-'));
+  try {
+    const first = await cli(['init', '--dir', dir, '--json'], { home: dir });
+    assert.equal(first.code, EXIT.OK, first.stderr);
+    const { written } = JSON.parse(first.stdout).data;
+    assert.equal(written.length, 2);
+    for (const path of written) assert.match(await readFile(path, 'utf8'), /^---\nname: looptake\n[\s\S]*npx looptake instructions/);
+    assert.equal((await cli(['init', '--dir', dir], { home: dir })).code, EXIT.OK, 'a second run is no error');
+
+    await writeFile(written[0], 'my own notes');
+    const refused = await cli(['init', '--dir', dir], { home: dir });
+    assert.equal(refused.code, EXIT.FAILURE);
+    assert.equal(await readFile(written[0], 'utf8'), 'my own notes');
+    assert.equal((await cli(['init', '--dir', dir, '--force'], { home: dir })).code, EXIT.OK);
+    assert.match(await readFile(written[0], 'utf8'), /^---/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('--wait follows a run to its end, and a production to the stage that waits for a person', async () => {
+  const routes = {
+    'POST /api/v1/lab/runs': () => ({ status: 202, body: { success: true, data: { id: 'r1', status: 'queued' } } }),
+    'GET /api/v1/lab/runs/r1': [() => ok({ id: 'r1', status: 'running' }), () => ok({ id: 'r1', status: 'succeeded', items: [] })],
+    'POST /api/v1/productions': () => ({ status: 201, body: { success: true, data: { id: 'p1', status: 'running' } } }),
+    'GET /api/v1/productions/p1': [() => ok({ id: 'p1', status: 'running', stages: [{ stage: 'script', status: 'running' }] }), () => ok({ id: 'p1', status: 'approval' })],
+  };
+  await withServer(routes, async ({ base, home }) => {
+    const env = { LOOPTAKE_API_KEY: KEY };
+    const wait = ['--wait', '--poll-interval', '0.05', '--json'];
+    const run = await cli(['lab', 'run', '--kind', 'video', '--models', 'vendor/video-a', '--prompt', 'x', ...wait], { base, home, env });
+    assert.equal(run.code, EXIT.OK, run.stderr);
+    assert.equal(JSON.parse(run.stdout).data.status, 'succeeded');
+    const production = await cli(['productions', 'create', '--title', 't', '--template', 'micro-drama', '--idea', 'i', ...wait], { base, home, env });
+    assert.equal(production.code, EXIT.OK, production.stderr);
+    assert.equal(JSON.parse(production.stdout).data.status, 'approval');
+    assert.match(production.stderr, /stage script/);
+  });
+});
+
+test('mcp runs the published server when none is installed here', async () => {
+  const { resolveMcpEntry } = await import('../src/local-commands.mjs');
+  const empty = await mkdtemp(join(tmpdir(), 'looptake-mcp-'));
+  try {
+    assert.deepEqual(await resolveMcpEntry({ from: join(empty, 'a', 'b'), cwd: empty }), { entry: null, source: 'npx' });
+  } finally {
+    await rm(empty, { recursive: true, force: true });
+  }
+});
+
+test('a reader that closes the pipe early is no error', async () => {
+  const { code, stderr } = await new Promise((resolve) => {
+    execFile('sh', ['-c', `"${process.execPath}" "${BIN}" --help | head -1`], (error, stdout, text) => resolve({ code: error?.code ?? 0, stderr: text }));
+  });
+  assert.equal(code, 0);
+  assert.equal(stderr, '');
+});
