@@ -6,9 +6,9 @@ import { ROUNDUPS } from '../../data/best';
 import { itemListSchema, webPageSchema, type ListItemEntry } from '../../lib/schema';
 import { SITE_NAME } from '../../lib/site';
 
-const TITLE = 'Best AI video tools for short-form, ranked';
+const TITLE = 'Best AI Video Tools, by Job | Looptake';
 const DESCRIPTION =
-  'Ranked guides to the best AI video generators, faceless and UGC tools, clippers, agency tools and TikTok automation, each with a fair strength and limit per tool.';
+  'Guides to the best AI video tools: generators, open-source studios, UGC and avatar tools, clippers and TikTok automation, with a strength and a limit for each.';
 
 const items: readonly ListItemEntry[] = ROUNDUPS.map((r) => ({
   name: r.title,
@@ -31,7 +31,7 @@ const RULES = [
 const RELATED = [
   { href: '/compare', title: 'Comparisons', blurb: 'Looptake against one tool: verdict, feature table and a clear pick.' },
   { href: '/alternatives', title: 'Alternatives', blurb: 'Other options for each popular AI video tool.' },
-  { href: '/ai-video-generator', title: 'AI video generator', blurb: 'One sentence in, a finished viral short out.' },
+  { href: '/ai-video-generator', title: 'AI video generator', blurb: 'Clips and whole videos, open source.' },
 ];
 ---
 
@@ -43,9 +43,8 @@ const RELATED = [
   schema={[itemListSchema(items, `Best-of guides from ${SITE_NAME}`), webPageSchema(TITLE, DESCRIPTION, '/best')]}
 >
   <TextHero
-    title="Best AI video tools, ranked"
-    lede={`${ROUNDUPS.length} short guides for the tools that make and post TikToks, Reels and Shorts.`}
-    label="Best-of guides"
+    title="The best AI video tools"
+    lede={`${ROUNDUPS.length} guides, one for each job. Every tool has a strength and a limit, ours too.`}
   >
     <p class="lt-actions">
       <a class="lt-btn lt-btn-primary" href="/app/sign-up">Try Looptake free <span class="lt-btn-arrow" aria-hidden="true">→</span></a>

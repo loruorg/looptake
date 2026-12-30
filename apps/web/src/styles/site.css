@@ -543,6 +543,13 @@
   text-align: left;
 }
 
+/* ── inline links: a link inside running text is underlined ───────────────── */
+
+:where(.lt-site p, .lt-site dd, .lt-site td) > a:not([class]) {
+  color: var(--lt-ink);
+  text-decoration-line: underline;
+}
+
 /* ── links: a list of internal links as big type ──────────────────────────── */
 
 .lt-links {

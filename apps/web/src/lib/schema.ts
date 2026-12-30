@@ -196,6 +196,29 @@ export function itemListSchema(items: readonly ListItemEntry[], name: string): o
   };
 }
 
+export interface DefinedTermEntry {
+  readonly name: string;
+  readonly description: string;
+  /** The anchor on the page. */
+  readonly id: string;
+}
+
+/** DefinedTermSet, for the glossary. Descriptions are flattened like FAQ answers. */
+export function definedTermSetSchema(name: string, path: string, terms: readonly DefinedTermEntry[]): object {
+  return {
+    '@type': 'DefinedTermSet',
+    '@id': `${abs(path)}#terms`,
+    name,
+    url: abs(path),
+    hasDefinedTerm: terms.map((term) => ({
+      '@type': 'DefinedTerm',
+      name: term.name,
+      description: plain(term.description),
+      url: `${abs(path)}#${term.id}`,
+    })),
+  };
+}
+
 export interface HowToStep {
   readonly name: string;
   readonly text: string;

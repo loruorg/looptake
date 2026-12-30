@@ -24,37 +24,57 @@ export interface Competitor {
   /** What they do best. */
   readonly strength: string;
   readonly features: string;
+  /** Whether its code is public and people can run it themselves. */
+  readonly openSource: string;
   readonly bestFor: string;
   readonly pickThemWhen: string;
   readonly pickUsWhen: string;
   readonly faq: readonly FaqEntry[];
+  /** Why people look for something else, from the facts above. Not on Higgsfield, which has its own page. */
+  readonly leave: readonly string[];
+  /** The short list on its alternatives page: a need, and the studio that fits it. Looptake comes first on every list. */
+  readonly picks: readonly Pick[];
   readonly compare: PageSeed;
   /** `null` when the alternatives page lives elsewhere (Higgsfield). */
   readonly alternatives: PageSeed | null;
 }
 
+export interface Pick {
+  /** The slug of another competitor. */
+  readonly slug: string;
+  /** Finishes "Pick it for ...". */
+  readonly need: string;
+}
+
 const CHECKED = '2026-12-13';
 
-type Input = Omit<Competitor, 'compare' | 'alternatives' | 'checked'> & {
+const HOSTED_ONLY = 'No. It runs on the company’s servers only.';
+
+type Input = Omit<Competitor, 'compare' | 'alternatives' | 'checked' | 'openSource' | 'leave' | 'picks'> & {
   readonly checked?: string;
+  readonly openSource?: string;
+  readonly leave?: readonly string[];
+  readonly picks?: readonly Pick[];
   readonly compareMeta: { readonly metaTitle: string; readonly metaDescription: string };
-  readonly alternativesMeta: { readonly metaTitle: string; readonly metaDescription: string } | null;
+  readonly alternativesMeta: { readonly metaTitle: string; readonly metaDescription: string; readonly lede: string } | null;
 };
 
 function entry({ compareMeta, alternativesMeta, ...c }: Input): Competitor {
   return {
     ...c,
     checked: c.checked ?? CHECKED,
+    openSource: c.openSource ?? HOSTED_ONLY,
+    leave: c.leave ?? [],
+    picks: c.picks ?? [],
     compare: {
       slug: `looptake-vs-${c.slug}`,
       title: `Looptake vs ${c.name}`,
-      lede: `${c.name} is strong at one thing: ${c.strength.charAt(0).toLowerCase()}${c.strength.slice(1)} Looptake makes the whole video: more than one shot, one cast, every top model, and the credits of each job before it runs.`,
+      lede: `${c.name} is strong at one thing: ${c.strength.charAt(0).toLowerCase()}${c.strength.slice(1)} Looptake is an open-source AI video studio that makes the whole video: many shots, one cast, and the credits of each job before it runs.`,
       ...compareMeta,
     },
     alternatives: alternativesMeta && {
       slug: `${c.slug}-alternatives`,
       title: `${c.name} alternatives`,
-      lede: `Leaving ${c.name}? Here are the studios worth a look, with their prices as they publish them and what each one does best.`,
       ...alternativesMeta,
     },
   };
@@ -105,12 +125,23 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Krea: AI Video Studio Compared | Looptake',
       metaDescription:
-        'Looptake vs Krea: prices from Krea’s pricing page, relaxed and unlimited rules, and what each does best. Looptake makes the whole video.',
+        'Looptake vs Krea: prices from Krea’s pricing page, relaxed and unlimited rules, and what each does best. Looptake is open source, with a hosted version.',
     },
+    leave: [
+      'Krea is made for single images in real time and for node graphs. The relaxed mode covers its own image models only, so a video uses the units you pay for.',
+      'Free accounts get 100 units a day. Paid plans start at $9 a month, and the Max plans run from $70 to $165.',
+    ],
+    picks: [
+      { slug: 'magnific', need: 'a stock library and an upscaler next to your images' },
+      { slug: 'runway', need: 'editing footage that you already have' },
+      { slug: 'higgsfield', need: 'one-click apps and trend effects' },
+      { slug: 'ltx-studio', need: 'a storyboard before the video' },
+    ],
     alternativesMeta: {
-      metaTitle: 'Krea Alternatives for AI Video in 2026 | Looptake',
+      metaTitle: 'Krea Alternatives for AI Video, With Prices | Looptake',
       metaDescription:
-        'The best Krea alternatives for AI video and images: prices as each studio publishes them, unlimited rules and strengths, plus Looptake.',
+        'Krea alternatives for people who make video: Looptake for many shots with one cast, Magnific for upscaling, Runway for editing. Prices from each pricing page.',
+      lede: 'Krea is quick for single images. For a video with a script, a cast and a cut, these five studios fit better, each with its published price.',
     },
   }),
   entry({
@@ -135,12 +166,23 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Runway: Plans, Models, Unlimited | Looptake',
       metaDescription:
-        'Looptake vs Runway: prices and unlimited rules from Runway’s pricing page, own models against every top model in one studio. Looptake makes the whole video.',
+        'Looptake vs Runway: prices and unlimited rules from Runway’s pricing page, own models against every top model in one studio. Looptake is open source and self-hosted.',
     },
+    leave: [
+      'Runway closed its Unlimited plan to new users on 2026-06-01. Unlimited Mode remains for some models on Pro and Max, and the 125 free credits come once, not each month.',
+      'It is centred on its own models. People who want to pick another model for each shot, or keep a cast across episodes, look elsewhere.',
+    ],
+    picks: [
+      { slug: 'kling', need: 'native audio and a multi-shot storyboard from the maker of the model' },
+      { slug: 'ltx-studio', need: 'a script and a storyboard before the video' },
+      { slug: 'openart', need: 'a chat agent that makes the whole film' },
+      { slug: 'pika', need: 'quick effects from a phone' },
+    ],
     alternativesMeta: {
-      metaTitle: 'Runway Alternatives for AI Video in 2026 | Looptake',
+      metaTitle: 'Runway Alternatives, With Prices and Limits | Looptake',
       metaDescription:
-        'Runway alternatives compared: prices as each studio publishes them, unlimited rules and strengths, now that Runway’s Unlimited plan is closed.',
+        'Runway alternatives after the end of its Unlimited plan: Looptake for productions with one cast, Kling AI, LTX Studio, OpenArt and Pika, with published prices.',
+      lede: 'Runway no longer sells its Unlimited plan to new users. These five studios cover what people used it for, each with its published price.',
     },
   }),
   entry({
@@ -160,12 +202,23 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs OpenArt: Multi-Scene AI Video | Looptake',
       metaDescription:
-        'Looptake vs OpenArt: both make multi-scene video. Prices from OpenArt’s pricing page, and how each keeps characters. Looptake makes the whole video.',
+        'Looptake vs OpenArt: both make multi-scene video. Prices from OpenArt’s pricing page, and how each keeps characters. Looptake is open source, with a hosted version.',
     },
+    leave: [
+      'OpenArt’s Director is a chat agent: you describe a film and it makes up to 5 minutes. That is fast, but you direct through a conversation and not shot by shot.',
+      'It has no unlimited plan. Prices go from $14 to $240 a month, and the number of consistent characters depends on the plan.',
+    ],
+    picks: [
+      { slug: 'ltx-studio', need: 'a storyboard that your team edits together' },
+      { slug: 'invideo', need: 'an agent with a real timeline' },
+      { slug: 'hedra', need: 'one talking avatar for minutes at a time' },
+      { slug: 'kling', need: 'first-party video with native audio' },
+    ],
     alternativesMeta: {
-      metaTitle: 'OpenArt Alternatives for AI Video in 2026 | Looptake',
+      metaTitle: 'OpenArt Alternatives for Multi-Scene Video | Looptake',
       metaDescription:
-        'OpenArt alternatives for multi-scene AI video: prices as each studio publishes them, unlimited rules and strengths, plus Looptake.',
+        'OpenArt alternatives for films with more than one scene: Looptake to direct each shot, LTX Studio for storyboards, invideo AI for a timeline. With prices.',
+      lede: 'OpenArt makes a film from a chat. If you want to set each shot yourself, or edit on a timeline, start with these five.',
     },
   }),
   entry({
@@ -190,12 +243,23 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Magnific (Freepik) for AI Video | Looptake',
       metaDescription:
-        'Looptake vs Magnific, formerly Freepik: prices and Relax mode from Magnific’s pricing page, and what each does best. Looptake makes the whole video.',
+        'Looptake vs Magnific, formerly Freepik: prices and Relax mode from Magnific’s pricing page, and what each does best. Looptake is open source, with a hosted version.',
     },
+    leave: [
+      'Magnific, the former Freepik suite, is priced in euros with one yearly credit pool. Some premium models moved from Relax mode to credits.',
+      'Its center is stock, single images and upscaling. A video with a cast and a story needs another kind of tool.',
+    ],
+    picks: [
+      { slug: 'krea', need: 'real-time images and node graphs' },
+      { slug: 'higgsfield', need: 'one-click apps and trend effects' },
+      { slug: 'runway', need: 'editing footage that you already have' },
+      { slug: 'pika', need: 'quick effects from a phone' },
+    ],
     alternativesMeta: {
-      metaTitle: 'Magnific and Freepik Alternatives in 2026 | Looptake',
+      metaTitle: 'Magnific (Freepik) Alternatives for Video | Looptake',
       metaDescription:
-        'Alternatives to Magnific, formerly Freepik, for AI video: prices as each studio publishes them, unlimited rules and strengths, plus Looptake.',
+        'Alternatives to Magnific, formerly Freepik, for video work: Looptake for many shots with one cast, Krea for real-time images, Runway for editing. With prices.',
+      lede: 'Freepik became Magnific in April 2026, and some models moved to credits. These five studios do the video side, each with its published price.',
     },
   }),
   entry({
@@ -215,12 +279,23 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Kling AI: Studio or Single Model | Looptake',
       metaDescription:
-        'Looptake vs Kling AI: Kling’s plans from a 2026 review, its multi-shot storyboard, and a studio that runs many models with one cast.',
+        'Looptake vs Kling AI: Kling’s plans from a 2026 review, its multi-shot storyboard, and a studio that runs many models with one cast. Looptake is open source.',
     },
+    leave: [
+      'Kling AI runs one maker’s models. Its storyboard holds 2 to 6 shots, so a longer story is split over several runs.',
+      'Plans run from $10 to more than $600 a month, with no unlimited plan.',
+    ],
+    picks: [
+      { slug: 'runway', need: 'editing footage that you already have' },
+      { slug: 'openart', need: 'a chat agent that makes the whole film' },
+      { slug: 'pika', need: 'quick effects from a phone' },
+      { slug: 'higgsfield', need: 'one-click apps on many models' },
+    ],
     alternativesMeta: {
-      metaTitle: 'Kling AI Alternatives for Video in 2026 | Looptake',
+      metaTitle: 'Kling AI Alternatives for Longer Videos | Looptake',
       metaDescription:
-        'Kling AI alternatives: studios and model apps with their published prices, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
+        'Kling AI alternatives when one model is not enough: Looptake runs many models in one production, plus Runway, OpenArt, Pika and Higgsfield, with their prices.',
+      lede: 'Kling AI is one maker’s video model with a short storyboard. These five give you other models, longer stories or other ways to edit.',
     },
   }),
   entry({
@@ -231,6 +306,7 @@ export const COMPETITORS: readonly Competitor[] = [
     official: false,
     prices: 'Free 800 once. Lite $15. Standard $35. Pro $125.',
     unlimited: 'No unlimited plan.',
+    openSource: 'The studio is hosted only. The company also has LTX Desktop, a separate open-source app for single clips.',
     strength: 'Script to storyboard to video on its own open model.',
     features: 'Storyboard, consistent characters and collaborators.',
     bestFor: 'Teams who want script-to-storyboard on LTX’s own model.',
@@ -240,12 +316,23 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs LTX Studio: Storyboard to Video | Looptake',
       metaDescription:
-        'Looptake vs LTX Studio: both go from script to storyboard to video. Prices from a 2026 review, and the models each one runs. Looptake makes the whole video.',
+        'Looptake vs LTX Studio: both go from script to storyboard to video. Prices from a 2026 review, and the models each one runs. Looptake is open source and self-hosted.',
     },
+    leave: [
+      'LTX Studio goes from script to storyboard to video, on its own model. People leave when they want another model for a shot.',
+      'The free plan is 800 credits, once. Paid plans are $15, $35 and $125 a month.',
+    ],
+    picks: [
+      { slug: 'openart', need: 'a chat agent that makes the whole film' },
+      { slug: 'invideo', need: 'a team that edits on a timeline' },
+      { slug: 'runway', need: 'editing footage that you already have' },
+      { slug: 'kling', need: 'first-party video with native audio' },
+    ],
     alternativesMeta: {
-      metaTitle: 'LTX Studio Alternatives for AI Video in 2026 | Looptake',
+      metaTitle: 'LTX Studio Alternatives With More Models | Looptake',
       metaDescription:
-        'LTX Studio alternatives for storyboard-to-video work: prices as each studio publishes them, unlimited rules and strengths, plus Looptake.',
+        'LTX Studio alternatives for script-to-storyboard work: Looptake runs the storyboard on many models, plus OpenArt, invideo AI, Runway and Kling AI, with prices.',
+      lede: 'LTX Studio plans well and shoots on one model. These five let you change the model, the agent or the way you edit.',
     },
   }),
   entry({
@@ -267,10 +354,21 @@ export const COMPETITORS: readonly Competitor[] = [
       metaDescription:
         'Looptake vs Pika: prices from Pika’s pricing page, effects and swaps against multi-shot productions, and a studio that makes the whole video.',
     },
+    leave: [
+      'Pika is made for quick effects and swaps on a phone. Its free plan has 0 credits, so each clip needs a paid plan from $10 a month.',
+      'A story with several shots and the same people is outside what it is built for.',
+    ],
+    picks: [
+      { slug: 'higgsfield', need: 'one-click apps and trend effects' },
+      { slug: 'kling', need: 'first-party video with native audio' },
+      { slug: 'krea', need: 'real-time images' },
+      { slug: 'runway', need: 'editing footage that you already have' },
+    ],
     alternativesMeta: {
-      metaTitle: 'Pika Alternatives for AI Video in 2026 | Looptake',
+      metaTitle: 'Pika Alternatives for Effects and Full Videos | Looptake',
       metaDescription:
-        'Pika alternatives for AI video and effects: prices as each studio publishes them, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
+        'Pika alternatives for effects and for longer videos: Looptake has 46 effects and whole productions, plus Higgsfield, Kling AI, Krea and Runway, with prices.',
+      lede: 'Pika’s free plan has no credits. These five make effects, clips or whole videos, each with its published price.',
     },
   }),
   entry({
@@ -290,12 +388,23 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs Hedra: Avatars or Productions | Looptake',
       metaDescription:
-        'Looptake vs Hedra: prices from a 2026 review, and talking avatars against multi-shot productions with one cast on every top model.',
+        'Looptake vs Hedra: prices from a 2026 review, and talking avatars against multi-shot productions with one cast on every top model. Looptake is open source.',
     },
+    leave: [
+      'Hedra makes talking avatars of up to 10 minutes. A video with several people, places and camera moves needs more than an avatar.',
+      'Plans start at $20 a month, and there is no unlimited plan.',
+    ],
+    picks: [
+      { slug: 'invideo', need: 'avatars with stock footage on a timeline' },
+      { slug: 'openart', need: 'a chat agent that makes the whole film' },
+      { slug: 'higgsfield', need: 'one-click apps and trend effects' },
+      { slug: 'kling', need: 'lip-sync and avatars from the maker of the model' },
+    ],
     alternativesMeta: {
-      metaTitle: 'Hedra Alternatives for AI Video in 2026 | Looptake',
+      metaTitle: 'Hedra Alternatives for Avatars and Scenes | Looptake',
       metaDescription:
-        'Hedra alternatives for AI avatars and video: prices as each studio publishes them, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
+        'Hedra alternatives for talking avatars and full scenes: Looptake puts a presenter in a video with other shots, plus invideo AI, OpenArt and Kling AI. With prices.',
+      lede: 'Hedra is good at one person who talks to the camera. These five add scenes, a cast or a timeline around that person.',
     },
   }),
   entry({
@@ -315,12 +424,23 @@ export const COMPETITORS: readonly Competitor[] = [
     compareMeta: {
       metaTitle: 'Looptake vs invideo AI: Agent Video Compared | Looptake',
       metaDescription:
-        'Looptake vs invideo AI: per-seat prices from invideo’s pricing page, its timeline agent, and a studio that generates every shot. Looptake makes the whole video.',
+        'Looptake vs invideo AI: per-seat prices from invideo’s pricing page, its timeline agent, and a studio that generates every shot. Looptake is open source.',
     },
+    leave: [
+      'invideo AI is priced per seat, with up to 5, 10 or 20 seats by plan. A small team pays for each editor.',
+      'It leans on stock footage and a timeline. People who want each shot generated, with the same characters, look for a studio.',
+    ],
+    picks: [
+      { slug: 'openart', need: 'a chat agent that makes the whole film' },
+      { slug: 'ltx-studio', need: 'a storyboard before the video' },
+      { slug: 'hedra', need: 'one talking avatar for minutes at a time' },
+      { slug: 'runway', need: 'editing footage with its own models' },
+    ],
     alternativesMeta: {
-      metaTitle: 'invideo AI Alternatives in 2026 | Looptake',
+      metaTitle: 'invideo AI Alternatives for Generated Video | Looptake',
       metaDescription:
-        'invideo AI alternatives for agent-made video: prices as each studio publishes them, unlimited rules and strengths, plus Looptake. Looptake makes the whole video.',
+        'invideo AI alternatives for generated video: Looptake makes each shot with one cast, plus OpenArt, LTX Studio, Hedra and Runway, with their published prices.',
+      lede: 'invideo AI edits stock footage well, at a price per seat. These five generate the shots instead.',
     },
   }),
 ];

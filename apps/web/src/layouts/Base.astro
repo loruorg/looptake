@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE_NAME, SITE_ORIGIN, DEFAULT_OG_IMAGE, OG_IMAGE_SIZE, TWITTER_HANDLE } from '../lib/site';
 import { graph, organizationSchema, websiteSchema, breadcrumbSchema, type Crumb } from '../lib/schema';
-import { copyPath } from '../../../../workers/web/src/similar.ts';
+import { copyPath } from '../lib/pageIndex';
 import LangSuggest from '../components/LangSuggest.astro';
 import { LOCALE_INFO, alternates, splitPath, t } from '../i18n';
 

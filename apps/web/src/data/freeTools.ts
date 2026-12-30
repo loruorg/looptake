@@ -19,6 +19,7 @@ export const FREE_TOOLS: readonly FreeTool[] = [
   tool('last-frame-extractor', 'Last frame extractor', 'Save the last frame of a clip and start the next shot from it.'),
   tool('hook-analyzer', 'Hook analyzer', 'Score the first line of a video and see which words help or hurt.'),
   tool('safe-zone-checker', 'Safe zone checker', 'See what TikTok, Reels and Shorts cover on your frame.'),
+  tool('ai-video-cost', 'AI video cost calculator', 'What your video costs, from the price per second of each video model.'),
   tool('script-timer', 'Script timer', 'Find out if a script fits 15, 30 or 60 seconds.'),
   tool('caption-length-checker', 'Caption length checker', 'Check a caption and its hashtags against every limit.'),
   tool('engagement-rate-calculator', 'Engagement rate calculator', 'Turn a post’s numbers into a rate by views and by followers.'),

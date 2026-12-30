@@ -108,7 +108,7 @@ export const zhTw: Dict = {
         links: [
           {
             label: 'Higgsfield替代方案',
-            blurb: '同樣的模型，更低的價格。',
+            blurb: '全部功能，開源。',
           },
           {
             label: '全部對比',
@@ -182,7 +182,7 @@ export const zhTw: Dict = {
       },
       {
         label: '學習',
-        links: ['部落格', '工作原理', '產品演示', '內容原則', '發布到TikTok', '發布到Instagram', '發布到YouTube', '常見問題'],
+        links: ['部落格', '工作原理', '範本', '詞彙表', '內容原則', '發布到TikTok', '發布到Instagram', '發布到YouTube', '常見問題'],
       },
     ],
     nav: '頁尾',
@@ -291,6 +291,7 @@ export const zhTw: Dict = {
         'last-frame-extractor': '擷取最後一格',
         'hook-analyzer': '開場鉤子分析',
         'safe-zone-checker': '安全區檢查',
+        'ai-video-cost': 'AI 影片成本計算器',
         'script-timer': '腳本計時器',
         'caption-length-checker': '文案長度檢查',
         'engagement-rate-calculator': '互動率計算機',
@@ -302,6 +303,22 @@ export const zhTw: Dict = {
       {
         q: 'Looptake是什麼？',
         a: '一個開源 AI 影片工作室，用於短片、廣告、MV 和影集。它用 {labs} 家實驗室的 {count} 個模型把劇本做成完成的影片，並透過 ViceVox 發佈。',
+      },
+      {
+        q: '適合誰使用？',
+        a: '適合獨自或與團隊一起製作影集、微短劇、MV、廣告和解說影片的人。代理商可以為每個客戶建立一個工作區。開發者和 AI 代理使用 API、CLI 和 MCP。',
+      },
+      {
+        q: '和其他 AI 影片工具有什麼不同？',
+        a: '程式碼開源，可以在自己的伺服器上執行。它製作整部影片，從劇本、分鏡、鏡頭到聲音、剪輯和算圖，都用同一批角色。請看[比較](/compare)。',
+      },
+      {
+        q: '要多少錢？',
+        a: '自行託管免費，你只需要付費給模型供應商。Looptake Cloud 有 Free 方案，每月 {credits} 點，不需要信用卡。付費方案每月 {monthly} 起，按年付費每月 {yearly} 起。請看[價格]({pricingHref})。',
+      },
+      {
+        q: '怎麼開始？',
+        a: '[註冊](/app/sign-up) Free 方案，寫下一個想法，再選一種格式。要在自己的伺服器上執行，請依照[自行託管指南](/developers/docs/self-host)操作。',
       },
       {
         q: '可以在自己的伺服器上執行嗎？',
@@ -379,6 +396,25 @@ export const zhTw: Dict = {
     start: '免費開始',
     choose: '選擇 {plan}',
     contact: '聯絡業務',
+    table: {
+      title: '全部方案一覽',
+      plan: '方案',
+      monthly: '每月價格（按月付費）',
+      yearly: '每月價格（按年付費）',
+      credits: '每月點數',
+      videos: '影片（10 秒、720p、有聲）',
+      images: '圖片（1K）',
+      parallel: '同時執行工作',
+      seats: '席位',
+      includes: '包含內容',
+      perSeat: '每席位 {n}',
+      about: '約 {n}',
+      anySeats: '不限',
+    },
+    example: {
+      title: '一集要用多少點數',
+      text: '舉例：一集 40 秒，共 {shots} 個鏡頭。每個鏡頭需要一張 1K 首幀（{image} 點）和一段 5 秒、720p、有聲的影片（{short} 點）。每個鏡頭拍一次，共 {total} 點。{plan} 每月有 {credits} 點，大約夠做 {count} 集。劇本、配音和音樂也會使用點數。',
+    },
     faqTitle: '價格問題',
     faq: [
       {
@@ -410,6 +446,32 @@ export const zhTw: Dict = {
       title: '免費開始，之後再選方案。',
       lede: 'Free 方案每月給 {n} 點，可用於所有模型。不需要信用卡。',
     },
+  },
+
+  keyFacts: {
+    title: '重點資訊',
+    rows: [
+      {
+        label: '是什麼',
+        text: '一個開源 AI 影片工作室，擁有 Higgsfield 的全部功能。可以製作短片、廣告、MV 和整部影集，每個鏡頭都是同一批角色。',
+      },
+      {
+        label: '自行託管',
+        text: '採用 AGPL-3.0 授權，免費使用。用 Docker 執行，搭配自己的供應商金鑰或本機模型，沒有限制。請看[自行託管指南](/developers/docs/self-host)。',
+      },
+      {
+        label: 'Looptake Cloud',
+        text: '託管版本。Free 方案每月 {credits} 點，有浮水印，不需要信用卡。付費方案每月 {monthly} 起，按年付費每月 {yearly} 起。請看[價格](/pricing)。',
+      },
+      {
+        label: '如何開始',
+        text: '在自己的伺服器上執行三個 Docker 指令，或[註冊](/app/sign-up) Free 方案。AI 代理用你的登入連接 https://looptake.com/mcp，或使用 CLI：npx looptake instructions。',
+      },
+      {
+        label: '有何不同',
+        text: '一個製作專案把一個想法做成完成的影片：劇本、角色、分鏡、鏡頭、聲音、剪輯和算圖。每個工作執行前都會顯示所需點數，失敗的工作不收費。',
+      },
+    ],
   },
 
   notFound: {

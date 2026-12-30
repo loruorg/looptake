@@ -236,7 +236,7 @@ const CONFIRM_LABEL = { publish: 'Publishes', spend: 'Uses the plan', destructiv
               <th scope="row"><code>{tool.name}</code></th>
               <td><code>{tool.scope}</code></td>
               <td>
-                {clean(tool.does)}
+                {clean(tool.does)}{' '}
                 {tool.confirm && <span class="lt-pill lt-mcp-confirm">{CONFIRM_LABEL[tool.confirm]}</span>}
               </td>
             </tr>

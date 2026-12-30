@@ -68,7 +68,7 @@ You give each video its best chance to go viral on TikTok by running the same se
 
  For a candle video, compare two hooks. Before: "Check out our new candles" (5 words, no situation). After: "This candle burns through a whole movie night" (8 words, one concrete claim).
 
- Read your hook aloud with a timer. It worked if the hook ends before the 5-second mark. Our [guide to AI script writing for short-form video](/blog/ai-script-writing-for-short-form) covers the rest of the script, and Looptake's [go viral page](/go-viral) explains how it turns an idea into a scored, posted video.
+ Read your hook aloud with a timer. It worked if the hook ends before the 5-second mark. Our [guide to AI script writing for short-form video](/blog/ai-script-writing-for-short-form) covers the rest of the script, and [how Looptake works](/how-it-works) shows the stages from an idea to a finished video.
 
 3. Test two or three versions of the first line for the same idea. Publish each as a text-only video, such as a wall of text or a slideshow, using our [text-based video formats for TikTok](/blog/text-based-video-format-for-tiktok).
 

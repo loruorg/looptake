@@ -199,10 +199,15 @@ function runSection(clip: ShowcaseClip | null): FamilySection[] {
   ];
 }
 
+/** The next pages in the group, as a ring, so each page gets as many links as it gives. */
+const RELATED_COUNT = 5;
+
 function related(all: readonly PresetPage[], self: PresetPage, hub: FamilyLink): FamilyLink[] {
-  const same = all.filter((p) => p.group === self.group && p.id !== self.id);
-  const pickFrom = same.length >= 3 ? same : all.filter((p) => p.id !== self.id);
-  return [...pickFrom.slice(0, 3).map((p) => ({ href: p.href, title: p.name, blurb: p.summary })), hub];
+  const same = all.filter((p) => p.group === self.group);
+  const ring = same.length > RELATED_COUNT ? same : all;
+  const at = ring.findIndex((p) => p.id === self.id);
+  const next = Array.from({ length: Math.min(RELATED_COUNT, ring.length - 1) }, (_, i) => ring[(at + i + 1) % ring.length]);
+  return [...next.map((p) => ({ href: p.href, title: p.name, blurb: p.summary })), hub];
 }
 
 function movePage(move: CameraMove): PresetPage {

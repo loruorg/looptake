@@ -1,7 +1,8 @@
 /**
  * Finds the page that a wrong address means. People and AI agents make up addresses from the name
  * of a subject ("/docs/webhooks", "/ai-music-video-maker"). The site build makes the index
- * (`apps/web/scripts/markdown.mjs`), so the Worker only looks words up.
+ * (`scripts/markdown.mjs`), and the site worker looks the words up (`workers/web/src/readers.ts`).
+ * It is here because the image build has only `apps/web`.
  */
 
 export interface Page {

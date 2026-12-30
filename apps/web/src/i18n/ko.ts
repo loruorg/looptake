@@ -108,7 +108,7 @@ export const ko: Dict = {
         links: [
           {
             label: 'Higgsfield 대안',
-            blurb: '같은 모델, 더 저렴하게.',
+            blurb: '모든 기능을 오픈 소스로.',
           },
           {
             label: '모든 비교',
@@ -182,7 +182,7 @@ export const ko: Dict = {
       },
       {
         label: '배우기',
-        links: ['블로그', '작동 방식', '제품 데모', '콘텐츠 원칙', 'TikTok에 게시', 'Instagram에 게시', 'YouTube에 게시', '자주 묻는 질문'],
+        links: ['블로그', '작동 방식', '템플릿', '용어집', '콘텐츠 원칙', 'TikTok에 게시', 'Instagram에 게시', 'YouTube에 게시', '자주 묻는 질문'],
       },
     ],
     nav: '하단 메뉴',
@@ -291,6 +291,7 @@ export const ko: Dict = {
         'last-frame-extractor': '마지막 프레임 추출',
         'hook-analyzer': '훅 분석기',
         'safe-zone-checker': '세이프존 확인',
+        'ai-video-cost': 'AI 영상 비용 계산기',
         'script-timer': '대본 타이머',
         'caption-length-checker': '캡션 길이 확인',
         'engagement-rate-calculator': '참여율 계산기',
@@ -302,6 +303,22 @@ export const ko: Dict = {
       {
         q: 'Looptake는 무엇인가요?',
         a: '클립, 광고, 뮤직비디오, 시리즈를 위한 오픈소스 AI 영상 스튜디오입니다. {labs}개 연구소의 {count}개 모델로 대본을 완성된 편집본까지 만들고 ViceVox로 게시합니다.',
+      },
+      {
+        q: '누구를 위한 건가요?',
+        a: '시리즈, 마이크로 드라마, 뮤직비디오, 광고, 설명 영상을 혼자 또는 팀으로 만드는 분들을 위한 것입니다. 에이전시는 고객마다 워크스페이스를 둡니다. 개발자와 AI 에이전트는 API, CLI, MCP를 사용합니다.',
+      },
+      {
+        q: '다른 AI 영상 도구와 무엇이 다른가요?',
+        a: '코드가 오픈소스이고 내 서버에서 실행할 수 있습니다. 대본, 스토리보드, 샷, 사운드, 편집, 렌더링까지 같은 출연진으로 영상 전체를 만듭니다. [비교](/compare)를 보세요.',
+      },
+      {
+        q: '비용은 얼마인가요?',
+        a: '셀프 호스팅은 무료이고, 모델 제공사 비용만 냅니다. Looptake Cloud에는 월 {credits}크레딧을 카드 없이 쓰는 Free 요금제가 있습니다. 유료 요금제는 월 {monthly}부터, 연간 결제 시 월 {yearly}부터입니다. [요금]({pricingHref})을 보세요.',
+      },
+      {
+        q: '어떻게 시작하나요?',
+        a: 'Free 요금제에 [가입](/app/sign-up)하고 아이디어를 하나 쓴 뒤 형식을 고르세요. 내 서버에서 쓰려면 [셀프 호스팅 가이드](/developers/docs/self-host)를 따라 하세요.',
       },
       {
         q: '제 서버에서 실행할 수 있나요?',
@@ -379,6 +396,25 @@ export const ko: Dict = {
     start: '무료로 시작',
     choose: '{plan} 선택',
     contact: '영업팀 문의',
+    table: {
+      title: '모든 요금제 한눈에 보기',
+      plan: '요금제',
+      monthly: '월 요금(월간 결제)',
+      yearly: '월 요금(연간 결제)',
+      credits: '월 크레딧',
+      videos: '영상(10초, 720p, 사운드 포함)',
+      images: '이미지(1K)',
+      parallel: '동시 작업',
+      seats: '좌석',
+      includes: '포함 내용',
+      perSeat: '좌석당 {n}',
+      about: '약 {n}',
+      anySeats: '제한 없음',
+    },
+    example: {
+      title: '에피소드 하나의 크레딧',
+      text: '예를 들어 샷 {shots}개로 된 40초 에피소드가 있습니다. 샷마다 1K 첫 프레임({image}크레딧)과 사운드가 있는 720p 5초 영상({short}크레딧)이 필요합니다. 샷마다 한 번씩 만들면 {total}크레딧입니다. {plan}는 월 {credits}크레딧이므로 이런 에피소드를 약 {count}편 만들 수 있습니다. 대본, 목소리, 음악에도 크레딧이 듭니다.',
+    },
     faqTitle: '요금 질문',
     faq: [
       {
@@ -410,6 +446,32 @@ export const ko: Dict = {
       title: '무료로 시작하고, 플랜은 나중에.',
       lede: 'Free 플랜은 모든 모델에서 월 {n} 크레딧을 줍니다. 카드 필요 없음.',
     },
+  },
+
+  keyFacts: {
+    title: '핵심 정보',
+    rows: [
+      {
+        label: '무엇인가요',
+        text: 'Higgsfield의 모든 기능을 갖춘 오픈소스 AI 영상 스튜디오입니다. 클립, 광고, 뮤직비디오, 시리즈 전체를 모든 샷에서 같은 출연진으로 만듭니다.',
+      },
+      {
+        label: '셀프 호스팅',
+        text: 'AGPL-3.0으로 무료입니다. Docker와 직접 가진 제공사 키 또는 로컬 모델로 실행합니다. 제한이 없습니다. [셀프 호스팅 가이드](/developers/docs/self-host)를 보세요.',
+      },
+      {
+        label: 'Looptake Cloud',
+        text: '호스팅 버전입니다. Free 요금제는 월 {credits}크레딧이고 워터마크가 있으며 카드가 필요 없습니다. 유료 요금제는 월 {monthly}부터, 연간 결제 시 월 {yearly}부터입니다. [요금](/pricing)을 보세요.',
+      },
+      {
+        label: '시작 방법',
+        text: '내 서버에서 Docker 명령 세 개를 실행하거나 Free 요금제에 [가입](/app/sign-up)하세요. 에이전트는 내 로그인으로 https://looptake.com/mcp 에 연결하거나 CLI(npx looptake instructions)를 사용합니다.',
+      },
+      {
+        label: '다른 점',
+        text: '프로덕션 하나가 아이디어를 완성된 영상으로 만듭니다. 대본, 출연진, 스토리보드, 샷, 사운드, 편집, 렌더링까지 진행합니다. 모든 작업은 실행 전에 크레딧을 보여주고, 실패한 작업은 비용이 없습니다.',
+      },
+    ],
   },
 
   notFound: {

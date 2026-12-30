@@ -37,8 +37,8 @@ export const DOCS: readonly DocPage[] = [
     title: 'Getting started',
     metaTitle: 'Getting started with the Looptake API',
     metaDescription:
-      'Create an API key, check it, generate video ideas and schedule one to TikTok. The full Looptake API loop in a few curl commands, plus the same steps from the CLI.',
-    lede: 'From API key to a scheduled short-form video in five requests.',
+      'Get an API key, check it and make a video with curl or the CLI. Then connect a coding agent, write post ideas and schedule one through ViceVox with the Looptake API.',
+    lede: 'From an API key to a finished video, with curl, the CLI or your agent.',
     group: 'start',
   },
   {
@@ -158,6 +158,16 @@ export const DOCS: readonly DocPage[] = [
       'Run Looptake on your own server with one Docker image: requirements, Compose, configuration, model providers, S3 storage, email, upgrades, backups and proxies.',
     lede: 'Run the whole studio on your own server with one Docker image and your own provider keys. Free under AGPL-3.0.',
     group: 'operate',
+  },
+  {
+    slug: 'agents',
+    label: 'For coding agents',
+    title: 'Guide for coding agents',
+    metaTitle: 'Looptake for coding agents: setup and first video',
+    metaDescription:
+      'What a coding agent needs to use Looptake: set up a key, make a video, a clip or a whole production from the terminal, post it, and connect the MCP server.',
+    lede: 'The text that npx looptake instructions prints. Give it to your agent.',
+    group: 'tooling',
   },
   {
     slug: 'cli',

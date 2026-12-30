@@ -15,7 +15,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ELEMENT_NODE, TEXT_NODE, parse } from 'ultrahtml';
-import { copyPath, pageIndex } from '../../../workers/web/src/similar.ts';
+import { copyPath, pageIndex } from '../src/lib/pageIndex.ts';
 
 const SITE = 'https://looptake.com';
 /** Many agents cut a page that they fetch at about this size. */
@@ -88,6 +88,8 @@ function converter(page, copies) {
     const wrap = (open, close = open) => inner.replace(text, () => open + text + close);
     if (node.name === 'a') {
       const href = address(attribute(node, 'href') ?? '', page, copies);
+      // An address that is its own text stays as it is.
+      if (/^https?:\/\/\S+$/.test(text)) return inner;
       return href ? wrap('[', `](${href})`) : inner;
     }
     if (node.name === 'code' || node.name === 'kbd') return wrap('`');

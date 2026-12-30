@@ -1,0 +1,114 @@
+---
+/** The AI video glossary, on one page, so that a search inside the page finds every term. */
+import Base from '../layouts/Base.astro';
+import Band from '../components/site/Band.astro';
+import CloseBand from '../components/site/CloseBand.astro';
+import TextHero from '../components/site/TextHero.astro';
+import Prose from '../components/Prose.astro';
+import { GLOSSARY, GLOSSARY_COUNT, termId } from '../data/glossary';
+import { START_HREF } from '../data/home';
+import { definedTermSetSchema, webPageSchema } from '../lib/schema';
+
+const PATH = '/glossary';
+const TITLE = 'AI Video Glossary: Terms in Plain Words | Looptake';
+const DESCRIPTION = `${GLOSSARY_COUNT} AI video terms in plain words: prompts, seeds and takes, camera moves, storyboards, sound, captions and self-hosting, each with a page that shows it.`;
+
+const terms = GLOSSARY.flatMap((group) => group.terms);
+---
+
+<Base
+  title={TITLE}
+  description={DESCRIPTION}
+  crumbs={[]}
+  wide
+  noCta
+  schema={[
+    webPageSchema(TITLE, DESCRIPTION, PATH),
+    definedTermSetSchema(
+      'AI video glossary',
+      PATH,
+      terms.map(({ term, text }) => ({ name: term, description: text, id: termId(term) })),
+    ),
+  ]}
+>
+  <TextHero title="AI video glossary" lede={`${GLOSSARY_COUNT} terms that people use when they make video with AI, in plain words.`}>
+    <nav aria-label="Groups of terms">
+      <ul class="gl-groups" role="list">
+        {GLOSSARY.map((group) => (
+          <li>
+            <a href={`#${group.id}`}>{group.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </TextHero>
+
+  {
+    GLOSSARY.map((group) => (
+      <Band id={group.id} title={group.title} tight wide>
+        <dl class="gl-terms">
+          {group.terms.map(({ term, also, text }) => (
+            <div id={termId(term)}>
+              <dt>
+                {term}
+                {also && <span class="lt-faint">, also {also}</span>}
+              </dt>
+              <dd>
+                <Prose text={text} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Band>
+    ))
+  }
+
+  <CloseBand
+    title="Now use the words."
+    lede="Write a prompt, pick a camera move and see the clip."
+    primary={{ href: START_HREF, label: 'Start free' }}
+    secondary={{ href: '/video-prompt-builder', label: 'Prompt builder' }}
+  />
+</Base>
+
+<style>
+  .gl-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--lt-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gl-groups a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .gl-terms {
+    display: grid;
+    gap: var(--lt-space-8) clamp(2rem, 1rem + 3vw, 4rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    margin: 0;
+  }
+
+  .gl-terms > div {
+    scroll-margin-top: var(--lt-space-24);
+  }
+
+  .gl-terms dt {
+    font-weight: 600;
+  }
+
+  .gl-terms dt span {
+    font-weight: 400;
+  }
+
+  .gl-terms dd {
+    margin: var(--lt-space-1) 0 0;
+    line-height: 1.55;
+    color: var(--lt-ink-dim);
+  }
+</style>

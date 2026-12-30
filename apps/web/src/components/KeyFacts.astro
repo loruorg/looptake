@@ -1,0 +1,63 @@
+---
+/** The key facts as a list of names and values. The page gives the heading. */
+import Prose from './Prose.astro';
+import { KEY_FACT_VALUES } from '../data/keyFacts';
+import { fmt, localizeHref, t, type Locale } from '../i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const rows = t(lang).keyFacts.rows.map(({ label, text }) => ({
+  label,
+  text: fmt(text, KEY_FACT_VALUES).replace('](/pricing)', `](${localizeHref('/pricing', lang)})`),
+}));
+---
+
+<dl class="lt-facts">
+  {
+    rows.map(({ label, text }) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>
+          <Prose text={text} />
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .lt-facts {
+    display: grid;
+    gap: var(--lt-space-5);
+    max-width: 56rem;
+    margin: 0;
+  }
+
+  .lt-facts dt {
+    font-weight: 600;
+    color: var(--lt-ink);
+  }
+
+  .lt-facts dd {
+    margin: 0;
+    color: var(--lt-ink-dim);
+    overflow-wrap: anywhere;
+  }
+
+  .lt-facts dd :global(a) {
+    color: var(--lt-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 48rem) {
+    .lt-facts > div {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: var(--lt-space-6);
+    }
+  }
+</style>

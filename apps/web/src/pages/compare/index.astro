@@ -7,11 +7,15 @@ const items = COMPARE_PAGES.map((c) => ({ href: `/compare/${c.compare.slug}`, ti
 ---
 
 <HubPage
-  metaTitle="Looptake vs Other AI Video Studios | Looptake"
-  metaDescription="Looptake compared with Higgsfield, Krea, Runway, OpenArt, Magnific, Kling, LTX Studio, Pika, Hedra and invideo: prices, unlimited rules and strengths."
+  metaTitle="Looptake Compared With Other AI Video Studios"
+  metaDescription="Looptake compared with Higgsfield, Krea, Runway, OpenArt, Magnific, Kling AI, LTX Studio, Pika, Hedra and invideo AI: prices, limits, features and a pick."
   path="/compare"
-  title="Looptake against the rest."
-  lede="Their strengths first, their prices as they publish them, with the date we read them, and a clear pick for each."
+  title="Looptake compared with other AI video studios"
+  lede="What each studio is best at, its published prices with a source, and when to pick it over Looptake."
   items={items}
-  more={[{ href: '/higgsfield-alternative', title: 'Higgsfield alternative', blurb: 'The full case, with sources.' }]}
+  more={[
+    { href: '/higgsfield-alternative', title: 'Higgsfield alternative', blurb: 'The full case, with sources.' },
+    { href: '/alternatives', title: 'Alternatives', blurb: 'A short list for each studio you might leave.' },
+    { href: '/best/ai-video-generators', title: 'Best AI video generators', blurb: 'One tool for each job.' },
+  ]}
 />

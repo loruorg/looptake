@@ -9,7 +9,8 @@ Each push to `main` deploys everything:
    the tests.
 2. When all jobs in [ci.yml](../.github/workflows/ci.yml) pass, its `deploy` job deploys the four
    Cloudflare Workers. A new site can call API routes that only the new API has, so it goes after
-   the API.
+   the API. `apps/web/scripts/sitemap-dates.mjs` first dates the pages whose text changed since the
+   last deploy.
 
 ## API, worker and migrations
 

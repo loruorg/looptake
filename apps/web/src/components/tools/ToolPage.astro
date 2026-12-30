@@ -1,7 +1,8 @@
 ---
 /**
  * The page a browser tool lives on: the name, the tool at once, how to use it, questions, more
- * tools and one way into Looptake. The tool itself is the default slot.
+ * tools and one way into Looptake. The tool itself is the default slot. `more` comes under it: the
+ * data behind the tool.
  */
 import '../../styles/tools.css';
 import Base from '../../layouts/Base.astro';
@@ -50,6 +51,8 @@ const tool = freeTool(slug);
       <slot />
     </div>
   </section>
+
+  <slot name="more" />
 
   <Band title={howTo} tight>
     <ol class="lt-howto" role="list">

@@ -2,7 +2,8 @@
 /**
  * Pricing, in any language: the Cloud plans with their monthly credits, an Individual/Business
  * and a Monthly/Yearly switch (radio buttons and `:has()`, no script), and the questions. Every
- * figure comes from `data/cloudPlans.ts`. No model is named. The heading's claim is proven in
+ * figure comes from `data/cloudPlans.ts`. A table has every plan at once, with what one episode
+ * takes. No model is named. The heading's claim is proven in
  * `data/priceComparison.ts`, and `scripts/check-plans.mjs` keeps it true; the page shows only the
  * claim and the day of the comparison.
  */
@@ -10,6 +11,7 @@ import Base from '../../layouts/Base.astro';
 import Band from '../site/Band.astro';
 import CloseBand from '../site/CloseBand.astro';
 import FaqList from '../FaqList.astro';
+import KeyFacts from '../KeyFacts.astro';
 import { CLOUD_PLANS, FROM_USD, MAX_SAVE_PERCENT, POPULAR, cloudPlan, jobCredits, type CloudPlan } from '../../data/cloudPlans';
 import { COMPARED_ON } from '../../data/priceComparison';
 import { START_HREF } from '../../data/home';
@@ -57,6 +59,42 @@ const ctaOf = (plan: CloudPlan) =>
       : { href: `/app/sign-up?plan=${plan.id}&next=${encodeURIComponent('/app/settings/billing')}`, label: fmt(k.choose, { plan: plan.name }) };
 
 const freeCredits = cloudPlan('free').credits ?? 0;
+
+/** One take of every shot of a 40-second episode: a first frame and a 5-second video each. */
+const SHOTS = 8;
+const popular = cloudPlan(POPULAR);
+const episode = SHOTS * (jobCredits('image') + jobCredits('short'));
+const example = fmt(k.example.text, {
+  shots: SHOTS,
+  image: num(jobCredits('image'), lang),
+  short: num(jobCredits('short'), lang),
+  total: num(episode, lang),
+  plan: popular.name,
+  credits: num(popular.credits ?? 0, lang),
+  count: Math.floor((popular.credits ?? 0) / episode),
+});
+
+/** A figure of a plan, as one seat has it on a business plan. */
+const each = (plan: CloudPlan, text: string) => (plan.audience === 'business' ? fmt(k.table.perSeat, { n: text }) : text);
+const count = (plan: CloudPlan, job: 'video' | 'image') => {
+  const found = plan.about.find((a) => a.job.id === job)?.count ?? 0;
+  return plan.credits === null ? k.custom : found > 0 ? each(plan, fmt(k.table.about, { n: num(found, lang) })) : '0';
+};
+const rows = CLOUD_PLANS.map((plan) => ({
+  name: plan.name,
+  blurb: k.plans[plan.id],
+  cells: [
+    plan.monthly === null ? k.custom : each(plan, money(plan.monthly)),
+    plan.yearly === null ? k.custom : each(plan, money(plan.yearly)),
+    plan.credits === null ? k.custom : each(plan, num(plan.credits, lang)),
+    count(plan, 'video'),
+    count(plan, 'image'),
+    plan.parallel === null ? k.custom : each(plan, num(plan.parallel, lang)),
+    plan.seats === null ? k.table.anySeats : plan.seats.min === plan.seats.max ? String(plan.seats.min) : `${plan.seats.min}-${plan.seats.max}`,
+    featuresOf(plan).join('. '),
+  ],
+}));
+const columns = [k.table.monthly, k.table.yearly, k.table.credits, k.table.videos, k.table.images, k.table.parallel, k.table.seats, k.table.includes];
 ---
 
 <Base
@@ -72,7 +110,7 @@ const freeCredits = cloudPlan('free').credits ?? 0;
         <h1>{k.heading}</h1>
         <p class="lt-price-compared">{fmt(k.compared, { date: comparedOn })}</p>
         <p class="lt-lede">{k.lede}</p>
-        <div class="lt-price-switches">
+        <div class="lt-price-switches" data-no-copy>
           <fieldset class="lt-switch">
             <legend class="lt-sr-only">{k.audience.label}</legend>
             <label><input type="radio" name="audience" value="individual" checked /><span>{k.audience.individual}</span></label>
@@ -88,7 +126,7 @@ const freeCredits = cloudPlan('free').credits ?? 0;
       </div>
     </section>
 
-    <section class="lt-band lt-band-tight lt-price-plans" aria-label={k.heading}>
+    <section class="lt-band lt-band-tight lt-price-plans" aria-label={k.heading} data-no-copy>
       <div class="lt-rail lt-rail-wide">
         <ul class="lt-plans" role="list">
           {
@@ -156,6 +194,38 @@ const freeCredits = cloudPlan('free').credits ?? 0;
       </div>
     </section>
   </div>
+
+  <Band id="plans" title={k.table.title} wide>
+    <div class="lt-table-wrap" tabindex="0" role="region" aria-label={k.table.title}>
+      <table class="lt-table lt-price-table">
+        <thead>
+          <tr>
+            <th scope="col">{k.table.plan}</th>
+            {columns.map((label) => <th scope="col">{label}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <th scope="row">
+                  <p>{row.name}</p>
+                  <p>{row.blurb}</p>
+                </th>
+                {row.cells.map((cell) => <td>{cell}</td>)}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Band>
+
+  <Band id="example" title={k.example.title} lede={example} wide />
+
+  <Band id="key-facts" title={dict.keyFacts.title} wide>
+    <KeyFacts lang={lang} />
+  </Band>
 
   <Band id="faq" title={k.faqTitle} wide>
     <FaqList entries={faq} />
@@ -378,6 +448,28 @@ const freeCredits = cloudPlan('free').credits ?? 0;
   .lt-plan-block li {
     padding-left: 1.1em;
     text-indent: -1.1em;
+  }
+
+  .lt-price-table {
+    min-width: 78rem;
+    font-size: var(--lt-step-ui);
+  }
+
+  .lt-price-table th[scope='row'] {
+    min-width: 11rem;
+  }
+
+  .lt-price-table th p {
+    margin: 0;
+  }
+
+  .lt-price-table th p + p {
+    font-weight: 400;
+    color: var(--lt-ink-dim);
+  }
+
+  .lt-price-table td:last-child {
+    min-width: 22rem;
   }
 
   .lt-plan-block li::before {

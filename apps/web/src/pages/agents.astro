@@ -10,17 +10,19 @@ import { API_ACCESS, API_KEY_PREFIX, MCP_PACKAGE, MCP_URL, SITE_NAME } from '../
 import { webPageSchema, faqSchema, type FaqEntry } from '../lib/schema';
 
 const TITLE = 'Looptake for AI agents: MCP, llms.txt and OpenAPI';
-const DESCRIPTION = `Let an AI agent make and post viral short-form videos with ${SITE_NAME}: a hosted or local MCP server, llms.txt, llms-full.txt and an OpenAPI 3.1 document.`;
+const DESCRIPTION = `Connect an AI agent to ${SITE_NAME}: a hosted or local MCP server, a CLI with a guide for agents, a Markdown copy of every page, llms.txt and OpenAPI 3.1.`;
 
 const key = `${API_KEY_PREFIX}…`;
 const guarded = MCP_TOOLS.filter((t) => t.confirm).length;
 const readOnly = KEY_SCOPES.filter((s) => s.name.endsWith(':read')).map((s) => s.name);
 
 const FILES = [
-  { href: '/llms.txt', title: '/llms.txt', blurb: 'Short index: what Looptake is, API essentials and a map of the site.' },
+  { href: '/developers/docs/agents', title: 'Guide for coding agents', blurb: 'Setup, one example for each job, and what only a person does. npx looptake instructions prints the same text.' },
+  { href: '/llms.txt', title: '/llms.txt', blurb: 'Short index: what Looptake is, what it costs, and links to the Markdown copies.' },
   { href: '/llms-full.txt', title: '/llms-full.txt', blurb: `Everything in one file: all ${ENDPOINT_COUNT} endpoints with examples, the guides and every page.` },
   { href: '/openapi/v1.json', title: '/openapi/v1.json', blurb: 'OpenAPI 3.1, for generating a client or tool definitions.' },
   { href: '/developers/docs/mcp', title: 'MCP setup', blurb: 'Config for every MCP client.' },
+  { href: '/pricing', title: 'Pages as Markdown', blurb: 'Add .md to the address of any page, for example /pricing.md, or send Accept: text/markdown.' },
 ];
 
 const hosted = `{
@@ -77,9 +79,9 @@ const faq: readonly FaqEntry[] = [
 >
   <PageHero
     title="Looptake for AI agents"
-    lede="Give an agent a sentence and an API key. It can generate, edit, schedule and post viral short-form videos through MCP or plain HTTP."
+    lede="An agent can make a clip, run a whole production stage by stage, and schedule the post. Connect it over MCP or give it the CLI."
     cta={{ href: '/developers/docs/mcp', label: 'Connect MCP' }}
-    secondary={{ href: '/llms-full.txt', label: 'Read llms-full.txt' }}
+    secondary={{ href: '/developers/docs/agents', label: 'Read the guide' }}
     mood="think"
   />
 
@@ -100,7 +102,8 @@ const faq: readonly FaqEntry[] = [
       <Code code={local} lang="json" title="Local" />
     </div>
     <p class="lt-dim lt-agents-note">
-      Read-only key for a safe start: <code>{readOnly.join(', ')}</code>. Full setup per client in{' '}
+      From a terminal: <code>npx looptake instructions</code> prints the guide, and <code>npx looptake check</code>{' '}
+      says what the setup still needs. Read-only key for a safe start: <code>{readOnly.join(', ')}</code>. Full setup per client in{' '}
       <a href="/developers/docs/mcp">the MCP docs</a>.
     </p>
   </Section>

@@ -2,8 +2,8 @@
 /** Alternatives to one studio: Looptake first, then the others with their published prices. */
 import FamilyPage from '../../components/site/FamilyPage.astro';
 import Band from '../../components/site/Band.astro';
-import { ALTERNATIVES_PAGES, COMPETITORS, type Competitor } from '../../data/competitors';
-import { alternativesFamily, LOOPTAKE_ROW } from '../../data/rivalPages';
+import { ALTERNATIVES_PAGES, type Competitor } from '../../data/competitors';
+import { alternativesFamily, LOOPTAKE_ROW, picksOf } from '../../data/rivalPages';
 import { itemListSchema } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -16,10 +16,10 @@ interface Props {
 
 const { rival } = Astro.props;
 const page = alternativesFamily(rival);
-const others = COMPETITORS.filter((c) => c !== rival);
+const picks = picksOf(rival);
 const items = [
   { name: 'Looptake', href: '/', description: LOOPTAKE_ROW.strength },
-  ...others.map((c) => ({ name: c.name, href: `/compare/${c.compare.slug}`, description: c.bestFor })),
+  ...picks.map(({ rival: c, need }) => ({ name: c.name, href: `/compare/${c.compare.slug}`, description: `For ${need}.` })),
 ];
 ---
 
@@ -29,20 +29,20 @@ const items = [
   crumbs={[{ name: 'Alternatives', href: '/alternatives' }]}
   schema={[itemListSchema(items, page.title)]}
 >
-  <Band tone="night" title={`${others.length + 1} ${rival.name} alternatives`} wide>
+  <Band title={`${picks.length + 1} ${rival.name} alternatives`} wide>
     <ol class="lt-alts" role="list">
       <li>
         <h3><a href="/">Looptake</a></h3>
-        <p>{LOOPTAKE_ROW.strength}</p>
+        <p>For a video with many shots and one cast. {LOOPTAKE_ROW.openSource}</p>
         <p class="lt-faint">{LOOPTAKE_ROW.prices} {LOOPTAKE_ROW.credits}</p>
       </li>
       {
-        others.map((c) => (
+        picks.map(({ rival: c, need }) => (
           <li>
             <h3>
               <a href={`/compare/${c.compare.slug}`}>{c.name}</a>
             </h3>
-            <p>{c.bestFor} {c.strength}</p>
+            <p>For {need}. {c.strength}</p>
             <p class="lt-faint">
               {c.prices} Unlimited: {c.unlimited} <a href={c.source} rel="nofollow noopener">Source, {c.checked}</a>.
             </p>
@@ -50,6 +50,9 @@ const items = [
         ))
       }
     </ol>
+    <p class="lt-label lt-faint lt-alts-now">
+      {rival.name} for comparison: {rival.prices} Unlimited: {rival.unlimited} <a href={rival.source} rel="nofollow noopener">Source, {rival.checked}</a>.
+    </p>
   </Band>
 </FamilyPage>
 
@@ -82,6 +85,11 @@ const items = [
   .lt-alts h3,
   .lt-alts p {
     margin: 0;
+  }
+
+  .lt-alts-now {
+    max-width: 52rem;
+    margin: var(--lt-space-6) 0 0;
   }
 
   .lt-alts h3 {

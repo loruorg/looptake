@@ -7,6 +7,7 @@ import { usageError } from './exit.mjs';
 import { GLOBAL_OPTIONS, IDEMPOTENCY_OPTION, WAIT_OPTIONS, hasAnyAccount, mergeSelectedAccounts, optionsForEndpoint, platformAccountOptions } from './options.mjs';
 import { CREATE_OPTIONS, createCommand, createDryRun } from './create.mjs';
 import { EDIT_OPTIONS, bulkCommand, bulkDryRun, clipCommand, clipDryRun, editCommand, editDryRun, remixCommand, remixDryRun } from './remix.mjs';
+import { checkCommand, checkDryRun, initCommand, initDryRun, instructionsCommand } from './agent-commands.mjs';
 import { loginCommand, loginDryRun, logoutCommand, logoutDryRun, mcpCommand, mcpDryRun } from './local-commands.mjs';
 
 /** An API-backed command. Everything not passed here is derived from the endpoint. */
@@ -388,6 +389,7 @@ export const COMMANDS = Object.freeze([
     examples: ['looptake models quote --model bytedance/seedance-2.5 --tier 480p --seconds 4'],
   }),
   api(['lab', 'run'], 'post-lab-runs', {
+    wait: 'labRun',
     optionOverrides: {
       // `--key` is the API key on every command.
       key: { flag: 'music-key', name: 'musicKey', wire: 'key' },
@@ -401,7 +403,7 @@ export const COMMANDS = Object.freeze([
     ],
   }),
   api(['lab', 'runs'], 'get-lab-runs', { examples: ['looptake lab runs --limit 5', 'looptake lab runs --kind lipsync,avatar --liked --search raccoon'] }),
-  api(['lab', 'get'], 'get-lab-run', { examples: ['looptake lab get 5d8f2c1a-7b3e-4c9d-8e1f-2a3b4c5d6e7f'] }),
+  api(['lab', 'get'], 'get-lab-run', { wait: 'labRun', examples: ['looptake lab get 5d8f2c1a-7b3e-4c9d-8e1f-2a3b4c5d6e7f'] }),
   api(['lab', 'finish'], 'post-lab-item-finish', {
     examples: ['looptake lab finish 0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', 'looptake lab finish 0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d --upscale'],
   }),
@@ -499,17 +501,20 @@ export const COMMANDS = Object.freeze([
   api(['productions', 'templates'], 'get-production-templates'),
   api(['productions', 'list'], 'get-productions', { examples: ['looptake productions list --status approval'] }),
   api(['productions', 'create'], 'post-productions', {
+    wait: 'production',
     examples: ['looptake productions create --title "The note in the dryer" --template micro-drama --idea "A nurse finds a note in a dryer at 3 a.m." --seconds 75'],
   }),
-  api(['productions', 'get'], 'get-production', { examples: ['looptake productions get 3d1f6a2b-7c8e-4f90-a1b2-c3d4e5f6a7b8'] }),
+  api(['productions', 'get'], 'get-production', { wait: 'production', examples: ['looptake productions get 3d1f6a2b-7c8e-4f90-a1b2-c3d4e5f6a7b8'] }),
   api(['productions', 'update'], 'patch-production', {
     examples: ['looptake productions update 3d1f6a2b-7c8e-4f90-a1b2-c3d4e5f6a7b8 --revision 3 --script @script.json'],
   }),
   api(['productions', 'delete'], 'delete-production'),
   api(['productions', 'run'], 'post-production-stage-run', {
+    wait: 'production',
     examples: ['looptake productions run 3d1f6a2b-7c8e-4f90-a1b2-c3d4e5f6a7b8 script --notes "Make the ending sadder."'],
   }),
   api(['productions', 'approve'], 'post-production-stage-approve', {
+    wait: 'production',
     examples: ['looptake productions approve 3d1f6a2b-7c8e-4f90-a1b2-c3d4e5f6a7b8 storyboard'],
   }),
   api(['productions', 'cancel'], 'post-production-cancel'),
@@ -543,10 +548,43 @@ export const COMMANDS = Object.freeze([
 
   // ── local ─────────────────────────────────────────────────────────────
   {
+    words: ['instructions'],
+    summary: 'Print the guide for coding agents.',
+    description:
+      'Prints how to set up, make a video, make a production, post and connect MCP, and what only a person can do. It is Markdown, the same text as https://looptake.com/developers/docs/agents.md. Needs no key.',
+    handler: instructionsCommand,
+    // It sends and changes nothing, so a dry run is the same.
+    dryRun: instructionsCommand,
+    examples: ['looptake instructions'],
+  },
+  {
+    words: ['check'],
+    summary: 'Say what the setup still needs.',
+    description:
+      'Reads the key, its scopes, the credits left and the accounts to post to. Each missing thing comes with the command or the page that fixes it. Exits 0 when the key can make videos, else 3. Posting is optional: `data.ready.post` says if it works.',
+    handler: checkCommand,
+    dryRun: checkDryRun,
+    examples: ['looptake check', 'looptake check --json'],
+  },
+  {
+    words: ['init'],
+    summary: 'Add the Looptake skill to this project.',
+    description:
+      'Writes a short skill to .claude/skills/looptake and .agents/skills/looptake, so a coding agent in this project finds `looptake instructions`. Needs no key.',
+    extraOptions: [
+      { flag: 'dir', name: 'dir', in: 'local', type: 'string', description: 'The project folder. Defaults to the current one.' },
+      { flag: 'global', name: 'global', in: 'local', type: 'boolean', description: 'Write to your home folder, for every project.' },
+      { flag: 'force', name: 'force', in: 'local', type: 'boolean', description: 'Replace a skill file that has other text.' },
+    ],
+    handler: initCommand,
+    dryRun: initDryRun,
+    examples: ['looptake init', 'looptake init --global'],
+  },
+  {
     words: ['mcp'],
     summary: 'Run the Looptake MCP server on stdio.',
     description:
-      'Starts the stdio MCP server from the sibling `packages/mcp` so an agent can drive the same API through tools instead of a shell. The resolved API key and base URL are passed to the child in its environment, so `looptake login` is enough to configure it. Everything after `--` is forwarded to the server.',
+      'Starts the stdio MCP server, from an installed @looptake/mcp or with `npx -y @looptake/mcp`, so an agent can drive the same API through tools instead of a shell. The resolved API key and base URL are passed to the child in its environment, so `looptake login` is enough to configure it. Everything after `--` is forwarded to the server.',
     extraOptions: [
       { flag: 'print-entry', name: 'printEntry', in: 'local', type: 'boolean', description: 'Print the resolved server entry point and exit without starting it.' },
     ],

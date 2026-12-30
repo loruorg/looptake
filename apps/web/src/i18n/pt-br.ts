@@ -108,7 +108,7 @@ export const ptBr: Dict = {
         links: [
           {
             label: 'Alternativa ao Higgsfield',
-            blurb: 'Os mesmos modelos, mais barato.',
+            blurb: 'Todos os recursos, open source.',
           },
           {
             label: 'Todas as comparações',
@@ -209,7 +209,8 @@ export const ptBr: Dict = {
         links: [
           'Blog',
           'Como funciona',
-          'Demo do produto',
+          'Modelos prontos',
+          'Glossário',
           'Princípios de conteúdo',
           'Postar no TikTok',
           'Postar no Instagram',
@@ -324,6 +325,7 @@ export const ptBr: Dict = {
         'last-frame-extractor': 'Extrator do último quadro',
         'hook-analyzer': 'Analisador de gancho',
         'safe-zone-checker': 'Verificador de zona segura',
+        'ai-video-cost': 'Calculadora de custo de vídeo com IA',
         'script-timer': 'Cronômetro de roteiro',
         'caption-length-checker': 'Verificador de tamanho da legenda',
         'engagement-rate-calculator': 'Calculadora de engajamento',
@@ -335,6 +337,22 @@ export const ptBr: Dict = {
       {
         q: 'O que é o Looptake?',
         a: 'Um estúdio de vídeo com IA de código aberto para clipes, anúncios, clipes musicais e séries. Leva um roteiro até a edição final com {count} modelos de {labs} laboratórios e publica pelo ViceVox.',
+      },
+      {
+        q: 'Para quem é?',
+        a: 'Para quem faz séries, microdramas, clipes musicais, anúncios e vídeos explicativos, sozinho ou em equipe. Agências têm um workspace por cliente. Desenvolvedores e agentes de IA usam a API, a CLI e o MCP.',
+      },
+      {
+        q: 'O que o diferencia de outras ferramentas de vídeo com IA?',
+        a: 'O código é aberto e pode rodar no seu próprio servidor. Ele faz o vídeo inteiro, com um mesmo elenco no roteiro, no storyboard, nas tomadas, no som, na edição e no render. Veja [as comparações](/compare).',
+      },
+      {
+        q: 'Quanto custa?',
+        a: 'Hospedar você mesmo é grátis: você paga só os provedores de modelos. O Looptake Cloud tem um plano Free com {credits} créditos por mês, sem cartão. Os planos pagos custam a partir de {monthly} por mês, ou {yearly} por mês no pagamento anual. Veja [os preços]({pricingHref}).',
+      },
+      {
+        q: 'Como eu começo?',
+        a: '[Cadastre-se](/app/sign-up) no plano Free, escreva uma ideia e escolha um formato. Para usar o seu servidor, siga [o guia para hospedar você mesmo](/developers/docs/self-host).',
       },
       {
         q: 'Posso rodar no meu próprio servidor?',
@@ -412,6 +430,25 @@ export const ptBr: Dict = {
     start: 'Comece grátis',
     choose: 'Escolher {plan}',
     contact: 'Falar com vendas',
+    table: {
+      title: 'Todos os planos em uma tabela',
+      plan: 'Plano',
+      monthly: 'Por mês, pagamento mensal',
+      yearly: 'Por mês, pagamento anual',
+      credits: 'Créditos por mês',
+      videos: 'Vídeos, 10 s, 720p, com som',
+      images: 'Imagens, 1K',
+      parallel: 'Trabalhos ao mesmo tempo',
+      seats: 'Assentos',
+      includes: 'Inclui',
+      perSeat: '{n} por assento',
+      about: 'cerca de {n}',
+      anySeats: 'sem limite',
+    },
+    example: {
+      title: 'Quanto custa um episódio',
+      text: 'Um exemplo: um episódio de 40 segundos com {shots} tomadas. Cada tomada precisa de um primeiro quadro em 1K ({image} créditos) e de um vídeo de 5 segundos em 720p com som ({short} créditos). Uma tentativa por tomada dá {total} créditos. O {plan} tem {credits} créditos por mês, o bastante para cerca de {count} episódios assim. O roteiro, as vozes e a música também usam créditos.',
+    },
     faqTitle: 'Perguntas sobre preços',
     faq: [
       {
@@ -443,6 +480,32 @@ export const ptBr: Dict = {
       title: 'Comece grátis. Escolha um plano depois.',
       lede: 'O plano Free dá {n} créditos por mês em todo modelo. Sem cartão.',
     },
+  },
+
+  keyFacts: {
+    title: 'Fatos principais',
+    rows: [
+      {
+        label: 'O que é',
+        text: 'Um estúdio de vídeo com IA de código aberto com todos os recursos do Higgsfield. Faz clipes, anúncios, clipes musicais e séries inteiras com o mesmo elenco em cada tomada.',
+      },
+      {
+        label: 'No seu servidor',
+        text: 'Grátis sob AGPL-3.0, com Docker, suas próprias chaves de provedor ou modelos locais. Não há limites. Veja [o guia para hospedar você mesmo](/developers/docs/self-host).',
+      },
+      {
+        label: 'Looptake Cloud',
+        text: 'A versão hospedada. O plano Free tem {credits} créditos por mês e marca d’água, e não pede cartão. Os planos pagos custam a partir de {monthly} por mês, ou {yearly} por mês no pagamento anual. Veja [os preços](/pricing).',
+      },
+      {
+        label: 'Como começar',
+        text: 'Rode três comandos do Docker no seu servidor ou [cadastre-se](/app/sign-up) no plano Free. Um agente se conecta a https://looptake.com/mcp com o seu login ou usa a CLI: npx looptake instructions.',
+      },
+      {
+        label: 'O que muda',
+        text: 'Uma produção leva uma ideia até o vídeo pronto: roteiro, elenco, storyboard, tomadas, som, edição e render. Cada trabalho mostra seus créditos antes de rodar, e um trabalho que falha não custa nada.',
+      },
+    ],
   },
 
   notFound: {

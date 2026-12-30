@@ -74,16 +74,18 @@ const SUITE = [
   { file: 'test/lib/elements.test.ts', subject: '../../src/lib/elements', module: 'src/lib/elements.ts', tests: 5 },
   { file: 'test/lib/presets.test.ts', subject: '../../src/lib/presets', module: 'src/lib/presets.ts', tests: 13 },
   { file: 'test/lib/apps.test.ts', subject: '../../src/lib/apps', module: 'src/lib/apps.ts', tests: 4 },
+  { file: 'test/lib/pageDates.test.ts', subject: '../../src/lib/pageDates', module: 'src/lib/pageDates.ts', tests: 3 },
   { file: 'test/lib/tools/prompt.test.ts', subject: '../../../src/lib/tools/prompt', module: 'src/lib/tools/prompt.ts', tests: 3 },
   { file: 'test/lib/tools/safeZones.test.ts', subject: '../../../src/lib/tools/safeZones', module: 'src/lib/tools/safeZones.ts', tests: 5 },
   { file: 'test/lib/tools/script.test.ts', subject: '../../../src/lib/tools/script', module: 'src/lib/tools/script.ts', tests: 5 },
   { file: 'test/lib/tools/engagement.test.ts', subject: '../../../src/lib/tools/engagement', module: 'src/lib/tools/engagement.ts', tests: 4 },
   { file: 'test/lib/tools/ugcRate.test.ts', subject: '../../../src/lib/tools/ugcRate', module: 'src/lib/tools/ugcRate.ts', tests: 3 },
+  { file: 'test/lib/tools/videoCost.test.ts', subject: '../../../src/lib/tools/videoCost', module: 'src/lib/tools/videoCost.ts', tests: 4 },
   { file: 'test/lib/tools/frames.test.ts', subject: '../../../src/lib/tools/frames', module: 'src/lib/tools/frames.ts', tests: 3 },
 ];
 
 /** The total. At least the sum of the rows above, and it is asserted to be, below. */
-const MIN_TESTS = 628;
+const MIN_TESTS = 635;
 
 /**
  * The value exports of a covered module that no test imports, asserted exactly in both
@@ -218,12 +220,15 @@ const NOT_EXERCISED = {
   'src/lib/presets.ts': [],
   // The four requests need a `fetch`.
   'src/lib/apps.ts': ['getApp', 'listApps', 'listEffects', 'runApp'],
+  // Every value export is reached.
+  'src/lib/pageDates.ts': [],
   // Every value export of the free tools is reached.
   'src/lib/tools/prompt.ts': [],
   'src/lib/tools/safeZones.ts': [],
   'src/lib/tools/script.ts': [],
   'src/lib/tools/engagement.ts': [],
   'src/lib/tools/ugcRate.ts': [],
+  'src/lib/tools/videoCost.ts': [],
   'src/lib/tools/frames.ts': [],
   'test/helpers.ts': [],
 };
@@ -262,11 +267,13 @@ const MIN_EXPORTS = {
   'src/lib/elements.ts': 29,
   'src/lib/presets.ts': 10,
   'src/lib/apps.ts': 11,
+  'src/lib/pageDates.ts': 2,
   'src/lib/tools/prompt.ts': 2,
   'src/lib/tools/safeZones.ts': 5,
   'src/lib/tools/script.ts': 5,
   'src/lib/tools/engagement.ts': 3,
   'src/lib/tools/ugcRate.ts': 2,
+  'src/lib/tools/videoCost.ts': 5,
   'src/lib/tools/frames.ts': 3,
   'test/helpers.ts': 3,
 };

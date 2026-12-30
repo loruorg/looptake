@@ -14,9 +14,9 @@ You drive that loop over a REST API. Base URL `https://looptake.com/api/v1`. Eve
 relative to it.
 
 ```
-website → brand context → generation (free) → content (render) → post → analytics
-   ↑                                                                        │
-   └────────────────────────── next batch is written from this ─────────────┘
+website → brand context → generation (a few credits) → content (render) → post → analytics
+   ↑                                                                                 │
+   └─────────────────────────────── next batch is written from this ─────────────────┘
 ```
 
 ## Before anything else

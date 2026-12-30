@@ -1,71 +1,101 @@
 /** The /best/{slug} roundups. Each row has a fair strength and a real limitation. */
+import { FORMAT_COUNT } from './formats';
+import { OPEN_SOURCE_ROUNDUP } from './openSourceTools';
 import type { Roundup } from './types';
 
 const LOOPTAKE_URL = 'https://looptake.com';
 
 export const ROUNDUPS: readonly Roundup[] = [
+  OPEN_SOURCE_ROUNDUP,
+
   {
     slug: 'ai-video-generators',
-    title: 'The best AI video generators for short-form',
-    metaTitle: 'Best AI Video Generators for Short-Form',
+    title: 'The best AI video generators',
+    metaTitle: 'Best AI Video Generators, by What You Make',
     metaDescription:
-      'The best AI video generators for TikTok, Reels and Shorts, ranked on what they make from one prompt, output quality, editing and what happens after the render.',
-    lede: 'Some tools generate raw clips. Others build a finished, captioned video. This list ranks both for short-form social.',
+      'The best AI video generators by job: whole videos with one cast, single clips, talking avatars, real-time images and team editing, with a limit for each.',
+    lede: 'Most AI video generators make one clip at a time. A few take an idea to a finished video. This list says which job each tool is for, and where it stops.',
     category: 'AI video generators',
     criteria: [
-      'Quality of what it generates',
-      'How much of a finished short it builds from one prompt',
-      'How easy it is to edit the result',
-      'What happens after the render: export, schedule or post',
+      'What it makes from one idea: a clip, or a video with a script and a cut',
+      'Whether characters stay the same from shot to shot',
+      'How much you control: the model, the camera, each shot',
+      'What it costs, and whether you can run it yourself',
     ],
     items: [
       {
-        name: 'Runway',
-        bestFor: 'High-quality generative clips with fine creative control',
-        limitation: 'Makes shots, not finished shorts. You add the script, voice, captions and edit.',
-        url: 'https://runwayml.com',
-      },
-      {
-        name: 'InVideo AI',
-        bestFor: 'Full videos of any length from a prompt, edited by typing commands',
-        limitation: 'Broad by design, so short-form hooks and posting are not its focus.',
-        url: 'https://invideo.io',
-      },
-      {
         name: 'Looptake',
-        bestFor: 'A finished viral short from one sentence, scored and auto-posted',
-        limitation:
-          'Short-form first. Pick Runway for single cinematic shots, or InVideo AI for long videos.',
+        bestFor:
+          'Videos with more than one shot: script, cast, storyboard, shots, sound and cut in one [production](/productions). It is open source, so you can run it on your own server.',
+        limitation: 'You approve a script, a cast and shots. For one quick clip on a phone, Pika takes fewer steps.',
         url: LOOPTAKE_URL,
       },
       {
-        name: 'HeyGen',
-        bestFor: 'Presenter videos with realistic avatars in 175+ languages',
-        limitation: 'Avatar-led by design. No native short-form auto-posting.',
-        url: 'https://www.heygen.com',
+        name: 'Runway',
+        bestFor: 'Editing footage with its own video models, and export formats for professional editors.',
+        limitation: 'The free plan is 125 credits, once. The Unlimited plan is closed to new users.',
+        url: 'https://runway.com',
       },
       {
-        name: 'Revid',
-        bestFor: 'Quick faceless shorts from a topic, link or script',
-        limitation: 'Built for solo creators. Fewer team and client tools.',
-        url: 'https://www.revid.ai',
+        name: 'Higgsfield',
+        bestFor: 'One-click apps and trend effects on many models.',
+        limitation: 'Unlimited runs on its website only. Its MCP server and CLI always use credits.',
+        url: 'https://higgsfield.ai',
+      },
+      {
+        name: 'OpenArt',
+        bestFor: 'A chat agent that makes a film of up to 5 minutes with consistent characters, voice and music.',
+        limitation: 'You talk to an agent, so there is less control over each shot.',
+        url: 'https://openart.ai',
+      },
+      {
+        name: 'LTX Studio',
+        bestFor: 'Teams who go from script to storyboard to video.',
+        limitation: 'It runs on its own model.',
+        url: 'https://ltx.io',
+      },
+      {
+        name: 'invideo AI',
+        bestFor: 'Teams who edit stock-heavy videos together on a timeline.',
+        limitation: 'Priced per seat, and built around stock footage more than generated shots.',
+        url: 'https://invideo.io',
+      },
+      {
+        name: 'Hedra',
+        bestFor: 'One talking avatar for up to 10 minutes.',
+        limitation: 'Made for a person who talks to the camera, not for scenes.',
+        url: 'https://www.hedra.com',
+      },
+      {
+        name: 'Pika',
+        bestFor: 'Quick effects and swaps from a phone app.',
+        limitation: 'Its free plan has no credits.',
+        url: 'https://pika.art',
       },
     ],
     faq: [
       {
-        q: 'What is the best AI video generator for TikTok?',
-        a: 'For a finished, posted TikTok from one sentence, a full-pipeline tool like Looptake. For raw shots you edit yourself, a shot generator such as Runway.',
+        q: 'Which AI video generator keeps the same character?',
+        a: 'Looptake saves a character as an Element with a sheet and a voice, and every shot uses it. OpenArt, LTX Studio and Kling AI also have character references. See [consistent characters](/use-cases/consistent-characters).',
       },
       {
         q: 'Can AI make a whole video from text?',
-        a: 'Yes. Pipeline tools write the script, add visuals, voice, captions and music, and render it. See [the AI video generator](/ai-video-generator).',
+        a: 'Yes. Looptake writes the script and the storyboard, makes each shot, and cuts them with voice, music and captions. You approve each stage or let it run. See [how it works](/how-it-works).',
       },
       {
-        q: 'Are AI video generators free?',
-        a: 'Most have a free trial or a free tier with watermarks. Generated media costs money to run, so volume is paid.',
+        q: 'Which AI video generators are free?',
+        a: 'Looptake is free on your own server, and the hosted version has a free plan with a watermark. Runway gives 125 credits once. Kling AI has a free daily allowance.',
+      },
+      {
+        q: 'Which ones are open source?',
+        a: 'Of the tools on this page, only Looptake. See [the best open-source AI video generators](/best/open-source-ai-video-generators) for eight more.',
+      },
+      {
+        q: 'How much does an AI video cost?',
+        a: 'At provider prices, a second at 720p costs about 10 cents on the middle model. See [what AI video costs](/ai-video-cost).',
       },
     ],
-    related: ['faceless-video-generators', 'tiktok-video-generators', 'ai-avatar-video-generators'],
+    related: ['open-source-ai-video-generators', 'faceless-video-generators', 'ai-avatar-video-generators'],
   },
 
   {
@@ -85,7 +115,7 @@ export const ROUNDUPS: readonly Roundup[] = [
     items: [
       {
         name: 'Looptake',
-        bestFor: 'Many viral formats from a sentence, scored and auto-posted',
+        bestFor: `${FORMAT_COUNT} short formats from one sentence, and a script and cast for longer stories. Posting goes through ViceVox.`,
         limitation: 'More options than a one-format story channel needs. Crayo is simpler for that.',
         url: LOOPTAKE_URL,
       },
@@ -148,7 +178,7 @@ export const ROUNDUPS: readonly Roundup[] = [
     items: [
       {
         name: 'Looptake',
-        bestFor: 'A ready-to-post TikTok from one sentence, with a viral score',
+        bestFor: `A captioned 9:16 video from one sentence in one of ${FORMAT_COUNT} formats, or an episode with a cast. Open source.`,
         limitation: 'Generates the video. If you film yourself, a hand editor gives more control.',
         url: LOOPTAKE_URL,
       },
@@ -223,7 +253,7 @@ export const ROUNDUPS: readonly Roundup[] = [
       },
       {
         name: 'Looptake',
-        bestFor: 'AI UGC for organic feeds, scored and auto-posted',
+        bestFor: 'Creator-style ads from a product photo or link: ten hooks, one cut for each feed size, labelled as AI.',
         limitation: 'Fewer actor choices than Arcads. Pick Arcads for large paid tests.',
         url: LOOPTAKE_URL,
       },
@@ -281,7 +311,7 @@ export const ROUNDUPS: readonly Roundup[] = [
       {
         name: 'Synthesia',
         bestFor: 'Training and internal video with enterprise controls',
-        limitation: 'Built for corporate video, not viral shorts.',
+        limitation: 'Built for corporate video, not for social feeds.',
         url: 'https://www.synthesia.io',
       },
       {
@@ -298,7 +328,7 @@ export const ROUNDUPS: readonly Roundup[] = [
       },
       {
         name: 'Looptake',
-        bestFor: 'Reusable AI influencers inside viral shorts that post themselves',
+        bestFor: 'A presenter you save once and use in ads, explainers and episodes with other characters.',
         limitation: 'Fewer avatars and languages than HeyGen or Synthesia.',
         url: LOOPTAKE_URL,
       },
@@ -306,7 +336,7 @@ export const ROUNDUPS: readonly Roundup[] = [
     faq: [
       {
         q: 'Which avatar tool is best for TikTok?',
-        a: 'One that builds the whole short around the avatar and posts it. See [AI influencers](/ai-influencers).',
+        a: 'One that puts the avatar in a 9:16 video with captions. HeyGen, Captions and Looptake do. See [AI influencers](/ai-influencers).',
       },
       {
         q: 'Can I clone myself?',
@@ -349,7 +379,7 @@ export const ROUNDUPS: readonly Roundup[] = [
       },
       {
         name: 'Looptake',
-        bestFor: 'Clips plus prompt-made shorts in one calendar, with auto-posting',
+        bestFor: 'Clips from a long video next to videos made from a prompt, in one calendar.',
         limitation: 'Clipping is one input of five. OpusClip goes deeper on clipping alone.',
         url: LOOPTAKE_URL,
       },
@@ -395,7 +425,7 @@ export const ROUNDUPS: readonly Roundup[] = [
       {
         name: 'Looptake',
         bestFor: 'Client workspaces, approvals, white label and auto-posting in one tool',
-        limitation: 'Short-form only. Add a separate tool for long video or static posts.',
+        limitation: 'Posting needs a ViceVox subscription on top of the plan.',
         url: LOOPTAKE_URL,
       },
       {
@@ -434,7 +464,7 @@ export const ROUNDUPS: readonly Roundup[] = [
       },
       {
         q: 'Is white label on every account?',
-        a: 'In Looptake, yes. Every feature is open to every account. See [pricing](/pricing).',
+        a: 'In Looptake, every team has it: review pages and reports carry your agency’s name, logo and colours. See [Looptake for agencies](/for/agencies).',
       },
     ],
     related: ['tiktok-automation-tools', 'ai-ugc-video-generators', 'ai-clipping-tools'],
@@ -457,7 +487,7 @@ export const ROUNDUPS: readonly Roundup[] = [
     items: [
       {
         name: 'Looptake',
-        bestFor: 'Make, score and auto-post shorts on a cadence, with approvals',
+        bestFor: 'Making the videos and posting them on a schedule, with an approval before each batch.',
         limitation: 'Publishes through ViceVox, so each account is connected there first.',
         url: LOOPTAKE_URL,
       },

@@ -1,348 +1,118 @@
 ---
-/** Primary money page: prompt-to-video. */
-import Base from '../layouts/Base.astro';
-import Section from '../components/Section.astro';
-import FaqList from '../components/FaqList.astro';
-import Blob from '../components/Blob.astro';
-import PromptBox from '../components/motion/PromptBox.astro';
-import PhoneDemo from '../components/motion/PhoneDemo.astro';
-import Pipeline from '../components/motion/Pipeline.astro';
-import { FORMATS, FORMAT_COUNT } from '../data/formats';
-import { CLAIMS } from '../data/plans';
-import { softwareApplicationSchema, faqSchema, howToSchema, type FaqEntry } from '../lib/schema';
+/** The AI video generator: one clip or a whole video, on your own server or hosted. */
+import FamilyPage from '../components/site/FamilyPage.astro';
+import { APPS } from '../data/apps';
+import { CAMERA_MOVES } from '../data/cameraMoves';
+import { cloudPlan } from '../data/cloudPlans';
+import { EFFECTS } from '../data/effects';
+import { examplesOf, type FamilyPage as Page } from '../data/family';
+import { FORMAT_COUNT } from '../data/formats';
+import { MODEL_COUNT, VIDEO_MODEL_COUNT } from '../data/landing';
+import { COMPOSE_COMMANDS } from '../data/selfHost';
+import { clipsOf } from '../data/showcase';
+import { softwareApplicationSchema } from '../lib/schema';
 
-const outputs = [
-  { title: 'Hook', body: 'Ten hooks written and scored. The strongest opens the video.' },
-  { title: 'Script', body: 'Paced for retention, sized to the length you pick.' },
-  { title: 'Visuals', body: 'AI clips and images or an AI avatar, scene by scene.' },
-  { title: 'Voiceover', body: 'Natural AI voices, matched to the tone of the prompt.' },
-  { title: 'Captions', body: 'Word-timed and animated, in your brand style.' },
-  { title: 'Music', body: 'A track that fits the mood, with cuts on the beat.' },
-  { title: '9:16 render', body: 'Ready for TikTok, Reels and Shorts. No reformatting.' },
-  { title: 'Viral score', body: 'A score and fixes before you post, not after.' },
-];
+const free = cloudPlan('free');
 
-const examples = [
-  { prompt: 'A 30s TikTok on why most people quit the gym in February, funny', hook: 'You did not quit the gym. February did.', format: 'Talking points with B-roll' },
-  { prompt: 'Explain compound interest to a 20 year old, story style', hook: 'This 19 year old beat a millionaire by doing nothing.', format: 'Story with captions' },
-  { prompt: 'Launch video for our pumpkin dog treats, cute, 15s', hook: 'Your dog has been waiting all year for this.', format: 'Product reveal' },
-  { prompt: 'Top 5 hidden beaches in Portugal, travel vibe', hook: 'Number 3 has no road. Only a staircase.', format: 'Ranked list' },
-];
-
-const steps = [
-  { name: 'Describe the video', text: 'Type one sentence: topic, audience and tone. Add length and platform if you want.' },
-  { name: 'Pick or accept a format', text: `Looptake suggests one of ${FORMAT_COUNT} viral formats for the topic. Change it with one click.` },
-  { name: 'Review the render', text: 'Check the viral score, swap a scene, edit a caption or regenerate the hook.' },
-  { name: 'Post or schedule', text: 'Publish to TikTok, Instagram and YouTube now, or put it on the calendar.' },
-];
-
-const faq: readonly FaqEntry[] = [
-  {
-    q: 'How is this different from a text-to-video model?',
-    a: 'A model gives you a clip. Looptake gives you a finished short: hook, script, scenes, voice, captions, music and a 9:16 render, scored and ready to post.',
-  },
-  {
-    q: 'How long does one video take?',
-    a: 'Most renders finish in about a minute. Videos with many AI clips or an avatar take longer.',
-  },
-  {
-    q: 'Can I make faceless videos?',
-    a: 'Yes. Most formats need no face at all. Add an [AI avatar](/ai-influencers) when you want a presenter.',
-  },
-  {
-    q: 'Can it use my brand?',
-    a: 'Yes. Paste your website and Looptake learns the product, voice and colours. Brand kits apply your logo, fonts, caption style and outro to every render.',
-  },
-  {
-    q: 'What does a video cost?',
-    a: `${CLAIMS.billing} ${CLAIMS.plans} See [pricing](/pricing).`,
-  },
-];
+const page: Page = {
+  slug: 'ai-video-generator',
+  title: 'Open-source AI video generator',
+  metaTitle: 'Open-Source AI Video Generator, Self-Hosted or Cloud',
+  metaDescription:
+    'An open-source AI video generator for single clips and whole videos with a script, one cast, voice, music and captions. Self-host it free or use the cloud.',
+  lede: 'Type an idea. Get one clip, or a whole video with a script, the same characters in every shot, voice, music and captions. Run Looptake free on your own server, or use the hosted version.',
+  hero: clipsOf(['story-rice-job', 'viral-bear-delivery', 'promo-storm-can']),
+  note: 'Every person and brand in these clips is AI-made.',
+  ogImage: '/og/home.png',
+  sections: [
+    {
+      title: 'Start with a clip, or with a whole video',
+      body: ['One prompt gives one clip. A production gives you the finished video.'],
+      points: [
+        { title: 'Text to video', body: `Describe the shot and pick one of ${VIDEO_MODEL_COUNT} video models. Run the same prompt on up to six and keep the best take.` },
+        { title: 'Image to video', body: 'Upload a photo or make one, then say what moves. A last frame sets where the clip ends. See [image to video prompts](/blog/image-to-video-prompts).' },
+        { title: 'Script to video', body: 'A [production](/productions) writes the script and the storyboard, shoots each scene and cuts it. You approve each stage, or let it run.' },
+        { title: 'Video to video', body: 'Put a new subject into the same shot, change the light or the look, or dub it into another language. See [video remix](/viral-video-remix).' },
+      ],
+    },
+    {
+      title: 'The same characters in every shot',
+      body: [
+        'Save a person, a place, a product or a voice once, as an Element. Write @ and its name in a prompt, and each shot gets the same reference sheet.',
+        'That is how an episode holds together when it has six scenes on two or three models. See [consistent characters](/use-cases/consistent-characters).',
+      ],
+      clips: clipsOf(['cast-doorbell-rice', 'cast-night-drift']),
+    },
+    {
+      title: 'Direct the camera',
+      body: [
+        `Pick from [${CAMERA_MOVES.length} camera moves](/camera-moves), lenses, lights and colour grades, and Looptake writes them into the prompt in words that video models follow. There are also [${EFFECTS.length} effects](/effects) and [${APPS.length} one-click apps](/apps).`,
+      ],
+    },
+    {
+      title: 'Run it on your own server',
+      body: [
+        'The code is on GitHub under AGPL-3.0. You need Docker, 2 CPU cores and 4 GB of RAM, and no GPU: your provider keys do the heavy work. With a GPU, local models through ComfyUI make videos at no cost per job.',
+        'A self-hosted server has no plans, no watermark and no limit on seats. Start with the [self-host guide](/developers/docs/self-host), or compare it with [other open-source AI video generators](/best/open-source-ai-video-generators).',
+      ],
+      code: COMPOSE_COMMANDS,
+    },
+    {
+      title: 'Videos for TikTok, Reels and Shorts',
+      body: [
+        `One sentence also makes a captioned 9:16 video in one of ${FORMAT_COUNT} formats, such as a list, a talking head or a wall of text. A CSV makes up to 100 at once.`,
+        'You can [clip a long video](/clip-long-videos), make [UGC ads](/ai-ugc) from a product, or [post on a schedule](/tiktok-automation) through ViceVox.',
+      ],
+    },
+  ],
+  examples: examplesOf(clipsOf(['cast-kaiju-harbor', 'viral-one-fry', 'promo-burger-drop', 'ugc-dragon-sauce'])),
+  examplesTitle: 'Clips and their prompts',
+  howToTitle: 'How to make a video with AI',
+  steps: [
+    { title: 'Say what happens', body: 'One or two sentences: who, where, and what goes wrong. Add the length and the format.' },
+    { title: 'Check the plan', body: 'Read the script and the storyboard. Changes cost little here, and a lot after the shots are made.' },
+    { title: 'Make the shots', body: 'Draft on a cheap model, then run the takes you like on a better one. Each job shows its credits first.' },
+    { title: 'Cut and export', body: 'Trim, add music and captions, then export the MP4 or post it.' },
+  ],
+  faq: [
+    {
+      q: 'Is Looptake a free AI video generator?',
+      a: `On your own server, yes, with no watermark. You pay the model provider, or nothing with local models. The hosted version has a free plan with ${free.credits} credits a month and a watermark.`,
+    },
+    {
+      q: 'How long can an AI video be?',
+      a: 'One shot runs up to 30 seconds, depending on the model. A production joins as many shots as the story needs. See [how to make a longer AI video](/blog/make-a-longer-ai-video).',
+    },
+    {
+      q: 'Can it make video with sound?',
+      a: 'Yes. Many of the video models make speech and sound with the picture. Looptake also adds a separate voice, music and sound effects in the edit.',
+    },
+    {
+      q: 'Which models does it run?',
+      a: `${MODEL_COUNT} image, video, voice, transcription and music models, from OpenRouter, fal, Replicate, direct APIs or your own GPU. See [providers](/providers).`,
+    },
+    {
+      q: 'Can I use the videos in ads?',
+      a: 'Yes. You own the output, and paid plans and self-hosted servers export without a watermark. Label realistic AI-made people as AI where the platform asks for it.',
+    },
+    {
+      q: 'What does one video cost?',
+      a: 'It depends on the length, the resolution and the model. The [AI video cost calculator](/ai-video-cost) shows the range at provider prices.',
+    },
+    {
+      q: 'Can an AI agent use it?',
+      a: 'Yes. Looptake has a hosted [MCP server](/developers/docs/mcp), a [CLI](/developers/docs/cli) and a [REST API](/developers), and so does your own server.',
+    },
+  ],
+  related: [
+    { href: '/how-it-works', title: 'How Looptake works', blurb: 'The ten stages from an idea to a post.' },
+    { href: '/use-cases', title: 'Use cases', blurb: 'Series, music videos, ads and explainers.' },
+    { href: '/higgsfield-alternative', title: 'Higgsfield alternative', blurb: 'Every feature, open source.' },
+    { href: '/templates', title: 'Free templates', blurb: 'Shot list, storyboard, series bible and UGC brief.' },
+    { href: '/glossary', title: 'AI video glossary', blurb: 'The terms, in plain words.' },
+  ],
+  close: 'Type the first idea.',
+};
 ---
 
-<Base
-  title="AI video generator: viral shorts from one prompt"
-  description="Type one sentence and get a finished short: hook, script, AI visuals, voice, captions and music in 9:16, scored for virality and ready for TikTok, Reels and Shorts."
-  schema={[
-    softwareApplicationSchema(),
-    howToSchema('How to make a viral short with an AI video generator', 'From one prompt to a posted short-form video.', steps),
-    faqSchema(faq),
-  ]}
-  noCta
->
-  <section class="lt-gen-hero">
-    <div class="lt-rail lt-gen-grid">
-      <div class="lt-gen-copy">
-        <p class="lt-pill lt-pill-accent lt-gen-kicker">Prompt to video</p>
-        <h1>The AI video generator for <span class="lt-gen-swap">viral shorts</span></h1>
-        <p class="lt-lede">
-          Type one sentence. Looptake writes the hook, picks a format that already works, builds the scenes, adds
-          voice, captions and music, then scores the video before you post it.
-        </p>
-        <PromptBox />
-        <p class="lt-label lt-faint">{CLAIMS.plans} No camera.</p>
-      </div>
-      <div class="lt-gen-phone">
-        <PhoneDemo />
-      </div>
-    </div>
-  </section>
-
-  <Section title="Everything a short needs, from one prompt" lede="You describe it. Looptake makes every part." id="outputs">
-    <ol class="lt-outputs" role="list" data-stagger>
-      {
-        outputs.map((o, i) => (
-          <li class="lt-card lt-lift">
-            <span class="lt-output-n lt-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{o.title}</h3>
-            <p class="lt-dim">{o.body}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </Section>
-
-  <Section title="How the AI video generator works" lede="Seven stages, tuned for the first three seconds and for watch time." raised id="how">
-    <Pipeline />
-    <p class="lt-cluster lt-after"><a class="lt-btn lt-btn-quiet" href="/go-viral">See each step in detail</a></p>
-  </Section>
-
-  <Section title="From prompt to posted in four steps" id="steps">
-    <ol class="lt-steps4" role="list" data-stagger>
-      {
-        steps.map((st, i) => (
-          <li>
-            <span class="lt-step-n lt-num" aria-hidden="true">{i + 1}</span>
-            <h3>{st.name}</h3>
-            <p class="lt-dim">{st.text}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </Section>
-
-  <Section title="Prompts in, hooks out" raised lede="Real prompt styles and the kind of opening line they produce." id="examples">
-    <ul class="lt-examples" role="list" data-stagger>
-      {
-        examples.map((e) => (
-          <li class="lt-example lt-lift">
-            <p class="lt-example-prompt"><span aria-hidden="true">›</span> {e.prompt}</p>
-            <p class="lt-example-hook">“{e.hook}”</p>
-            <p class="lt-label lt-faint">{e.format}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </Section>
-
-  <Section title={`${FORMAT_COUNT} viral formats built in`} lede="Formats that already hold attention on short-form feeds. Looptake picks one, or you do." id="formats">
-    <ul class="lt-chips" role="list" data-stagger>
-      {FORMATS.map((f) => <li>{f.name}</li>)}
-    </ul>
-  </Section>
-
-  <Section title="More ways to start" lede="A prompt is the fastest. These cover the rest." raised id="inputs">
-    <div class="lt-grid lt-inputs" data-stagger>
-      <a class="lt-card lt-lift lt-input-card" href="/viral-video-remix"><h3>Remix a viral video</h3><p class="lt-dim">Paste a link. Keep the structure, make it yours.</p></a>
-      <a class="lt-card lt-lift lt-input-card" href="/clip-long-videos"><h3>Clip a long video</h3><p class="lt-dim">Podcasts and webinars into captioned shorts.</p></a>
-      <a class="lt-card lt-lift lt-input-card" href="/ai-ugc"><h3>Make AI UGC ads</h3><p class="lt-dim">Creator-style ads from a product URL.</p></a>
-      <a class="lt-card lt-lift lt-input-card" href="/tiktok-automation"><h3>Automate a channel</h3><p class="lt-dim">Videos made and posted on a cadence.</p></a>
-    </div>
-  </Section>
-
-  <Section title="Edit, then post" lede="Change anything before it goes out." id="edit">
-    <ul class="lt-edit" role="list" data-stagger>
-      <li><strong>Scene editor.</strong> Swap a visual, reorder scenes, trim, or regenerate one scene without redoing the video.</li>
-      <li><strong>Captions and voice.</strong> Fix a word, change the caption style, or pick another voice.</li>
-      <li><strong>Viral score.</strong> See what drags the score down and fix it in one click.</li>
-      <li><strong>Auto-post.</strong> Publish to <a href="/auto-post-to-tiktok">TikTok</a>, <a href="/auto-post-to-instagram">Instagram</a> and <a href="/auto-post-to-youtube">YouTube</a>, now or on a schedule.</li>
-    </ul>
-  </Section>
-
-  <Section title="AI video generator questions" narrow raised id="faq">
-    <FaqList entries={faq} />
-  </Section>
-
-  <Section narrow centered tight>
-    <div class="lt-close" data-reveal>
-      <Blob mood="happy" size={130} track />
-      <h2>Your first video takes one sentence.</h2>
-      <p class="lt-dim">{CLAIMS.plans}</p>
-      <div class="lt-cluster" style="justify-content:center">
-        <a class="lt-btn lt-btn-primary" href="/app/sign-up">Make a video</a>
-        <a class="lt-btn lt-btn-quiet" href="/pricing">See pricing</a>
-      </div>
-    </div>
-  </Section>
-</Base>
-
-<style>
-  .lt-gen-hero {
-    position: relative;
-    overflow: clip;
-    padding-block: clamp(var(--lt-space-12), 6vw, var(--lt-space-20, 5rem)) var(--lt-space-16);
-    background:
-      radial-gradient(56rem 28rem at 85% 0%, color-mix(in oklab, var(--lt-muted) 55%, transparent), transparent 65%),
-      radial-gradient(40rem 22rem at 55% 0%, color-mix(in oklab, var(--lt-surface) 70%, transparent), transparent 70%),
-      radial-gradient(36rem 20rem at 0% 100%, color-mix(in oklab, var(--lt-surface) 80%, transparent), transparent 70%),
-      var(--lt-bg);
-  }
-  .lt-gen-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-    gap: var(--lt-space-12);
-    align-items: center;
-  }
-  .lt-gen-copy {
-    display: grid;
-    gap: var(--lt-space-4);
-  }
-  .lt-gen-kicker {
-    justify-self: start;
-  }
-  .lt-gen-swap {
-    color: var(--lt-accent-text);
-  }
-  .lt-gen-phone {
-    display: grid;
-    place-items: center;
-  }
-  @media (max-width: 60rem) {
-    .lt-gen-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .lt-outputs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--lt-space-4);
-    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
-  }
-  .lt-outputs h3,
-  .lt-inputs h3 {
-    font-size: var(--lt-step-body);
-    margin: 0 0 var(--lt-space-1);
-  }
-  .lt-outputs p,
-  .lt-inputs p {
-    margin: 0;
-    font-size: var(--lt-step-label);
-  }
-  .lt-output-n {
-    display: block;
-    color: var(--lt-accent-text);
-    font-weight: 600;
-    margin-bottom: var(--lt-space-2);
-  }
-
-  .lt-steps4 {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--lt-space-6);
-    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
-  }
-  .lt-steps4 h3 {
-    font-size: var(--lt-step-body);
-    margin: 0 0 var(--lt-space-1);
-  }
-  .lt-steps4 p {
-    margin: 0;
-    font-size: var(--lt-step-label);
-  }
-  .lt-step-n {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    margin-bottom: var(--lt-space-3);
-    border-radius: 50%;
-    background: var(--lt-accent);
-    color: var(--lt-accent-ink);
-    font-weight: 600;
-  }
-
-  .lt-after {
-    margin-top: var(--lt-space-8);
-  }
-
-  .lt-examples {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--lt-space-4);
-    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-  }
-  .lt-example {
-    display: grid;
-    gap: var(--lt-space-3);
-    padding: var(--lt-space-6);
-    border-radius: var(--lt-radius-lg);
-    background: var(--lt-surface);
-    border: 1px solid var(--lt-line);
-  }
-  .lt-example p {
-    margin: 0;
-  }
-  .lt-example-prompt {
-    font-family: var(--lt-font-mono);
-    font-size: var(--lt-step-label);
-    color: var(--lt-ink-dim);
-  }
-  .lt-example-prompt span {
-    color: var(--lt-accent-text);
-  }
-  .lt-example-hook {
-    font-family: var(--lt-font-display);
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  /* A plain list in columns: the formats are names, not tags. */
-  .lt-chips {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    columns: 12rem;
-    column-gap: var(--lt-space-8);
-  }
-  .lt-chips li {
-    break-inside: avoid;
-    padding-block: var(--lt-space-2);
-    color: var(--lt-ink-dim);
-  }
-
-  .lt-inputs {
-    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
-  }
-  .lt-input-card {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .lt-edit {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--lt-space-4);
-    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-  }
-
-  .lt-close {
-    display: grid;
-    justify-items: center;
-    gap: var(--lt-space-4);
-    text-align: center;
-  }
-  .lt-close p {
-    margin: 0;
-  }
-</style>
+<FamilyPage page={page} path="/ai-video-generator" crumbs={[]} schema={[softwareApplicationSchema()]} />
