@@ -168,12 +168,15 @@ export interface Hub {
   readonly label: string;
   /** The `src/data/` module that lists the children. */
   readonly data: string;
-  /** Children the hub must have. The build fails on a mismatch. */
-  readonly expected: number;
+  /**
+   * Children the hub must have. The build fails on a mismatch. `'posts'` counts the published files
+   * in `src/content/blog`, because a post can arrive as one file, without a change here.
+   */
+  readonly expected: number | 'posts';
 }
 
 export const HUBS: readonly Hub[] = [
-  { path: '/blog', label: 'Blog', data: 'blog', expected: 65 },
+  { path: '/blog', label: 'Blog', data: 'blog', expected: 'posts' },
   { path: '/for', label: 'Industries', data: 'industries', expected: 12 },
   { path: '/use-cases', label: 'Use cases', data: 'usecases', expected: 10 },
   { path: '/camera-moves', label: 'Camera moves', data: 'presetPages', expected: 57 },
