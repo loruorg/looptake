@@ -46,6 +46,7 @@ import { doc, endpointBlock, fence, list } from './apiMarkdown';
 import { copyPath } from './pageIndex';
 import { INLINE_LINK } from './prose';
 import { INDUSTRIES } from '../data/industries';
+import { INTEGRATIONS } from '../data/integrations';
 import { USE_CASES } from '../data/usecases';
 import { ROUNDUPS } from '../data/best';
 import { ALTERNATIVES_PAGES, COMPARE_PAGES } from '../data/competitors';
@@ -183,6 +184,12 @@ async function siteFamilies(): Promise<PageFamily[]> {
     { hub: '/compare', label: 'Comparisons', purpose: 'Looptake against one named tool.', pages: seedPages(COMPARE_PAGES.map((c) => c.compare), (s) => `/compare/${s}`) },
     { hub: '/alternatives', label: 'Alternatives', purpose: 'Options when leaving a named tool.', pages: seedPages(ALTERNATIVES_PAGES.map((c) => c.alternatives), (s) => `/alternatives/${s}`) },
     { hub: '/best', label: 'Best-of guides', purpose: 'Ranked roundups with stated criteria.', pages: seedPages(ROUNDUPS, (s) => `/best/${s}`) },
+    {
+      hub: '/integrations',
+      label: 'Integrations',
+      purpose: 'Looptake inside other tools.',
+      pages: INTEGRATIONS.map(({ slug, title, blurb }) => ({ href: `/integrations/${slug}`, title, description: blurb })),
+    },
     { hub: '/blog', label: 'Blog', purpose: 'Models, techniques, formats and running a channel.', pages: await blogPages() },
     {
       hub: '/developers',
@@ -274,12 +281,11 @@ export async function buildLlmsTxt(): Promise<string> {
     '## Product',
     [
       copyLine('Productions', '/productions', 'one idea to a finished video with many shots, stage by stage.'),
-      copyLine('Integrations', '/integrations', 'what Looptake connects to.'),
       copyLine('FAQ', '/faq', 'models, plans, self-hosting, rights and data.'),
       copyLine('Templates', '/templates', 'a shot list, a storyboard, a series bible and a UGC brief to download.'),
       copyLine('Glossary', '/glossary', 'the words of AI video, each in one or two sentences.'),
       copyLine('Free tools', '/resources', 'browser tools that need no account.'),
-      ...others.map((f) => copyLine(f.label, f.hub, `${plural(f.pages.length, 'page')}. ${f.purpose}`)),
+      ...others.map((f) => copyLine(f.label, f.hub, f.hub === '/integrations' ? `${INTEGRATIONS.map((i) => i.tool).join(', ')}. ${f.purpose}` : `${plural(f.pages.length, 'page')}. ${f.purpose}`)),
     ].join('\n'),
     '## More',
     list([
