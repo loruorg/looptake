@@ -48,6 +48,8 @@ pub struct PreferencesBody {
     pub approval_requested: Option<bool>,
     pub comment_added: Option<bool>,
     pub post_failed: Option<bool>,
+    pub usage_high: Option<bool>,
+    pub first_video: Option<bool>,
 }
 
 #[derive(Debug, serde::Deserialize)]
@@ -350,12 +352,18 @@ pub(crate) async fn review_comment(
     Ok(created(comment_view(&row)))
 }
 
-fn preferences_view(row: Preferences) -> serde_json::Value {
-    serde_json::json!({
+/// The switches of the mails this server sends: the two about usage exist with plans only.
+fn preferences_view(state: &AppState, row: Preferences) -> serde_json::Value {
+    let mut view = serde_json::json!({
         "approvalRequested": row.approval_requested,
         "commentAdded": row.comment_added,
         "postFailed": row.post_failed,
-    })
+    });
+    if state.billing.mode() == looptake_core::BillingMode::Plans {
+        view["usageHigh"] = serde_json::json!(row.usage_high);
+        view["firstVideo"] = serde_json::json!(row.first_video);
+    }
+    view
 }
 
 /// `GET /notifications`.
@@ -368,7 +376,7 @@ pub async fn preferences(
         .store
         .notification_preferences(auth.team, user)
         .await?;
-    Ok(ok(preferences_view(row)))
+    Ok(ok(preferences_view(&state, row)))
 }
 
 /// `PATCH /notifications`.
@@ -388,12 +396,14 @@ pub async fn set_preferences(
             .unwrap_or(current.approval_requested),
         comment_added: body.comment_added.unwrap_or(current.comment_added),
         post_failed: body.post_failed.unwrap_or(current.post_failed),
+        usage_high: body.usage_high.unwrap_or(current.usage_high),
+        first_video: body.first_video.unwrap_or(current.first_video),
     };
     let row = state
         .store
         .save_notification_preferences(auth.team, user, next)
         .await?;
-    Ok(ok(preferences_view(row)))
+    Ok(ok(preferences_view(&state, row)))
 }
 
 fn branding_view(row: Option<&looptake_db::branding::TeamBranding>) -> serde_json::Value {

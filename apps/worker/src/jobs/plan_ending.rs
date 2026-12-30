@@ -91,6 +91,7 @@ mod tests {
             team(),
             crate::ports::Audience {
                 sender: None,
+                active: true,
                 recipients: vec![
                     recipient(Role::Owner, "owner@plans.example", 1),
                     recipient(Role::Editor, "editor@plans.example", 2),

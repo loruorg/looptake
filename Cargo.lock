@@ -2537,6 +2537,7 @@ name = "looptake-worker"
 version = "0.3.1"
 dependencies = [
  "async-trait",
+ "base64 0.23.1",
  "bytes",
  "chrono",
  "chrono-tz",

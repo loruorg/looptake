@@ -445,6 +445,27 @@ pub async fn emit_usage_threshold(
         serde_json::json!({ "threshold": threshold, "balance": meter.credits() }),
     )
     .await;
+    let Some(credits) = meter.credits() else {
+        return;
+    };
+    let mail = NewJob {
+        id: looptake_core::JobId::from_uuid(context.uuid()),
+        workspace_id: None,
+        kind: JobKind::EmailNotify.as_str().to_owned(),
+        payload: serde_json::json!({
+            "event": looptake_db::notifications::Event::UsageHigh.as_str(),
+            "used": credits.used,
+            "total": credits.total,
+            "path": "/app/settings/billing",
+        }),
+        run_at: None,
+        priority: None,
+        max_attempts: None,
+        dedupe_key: None,
+    };
+    if let Err(error) = context.queue.enqueue(Some(team), &mail).await {
+        tracing::warn!(%error, "could not queue the mail about usage");
+    }
 }
 
 /// How long the whole retry run lasts, for the documentation to quote. Not read by the delivery

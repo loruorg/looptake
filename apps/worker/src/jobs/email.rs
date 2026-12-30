@@ -75,6 +75,11 @@ pub struct NotifyPayload {
     pub count: Option<usize>,
     #[serde(default)]
     pub reason: Option<String>,
+    /// The month's credits, for a mail about usage.
+    #[serde(default)]
+    pub used: Option<i64>,
+    #[serde(default)]
+    pub total: Option<i64>,
 }
 
 /// Which roles hear about an event.
@@ -90,6 +95,7 @@ pub const fn role_hears(event: Event, role: Role) -> bool {
             role,
             Role::Owner | Role::Admin | Role::Editor | Role::Contributor
         ),
+        Event::UsageHigh | Event::FirstVideo => matches!(role, Role::Owner),
     }
 }
 
@@ -120,6 +126,11 @@ pub async fn run_notify(context: &WorkerContext, job: &Job) -> WorkerResult<serd
         .ok_or_else(|| WorkerError::payload(format!("unknown event `{}`", input.event)))?;
 
     let audience = context.notify.audience(team).await?;
+    if event == Event::FirstVideo && audience.active {
+        return Ok(serde_json::json!({ "event": event.as_str(), "queued": 0 }));
+    }
+    // A mail about usage says what the team has now, not when the job was queued.
+    let allowance = context.usage.allowance(team, context.now()).await?;
     let sender = audience.sender.clone().unwrap_or_default();
     let path = input
         .path
@@ -134,7 +145,17 @@ pub async fn run_notify(context: &WorkerContext, job: &Job) -> WorkerResult<serd
         .iter()
         .filter(|r| wanted(r, event, &input))
     {
-        let message = compose(event, &recipient.email, &sender, &input, &url);
+        let mut message = compose(event, &recipient.email, &sender, &input, &allowance, &url);
+        if event.is_nudge() {
+            let entropy = context.entropy.as_ref();
+            let token = context
+                .notify
+                .nudge(team, recipient.user_id, event, context.now(), entropy)
+                .await?;
+            let Some(token) = token else { continue };
+            let base = context.config.public_url();
+            message.unsubscribe = Some(format!("{base}/api/mail/unsubscribe?t={token}"));
+        }
         let dedupe = format!("email.send:{}:{}", job.id, recipient.user_id);
         context
             .queue
@@ -164,6 +185,7 @@ fn compose(
     to: &str,
     sender: &Sender,
     input: &NotifyPayload,
+    allowance: &looptake_core::Allowance,
     url: &str,
 ) -> EmailMessage {
     let workspace = input.workspace_name.as_deref().unwrap_or("your workspace");
@@ -178,6 +200,15 @@ fn compose(
             input.excerpt.as_deref().unwrap_or(""),
             url,
         ),
+        Event::UsageHigh => templates::usage_high(
+            to,
+            sender,
+            (input.used.unwrap_or(0), input.total.unwrap_or(0)),
+            allowance.period().end,
+            allowance.features().own_keys,
+            url,
+        ),
+        Event::FirstVideo => templates::first_video(to, sender, url),
         Event::PostFailed => templates::post_failed(
             to,
             sender,
@@ -291,6 +322,7 @@ mod tests {
                     recipient(6, Role::Editor, None),
                 ],
                 sender: None,
+                active: true,
             },
         );
 
@@ -320,6 +352,63 @@ mod tests {
             .collect();
         assert_eq!(sent, vec!["user2@example.com", "user6@example.com"]);
         assert!(h.store.enqueued().iter().all(|job| job.team_id.is_none()));
+    }
+
+    fn nudge(event: &str) -> Job {
+        job(
+            JobKind::EmailNotify,
+            Some(TeamId::from_uuid(uuid::Uuid::from_u128(1))),
+            serde_json::json!({ "event": event, "used": 1_440, "total": 1_800, "path": "/app" }),
+        )
+    }
+
+    /// A team with an owner and an admin, which has run a job or not.
+    fn audience(h: &Harness, active: bool) {
+        h.store.set_audience(
+            TeamId::from_uuid(uuid::Uuid::from_u128(1)),
+            Audience {
+                recipients: vec![
+                    recipient(2, Role::Owner, None),
+                    recipient(3, Role::Admin, None),
+                ],
+                sender: None,
+                active,
+            },
+        );
+    }
+
+    #[tokio::test]
+    async fn a_usage_mail_reaches_the_owner_with_a_way_out_and_once_in_three_days() {
+        let h = Harness::new();
+        audience(&h, true);
+        let sent = run_notify(&h.context, &nudge("usage_high")).await;
+        assert_eq!(sent.expect("runs")["queued"], 1);
+        let mail = &h.store.enqueued_of("email.send")[0].payload;
+        assert_eq!(mail["subject"], "80% of this month's credits are used");
+        assert!(
+            mail["unsubscribe"]
+                .as_str()
+                .is_some_and(|url| url.ends_with("/api/mail/unsubscribe?t=token-usage_high")),
+            "{mail}"
+        );
+
+        h.advance(chrono::TimeDelta::days(2));
+        let soon = run_notify(&h.context, &nudge("usage_high")).await;
+        assert_eq!(soon.expect("runs")["queued"], 0, "two days later");
+        h.advance(chrono::TimeDelta::days(1));
+        let later = run_notify(&h.context, &nudge("usage_high")).await;
+        assert_eq!(later.expect("runs")["queued"], 1);
+    }
+
+    #[tokio::test]
+    async fn the_first_video_mail_stops_when_the_team_made_something() {
+        let h = Harness::new();
+        audience(&h, true);
+        let made = run_notify(&h.context, &nudge("first_video")).await;
+        assert_eq!(made.expect("runs")["queued"], 0);
+        audience(&h, false);
+        let nothing = run_notify(&h.context, &nudge("first_video")).await;
+        assert_eq!(nothing.expect("runs")["queued"], 1);
     }
 
     #[test]

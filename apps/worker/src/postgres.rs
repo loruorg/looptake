@@ -2188,11 +2188,34 @@ impl crate::ports::NotifyStore for PgStore {
         let mut scope = self.scope(team).await?;
         let recipients = looptake_db::notifications::recipients(&mut scope).await?;
         let branding = looptake_db::branding::find(&mut scope).await?;
+        let active = looptake_db::usage::any(&mut scope).await?;
         scope.commit().await?;
         Ok(crate::ports::Audience {
             recipients,
             sender: crate::jobs::email::sender_for(branding.as_ref()),
+            active,
         })
+    }
+
+    async fn nudge(
+        &self,
+        team: TeamId,
+        user: looptake_core::UserId,
+        event: looptake_db::notifications::Event,
+        at: DateTime<Utc>,
+        entropy: &dyn looptake_core::Entropy,
+    ) -> WorkerResult<Option<String>> {
+        let token = self.sealer.seal(
+            &format!("{team} {user} {}", event.as_str()),
+            looptake_providers::SealPurpose::Unsubscribe,
+            entropy,
+        )?;
+        let mut scope = self.scope(team).await?;
+        let claimed = looptake_db::notifications::claim_nudge(&mut scope, user, at).await?;
+        scope.commit().await?;
+        Ok(claimed.then(|| {
+            base64::Engine::encode(&base64::engine::general_purpose::URL_SAFE_NO_PAD, token)
+        }))
     }
 }
 

@@ -117,6 +117,9 @@ pub enum SealPurpose {
     /// An AI provider connection's key. Sealed with the connection's id as well (see
     /// [`Sealer::seal_for`]), so a key copied onto another connection row does not open.
     ProviderSecret,
+    /// The link in a mail that turns that mail off. It names the member and the mail, and does
+    /// nothing else.
+    Unsubscribe,
 }
 
 impl SealPurpose {
@@ -127,6 +130,7 @@ impl SealPurpose {
         Self::ReviewToken,
         Self::ReportToken,
         Self::ProviderSecret,
+        Self::Unsubscribe,
     ];
 
     /// The associated-data token. A wire contract with every row already stored: changing one of
@@ -138,6 +142,7 @@ impl SealPurpose {
             Self::ReviewToken => b"review-token",
             Self::ReportToken => b"report-token",
             Self::ProviderSecret => b"provider-secret",
+            Self::Unsubscribe => b"unsubscribe",
         }
     }
 }

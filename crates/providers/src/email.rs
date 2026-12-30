@@ -30,6 +30,9 @@ pub struct EmailMessage {
     pub html: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reply_to: Option<String>,
+    /// The address that turns this kind of mail off with one `POST` (RFC 8058).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unsubscribe: Option<String>,
 }
 
 impl EmailMessage {
@@ -92,6 +95,9 @@ const CLOUD_FROM: &str = "Looptake <hello@looptake.com>";
 /// Where answers to Looptake Cloud's mail go, unless a message says otherwise.
 const CLOUD_REPLY_TO: &str = "support@looptake.com";
 
+/// The value that says a `POST` to the unsubscribe address is enough.
+const ONE_CLICK: &str = "List-Unsubscribe=One-Click";
+
 /// Cloudflare Email Sending, with a token that can do nothing else.
 pub struct CloudflareMailer {
     transport: HttpTransport,
@@ -134,6 +140,12 @@ impl Mailer for CloudflareMailer {
         });
         if let Some(html) = &message.html {
             body["html"] = serde_json::json!(html);
+        }
+        if let Some(url) = &message.unsubscribe {
+            body["headers"] = serde_json::json!({
+                "List-Unsubscribe": format!("<{url}>"),
+                "List-Unsubscribe-Post": ONE_CLICK,
+            });
         }
         self.transport
             .send(PROVIDER, |client| {
@@ -327,6 +339,16 @@ impl Mailer for SmtpMailer {
                     .parse()
                     .map_err(|_| refuse("`replyTo` is not an email address"))?,
             );
+        }
+        if let Some(url) = &message.unsubscribe {
+            for (name, value) in [
+                ("List-Unsubscribe", format!("<{url}>")),
+                ("List-Unsubscribe-Post", ONE_CLICK.to_owned()),
+            ] {
+                let name = lettre::message::header::HeaderName::new_from_ascii_str(name);
+                builder =
+                    builder.raw_header(lettre::message::header::HeaderValue::new(name, value));
+            }
         }
         let built = match &message.html {
             Some(html) => builder.multipart(MultiPart::alternative_plain_html(
@@ -611,6 +633,69 @@ pub mod templates {
         )
     }
 
+    /// The month's credits reached 80% or 100%.
+    #[must_use]
+    pub fn usage_high(
+        to: &str,
+        sender: &Sender,
+        (used, total): (i64, i64),
+        resets: chrono::DateTime<chrono::Utc>,
+        own_keys: bool,
+        url: &str,
+    ) -> EmailMessage {
+        let heading = if used >= total {
+            "This month's credits are used up".to_owned()
+        } else {
+            format!(
+                "{}% of this month's credits are used",
+                used.saturating_mul(100) / total.max(1)
+            )
+        };
+        let mut lines = vec![format!(
+            "Your team used {used} of {total} credits. They reset on {}.",
+            day(resets)
+        )];
+        if used >= total {
+            lines.push("Jobs that take credits wait until then.".to_owned());
+        } else {
+            lines.push(
+                "Each job shows its credits before you run it. A draft on a cheaper model takes fewer."
+                    .to_owned(),
+            );
+        }
+        if own_keys {
+            lines.push("Jobs on your own provider keys take no credits.".to_owned());
+        }
+        compose(
+            to,
+            sender,
+            &heading,
+            &heading,
+            &lines,
+            Some(("See your usage", url)),
+        )
+    }
+
+    /// A new team made nothing in its first days.
+    #[must_use]
+    pub fn first_video(to: &str, sender: &Sender, url: &str) -> EmailMessage {
+        compose(
+            to,
+            sender,
+            "Your first video in Looptake",
+            "Your first video in Looptake",
+            &[
+                "Your account has no video yet. This is the short way to one:".to_owned(),
+                "1. Open Create and write one sentence: who does what, and where.".to_owned(),
+                "2. Look at the credits next to Run, then press it.".to_owned(),
+                "3. Open the take, and add captions or music.".to_owned(),
+                "To make a video with many shots, start a production in place of step 1."
+                    .to_owned(),
+            ],
+            Some(("Open Create", url)),
+        )
+    }
+
     /// A post failed to publish.
     #[must_use]
     pub fn post_failed(to: &str, sender: &Sender, reason: &str, url: &str) -> EmailMessage {
@@ -701,6 +786,7 @@ pub mod templates {
             text,
             html: Some(html),
             reply_to: sender.reply_to.clone(),
+            unsubscribe: None,
         }
     }
 
@@ -779,6 +865,7 @@ mod tests {
             text: "t".to_owned(),
             html: None,
             reply_to: Some("r@b.test".to_owned()),
+            unsubscribe: None,
         };
         let json = serde_json::to_value(&message).expect("json");
         assert_eq!(

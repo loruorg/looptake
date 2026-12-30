@@ -33,6 +33,7 @@ pub mod mcp_modern;
 pub mod oauth;
 pub mod session;
 pub mod stripe;
+pub mod unsubscribe;
 pub mod v1;
 pub mod view;
 
@@ -55,6 +56,10 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/api/billing/crypto-webhook",
             axum::routing::post(crypto::webhook),
+        )
+        .route(
+            "/api/mail/unsubscribe",
+            get(unsubscribe::open).post(unsubscribe::unsubscribe),
         )
         .nest("/api/admin", admin::router(&state))
         .fallback(crate::unknown::no_route)

@@ -55,6 +55,18 @@ pub async fn notify(
     workspace: Option<WorkspaceId>,
     data: serde_json::Value,
 ) {
+    notify_at(state, team, event, workspace, data, None).await;
+}
+
+/// [`notify`], sent at `run_at`.
+pub async fn notify_at(
+    state: &AppState,
+    team: TeamId,
+    event: Event,
+    workspace: Option<WorkspaceId>,
+    data: serde_json::Value,
+    run_at: Option<chrono::DateTime<chrono::Utc>>,
+) {
     let mut payload = serde_json::json!({
         "event": event.as_str(),
         "workspaceId": workspace,
@@ -69,7 +81,7 @@ pub async fn notify(
         workspace_id: workspace,
         kind: EMAIL_NOTIFY.to_owned(),
         payload,
-        run_at: None,
+        run_at,
         priority: Some(50),
         max_attempts: None,
         dedupe_key: None,

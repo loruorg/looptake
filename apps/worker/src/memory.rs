@@ -279,6 +279,8 @@ fn unseeded(at: DateTime<Utc>) -> looptake_core::Allowance {
 #[derive(Debug, Default)]
 struct State {
     audiences: BTreeMap<TeamId, crate::ports::Audience>,
+    /// When each member got the last mail about usage.
+    nudged: BTreeMap<(TeamId, looptake_core::UserId), DateTime<Utc>>,
     brand_kits: BTreeMap<(TeamId, WorkspaceId), looptake_core::BrandKit>,
     jobs: BTreeMap<Uuid, Job>,
     enqueued: Vec<Job>,
@@ -3932,6 +3934,27 @@ impl crate::ports::NotifyStore for MemoryStore {
             .get(&team)
             .cloned()
             .unwrap_or_default())
+    }
+
+    async fn nudge(
+        &self,
+        team: TeamId,
+        user: looptake_core::UserId,
+        event: looptake_db::notifications::Event,
+        at: DateTime<Utc>,
+        _entropy: &dyn looptake_core::Entropy,
+    ) -> WorkerResult<Option<String>> {
+        let mut state = self.lock();
+        let least = chrono::TimeDelta::days(looptake_db::notifications::NUDGE_DAYS);
+        if state
+            .nudged
+            .get(&(team, user))
+            .is_some_and(|last| *last > at - least)
+        {
+            return Ok(None);
+        }
+        state.nudged.insert((team, user), at);
+        Ok(Some(format!("token-{}", event.as_str())))
     }
 }
 
