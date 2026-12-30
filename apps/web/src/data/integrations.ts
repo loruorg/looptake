@@ -247,6 +247,64 @@ export const INTEGRATIONS: readonly Integration[] = [
     ],
   },
   {
+    slug: 'dify',
+    tool: 'Dify',
+    title: 'Looptake for Dify: AI video tools for agents',
+    description:
+      'A Dify plugin for Looptake, the open-source AI video studio. Your workflow or agent makes images, clips, speech and whole videos, and runs one-click apps.',
+    heading: 'AI video tools for Dify',
+    lede: 'Seven tools for your Dify workflows and agents. They make images, clips, speech and whole videos with your own Looptake server or Looptake Cloud.',
+    blurb: 'A plugin with seven tools for workflows and agents: images, clips, speech, apps and whole videos.',
+    links: [
+      { href: 'https://github.com/loruorg/looptake-integrations/releases', label: 'Download the plugin' },
+      { href: 'https://github.com/loruorg/looptake-integrations/tree/main/dify', label: 'Source on GitHub' },
+    ],
+    setup: [
+      {
+        title: 'Install the plugin',
+        body: 'Download the .difypkg file. In Dify, open Plugins, then Install plugin, then Local Package File, and choose it. You need Dify 1.21.1 or later.',
+      },
+      {
+        title: 'Create an API key',
+        body: 'In Looptake, open Settings, then Developers. Give the key generations:read and generations:write. Keys come with [your own server](/developers/docs/self-host) and with every [paid plan](/pricing).',
+      },
+      {
+        title: 'Authorize',
+        body: 'In Dify, open Looptake under the tools, select Authorize and paste the key. For your own server, set the API URL to its address and /api/v1.',
+      },
+    ],
+    code: [{ title: 'API URL of your own server', code: 'https://studio.example.com/api/v1' }],
+    tables: [
+      {
+        title: 'The tools',
+        lede: 'Each tool gives a copy of the finished files in Dify, up to 30 MB a file, and their URLs in Looptake.',
+        head: ['Tool', 'Result'],
+        rows: [
+          { name: 'Generate an image', text: 'One or more images from a prompt, also from reference images' },
+          { name: 'Generate a video', text: 'A clip from a prompt, also from a first frame' },
+          { name: 'Generate speech', text: 'An MP3 of your text' },
+          { name: 'Make a production', text: 'A whole video from one idea: script, cast, storyboard, shots, voice, music and edit' },
+          { name: 'List apps, Run an app', text: 'The one-click [apps](/apps) that your server can run, and their results' },
+          { name: 'Get a result', text: 'The state and the files of what another tool started' },
+        ],
+      },
+    ],
+    example: {
+      title: 'Example: a clip from one line about a product',
+      lede: 'A workflow with two tools.',
+      steps: [
+        { title: 'Generate an image', body: 'It takes the line as its prompt.' },
+        { title: 'Generate a video', body: 'It takes the url of the image as its first frame.' },
+        { title: 'Output', body: 'The files of the second tool are the result of the workflow.' },
+      ],
+    },
+    limits: [
+      'A self-hosted Dify that checks plugin signatures refuses a local package until the plugin is in the Dify Marketplace.',
+      'Dify stops a tool after 10 minutes by default. Make a production gives its ID at once, and Get a result reads it later.',
+      'Dify must reach your Looptake and its storage to copy the files.',
+    ],
+  },
+  {
     slug: 'open-webui',
     tool: 'Open WebUI',
     title: 'Looptake for Open WebUI: AI video in your chat',
