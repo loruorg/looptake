@@ -6,9 +6,11 @@ import LinkCard from '../components/LinkCard.astro';
 import { PLATFORM_INFO, WEBHOOK_EVENTS, secondsLabel, units } from '../data/platforms';
 import { IMPORT_MAX_ROWS } from '../data/importLimits';
 import { SITE_NAME, CLI_PACKAGE, API_BASE, API_KEY_PREFIX, MCP_URL, MCP_PACKAGE } from '../lib/site';
+import { INTEGRATIONS } from '../data/integrations';
 import { itemListSchema, webPageSchema, type ListItemEntry } from '../lib/schema';
 
 const CONNECTIONS: readonly ListItemEntry[] = [
+  ...INTEGRATIONS.map((it) => ({ name: it.tool, href: `/integrations/${it.slug}`, description: it.blurb })),
   { name: 'ViceVox', href: '/integrations#vicevox', description: 'Publish to the accounts you connected in ViceVox.' },
   ...PLATFORM_INFO.map((p) => ({ name: p.name, href: p.page, description: p.blurb })),
   { name: 'REST API', href: '/developers/reference', description: `Everything in the app, at ${API_BASE}.` },
@@ -49,6 +51,12 @@ const mcpConfig = `{
     secondary={{ href: '/developers', label: 'Developer docs' }}
     mood="think"
   />
+
+  <Section title="Looptake in the tools you use" id="tools">
+    <div class="lt-grid-even" data-stagger>
+      {INTEGRATIONS.map((it) => <LinkCard href={`/integrations/${it.slug}`} title={it.tool} blurb={it.blurb} />)}
+    </div>
+  </Section>
 
   <Section title="ViceVox" narrow id="vicevox">
     <div class="lt-prose">

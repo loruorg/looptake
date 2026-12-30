@@ -2059,13 +2059,8 @@ pub async fn create(
         Claim::Absent => None,
     };
     let outcome = async {
-        let body: CreateRun = serde_json::from_value(raw.clone()).map_err(|error| {
-            ApiError::Invalid(if error.to_string().contains("unknown field") {
-                "This body names a field this endpoint does not have."
-            } else {
-                "The request body is not valid JSON for this endpoint."
-            })
-        })?;
+        let body: CreateRun = serde_json::from_value(raw.clone())
+            .map_err(|error| crate::extract::body_refusal(&error))?;
         let (mut spec, models) = spec_of(&body)?;
         if spec.kind.is_clip_tool() {
             let decision = state.limiter.check(

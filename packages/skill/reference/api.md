@@ -224,6 +224,7 @@ Returns the team’s plan, the current period, the credits balance (used, total,
 
 - status is active, canceling (ends at the period end), past_due (the plan stays for 7 days from the first failed payment) or free.
 - A yearly plan resets its credits each month on the day it started.
+- prepaidUntil is the end of a plan paid in crypto, which does not renew. It is null on every other plan.
 - Every job takes credits from one table: its provider price plus a 5.5% payment fee, one credit to the cent, rounded up once per job.
 - Jobs on the team’s own provider keys use no credits.
 
@@ -245,6 +246,7 @@ curl "https://looptake.com/api/v1/usage" \
       "status": "active",
       "graceEndsAt": null,
       "managedByStripe": true,
+      "prepaidUntil": null,
       "features": {
         "watermark": false,
         "api": true,
@@ -291,7 +293,7 @@ List the invoices. `operationId: get-billing-invoices`
 
 scope `usage:read` · → 200 · limit 600/300s · free
 
-Lists the team’s Stripe invoices, newest first, with links to each invoice page and PDF, and the receipts of payments made before plans. Empty with billing off.
+Lists the team’s Stripe invoices, newest first, with links to each invoice page and PDF, and the receipts of single payments: crypto payments, and top-ups from before plans. Empty with billing off.
 
 ```bash
 curl "https://looptake.com/api/v1/billing/invoices" \

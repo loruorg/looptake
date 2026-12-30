@@ -2650,8 +2650,53 @@ img.lt-mono-mark {
   transition: color var(--lt-dur-fast) var(--lt-ease-move);
 }
 
-.lt-seg button[aria-selected='true'] {
+.lt-seg button[aria-selected='true'],
+.lt-seg button[aria-checked='true'] {
   color: var(--lt-ink);
+}
+
+.lt-input.lt-billing-seats {
+  width: 5rem;
+}
+
+/* One plan to buy: its name and button share a line on a phone, and its price and seats follow. */
+.lt-plan-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'name buy' 'price price' 'seats seats';
+  gap: var(--lt-space-2) var(--lt-space-4);
+  align-items: center;
+}
+
+.lt-plan-row > p {
+  margin: 0;
+}
+
+.lt-plan-row-name {
+  grid-area: name;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lt-space-2);
+  align-items: center;
+}
+
+.lt-plan-row-price {
+  grid-area: price;
+}
+
+.lt-plan-row-seats {
+  grid-area: seats;
+}
+
+.lt-plan-row > .lt-btn {
+  grid-area: buy;
+}
+
+@media (min-width: 60rem) {
+  .lt-plan-row {
+    grid-template-columns: 12rem minmax(0, 1fr) 14rem 9rem;
+    grid-template-areas: 'name price seats buy';
+  }
 }
 
 .lt-seg-pill {

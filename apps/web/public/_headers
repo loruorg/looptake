@@ -6,7 +6,8 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  # This site uses no camera, microphone or geolocation, and loads no third-party scripts.
+  # This site uses no camera, microphone or geolocation, and loads no third-party scripts. Looptake
+  # Cloud's Worker adds its visit counter, and the host of it, to both policies.
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()
   # HSTS for two years. No `preload`: it is hard to reverse and needs a deliberate decision.
   Strict-Transport-Security: max-age=63072000; includeSubDomains

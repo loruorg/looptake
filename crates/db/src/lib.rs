@@ -33,6 +33,7 @@ pub mod lab;
 pub mod lab_chains;
 pub mod notifications;
 pub mod oauth;
+pub mod orders;
 pub mod page;
 pub mod pool;
 pub mod posts;

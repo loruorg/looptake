@@ -130,6 +130,7 @@ struct Inner {
     books: BTreeMap<TeamId, looptake_db::usage::Book>,
     /// `subscriptions`.
     subscriptions: BTreeMap<TeamId, looptake_core::Subscription>,
+    orders: Vec<billing::Order>,
     webhooks: Vec<(looptake_db::webhooks::Webhook, Vec<u8>)>,
     /// Delivery outcomes. Written by `apps/worker` in production and seeded here, because the
     /// shape `GET /webhooks` returns for a *failed* delivery is the one worth asserting and no
@@ -6562,9 +6563,14 @@ impl super::AdminStore for MemoryStore {
                     },
                 );
             }
-            None if stripe_live => {}
             None => {
-                inner.subscriptions.remove(&team);
+                if inner
+                    .subscriptions
+                    .get(&team)
+                    .is_some_and(|row| row.source == looptake_core::Source::Grant)
+                {
+                    inner.subscriptions.remove(&team);
+                }
             }
         }
         inner.record_action(action, now);

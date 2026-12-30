@@ -1,16 +1,16 @@
-//! `/api/session/billing`: the plan and its usage, Checkout, the Customer Portal, the invoices and,
-//! with billing off, the spend caps.
+//! `/api/session/billing`: the plan and its usage, the checkout by card or in crypto, the Customer
+//! Portal, the invoices and, with billing off, the spend caps.
 //!
 //! Session-only: billing is an owner's act in the app, not something an API key does. Without
 //! Stripe (billing off) Checkout and the Portal answer `503`, and the read shows provider cost.
-//! A plan changes only through the webhook, never here.
+//! A plan changes only through a webhook, never here.
 
 use axum::extract::State;
 use axum::response::Response;
-use looptake_core::{Interval, PLANS, PlanId, Pricing, WorkspaceId};
+use looptake_core::{Clock as _, Interval, PLANS, PlanId, Pricing, Purchase, WorkspaceId};
 use looptake_db::teams::members::Role;
 
-use crate::billing::{Checkout, Stripe};
+use crate::billing::{Checkout, NewInvoice, Stripe, describe, order_reference};
 use crate::envelope::ok;
 use crate::error::ApiError;
 use crate::extract::{Body, SessionAuth};
@@ -69,6 +69,7 @@ pub async fn show(State(state): State<AppState>, auth: SessionAuth) -> Result<Re
     let members = state.store.members(auth.team).await?;
     let customer = state.store.billing_customer(auth.team).await?;
     out["configured"] = serde_json::json!(state.billing.stripe().is_some());
+    out["crypto"] = serde_json::json!(state.billing.crypto().is_some());
     out["hasCustomer"] = serde_json::json!(customer.is_some());
     out["seatsUsed"] = serde_json::json!(members.len());
     out["plans"] = if state.billing.stripe().is_some() {
@@ -79,7 +80,18 @@ pub async fn show(State(state): State<AppState>, auth: SessionAuth) -> Result<Re
     Ok(ok(out))
 }
 
-/// `POST /billing/checkout` `{plan, interval, seats?}`.
+/// How a plan is paid for.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Method {
+    /// A Stripe subscription, which renews.
+    #[default]
+    Card,
+    /// One payment for one month or twelve, which does not.
+    Crypto,
+}
+
+/// `POST /billing/checkout` `{plan, interval, seats?, method?}`.
 #[derive(Debug, serde::Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct CheckoutBody {
@@ -87,11 +99,14 @@ pub struct CheckoutBody {
     pub interval: String,
     /// Business plans only; the plan's minimum when left out.
     pub seats: Option<u32>,
+    #[serde(default)]
+    pub method: Method,
 }
 
-/// `POST /billing/checkout`: a Checkout Session for a plan, and its URL.
+/// `POST /billing/checkout`: the address of the page that takes the payment for a plan.
 ///
-/// A team with a live Stripe subscription changes it in the Portal instead: `409`.
+/// A team with a live Stripe subscription changes it in the Portal instead: `409`. So is a card for
+/// a team that paid in advance, until that time ends.
 pub async fn checkout(
     State(state): State<AppState>,
     auth: SessionAuth,
@@ -117,12 +132,26 @@ pub async fn checkout(
             "`seats` is outside what this plan sells: Team takes 2 to 20, Scale 5 to 50, the others 1.",
         ));
     }
-    let loaded = state.store.subscription(auth.team).await?;
-    if loaded.subscription.as_ref().is_some_and(|sub| {
-        sub.stripe_id().is_some() && sub.status != looptake_core::SubscriptionStatus::Canceled
-    }) {
+    let held = state.store.subscription(auth.team).await?.subscription;
+    if held
+        .as_ref()
+        .is_some_and(looptake_core::Subscription::is_billed_by_stripe)
+    {
         return Err(ApiError::Conflict(
             "The team already has a subscription. Change it in the billing portal.",
+        ));
+    }
+    if body.method == Method::Crypto {
+        let purchase = Purchase {
+            plan,
+            interval,
+            seats,
+        };
+        return crypto_checkout(&state, auth.team, purchase).await;
+    }
+    if held.is_some_and(|held| held.prepaid_until(state.clock.now()).is_some()) {
+        return Err(ApiError::Conflict(
+            "The plan is paid in advance. Add time to it, or pay by card after it ends.",
         ));
     }
     let customer = state.store.billing_customer(auth.team).await?;
@@ -145,6 +174,41 @@ pub async fn checkout(
         })
         .await
         .map_err(|error| stripe_failed(&error))?;
+    Ok(ok(serde_json::json!({ "url": url })))
+}
+
+/// Open an order for a fixed time of a plan, and the invoice that the customer pays it on.
+async fn crypto_checkout(
+    state: &AppState,
+    team: looptake_core::TeamId,
+    purchase: Purchase,
+) -> Result<Response, ApiError> {
+    let crypto = state.billing.crypto().ok_or(ApiError::Unavailable(
+        "Crypto payments are off on this server.",
+    ))?;
+    let amount_cents = purchase
+        .cents()
+        .ok_or(ApiError::Invalid("`plan` is not sold for these `seats`."))?;
+    let order = looptake_db::uuid_v7(state.clock.as_ref(), state.entropy.as_ref());
+    state
+        .store
+        .open_order(team, order, purchase, amount_cents)
+        .await?;
+    let url = crypto
+        .api
+        .invoice(&NewInvoice {
+            order_id: order_reference(team, order),
+            amount_cents,
+            description: describe(purchase),
+            webhook_url: format!("{}/api/billing/crypto-webhook", state.config.public_url),
+            success_url: return_url(state, "crypto"),
+            cancel_url: return_url(state, "cancelled"),
+        })
+        .await
+        .map_err(|error| {
+            tracing::warn!(%error, %team, %order, "could not open a crypto invoice");
+            ApiError::Unavailable("The payment page did not open. Try again in a minute.")
+        })?;
     Ok(ok(serde_json::json!({ "url": url })))
 }
 

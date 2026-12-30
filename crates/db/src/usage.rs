@@ -375,6 +375,15 @@ fn read_stored(row: &sqlx::postgres::PgRow) -> Result<Locked> {
     })
 }
 
+/// Lock the scoped team's row, and with it the meter, for the rest of the transaction.
+pub(crate) async fn lock_team(scope: &mut TeamScope<'_>) -> Result<()> {
+    sqlx::query(LOCK_METER)
+        .fetch_optional(scope.conn())
+        .await?
+        .map(|_| ())
+        .ok_or(DbError::NotFound)
+}
+
 /// Lock the team's meter and open the period `terms` counts. Every write starts here.
 async fn lock_and_open(scope: &mut TeamScope<'_>, terms: &Terms) -> Result<(Opened, u8)> {
     let row = sqlx::query(LOCK_METER)

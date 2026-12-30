@@ -107,6 +107,8 @@ pub struct Harness {
     pub storage: Arc<looptake_storage::MemoryStore>,
     /// Stripe, as the scriptable fake, so a webhook test can answer the subscription read.
     pub stripe: Arc<crate::billing::FakeStripe>,
+    /// The crypto payment server, as a fake that records each invoice.
+    pub turmite: Arc<crate::billing::FakeTurmite>,
     pub state: AppState,
     /// The clock, as the movable fake rather than as `dyn Clock`.
     ///
@@ -734,7 +736,8 @@ impl Harness {
             Arc::clone(&clock) as Arc<dyn looptake_core::Clock>
         ));
         let stripe = Arc::new(crate::billing::FakeStripe::default());
-        let state = build_state(&store, &storage, &clock, &entropy, &stripe);
+        let turmite = Arc::new(crate::billing::FakeTurmite::new());
+        let state = build_state(&store, &storage, &clock, &entropy, &stripe, &turmite);
 
         // ── the team's ViceVox connection ────────────────────────────────
         //
@@ -795,6 +798,7 @@ impl Harness {
             store,
             storage,
             stripe,
+            turmite,
             state,
             clock,
             team,
@@ -1419,6 +1423,25 @@ impl Harness {
         self.send(request).await
     }
 
+    /// `POST /api/billing/crypto-webhook` with a raw body, signed with [`TEST_IPN_SECRET`] at the
+    /// harness clock unless `signature` is given.
+    pub async fn post_crypto(&self, body: &str, signature: Option<String>) -> Reply {
+        let now = self.clock.now().timestamp();
+        let signature = signature.unwrap_or_else(|| {
+            let mac = crate::billing::sign(body.as_bytes(), now, TEST_IPN_SECRET.as_bytes());
+            format!("v1={mac}")
+        });
+        let request = Request::builder()
+            .method("POST")
+            .uri("/api/billing/crypto-webhook")
+            .header("content-type", "application/json")
+            .header("x-turmite-timestamp", now.to_string())
+            .header("x-turmite-signature", signature)
+            .body(Body::from(body.to_owned()))
+            .expect("a request");
+        self.send(request).await
+    }
+
     /// A request with no credential at all.
     pub async fn post_anonymous(&self, path: &str, body: serde_json::Value) -> Reply {
         self.send(Self::build("POST", path, Some(body), None, &[]))
@@ -1671,6 +1694,7 @@ fn build_state(
     clock: &Arc<FixedClock>,
     entropy: &Arc<SeededEntropy>,
     stripe: &Arc<crate::billing::FakeStripe>,
+    turmite: &Arc<crate::billing::FakeTurmite>,
 ) -> AppState {
     let app_key = vec![7_u8; APP_KEY_BYTES];
     AppState {
@@ -1714,10 +1738,16 @@ fn build_state(
             admin_emails: vec![PLATFORM_ADMIN_EMAIL.to_owned()],
             mail: true,
         }),
-        billing: crate::billing::Billing::Stripe(crate::billing::Stripe::new(
-            Arc::clone(stripe) as Arc<dyn crate::billing::StripeApi>,
-            TEST_WEBHOOK_SECRET.to_owned(),
-        )),
+        billing: crate::billing::Billing::Stripe(
+            crate::billing::Stripe::new(
+                Arc::clone(stripe) as Arc<dyn crate::billing::StripeApi>,
+                TEST_WEBHOOK_SECRET.to_owned(),
+            )
+            .with_crypto(Some(crate::billing::Crypto::new(
+                Arc::clone(turmite) as Arc<dyn crate::billing::TurmiteApi>,
+                TEST_IPN_SECRET.to_owned(),
+            ))),
+        ),
     }
 }
 
@@ -1742,6 +1772,9 @@ pub fn vicevox_connector(
         entropy,
     )
 }
+
+/// The secret the harness's crypto webhooks are signed with.
+pub const TEST_IPN_SECRET: &str = "ipn_test";
 
 /// The Stripe webhook secret the harness is configured with.
 pub const TEST_WEBHOOK_SECRET: &str = "whsec_test";

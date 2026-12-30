@@ -276,6 +276,8 @@ export async function buildLlmsTxt(): Promise<string> {
       copyLine('Productions', '/productions', 'one idea to a finished video with many shots, stage by stage.'),
       copyLine('Integrations', '/integrations', 'what Looptake connects to.'),
       copyLine('FAQ', '/faq', 'models, plans, self-hosting, rights and data.'),
+      copyLine('Templates', '/templates', 'a shot list, a storyboard, a series bible and a UGC brief to download.'),
+      copyLine('Glossary', '/glossary', 'the words of AI video, each in one or two sentences.'),
       copyLine('Free tools', '/resources', 'browser tools that need no account.'),
       ...others.map((f) => copyLine(f.label, f.hub, `${plural(f.pages.length, 'page')}. ${f.purpose}`)),
     ].join('\n'),

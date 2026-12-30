@@ -264,13 +264,8 @@ fn input_error(error: InputError) -> ApiError {
 
 async fn start(state: &AppState, auth: &Auth, id: &str, raw: Value) -> Result<Value, ApiError> {
     let preset = presets::presets().preset(id).ok_or(ApiError::NotFound)?;
-    let body: RunBody = serde_json::from_value(raw).map_err(|error| {
-        ApiError::Invalid(if error.to_string().contains("unknown field") {
-            "This body names a field this endpoint does not have."
-        } else {
-            "The request body is not valid JSON for this endpoint."
-        })
-    })?;
+    let body: RunBody =
+        serde_json::from_value(raw).map_err(|error| crate::extract::body_refusal(&error))?;
     if body.seconds == Some(0) {
         return Err(ApiError::Invalid(
             "`seconds` is the clip's length: at least 1.",

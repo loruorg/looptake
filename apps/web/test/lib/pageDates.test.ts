@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { datePages, withDates } from '../../src/lib/pageDates';
+import { changedPages, datePages, withDates } from '../../src/lib/pageDates';
 
 const BEFORE = { '/a': { hash: '1', date: '2026-01-01' }, '/b': { hash: '2', date: '2026-01-01' }, '/c': { hash: '3', date: null } };
 
@@ -17,6 +17,13 @@ test('a page with the same text keeps its date, a changed or new page gets today
 
 test('the first record claims no date', () => {
   assert.deepEqual(datePages({ '/a': '1' }, null, '2026-02-02'), { '/a': { hash: '1', date: null } });
+});
+
+test('new, changed and gone pages are sent, and every page when nothing was known', () => {
+  const after = datePages({ '/a': '1', '/b': 'x', '/new': '9' }, BEFORE, '2026-02-02');
+  assert.deepEqual(changedPages(BEFORE, after), ['/b', '/new', '/c']);
+  assert.deepEqual(changedPages(null, after), ['/a', '/b', '/new']);
+  assert.deepEqual(changedPages(after, after), []);
 });
 
 test('lastmod follows loc, and an address with its own date keeps it', () => {

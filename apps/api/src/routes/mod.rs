@@ -26,8 +26,10 @@ use crate::state::{AppState, MAX_BODY_BYTES};
 
 pub mod admin;
 pub mod common;
+pub mod crypto;
 pub mod go;
 pub mod mcp;
+pub mod mcp_modern;
 pub mod oauth;
 pub mod session;
 pub mod stripe;
@@ -50,8 +52,14 @@ pub fn router(state: AppState) -> Router {
         .nest("/api/v1", v1::router(&state))
         .nest("/api/session", session::router(&state))
         .route("/api/billing/webhook", axum::routing::post(stripe::webhook))
+        .route(
+            "/api/billing/crypto-webhook",
+            axum::routing::post(crypto::webhook),
+        )
         .nest("/api/admin", admin::router(&state))
-        .fallback(not_found)
+        .fallback(crate::unknown::no_route)
+        // Before the CORS layer: after it, this answer would take the place of the preflight one.
+        .method_not_allowed_fallback(crate::unknown::no_method)
         .layer(cors)
         .merge(
             mcp::router()
@@ -79,11 +87,6 @@ pub fn router(state: AppState) -> Router {
 /// The readiness probe. Says nothing, so it discloses no version or database name.
 async fn health() -> &'static str {
     "ok"
-}
-
-/// Anything not routed, in the published error shape, so a client can branch on `error.type`.
-async fn not_found() -> ApiError {
-    ApiError::NotFound
 }
 
 fn cors_layer(state: &AppState) -> CorsLayer {

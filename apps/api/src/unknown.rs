@@ -1,0 +1,315 @@
+//! The answers to a request that no route takes: an address that does not exist (`404`) and a
+//! method that an address does not take (`405`).
+//!
+//! Programs and AI agents write addresses from memory, so each answer names the closest endpoints
+//! and the list of all of them. Both keep the published envelope and its `not_found` type. The
+//! message has no part of the request, as everywhere in this API.
+//!
+//! [`only_known_params`] does the same for a query parameter that the endpoint does not have. A
+//! program that sends `top_k` would get an answer to another question if the API ignored it.
+
+use std::collections::BTreeSet;
+use std::sync::LazyLock;
+
+use axum::Json;
+use axum::extract::{MatchedPath, Request};
+use axum::http::{HeaderMap, StatusCode, Uri, header};
+use axum::middleware::Next;
+use axum::response::{IntoResponse, Response};
+use looptake_core::ApiErrorType;
+
+use crate::error::{ApiError, ErrorBody, ErrorDetail};
+use crate::routes::mcp::{REGISTRY, ToolRoute};
+
+/// Every endpoint, as Markdown.
+pub const REFERENCE: &str = "https://looptake.com/developers/reference.md";
+
+/// How many endpoints an answer names.
+const MAX_NAMED: usize = 4;
+
+/// Method and path of each endpoint that a tool calls, sorted, so equal matches keep one order.
+static ENDPOINTS: LazyLock<Vec<(String, String)>> = LazyLock::new(|| {
+    REGISTRY
+        .tools
+        .iter()
+        .flat_map(|tool| &tool.routes)
+        .map(|route| (format!("/api/v1{}", route.path), route.method.clone()))
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect()
+});
+
+fn is_id(part: &str) -> bool {
+    part.starts_with('{') || part.parse::<uuid::Uuid>().is_ok()
+}
+
+/// The words of an address, in one form for a word and its plural. An id says nothing.
+fn words(path: &str) -> Vec<String> {
+    path.split('/')
+        .filter(|part| !is_id(part))
+        .flat_map(|part| part.split(|c: char| !c.is_ascii_alphanumeric()))
+        .filter(|word| !word.is_empty() && !matches!(*word, "api" | "v1" | "v2"))
+        .map(|word| {
+            let word = word.to_ascii_lowercase();
+            match word.strip_suffix('s') {
+                Some(one) if word.len() > 3 => one.to_owned(),
+                _ => word,
+            }
+        })
+        .collect()
+}
+
+/// True for the same word, or one with a letter changed, added or missing.
+fn alike(a: &str, b: &str) -> bool {
+    if a == b {
+        return true;
+    }
+    let (a, b) = (a.as_bytes(), b.as_bytes());
+    if a.len().min(b.len()) < 4 || a.len().abs_diff(b.len()) > 1 {
+        return false;
+    }
+    let same = a.iter().zip(b).take_while(|(x, y)| x == y).count();
+    let rest = |word: &[u8], skip: usize| word.get(same + skip..).unwrap_or_default().to_vec();
+    rest(a, 1) == rest(b, 1) || rest(a, 0) == rest(b, 1) || rest(a, 1) == rest(b, 0)
+}
+
+/// The endpoints that share the most words with `path`. Of those, the ones with the fewest other
+/// words and the same number of ids.
+fn closest(path: &str) -> Vec<String> {
+    let asked = words(path);
+    let ids = |path: &str| path.split('/').filter(|part| is_id(part)).count();
+    let asked_ids = ids(path);
+    let mut near: Vec<_> = ENDPOINTS
+        .iter()
+        .filter_map(|(address, method)| {
+            let has = words(address);
+            let shared = asked
+                .iter()
+                .filter(|word| has.iter().any(|known| alike(known, word)))
+                .count();
+            let distance = (
+                std::cmp::Reverse(shared),
+                has.len().saturating_sub(shared),
+                ids(address).abs_diff(asked_ids),
+            );
+            (shared > 0).then(|| (distance, format!("{method} {address}")))
+        })
+        .collect();
+    near.sort();
+    let best = near.first().map(|(distance, _)| *distance);
+    near.into_iter()
+        .filter(|(distance, _)| Some(*distance) == best)
+        .take(MAX_NAMED)
+        .map(|(_, endpoint)| endpoint)
+        .collect()
+}
+
+/// The tools whose name shares the most words with `name`.
+pub(crate) fn closest_tools(name: &str) -> Vec<&'static str> {
+    let asked = words(name);
+    let score = |tool: &str| {
+        let has = words(tool);
+        asked
+            .iter()
+            .filter(|word| *word != "looptake" && has.iter().any(|known| alike(known, word)))
+            .count()
+    };
+    let mut near: Vec<(usize, &str)> = REGISTRY
+        .tools
+        .iter()
+        .map(|tool| (score(&tool.name), tool.name.as_str()))
+        .filter(|(shared, _)| *shared > 0)
+        .collect();
+    near.sort_by_key(|(shared, _)| std::cmp::Reverse(*shared));
+    near.into_iter()
+        .take(MAX_NAMED)
+        .map(|(_, tool)| tool)
+        .collect()
+}
+
+/// The registry's row for a matched route. A dispatched tool call has no `/api/v1` before the path.
+fn published(method: &str, matched: &str) -> Option<&'static ToolRoute> {
+    let path = matched.strip_prefix("/api/v1").unwrap_or(matched);
+    REGISTRY
+        .tools
+        .iter()
+        .flat_map(|tool| &tool.routes)
+        .find(|route| route.method == method && route.path == path)
+}
+
+fn carries_a_key(headers: &HeaderMap) -> bool {
+    headers.contains_key(header::AUTHORIZATION) || headers.contains_key("x-api-key")
+}
+
+/// Refuse a query parameter that the published endpoint does not have, for a caller with a key. Our
+/// own app signs in with a cookie and is not checked.
+pub async fn only_known_params(request: Request, next: Next) -> Response {
+    let route = request
+        .extensions()
+        .get::<MatchedPath>()
+        .filter(|_| carries_a_key(request.headers()))
+        .and_then(|matched| published(request.method().as_str(), matched.as_str()));
+    if let (Some(route), Some(query)) = (route, request.uri().query()) {
+        let known = |name: &str| route.query.iter().any(|param| param == name);
+        if !url::form_urlencoded::parse(query.as_bytes()).all(|(name, _)| known(&name)) {
+            return ApiError::Takes(unknown_param(&route.query)).into_response();
+        }
+    }
+    next.run(request).await
+}
+
+fn unknown_param(takes: &[String]) -> String {
+    let takes = if takes.is_empty() {
+        "It takes no query parameters.".to_owned()
+    } else {
+        let names: Vec<String> = takes.iter().map(|name| format!("`{name}`")).collect();
+        format!("It takes {}.", names.join(", "))
+    };
+    format!("The query has a parameter this endpoint does not have. {takes}")
+}
+
+fn refusal(status: StatusCode, message: String) -> Response {
+    let body = ErrorBody {
+        success: false,
+        error: ErrorDetail {
+            kind: ApiErrorType::NotFound,
+            message,
+        },
+    };
+    (status, Json(body)).into_response()
+}
+
+/// `404` for an address that no route has.
+pub async fn no_route(uri: Uri) -> Response {
+    let near = closest(uri.path());
+    let instead = if near.is_empty() {
+        String::new()
+    } else {
+        format!(" The closest: {}.", near.join(", "))
+    };
+    refusal(
+        StatusCode::NOT_FOUND,
+        format!("There is no endpoint at this address.{instead} All endpoints: {REFERENCE}"),
+    )
+}
+
+/// `405` for an address that takes other methods. The router adds `Allow`.
+pub async fn no_method() -> Response {
+    refusal(
+        StatusCode::METHOD_NOT_ALLOWED,
+        format!(
+            "This address does not take this method. The `Allow` header of this answer names the \
+             methods it takes. All endpoints: {REFERENCE}"
+        ),
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::testing::Harness;
+
+    #[test]
+    fn a_wrong_address_finds_the_one_it_means() {
+        assert_eq!(
+            closest("/api/v1/postz"),
+            ["GET /api/v1/posts", "POST /api/v1/posts"]
+        );
+        assert_eq!(
+            closest("/v2/calendars"),
+            ["GET /api/v1/calendar"],
+            "another version and a plural"
+        );
+        assert_eq!(
+            closest("/api/v1/production/3d1f6a2b-7c8e-4f90-a1b2-c3d4e5f6a7b8/exports"),
+            ["GET /api/v1/productions/{id}/export"],
+            "an id is no word"
+        );
+        assert!(closest("/wp-login.php").is_empty());
+        assert!(closest("/api/v1").is_empty());
+        assert!(closest("/api/v1/content/none").len() <= MAX_NAMED);
+    }
+
+    #[tokio::test]
+    async fn the_answers_say_what_to_call_and_repeat_nothing() {
+        let harness = Harness::new().await;
+        for path in ["/api/v1/postz", "/api/postz"] {
+            let reply = harness.get_raw(path).await;
+            assert_eq!(reply.status, 404);
+            assert_eq!(reply.error_type().as_deref(), Some("not_found"));
+            let body = reply.body().to_string();
+            assert!(body.contains("GET /api/v1/posts"), "{body}");
+            assert!(body.contains(REFERENCE), "{body}");
+            assert!(!body.contains("postz"), "{body}");
+        }
+
+        let reply = harness.request("PUT", "/api/v1/me", None).await;
+        assert_eq!(reply.status, 405);
+        assert_eq!(reply.error_type().as_deref(), Some("not_found"));
+        assert!(
+            reply
+                .header("allow")
+                .is_some_and(|allow| allow.contains("GET")),
+            "{:?}",
+            reply.header("allow")
+        );
+    }
+
+    #[tokio::test]
+    async fn a_query_parameter_the_endpoint_does_not_have_is_refused_for_a_key() {
+        let harness = Harness::new().await;
+        let refused = harness.get("/api/v1/posts?limit=5&top_k=5").await;
+        assert_eq!(refused.status, 400, "{}", refused.body());
+        assert_eq!(refused.error_type().as_deref(), Some("invalid_input"));
+        let message = refused.body()["error"]["message"].to_string();
+        assert!(message.contains("`limit`"), "{message}");
+        assert!(!message.contains("top_k"), "{message}");
+        assert_eq!(harness.get("/api/v1/posts?limit=5").await.status, 200);
+
+        let none = harness.get("/api/v1/me?verbose=1").await;
+        assert_eq!(none.status, 400);
+        assert!(
+            none.body()["error"]["message"]
+                .to_string()
+                .contains("no query parameters")
+        );
+        // The browser app sends a cookie and no key.
+        let app = harness
+            .get_as_session(&harness.session, "/api/v1/posts?limit=5&top_k=5")
+            .await;
+        assert_eq!(app.status, 200, "{}", app.body());
+    }
+
+    #[test]
+    fn a_wrong_tool_name_finds_the_ones_it_means() {
+        assert_eq!(closest_tools("get_post")[0], "looptake_get_post");
+        assert!(closest_tools("looptake_make_production").contains(&"looptake_create_production"));
+        assert!(closest_tools("looptake").is_empty());
+    }
+
+    /// The browser app asks first which methods a route takes. The 405 answer must not take its place.
+    #[tokio::test]
+    async fn a_preflight_request_is_still_answered() {
+        let harness = Harness::new().await;
+        let origin = harness
+            .state
+            .config
+            .allowed_origins
+            .first()
+            .cloned()
+            .expect("an origin");
+        let reply = harness
+            .request_with(
+                "OPTIONS",
+                "/api/v1/posts",
+                None,
+                &[
+                    ("origin", origin.clone()),
+                    ("access-control-request-method", "POST".to_owned()),
+                ],
+            )
+            .await;
+        assert_eq!(reply.status, 200, "{}", reply.body());
+        assert_eq!(reply.header("access-control-allow-origin"), Some(origin));
+    }
+}

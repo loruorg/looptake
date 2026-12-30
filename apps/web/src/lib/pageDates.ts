@@ -25,6 +25,12 @@ export function datePages(hashes: Readonly<Record<string, string>>, before: Page
   );
 }
 
+/** The pages to tell search engines about: new, changed and gone. With no record before, every page. */
+export function changedPages(before: PageDates | null, after: PageDates): string[] {
+  const changed = Object.keys(after).filter((path) => !before || !Object.hasOwn(before, path) || before[path]?.hash !== after[path]?.hash);
+  return [...changed, ...Object.keys(before ?? {}).filter((path) => !Object.hasOwn(after, path))];
+}
+
 /** A sitemap with a `lastmod` on each address that has a date and no `lastmod` yet. */
 export function withDates(sitemap: string, dateOf: (path: string) => string | null | undefined): string {
   return sitemap.replace(/<url><loc>([^<]+)<\/loc>(?=([\s\S]*?)<\/url>)/g, (all, loc: string, rest: string) => {

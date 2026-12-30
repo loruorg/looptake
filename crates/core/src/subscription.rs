@@ -1,10 +1,10 @@
 //! A team's subscription, and what it is allowed now.
 //!
-//! The subscription mirrors Stripe (or an admin's grant). [`Allowance::of`] turns it into the
-//! limits that apply at one instant: the plan, budget, parallel jobs, seats and period. Billing off
+//! The subscription mirrors Stripe, or is paid for a fixed time ([`Purchase`]), or is an admin's
+//! grant. [`Allowance::of`] turns it into the limits that apply at one instant: the plan, budget, parallel jobs, seats and period. Billing off
 //! (a self-hosted instance without Stripe) has no plans and no limits: [`Allowance::Unlimited`].
 
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, SubsecRound as _, TimeDelta, Utc};
 
 use crate::period::BillingPeriod;
 use crate::plan::{Features, Interval, PlanId};
@@ -28,6 +28,9 @@ pub enum BillingMode {
 pub enum Source {
     /// A Stripe subscription; its webhooks keep this row current.
     Stripe { subscription_id: String },
+    /// Paid for with single payments. It does not renew: it ends at the period end, and each
+    /// payment moves that end.
+    Prepaid,
     /// Given by an admin, or by the migration from prepaid balances. Ends at the period end.
     Grant,
 }
@@ -90,7 +93,8 @@ pub struct Subscription {
     pub source: Source,
     /// When the subscription started: its first usage period starts here.
     pub started_at: DateTime<Utc>,
-    /// The paid period Stripe reports (a year on a yearly plan), or the grant's span.
+    /// The paid period Stripe reports (a year on a yearly plan), the time paid for in advance, or
+    /// the grant's span.
     pub period_start: DateTime<Utc>,
     pub period_end: DateTime<Utc>,
     /// An admin's budget for this team, in micro-USD, instead of the plan's. Required on
@@ -103,7 +107,7 @@ pub struct Subscription {
 impl Subscription {
     /// Whether the subscription's plan applies at `now`.
     ///
-    /// A grant and a canceling subscription end at the period end. A past-due one keeps its plan
+    /// A grant, a prepaid plan and a canceling subscription end at the period end. A past-due one keeps its plan
     /// for [`PAST_DUE_GRACE_DAYS`]. An active Stripe subscription renews through its webhooks, so
     /// a late `customer.subscription.updated` does not drop a paying team to Free.
     #[must_use]
@@ -114,7 +118,7 @@ impl Subscription {
             Status::Canceling => now < self.period_end,
             Status::Active => match self.source {
                 Source::Stripe { .. } => true,
-                Source::Grant => now < self.period_end,
+                Source::Prepaid | Source::Grant => now < self.period_end,
             },
         }
     }
@@ -132,8 +136,106 @@ impl Subscription {
     pub fn stripe_id(&self) -> Option<&str> {
         match &self.source {
             Source::Stripe { subscription_id } => Some(subscription_id),
-            Source::Grant => None,
+            Source::Prepaid | Source::Grant => None,
         }
+    }
+
+    /// Whether Stripe bills it now, so no other payment may replace it.
+    #[must_use]
+    pub fn is_billed_by_stripe(&self) -> bool {
+        self.stripe_id().is_some() && self.status != Status::Canceled
+    }
+
+    /// When a prepaid plan that applies at `now` ends. `None` for any other subscription.
+    #[must_use]
+    pub fn prepaid_until(&self, now: DateTime<Utc>) -> Option<DateTime<Utc>> {
+        (self.source == Source::Prepaid && self.applies_at(now)).then_some(self.period_end)
+    }
+}
+
+/// A plan for a fixed time, bought with one payment that cannot renew.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Purchase {
+    pub plan: PlanId,
+    /// One month at the monthly price, or twelve at the yearly price.
+    pub interval: Interval,
+    pub seats: u32,
+}
+
+impl Purchase {
+    /// What it costs, in cents. `None` for a plan or a number of seats that is not sold.
+    #[must_use]
+    pub fn cents(self) -> Option<i64> {
+        let plan = self.plan.plan();
+        if !plan.allows_seats(self.seats) {
+            return None;
+        }
+        plan.invoice_cents(self.interval)?
+            .checked_mul(i64::from(self.seats))
+    }
+
+    /// The team's subscription once this is paid.
+    ///
+    /// More time of the same plan and seats is added at the end. Any other plan starts now, and
+    /// the prepaid time that is left becomes time on it, at the prices of the two plans. `unused`
+    /// is what is left of this period's budget and that budget, in micro-USD: credits that are used
+    /// are worth nothing on the new plan.
+    #[must_use]
+    pub fn applied_to(
+        self,
+        held: Option<&Subscription>,
+        unused: (i64, i64),
+        now: DateTime<Utc>,
+    ) -> Subscription {
+        let now = now.trunc_subsecs(0);
+        let months = chrono::Months::new(u32::try_from(self.interval.months()).unwrap_or(1));
+        let after = |from: DateTime<Utc>| from.checked_add_months(months).unwrap_or(from);
+        let held = held.filter(|held| held.prepaid_until(now).is_some());
+        match held {
+            Some(held) if held.plan == self.plan && held.seats == self.seats => Subscription {
+                // The lower price of the two, so a later change never returns more than was paid.
+                interval: if self.interval == Interval::Yearly {
+                    Interval::Yearly
+                } else {
+                    held.interval
+                },
+                period_end: after(held.period_end),
+                ..held.clone()
+            },
+            _ => Subscription {
+                plan: self.plan,
+                interval: self.interval,
+                seats: self.seats,
+                status: Status::Active,
+                source: Source::Prepaid,
+                started_at: now,
+                period_start: now,
+                period_end: after(now)
+                    + held.map_or(TimeDelta::zero(), |held| self.carried(held, unused, now)),
+                budget_override: None,
+                parallel_jobs_override: None,
+            },
+        }
+    }
+
+    /// The time `held` is worth on this plan.
+    fn carried(self, held: &Subscription, unused: (i64, i64), now: DateTime<Utc>) -> TimeDelta {
+        let month_cents = |plan: PlanId, interval: Interval, seats: u32| {
+            plan.plan()
+                .invoice_cents(interval)
+                .map_or(0, |cents| cents / interval.months() * i64::from(seats))
+        };
+        let period = BillingPeriod::containing(held.period_start, now);
+        let period_end = period.end.min(held.period_end);
+        let (left, budget) = unused;
+        let this_period = ratio((period_end - period.start).num_seconds(), left, budget)
+            .min((period_end - now).num_seconds());
+        let later = (held.period_end - period_end).num_seconds();
+        TimeDelta::seconds(ratio(
+            this_period + later,
+            month_cents(held.plan, held.interval, held.seats),
+            month_cents(self.plan, self.interval, self.seats),
+        ))
     }
 }
 
@@ -166,6 +268,8 @@ pub struct Entitlement {
     pub grace_ends_at: Option<DateTime<Utc>>,
     /// Whether Stripe manages it, so the Customer Portal can change it.
     pub managed_by_stripe: bool,
+    /// When a plan paid for in advance ends. `None` on every other plan.
+    pub prepaid_until: Option<DateTime<Utc>>,
     pub rollover: Option<Rollover>,
 }
 
@@ -212,7 +316,24 @@ impl Allowance {
             .unwrap_or(1)
             .max(1);
         // A yearly plan's paid period is a year; its usage resets on each monthly anniversary.
-        let period = BillingPeriod::containing(subscription.period_start, now);
+        let month = BillingPeriod::containing(subscription.period_start, now);
+        let prepaid_until = subscription.prepaid_until(now);
+        // Time carried from another plan can end inside a month. That month has its share of the
+        // credits.
+        let (period, budget) = match prepaid_until {
+            Some(until) if until < month.end => (
+                BillingPeriod {
+                    start: month.start,
+                    end: until,
+                },
+                ratio(
+                    budget,
+                    (until - month.start).num_seconds(),
+                    (month.end - month.start).num_seconds(),
+                ),
+            ),
+            _ => (month, budget),
+        };
         let first = BillingPeriod::containing(subscription.started_at, subscription.started_at);
         let rollover = plan.features.first_month_rollover.then_some(Rollover {
             from: first.start,
@@ -229,6 +350,7 @@ impl Allowance {
             status: Some(subscription.status),
             grace_ends_at: subscription.grace_ends_at(),
             managed_by_stripe: subscription.stripe_id().is_some(),
+            prepaid_until,
             rollover,
         })
     }
@@ -246,6 +368,7 @@ impl Allowance {
             status: None,
             grace_ends_at: None,
             managed_by_stripe: false,
+            prepaid_until: None,
             rollover: None,
         })
     }
@@ -333,6 +456,14 @@ impl Allowance {
             Self::Unlimited { .. } | Self::Plan(_) => Lane::Metered,
         }
     }
+}
+
+/// `amount * part / whole`, rounded down. Zero when there is nothing to take a part of.
+fn ratio(amount: i64, part: i64, whole: i64) -> i64 {
+    if whole <= 0 {
+        return 0;
+    }
+    i64::try_from(i128::from(amount) * i128::from(part) / i128::from(whole)).unwrap_or(0)
 }
 
 #[cfg(test)]
@@ -533,6 +664,155 @@ mod tests {
             allowance(Some(&plus(Status::Active)), "2026-12-13T00:00:00Z").rollover(),
             None
         );
+    }
+
+    fn buy(plan: PlanId, interval: Interval, seats: u32) -> Purchase {
+        Purchase {
+            plan,
+            interval,
+            seats,
+        }
+    }
+
+    /// All of a month's credits left.
+    const UNUSED: (i64, i64) = (1, 1);
+
+    #[test]
+    fn a_purchase_costs_its_months_and_seats_and_only_what_is_sold() {
+        assert_eq!(buy(PlanId::Plus, Interval::Monthly, 1).cents(), Some(2_900));
+        assert_eq!(buy(PlanId::Plus, Interval::Yearly, 1).cents(), Some(27_600));
+        assert_eq!(
+            buy(PlanId::Team, Interval::Yearly, 3).cents(),
+            Some(111_600)
+        );
+        assert_eq!(buy(PlanId::Team, Interval::Monthly, 1).cents(), None);
+        assert_eq!(buy(PlanId::Plus, Interval::Monthly, 2).cents(), None);
+        assert_eq!(buy(PlanId::Free, Interval::Monthly, 1).cents(), None);
+        assert_eq!(buy(PlanId::Enterprise, Interval::Yearly, 9).cents(), None);
+    }
+
+    #[test]
+    fn a_purchase_gives_the_plan_until_its_end_and_does_not_renew() {
+        let now = at("2026-12-13T09:30:00.123456789Z");
+        let sub = buy(PlanId::Plus, Interval::Yearly, 1).applied_to(None, UNUSED, now);
+        assert_eq!(sub.source, Source::Prepaid);
+        assert_eq!(
+            sub.period_start,
+            at("2026-12-13T09:30:00Z"),
+            "whole seconds"
+        );
+        assert_eq!(sub.period_end, at("2027-12-13T09:30:00Z"));
+
+        let running = allowance(Some(&sub), "2027-02-01T00:00:00Z");
+        assert_eq!(running.plan(), Some(PlanId::Plus));
+        assert_eq!(
+            running.budget(),
+            Some(18_000_000),
+            "a full month of credits"
+        );
+        assert_eq!(running.period().start, at("2027-01-13T09:30:00Z"));
+        let Allowance::Plan(entitlement) = &running else {
+            panic!("a plan");
+        };
+        assert_eq!(entitlement.prepaid_until, Some(sub.period_end));
+        assert!(!entitlement.managed_by_stripe);
+
+        let ended = allowance(Some(&sub), "2027-12-13T09:30:00Z");
+        assert_eq!(ended.plan(), Some(PlanId::Free));
+    }
+
+    #[test]
+    fn more_of_the_same_plan_is_added_at_the_end() {
+        let first = buy(PlanId::Plus, Interval::Monthly, 1).applied_to(
+            None,
+            UNUSED,
+            at("2026-12-13T00:00:00Z"),
+        );
+        let more = buy(PlanId::Plus, Interval::Yearly, 1).applied_to(
+            Some(&first),
+            (0, 1),
+            at("2026-12-20T00:00:00Z"),
+        );
+        assert_eq!(more.period_start, first.period_start, "the month goes on");
+        assert_eq!(more.period_end, at("2028-01-13T00:00:00Z"));
+        assert_eq!(more.interval, Interval::Yearly);
+
+        let late = buy(PlanId::Plus, Interval::Monthly, 1).applied_to(
+            Some(&first),
+            UNUSED,
+            at("2027-03-01T00:00:00Z"),
+        );
+        assert_eq!(
+            late.period_start,
+            at("2027-03-01T00:00:00Z"),
+            "it had ended"
+        );
+    }
+
+    #[test]
+    fn another_plan_starts_now_and_the_time_left_moves_at_the_two_prices() {
+        // Ultra is $59 a month and Plus is $29: 31 days of Ultra are worth 63 days of Plus.
+        let ultra = buy(PlanId::Ultra, Interval::Monthly, 1).applied_to(
+            None,
+            UNUSED,
+            at("2026-12-01T00:00:00Z"),
+        );
+        let change = |unused: (i64, i64), now: &str| {
+            buy(PlanId::Plus, Interval::Monthly, 1).applied_to(Some(&ultra), unused, at(now))
+        };
+        let at_once = change(UNUSED, "2026-12-01T00:00:00Z");
+        assert_eq!(at_once.plan, PlanId::Plus);
+        assert_eq!(
+            (at_once.period_end - at("2027-01-01T00:00:00Z")).num_seconds(),
+            31 * 86_400 * 5_900 / 2_900
+        );
+        // Used credits are gone, however much time is left.
+        assert_eq!(
+            change((0, 37_000_000), "2026-12-02T00:00:00Z").period_end,
+            at("2027-01-02T00:00:00Z")
+        );
+        // Unused credits are worth no more than the time that is left.
+        assert_eq!(
+            (change(UNUSED, "2026-12-31T00:00:00Z").period_end - at("2027-01-31T00:00:00Z"))
+                .num_seconds(),
+            86_400 * 5_900 / 2_900
+        );
+    }
+
+    #[test]
+    fn later_paid_months_move_whole_even_when_this_month_is_used_up() {
+        let year = buy(PlanId::Plus, Interval::Yearly, 1).applied_to(
+            None,
+            UNUSED,
+            at("2026-12-01T00:00:00Z"),
+        );
+        let ultra = buy(PlanId::Ultra, Interval::Yearly, 1).applied_to(
+            Some(&year),
+            (0, 18_000_000),
+            at("2026-12-10T00:00:00Z"),
+        );
+        // Eleven months of Plus at $23 against Ultra at $47.
+        assert_eq!(
+            (ultra.period_end - at("2027-12-10T00:00:00Z")).num_seconds(),
+            334 * 86_400 * 2_300 / 4_700
+        );
+    }
+
+    #[test]
+    fn a_month_that_the_plan_ends_in_has_its_share_of_the_credits() {
+        let sub = Subscription {
+            source: Source::Prepaid,
+            period_start: at("2026-12-01T00:00:00Z"),
+            period_end: at("2027-01-11T00:00:00Z"),
+            ..plus(Status::Active)
+        };
+        let full = allowance(Some(&sub), "2026-12-20T00:00:00Z");
+        assert_eq!(full.budget(), Some(18_000_000));
+        let last = allowance(Some(&sub), "2027-01-05T00:00:00Z");
+        assert_eq!(last.budget(), Some(18_000_000 * 10 / 31), "10 of 31 days");
+        assert_eq!(last.period().start, at("2027-01-01T00:00:00Z"));
+        assert_eq!(last.period().end, at("2027-01-11T00:00:00Z"));
+        assert_eq!(full.period().end, at("2027-01-01T00:00:00Z"));
     }
 
     #[test]

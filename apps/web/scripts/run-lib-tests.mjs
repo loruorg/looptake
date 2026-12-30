@@ -74,7 +74,7 @@ const SUITE = [
   { file: 'test/lib/elements.test.ts', subject: '../../src/lib/elements', module: 'src/lib/elements.ts', tests: 5 },
   { file: 'test/lib/presets.test.ts', subject: '../../src/lib/presets', module: 'src/lib/presets.ts', tests: 13 },
   { file: 'test/lib/apps.test.ts', subject: '../../src/lib/apps', module: 'src/lib/apps.ts', tests: 4 },
-  { file: 'test/lib/pageDates.test.ts', subject: '../../src/lib/pageDates', module: 'src/lib/pageDates.ts', tests: 3 },
+  { file: 'test/lib/pageDates.test.ts', subject: '../../src/lib/pageDates', module: 'src/lib/pageDates.ts', tests: 4 },
   { file: 'test/lib/tools/prompt.test.ts', subject: '../../../src/lib/tools/prompt', module: 'src/lib/tools/prompt.ts', tests: 3 },
   { file: 'test/lib/tools/safeZones.test.ts', subject: '../../../src/lib/tools/safeZones', module: 'src/lib/tools/safeZones.ts', tests: 5 },
   { file: 'test/lib/tools/script.test.ts', subject: '../../../src/lib/tools/script', module: 'src/lib/tools/script.ts', tests: 5 },
@@ -85,7 +85,7 @@ const SUITE = [
 ];
 
 /** The total. At least the sum of the rows above, and it is asserted to be, below. */
-const MIN_TESTS = 635;
+const MIN_TESTS = 636;
 
 /**
  * The value exports of a covered module that no test imports, asserted exactly in both

@@ -757,6 +757,7 @@ pub fn usage_summary(
             "status": entitlement.status.map_or("free", looptake_core::SubscriptionStatus::as_str),
             "graceEndsAt": entitlement.grace_ends_at.map(stamp),
             "managedByStripe": entitlement.managed_by_stripe,
+            "prepaidUntil": entitlement.prepaid_until.map(stamp),
             "features": entitlement.plan.plan().features,
         }),
     };

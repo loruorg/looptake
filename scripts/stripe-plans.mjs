@@ -25,6 +25,8 @@ const API = 'https://api.stripe.com/v1';
 
 /** The tag every Looptake object carries, as `crates/providers/src/stripe.rs` checks it. */
 const PRODUCT_TAG = 'looptake';
+/** What a customer's card statement shows. Without it, it shows the company's name. */
+const STATEMENT = 'LOOPTAKE.COM';
 const LOOKUP_KEY_PREFIX = 'looptake_';
 
 const { GENERATED_PLANS } = await import(pathToFileURL(join(ROOT, 'apps/web/src/data/plans.gen.ts')).href);
@@ -78,15 +80,17 @@ async function write(what, path, fields) {
 async function product(plan, existing) {
   const found = existing.find((p) => p.metadata?.product === PRODUCT_TAG && p.metadata?.plan === plan.id);
   const name = `Looptake ${plan.name}`;
-  if (found && found.name === name && found.active) return found;
+  if (found && found.name === name && found.active && found.statement_descriptor === STATEMENT) return found;
   if (found) {
     return write(`update product ${found.id} (${name})`, `/products/${found.id}`, [
       ['name', name],
       ['active', 'true'],
+      ['statement_descriptor', STATEMENT],
     ]);
   }
   return write(`create product ${name}`, '/products', [
     ['name', name],
+    ['statement_descriptor', STATEMENT],
     ['metadata[product]', PRODUCT_TAG],
     ['metadata[plan]', plan.id],
   ]);

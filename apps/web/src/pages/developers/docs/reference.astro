@@ -56,6 +56,13 @@ done`;
     <li>Usage is in credits: a job's <code>credits</code>, and the month's <code>balance</code> (<code>used</code>, <code>total</code>, <code>left</code>).</li>
   </ul>
 
+  <h2 id="unknown">Names we do not know</h2>
+  <p>
+    A body field or a query parameter that the endpoint does not have answers <code>400 invalid_input</code> with the
+    names that it takes. An address that does not exist answers <code>404 not_found</code> with the closest endpoints.
+    The API ignores no argument.
+  </p>
+
   <h2 id="async">202 and polling</h2>
   <p>
     Renders, deck posts, brand analysis and automation generation return <code>202</code> with a{' '}

@@ -466,6 +466,78 @@ pub mod templates {
         )
     }
 
+    /// The receipt of a plan paid for a fixed time.
+    #[must_use]
+    pub fn plan_paid(
+        to: &str,
+        plan: &str,
+        amount_cents: i64,
+        until: chrono::DateTime<chrono::Utc>,
+        url: &str,
+    ) -> EmailMessage {
+        compose(
+            to,
+            &Sender::looptake(),
+            &format!("Your Looptake {plan} plan is paid"),
+            &format!("{plan} until {}", day(until)),
+            &[
+                format!(
+                    "We received your payment of ${}.{:02}.",
+                    amount_cents / 100,
+                    amount_cents % 100
+                ),
+                format!(
+                    "The plan ends on {} and does not renew. We send a reminder before that day.",
+                    day(until)
+                ),
+            ],
+            Some(("Open billing", url)),
+        )
+    }
+
+    /// A plan paid for a fixed time ends soon.
+    #[must_use]
+    pub fn plan_ending(
+        to: &str,
+        plan: &str,
+        until: chrono::DateTime<chrono::Utc>,
+        url: &str,
+    ) -> EmailMessage {
+        compose(
+            to,
+            &Sender::looptake(),
+            &format!("Your Looptake {plan} plan ends on {}", day(until)),
+            &format!("{plan} ends on {}", day(until)),
+            &[
+                "The plan was paid in advance, so it does not renew.".to_owned(),
+                "After that day the team is on Free. Your projects and files stay.".to_owned(),
+                "To keep the plan, add time in Billing.".to_owned(),
+            ],
+            Some(("Open billing", url)),
+        )
+    }
+
+    /// For the operator: a payment that could not give its plan.
+    #[must_use]
+    pub fn payment_held(to: &str, order: &str) -> EmailMessage {
+        compose(
+            to,
+            &Sender::looptake(),
+            "A crypto payment needs a refund",
+            "A crypto payment needs a refund",
+            &[
+                format!("Order {order} was paid while a card subscription bills the team."),
+                "The plan did not change. Give the money back in Turmite.".to_owned(),
+            ],
+            None,
+        )
+    }
+
+    /// "30 January 2027".
+    fn day(at: chrono::DateTime<chrono::Utc>) -> String {
+        at.format("%-d %B %Y").to_string()
+    }
+
     /// An email address check.
     #[must_use]
     pub fn verify_email(to: &str, url: &str) -> EmailMessage {

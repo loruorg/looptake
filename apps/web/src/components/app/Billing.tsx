@@ -3,8 +3,9 @@
  * reference jobs, the plans to choose, the Customer Portal, the invoices
  * and, with billing off, the month's provider cost and the spend caps.
  *
- * The plan changes only through Stripe: Checkout for a first plan, the Portal after that (card,
- * plan, seats, cancel). The webhook updates the team; this screen reads it back.
+ * A card plan changes only through Stripe: Checkout for a first plan, the Portal after that (card,
+ * plan, seats, cancel). A crypto payment buys 1 or 12 months, which more payments extend or change.
+ * The webhooks update the team; this screen reads it back.
  */
 import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
@@ -12,6 +13,7 @@ import { SESSION_API, apiErrorMessage, apiRequest, field } from '../../lib/api';
 import { dollars, formatUsd } from '../../lib/catalog';
 import { credits, isUsedUp, parseUsage, resetDay, usedShare } from '../../lib/usage';
 import type { Usage } from '../../lib/usage';
+import { count } from '../../lib/analytics';
 import { receiptLink } from '../../lib/teamBilling';
 import SpendCaps from './SpendCaps';
 import Mascot from './Mascot';
@@ -42,6 +44,7 @@ interface PlanChoice {
 interface Overview {
   readonly usage: Usage;
   readonly configured: boolean;
+  readonly crypto: boolean;
   readonly hasCustomer: boolean;
   readonly seatsUsed: number;
   readonly estimates: readonly Estimate[];
@@ -65,6 +68,7 @@ function toOverview(data: unknown): Overview | null {
   return {
     usage,
     configured: field(data, 'configured') === true,
+    crypto: field(data, 'crypto') === true,
     hasCustomer: field(data, 'hasCustomer') === true,
     seatsUsed: num(data, 'seatsUsed'),
     estimates: rows(data, 'estimates').map((row) => ({
@@ -95,10 +99,10 @@ function toBills(data: unknown): readonly Bill[] {
     createdAt: str(row, 'createdAt'),
     url: receiptLink(field(row, 'hostedUrl')) ?? receiptLink(field(row, 'pdfUrl')),
   }));
-  // Top-ups from before plans: kept so their receipts stay readable.
+  // Crypto payments, and the top-ups from before plans.
   const receipts = rows(data, 'receipts').map((row) => ({
     id: str(row, 'id') ?? '',
-    label: 'Top-up receipt',
+    label: str(row, 'method') === 'crypto' ? 'Crypto payment' : 'Top-up receipt',
     status: 'paid',
     cents: num(row, 'amountCents'),
     createdAt: str(row, 'createdAt'),
@@ -123,7 +127,7 @@ const STATUS: Record<string, string> = {
 const CHECKOUT = `${SESSION_API}/billing/checkout`;
 const PORTAL = `${SESSION_API}/billing/portal`;
 
-/** Goes to a Stripe page the API made: Checkout or the Customer Portal. */
+/** Goes to a payment page the API made: Stripe's Checkout or Customer Portal, or a crypto invoice. */
 async function goTo(path: typeof CHECKOUT | typeof PORTAL, body: unknown): Promise<void> {
   const data = await apiRequest<unknown>('POST', path, { body });
   const url = field(data, 'url');
@@ -149,7 +153,9 @@ function PlanCard({ data, onError }: { readonly data: Overview; readonly onError
   return (
     <div className="lt-panel lt-billing-hero">
       <div className="lt-billing-balance">
-        <p className="lt-stat-label">{STATUS[plan?.status ?? 'free'] ?? 'Plan'}</p>
+        <p className="lt-stat-label">
+          {plan?.prepaidUntil ? `Paid until ${dateLabel(plan.prepaidUntil)}` : (STATUS[plan?.status ?? 'free'] ?? 'Plan')}
+        </p>
         <p className="lt-billing-figure">
           <span className="lt-stat-value">{plan?.name ?? 'Free'}</span>
           {plan?.interval && <span className="lt-billing-usd">{plan.interval === 'yearly' ? 'Yearly' : 'Monthly'}</span>}
@@ -192,13 +198,84 @@ function PlanCard({ data, onError }: { readonly data: Overview; readonly onError
   );
 }
 
+type Method = 'card' | 'crypto';
+
+function PlanRow({
+  plan,
+  method,
+  yearly,
+  current,
+  prepaid,
+  busy,
+  onChoose,
+}: {
+  readonly plan: PlanChoice;
+  readonly method: Method;
+  readonly yearly: boolean;
+  readonly current: Usage['plan'];
+  readonly prepaid: boolean;
+  readonly busy: string | null;
+  readonly onChoose: (plan: PlanChoice, seats: number) => void;
+}) {
+  const own = prepaid && current?.id === plan.id;
+  const [typed, setTyped] = useState(String(own ? current.seats : plan.minSeats));
+  const seats = Number(typed);
+  const allowed = Number.isInteger(seats) && seats >= plan.minSeats && (plan.maxSeats === null || seats <= plan.maxSeats);
+  const cents = yearly ? plan.yearlyCents : plan.monthlyCents;
+  const total = cents === null ? null : (cents / 100) * seats * (yearly ? 12 : 1);
+  const seatsId = `lt-seats-${plan.id}`;
+  return (
+    <div className="lt-plan-row">
+      <p className="lt-stat-label lt-plan-row-name">
+        {plan.name}
+        {plan.popular && <span className="lt-badge">Most popular</span>}
+      </p>
+      <p className="lt-num lt-plan-row-price">
+        {cents === null ? '' : `${dollars(cents / 100)} a month${plan.perSeat ? ' a seat' : ''}`}
+        {method === 'crypto' && total !== null && allowed && `, ${dollars(total)} for ${yearly ? '12 months' : '1 month'}`}
+      </p>
+      {plan.perSeat && (
+        <p className="lt-cluster lt-plan-row-seats">
+          <label htmlFor={seatsId}>Seats</label>
+          <input
+            id={seatsId}
+            className="lt-input lt-billing-seats"
+            type="number"
+            inputMode="numeric"
+            min={plan.minSeats}
+            max={plan.maxSeats ?? undefined}
+            value={typed}
+            aria-invalid={!allowed}
+            onChange={(event) => setTyped(event.target.value)}
+          />
+          <span className="lt-dim">
+            {plan.minSeats} to {plan.maxSeats}
+          </span>
+        </p>
+      )}
+      <button
+        type="button"
+        className={plan.popular ? 'lt-btn lt-btn-primary lt-btn-sm' : 'lt-btn lt-btn-quiet lt-btn-sm'}
+        aria-busy={busy === plan.id}
+        disabled={busy !== null || !allowed}
+        onClick={() => onChoose(plan, seats)}
+      >
+        {own && seats === current.seats ? 'Add time' : `Choose ${plan.name}`}
+      </button>
+    </div>
+  );
+}
+
 function Choices({ data, onError }: { readonly data: Overview; readonly onError: (message: string) => void }) {
+  const prepaid = data.usage.plan?.prepaidUntil != null;
   const [yearly, setYearly] = useState(true);
+  const [method, setMethod] = useState<Method>(prepaid ? 'crypto' : 'card');
   const [busy, setBusy] = useState<string | null>(null);
-  async function choose(plan: PlanChoice) {
+  async function choose(plan: PlanChoice, seats: number) {
     setBusy(plan.id);
     try {
-      await goTo(CHECKOUT, { plan: plan.id, interval: yearly ? 'yearly' : 'monthly', seats: plan.minSeats });
+      count('checkout', { plan: plan.id, method });
+      await goTo(CHECKOUT, { plan: plan.id, interval: yearly ? 'yearly' : 'monthly', seats, method });
     } catch (cause) {
       onError(apiErrorMessage(cause));
     } finally {
@@ -209,40 +286,50 @@ function Choices({ data, onError }: { readonly data: Overview; readonly onError:
   return (
     <section aria-labelledby="lt-plans">
       <div className="lt-section-head">
-        <h2 id="lt-plans">Choose a plan</h2>
-        <label className="lt-cluster">
-          <input type="checkbox" checked={yearly} onChange={(event) => setYearly(event.target.checked)} />
-          <span>Billed yearly</span>
-        </label>
+        <h2 id="lt-plans">{prepaid ? 'Add time or change the plan' : 'Choose a plan'}</h2>
+        <div className="lt-cluster">
+          {data.crypto && !prepaid && (
+            <div className="lt-seg" role="radiogroup" aria-label="Pay with">
+              <span className="lt-seg-pill" data-at={method === 'card' ? 0 : 1} aria-hidden="true" />
+              {(['card', 'crypto'] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={method === value}
+                  onClick={() => setMethod(value)}
+                >
+                  {value === 'card' ? 'Card' : 'Crypto'}
+                </button>
+              ))}
+            </div>
+          )}
+          <label className="lt-cluster">
+            <input type="checkbox" checked={yearly} onChange={(event) => setYearly(event.target.checked)} />
+            <span>{method === 'crypto' ? '12 months' : 'Billed yearly'}</span>
+          </label>
+        </div>
       </div>
       <div className="lt-panel lt-billing-meters">
-        {sold.map((plan) => {
-          const cents = yearly ? plan.yearlyCents : plan.monthlyCents;
-          return (
-            <div key={plan.id} className="lt-billing-meter-head">
-              <p className="lt-stat-label">
-                {plan.name}
-                {plan.popular && <span className="lt-badge">Most popular</span>}
-              </p>
-              <p className="lt-num">
-                {cents === null ? '' : `${dollars(cents / 100)} a month${plan.perSeat ? ' a seat' : ''}`}
-                {plan.perSeat && `, from ${plan.minSeats} seats`}
-              </p>
-              <button
-                type="button"
-                className={plan.popular ? 'lt-btn lt-btn-sm' : 'lt-btn lt-btn-quiet lt-btn-sm'}
-                aria-busy={busy === plan.id}
-                disabled={busy !== null}
-                onClick={() => void choose(plan)}
-              >
-                Choose {plan.name}
-              </button>
-            </div>
-          );
-        })}
+        {sold.map((plan) => (
+          <PlanRow
+            key={plan.id}
+            plan={plan}
+            method={method}
+            yearly={yearly}
+            current={data.usage.plan}
+            prepaid={prepaid}
+            busy={busy}
+            onChoose={(chosen, seats) => void choose(chosen, seats)}
+          />
+        ))}
         <p className="lt-dim">
-          Seats and upgrades change in the billing portal after you subscribe. An upgrade applies now. A downgrade applies at
-          the period end. <a href="/pricing">Compare plans</a>.
+          {method === 'card'
+            ? 'Seats and upgrades change in the billing portal after you subscribe. An upgrade applies now. A downgrade applies at the period end. '
+            : prepaid
+              ? 'More time of your plan is added at its end. Another plan starts now, and the time left on this one moves to it at the prices of the two plans. '
+              : 'One payment, which does not renew. We send a reminder 7 days and 1 day before the plan ends. '}
+          <a href="/pricing">Compare plans</a>.
         </p>
       </div>
     </section>
@@ -253,7 +340,11 @@ export default function Billing() {
   // Read after mount: the server render has no query string.
   const [outcome, setOutcome] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => setOutcome(checkoutOutcome()), []);
+  useEffect(() => {
+    const back = checkoutOutcome();
+    setOutcome(back);
+    if (back === 'success' || back === 'crypto') count('plan_paid', { method: back === 'crypto' ? 'crypto' : 'card' });
+  }, []);
 
   const billing = useLoad<Overview | null>(
     (signal) => apiRequest<unknown>('GET', `${SESSION_API}/billing`, { signal }).then(toOverview),
@@ -266,7 +357,8 @@ export default function Billing() {
 
   const data = billing.data;
   const off = data?.usage.billing === 'off';
-  const onFree = data !== null && data !== undefined && (data.usage.plan?.status ?? 'free') === 'free';
+  const plan = data?.usage.plan;
+  const canBuy = data?.configured && ((plan?.status ?? 'free') === 'free' || plan?.prepaidUntil != null);
 
   return (
     <div className="lt-screen lt-billing-screen">
@@ -274,6 +366,15 @@ export default function Billing() {
         <div className="lt-panel lt-billing-done" role="status">
           <Mascot mood="happy" size={56} />
           <p>Payment received. The plan starts in a few seconds.</p>
+          <button type="button" className="lt-btn lt-btn-quiet lt-btn-sm" onClick={billing.reload}>
+            Refresh
+          </button>
+        </div>
+      )}
+      {outcome === 'crypto' && (
+        <div className="lt-panel lt-billing-done" role="status">
+          <Mascot mood="happy" size={56} />
+          <p>The plan starts when the network confirms the payment. We send you a mail then.</p>
           <button type="button" className="lt-btn lt-btn-quiet lt-btn-sm" onClick={billing.reload}>
             Refresh
           </button>
@@ -341,7 +442,7 @@ export default function Billing() {
         </div>
       )}
 
-      {data && !off && data.configured && onFree && <Choices data={data} onError={setError} />}
+      {data && !off && canBuy && <Choices data={data} onError={setError} />}
 
       {off && <SpendCaps />}
 

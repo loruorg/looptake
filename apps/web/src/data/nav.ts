@@ -184,6 +184,7 @@ export const HUBS: readonly Hub[] = [
   { path: '/compare', label: 'Comparisons', data: 'competitors', expected: 10 },
   // Counts everything under /developers/: the docs plus the reference.
   { path: '/developers', label: 'Developer docs', data: 'docs', expected: 19 },
+  { path: '/integrations', label: 'Integrations', data: 'integrations', expected: 1 },
 ];
 
 /** Every top-level page outside a hub, so nothing is unreachable. */
@@ -204,7 +205,6 @@ export const STANDALONE_PAGES: readonly NavLink[] = [
   { href: '/auto-post-to-tiktok', label: 'Auto-post to TikTok' },
   { href: '/auto-post-to-instagram', label: 'Auto-post to Instagram' },
   { href: '/auto-post-to-youtube', label: 'Auto-post to YouTube' },
-  { href: '/integrations', label: 'Integrations' },
   { href: '/faq', label: 'FAQ' },
   { href: '/roadmap', label: 'Roadmap' },
   { href: '/agents', label: 'For AI agents' },
