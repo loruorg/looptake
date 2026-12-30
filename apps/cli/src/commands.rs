@@ -2109,7 +2109,7 @@ pub struct StudioArgs<T: Args + Serialize + Clone + std::fmt::Debug> {
     idempotency: IdempotencyArgs,
 }
 
-/// `influencerId` and `name`, on every studio render.
+/// `influencerId`, `name` and `workspaceId`, on every studio render.
 #[derive(Debug, Clone, Args, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StudioCommon {
@@ -2120,6 +2120,10 @@ pub struct StudioCommon {
     /// A name for the piece in the library.
     #[arg(long)]
     name: Option<String>,
+
+    #[command(flatten)]
+    #[serde(flatten)]
+    workspace: WorkspaceArg,
 }
 
 /// The prompt pair the seven generated formats share.
@@ -3158,6 +3162,10 @@ pub struct LabComposeArgs {
     /// With --prompt: what to change in the take.
     #[arg(long, requires = "prompt")]
     notes: Option<String>,
+
+    #[command(flatten)]
+    #[serde(flatten)]
+    workspace: WorkspaceArg,
 }
 
 #[derive(Debug, Clone, Args)]

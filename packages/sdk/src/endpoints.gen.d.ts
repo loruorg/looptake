@@ -2004,6 +2004,8 @@ export interface ContentCharacterSwapParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/character-swap`, typed from the reference example. */
@@ -2033,6 +2035,8 @@ export interface ContentGreenScreenMobileParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/green-screen-mobile`, typed from the reference example. */
@@ -2056,6 +2060,8 @@ export interface ContentCloneVideoParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/clone-video`, typed from the reference example. */
@@ -2095,6 +2101,8 @@ export interface ContentTalkingHeadParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/talking-head`, typed from the reference example. */
@@ -2128,6 +2136,8 @@ export interface ContentTalkingHeadGreenScreenParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/talking-head-green-screen`, typed from the reference example. */
@@ -2163,6 +2173,8 @@ export interface ContentInterviewParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/interview`, typed from the reference example. */
@@ -2196,6 +2208,8 @@ export interface ContentProductSpokespersonParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/product-spokesperson`, typed from the reference example. */
@@ -2219,6 +2233,8 @@ export interface ContentGridVideoParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/grid-video`, typed from the reference example. */
@@ -2242,6 +2258,8 @@ export interface ContentListicleParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/listicle`, typed from the reference example. */
@@ -2263,6 +2281,8 @@ export interface ContentAskMeAnythingParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/ask-me-anything`, typed from the reference example. */
@@ -2284,6 +2304,8 @@ export interface ContentRankingParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/ranking`, typed from the reference example. */
@@ -2307,6 +2329,8 @@ export interface ContentSplitScreenParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/split-screen`, typed from the reference example. */
@@ -2330,6 +2354,8 @@ export interface ContentFadeInVideoParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/fade-in-video`, typed from the reference example. */
@@ -2359,6 +2385,8 @@ export interface ContentHookDemoParams {
   influencerId?: string;
   /** Label for the piece in your library. Defaults to the format name and the creation time. */
   name?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /content/hook-demo`, typed from the reference example. */
@@ -3294,6 +3322,8 @@ export interface LabComposeParams {
   prompt?: string;
   /** With `prompt`: what to change in the take, in plain words, such as "Open on his face. The line sounds stiff." At most 1000. */
   notes?: string;
+  /** Which workspace. Defaults to the key’s default workspace. */
+  workspaceId?: string;
 }
 
 /** The `data` of `POST /lab/compose`, typed from the reference example. */

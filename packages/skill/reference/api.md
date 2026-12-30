@@ -3968,6 +3968,7 @@ Replaces the presenter in a video and keeps its timing and framing.
 | `keepSourceAudio` | `boolean` | — | Keeps the original audio instead of a new voice. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/character-swap" \
@@ -4001,6 +4002,7 @@ A presenter in front of your app screenshot, reading your script.
 | `captionOverlay` | `boolean` | — | Burns word-level captions into the video. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/green-screen-mobile" \
@@ -4032,6 +4034,7 @@ Renders your character performing the motion of a source video, with the same ti
 | `videoDuration` | `integer` | — | Uses only the first N seconds. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/clone-video" \
@@ -4070,6 +4073,7 @@ A lip-synced presenter reading your script. Omit the appearance fields to pick o
 | `captionOverlay` | `boolean` | — | Burns word-level captions into the video. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/talking-head" \
@@ -4106,6 +4110,7 @@ The presenter in a corner of the frame, with your demo video behind.
 | `captionOverlay` | `boolean` | — | Burns word-level captions into the video. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/talking-head-green-screen" \
@@ -4143,6 +4148,7 @@ A two-person podcast-style interview.
 | `captionOverlay` | `boolean` | — | Burns word-level captions into the video. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/interview" \
@@ -4177,6 +4183,7 @@ A presenter holding your product, generated from a product photo. `instruction` 
 | `captionOverlay` | `boolean` | — | Burns word-level captions into the video. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/product-spokesperson" \
@@ -4207,6 +4214,7 @@ Four variations in one 2x2 grid video.
 | `portrait` | `boolean` | — | 9:16 when true; square when false. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/grid-video" \
@@ -4236,6 +4244,7 @@ A numbered list shown one point at a time.
 | `layout` | `string` | — | List layout, for example `stacked` or `card`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/listicle" \
@@ -4264,6 +4273,7 @@ A question card answered to camera.
 | `mentionBusiness` | `boolean` | — | Names the brand in the script. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/ask-me-anything" \
@@ -4291,6 +4301,7 @@ A ranked tier list on a topic.
 | `mentionBusiness` | `boolean` | — | Names the brand in the script. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/ranking" \
@@ -4319,6 +4330,7 @@ Demo video on top, an attention clip below.
 | `mentionBusiness` | `boolean` | — | Names the brand in the script. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/split-screen" \
@@ -4348,6 +4360,7 @@ One image with one line of text and a slow zoom.
 | `mentionBusiness` | `boolean` | — | Names the brand in the script. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/fade-in-video" \
@@ -4380,6 +4393,7 @@ A short hook clip joined to your product footage.
 | `mentionBusiness` | `boolean` | — | Names the brand in the script. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/hook-demo" \
@@ -5819,6 +5833,7 @@ scope `generations:write` · → 200 · limit 10/300s · free
 | `seconds` | `integer` | — | The clip length the beats fit. Min 1. |
 | `prompt` | `string` | — | With `notes`: the prompt of the take to do again, as `GET /lab/runs/{id}` gives it. |
 | `notes` | `string` | — | With `prompt`: what to change in the take, in plain words, such as "Open on his face. The line sounds stiff." |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 - 503 when the writing model does not answer. Nothing is charged.
 

@@ -3542,7 +3542,7 @@
     },
     {
       "name": "looptake_create_studio_render",
-      "description": "IRREVERSIBLE: this uses the team's plan. Requires `confirm: true`.\n\nStart any studio render. Uses the plan.\n\nThe content studio renders, one endpoint per named render. All accept a job and return 202; none blocks.\nUses the plan per render.\n\nPick `format`, then send only that format's fields:\n- `character-swap` — Replace the person in a video. requires `videoUrl`, `characterImageUrl`; also takes `scene`, `keepSourceAudio`, `influencerId`, `name`.\n- `green-screen-mobile` — Present in front of an app screen. requires `appScreenshot`, `presenterImage`, `script`; also takes `duration`, `language`, `captionOverlay`, `influencerId`, `name`.\n- `clone-video` — Put your character inside a video that worked. requires `imageUrl`, `videoUrl`; also takes `videoDuration`, `influencerId`, `name`.\n- `talking-head` — One presenter, one script, to camera. requires `script`; also takes `avatarImageUrl`, `duration`, `language`, `mode`, `gender`, `age`, `ethnicity`, `appearance`, `referenceImages`, `captionOverlay`, `influencerId`, `name`.\n- `talking-head-green-screen` — Presenter over your demo footage. requires `script`, `avatarImageUrl`, `demoVideoUrl`; also takes `demoThumb`, `avatarPosition`, `duration`, `language`, `captionOverlay`, `influencerId`, `name`.\n- `interview` — A two-shot podcast cut. requires `script`; also takes `avatarImageUrl`, `duration`, `language`, `gender`, `age`, `ethnicity`, `appearance`, `captionOverlay`, `influencerId`, `name`.\n- `product-spokesperson` — A presenter holding your product. requires `script`; also takes `spokespersonImage`, `avatarImage`, `productImage`, `instruction`, `duration`, `language`, `captionOverlay`, `influencerId`, `name`.\n- `grid-video` — Four variations at once. requires nothing; also takes `prompt`, `mentionBusiness`, `portrait`, `influencerId`, `name`.\n- `listicle` — Numbered points, one at a time. requires nothing; also takes `prompt`, `mentionBusiness`, `layout`, `influencerId`, `name`.\n- `ask-me-anything` — A question card, answered to camera. requires nothing; also takes `prompt`, `mentionBusiness`, `influencerId`, `name`.\n- `ranking` — A tier list from your category. requires nothing; also takes `prompt`, `mentionBusiness`, `influencerId`, `name`.\n- `split-screen` — Demo above, retention clip below. requires nothing; also takes `prompt`, `caption`, `mentionBusiness`, `influencerId`, `name`.\n- `fade-in-video` — One image, one line, one slow push. requires nothing; also takes `prompt`, `imageUrl`, `mentionBusiness`, `influencerId`, `name`.\n- `hook-demo` — A three-second hook stitched onto real footage. requires `hookVideoUrl`, `demoVideoUrl`; also takes `caption`, `prompt`, `hookThumb`, `mentionBusiness`, `influencerId`, `name`.\nEvery format uses the plan per render and returns a `contentId`. Poll it with `looptake_get_content` until `renderStatus` is ready or failed.\n\nPOST /content/{format} · scope `content:write` · 30 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.",
+      "description": "IRREVERSIBLE: this uses the team's plan. Requires `confirm: true`.\n\nStart any studio render. Uses the plan.\n\nThe content studio renders, one endpoint per named render. All accept a job and return 202; none blocks.\nUses the plan per render.\n\nPick `format`, then send only that format's fields:\n- `character-swap` — Replace the person in a video. requires `videoUrl`, `characterImageUrl`; also takes `scene`, `keepSourceAudio`, `influencerId`, `name`, `workspaceId`.\n- `green-screen-mobile` — Present in front of an app screen. requires `appScreenshot`, `presenterImage`, `script`; also takes `duration`, `language`, `captionOverlay`, `influencerId`, `name`, `workspaceId`.\n- `clone-video` — Put your character inside a video that worked. requires `imageUrl`, `videoUrl`; also takes `videoDuration`, `influencerId`, `name`, `workspaceId`.\n- `talking-head` — One presenter, one script, to camera. requires `script`; also takes `avatarImageUrl`, `duration`, `language`, `mode`, `gender`, `age`, `ethnicity`, `appearance`, `referenceImages`, `captionOverlay`, `influencerId`, `name`, `workspaceId`.\n- `talking-head-green-screen` — Presenter over your demo footage. requires `script`, `avatarImageUrl`, `demoVideoUrl`; also takes `demoThumb`, `avatarPosition`, `duration`, `language`, `captionOverlay`, `influencerId`, `name`, `workspaceId`.\n- `interview` — A two-shot podcast cut. requires `script`; also takes `avatarImageUrl`, `duration`, `language`, `gender`, `age`, `ethnicity`, `appearance`, `captionOverlay`, `influencerId`, `name`, `workspaceId`.\n- `product-spokesperson` — A presenter holding your product. requires `script`; also takes `spokespersonImage`, `avatarImage`, `productImage`, `instruction`, `duration`, `language`, `captionOverlay`, `influencerId`, `name`, `workspaceId`.\n- `grid-video` — Four variations at once. requires nothing; also takes `prompt`, `mentionBusiness`, `portrait`, `influencerId`, `name`, `workspaceId`.\n- `listicle` — Numbered points, one at a time. requires nothing; also takes `prompt`, `mentionBusiness`, `layout`, `influencerId`, `name`, `workspaceId`.\n- `ask-me-anything` — A question card, answered to camera. requires nothing; also takes `prompt`, `mentionBusiness`, `influencerId`, `name`, `workspaceId`.\n- `ranking` — A tier list from your category. requires nothing; also takes `prompt`, `mentionBusiness`, `influencerId`, `name`, `workspaceId`.\n- `split-screen` — Demo above, retention clip below. requires nothing; also takes `prompt`, `caption`, `mentionBusiness`, `influencerId`, `name`, `workspaceId`.\n- `fade-in-video` — One image, one line, one slow push. requires nothing; also takes `prompt`, `imageUrl`, `mentionBusiness`, `influencerId`, `name`, `workspaceId`.\n- `hook-demo` — A three-second hook stitched onto real footage. requires `hookVideoUrl`, `demoVideoUrl`; also takes `caption`, `prompt`, `hookThumb`, `mentionBusiness`, `influencerId`, `name`, `workspaceId`.\nEvery format uses the plan per render and returns a `contentId`. Poll it with `looptake_get_content` until `renderStatus` is ready or failed.\n\nPOST /content/{format} · scope `content:write` · 30 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3592,6 +3592,10 @@
           "name": {
             "type": "string",
             "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+          },
+          "workspaceId": {
+            "type": "string",
+            "description": "Which workspace. Defaults to the key’s default workspace."
           },
           "appScreenshot": {
             "type": "string",
@@ -3812,7 +3816,8 @@
             "scene",
             "keepSourceAudio",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -3831,7 +3836,8 @@
             "language",
             "captionOverlay",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -3847,7 +3853,8 @@
             "videoUrl",
             "videoDuration",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -3871,7 +3878,8 @@
             "referenceImages",
             "captionOverlay",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -3892,7 +3900,8 @@
             "language",
             "captionOverlay",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -3914,7 +3923,8 @@
             "appearance",
             "captionOverlay",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -3935,7 +3945,8 @@
             "language",
             "captionOverlay",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -3951,7 +3962,8 @@
             "mentionBusiness",
             "portrait",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -3967,7 +3979,8 @@
             "mentionBusiness",
             "layout",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -3982,7 +3995,8 @@
             "prompt",
             "mentionBusiness",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -3997,7 +4011,8 @@
             "prompt",
             "mentionBusiness",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -4013,7 +4028,8 @@
             "caption",
             "mentionBusiness",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -4029,7 +4045,8 @@
             "imageUrl",
             "mentionBusiness",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -4048,7 +4065,8 @@
             "hookThumb",
             "mentionBusiness",
             "influencerId",
-            "name"
+            "name",
+            "workspaceId"
           ],
           "idempotent": true,
           "status": 202
@@ -6044,6 +6062,10 @@
             "type": "string",
             "description": "With `prompt`: what to change in the take, in plain words, such as \"Open on his face. The line sounds stiff.\"",
             "maximum": 1000
+          },
+          "workspaceId": {
+            "type": "string",
+            "description": "Which workspace. Defaults to the key’s default workspace."
           }
         },
         "additionalProperties": false
@@ -6075,7 +6097,8 @@
             "cast",
             "seconds",
             "prompt",
-            "notes"
+            "notes",
+            "workspaceId"
           ],
           "idempotent": false,
           "status": 200
@@ -10839,7 +10862,8 @@
         "scene",
         "keepSourceAudio",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -10854,7 +10878,8 @@
         "language",
         "captionOverlay",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -10866,7 +10891,8 @@
         "videoUrl",
         "videoDuration",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -10886,7 +10912,8 @@
         "referenceImages",
         "captionOverlay",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -10903,7 +10930,8 @@
         "language",
         "captionOverlay",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -10921,7 +10949,8 @@
         "appearance",
         "captionOverlay",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -10938,7 +10967,8 @@
         "language",
         "captionOverlay",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -10950,7 +10980,8 @@
         "mentionBusiness",
         "portrait",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -10962,7 +10993,8 @@
         "mentionBusiness",
         "layout",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -10973,7 +11005,8 @@
         "prompt",
         "mentionBusiness",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -10984,7 +11017,8 @@
         "prompt",
         "mentionBusiness",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -10996,7 +11030,8 @@
         "caption",
         "mentionBusiness",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -11008,7 +11043,8 @@
         "imageUrl",
         "mentionBusiness",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -11023,7 +11059,8 @@
         "hookThumb",
         "mentionBusiness",
         "influencerId",
-        "name"
+        "name",
+        "workspaceId"
       ]
     },
     {
@@ -11421,7 +11458,8 @@
         "cast",
         "seconds",
         "prompt",
-        "notes"
+        "notes",
+        "workspaceId"
       ]
     },
     {
