@@ -2,4 +2,4 @@
 
 - [ ] `scripts/verify.sh` passes.
 - [ ] Generated copies are up to date after an API registry change (see `CONTRIBUTING.md`).
-- [ ] I agree to the [Contributor License Agreement](https://github.com/loruorg/looptake/blob/main/CONTRIBUTOR_LICENSE_AGREEMENT.md).
+- [ ] I agree to the [Looptake Contributor License Agreement](https://github.com/loruorg/looptake/blob/main/CONTRIBUTOR_LICENSE_AGREEMENT.md).
