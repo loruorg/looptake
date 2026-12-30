@@ -166,7 +166,7 @@ export const zhCn: Dict = {
       },
       {
         label: '产品',
-        links: ['路线图', '价格'],
+        links: ['路线图', '价格', '关于'],
       },
       {
         label: '对比',

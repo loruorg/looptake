@@ -166,7 +166,7 @@ export const ja: Dict = {
       },
       {
         label: 'プロダクト',
-        links: ['ロードマップ', '料金'],
+        links: ['ロードマップ', '料金', 'Looptakeについて'],
       },
       {
         label: '比較',
