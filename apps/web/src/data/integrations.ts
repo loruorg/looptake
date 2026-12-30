@@ -121,4 +121,200 @@ export const INTEGRATIONS: readonly Integration[] = [
       height: 950,
     },
   },
+  {
+    slug: 'comfyui',
+    tool: 'ComfyUI',
+    title: 'Looptake for ComfyUI: video, image and speech nodes',
+    description:
+      'ComfyUI nodes that make images, videos, speech and music with your own Looptake server or Looptake Cloud, and save local renders to your asset library.',
+    heading: 'Looptake nodes for ComfyUI',
+    lede: 'Four nodes put the models of your Looptake in a ComfyUI workflow, next to your local ones. One of them saves your own renders to Looptake, ready to use as a shot.',
+    blurb: 'Nodes that make images, videos, speech and music, and save your local renders to Looptake.',
+    links: [
+      { href: 'https://registry.comfy.org/nodes/looptake', label: 'Looptake in the Comfy Registry' },
+      { href: 'https://github.com/loruorg/looptake-comfyui', label: 'Source on GitHub' },
+    ],
+    setup: [
+      {
+        title: 'Install the nodes',
+        body: 'Search for Looptake in ComfyUI-Manager, or use the command below. You need ComfyUI 0.3.60 or later.',
+      },
+      {
+        title: 'Create an API key',
+        body: 'In Looptake, open Settings, then Developers. Keys come with [your own server](/developers/docs/self-host) and with every [paid plan](/pricing).',
+      },
+      {
+        title: 'Enter the key',
+        body: 'In ComfyUI, open Settings, then Looptake, and paste the key. For your own server, change the server address. The key never goes into a workflow, so you can share your workflows.',
+      },
+    ],
+    code: [{ title: 'Install from the command line', code: 'comfy node install looptake' }],
+    tables: [
+      {
+        title: 'The nodes',
+        lede: 'The model list shows what your server can run now. "auto (cheapest)" takes the cheapest model that fits the other inputs.',
+        head: ['Node', 'What it does'],
+        rows: [
+          { name: 'Generate Image', text: 'One to ten images from a prompt, also from reference images. The output is an IMAGE' },
+          { name: 'Generate Video', text: 'A clip from a prompt, also from a first and a last frame. The output is a VIDEO and its URL' },
+          { name: 'Generate Speech or Music', text: 'A spoken text or a track. The output is AUDIO' },
+          { name: 'Save to Looptake', text: 'Puts images or a video from any node in your asset library' },
+        ],
+      },
+    ],
+    example: {
+      title: 'Example: from an image to a video',
+      lede: 'The picture above is a real run of the template image-to-video, which comes with the nodes.',
+      steps: [
+        { title: 'Generate Image', body: 'Makes a red paper boat on a lake at sunrise.' },
+        { title: 'Generate Video', body: 'Takes the image as its first frame, and the boat drifts to the right.' },
+        { title: 'Save Video', body: 'The video node of ComfyUI saves the clip. Any other video node can take it too.' },
+      ],
+    },
+    limits: [
+      'When you stop a workflow, a generation that already started still ends in Looptake. You find it in your library.',
+      'A cloud model must be able to reach [the storage of your server](/developers/docs/self-host#storage) to read frames and references.',
+      'Looptake also works the other way around: it runs your ComfyUI workflow templates [as a provider](/developers/docs/providers).',
+    ],
+    image: {
+      src: '/media/integrations/comfyui.webp',
+      alt: 'A ComfyUI workflow: Generate Image makes a red paper boat at sunrise, and Generate Video makes a clip that starts on it',
+      width: 1600,
+      height: 1000,
+    },
+  },
+  {
+    slug: 'activepieces',
+    tool: 'Activepieces',
+    title: 'Looptake for Activepieces: AI video in your flows',
+    description:
+      'An Activepieces piece for Looptake, the open-source AI video studio. Make clips, images, speech and whole videos in a flow, and run one-click apps.',
+    heading: 'AI video in your Activepieces flows',
+    lede: 'The Looptake piece makes clips, images, speech and whole videos in a flow. Its trigger starts a flow when a file is ready or a post is out.',
+    blurb: 'A piece with eight actions for clips, images, speech, apps and whole videos, and a trigger.',
+    links: [
+      { href: 'https://www.npmjs.com/package/@looptake/piece-looptake', label: '@looptake/piece-looptake on npm' },
+      { href: 'https://github.com/loruorg/looptake-integrations/tree/main/activepieces', label: 'Source on GitHub' },
+    ],
+    setup: [
+      {
+        title: 'Install the piece',
+        body: 'As an admin, open Platform Admin, then Setup, then Pieces, then Install Piece. Choose NPM Registry and enter @looptake/piece-looptake with its newest version.',
+      },
+      {
+        title: 'Create an API key',
+        body: 'In Looptake, open Settings, then Developers. Give the key generations:read, generations:write and assets:write. The trigger also needs webhooks:write. Keys come with [your own server](/developers/docs/self-host) and with every [paid plan](/pricing).',
+      },
+      {
+        title: 'Connect',
+        body: 'Add a Looptake step to a flow and connect with the key. For your own server, set the API URL to its address and /api/v1.',
+      },
+    ],
+    code: [
+      { title: 'Package', code: '@looptake/piece-looptake' },
+      { title: 'API URL of your own server', code: 'https://studio.example.com/api/v1' },
+    ],
+    tables: [
+      {
+        title: 'Actions',
+        lede: 'The lists of models, voices, templates and apps come from your server.',
+        head: ['Action', 'Result'],
+        rows: [
+          { name: 'Generate Image', text: 'One or more images from a prompt, also from reference images' },
+          { name: 'Generate Video', text: 'A clip from a prompt, also from a first or a last frame' },
+          { name: 'Generate Speech', text: 'An MP3 of your text' },
+          { name: 'Make a Production', text: 'A whole video from one idea: script, cast, storyboard, shots, voice, music and edit' },
+          { name: 'Run an App', text: 'The result of a one-click [app](/apps)' },
+          { name: 'Upload a File', text: 'A file in your library, with its URL for the other steps' },
+          { name: 'Get a Run or Production', text: 'The state and the files of what an earlier step started' },
+          { name: 'Custom API Call', text: 'Any route of the [API](/developers/reference)' },
+        ],
+      },
+    ],
+    example: {
+      title: 'Example: a voice note for each new article',
+      lede: 'Three steps in one flow.',
+      steps: [
+        { title: 'RSS starts the flow', body: 'The RSS piece starts it for each new item of your feed.' },
+        { title: 'Looptake speaks the summary', body: 'Generate Speech takes the summary of the item and gives an MP3.' },
+        { title: 'Telegram sends it', body: 'The Telegram Bot piece sends the file to your channel.' },
+      ],
+    },
+    limits: [
+      'Activepieces stops a flow after 10 minutes by default. Start a production with a wait of 0, add a Delay step, and read it with Get a Run or Production.',
+      'The URLs of the files can expire. Save a file in the same flow when you need it later.',
+      'The trigger needs a public https address of your Activepieces.',
+    ],
+  },
+  {
+    slug: 'open-webui',
+    tool: 'Open WebUI',
+    title: 'Looptake for Open WebUI: AI video in your chat',
+    description:
+      'A tool for Open WebUI that lets your chat model make videos, images and speech with Looptake, the open-source AI video studio. Self-host both on your server.',
+    heading: 'AI video in your Open WebUI chat',
+    lede: 'Ask your model for a clip and watch it in the chat. The tool is one Python file, and it works with your own Looptake server or Looptake Cloud.',
+    blurb: 'A tool that makes clips, images, speech and whole videos from the chat, and plays them there.',
+    links: [
+      { href: 'https://github.com/loruorg/looptake-integrations/tree/main/open-webui', label: 'Get the tool on GitHub' },
+    ],
+    setup: [
+      {
+        title: 'Add the tool',
+        body: 'In Open WebUI, open Workspace, then Tools, then New Tool, and paste the file looptake.py. An admin can also import it by its URL.',
+      },
+      {
+        title: 'Enter your key',
+        body: 'Open the valves of the tool. Paste a Looptake API key with generations:read and generations:write, from Settings, then Developers. For [your own server](/developers/docs/self-host), set api_url to its address and /api/v1.',
+      },
+      {
+        title: 'Turn it on in a chat',
+        body: 'Choose Looptake under the plus sign, then ask: Make a 5 second clip of a corgi in a yellow raincoat.',
+      },
+    ],
+    code: [
+      {
+        title: 'URL for the import',
+        code: 'https://raw.githubusercontent.com/loruorg/looptake-integrations/main/open-webui/looptake.py',
+      },
+    ],
+    tables: [
+      {
+        title: 'What your model can do',
+        lede: 'The model gets the URL of each result, so it can use an image as the first frame of the next clip.',
+        head: ['Function', 'Result'],
+        rows: [
+          { name: 'generate_image', text: 'One to four images from a text, also with reference pictures' },
+          { name: 'generate_video', text: 'A clip from a text, also from a first frame' },
+          { name: 'generate_speech', text: 'A recording of a text, with a player in the chat' },
+          { name: 'make_production', text: 'A whole video from one idea: script, cast, storyboard, shots, sound, edit and render' },
+          { name: 'check_production', text: 'The state of a production, and its video when it is ready' },
+        ],
+      },
+      {
+        title: 'Settings',
+        lede: 'An admin sets them once. Each user can enter their own Looptake key in the chat controls.',
+        head: ['Valve', 'Use'],
+        rows: [
+          { name: 'image_model, video_model, speech_model', text: 'A model ID of your Looptake. Empty takes its default' },
+          { name: 'draft', text: 'The lowest and cheapest quality, to try things' },
+          { name: 'max_wait_minutes', text: 'How long the chat waits for one result' },
+        ],
+      },
+    ],
+    example: {
+      title: 'Example: from an idea to a clip in one chat',
+      lede: 'Each step is one message.',
+      steps: [
+        { title: 'Ask for a picture', body: 'Make a photo of a green mug on a wet stone, for a phone screen.' },
+        { title: 'Turn it into a clip', body: 'Use that picture as the first frame. Steam rises and the camera moves in slowly.' },
+        { title: 'Add a voice', body: 'Speak this line in a warm voice: Fresh beans every morning.' },
+      ],
+    },
+    limits: [
+      'Jobs take the credits of your plan, as in the app. Your own server has no limits.',
+      'The chat model must support function calling.',
+      'The tool does not run in the Tool Sandbox of Open WebUI, which has no HTTP package.',
+    ],
+  },
 ];
