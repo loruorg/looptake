@@ -1,0 +1,37 @@
+---
+/** A legal text from `src/content/legal`. English only, with the date of its last edit. */
+import Base from '../../layouts/Base.astro';
+import Section from '../Section.astro';
+import PageHero from '../PageHero.astro';
+import { webPageSchema } from '../../lib/schema';
+
+interface Props {
+  readonly path: '/privacy' | '/terms';
+  readonly heading: string;
+  /** The `<title>`. */
+  readonly title: string;
+  readonly description: string;
+  /** `YYYY-MM-DD`, from the frontmatter of the text. */
+  readonly updated: string;
+}
+
+const { path, heading, title, description, updated } = Astro.props;
+const label = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(
+  new Date(`${updated}T00:00:00Z`),
+);
+---
+
+<Base title={title} description={description} crumbs={[]} schema={[webPageSchema(heading, description, path)]}>
+  <PageHero title={heading}>
+    <p class="lt-dim lt-legal-date">Last updated <time datetime={updated}>{label}</time></p>
+  </PageHero>
+  <Section narrow tight>
+    <div class="lt-prose"><slot /></div>
+  </Section>
+</Base>
+
+<style>
+  .lt-legal-date {
+    margin: 0;
+  }
+</style>

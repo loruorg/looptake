@@ -21,7 +21,6 @@ import {
   CLI_PACKAGE,
   COMPANY_NAME,
   CONTACT_EMAIL,
-  INVOICE_RETENTION_YEARS,
   MCP_PACKAGE,
   MCP_URL,
   MEDIA_RETENTION,
@@ -210,15 +209,15 @@ const GROUPS: readonly Group[] = [
       },
       {
         q: 'Do you train models on my content?',
-        a: 'No. We do not, and our model providers are contracted not to.',
+        a: 'No.',
       },
       {
         q: 'How long are my videos kept?',
-        a: `Media is kept ${MEDIA_RETENTION}. Paid invoices are kept ${INVOICE_RETENTION_YEARS} years, as tax law requires.`,
+        a: `Media is kept ${MEDIA_RETENTION}.`,
       },
       {
         q: 'Is my data private?',
-        a: `Each team's data is isolated at the database level, and connection keys are encrypted at rest. On your own server, the database, the media and the keys never leave it. See the [privacy notice](/privacy), or write to ${SUPPORT_CONTACT_EMAIL}.`,
+        a: `Each team's data is isolated at the database level, and connection keys are encrypted at rest. On your own server, the database, the media and the keys never leave it. See the [privacy policy](/privacy), or write to ${SUPPORT_CONTACT_EMAIL}.`,
       },
       {
         q: 'Who runs Looptake?',
