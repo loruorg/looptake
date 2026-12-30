@@ -1,8 +1,7 @@
-//! Transactional email: through the Cloudflare email worker (`workers/email`) or an SMTP server.
+//! Transactional email: through Cloudflare Email Sending (Looptake Cloud) or an SMTP server.
 //! [`MailTransport::from_env`] picks one; with neither, mail is logged and dropped.
 //!
-//! `POST {base}/send` with a bearer token and `{to, subject, text, html?, replyTo?}`. The worker
-//! answers `202` on success. Retries belong to the job queue, so the client makes one attempt.
+//! Retries belong to the job queue, so each client makes one attempt.
 
 use std::collections::VecDeque;
 use std::fmt;
@@ -17,7 +16,7 @@ use crate::secret::ApiKey;
 
 const PROVIDER: &str = "email";
 
-/// The longest subject the worker accepts.
+/// The longest subject we send.
 pub const MAX_SUBJECT_CHARS: usize = 200;
 
 /// One message.
@@ -34,7 +33,7 @@ pub struct EmailMessage {
 }
 
 impl EmailMessage {
-    /// The checks the worker makes, so a bad message fails here and is not retried.
+    /// Checks a message before it leaves, so a bad one fails here and is not retried.
     pub fn validate(&self) -> ProviderResult<()> {
         let refuse = |message: &str| ProviderError::Rejected {
             provider: PROVIDER,
@@ -60,7 +59,7 @@ impl EmailMessage {
     }
 }
 
-/// The same shape test the email worker applies.
+/// Whether `value` has the shape of an address.
 #[must_use]
 pub fn looks_like_address(value: &str) -> bool {
     let Some((local, domain)) = value.split_once('@') else {
@@ -88,50 +87,67 @@ pub trait Mailer: Send + Sync + fmt::Debug {
     }
 }
 
-/// The real client.
-pub struct HttpMailer {
+/// Looptake Cloud's sender. Another instance sends through its own SMTP server.
+const CLOUD_FROM: &str = "Looptake <hello@looptake.com>";
+/// Where answers to Looptake Cloud's mail go, unless a message says otherwise.
+const CLOUD_REPLY_TO: &str = "support@looptake.com";
+
+/// Cloudflare Email Sending, with a token that can do nothing else.
+pub struct CloudflareMailer {
     transport: HttpTransport,
     url: String,
     token: ApiKey,
 }
 
-impl fmt::Debug for HttpMailer {
+impl fmt::Debug for CloudflareMailer {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("HttpMailer")
-            .field("url", &self.url)
-            .finish_non_exhaustive()
+        f.debug_struct("CloudflareMailer").finish_non_exhaustive()
     }
 }
 
-impl HttpMailer {
-    /// `base` is `LOOPTAKE_EMAIL_URL`; `/send` is appended.
+impl CloudflareMailer {
+    /// A client for `account`, at Cloudflare's API.
     #[must_use]
-    pub fn new(transport: HttpTransport, base: &str, token: ApiKey) -> Self {
+    pub fn new(transport: HttpTransport, account: &str, token: ApiKey) -> Self {
+        Self::at("https://api.cloudflare.com", transport, account, token)
+    }
+
+    fn at(base: &str, transport: HttpTransport, account: &str, token: ApiKey) -> Self {
         Self {
             transport: transport.with_retry(RetryPolicy::never()),
-            url: format!("{}/send", base.trim_end_matches('/')),
+            url: format!("{base}/client/v4/accounts/{account}/email/sending/send"),
             token,
         }
     }
 }
 
 #[async_trait]
-impl Mailer for HttpMailer {
+impl Mailer for CloudflareMailer {
     async fn send(&self, message: &EmailMessage) -> ProviderResult<()> {
         message.validate()?;
+        let mut body = serde_json::json!({
+            "from": CLOUD_FROM,
+            "to": message.to,
+            "reply_to": message.reply_to.as_deref().unwrap_or(CLOUD_REPLY_TO),
+            "subject": message.subject,
+            "text": message.text,
+        });
+        if let Some(html) = &message.html {
+            body["html"] = serde_json::json!(html);
+        }
         self.transport
             .send(PROVIDER, |client| {
                 client
                     .post(&self.url)
                     .bearer_auth(self.token.expose())
-                    .json(message)
+                    .json(&body)
             })
             .await
             .map(|_| ())
     }
 }
 
-/// Used when `LOOPTAKE_EMAIL_URL` is unset: logs and drops.
+/// Used when no transport is set: logs and drops.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct LogMailer;
 
@@ -153,9 +169,9 @@ impl Mailer for LogMailer {
     }
 }
 
-/// The worker's mail service: `POST {LOOPTAKE_EMAIL_URL}/send` with this bearer token.
-pub const ENV_EMAIL_URL: &str = "LOOPTAKE_EMAIL_URL";
-pub const ENV_EMAIL_TOKEN: &str = "LOOPTAKE_EMAIL_TOKEN";
+/// The Cloudflare account that sends, and a token of it that may only send email.
+pub const ENV_CLOUDFLARE_ACCOUNT_ID: &str = "LOOPTAKE_CLOUDFLARE_ACCOUNT_ID";
+pub const ENV_CLOUDFLARE_EMAIL_TOKEN: &str = "LOOPTAKE_CLOUDFLARE_EMAIL_TOKEN";
 /// An SMTP server: `smtps://user:password@host:465`, or `smtp://user:password@host:587`, which must
 /// offer STARTTLS.
 pub const ENV_SMTP_URL: &str = "LOOPTAKE_SMTP_URL";
@@ -166,8 +182,8 @@ pub const ENV_SMTP_FROM: &str = "LOOPTAKE_SMTP_FROM";
 /// a verified address only when mail can reach it.
 #[derive(Debug, Clone)]
 pub enum MailTransport {
-    /// The Cloudflare email worker (`workers/email`).
-    Http { url: String, token: ApiKey },
+    /// Cloudflare Email Sending.
+    Cloudflare { account: String, token: ApiKey },
     /// An SMTP server. The URL carries the password, so it is an [`ApiKey`].
     Smtp { url: ApiKey, from: String },
 }
@@ -186,14 +202,15 @@ impl MailTransport {
                 .map(|value| value.trim().to_owned())
                 .filter(|value| !value.is_empty())
         };
-        match (read(ENV_EMAIL_URL), read(ENV_SMTP_URL)) {
+        match (read(ENV_CLOUDFLARE_ACCOUNT_ID), read(ENV_SMTP_URL)) {
             (Some(_), Some(_)) => Err(ProviderError::Config(
-                "set LOOPTAKE_EMAIL_URL or LOOPTAKE_SMTP_URL, not both",
+                "set LOOPTAKE_CLOUDFLARE_ACCOUNT_ID or LOOPTAKE_SMTP_URL, not both",
             )),
-            (Some(url), None) => Ok(Some(Self::Http {
-                url,
-                token: ApiKey::new(read(ENV_EMAIL_TOKEN).unwrap_or_default())
-                    .map_err(|_| ProviderError::Config("LOOPTAKE_EMAIL_TOKEN is required"))?,
+            (Some(account), None) => Ok(Some(Self::Cloudflare {
+                account,
+                token: ApiKey::new(read(ENV_CLOUDFLARE_EMAIL_TOKEN).unwrap_or_default()).map_err(
+                    |_| ProviderError::Config("LOOPTAKE_CLOUDFLARE_EMAIL_TOKEN is required"),
+                )?,
             })),
             (None, Some(url)) => {
                 let from = read(ENV_SMTP_FROM)
@@ -239,9 +256,9 @@ impl MailTransport {
         entropy: std::sync::Arc<dyn looptake_core::Entropy>,
     ) -> ProviderResult<std::sync::Arc<dyn Mailer>> {
         Ok(match self {
-            Self::Http { url, token } => std::sync::Arc::new(HttpMailer::new(
+            Self::Cloudflare { account, token } => std::sync::Arc::new(CloudflareMailer::new(
                 HttpTransport::with_default_client(entropy)?,
-                &url,
+                &account,
                 token,
             )),
             Self::Smtp { url, from } => std::sync::Arc::new(SmtpMailer::new(&url, &from)?),
@@ -771,15 +788,23 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn the_http_mailer_posts_to_send_with_the_bearer_token() {
-        use wiremock::matchers::{header, method, path};
+    async fn the_cloud_sends_from_the_root_domain_with_its_token() {
+        use wiremock::matchers::{body_partial_json, header, method, path};
         use wiremock::{Mock, MockServer, ResponseTemplate};
 
         let server = MockServer::start().await;
         Mock::given(method("POST"))
-            .and(path("/send"))
+            .and(path("/client/v4/accounts/acc/email/sending/send"))
             .and(header("authorization", "Bearer secret"))
-            .respond_with(ResponseTemplate::new(202))
+            .and(body_partial_json(serde_json::json!({
+                "from": "Looptake <hello@looptake.com>",
+                "to": "a@b.test",
+                "reply_to": "support@looptake.com",
+                "subject": "Confirm your email",
+            })))
+            .respond_with(
+                ResponseTemplate::new(200).set_body_json(serde_json::json!({ "success": true })),
+            )
             .expect(1)
             .mount(&server)
             .await;
@@ -788,11 +813,8 @@ mod tests {
             reqwest::Client::new(),
             std::sync::Arc::new(looptake_core::SeededEntropy::for_tests(7)),
         );
-        let mailer = HttpMailer::new(
-            transport,
-            &format!("{}/", server.uri()),
-            ApiKey::new("secret").expect("key"),
-        );
+        let token = ApiKey::new("secret").expect("key");
+        let mailer = CloudflareMailer::at(&server.uri(), transport, "acc", token);
         mailer
             .send(&templates::verify_email("a@b.test", "https://x.test/v"))
             .await
@@ -814,7 +836,8 @@ mod tests {
                 reqwest::Client::new(),
                 std::sync::Arc::new(looptake_core::SeededEntropy::for_tests(7)),
             );
-            let mailer = HttpMailer::new(transport, &server.uri(), ApiKey::new("t").expect("key"));
+            let token = ApiKey::new("t").expect("key");
+            let mailer = CloudflareMailer::at(&server.uri(), transport, "acc", token);
             let error = mailer
                 .send(&templates::verify_email("a@b.test", "https://x.test/v"))
                 .await
