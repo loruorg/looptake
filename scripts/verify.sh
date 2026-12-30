@@ -17,6 +17,7 @@ run "env docs"        node scripts/check-env-docs.mjs
 run "catalog"         node scripts/sync-catalog.mjs --check
 run "lab library"     node scripts/sync-lab-library.mjs --check
 run "agent guide"     node packages/cli/scripts/copy-instructions.mjs --check
+run "templates"       node scripts/sync-templates.mjs --check
 run "key facts"       node scripts/sync-key-facts.mjs --check
 run "npm cli tests"   bash -c 'cd packages/cli && node --test'
 run "mcp tests"       bash -c 'cd packages/mcp && node --test'

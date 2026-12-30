@@ -288,6 +288,17 @@ pub fn element_kind_values() -> PossibleValuesParser {
     )
 }
 
+/// Every production template, from `looptake_core`.
+#[must_use]
+pub fn production_templates() -> PossibleValuesParser {
+    PossibleValuesParser::new(
+        looptake_core::production::template::all()
+            .iter()
+            .map(|template| template.id.as_str())
+            .collect::<Vec<_>>(),
+    )
+}
+
 /// Every view an element image can show, from `looptake_core`.
 #[must_use]
 pub fn element_view_values() -> PossibleValuesParser {

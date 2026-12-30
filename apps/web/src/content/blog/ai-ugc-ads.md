@@ -13,7 +13,7 @@ draft: false
 
 To make AI UGC ads, test the claim as a text-on-screen video, then write a four-beat script (situation, turn, demonstration, ask) for a 25 second 9:16 video: 150 words per minute x 25 seconds = about 60 words. Render it with a generated presenter, never shown as a real customer, add the AI label where the platform requires it, and judge it on platform metrics.
 
-If you run paid social for a store or an app, every new angle on TikTok or Meta needs another creator, another brief and another week of waiting. AI UGC ads let you test a sentence of copy without booking anyone.
+If you run paid social for a store or an app, every new angle on TikTok or Meta needs another creator, another brief and another week of waiting. AI UGC ads let you test a sentence of copy without booking anyone. The free [UGC brief template](/templates/ugc-brief) works for both.
 
 By the end, you'll have made one AI UGC ad from a single sentence, labeled it as AI-generated, posted it, and read the first results in your ad account.
 
@@ -84,7 +84,7 @@ You make an AI UGC ad by moving one sentence through seven steps: test the claim
 
 6. Check captions and music, then schedule. Watch the render with the sound on. Confirm the captions match the spoken words and the music sits under the voice.
 
- Turn on the platform's AI-generated content label where the platform requires it, and never frame the presenter as a real customer. Then schedule from Calendar. Scheduling uses no credits, so your balance should not move.
+ Turn on the platform's AI-generated content label where the platform requires it, and never frame the presenter as a real customer. Then schedule from Calendar. Scheduling uses no credits.
 
 7. Plan variants. Reuse the same script and change one element per variant, using one of these setups:
 

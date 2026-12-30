@@ -256,11 +256,14 @@ impl ChatProvider for Gateway {
             .model_for(ModelRole::for_task(request.task))
             .ok_or(NO_ROUTE)?;
         let routes = self.router.chat_routes(&model, self.team);
-        let (reply, _) = first_ok(&routes, |route| async move {
+        let call = first_ok(&routes, |route| async move {
             let chat = route.connection.adapter.chat().ok_or(NO_ROUTE)?;
             chat.complete(&route.upstream, request).await
-        })
-        .await?;
+        });
+        let traces = &self.router.traces;
+        let (reply, _) = traces
+            .call(request.task, call, |(reply, _)| (&reply.model, reply.usage))
+            .await?;
         Ok(reply)
     }
 
@@ -269,11 +272,14 @@ impl ChatProvider for Gateway {
             .model_for(ModelRole::for_task(request.task))
             .ok_or(NO_ROUTE)?;
         let routes = self.router.chat_routes(&model, self.team);
-        let (reply, _) = first_ok(&routes, |route| async move {
+        let call = first_ok(&routes, |route| async move {
             let chat = route.connection.adapter.chat().ok_or(NO_ROUTE)?;
             chat.complete_json(&route.upstream, request).await
-        })
-        .await?;
+        });
+        let traces = &self.router.traces;
+        let (reply, _) = traces
+            .call(request.task, call, |(reply, _)| (&reply.model, reply.usage))
+            .await?;
         Ok(reply)
     }
 }

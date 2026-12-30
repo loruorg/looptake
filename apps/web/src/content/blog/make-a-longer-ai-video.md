@@ -49,8 +49,6 @@ Then find what one run of your model produces. The model picker lists the longes
 
 Divide your target by the model's limit to count shots. On an 8 second model, a 30 second video needs at least four shots (30 / 8 = 3.75). On a 15 second model it needs two.
 
-Pick a plan last. According to [Looptake's pricing page](/pricing), 
-
 Cost grows with length. On the same model and tier, a 60 second video costs about twice a 30 second one. Every job shows its credits before it runs, so check the number for both lengths on [pricing](/pricing).
 
 ## How to make a longer AI video: step by step
@@ -67,7 +65,7 @@ For a long take, set the duration in the Video tool on a model that goes to 30 s
 
 For chained clips, each clip starts on the last frame of the one before, so the joins don't show. Each link can use a different model. Attach a [character sheet as a reference](/blog/character-set-prop-sheets) to every link to slow the drift.
 
-For a sequence of shots, you plan the cuts, and viewers read the cuts as a story. The [multi-shot guide](/blog/multi-shot-ai-video) shows how to write the shot list.
+For a sequence of shots, you plan the cuts, and viewers read the cuts as a story. The [multi-shot guide](/blog/multi-shot-ai-video) shows how to write the shot list, and the free [shot list template](/templates/shot-list) gives you the columns.
 
 ### The steps
 
@@ -140,7 +138,7 @@ Split the script into 5 to 10 second shots and generate each one, extending from
 
 ### How long can one AI video clip be?
 
-In Looptake, most video models stop at 8 to 15 seconds, and three go to 30. To go past that, use a clip's last frame as the first frame of the next.
+In Looptake, most video models stop at 8 to 15 seconds, and some go to 30. To go past that, use a clip's last frame as the first frame of the next.
 
 ### Can I make a 60 second AI video?
 

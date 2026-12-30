@@ -38,6 +38,10 @@ const start = `mkdir looptake && cd looptake
 curl -O ${COMPOSE_URL}
 docker compose up -d`;
 
+const signup = `export LOOPTAKE_API_BASE=http://localhost:8080/api/v1
+npx looptake signup --email you@example.com
+npx looptake check`;
+
 const health = `curl http://localhost:8080/health    # ok
 docker compose logs -f looptake`;
 
@@ -246,6 +250,7 @@ const CLOUD = [
       An S3-compatible bucket. The compose file brings MinIO. Cloud models need a bucket the
       internet can reach.
     </li>
+    <li>Node 22 on any computer, only for the CLI (<code>npx looptake</code>). A browser works too.</li>
   </ul>
   <p>
     The image <a href={IMAGE_PAGE}><code>{IMAGE}</code></a> is for linux/amd64 and linux/arm64.
@@ -268,7 +273,12 @@ const CLOUD = [
     After the first account, sign-up is closed. Invite people from Settings, Team. To let anyone
     sign up, or anyone with an email at your domains, change Settings, Sign-up.
   </p>
-  <p>Compose starts two services. The migrations run before the server starts.</p>
+  <p>
+    With no browser, for example when an agent sets up the server, <code>looptake signup</code> makes that account and
+    an API key with every scope. It stores the key for the next commands and writes the password to a file.
+  </p>
+  <Code code={signup} lang="bash" title="Shell" />
+  <p>Compose starts these services. The migrations run before the server starts.</p>
   <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Compose services">
     <table class="lt-table">
       <thead>

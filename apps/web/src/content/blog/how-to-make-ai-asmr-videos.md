@@ -19,7 +19,7 @@ You will finish with one checked, labeled clip on your calendar and a prompt you
 
 ## Key takeaways
 
-- Per [Looptake's pricing](/pricing), a clip costs its length times the price per second on its model page.
+- A clip costs its length times the price per second of the model. [What AI video costs](/ai-video-cost) shows the range.
 - Pick cutting, tapping and pouring triggers, and drop clips whose whispers or mouth sounds ring false.
 - Vary each clip, because [YouTube's monetization policy](https://support.google.com/youtube/answer/1311392) treats mass-produced or repetitive content as a risk.
 - An AI clip is not a recording, so it may not trigger the response for every viewer.

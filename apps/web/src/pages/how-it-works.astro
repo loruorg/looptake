@@ -2,7 +2,7 @@
 /** How Looptake works: the ten stages of a production, what starts one and what takes credits. */
 import FamilyPage from '../components/site/FamilyPage.astro';
 import { examplesOf, type FamilyPage as Page } from '../data/family';
-import { FORMAT_COUNT } from '../data/formats';
+import { PROMPT_FORMAT_COUNT } from '../data/formats';
 import { clipsOf } from '../data/showcase';
 
 const page: Page = {
@@ -25,7 +25,7 @@ const page: Page = {
         { title: 'A script', body: 'Paste your own scenes and lines. Looptake keeps them and plans the shots.' },
         { title: 'A video to remake', body: 'Give a link. The new video copies the shape of the old one, not its words.' },
         { title: 'A long video', body: 'A podcast or a webinar becomes [short captioned clips](/clip-long-videos).' },
-        { title: 'A list', body: `A CSV with up to 100 prompts makes a batch of short videos in ${FORMAT_COUNT} formats.` },
+        { title: 'A list', body: `A CSV with up to 100 prompts makes a batch of short videos in ${PROMPT_FORMAT_COUNT} formats.` },
       ],
       screen: { src: '/media/app/script.webp', alt: 'The script of a production in Looptake: a logline, a scene in a vault, and two lines with the speaker and the tone' },
     },

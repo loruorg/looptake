@@ -159,7 +159,7 @@ export async function resolveAuth({ key, base } = {}) {
 
 export function requireKey(auth) {
   if (auth.apiKey) return auth.apiKey;
-  throw authError('no API key', 'Run `looptake login`, or set LOOPTAKE_API_KEY in the environment.');
+  throw authError('no API key. Run `looptake check` to see how to get one', 'Or run `looptake login`, or set LOOPTAKE_API_KEY.');
 }
 
 const stripTrailingSlash = (url) => url.replace(/\/+$/, '');

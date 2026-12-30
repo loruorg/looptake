@@ -53,6 +53,11 @@ const OPEN_METHODS: [&str; 5] = [
     "tools/list",
 ];
 
+/// What `/mcp` says to a call without a valid credential.
+const SIGN_IN: &str = "This call needs a sign-in. An MCP client opens the browser for it (OAuth, on \
+     every plan). Or send an API key as `Authorization: Bearer lt_live_...`. See \
+     https://looptake.com/developers/docs/mcp.md";
+
 /// What `tools/list` lists for without a credential: every scope an API key may hold. Admin tools
 /// are only on `/mcp/admin`, which stays closed.
 static KEY_SCOPES: LazyLock<ScopeSet> = LazyLock::new(|| {
@@ -72,6 +77,16 @@ pub struct Registry {
     pub admin_instructions: String,
     pub tools: Vec<Tool>,
     pub admin_tools: Vec<Tool>,
+    pub endpoints: Vec<Endpoint>,
+}
+
+/// An endpoint of the published API and the names that it takes. See [`crate::unknown`].
+#[derive(Debug, Clone, serde::Deserialize)]
+pub struct Endpoint {
+    pub method: String,
+    pub path: String,
+    pub query: Vec<String>,
+    pub body: Vec<String>,
 }
 
 #[derive(Debug, Clone, serde::Deserialize)]
@@ -204,7 +219,20 @@ fn unauthorized(state: &AppState, surface: Surface, presented: bool) -> Response
         }
         Surface::Admin => "Bearer realm=\"looptake\"".to_owned(),
     };
-    let mut response = ApiError::Unauthorized.into_response();
+    let mut response = match surface {
+        Surface::User => (
+            StatusCode::UNAUTHORIZED,
+            axum::Json(crate::error::ErrorBody {
+                success: false,
+                error: crate::error::ErrorDetail {
+                    kind: looptake_core::ApiErrorType::Unauthorized,
+                    message: SIGN_IN.to_owned(),
+                },
+            }),
+        )
+            .into_response(),
+        Surface::Admin => ApiError::Unauthorized.into_response(),
+    };
     if let Ok(value) = HeaderValue::from_str(&challenge) {
         response
             .headers_mut()
@@ -268,21 +296,32 @@ fn missing_word(auth: &Auth, tool: &Tool) -> Option<OAuthScope> {
     OAuthScope::granting(scope).filter(|word| !grant.words.contains(word))
 }
 
+/// Whether a call of this message needs no credential: a tool on one of the public lists (models,
+/// apps, effects, camera moves). The REST endpoint behind it takes no key either.
+fn calls_a_public_tool(message: &Value) -> bool {
+    message["method"] == "tools/call"
+        && REGISTRY.tools.iter().any(|tool| {
+            message["params"]["name"] == tool.name.as_str()
+                && tool.scope == "any"
+                && tool.routes.iter().all(|route| route.path != "/me")
+        })
+}
+
 /// A POST to `/mcp` without a credential. [`OPEN_METHODS`] are answered, and `tools/list` lists the
-/// tools of a key with every scope. Anything else gets the 401 that starts the OAuth sign-in.
-fn without_credential(state: &AppState, headers: &HeaderMap, body: &[u8]) -> Response {
+/// tools of a key with every scope. The tools on public lists run. Anything else gets the 401 that
+/// starts the OAuth sign-in.
+async fn without_credential(state: &AppState, headers: &HeaderMap, body: &[u8]) -> Response {
     let message: Value = serde_json::from_slice(body).unwrap_or(Value::Null);
+    let public_call = calls_a_public_tool(&message);
     let Some(method) = message
         .get("method")
         .and_then(Value::as_str)
-        .filter(|method| OPEN_METHODS.contains(method))
+        .filter(|method| public_call || OPEN_METHODS.contains(method))
     else {
         return unauthorized(state, Surface::User, false);
     };
-    let decision = state.limiter.check(
-        Group::Default,
-        &crate::routes::bucket_key(headers, state, Group::Default),
-    );
+    let bucket = crate::routes::bucket_key(headers, state, Group::Default);
+    let decision = state.limiter.check(Group::Default, &bucket);
     if !decision.allowed {
         return rate_limited(&decision);
     }
@@ -299,11 +338,18 @@ fn without_credential(state: &AppState, headers: &HeaderMap, body: &[u8]) -> Res
                     params,
                     modern,
                 };
-                call.finish(
-                    state,
-                    Surface::User,
-                    call.answer(state, Surface::User, &KEY_SCOPES),
-                )
+                let answer = if public_call {
+                    let surface = Surface::User;
+                    match self::call(state, None, headers, params, surface, &KEY_SCOPES, &bucket)
+                        .await
+                    {
+                        Ok(result) => rpc_result(id, &result),
+                        Err(message) => rpc_error(id, -32602, &message),
+                    }
+                } else {
+                    call.answer(state, Surface::User, &KEY_SCOPES)
+                };
+                call.finish(state, Surface::User, answer)
             }
         },
     };
@@ -314,7 +360,7 @@ fn without_credential(state: &AppState, headers: &HeaderMap, body: &[u8]) -> Res
 async fn handle(state: &AppState, headers: &HeaderMap, body: &[u8], surface: Surface) -> Response {
     let Some(bearer) = authorization(headers) else {
         return match surface {
-            Surface::User => without_credential(state, headers, body),
+            Surface::User => without_credential(state, headers, body).await,
             Surface::Admin => unauthorized(state, surface, false),
         };
     };
@@ -414,7 +460,17 @@ async fn handle(state: &AppState, headers: &HeaderMap, body: &[u8], surface: Sur
                 decision.write_headers(response.headers_mut());
                 return response;
             }
-            match call(state, &bearer, headers, &params, surface, &scopes, &bucket).await {
+            match call(
+                state,
+                Some(&bearer),
+                headers,
+                &params,
+                surface,
+                &scopes,
+                &bucket,
+            )
+            .await
+            {
                 Ok(result) => rpc_result(&id, &result),
                 Err(message) => rpc_error(&id, -32602, &message),
             }
@@ -571,7 +627,7 @@ fn tool_result(payload: &Value, is_error: bool) -> Value {
 /// is an `Ok` tool result with `isError`.
 async fn call(
     state: &AppState,
-    bearer: &HeaderValue,
+    bearer: Option<&HeaderValue>,
     headers: &HeaderMap,
     params: &Value,
     surface: Surface,
@@ -700,7 +756,7 @@ fn build_request(
     tool: &Tool,
     route: &ToolRoute,
     args: &Map<String, Value>,
-    bearer: &HeaderValue,
+    bearer: Option<&HeaderValue>,
     headers: &HeaderMap,
     state: &AppState,
     bucket: &str,
@@ -760,12 +816,14 @@ fn build_request(
     let mut builder = http::Request::builder()
         .method(method)
         .uri(&path)
-        .header(header::AUTHORIZATION, bearer.clone())
         .header(header::USER_AGENT, "looptake-mcp-hosted")
         // What lets an OAuth token through to the handler, and the bucket it counts against.
         .extension(ViaMcp {
             bucket: bucket.to_owned(),
         });
+    if let Some(bearer) = bearer {
+        builder = builder.header(header::AUTHORIZATION, bearer.clone());
+    }
     for forwarded in ["x-forwarded-for", "x-real-ip", "x-request-id"] {
         if let Some(value) = headers.get(forwarded) {
             builder = builder.header(forwarded, value.clone());
@@ -1201,6 +1259,43 @@ mod tests {
             .post_anonymous("/mcp/admin", initialize_call())
             .await;
         assert_eq!(admin_init.status, 401);
+    }
+
+    #[tokio::test]
+    async fn the_public_lists_need_no_key_and_say_what_they_take() {
+        let harness = Harness::new().await;
+        let call = |name: &str, arguments: Value| {
+            rpc_call(
+                "tools/call",
+                &json!({ "name": name, "arguments": arguments }),
+            )
+        };
+        let models = harness
+            .post_anonymous(
+                "/mcp",
+                call("looptake_list_models", json!({ "kind": "video" })),
+            )
+            .await;
+        assert_eq!(models.status, 200, "{}", models.body());
+        let result = &models.body()["result"];
+        assert!(result.get("isError").is_none(), "{result}");
+        assert!(result["structuredContent"]["data"]["models"].is_array());
+
+        let wrong = harness
+            .post_anonymous(
+                "/mcp",
+                call("looptake_list_models", json!({ "type": "video" })),
+            )
+            .await;
+        let message = wrong.body()["result"]["structuredContent"]["error"]["message"].to_string();
+        assert!(message.contains("`kind`"), "{message}");
+
+        let me = harness
+            .post_anonymous("/mcp", call("looptake_get_me", json!({})))
+            .await;
+        assert_eq!(me.status, 401);
+        let message = me.body()["error"]["message"].to_string();
+        assert!(message.contains("sign-in"), "{message}");
     }
 
     #[tokio::test]

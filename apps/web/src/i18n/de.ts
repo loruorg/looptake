@@ -178,7 +178,7 @@ export const de: Dict = {
       },
       {
         label: 'Vergleich',
-        links: ['Higgsfield-Alternative', 'Vergleiche', 'Alternativen', 'Bestenlisten', 'Nach Branche'],
+        links: ['Higgsfield-Alternative', 'Vergleiche', 'Alternativen', 'Bestenlisten', 'Open-Source-Tools', 'Nach Branche'],
       },
       {
         label: 'Entwickler',
@@ -411,7 +411,7 @@ export const de: Dict = {
     parallelSeat: 'Jobs gleichzeitig: {n} pro Platz, bis {max}',
     seats: '{min} bis {max} Plätze',
     features: {
-      free: ['Jedes Modell', 'Wasserzeichen auf Exporten', 'Keine API-Schlüssel'],
+      free: ['Jedes Modell', 'Wasserzeichen auf Exporten', 'MCP mit deiner Anmeldung, keine API-Schlüssel'],
       paid: ['Kommerzielle Nutzung, kein Wasserzeichen', 'API, MCP und CLI', 'Eigene Anbieter-Schlüssel', 'Posten über ViceVox'],
       team: ['Ein gemeinsamer Credit-Pool', 'Rollen und Freigaben', 'White Label'],
       scale: ['Bevorzugte Warteschlange', 'Ungenutzte Credits des ersten Monats werden einmal übertragen'],
@@ -437,7 +437,7 @@ export const de: Dict = {
     },
     example: {
       title: 'Was eine Folge kostet',
-      text: 'Ein Beispiel: eine Folge von 40 Sekunden mit {shots} Einstellungen. Jede Einstellung braucht ein erstes Bild in 1K ({image} Credits) und ein 5-Sekunden-Video in 720p mit Ton ({short} Credits). Ein Take pro Einstellung kostet also {total} Credits. {plan} hat {credits} Credits im Monat, genug für etwa {count} solche Folgen. Skript, Stimmen und Musik kosten auch Credits.',
+      text: 'Ein Beispiel: eine Folge von 40 Sekunden mit {shots} Einstellungen. Jede Einstellung braucht ein erstes Bild in 1K ({image} Credits) und ein 5-Sekunden-Video in 720p mit Ton ({short} Credits). Ein Take pro Einstellung kostet also {total} Credits. {plan} hat {credits} Credits im Monat, genug für etwa {count} solche Folgen. Stimmen und Musik kosten auch Credits.',
     },
     faqTitle: 'Fragen zu den Preisen',
     faq: [

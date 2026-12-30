@@ -13,7 +13,7 @@ draft: false
 
 An AI character sheet is one generated image of your recurring presenter or mascot: full body front and back plus a face close-up, on a mid-gray background without text. Save it once and attach it to every run as a labeled reference, so the same face and outfit appear in every still and clip. Set and prop sheets do the same for a place and a product.
 
-If you run a faceless channel or post as a solo creator, your presenter or mascot probably looks like a different person in every TikTok, Reel and Short. Viewers can't tell the posts come from one channel. An AI character sheet fixes that with one reference you make once and reuse.
+If you run a faceless channel or post as a solo creator, your presenter or mascot probably looks like a different person in every TikTok, Reel and Short. Viewers can't tell the posts come from one channel. An AI character sheet fixes that with one reference you make once and reuse. For a story with several people, see [consistent characters in AI video](/use-cases/consistent-characters), and keep their facts in a [series bible](/templates/series-bible).
 
 The workflow has four parts: you write one sheet prompt, generate the sheet, reuse it in scene stills and 9:16 clips, and check that the face held.
 

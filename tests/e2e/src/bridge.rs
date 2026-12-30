@@ -2558,7 +2558,19 @@ impl looptake_worker::ports::NotifyStore for Bridge {
         Ok(looptake_worker::ports::Audience {
             recipients,
             sender: looptake_worker::jobs::email::sender_for(branding.as_ref()),
+            active: true,
         })
+    }
+
+    async fn nudge(
+        &self,
+        _team: looptake_core::TeamId,
+        _user: looptake_core::UserId,
+        event: looptake_db::notifications::Event,
+        _at: chrono::DateTime<chrono::Utc>,
+        _entropy: &dyn looptake_core::Entropy,
+    ) -> WorkerResult<Option<String>> {
+        Ok(Some(event.as_str().to_owned()))
     }
 }
 

@@ -1,6 +1,10 @@
-# Search engines, AI assistants and coding agents may read every page.
+# Search engines, AI assistants and coding agents may read every page and its Markdown copy (.md).
 # The index for agents: https://looptake.com/llms.txt
+# The API is described in https://looptake.com/openapi/v1.json. Its addresses are calls, not pages.
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /go/
+Disallow: /app/*?
 
 Sitemap: https://looptake.com/sitemap-index.xml

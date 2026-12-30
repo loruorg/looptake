@@ -183,6 +183,7 @@ export const ptBr: Dict = {
           'Comparações',
           'Alternativas',
           'Guias dos melhores',
+          'Ferramentas open source',
           'Por setor',
         ],
       },
@@ -417,7 +418,7 @@ export const ptBr: Dict = {
     parallelSeat: 'Trabalhos ao mesmo tempo: {n} por assento, até {max}',
     seats: 'De {min} a {max} assentos',
     features: {
-      free: ['Todo modelo', 'Marca d’água nas exportações', 'Sem chaves de API'],
+      free: ['Todo modelo', 'Marca d’água nas exportações', 'MCP com o seu login, sem chaves de API'],
       paid: ['Uso comercial, sem marca d’água', 'API, MCP e CLI', 'Suas próprias chaves de provedor', 'Publicação pelo ViceVox'],
       team: ['Um pool de créditos compartilhado', 'Funções e aprovações', 'White label'],
       scale: ['Fila prioritária', 'Créditos não usados do primeiro mês passam uma vez'],
@@ -443,7 +444,7 @@ export const ptBr: Dict = {
     },
     example: {
       title: 'Quanto custa um episódio',
-      text: 'Um exemplo: um episódio de 40 segundos com {shots} tomadas. Cada tomada precisa de um primeiro quadro em 1K ({image} créditos) e de um vídeo de 5 segundos em 720p com som ({short} créditos). Uma tentativa por tomada dá {total} créditos. O {plan} tem {credits} créditos por mês, o bastante para cerca de {count} episódios assim. O roteiro, as vozes e a música também usam créditos.',
+      text: 'Um exemplo: um episódio de 40 segundos com {shots} tomadas. Cada tomada precisa de um primeiro quadro em 1K ({image} créditos) e de um vídeo de 5 segundos em 720p com som ({short} créditos). Uma tentativa por tomada dá {total} créditos. O {plan} tem {credits} créditos por mês, o bastante para cerca de {count} episódios assim. As vozes e a música também usam créditos.',
     },
     faqTitle: 'Perguntas sobre preços',
     faq: [

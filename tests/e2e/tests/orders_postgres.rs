@@ -162,6 +162,22 @@ async fn an_order_is_paid_once_at_its_price_under_row_level_security() {
         "another team sees none of them"
     );
 
+    // A refund takes its month back, once.
+    for left in [2, 2] {
+        store
+            .refund_order(team, second, 2_900, now, ids())
+            .await
+            .expect("refunded");
+        let stored = store.subscription(team).await.expect("read").subscription;
+        assert_eq!(
+            stored.map(|row| row.period_end),
+            plan.period_start
+                .checked_add_months(chrono::Months::new(left))
+        );
+    }
+    let receipts = store.order_receipts(team, 100).await.expect("receipts");
+    assert_eq!(receipts.len(), 2);
+
     // Stripe bills the other team: its paid order waits for a person, and the plan stays.
     let mut stripe = plan;
     stripe.plan = PlanId::Ultra;

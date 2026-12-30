@@ -45,7 +45,8 @@ An AI street interview ad costs least when you test its script in a text-only fo
 
 Text-only formats such as Wall of text, Slideshow and Green screen meme have no generated people. They use no AI media, so a test in one costs only the writing. [Looptake's FAQ](/developers/docs/plans-and-limits) says a failed job costs nothing.
 
-Looptake's [pricing page](/pricing) says a failed job costs nothing. and
+Looptake's [pricing page](/pricing) says a failed job costs nothing. Test the words before you pay for a clip.
+
 Write the question and the claim in Wall of text, Slideshow or Green screen meme, and post it. Render with Presenters only after the text version holds attention.
 
 ## Fix three rules before you write

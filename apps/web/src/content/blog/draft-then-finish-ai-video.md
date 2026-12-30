@@ -42,7 +42,7 @@ Check whether the model takes a seed. According to Looptake's [AI video seed gui
 
 Set your take count before you render. If you plan four drafts and one finish, you pay for four low-tier renders and one final render.
 
-Billing follows the provider. [Looptake's pricing page](/pricing) says that a failed job costs nothing. Read each model's rate on its own page.
+Billing follows the provider. [Looptake's pricing page](/pricing) says that a failed job costs nothing. The most expensive video model costs about ten times the cheapest at 720p, as [our price table](/ai-video-cost) shows. That gap is what a draft saves.
 
 [Looptake's FAQ](/faq) says your plan's credits cover model calls and for language-model writing, so scripts, hooks and captions take credits. Scheduling, posting, editing and analytics use no credits.
 

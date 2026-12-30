@@ -54,12 +54,14 @@ async fn a_key_without_posts_write_is_refused_and_writes_nothing() {
             .bridge
             .queued()
             .iter()
-            // Only what sign-up queues: the brand crawl and the first renewal. Named explicitly, so
-            // anything else on the queue fails the assertion.
+            // Only what sign-up queues: the brand crawl, the first renewal and its two mails. Named
+            // explicitly, so anything else on the queue fails the assertion.
             .all(|job| {
                 job.kind == "brand.analyze" || job.kind == "usage.period"
                     // The sign-up's verification email.
                     || job.kind == "email.send"
+                    // The mail to a new account that makes nothing in its first days.
+                    || (job.kind == "email.notify" && job.payload["event"] == "first_video")
             }),
         "a refused request queued work anyway: {:?}",
         world.bridge.queued()

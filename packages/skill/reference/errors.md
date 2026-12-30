@@ -33,11 +33,15 @@ messages to enumerate accounts. Do not try to infer which part was wrong from th
 
 **Calls that can answer `402 usage_limit_reached`** — the only calls that use the plan:
 
+- `POST /generations` — per language-model call
 - `POST /videos` — per AI still
 - `POST /remix` — per AI still
 - `POST /clips` — per minute of source video
 - `POST /videos/bulk` — per AI still
 - `POST /videos/{id}/edit` — per AI still
+- `POST /generations/{id}/variants` — per language-model call
+- `POST /automations/{id}/generate` — per language-model call
+- `POST /automations/{id}/extend` — per language-model call
 - `POST /influencers` — per influencer
 - `POST /influencers/{id}/videos` — per second of video
 - `POST /content/character-swap` — per render
@@ -54,10 +58,20 @@ messages to enumerate accounts. Do not try to infer which part was wrong from th
 - `POST /content/split-screen` — per render
 - `POST /content/fade-in-video` — per render
 - `POST /content/hook-demo` — per render
+- `POST /brand/analyze` — per language-model call
 - `POST /lab/runs` — per job, at the provider’s price
 - `POST /lab/items/{id}/finish` — per job, at the provider’s price
+- `POST /lab/advise` — per language-model call
+- `POST /lab/compose` — per language-model call
+- `POST /lab/brief` — per language-model call
 - `POST /lab/chains` — per step, at the provider’s price
 - `POST /apps/{id}/runs` — per step, at the provider’s price
+- `POST /looks/from-image` — per language-model call
+- `POST /elements/from-prompt` — per language-model call
+- `POST /elements/from-photos` — per language-model call
+- `POST /elements/from-product` — per language-model call
+- `POST /elements/from-script` — per language-model call
+- `POST /elements/{id}/check` — per language-model call
 - `POST /elements/from-builder` — per job, at the provider’s price
 - `POST /elements/{id}/sheet` — per job, at the provider’s price
 - `POST /elements/{id}/voice/preview` — per job, at the provider’s price

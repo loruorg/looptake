@@ -108,7 +108,7 @@ export async function apiRequest(options) {
   const url = buildUrl(apiBase, path, query);
   const headers = {
     // Both header forms are documented; Authorization is the one proxies already know to redact.
-    Authorization: `Bearer ${apiKey}`,
+    ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
     Accept: 'application/json',
     'User-Agent': userAgent(version),
   };

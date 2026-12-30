@@ -22,7 +22,7 @@ use crate::values::{
     WEBHOOK_EVENTS, approval_filter_values, artefact_kind_values, consent_action_values,
     element_kind_values, element_view_values, format_values, generation_status_values,
     language_tags, model_role_values, network_values, object_from, one_of, post_status_values,
-    provider_kind_values, subject_kind_values, trend_kind_values,
+    production_templates, provider_kind_values, subject_kind_values, trend_kind_values,
 };
 use crate::wait::WaitKind;
 
@@ -2109,7 +2109,7 @@ pub struct StudioArgs<T: Args + Serialize + Clone + std::fmt::Debug> {
     idempotency: IdempotencyArgs,
 }
 
-/// `influencerId` and `name`, on every studio render.
+/// `influencerId`, `name` and `workspaceId`, on every studio render.
 #[derive(Debug, Clone, Args, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StudioCommon {
@@ -2120,6 +2120,10 @@ pub struct StudioCommon {
     /// A name for the piece in the library.
     #[arg(long)]
     name: Option<String>,
+
+    #[command(flatten)]
+    #[serde(flatten)]
+    workspace: WorkspaceArg,
 }
 
 /// The prompt pair the seven generated formats share.
@@ -3158,6 +3162,10 @@ pub struct LabComposeArgs {
     /// With --prompt: what to change in the take.
     #[arg(long, requires = "prompt")]
     notes: Option<String>,
+
+    #[command(flatten)]
+    #[serde(flatten)]
+    workspace: WorkspaceArg,
 }
 
 #[derive(Debug, Clone, Args)]
@@ -3462,8 +3470,8 @@ pub struct ProductionsCreateBody {
     #[arg(long)]
     title: String,
 
-    /// A template id from `productions templates`, such as `micro-drama`.
-    #[arg(long)]
+    /// A template. `productions templates` has the length and the stages of each.
+    #[arg(long, value_parser = production_templates())]
     template: String,
 
     /// The idea in your own words.

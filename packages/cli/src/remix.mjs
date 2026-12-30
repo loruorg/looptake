@@ -95,7 +95,8 @@ function spec(command, path, body, values) {
 function dryRunFor(build) {
   return async (ctx) => {
     const request = build(ctx);
-    return { envelope: { success: true, data: { request } }, human: `POST ${request.path} ${JSON.stringify(request.body).slice(0, 200)}` };
+    const data = { dryRun: true, method: request.method, url: `${ctx.auth.apiBase}${request.path}`, body: request.body };
+    return { envelope: { success: true, data }, human: `POST ${request.path} ${JSON.stringify(request.body).slice(0, 200)}` };
   };
 }
 

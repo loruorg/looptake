@@ -1840,12 +1840,25 @@ pub struct Audience {
     pub recipients: Vec<looptake_db::notifications::Recipient>,
     /// White-label sender, when the team has one switched on and its plan allows it.
     pub sender: Option<looptake_providers::email::templates::Sender>,
+    /// Whether the team ever ran a job.
+    pub active: bool,
 }
 
 /// Read the people a team notification can go to.
 #[async_trait]
 pub trait NotifyStore: Send + Sync + fmt::Debug {
     async fn audience(&self, team: TeamId) -> WorkerResult<Audience>;
+
+    /// Take a member's one mail about usage in three days, and make the token of its unsubscribe
+    /// link. `None` when the last such mail is too recent.
+    async fn nudge(
+        &self,
+        team: TeamId,
+        user: looptake_core::UserId,
+        event: looptake_db::notifications::Event,
+        at: DateTime<Utc>,
+        entropy: &dyn looptake_core::Entropy,
+    ) -> WorkerResult<Option<String>>;
 }
 
 /// Read a workspace's brand kit, with its logo resolved to a media source.

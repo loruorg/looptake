@@ -62,7 +62,7 @@ Running AI UGC as a program means repeating one weekly cycle: write your brand c
 
 Open a note and write what you sell, who buys it, what you may claim, which words are banned and what tone you use. Half a page is enough.
 
-The [AI video generator](/ai-video-generator) makes a short from one sentence, so the note shapes every video you make. You end with one document you paste into every brief instead of retyping the rules.
+The [AI video generator](/ai-video-generator) makes a short from one sentence, so the note shapes every video you make. You end with one document you paste into every brief instead of retyping the rules. The [UGC brief template](/templates/ugc-brief) has the fields.
 
 ### Test the claim in a text-only format
 

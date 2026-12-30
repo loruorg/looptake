@@ -91,6 +91,9 @@ pub async fn sign_up_status(State(state): State<AppState>) -> Result<Response, A
     Ok(ok(answer))
 }
 
+/// Days after a sign-up that a new team hears how to make its first video, if it made nothing.
+const FIRST_VIDEO_DAYS: i64 = 3;
+
 /// `POST /sign-up` — creates the user, the team, the membership and the first workspace.
 pub async fn sign_up(
     State(state): State<AppState>,
@@ -184,6 +187,15 @@ pub async fn sign_up(
     );
     if let Err(error) = state.store.enqueue(tenant.team.id, renewal).await {
         tracing::warn!(%error, "could not start this team's period job; the account exists");
+    }
+
+    // Looptake Cloud writes once to a new account that made nothing. Another operator's users are
+    // theirs to write to.
+    if state.billing.mode() == looptake_core::BillingMode::Plans {
+        let at = state.clock.now() + chrono::TimeDelta::days(FIRST_VIDEO_DAYS);
+        let data = serde_json::json!({ "path": "/app/create" });
+        let event = looptake_db::notifications::Event::FirstVideo;
+        crate::mail::notify_at(&state, tenant.team.id, event, None, data, Some(at)).await;
     }
 
     // A workspace with a URL gets its crawl queued now, so the dashboard soon has a brand context.

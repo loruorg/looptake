@@ -4,6 +4,7 @@
  */
 import { ADMIN_TOOLS } from './admin.mjs';
 import { ADMIN_INSTRUCTIONS, HOSTED_INSTRUCTIONS } from './instructions.mjs';
+import { ENDPOINTS } from './registry.mjs';
 import { TOOLS, toolDescriptor } from './tools.mjs';
 
 export const HOSTED_PROTOCOL_VERSION = '2025-06-18';
@@ -20,6 +21,13 @@ export function hostedTool(tool) {
   };
 }
 
+const names = (fields) => (fields ?? []).map((field) => field.name);
+
+/** What the API checks a request against: every endpoint, also those that no tool calls. */
+export function hostedEndpoint(endpoint) {
+  return { method: endpoint.method, path: endpoint.path, query: names(endpoint.query), body: names(endpoint.body) };
+}
+
 export function hostedRegistry() {
   return {
     protocolVersion: HOSTED_PROTOCOL_VERSION,
@@ -27,5 +35,6 @@ export function hostedRegistry() {
     adminInstructions: ADMIN_INSTRUCTIONS,
     tools: TOOLS.map(hostedTool),
     adminTools: ADMIN_TOOLS.map(hostedTool),
+    endpoints: ENDPOINTS.map(hostedEndpoint),
   };
 }

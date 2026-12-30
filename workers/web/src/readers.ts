@@ -102,6 +102,7 @@ const noData = (path: string): string =>
   `${JSON.stringify({
     success: false,
     error: { type: 'not_found', message: `There is no file at ${SITE}${path}. The API is at ${SITE}/api/v1.` },
+    mcp: `${SITE}/mcp`,
     files: { openapi: `${SITE}/openapi/v1.json`, reference: `${SITE}/developers/reference.md`, index: `${SITE}/llms.txt` },
   })}\n`;
 

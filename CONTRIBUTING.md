@@ -46,6 +46,10 @@ node packages/skill/scripts/build-reference.mjs
 Other generated files:
 
 - `node scripts/check-plans.mjs --write` after a change to `crates/core/src/plan.rs`.
+- `node scripts/sync-templates.mjs` after a change to `crates/core/src/production/templates.json`.
+- `node scripts/sync-key-facts.mjs` after a change to `apps/web/src/data/keyFacts.ts` or a plan price.
+- `node packages/cli/scripts/copy-instructions.mjs` after a change to the guide for coding agents,
+  `apps/web/src/content/agents/instructions.md`.
 - `node scripts/sync-lab-library.mjs` after a change to `apps/web/src/data/director.ts` or
   `recipes.ts`.
 - `node scripts/sync-catalog.mjs` to refresh the model catalog.

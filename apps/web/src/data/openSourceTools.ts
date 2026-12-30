@@ -109,7 +109,7 @@ export const OPEN_SOURCE_ROUNDUP: Roundup = {
       title: 'Do you need a GPU?',
       body: [
         'Only to run the video model yourself. With provider keys, the provider’s computers do that work, and a server with 2 CPU cores can run the studio. You pay the provider for each job. [What AI video costs](/ai-video-cost) has the price per second.',
-        'With a GPU there is no price per job, only the card and the power. A common setup is ComfyUI for the models and a studio on top. Looptake does this with your ComfyUI server and workflow templates for images, upscaling and video. See [providers](/providers) and the [self-host guide](/developers/docs/self-host).',
+        'With a GPU there is no price per job, only the card and the power. A common setup is ComfyUI for the models and a studio on top. Looptake does this with your ComfyUI server and workflow templates for images, upscaling and video. It also works the other way, with [Looptake nodes in ComfyUI](/integrations/comfyui). See [providers](/providers) and the [self-host guide](/developers/docs/self-host).',
       ],
     },
   ],

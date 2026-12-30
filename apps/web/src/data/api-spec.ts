@@ -67,8 +67,8 @@ export interface ScopeSpec {
  * `posts:approve` is listed and documented but `sessionOnly`, so the key screen does not offer it.
  */
 export const SCOPES: readonly ScopeSpec[] = [
-  { name: 'generations:read', grants: 'List suggestions, read one in full, and read the trend library.' },
-  { name: 'generations:write', grants: 'Generate suggestions, accept one into content, and create A/B hook variants.' },
+  { name: 'generations:read', grants: 'Read suggestions, videos, Lab runs, productions, series, elements and looks, quote a job, and read the trend library.' },
+  { name: 'generations:write', grants: 'Make videos, Lab runs, productions, series, elements and looks, and write suggestions with their A/B hook variants. Most of these use the plan.' },
   { name: 'posts:read', grants: 'List posts, read one with its per-account results, and read the calendar.' },
   { name: 'posts:write', grants: 'Create posts, schedule them, and cancel one that has not published yet.' },
   { name: 'usage:read', grants: 'Read the plan, this period\'s usage and the invoices.' },
@@ -208,28 +208,28 @@ export const RATE_LIMIT_GROUPS: Record<RateLimitGroupId, RateLimitGroup> = {
     label: 'Generations',
     limit: 10,
     windowSeconds: 300,
-    applies: 'Every endpoint under /generations.',
+    applies: 'Everything under /generations, each POST that makes or edits a video (/videos, /remix, /clips), GET /trends, and the calls that a language model answers in /lab, /looks and /elements.',
   },
   posts: {
     id: 'posts',
     label: 'Posts',
     limit: 60,
     windowSeconds: 300,
-    applies: 'Every endpoint under /posts.',
+    applies: 'Everything under /posts, GET /calendar and POST /productions/{id}/publish.',
   },
   studio: {
     id: 'studio',
     label: 'Content studio',
     limit: 30,
     windowSeconds: 300,
-    applies: 'Every POST /content/* render endpoint.',
+    applies: 'Each POST that starts a paid render: /content, /lab/runs, /lab/chains, /apps, the stages and takes of a production, and the sheets and voices of an element.',
   },
   default: {
     id: 'default',
     label: 'Everything else',
     limit: 600,
     windowSeconds: 300,
-    applies: 'Reads, workspaces, accounts, automations, influencers, assets, analytics and webhooks.',
+    applies: 'Every other endpoint. The API reference names the limit of each one.',
   },
 };
 
@@ -602,7 +602,7 @@ function studio(
     usage: { per: 'render' },
     idempotent: true,
     paginated: false,
-    body: [...body, influencerIdBody, nameBody],
+    body: [...body, influencerIdBody, nameBody, workspaceIdBody],
     example,
     notes,
   };
@@ -619,6 +619,20 @@ const studioAccepted = (contentId: string): Record<string, unknown> => ({
 });
 
 // ─────────────────────────────── production examples ───────────────────────────────
+
+/** The ids in `crates/core/src/production/templates.json`. `scripts/sync-templates.mjs` checks them. */
+const PRODUCTION_TEMPLATE_IDS = [
+  'series-episode',
+  'micro-drama',
+  'character-skit',
+  'ugc-ad',
+  'product-film',
+  'music-video',
+  'explainer',
+  'trailer',
+  'faceless-story',
+  'documentary-montage',
+] as const;
 
 const PRODUCTION_ID = '3d1f6a2b-7c8e-4f90-a1b2-c3d4e5f6a7b8';
 const SHOT_ID = '6a7b8c9d-0e1f-4a2b-8c3d-4e5f6a7b8c9d';
@@ -1355,7 +1369,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 201,
     rateLimit: 'generations',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     body: [
@@ -1820,7 +1834,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 201,
     rateLimit: 'generations',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     pathParams: [idParam('id', 'The suggestion to vary.')],
@@ -2667,7 +2681,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'automations:write',
     status: 202,
     rateLimit: 'default',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     pathParams: [idParam('id', 'The automation id.')],
@@ -2696,7 +2710,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'automations:write',
     status: 202,
     rateLimit: 'default',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     pathParams: [idParam('id', 'The automation id.')],
@@ -4693,7 +4707,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'workspaces:write',
     status: 202,
     rateLimit: 'default',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     body: [
@@ -4787,7 +4801,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
         },
       },
     },
-    notes: ['Rates are the provider’s list prices. A run is quoted from the rate and billed from the provider’s receipt, so it can cost less than the quote.'],
+    notes: ['Rates are the provider’s list prices. A run is quoted from the rate. It settles at the quote, or at the provider’s bill when that is higher, and never above what it held.'],
   },
   {
     id: 'post-models-quote',
@@ -4828,7 +4842,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     path: '/lab/runs',
     summary: 'Run one prompt on one to six models, or a clip or image tool.',
     description:
-      'Starts one item per model, all of one kind; a dub starts one item per target language, a caption run one item on its transcriber, and a clip tool one item that runs no model. Each item is quoted from the catalog and held at 1.5 times its quote before the work. When an item finishes its usage settles at the provider’s receipt and the rest of the hold goes back at once; a failed item releases everything. `draft: true` runs each model at its cheapest tier. One `tier` applies to every model that offers it; the others use their default. Poll GET /lab/runs/{id}.',
+      'Starts one item per model, all of one kind; a dub starts one item per target language, a caption run one item on its transcriber, and a clip tool one item that runs no model. Each item is quoted from the catalog and held at 1.5 times its quote before the work. When an item finishes its usage settles at its quote, or at the provider’s receipt when that is higher, and the rest of the hold goes back at once; a failed item releases everything. `draft: true` runs each model at its cheapest tier. One `tier` applies to every model that offers it; the others use their default. Poll GET /lab/runs/{id}.',
     scope: 'generations:write',
     status: 202,
     rateLimit: 'studio',
@@ -5000,7 +5014,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     method: 'GET',
     path: '/lab/runs/{id}',
     summary: 'Read one run and its items.',
-    description: 'Items move `queued`, `running`, then `succeeded` or `failed`. A succeeded item carries `outputs` and its `lane`; its usage settles at the provider’s receipt. A failed one carries `error` and its usage is released in full. The run’s `params` also carries the speech, dub, music, lip-sync, caption, remix and face swap fields that were sent.',
+    description: 'Items move `queued`, `running`, then `succeeded` or `failed`. A succeeded item carries `outputs` and its `lane`; its usage settles at its quote, or at the provider’s receipt when that is higher. A failed one carries `error` and its usage is released in full. The run’s `params` also carries the speech, dub, music, lip-sync, caption, remix and face swap fields that were sent.',
     scope: 'generations:read',
     status: 200,
     rateLimit: 'default',
@@ -5197,7 +5211,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 200,
     rateLimit: 'generations',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     body: [
@@ -5237,7 +5251,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 200,
     rateLimit: 'generations',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     body: [
@@ -5250,6 +5264,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       { name: 'seconds', type: 'integer', required: false, min: 1, description: 'The clip length the beats fit.' },
       { name: 'prompt', type: 'string', required: false, max: 8000, description: 'With `notes`: the prompt of the take to do again, as `GET /lab/runs/{id}` gives it.' },
       { name: 'notes', type: 'string', required: false, max: 1000, description: 'With `prompt`: what to change in the take, in plain words, such as "Open on his face. The line sounds stiff."' },
+      workspaceIdBody,
     ],
     example: {
       path: '/lab/compose',
@@ -5288,7 +5303,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 200,
     rateLimit: 'generations',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     body: [
@@ -5574,7 +5589,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     path: '/apps/{id}/runs',
     summary: 'Run an app or an effect as one Lab plan.',
     description:
-      'Fills the app\u2019s steps from `inputs`, picks each step\u2019s model from this instance\u2019s catalog, and runs the steps as a plan, exactly as POST /lab/chains does: each step holds 1.5 times its quote of the month when it starts and settles at the receipt, and a failed step stops the plan and releases its hold. Media inputs are https URLs (an Element input takes its picture). Answers with the plan; poll GET /lab/chains/{id}.',
+      'Fills the app\u2019s steps from `inputs`, picks each step\u2019s model from this instance\u2019s catalog, and runs the steps as a plan, exactly as POST /lab/chains does: each step holds 1.5 times its quote of the month when it starts and settles at the quote or the higher receipt, and a failed step stops the plan and releases its hold. Media inputs are https URLs (an Element input takes its picture). Answers with the plan; poll GET /lab/chains/{id}.',
     scope: 'generations:write',
     status: 202,
     rateLimit: 'studio',
@@ -5704,7 +5719,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'assets:write',
     status: 201,
     rateLimit: 'generations',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     body: [
@@ -6004,7 +6019,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 201,
     rateLimit: 'generations',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     body: [
@@ -6025,7 +6040,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 201,
     rateLimit: 'generations',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     body: [
@@ -6049,7 +6064,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 202,
     rateLimit: 'generations',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     body: [
@@ -6070,7 +6085,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 200,
     rateLimit: 'generations',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     body: [
@@ -6089,7 +6104,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 200,
     rateLimit: 'generations',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: false,
     paginated: false,
     pathParams: [idParam('id', 'The element id.')],
@@ -6247,12 +6262,12 @@ export const ENDPOINTS: readonly Endpoint[] = [
     paginated: false,
     body: [
       { name: 'title', type: 'string', required: true, max: 120, description: 'What it is called.' },
-      { name: 'template', type: 'string', required: true, description: 'A template id from GET /productions/templates, such as `micro-drama` or `ugc-ad`.' },
+      { name: 'template', type: 'string', required: true, values: PRODUCTION_TEMPLATE_IDS, description: 'A template id. GET /productions/templates has the length, the stages that wait and the models of each.' },
       { name: 'idea', type: 'string', required: false, max: 4000, description: 'The idea in your own words. Send it, `script`, or both.' },
       { name: 'script', type: 'string', required: false, max: 40000, description: 'A script to shoot as it is: the Director only splits it into scenes and lines.' },
       { name: 'referenceUrl', type: 'string', required: false, format: 'uri', description: 'A video to remake: its shape, not its words.' },
       { name: 'aspect', type: 'string', required: false, values: ['9:16', '16:9', '1:1', '4:5'], description: 'The frame. Defaults to the template’s.' },
-      { name: 'seconds', type: 'integer', required: false, min: 5, max: 600, description: 'The length to aim for. Defaults to the template’s.' },
+      { name: 'seconds', type: 'integer', required: false, min: 5, max: 600, description: 'The length to aim for. Every template takes 5 to 600. Defaults to the template’s own.' },
       { name: 'language', type: 'string', required: false, default: 'en', description: 'The language of the lines, as a BCP 47 tag.' },
       { name: 'look', type: 'string', required: false, max: 1000, description: 'Look text added to every picture and video prompt.' },
       { name: 'camera', type: 'string', required: false, description: 'The camera move a shot uses when the Director picks none, by preset id such as `handheld-drift`.' },
@@ -6675,9 +6690,9 @@ export const MCP_TOOLS: readonly McpTool[] = [
   mcpTool('looptake_connect_vicevox_key', ['post-vicevox-api-key'], 'Connect the team to ViceVox with a ViceVox API key. Replaces the team’s connection.', {
     confirm: 'destructive',
   }),
-  mcpTool('looptake_create_video', ['post-videos'], 'Make a finished video from one sentence. No brand profile needed. Poll looptake_get_video.'),
-  mcpTool('looptake_remix_video', ['post-remix'], 'Remix a viral video link onto your topic: same structure, new video. Poll looptake_get_video.'),
-  mcpTool('looptake_edit_video', ['post-video-edit'], 'Re-render a ready video from your own scenes, hook first. No AI rewrite. Poll looptake_get_video.'),
+  mcpTool('looptake_create_video', ['post-videos'], 'Make a finished video from one sentence. No brand profile needed. Poll looptake_get_video.', { confirm: 'spend' }),
+  mcpTool('looptake_remix_video', ['post-remix'], 'Remix a viral video link onto your topic: same structure, new video. Poll looptake_get_video.', { confirm: 'spend' }),
+  mcpTool('looptake_edit_video', ['post-video-edit'], 'Re-render a ready video from your own scenes, hook first. No AI rewrite. Poll looptake_get_video.', { confirm: 'spend' }),
   mcpTool('looptake_clip_video', ['post-clips'], 'Cut a long video into scored 9:16 clips. Uses the plan per minute of source. Poll looptake_get_video.', { confirm: 'spend' }),
   mcpTool('looptake_bulk_videos', ['post-videos-bulk'], 'Make up to 100 videos from CSV or rows, optionally scheduled. Poll looptake_get_bulk.', { confirm: 'spend' }),
   mcpTool('looptake_get_bulk', ['get-videos-bulk'], 'Progress of a bulk batch.'),
@@ -6775,7 +6790,7 @@ export const MCP_TOOLS: readonly McpTool[] = [
   mcpTool('looptake_list_effects', ['get-effects'], 'Effects this instance can run: a photo or clip in, one clip or picture out.'),
   mcpTool('looptake_get_app', ['get-app'], 'One app or effect: its inputs and steps, or why this instance cannot run it.'),
   mcpTool('looptake_run_app', ['post-app-run'], 'Run an app or an effect with its inputs as one plan. Poll looptake_get_plan.', { confirm: 'spend' }),
-  mcpTool('looptake_start_lab_run', ['post-lab-runs'], 'Run one prompt on one to six models of one kind. Holds 1.5 times each quote, settles at the provider receipt and releases the rest. Items past the parallel limit wait as queued. Poll looptake_get_lab_run.', {
+  mcpTool('looptake_start_lab_run', ['post-lab-runs'], 'Run one prompt on one to six models of one kind. Holds 1.5 times each quote, settles at the quote or the higher provider receipt, and releases the rest. Items past the parallel limit wait as queued. Poll looptake_get_lab_run.', {
     confirm: 'spend',
   }),
   mcpTool('looptake_list_lab_runs', ['get-lab-runs'], 'A workspace\u2019s Lab runs, newest first, with each item\u2019s id, model, tier, status and marks. Filters by kind, model, dates, failed, liked, downloaded and prompt words; pages by cursor.'),

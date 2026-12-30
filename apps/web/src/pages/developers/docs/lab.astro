@@ -291,9 +291,8 @@ const advise = `curl -X POST "${API_BASE}/lab/advise" \\
     tier: per second of video, per image, per 1,000 characters of speech, per minute of audio to
     transcribe, or per music track. Speech models also list their stock <code>voices</code>, and
     whether they clone a voice (<code>voiceCloning</code>) or voice a dialogue
-    (<code>multiSpeaker</code>). It needs no key. The list price is what a job uses of a plan: there
-    is no markup. A job on a plan takes that price plus a 5.5% payment fee in credits, one credit to the
-    cent, rounded up once. <code>POST /models/quote</code> answers the credits one job takes before it runs:{' '}
+    (<code>multiSpeaker</code>). It needs no key. A job on a plan takes the list price plus a 5.5%
+    payment fee in credits, one credit to the cent, rounded up once. There is no other markup. <code>POST /models/quote</code> answers the credits one job takes before it runs:{' '}
     <code>usage.lane</code> (<code>metered</code>, or <code>own_keys</code> on the team’s own key),{' '}
     <code>usage.credits</code> and <code>usage.moreLikeThis</code>, or{' '}
     <code>usage.costUsd</code> on a self-hosted server with billing off. Where a provider charges for the

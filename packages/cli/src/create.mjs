@@ -39,7 +39,7 @@ export function createSpec(ctx) {
 
 export async function createDryRun(ctx) {
   const spec = createSpec(ctx);
-  const data = { request: spec, then: ctx.values.post ? `post to ${ctx.values.post}${ctx.values.at ? ` at ${ctx.values.at}` : ''}` : null };
+  const data = { dryRun: true, method: spec.method, url: `${ctx.auth.apiBase}${spec.path}`, body: spec.body, then: ctx.values.post ? `post to ${ctx.values.post}${ctx.values.at ? ` at ${ctx.values.at}` : ''}` : null };
   return { envelope: { success: true, data }, human: `POST ${spec.path} ${JSON.stringify(spec.body)}` };
 }
 

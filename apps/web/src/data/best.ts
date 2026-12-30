@@ -1,5 +1,5 @@
 /** The /best/{slug} roundups. Each row has a fair strength and a real limitation. */
-import { FORMAT_COUNT } from './formats';
+import { PROMPT_FORMAT_COUNT } from './formats';
 import { OPEN_SOURCE_ROUNDUP } from './openSourceTools';
 import type { Roundup } from './types';
 
@@ -115,7 +115,7 @@ export const ROUNDUPS: readonly Roundup[] = [
     items: [
       {
         name: 'Looptake',
-        bestFor: `${FORMAT_COUNT} short formats from one sentence, and a script and cast for longer stories. Posting goes through ViceVox.`,
+        bestFor: `${PROMPT_FORMAT_COUNT} short formats from one sentence, and a script and cast for longer stories. Posting goes through ViceVox.`,
         limitation: 'More options than a one-format story channel needs. Crayo is simpler for that.',
         url: LOOPTAKE_URL,
       },
@@ -178,7 +178,7 @@ export const ROUNDUPS: readonly Roundup[] = [
     items: [
       {
         name: 'Looptake',
-        bestFor: `A captioned 9:16 video from one sentence in one of ${FORMAT_COUNT} formats, or an episode with a cast. Open source.`,
+        bestFor: `A captioned 9:16 video from one sentence in one of ${PROMPT_FORMAT_COUNT} formats, or an episode with a cast. Open source.`,
         limitation: 'Generates the video. If you film yourself, a hand editor gives more control.',
         url: LOOPTAKE_URL,
       },

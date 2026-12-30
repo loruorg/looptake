@@ -224,6 +224,9 @@ npx looptake check          # what the setup still needs
 npx looptake init           # adds a short skill to this project
 ```
 
+On a new server of your own, `npx looptake signup --base http://localhost:8080/api/v1 --email you@example.com`
+makes the first account and its key, with no browser.
+
 **Local, over stdio**, with an [API key](https://looptake.com/developers/docs/authentication):
 
 ```json
@@ -366,7 +369,7 @@ packages/sdk      TypeScript SDK (MIT)
 packages/cli      npm CLI, no runtime dependencies (MIT)
 packages/mcp      MCP server over stdio (MIT)
 packages/skill    Agent skill (MIT)
-workers/          Cloudflare Workers for Looptake Cloud: site, media, email, status
+workers/          Cloudflare Workers for Looptake Cloud: site, media, status
 deploy/           Looptake Cloud deploy, see deploy/README.md
 tests/e2e         End-to-end tests against Postgres
 scripts/          Checks and generators

@@ -296,7 +296,7 @@ export const en = {
     parallelSeat: 'Jobs at once: {n} per seat, up to {max}',
     seats: '{min} to {max} seats',
     features: {
-      free: ['Every model', 'Watermark on exports', 'No API keys'],
+      free: ['Every model', 'Watermark on exports', 'MCP with your sign-in, no API keys'],
       paid: ['Commercial use, no watermark', 'API, MCP and CLI', 'Your own provider keys', 'Posting through ViceVox'],
       team: ['One shared credit pool', 'Roles and approvals', 'White label'],
       scale: ['Priority queue', 'Unused first-month credits roll over once'],
@@ -323,7 +323,7 @@ export const en = {
     },
     example: {
       title: 'What an episode costs',
-      text: 'For example, a 40-second episode with {shots} shots. Each shot needs a first frame at 1K ({image} credits) and a 5-second 720p video with sound ({short} credits), so one take of every shot is {total} credits. {plan} has {credits} credits a month, enough for about {count} such episodes. The script, the voices and the music take credits too.',
+      text: 'For example, a 40-second episode with {shots} shots. Each shot needs a first frame at 1K ({image} credits) and a 5-second 720p video with sound ({short} credits), so one take of every shot is {total} credits. {plan} has {credits} credits a month, enough for about {count} such episodes. The voices and the music take credits too.',
     },
     faqTitle: 'Pricing questions',
     faq: [

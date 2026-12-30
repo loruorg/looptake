@@ -131,7 +131,7 @@ const rate = (credits: number | undefined) => (credits === undefined ? '' : cred
   <p>
     {CLAIMS.billing} A job holds {HOLD_FACTOR} times its quote while it runs, so parallel jobs cannot
     use more than is left. It settles at the credits it showed, or at the provider’s bill when that is
-    higher, and the rest is released.
+    higher, and never above what it held. The rest is released.
   </p>
   <p>
     When the month’s credits are used up, a job answers <code>402 usage_limit_reached</code> and nothing runs.
@@ -144,8 +144,8 @@ const rate = (credits: number | undefined) => (credits === undefined ? '' : cred
   <h2 id="table">Credit table</h2>
   <p>
     Credits per second of video and per image, for each model and tier. A job multiplies the rate by
-    its seconds or pictures and rounds up once. <code>looptake pricing --json</code> prints every
-    row, speech and transcription included.
+    its seconds or pictures and rounds up once. <code>POST /models/quote</code> answers the credits of any job,
+    speech and transcription included.
   </p>
   <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Credit table">
     <table class="lt-table">

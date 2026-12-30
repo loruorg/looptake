@@ -24,8 +24,8 @@ Generated from `apps/web/src/data/api-spec.ts`, which is the same registry the p
 
 | Scope | Grants |
 | --- | --- |
-| `generations:read` | List suggestions, read one in full, and read the trend library. |
-| `generations:write` | Generate suggestions, accept one into content, and create A/B hook variants. |
+| `generations:read` | Read suggestions, videos, Lab runs, productions, series, elements and looks, quote a job, and read the trend library. |
+| `generations:write` | Make videos, Lab runs, productions, series, elements and looks, and write suggestions with their A/B hook variants. Most of these use the plan. |
 | `posts:read` | List posts, read one with its per-account results, and read the calendar. |
 | `posts:write` | Create posts, schedule them, and cancel one that has not published yet. |
 | `usage:read` | Read the plan, this period's usage and the invoices. |
@@ -52,10 +52,10 @@ Per key, sliding window. Every endpoint below names its group.
 
 | Group | Limit | Applies to |
 | --- | --- | --- |
-| `generations` | 10 / 300s | Every endpoint under /generations. |
-| `posts` | 60 / 300s | Every endpoint under /posts. |
-| `studio` | 30 / 300s | Every POST /content/* render endpoint. |
-| `default` | 600 / 300s | Reads, workspaces, accounts, automations, influencers, assets, analytics and webhooks. |
+| `generations` | 10 / 300s | Everything under /generations, each POST that makes or edits a video (/videos, /remix, /clips), GET /trends, and the calls that a language model answers in /lab, /looks and /elements. |
+| `posts` | 60 / 300s | Everything under /posts, GET /calendar and POST /productions/{id}/publish. |
+| `studio` | 30 / 300s | Each POST that starts a paid render: /content, /lab/runs, /lab/chains, /apps, the stages and takes of a production, and the sheets and voices of an element. |
+| `default` | 600 / 300s | Every other endpoint. The API reference names the limit of each one. |
 
 | Header | Meaning |
 | --- | --- |
@@ -954,7 +954,7 @@ Suggestions: a caption, a post body, hashtags, a rationale and a deck. Accepting
 
 Generate suggestions. `operationId: post-generations`
 
-scope `generations:write` · → 201 · limit 10/300s · free
+scope `generations:write` · → 201 · limit 10/300s · uses the plan per language-model call
 
 Synchronous. Returns finished suggestions, each with caption, platform body, hashtags, hook score, angle and, for a Turbo format, a deck. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up. Rate limited to 10 requests per 300 seconds.
 
@@ -1550,7 +1550,7 @@ curl -X POST "https://looptake.com/api/v1/generations/6522d1ec-2c11-4d3a-b078-6f
 
 Create A/B hook variants. `operationId: post-generation-variants`
 
-scope `generations:write` · → 201 · limit 10/300s · free
+scope `generations:write` · → 201 · limit 10/300s · uses the plan per language-model call
 
 Rewrites only the hook. Angle, deck, format and hashtags are kept. Each variant is a new suggestion with its own id and hook score. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.
 
@@ -2677,7 +2677,7 @@ curl -X PATCH "https://looptake.com/api/v1/automations/4ecde50a-7af3-43b9-b66e-a
 
 Fill the automation with posts. `operationId: post-automation-generate`
 
-scope `automations:write` · → 202 · limit 600/300s · free · **poll `statusUrl`**
+scope `automations:write` · → 202 · limit 600/300s · uses the plan per language-model call · **poll `statusUrl`**
 
 Writes one suggestion per cadence slot and moves the automation from `generating` to `review`. Publishes nothing. Poll GET /automations/{id}.
 
@@ -2710,7 +2710,7 @@ curl -X POST "https://looptake.com/api/v1/automations/4ecde50a-7af3-43b9-b66e-a3
 
 Add days to a running automation. `operationId: post-automation-extend`
 
-scope `automations:write` · → 202 · limit 600/300s · free · **poll `statusUrl`**
+scope `automations:write` · → 202 · limit 600/300s · uses the plan per language-model call · **poll `statusUrl`**
 
 Adds days after the last day and generates the new slots at the same cadence.
 
@@ -3968,6 +3968,7 @@ Replaces the presenter in a video and keeps its timing and framing.
 | `keepSourceAudio` | `boolean` | — | Keeps the original audio instead of a new voice. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/character-swap" \
@@ -4001,6 +4002,7 @@ A presenter in front of your app screenshot, reading your script.
 | `captionOverlay` | `boolean` | — | Burns word-level captions into the video. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/green-screen-mobile" \
@@ -4032,6 +4034,7 @@ Renders your character performing the motion of a source video, with the same ti
 | `videoDuration` | `integer` | — | Uses only the first N seconds. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/clone-video" \
@@ -4070,6 +4073,7 @@ A lip-synced presenter reading your script. Omit the appearance fields to pick o
 | `captionOverlay` | `boolean` | — | Burns word-level captions into the video. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/talking-head" \
@@ -4106,6 +4110,7 @@ The presenter in a corner of the frame, with your demo video behind.
 | `captionOverlay` | `boolean` | — | Burns word-level captions into the video. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/talking-head-green-screen" \
@@ -4143,6 +4148,7 @@ A two-person podcast-style interview.
 | `captionOverlay` | `boolean` | — | Burns word-level captions into the video. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/interview" \
@@ -4177,6 +4183,7 @@ A presenter holding your product, generated from a product photo. `instruction` 
 | `captionOverlay` | `boolean` | — | Burns word-level captions into the video. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/product-spokesperson" \
@@ -4207,6 +4214,7 @@ Four variations in one 2x2 grid video.
 | `portrait` | `boolean` | — | 9:16 when true; square when false. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/grid-video" \
@@ -4236,6 +4244,7 @@ A numbered list shown one point at a time.
 | `layout` | `string` | — | List layout, for example `stacked` or `card`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/listicle" \
@@ -4264,6 +4273,7 @@ A question card answered to camera.
 | `mentionBusiness` | `boolean` | — | Names the brand in the script. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/ask-me-anything" \
@@ -4291,6 +4301,7 @@ A ranked tier list on a topic.
 | `mentionBusiness` | `boolean` | — | Names the brand in the script. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/ranking" \
@@ -4319,6 +4330,7 @@ Demo video on top, an attention clip below.
 | `mentionBusiness` | `boolean` | — | Names the brand in the script. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/split-screen" \
@@ -4348,6 +4360,7 @@ One image with one line of text and a slow zoom.
 | `mentionBusiness` | `boolean` | — | Names the brand in the script. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/fade-in-video" \
@@ -4380,6 +4393,7 @@ A short hook clip joined to your product footage.
 | `mentionBusiness` | `boolean` | — | Names the brand in the script. Default `true`. |
 | `influencerId` | `string` | — | Attributes the render to an AI influencer, so it can be published from that influencer’s accounts. Format `id`. |
 | `name` | `string` | — | Label for the piece in your library. Defaults to the format name and the creation time. |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/content/hook-demo" \
@@ -4914,7 +4928,7 @@ Re-read the website and rebuild the brand context every generation is written fr
 
 Re-derive the brand context. `operationId: post-brand-analyze`
 
-scope `workspaces:write` · → 202 · limit 600/300s · free · **poll `statusUrl`**
+scope `workspaces:write` · → 202 · limit 600/300s · uses the plan per language-model call · **poll `statusUrl`**
 
 Crawls the site again and rebuilds the brand context (identity, audience, tone, value propositions, angles, keywords, competitors, palette). Later generations use it. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.
 
@@ -4998,7 +5012,7 @@ The catalog the Lab runs: every model with its kind, inputs, resolutions, durati
 | `tag` | `string` | — | Only models with this tag, such as `realism`, `audio`, `cloning` or `lipsync`. |
 | `available` | `boolean` | — | Only the models a provider this instance has set up serves now. Each model says `available` either way. |
 
-- Rates are the provider’s list prices. A run is quoted from the rate and billed from the provider’s receipt, so it can cost less than the quote.
+- Rates are the provider’s list prices. A run is quoted from the rate. It settles at the quote, or at the provider’s bill when that is higher, and never above what it held.
 
 ```bash
 curl "https://looptake.com/api/v1/models?kind=video&tag=dialogue" \
@@ -5129,7 +5143,7 @@ Run one prompt on one to six models, or a clip or image tool. `operationId: post
 
 scope `generations:write` · → 202 · limit 30/300s · uses the plan per job, at the provider’s price · honours `Idempotency-Key` · **poll `statusUrl`**
 
-Starts one item per model, all of one kind; a dub starts one item per target language, a caption run one item on its transcriber, and a clip tool one item that runs no model. Each item is quoted from the catalog and held at 1.5 times its quote before the work. When an item finishes its usage settles at the provider’s receipt and the rest of the hold goes back at once; a failed item releases everything. `draft: true` runs each model at its cheapest tier. One `tier` applies to every model that offers it; the others use their default. Poll GET /lab/runs/{id}.
+Starts one item per model, all of one kind; a dub starts one item per target language, a caption run one item on its transcriber, and a clip tool one item that runs no model. Each item is quoted from the catalog and held at 1.5 times its quote before the work. When an item finishes its usage settles at its quote, or at the provider’s receipt when that is higher, and the rest of the hold goes back at once; a failed item releases everything. `draft: true` runs each model at its cheapest tier. One `tier` applies to every model that offers it; the others use their default. Poll GET /lab/runs/{id}.
 
 **Body**
 
@@ -5395,7 +5409,7 @@ Read one run and its items. `operationId: get-lab-run`
 
 scope `generations:read` · → 200 · limit 600/300s · free
 
-Items move `queued`, `running`, then `succeeded` or `failed`. A succeeded item carries `outputs` and its `lane`; its usage settles at the provider’s receipt. A failed one carries `error` and its usage is released in full. The run’s `params` also carries the speech, dub, music, lip-sync, caption, remix and face swap fields that were sent.
+Items move `queued`, `running`, then `succeeded` or `failed`. A succeeded item carries `outputs` and its `lane`; its usage settles at its quote, or at the provider’s receipt when that is higher. A failed one carries `error` and its usage is released in full. The run’s `params` also carries the speech, dub, music, lip-sync, caption, remix and face swap fields that were sent.
 
 **Path**
 
@@ -5733,7 +5747,7 @@ curl -X DELETE "https://looptake.com/api/v1/lab/items/0a1b2c3d-4e5f-4a6b-8c7d-9e
 
 Rank the models that can make a shot. `operationId: post-lab-advise`
 
-scope `generations:write` · → 200 · limit 10/300s · free
+scope `generations:write` · → 200 · limit 10/300s · uses the plan per language-model call
 
 The Model Advisor. Models that cannot meet the length, tier, reference count or sound are excluded first, each with the reason. The rest are ranked with a fit score from 0 to 100, a reason and the price; `budgetPick` is the cheapest that fits `budgetUsd`. When the ranking model does not answer, the ranking falls back to tags and price (`rankedBy: "tags"`) and bills nothing. Prices are quotes, as POST /models/quote gives them. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.
 
@@ -5802,7 +5816,7 @@ curl -X POST "https://looptake.com/api/v1/lab/advise" \
 
 Write the Director fields for an idea. `operationId: post-lab-compose`
 
-scope `generations:write` · → 200 · limit 10/300s · free
+scope `generations:write` · → 200 · limit 10/300s · uses the plan per language-model call
 
 "Write it for me", and Revise. Expands a one-line idea into the Director fields (video: goal, cast, set, timecoded beats, look, camera, sound, continuity; image: shot, subject, place, light, surface, mood), renders them into the prompt with the look and camera moves after, and scores the idea on the Twist meter: 0 Expected, 1 Out of place, 2 Out of place, with attitude, 3 Out of place, with feeling. To revise a take, send the `prompt` it was made with and `notes` on what to change: the fields come back with every change made and the rest kept. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.
 
@@ -5819,6 +5833,7 @@ scope `generations:write` · → 200 · limit 10/300s · free
 | `seconds` | `integer` | — | The clip length the beats fit. Min 1. |
 | `prompt` | `string` | — | With `notes`: the prompt of the take to do again, as `GET /lab/runs/{id}` gives it. |
 | `notes` | `string` | — | With `prompt`: what to change in the take, in plain words, such as "Open on his face. The line sounds stiff." |
+| `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 - 503 when the writing model does not answer. Nothing is charged.
 
@@ -5882,7 +5897,7 @@ curl -X POST "https://looptake.com/api/v1/lab/compose" \
 
 Plan a plain brief into Lab runs. `operationId: post-lab-brief`
 
-scope `generations:write` · → 200 · limit 10/300s · free
+scope `generations:write` · → 200 · limit 10/300s · uses the plan per language-model call
 
 The Brief. Send the conversation; a planner reads the catalog, prices, recipes, Looks, the team’s references, its usage, recent runs, trends, the workspace’s posts with the most views, its connected accounts and its plans’ results, and answers with a short `reply` and proposed `actions`. It starts and posts nothing: run a `run` card with POST /lab/runs, load a `recipe` card in the Lab, send a `finish` card to POST /lab/items/{id}/finish, or run a `plan` card with POST /lab/chains. A `plan` card chains up to 8 steps, each priced, and may end with a post step; its `sources` cite the trends and posts it builds on. Each card carries `estimateUsd`, the price of running it. A card model that is not in the catalog, or cannot take the card’s settings, is dropped and the reply says so. `budgetUsd` is the budget the planner read in the conversation, and `totalUsd` the sum of the cards. The planner is counted at the model’s receipt; `402 usage_limit_reached` when the period is used up.
 
@@ -6401,7 +6416,7 @@ curl -X DELETE "https://looptake.com/api/v1/looks/7f0b4e3c-9d5a-4e1f-8a3b-4c5d6e
 
 Make a look from a reference image. `operationId: post-looks-from-image`
 
-scope `assets:write` · → 201 · limit 10/300s · free
+scope `assets:write` · → 201 · limit 10/300s · uses the plan per language-model call
 
 A vision model reads the image and writes its style: camera, lens, film stock, grade, light and a hex palette. The look is saved and returned. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.
 
@@ -7213,7 +7228,7 @@ curl -X POST "https://looptake.com/api/v1/elements/ee1a2b3c-4d5e-4f60-8a71-b2c3d
 
 Design an element from a sentence. `operationId: post-elements-from-prompt`
 
-scope `generations:write` · → 201 · limit 10/300s · free
+scope `generations:write` · → 201 · limit 10/300s · uses the plan per language-model call
 
 A model writes an original element (name, description, persona, tags) and it is saved. Render its sheet next with `POST /elements/{id}/sheet`. Billed from the model’s receipt.
 
@@ -7273,7 +7288,7 @@ curl -X POST "https://looptake.com/api/v1/elements/from-prompt" \
 
 Make an identity pack from photos. `operationId: post-elements-from-photos`
 
-scope `generations:write` · → 201 · limit 10/300s · free
+scope `generations:write` · → 201 · limit 10/300s · uses the plan per language-model call
 
 A vision model ranks 1 to 20 photos of one subject for sharpness, angle and what hides it. The best photo of each view (front, three-quarter, face, side, back) and the best of the rest become the element’s images, and its description is written from them. Photos of a real person need `consent`. Billed from the model’s receipt.
 
@@ -7366,7 +7381,7 @@ curl -X POST "https://looptake.com/api/v1/elements/from-photos" \
 
 Make a product element from its page. `operationId: post-elements-from-product`
 
-scope `generations:write` · → 202 · limit 10/300s · free · **poll `statusUrl`**
+scope `generations:write` · → 202 · limit 10/300s · uses the plan per language-model call · **poll `statusUrl`**
 
 The element exists at once, named by the page’s address. A job reads the page: its title names the product, its pictures are ranked like photos and the best become its views, and a description is written from them (from the page’s words when it has no pictures). The result is version 2: poll `GET /elements/{id}`. Billed from the model’s receipt.
 
@@ -7428,7 +7443,7 @@ curl -X POST "https://looptake.com/api/v1/elements/from-product" \
 
 Propose the elements a script needs. `operationId: post-elements-from-script`
 
-scope `generations:write` · → 200 · limit 10/300s · free
+scope `generations:write` · → 200 · limit 10/300s · uses the plan per language-model call
 
 A model reads the script and lists its characters, locations and key props, each as a `POST /elements` body with a free handle. Nothing is saved. A proposal the workspace has already carries `existingId`. Billed from the model’s receipt.
 
@@ -7489,7 +7504,7 @@ curl -X POST "https://looptake.com/api/v1/elements/from-script" \
 
 Check a take against an element’s identity. `operationId: post-element-check`
 
-scope `generations:write` · → 200 · limit 10/300s · free
+scope `generations:write` · → 200 · limit 10/300s · uses the plan per language-model call
 
 A vision model compares the picture with the element’s own views and scores the likeness from 0 to 100. `consistent` is true from 70. Billed from the model’s receipt.
 
@@ -8086,7 +8101,7 @@ Run an app or an effect as one Lab plan. `operationId: post-app-run`
 
 scope `generations:write` · → 202 · limit 30/300s · uses the plan per step, at the provider’s price · honours `Idempotency-Key` · **poll `statusUrl`**
 
-Fills the app’s steps from `inputs`, picks each step’s model from this instance’s catalog, and runs the steps as a plan, exactly as POST /lab/chains does: each step holds 1.5 times its quote of the month when it starts and settles at the receipt, and a failed step stops the plan and releases its hold. Media inputs are https URLs (an Element input takes its picture). Answers with the plan; poll GET /lab/chains/{id}.
+Fills the app’s steps from `inputs`, picks each step’s model from this instance’s catalog, and runs the steps as a plan, exactly as POST /lab/chains does: each step holds 1.5 times its quote of the month when it starts and settles at the quote or the higher receipt, and a failed step stops the plan and releases its hold. Media inputs are https URLs (an Element input takes its picture). Answers with the plan; poll GET /lab/chains/{id}.
 
 **Path**
 
@@ -8304,12 +8319,12 @@ Makes the production and, unless `start` is false, queues its script stage at on
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `title` | `string` | yes | What it is called. |
-| `template` | `string` | yes | A template id from GET /productions/templates, such as `micro-drama` or `ugc-ad`. |
+| `template` | `enum` | yes | A template id. GET /productions/templates has the length, the stages that wait and the models of each. One of: `series-episode`, `micro-drama`, `character-skit`, `ugc-ad`, `product-film`, `music-video`, `explainer`, `trailer`, `faceless-story`, `documentary-montage`. |
 | `idea` | `string` | — | The idea in your own words. Send it, `script`, or both. |
 | `script` | `string` | — | A script to shoot as it is: the Director only splits it into scenes and lines. |
 | `referenceUrl` | `string` | — | A video to remake: its shape, not its words. Format `uri`. |
 | `aspect` | `enum` | — | The frame. Defaults to the template’s. One of: `9:16`, `16:9`, `1:1`, `4:5`. |
-| `seconds` | `integer 5-600` | — | The length to aim for. Defaults to the template’s. |
+| `seconds` | `integer 5-600` | — | The length to aim for. Every template takes 5 to 600. Defaults to the template’s own. |
 | `language` | `string` | — | The language of the lines, as a BCP 47 tag. Default `en`. |
 | `look` | `string` | — | Look text added to every picture and video prompt. |
 | `camera` | `string` | — | The camera move a shot uses when the Director picks none, by preset id such as `handheld-drift`. |

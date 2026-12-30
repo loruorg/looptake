@@ -147,11 +147,17 @@ for (const [path, count] of outbound) {
 // Every hub in src/data/nav.ts must be built with the children it declares and link to all of them.
 const navSource = await readFile(join(web, 'src', 'data', 'nav.ts'), 'utf8');
 const hubBlock = navSource.match(/export const HUBS[\s\S]*?\n\];/);
+const publishedPosts = async () => {
+  const folder = join(web, 'src', 'content', 'blog');
+  const files = (await readdir(folder)).filter((name) => name.endsWith('.md'));
+  const posts = await Promise.all(files.map((name) => readFile(join(folder, name), 'utf8')));
+  return posts.filter((post) => !/^draft:\s*true\s*$/m.test(post.split('\n---')[0])).length;
+};
 if (hubBlock) {
   for (const [, path, expected] of hubBlock[0].matchAll(
-    /path:\s*'([^']+)'[\s\S]*?expected:\s*(\d+)/g,
+    /path:\s*'([^']+)'[\s\S]*?expected:\s*(\d+|'posts')/g,
   )) {
-    const want = Number(expected);
+    const want = expected === "'posts'" ? await publishedPosts() : Number(expected);
     const children = [...built].filter((p) => p.startsWith(`${path}/`));
     if (!built.has(path)) {
       errors.push(`hub ${path}: the hub page itself was not built`);
@@ -175,6 +181,13 @@ if (hubBlock) {
 //
 // A rule with `:splat` must have built pages under its target. Another site is not checked.
 const redirects = await readFile(join(web, 'public', '_redirects'), 'utf8');
+// Cloudflare refuses the deploy above these limits, and counts every rule after the first wildcard as
+// dynamic. Neither the dry run nor `wrangler dev` checks this.
+const rules = redirects.split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
+const firstDynamic = rules.findIndex((rule) => /[*:]/.test(rule.split(/\s+/)[0]));
+const dynamicRules = firstDynamic < 0 ? 0 : rules.length - firstDynamic;
+if (dynamicRules > 100) errors.push(`_redirects: ${dynamicRules} rules from the first wildcard on, and Cloudflare takes 100. Put the wildcard rules last.`);
+if (rules.length - dynamicRules > 2000) errors.push(`_redirects: ${rules.length - dynamicRules} static rules, and Cloudflare takes 2,000.`);
 for (const line of redirects.split('\n')) {
   const parts = line.trim().split(/\s+/);
   if (parts.length !== 3 || parts[0].startsWith('#') || parts[2] !== '301') continue;

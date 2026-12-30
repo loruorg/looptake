@@ -170,7 +170,7 @@ export const ko: Dict = {
       },
       {
         label: '비교',
-        links: ['Higgsfield 대안', '비교', '대안', '추천 가이드', '업종별'],
+        links: ['Higgsfield 대안', '비교', '대안', '추천 가이드', '오픈소스 도구', '업종별'],
       },
       {
         label: '개발자',
@@ -383,7 +383,7 @@ export const ko: Dict = {
     parallelSeat: '동시 작업: 좌석당 {n}, 최대 {max}',
     seats: '{min}~{max}석',
     features: {
-      free: ['모든 모델', '내보내기에 워터마크', 'API 키 없음'],
+      free: ['모든 모델', '내보내기에 워터마크', '로그인으로 MCP 사용, API 키 없음'],
       paid: ['상업적 사용, 워터마크 없음', 'API, MCP, CLI', '자체 공급자 키', 'ViceVox로 게시'],
       team: ['공유 크레딧 풀', '역할과 승인', '화이트 라벨'],
       scale: ['우선 대기열', '첫 달 미사용 크레딧 1회 이월'],
@@ -409,7 +409,7 @@ export const ko: Dict = {
     },
     example: {
       title: '에피소드 하나의 크레딧',
-      text: '예를 들어 샷 {shots}개로 된 40초 에피소드가 있습니다. 샷마다 1K 첫 프레임({image}크레딧)과 사운드가 있는 720p 5초 영상({short}크레딧)이 필요합니다. 샷마다 한 번씩 만들면 {total}크레딧입니다. {plan}는 월 {credits}크레딧이므로 이런 에피소드를 약 {count}편 만들 수 있습니다. 대본, 목소리, 음악에도 크레딧이 듭니다.',
+      text: '예를 들어 샷 {shots}개로 된 40초 에피소드가 있습니다. 샷마다 1K 첫 프레임({image}크레딧)과 사운드가 있는 720p 5초 영상({short}크레딧)이 필요합니다. 샷마다 한 번씩 만들면 {total}크레딧입니다. {plan}는 월 {credits}크레딧이므로 이런 에피소드를 약 {count}편 만들 수 있습니다. 목소리와 음악에도 크레딧이 듭니다.',
     },
     faqTitle: '요금 질문',
     faq: [

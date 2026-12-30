@@ -1151,6 +1151,10 @@ test('check says when the key can make videos and when it can post', async () =>
   const routes = {
     'GET /api/v1/me': [() => ok(ME), () => ok(ME), () => ok({ ...ME, key: { scopes: ['generations:read', 'posts:read'] } }), () => ok({ ...ME, usage: { ...ME.usage, balance: { used: 1800, total: 1800, left: 0 } } })],
     'GET /api/v1/accounts': [() => ok([account]), () => ok([{ ...account, status: 'revoked' }])],
+    'GET /api/v1/models': (record) => {
+      assert.equal(record.query.available, 'true');
+      return ok({ models: [{ id: 'vendor/video-a' }] });
+    },
   };
   await withServer(routes, async ({ base, home }) => {
     const run = async () => {
@@ -1174,6 +1178,87 @@ test('check says when the key can make videos and when it can post', async () =>
     assert.equal(noCredits.code, EXIT.AUTH);
     assert.match(noCredits.steps.find((s) => s.id === 'credits').next, /billing/);
   });
+});
+
+test('check says that a new server has no provider', async () => {
+  const me = { ...ME, usage: { plan: null, balance: null } };
+  await withServer({ 'GET /api/v1/me': () => ok(me), 'GET /api/v1/models': () => ok({ models: [] }), 'GET /api/v1/accounts': () => ok([]) }, async ({ base, home }) => {
+    const { code, stdout } = await cli(['check', '--json'], { base, home, env: { LOOPTAKE_API_KEY: KEY } });
+    assert.equal(code, EXIT.AUTH);
+    const { ready, steps } = JSON.parse(stdout).data;
+    assert.equal(ready.make, false);
+    assert.equal(steps.some((s) => s.id === 'credits'), false, 'a server with no plans has no balance');
+    assert.match(steps.find((s) => s.id === 'models').next, new RegExp(`${new URL(base).origin}/app/settings/providers`));
+  });
+});
+
+test('signup makes the account and the key of a new server, and prints no secret', async () => {
+  const routes = {
+    'POST /api/session/sign-up': [
+      () => ({ status: 201, headers: { 'set-cookie': 'looptake_session=s3ss; Path=/; HttpOnly' }, body: { success: true, data: {} } }),
+      () => fail(403, 'forbidden_scope', 'Sign-up is closed on this server.'),
+    ],
+    'POST /api/session/api-keys': () => ({ status: 201, body: { success: true, data: { id: 'k1', key: 'lt_live_secret00000000000000000000' } } }),
+  };
+  await withServer(routes, async ({ base, home, seen }) => {
+    const args = ['signup', '--base', base, '--email', 'user@example.com'];
+    const made = await cli([...args, '--json'], { home });
+    assert.equal(made.code, EXIT.OK, made.stderr);
+    const [account, key] = seen;
+    assert.equal(account.body.email, 'user@example.com');
+    assert.ok(account.body.password.length >= 12);
+    assert.equal(key.headers.cookie, 'looptake_session=s3ss');
+    assert.equal(key.body.password, account.body.password);
+    assert.ok(key.body.scopes.includes('generations:write') && !key.body.scopes.includes('posts:approve'));
+
+    for (const secret of ['lt_live_secret', account.body.password]) assert.ok(!(made.stdout + made.stderr).includes(secret), 'a secret is printed');
+    const { login, config } = JSON.parse(made.stdout).data;
+    assert.match(await readFile(login, 'utf8'), new RegExp(account.body.password));
+    assert.equal((await stat(login)).mode & 0o777, 0o600);
+    const stored = JSON.parse(await readFile(config, 'utf8'));
+    assert.equal(stored.apiKey, 'lt_live_secret00000000000000000000');
+    assert.equal(stored.apiBase, base, 'the next command goes to the same server');
+
+    const again = await cli(args, { home });
+    assert.equal(again.code, EXIT.AUTH);
+    assert.match(again.stderr, /Sign-up is closed/);
+  });
+});
+
+test('signup does not make accounts on Looptake Cloud', async () => {
+  const { code, stderr } = await cli(['signup', '--email', 'user@example.com'], { home: tmpdir(), env: { XDG_CONFIG_HOME: join(tmpdir(), 'looptake-none') } });
+  assert.equal(code, EXIT.USAGE);
+  assert.match(stderr, /looptake\.com\/app\/sign-up/);
+});
+
+test('the catalogs need no key, and a missing key says what to run', async () => {
+  await withServer({ 'GET /api/v1/models': () => ok({ models: [] }) }, async ({ base, home, seen }) => {
+    const list = await cli(['models', 'list', '--json'], { base, home });
+    assert.equal(list.code, EXIT.OK, list.stderr);
+    assert.equal(seen[0].headers.authorization, undefined);
+
+    const me = await cli(['whoami', '--json'], { base, home });
+    assert.equal(me.code, EXIT.AUTH);
+    assert.match(JSON.parse(me.stdout).error.message, /looptake check/);
+    assert.equal(seen.length, 1, 'a call that needs a key was sent without one');
+  });
+});
+
+test('a dry run refuses a value that the API does not know, and has one shape', async () => {
+  const run = (args) => cli([...args, '--dry-run', '--json'], { home: tmpdir(), base: 'http://127.0.0.1:9/api/v1', env: { LOOPTAKE_API_KEY: KEY } });
+  const stage = await run(['productions', 'approve', 'p1', 'scrpt']);
+  assert.equal(stage.code, EXIT.USAGE);
+  assert.match(stage.stderr, /scrpt is not one of script, cast/);
+  const template = await run(['productions', 'create', '--title', 't', '--idea', 'i', '--template', 'nope']);
+  assert.equal(template.code, EXIT.USAGE);
+  assert.match(template.stderr, /micro-drama/);
+  for (const args of [['create', 'x'], ['remix', 'https://example.com/v', '--topic', 'x'], ['generate', '--count', '2']]) {
+    const { stdout, stderr } = await run(args);
+    const { data } = JSON.parse(stdout);
+    assert.equal(data.dryRun, true, stderr);
+    assert.equal(data.method, 'POST');
+    assert.match(data.url, /^http:\/\/127\.0\.0\.1:9\/api\/v1\//);
+  }
 });
 
 test('init writes the skill for both kinds of agent and keeps text that is not ours', async () => {

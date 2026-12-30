@@ -15,7 +15,7 @@ Write an AI video prompt in eight parts, joined in this order: goal, cast, set, 
 
 You type one line into a video model and get a clip in the wrong shape, the wrong length or about a different subject every run. A prompt built from named parts fixes all three for text-to-video. To animate a still instead, use the [image-to-video prompt guide](/blog/image-to-video-prompts).
 
-With the steps here, you can write a prompt part by part, rewrite it as a timed 9:16 shot list, and check the clip before it goes on TikTok, Reels or Shorts.
+With the steps here, you can write a prompt part by part, rewrite it as a timed 9:16 shot list, and check the clip before it goes on TikTok, Reels or Shorts. If a term is new to you, look it up in the [AI video glossary](/glossary).
 
 | Vague | Rewritten |
 |---|---|
@@ -172,7 +172,7 @@ No. Describe a generated character by age, clothing and setting instead, and lab
 
 Start with one clip and one sentence, then build the rest of the short around the best render.
 
-- In 10 minutes: write the one-sentence idea, then fill the eight parts for one clip. You should end with a timed 9:16 shot list.
+- In 10 minutes: write the one-sentence idea, then fill the eight parts for one clip. You should end with a timed 9:16 shot list. The [shot list template](/templates/shot-list) has the columns.
 - In 30 minutes: compare the clip prompt on three or more models in the Lab. Keep the render where the subject stays the same in every beat.
 - This week: run the four-pass check on the best clip, add claims and the call to action in the edit, and post it.
 

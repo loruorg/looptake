@@ -190,7 +190,7 @@ function makeRequester({ auth, values, output, verbose }) {
     apiRequest({
       ...spec,
       apiBase: spec.apiBase ?? auth.apiBase,
-      apiKey: spec.apiKey ?? requireKey(auth),
+      apiKey: spec.apiKey ?? (spec.public ? auth.apiKey : requireKey(auth)),
       version: VERSION,
       timeoutMs: requestTimeoutMs,
       retries,
@@ -220,6 +220,8 @@ async function runApiCommand(command, ctx) {
     query: Object.keys(query).length > 0 ? query : undefined,
     body: hasBody ? body : undefined,
     idempotencyKey,
+    // The catalogs. `GET /me` takes any key, but it needs one.
+    public: endpoint.scope === 'any' && endpoint.id !== 'get-me',
   };
 
   if (values.dryRun) return dryRun(spec, ctx);
@@ -338,6 +340,8 @@ function fillPath(command, endpoint, ctx) {
     if (value === undefined || value === '') {
       throw usageError(`missing <${name}>`, `Usage: looptake ${commandName(command)} <${names.join('> <')}>`);
     }
+    const { values } = endpoint.pathParams?.find((param) => param.name === name) ?? {};
+    if (values?.length && !values.includes(value)) throw usageError(`<${name}>: ${value} is not one of ${values.join(', ')}`);
     filled[name] = value;
   });
 

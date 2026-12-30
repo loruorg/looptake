@@ -187,6 +187,10 @@ const WAIT_SENTENCES = {
   post: 'Polls GET /posts/{id} until the status is posted, partial, failed or cancelled, or until renderStatus is failed. A post scheduled further into the future than the --timeout budget is not polled at all: the create response is printed and the exit code stays 0.',
   content: 'Polls GET /content/{id} until renderStatus is ready or failed.',
   video: 'Polls GET /videos/{id} until the status is ready or failed.',
+  creation: 'Polls GET /videos/{id} until the status is ready or failed.',
+  bulk: 'Polls GET /videos/bulk/{id} until every video of the batch is ready or failed.',
+  labRun: 'Polls GET /lab/runs/{id} until the run is no longer queued or running.',
+  production: 'Polls GET /productions/{id} until the status is no longer running. It also ends at approval: a person has to look at the stage, and the exit code is 0.',
   automation: 'Polls GET /automations/{id} until the status leaves generating. A cancelled run exits 1.',
   automationGenerate:
     'Polls GET /automations/{id} until the status leaves generating. Reaching review or launched exits 0; anything else — cancelled, or a run that fell back to draft — means the generation produced nothing and exits 1.',

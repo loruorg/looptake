@@ -80,9 +80,9 @@ AI motion transfer in Looptake takes eight steps, from filming the reference cli
 
 6. Draft at the cheapest tier, then finish only the keeper at a higher tier. You should see a small draft bill and one finished clip.
 
-7. Work out the cost before each run. A remix is quoted at the tier's rate for the seconds made plus the seconds read, according to [Looptake's Lab documentation](/developers/docs/lab). Read the per-second rate on the model page.
+7. Work out the cost before each run. A remix is quoted at the tier's rate for the seconds made plus the seconds read, according to [Looptake's Lab documentation](/developers/docs/lab). The app shows the credits of the run before you start it.
 
- If the model page shows $0.01 per second and your clip runs 12 seconds, the job bills 12 + 12 = 24 seconds. That is 24 x $0.01 = $0.24.
+ If a model costs $0.01 per second and your clip runs 12 seconds, the job bills 12 + 12 = 24 seconds. That is 24 x $0.01 = $0.24.
 
  Looptake's [pricing page](/pricing) states that a failed job costs nothing.
 
@@ -172,7 +172,7 @@ Yes. In Motion mode, a short prompt adds direction, such as the setting or how t
 
 ### How much does one clip cost?
 
-Add the seconds made and the seconds read, then multiply by the tier's rate per second from the model page. On [Looptake's pricing](/pricing),
+Add the seconds made and the seconds read, then multiply by the model's rate per second. [What AI video costs](/ai-video-cost) has the range of rates by resolution.
 
 If a model charges $0.01 per second, a 10 second clip from a 10 second reference is (10 + 10) x $0.01 = $0.20.
 

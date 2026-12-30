@@ -2099,6 +2099,17 @@ pub trait BillingStore: Send + Sync {
         job_ids: [looptake_core::JobId; crate::jobs::PLAN_ENDING_DAYS.len()],
     ) -> Result<looptake_db::orders::Payment>;
 
+    /// Mark a paid crypto order refunded and take its time off the team's plan, in one transaction,
+    /// at most once. `None` when nothing changed.
+    async fn refund_order(
+        &self,
+        team: TeamId,
+        id: Uuid,
+        amount_cents: i64,
+        now: DateTime<Utc>,
+        job_ids: [looptake_core::JobId; crate::jobs::PLAN_ENDING_DAYS.len()],
+    ) -> Result<Option<looptake_core::Subscription>>;
+
     /// The team's paid crypto orders as receipts, newest first.
     async fn order_receipts(
         &self,

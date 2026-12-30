@@ -4,6 +4,7 @@
  * names its slot (`slotClips`) and shows the older clips that fit until then.
  */
 import { clipsOf, slotClips } from './showcase';
+import { MCP_TOOL_COUNT } from './api-spec';
 import { examplesOf, type FamilyPage } from './family';
 
 const link = (slug: string, title: string, blurb: string) => ({ href: `/use-cases/${slug}`, title, blurb });
@@ -12,6 +13,7 @@ const L = {
   drama: link('ai-micro-drama', 'AI micro-drama', 'Vertical episodes with cliffhangers.'),
   series: link('ai-series', 'AI series', 'One cast, many episodes.'),
   characters: link('consistent-characters', 'Consistent characters', 'The same face in every shot.'),
+  agent: link('ai-video-from-claude', 'Videos from Claude or Cursor', 'Ask your AI agent for the next episode.'),
   film: link('ai-short-film', 'AI short films', 'Script, cast, storyboard, shots and cut.'),
   trend: link('anime-character-in-real-life', 'Anime characters in real life', 'The trend, as a workflow.'),
   music: link('ai-music-video', 'AI music videos', 'Cuts on the beat of your track.'),
@@ -142,7 +144,7 @@ export const USE_CASES: readonly FamilyPage[] = [
         a: 'Yes, through ViceVox. Connect your ViceVox account and Looptake posts each episode at its slot.',
       },
     ],
-    related: [L.drama, L.characters, L.film, L.explainer, L.models],
+    related: [L.drama, L.characters, L.film, L.agent, L.models],
     close: 'Episode 1 starts here.',
   },
   {
@@ -286,6 +288,86 @@ export const USE_CASES: readonly FamilyPage[] = [
       { href: '/use-cases/consistent-characters', title: 'Consistent characters', blurb: 'The same face in every shot.' },
     ],
     close: 'Write the first scene.',
+  },
+  {
+    slug: 'ai-video-from-claude',
+    title: 'Make AI videos from Claude, Cursor or Codex',
+    metaTitle: 'AI Video From Claude, Cursor and Codex | Looptake',
+    metaDescription:
+      'Connect Claude, Cursor, Codex or Gemini CLI to Looptake over MCP and ask for a video: script, storyboard, shots and cut. You approve what costs credits or posts.',
+    lede: 'Your assistant can write, but it cannot film. Connect it to Looptake and it can plan a video, make the shots, cut them and show you each step before it spends anything.',
+    hero: explainerClips.slice(0, 3),
+    note: 'Every person and animal in these clips is AI-made.',
+    sections: [
+      {
+        title: 'Connect it once',
+        body: [
+          'Looptake has a hosted MCP server. Your client opens Looptake in the browser, you sign in and approve it. You need no API key.',
+          'For Claude Code, this command adds the server and a skill that teaches Claude how to use it:',
+        ],
+        code: '/plugin install looptake --marketplace loruorg/looptake',
+      },
+      {
+        title: 'Other clients',
+        body: [
+          'Codex takes the same address, and so does each client that accepts a remote MCP server. The [MCP docs](/developers/docs/mcp) have the steps for Claude Desktop, Cursor and others. For a chat on your own server, see [Looptake in Open WebUI](/integrations/open-webui).',
+        ],
+        code: 'codex mcp add looptake --url https://looptake.com/mcp\ncodex mcp login looptake\n\ngemini extensions install https://github.com/loruorg/looptake',
+      },
+      {
+        title: 'What to ask for',
+        body: ['Say what you want, and where the agent must stop.'],
+        points: [
+          { title: 'A short story', body: '"Make a 30-second micro-drama about a lost umbrella. Stop at the storyboard."' },
+          { title: 'Ads to test', body: '"Read our product page. Write ten hooks for a UGC ad, and make the best two as 9:16 videos."' },
+          { title: 'A changed line', body: '"In episode 3, change the last line to: It was never lost. Run only the shots that it touches."' },
+          { title: 'Next week’s posts', body: '"Clip this podcast into five shorts and put them on the calendar as drafts."' },
+        ],
+      },
+      {
+        title: 'Who decides what',
+        body: [
+          `The agent has ${MCP_TOOL_COUNT} tools. Those that publish, spend or delete also need a confirmation in the call, so an agent cannot do it by accident. A production stops at each stage that you want to approve.`,
+          'Agents use the same credits as the app, and each job shows its credits first. On your own server, the same MCP server runs at your address with your own keys. See the [self-host guide](/developers/docs/self-host).',
+        ],
+      },
+    ],
+    examples: examplesOf(explainerClips),
+    examplesTitle: 'Clips and the prompts behind them',
+    howToTitle: 'How to make a video with an AI agent',
+    steps: [
+      { title: 'Connect the server', body: 'Add https://looptake.com/mcp to your client and sign in.' },
+      { title: 'Give the idea and a limit', body: 'One line for the story, the length, and the stage where it must stop.' },
+      { title: 'Check the storyboard', body: 'Open the production in Looptake, or ask the agent to describe each still.' },
+      { title: 'Let it finish', body: 'Approve the shots. The agent waits for the jobs, cuts the video and gives you the link.' },
+    ],
+    faq: [
+      {
+        q: 'Can Claude make videos?',
+        a: 'Not by itself. It can write the script and call a tool that makes the video. Looptake is such a tool, over MCP.',
+      },
+      {
+        q: 'Do I need a paid plan?',
+        a: 'No. The hosted MCP server takes a sign-in on every account, the free plan too. API keys come with paid plans and with your own server.',
+      },
+      {
+        q: 'Can the agent post without asking me?',
+        a: 'Only if you let it. Publishing needs a confirmation, and you can keep each post as a draft until you approve it.',
+      },
+      {
+        q: 'Is there a CLI for scripts?',
+        a: 'Yes. Run npx looptake. It has one command for each endpoint, with JSON output. See [the CLI](/developers/docs/cli).',
+      },
+    ],
+    related: [
+      { href: '/agents', title: 'For AI agents', blurb: 'llms.txt, OpenAPI and a guide for coding agents.' },
+      { href: '/developers/docs/mcp', title: 'MCP server', blurb: 'Setup for each client, and every tool.' },
+      { href: '/how-it-works', title: 'How Looptake works', blurb: 'The ten stages that the agent runs.' },
+      { href: '/integrations', title: 'Integrations', blurb: 'n8n, Activepieces, ComfyUI and more.' },
+      L.film,
+      L.models,
+    ],
+    close: 'Ask your agent for a video.',
   },
   {
     slug: 'anime-character-in-real-life',
@@ -559,7 +641,7 @@ export const USE_CASES: readonly FamilyPage[] = [
         a: 'Under a minute for a feed. The hook decides if anyone sees the rest.',
       },
     ],
-    related: [L.series, L.ugc, L.product, L.pricing],
+    related: [L.series, L.ugc, L.product, L.agent, L.pricing],
     close: 'Explain it in a minute.',
   },
 ];

@@ -1,7 +1,3 @@
-# Token-in-path app pages served by one static shell each.
-/review/*  /review  200
-/report/*  /report  200
-
 # Pages retired in the studio relaunch, sent to their nearest new page.
 /use-cases/faceless-videos  /use-cases/explainer-videos  301
 /use-cases/ai-influencer-for-your-brand  /use-cases/ai-ugc-ads  301
@@ -42,7 +38,6 @@
 
 # No public page names AI models: the model pages and the model index went to the nearest page.
 /models  /ai-video-generator  301
-/models/*  /ai-video-generator  301
 /ja/models  /ja  301
 /ko/models  /ko  301
 /zh-cn/models  /zh-cn  301
@@ -110,8 +105,12 @@
 /docs/self-hosting  /developers/docs/self-host  301
 /docs/docker  /developers/docs/self-host  301
 /docs/pricing  /pricing  301
+/docs/quickstart  /developers/docs/getting-started  301
+/docs/quick-start  /developers/docs/getting-started  301
+/docs/installation  /developers/docs/self-host  301
+/docs/auth  /developers/docs/authentication  301
+/security  https://github.com/loruorg/looptake/blob/main/SECURITY.md  301
 /docs/agents  /agents  301
-/docs/*  /developers/docs/:splat  301
 /developers/docs  /developers  301
 /developers/docs/quickstart  /developers/docs/getting-started  301
 /developers/docs/quick-start  /developers/docs/getting-started  301
@@ -164,3 +163,11 @@
 # No changelog page.
 /changelog  /  301
 /changelog/  /  301
+
+# Rules with a wildcard stay below this line. Cloudflare counts each rule after the first wildcard as
+# dynamic, and takes 100 of those. `/review/*` and `/report/*` are token-in-path app pages, each
+# served by one static shell.
+/review/*  /review  200
+/report/*  /report  200
+/models/*  /ai-video-generator  301
+/docs/*  /developers/docs/:splat  301

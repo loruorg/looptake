@@ -378,6 +378,19 @@ pub async fn notify_usage(state: &AppState, team: TeamId, workspace: WorkspaceId
     if let Err(error) = state.store.enqueue(team, job).await {
         tracing::warn!(%error, "could not queue usage.threshold; the reservation still stands");
     }
+    if let Some(credits) = meter.credits() {
+        let data = serde_json::json!({
+            "used": credits.used, "total": credits.total, "path": "/app/settings/billing",
+        });
+        crate::mail::notify(
+            state,
+            team,
+            looptake_db::notifications::Event::UsageHigh,
+            None,
+            data,
+        )
+        .await;
+    }
 }
 
 /// Refuse to turn a suggestion the brand-safety gate withheld into content, before anything is

@@ -47,7 +47,7 @@ Our guides to [AI video looks](/blog/ai-video-looks) and [camera moves for AI vi
 [Looptake's pricing page](/pricing) says that a failed job costs nothing.
 A failed job costs nothing.
 
-If a clip's model page shows $0.48 for your length, you pay $0.48. Your own price depends on the model and the length, so generate one clip and read the charge before you plan a series.
+Looptake shows the credits of each clip before you run it. The price depends on the model and the length, so generate one clip and read the charge before you plan a series.
 
 ### Check before you start
 
