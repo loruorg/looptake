@@ -7,7 +7,7 @@
 import App from '../../layouts/App.astro';
 import Icon from '../../components/app/Icon.astro';
 import { TOOLS } from '../../data/appTools';
-import { SHOWCASE } from '../../data/showcase';
+import { clipOf } from '../../data/showcase';
 import '../../styles/app-screen.css';
 
 /** The clips to remake, best first. Upright only, so the rows stay even. */
@@ -31,7 +31,7 @@ const CLIPS = [
   'promo-storm-can',
   'cast-train-duel',
 ].map((slug) => {
-  const clip = SHOWCASE.find((entry) => entry.slug === slug);
+  const clip = clipOf(slug);
   if (!clip) throw new Error(`Home: showcase clip "${slug}" is missing`);
   return clip;
 });

@@ -48,18 +48,18 @@ export interface FeedPost {
 const post = (slug: string, network: NetworkId, ...chat: (readonly [CastId, string])[]): FeedPost => ({ clip: clip(slug), network, chat });
 
 export const FEED: readonly FeedPost[] = [
-  post('cast-kaiju-harbor', 'tiktok', ['claude', 'That is a cargo ship.'], ['deepseek', 'It is lunch.']),
-  post('cast-gym-right', 'instagram', ['grok', 'Now with two plates more.'], ['claude', 'You’re absolutely right!']),
-  post('viral-one-fry', 'youtube', ['gemini', 'Drop the fries, Dave!'], ['grok', 'Skill issue.']),
-  post('cast-sub-agents', 'tiktok', ['gpt', 'He said a few.'], ['claude', 'I am being thorough.']),
-  post('cast-tornado-tub', 'instagram', ['gpt', 'Get out of there!'], ['deepseek', 'The water is warm.']),
-  post('viral-bear-delivery', 'youtube', ['deepseek', 'Is that pizza?'], ['gpt', 'Is that a BEAR?']),
-  post('cast-subway-drums', 'tiktok', ['gpt', 'My ears.'], ['gemini', 'AGAIN!']),
+  post('drive-drive-drive', 'tiktok', ['grok', 'Check his badge.'], ['deepseek', 'She went that way.']),
+  post('she-ate-the-ship', 'instagram', ['claude', 'That is a cargo ship.'], ['deepseek', 'It was lunch.']),
+  post('floor-level', 'youtube', ['gpt', 'Whose eyes are those?'], ['gemini', 'I GOT IT!']),
+  post('he-let-me-in', 'tiktok', ['claude', 'He makes a good point.'], ['grok', 'Fire the horse.']),
+  post('all-you-can-eat', 'instagram', ['gemini', 'Why are you on the belt?'], ['deepseek', 'The salmon was.']),
+  post('play-dead', 'youtube', ['claude', 'I stand by the call.'], ['gpt', 'All three are fine.']),
+  post('get-inside', 'tiktok', ['gpt', 'GET INSIDE!'], ['deepseek', 'I was inside.']),
 ];
 
 // ── clips to recreate ──
 
-export const TREND_TABS = ['all', 'anime', 'chaos', 'ads'] as const;
+export const TREND_TABS = ['all', 'anime', 'camera', 'chaos'] as const;
 export type TrendTab = (typeof TREND_TABS)[number];
 
 export interface Trend {
@@ -67,24 +67,39 @@ export interface Trend {
   readonly tabs: readonly TrendTab[];
 }
 
-const trends = (tab: Exclude<TrendTab, 'all'>, front: readonly string[], rest: readonly string[]): Trend[] => [
-  ...front.map((slug) => ({ clip: clip(slug), tabs: ['all', tab] as const })),
-  ...rest.map((slug) => ({ clip: clip(slug), tabs: [tab] as const })),
-];
-
-const ANIME = trends(
-  'anime',
-  ['cast-goose-rider', 'cast-night-drift', 'cast-gpus-melting', 'cast-penalty', 'cast-doorbell-rice', 'cast-banana-dive', 'cast-train-duel'],
-  ['cast-kaiju-harbor', 'cast-gym-right', 'cast-sub-agents', 'cast-tornado-tub', 'cast-subway-drums'],
-);
-const CHAOS = trends('chaos', ['viral-trex-wash', 'viral-granny-chase', 'viral-duck-roll'], ['viral-washer-escape', 'viral-one-fry', 'viral-bear-delivery']);
-const ADS = trends('ads', ['ugc-dragon-sauce', 'ugc-jet-vacuum'], ['promo-burger-drop', 'promo-storm-can', 'promo-can-ice', 'promo-perfume-orbit']);
-
-/** Mixed for the first tab: an anime clip, then one of another kind. */
-export const TRENDS: readonly Trend[] = (() => {
-  const others = [ADS[0], CHAOS[0], ADS[1], CHAOS[1], CHAOS[2], ...CHAOS.slice(3), ...ADS.slice(2)];
-  return Array.from({ length: Math.max(ANIME.length, others.length) }, (_, i) => [ANIME[i], others[i]]).flat().filter((t) => t !== undefined);
-})();
+/** In the order of the wall. Each tab has full rows of six on a wide screen. */
+export const TRENDS: readonly Trend[] = (
+  [
+    ['viral-granny-chase', 'all', 'camera', 'chaos'],
+    ['someones-at-the-door', 'all', 'camera'],
+    ['the-last-dumpling', 'all', 'anime'],
+    ['viral-duck-roll', 'all', 'chaos'],
+    ['check-the-bag', 'all', 'anime', 'camera'],
+    ['i-cast-nine-millimeter', 'all', 'camera', 'chaos'],
+    ['i-bought-one', 'all', 'anime', 'chaos'],
+    ['aisle-seat', 'all', 'chaos'],
+    ['open-casket', 'all', 'anime'],
+    ['two-minutes-in-the-box', 'all', 'anime'],
+    ['the-upstairs-neighbor', 'all', 'anime'],
+    ['please-open-the-door', 'all', 'camera'],
+    ['wrong-backpack', 'anime', 'camera'],
+    ['the-quiet-floor', 'anime'],
+    ['do-you-accept-cookies', 'camera'],
+    ['one-small-correction', 'anime', 'chaos'],
+    ['package-delivered', 'camera'],
+    ['front-camera', 'anime'],
+    ['the-porch-light', 'camera'],
+    ['kill-the-lights', 'anime'],
+    ['drive-drive-drive', 'camera'],
+    ['she-ate-the-ship', 'anime', 'chaos'],
+    ['the-moon-has-a-handle', 'chaos'],
+    ['one-second-of-silence', 'anime', 'chaos'],
+    ['he-let-me-in', 'camera'],
+    ['get-inside', 'chaos'],
+    ['floor-level', 'camera'],
+    ['play-dead', 'chaos'],
+  ] as const
+).map(([slug, ...tabs]) => ({ clip: clip(slug), tabs }));
 
 /** The production templates the start form offers, by id in `crates/core/src/production/templates.json`. */
 export const START_TEMPLATES = ['micro-drama', 'series-episode', 'character-skit', 'music-video', 'ugc-ad', 'explainer'] as const;
@@ -99,7 +114,7 @@ const movePage = (slug: string): PresetPage => {
 
 export const STUDIO = {
   moves: ['bullet-time-effect', 'crash-zoom', 'fpv-drone-shot'].map(movePage),
-  dub: clip('cast-gym-right'),
+  dub: clip('wrong-backpack'),
   /** The line of the dubbed clip, in the languages it cycles through. */
   dubLines: [
     { lang: 'en', text: 'You’re absolutely right!' },
@@ -110,31 +125,24 @@ export const STUDIO = {
     { lang: 'ko', text: '정말 맞는 말씀이에요!' },
   ],
   effects: ['preset-turn-to-gold', 'preset-shatter', 'preset-claymation', 'preset-set-on-fire', 'preset-giant-product', 'preset-freeze', 'preset-disintegrate', 'preset-explode'].map(clip),
-  ad: clip('promo-storm-can'),
+  ad: clip('the-moon-has-a-handle'),
   counts: { moves: MOVE_PAGES.length, apps: APPS.length, effects: EFFECTS.length },
 } as const;
 
 // ── the week ──
 
-export interface WeekPost {
-  readonly image: string;
-  readonly network: NetworkId;
-}
-const still = (who: CastId, network: NetworkId): WeekPost => ({ image: `/media/cast/${who}/scene.webp`, network });
-const short = (slug: string, network: NetworkId): WeekPost => ({ image: clip(slug).thumb, network });
-
-/** Seven posts, Monday to Sunday: the five stills of the cast and the two clips that stay. */
-export const WEEK: readonly WeekPost[] = [
-  still('deepseek', 'tiktok'),
-  still('claude', 'instagram'),
-  short('viral-granny-chase', 'youtube'),
-  still('gpt', 'instagram'),
-  still('grok', 'tiktok'),
-  short('viral-duck-roll', 'youtube'),
-  still('gemini', 'instagram'),
+/** Seven posts, Monday to Sunday. */
+export const WEEK: readonly { readonly clip: ShowcaseClip; readonly network: NetworkId }[] = [
+  { clip: clip('drive-drive-drive'), network: 'tiktok' },
+  { clip: clip('check-the-bag'), network: 'instagram' },
+  { clip: clip('viral-granny-chase'), network: 'youtube' },
+  { clip: clip('floor-level'), network: 'instagram' },
+  { clip: clip('she-ate-the-ship'), network: 'tiktok' },
+  { clip: clip('viral-duck-roll'), network: 'youtube' },
+  { clip: clip('two-minutes-in-the-box'), network: 'instagram' },
 ];
 
 /** The closing wall. */
 export const CLOSING_ROWS: readonly (readonly ShowcaseClip[])[] = [
-  ['cast-roller-coaster', 'promo-lava-run', 'hero-kraken-lighthouse', 'hero-flame-dress', 'hero-falls-dive', 'hero-sprint-chalk'].map(clip),
+  ['loose-articles', 'cleared-for-takeoff', 'low-tide', 'take-a-bow', 'two-sugars', 'false-start'].map(clip),
 ];

@@ -1,15 +1,13 @@
 ---
 /**
  * One of the cast, standing on the page itself. The element is the point where she stands (or sits, or
- * holds an edge): the parent places it. The still drawing shows with no script and under reduced
- * motion. `lib/cast/actor.ts` draws the living one over it.
+ * holds an edge): the parent places it, and its font size is her standing height. The first picture of
+ * her take shows with no script and under reduced motion. `lib/cast/actor.ts` plays the take over it.
  */
-import { ART, STAND } from '../../lib/cast/art.gen';
-import { RIGS, type PoseId } from '../../lib/cast/rigs';
+import { TAKES, type TakeId } from '../../lib/cast/takes.gen';
 
 interface Props {
-  /** The drawing at rest. */
-  pose: PoseId;
+  take: TakeId;
   /** The name that the gags look for. */
   part: string;
   flip?: boolean;
@@ -19,16 +17,15 @@ interface Props {
   class?: string;
 }
 
-const { pose, part, flip = false, hidden = false, eager = false, class: className } = Astro.props;
-const [width, height] = ART[pose];
-const { foot } = RIGS[pose];
+const { take, part, flip = false, hidden = false, eager = false, class: className } = Astro.props;
+const { width, height, unit, anchor } = TAKES[take];
 /** One em is her standing height. */
-const size = (n: number) => `${(n / STAND).toFixed(4)}em`;
-const style = `width: ${size(width)}; left: ${size((-foot[0] / 10) * width)}; top: ${size((-foot[1] / 10) * height)}; transform-origin: ${foot[0] * 10}% ${foot[1] * 10}%`;
+const em = (n: number) => `${(n / unit).toFixed(4)}em`;
+const style = `width: ${em(width)}; left: ${em(-anchor[0])}; top: ${em(-anchor[1])}; transform-origin: ${em(anchor[0])} ${em(anchor[1])}`;
 ---
 
-<span class:list={['lt-chibi', className]} data-chibi={part} data-pose={pose} data-flip={flip ? '' : undefined} data-off={hidden ? '' : undefined} aria-hidden="true">
-  {!hidden && <img src={`/media/cast/${pose}.webp`} alt="" width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" style={style} />}
+<span class:list={['lt-chibi', className]} data-chibi={part} data-take={take} data-flip={flip ? '' : undefined} data-off={hidden ? '' : undefined} aria-hidden="true">
+  {!hidden && <img src={`/media/cast/takes/${take}.webp`} alt="" width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" style={style} />}
 </span>
 
 <style is:global>
@@ -47,6 +44,11 @@ const style = `width: ${size(width)}; left: ${size((-foot[0] / 10) * width)}; to
     position: absolute;
     max-width: none;
     height: auto;
+  }
+
+  .lt-chibi > canvas {
+    left: 0;
+    top: 0;
   }
 
   .lt-chibi[data-flip] > img {

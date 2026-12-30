@@ -5,6 +5,7 @@
  */
 import { prefersReducedMotion } from '../motion';
 import type { Actor, Place } from './actor';
+import { FPS, TAKES, type TakeId } from './takes.gen';
 
 /** Thrown inside a gag that was dropped. The gag's `finally` puts everything back. */
 class Dropped extends Error {}
@@ -82,6 +83,35 @@ export class Cut {
       actor.at.y = t < peak ? top + (from.y - top) * (1 - t / peak) ** 2 : top + (y - top) * ((t - peak) / (1 - peak || 1)) ** 2;
       actor.at.turn = from.turn + (turn - from.turn) * t;
     });
+  }
+
+  /**
+   * Plays a take from `from` to `to` seconds, to its end by default. `each` gets the time in the take
+   * for every picture on screen, so the page can move with her hands. Returns false when it did not load.
+   */
+  async take(actor: Actor, take: TakeId, { from = 0, to = TAKES[take].frames / FPS - 0.03, rate = 1, each }: { from?: number; to?: number; rate?: number; each?: (time: number) => void } = {}): Promise<boolean> {
+    const video = await actor.start(take, from, rate);
+    if (this.dropped) throw new Dropped();
+    if (!video) return false;
+    // A video can stall. The gag ends after twice its time in every case.
+    const late = performance.now() + (((to - from) / rate) * 2 + 1) * 1000;
+    await new Promise<void>((resolve, reject) => {
+      let id = 0;
+      const stop = () => {
+        cancelAnimationFrame(id);
+        this.wake.delete(stop);
+        reject(new Dropped());
+      };
+      const step = () => {
+        each?.(video.currentTime);
+        if (video.currentTime < to && !video.ended && performance.now() < late) return void (id = requestAnimationFrame(step));
+        this.wake.delete(stop);
+        resolve();
+      };
+      this.wake.add(stop);
+      step();
+    });
+    return true;
   }
 }
 

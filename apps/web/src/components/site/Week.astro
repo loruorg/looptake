@@ -21,10 +21,10 @@ const days = WEEK.map((entry, i) => ({ ...entry, day: weekday.format(Date.UTC(20
 <div class="lt-week" data-week aria-hidden="true">
   <ol role="list">
     {
-      days.map(({ image, network, day }) => (
+      days.map(({ clip, network, day }) => (
         <li>
           <span class="lt-week-post" data-post>
-            <img src={image} alt="" width="360" height="640" loading="lazy" decoding="async" />
+            <img src={clip.thumb} alt="" width="360" height="640" loading="lazy" decoding="async" />
             <span class="lt-week-icon" data-icon><AppIcon network={network} /></span>
           </span>
           <span class="lt-week-day">{day}</span>
@@ -32,7 +32,7 @@ const days = WEEK.map((entry, i) => ({ ...entry, day: weekday.format(Date.UTC(20
       ))
     }
   </ol>
-  <Chibi pose="gemini/cheer" part="week" class="lt-week-runner" />
+  <Chibi take="gemini-rest" part="week" class="lt-week-runner" />
 </div>
 
 <style>
@@ -92,7 +92,7 @@ const days = WEEK.map((entry, i) => ({ ...entry, day: weekday.format(Date.UTC(20
   /* On the last post, in the middle of its top edge. */
   .lt-week > :global(.lt-week-runner) {
     --stand: clamp(6.75rem, 5rem + 6vw, 11rem);
-    left: calc(100% - (100% - var(--gap) * (var(--columns) - 1)) / var(--columns) / 2);
+    left: 100%;
     top: 0.1rem;
     z-index: 2;
   }

@@ -88,7 +88,7 @@ export function compareFamily(c: Competitor): FamilyPage {
     note: sourceNote(c),
     sections: [
       { title: `Where ${c.name} is strong`, body: [c.strength, `It also has: ${c.features}`, `Best for: ${c.bestFor}`] },
-      { title: 'Where Looptake is different', body: [], points: DIFFERENT, clips: clipsOf(['story-rice-job', 'cast-sub-agents']) },
+      { title: 'Where Looptake is different', body: [], points: DIFFERENT, clips: clipsOf(['story-drop-it', 'cast-sub-agents']) },
       {
         title: 'Which one to pick',
         body: [],
@@ -120,7 +120,7 @@ export function alternativesFamily(c: Competitor): FamilyPage {
     note: 'Prices are as each studio publishes them, on the date shown.',
     sections: [
       { title: `Why people leave ${c.name}`, body: c.leave },
-      { title: 'Why Looptake is first on this list', body: [], points: DIFFERENT, clips: clipsOf(['story-rice-job', 'cast-sub-agents']) },
+      { title: 'Why Looptake is first on this list', body: [], points: DIFFERENT, clips: clipsOf(['story-drop-it', 'cast-sub-agents']) },
     ],
     examples: EXAMPLES,
     howToTitle: `How to move from ${c.name} to Looptake`,

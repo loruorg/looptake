@@ -1,57 +1,55 @@
 /**
- * A character on the page. The markup has a still drawing at the point where she stands
- * (`components/cast/Chibi.astro`); an actor draws the living one in its place and moves it from there.
- * Positions are CSS pixels from that point, so she scrolls with the page and never lags behind it.
+ * A character on the page. The markup has the first picture of her take at the point where she stands
+ * (`components/cast/Chibi.astro`); an actor plays the take in its place. Positions are CSS pixels from
+ * that point, so she scrolls with the page and never lags behind it.
  *
- * Actors are decoration: they take no pointer events and no focus. A gag moves them through a `Cut`
- * (`director.ts`), which stops every move at once when the gag is dropped.
+ * All of her movement is drawn: an actor never bends or swaps a drawing. Gags (`director.ts`) choose
+ * the take, and move the page with it. Actors take no pointer events and no focus.
  */
-import { ART, STAND } from './art.gen';
-import { Figure, MARGIN, load, type Effect } from './painter';
-import { RIGS, type PoseId } from './rigs';
+import { paint, able, type Effect } from './painter';
+import { FPS, TAKES, type TakeId } from './takes.gen';
 
 export interface Place {
   x: number;
   y: number;
   /** Radians. Positive turns clockwise. */
   turn: number;
-  /** Stretch: 1 is the drawing. */
-  wide: number;
-  tall: number;
+  /** Her size: 1 is the size of the still. */
+  size: number;
   alpha: number;
 }
 
-const REST: Place = { x: 0, y: 0, turn: 0, wide: 1, tall: 1, alpha: 1 };
+const REST: Place = { x: 0, y: 0, turn: 0, size: 1, alpha: 1 };
+/** A take that takes longer to load comes too late for its gag. */
+const LOAD_MS = 5000;
+
 const actors = new Set<Actor>();
 let frame = 0;
-let before = 0;
 
 const screen = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(
   (entries) => {
-    for (const entry of entries) {
-      const actor = [...actors].find((a) => a.host === entry.target);
-      if (actor) actor.onScreen = entry.isIntersecting;
-    }
-    wake();
+    for (const entry of entries) for (const actor of actors) if (actor.host === entry.target) actor.seen(entry.isIntersecting);
   },
-  { rootMargin: '300px' },
+  { rootMargin: '160px' },
 );
 
 function wake(): void {
-  if (frame || document.hidden || ![...actors].some((actor) => actor.live)) return;
-  before = performance.now();
-  frame = requestAnimationFrame(tick);
+  if (!frame && !document.hidden && [...actors].some((actor) => actor.live)) frame = requestAnimationFrame(tick);
 }
 
 function tick(now: number): void {
   frame = 0;
-  const seconds = Math.min(0.05, (now - before) / 1000);
-  before = now;
-  for (const actor of actors) if (actor.live) actor.advance(now / 1000, seconds);
-  if (!document.hidden && [...actors].some((actor) => actor.live)) frame = requestAnimationFrame(tick);
+  for (const actor of actors) if (actor.live) actor.draw(now / 1000);
+  wake();
 }
 
-if (typeof document !== 'undefined') document.addEventListener('visibilitychange', wake);
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    for (const actor of actors) actor.seen(actor.onScreen);
+  });
+}
+
+export const takeUrl = (take: TakeId, still = false): string => `/media/cast/takes/${take}.${still ? 'webp' : 'mp4'}`;
 
 /** The font size of the host is her standing height, so the page can size her with any CSS length. */
 const standOf = (host: HTMLElement): number => Number.parseFloat(getComputedStyle(host).fontSize);
@@ -59,25 +57,20 @@ const standOf = (host: HTMLElement): number => Number.parseFloat(getComputedStyl
 export class Actor {
   readonly at: Place = { ...REST };
   readonly canvas = document.createElement('canvas');
-  /** Mirrors her. The drawings look to the left, Gemini runs to the right. */
-  flip = false;
-  wind = 0;
+  /** Mirrors her. */
+  flip: boolean;
   effect: Effect = 'none';
   amount = 0;
-  /** Holds the springs still, for a freeze. */
-  stiff = false;
   onScreen = true;
-  private figure: Figure | null = null;
   private readonly target: CanvasRenderingContext2D;
-  private readonly last = { x: 0, y: 0, vx: 0, vy: 0, turn: 0, speed: 0 };
-  /** A squash that springs back by itself, on top of `at`. */
-  private squash = 0;
-  private squashSpeed = 0;
-  private painted = 0;
+  private readonly videos = new Map<TakeId, Promise<HTMLVideoElement>>();
+  private take: TakeId | null = null;
+  private video: HTMLVideoElement | null = null;
+  /** Her take waits: a freeze, or the turntable. */
+  private held = false;
+  private painted = -1;
   private hidden = false;
   private height: number;
-  /** Her foot point in the canvas. */
-  private readonly foot = { x: 0, y: 0 };
 
   constructor(readonly host: HTMLElement) {
     this.target = this.canvas.getContext('2d')!;
@@ -88,7 +81,7 @@ export class Actor {
   }
 
   get live(): boolean {
-    return this.onScreen && !this.hidden && this.figure !== null;
+    return this.onScreen && !this.hidden && this.video !== null;
   }
 
   /** Her standing height in CSS pixels. */
@@ -96,130 +89,156 @@ export class Actor {
     return this.height;
   }
 
-  /** Reads her size again, after a layout change. */
+  get current(): TakeId | null {
+    return this.take;
+  }
+
+  /** CSS pixels for one pixel of the present take. */
+  get unit(): number {
+    return this.take ? this.height / TAKES[this.take].unit : 1;
+  }
+
+  /** The time in the present take, in seconds. */
+  get time(): number {
+    return this.video?.currentTime ?? 0;
+  }
+
   measure(): void {
     this.height = standOf(this.host);
     this.fit();
   }
 
-  /**
-   * Changes the drawing. The first one replaces the still. A change comes with a small squash, so it
-   * reads as one move. If a drawing does not load, she keeps the one she has.
-   */
-  async pose(pose: PoseId, pop = 0.9): Promise<void> {
-    const image = await load(pose).catch(() => null);
-    if (image) this.use(pose, image, pop);
+  /** Loads a take once. */
+  load(take: TakeId): Promise<HTMLVideoElement> {
+    const known = this.videos.get(take);
+    if (known) return known;
+    const video = document.createElement('video');
+    Object.assign(video, { muted: true, playsInline: true, preload: 'auto', loop: TAKES[take].loop, src: takeUrl(take) });
+    const ready = new Promise<HTMLVideoElement>((resolve, reject) => {
+      const late = setTimeout(() => reject(new Error(`cast: ${take} did not load in ${LOAD_MS} ms`)), LOAD_MS);
+      video.addEventListener('canplay', () => (clearTimeout(late), resolve(video)), { once: true });
+      video.addEventListener('error', () => (clearTimeout(late), reject(new Error(`cast: ${take} did not load`))), { once: true });
+    });
+    this.videos.set(take, ready);
+    ready.catch(() => this.videos.delete(take));
+    return ready;
   }
 
-  /** The same for a drawing that is loaded already: no wait, so a run cycle keeps its beat. */
-  use(pose: PoseId, image: HTMLImageElement, pop = 0): void {
-    if (this.figure?.pose === pose) return;
-    const old = this.figure;
-    this.figure = new Figure(pose, image);
-    old?.springs.forEach((spring, i) => {
-      const next = this.figure?.springs[i];
-      if (next) Object.assign(next, { angle: spring.angle * 0.5, speed: spring.speed * 0.5 });
-    });
+  /**
+   * Starts a take at `from` seconds. The old one stays in the picture until the new one has a frame, so
+   * nothing flashes. Returns its video, or null when it did not load: then she keeps the old one.
+   */
+  async start(take: TakeId, from = 0, rate = 1): Promise<HTMLVideoElement | null> {
+    const video = await this.load(take).catch(() => null);
+    if (!video || !able()) return null;
+    video.currentTime = from;
+    video.playbackRate = rate;
+    this.held = false;
+    await video.play().catch(() => {});
+    await shown(video);
+    if (this.video !== video) this.video?.pause();
+    this.take = take;
+    this.video = video;
     this.fit();
-    if (pop && old) this.squashSpeed -= pop * 5;
-    if (!this.canvas.isConnected) {
-      this.host.append(this.canvas);
-      this.host.dataset.live = '';
-    }
-    this.advance(performance.now() / 1000, 0);
+    if (!this.canvas.isConnected) this.host.append(this.canvas);
+    this.draw(performance.now() / 1000);
+    this.host.dataset.live = '';
+    this.seen(this.onScreen);
+    return video;
+  }
+
+  /** How fast the present take plays. */
+  rate(times: number): void {
+    if (this.video) this.video.playbackRate = times;
+  }
+
+  /** Stops on a picture, or goes on. */
+  hold(on: boolean): void {
+    this.held = on;
+    this.seen(this.onScreen);
+  }
+
+  /** Shows the picture at `time`: for a take that the visitor turns by hand. */
+  seek(time: number): void {
+    if (this.video && !this.video.seeking) this.video.currentTime = time;
     wake();
   }
 
-  get current(): PoseId | null {
-    return this.figure?.pose ?? null;
-  }
-
-  /** A knock: positive stretches her, negative squashes her. Her hair and tail feel it too. */
-  knock(strength: number): void {
-    this.squashSpeed += strength * 9;
-    this.figure?.kick(strength * 5);
+  seen(on: boolean): void {
+    this.onScreen = on;
+    const { video } = this;
+    if (!video) return;
+    if (this.live && !this.held && !document.hidden) {
+      if (video.paused && !video.ended) video.play().catch(() => {});
+    } else video.pause();
+    wake();
   }
 
   show(on: boolean): void {
     this.hidden = !on;
     this.host.toggleAttribute('data-off', !on);
-    if (on) wake();
+    this.seen(this.onScreen);
   }
 
-  /** Back to the still place, for the end of a gag. */
   reset(place: Partial<Place> = {}): void {
     Object.assign(this.at, REST, place);
-    Object.assign(this, { wind: 0, effect: 'none', amount: 0, stiff: false });
-    Object.assign(this.last, { x: this.at.x, y: this.at.y, vx: 0, vy: 0, turn: this.at.turn, speed: 0 });
+    this.effect = 'none';
+    this.amount = 0;
     this.flip = this.host.dataset.flip !== undefined;
+    if (this.held) this.hold(false);
     wake();
   }
 
   remove(): void {
     actors.delete(this);
     screen?.unobserve(this.host);
+    this.video?.pause();
+    for (const video of this.videos.values()) video.then((v) => v.removeAttribute('src'), () => {});
     this.canvas.remove();
     delete this.host.dataset.live;
   }
 
   private fit(): void {
-    if (!this.figure) return;
-    const [w, h] = ART[this.figure.pose];
-    const { foot } = RIGS[this.figure.pose];
-    const k = this.height / STAND;
-    const room = MARGIN * Math.max(w, h);
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    const wide = (w + room * 2) * k;
-    const tall = (h + room * 2) * k;
-    this.canvas.width = Math.round(wide * dpr);
-    this.canvas.height = Math.round(tall * dpr);
-    const fx = ((foot[0] / 10) * w + room) * k;
-    const fy = ((foot[1] / 10) * h + room) * k;
-    Object.assign(this.canvas.style, { width: `${wide}px`, height: `${tall}px`, left: '0', top: '0', transformOrigin: `${fx}px ${fy}px` });
-    // A transform, so a new drawing does not count as a shift of the layout.
-    Object.assign(this.foot, { x: fx, y: fy });
-    this.painted = 0;
+    if (!this.take) return;
+    const { width, height, anchor } = TAKES[this.take];
+    const { unit } = this;
+    const dense = Math.min(devicePixelRatio || 1, 2);
+    // Never more pixels than the take has.
+    const share = Math.min(1, unit * dense);
+    this.canvas.width = Math.round(width * share);
+    this.canvas.height = Math.round(height * share);
+    Object.assign(this.canvas.style, { width: `${width * unit}px`, height: `${height * unit}px`, transformOrigin: `${anchor[0] * unit}px ${anchor[1] * unit}px` });
+    this.painted = -1;
   }
 
-  advance(time: number, seconds: number): void {
-    const { figure, at, last } = this;
-    if (!figure) return;
-    if (seconds > 0) {
-      const vx = (at.x - last.x) / seconds / this.height;
-      const vy = (at.y - last.y) / seconds / this.height;
-      const speed = (at.turn - last.turn) / seconds;
-      const limit = (n: number) => Math.max(-45, Math.min(45, n));
-      let ax = limit((vx - last.vx) / seconds);
-      const ay = limit((vy - last.vy) / seconds + (speed - last.speed) * 2);
-      if (this.flip) ax = -ax;
-      const c = Math.cos(-at.turn);
-      const s = Math.sin(-at.turn);
-      Object.assign(last, { x: at.x, y: at.y, vx, vy, turn: at.turn, speed });
-      if (!this.stiff) {
-        const drag = Math.max(-1.4, Math.min(1.4, -vx * 0.22)) * (this.flip ? -1 : 1);
-        figure.step({ ax: ax * c - ay * s, ay: ax * s + ay * c, turn: this.flip ? -at.turn : at.turn, wind: this.wind * (this.flip ? -1 : 1) + drag, time }, seconds);
-      }
-      for (let left = seconds; left > 0; left -= 1 / 120) {
-        const dt = Math.min(1 / 120, left);
-        this.squashSpeed += (-this.squash * 520 - this.squashSpeed * 17) * dt;
-        this.squash += this.squashSpeed * dt;
-      }
-      this.squash = Math.max(-0.5, Math.min(0.5, this.squash));
+  draw(now: number): void {
+    const { at, video, take } = this;
+    if (!video || !take) return;
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && (video.currentTime !== this.painted || this.effect !== 'none')) {
+      paint(this.target, video, this.effect, this.amount, now);
+      this.painted = this.effect === 'none' ? video.currentTime : -1;
     }
-    const still = this.stiff && !this.amount;
-    // At rest a breath needs 30 pictures a second and a move needs them all. Clay moves in steps.
-    const calm = Math.abs(last.vx) + Math.abs(last.vy) < 0.01 && Math.abs(this.squashSpeed) < 0.05 && this.effect === 'none';
-    const gap = this.effect === 'clay' ? 0.14 : calm ? 0.03 : 0;
-    if (!this.painted || (!still && time - this.painted >= gap)) {
-      const dpr = this.canvas.width / Number.parseFloat(this.canvas.style.width);
-      figure.paint(this.target, (this.height / STAND) * dpr, this.effect, this.amount, time);
-      this.painted = time;
-    }
-    const breath = this.stiff ? 0 : Math.sin(time * 2.1 + this.height) * 0.006;
-    const tall = at.tall * (1 + this.squash + breath);
-    const wide = at.wide * (1 - this.squash * 0.75 - breath * 0.6) * (this.flip ? -1 : 1);
-    this.canvas.style.transform = `translate(${(at.x - this.foot.x).toFixed(2)}px, ${(at.y - this.foot.y).toFixed(2)}px) rotate(${at.turn.toFixed(4)}rad) scale(${wide.toFixed(4)}, ${tall.toFixed(4)})`;
+    const { anchor } = TAKES[take];
+    const x = at.x - anchor[0] * this.unit;
+    const y = at.y - anchor[1] * this.unit;
+    this.canvas.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${at.turn.toFixed(4)}rad) scale(${(at.size * (this.flip ? -1 : 1)).toFixed(4)}, ${at.size.toFixed(4)})`;
     const alpha = at.alpha.toFixed(3);
     if (this.canvas.style.opacity !== alpha) this.canvas.style.opacity = alpha;
   }
+}
+
+/** Waits until a video has a picture to show, but not for ever. */
+function shown(video: HTMLVideoElement): Promise<void> {
+  return new Promise((resolve) => {
+    const late = setTimeout(resolve, 200);
+    if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(() => (clearTimeout(late), resolve()));
+  });
+}
+
+/** How far the block of a push has moved at `time`, in pixels of the take. Between two pictures it moves on. */
+export function edgeAt(take: 'claude-push' | 'gpt-push', time: number): number {
+  const path: readonly number[] = TAKES[take].edge;
+  const i = Math.min(path.length - 1, Math.max(0, (time * FPS) / 2));
+  const low = Math.floor(i);
+  return path[low] + ((path[low + 1] ?? path[low]) - path[low]) * (i - low);
 }

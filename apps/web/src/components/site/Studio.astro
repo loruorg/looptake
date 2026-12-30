@@ -8,7 +8,6 @@ import ClipTile from './ClipTile.astro';
 import ClipWall from './ClipWall.astro';
 import { CAST, CAST_IDS, STUDIO } from '../../data/home';
 import { IMAGE_COMPARE, IMAGE_COMPARE_PROMPT } from '../../data/showcase';
-import { ART } from '../../lib/cast/art.gen';
 import { fmt } from '../../i18n';
 
 interface Item {
@@ -38,14 +37,11 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
       <div class="lt-studio-words"><h3>{items.cast.title}</h3><p>{items.cast.body}</p></div>
       <div class="lt-sheet" data-sheet>
         <div class="lt-sheet-stage" data-sheet-stage>
-          <Chibi pose="deepseek/front" part="sheet" class="lt-sheet-cast" />
+          <Chibi take="deepseek-turn" part="sheet" class="lt-sheet-cast" />
         </div>
         <div class="lt-sheet-shots" data-sheet-shots>
           {
-            CAST_IDS.map((id) => {
-              const [width, height] = ART[`${id}/scene`];
-              return <img src={`/media/cast/${id}/scene.webp`} alt="" data-shot={id} width={width} height={height} loading="lazy" decoding="async" />;
-            })
+            CAST_IDS.map((id) => <img src={`/media/cast/${id}/scene.webp`} alt="" data-shot={id} width="540" height="720" loading="lazy" decoding="async" />)
           }
         </div>
         <fieldset class="lt-sheet-pick">
@@ -65,7 +61,7 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
     <li data-tile="moves">
       <a class="lt-studio-words" href="/camera-moves"><h3>{fmt(items.moves.title, { count: counts.moves })}</h3><p>{items.moves.body}</p></a>
       <div class="lt-studio-moves">
-        <Chibi pose="gemini/cheer" part="moves" class="lt-studio-gemini" />
+        <Chibi take="gemini-turn" part="moves" class="lt-studio-gemini" />
         {
           STUDIO.moves.map(
             (move) => move.clip && <div data-move={move.href.split('/').pop()}><ClipTile clip={move.clip} title={move.name} sound soundLabel={`${soundLabel}: ${move.name}`} /></div>,
@@ -76,7 +72,7 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
     <li data-tile="dub">
       <div class="lt-studio-words"><h3>{items.dub.title}</h3><p>{items.dub.body}</p></div>
       <div class="lt-studio-dub">
-        <Chibi pose="claude/push" part="dub" class="lt-studio-claude" />
+        <Chibi take="claude-push" part="dub" class="lt-studio-claude" />
         <ClipTile clip={{ ...STUDIO.dub, preview: STUDIO.dub.medium ?? STUDIO.dub.preview }} title="" sound soundLabel={`${soundLabel}: ${nameOf(STUDIO.dub.slug, STUDIO.dub.title)}`} name={nameOf(STUDIO.dub.slug, STUDIO.dub.title)} />
         <div class="lt-studio-lines" data-dub-lines aria-hidden="true">
           {STUDIO.dubLines.map(({ lang, text }, i) => <span lang={lang} style={`--i: ${i}`}>{text}</span>)}
@@ -87,13 +83,13 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
       <div class="lt-studio-words"><h3>{items.compare.title}</h3><p>{items.compare.body}</p></div>
       <div class="lt-studio-compare" role="img" aria-label={IMAGE_COMPARE_PROMPT} data-compare>
         {IMAGE_COMPARE.map((image) => <img src={image.thumb} alt="" width="512" height="512" loading="lazy" decoding="async" />)}
-        <Chibi pose="gpt/sit" part="compare" class="lt-studio-gpt" />
+        <Chibi take="gpt-seat" part="compare" class="lt-studio-gpt" />
       </div>
     </li>
     <li data-tile="effects">
       <a class="lt-studio-words" href="/effects"><h3>{fmt(items.effects.title, { apps: counts.apps, effects: counts.effects })}</h3><p>{items.effects.body}</p></a>
       <div class="lt-studio-effects">
-        <Chibi pose="deepseek/stand" part="effects" class="lt-studio-deepseek" />
+        <Chibi take="deepseek-stand" part="effects" class="lt-studio-deepseek" />
         <ClipWall rows={[STUDIO.effects]} label={fmt(items.effects.title, { apps: counts.apps, effects: counts.effects })} speed={46} soundLabel={soundLabel} titles={titles} />
       </div>
     </li>
@@ -103,7 +99,7 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
         <div data-ad-frame>
           <ClipTile clip={{ ...STUDIO.ad, preview: STUDIO.ad.medium ?? STUDIO.ad.preview }} title="" sound soundLabel={`${soundLabel}: ${nameOf(STUDIO.ad.slug, STUDIO.ad.title)}`} name={nameOf(STUDIO.ad.slug, STUDIO.ad.title)} />
         </div>
-        <Chibi pose="gpt/push" part="ad" hidden flip class="lt-studio-pusher" />
+        <Chibi take="gpt-push" part="ad" hidden flip class="lt-studio-pusher" />
       </div>
     </li>
   </ul>
@@ -337,7 +333,8 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
   .lt-studio-dub > :global(.lt-studio-claude) {
     --stand: 5.5rem;
     left: 0;
-    top: 0.1rem;
+    /* The point of this take is at her hands. Her feet are half a height lower, on the clip. */
+    top: calc(0.1rem - 0.49em);
     z-index: 3;
   }
 
@@ -364,7 +361,7 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
   .lt-studio-ad > :global(.lt-studio-pusher) {
     --stand: 8.5rem;
     left: 0;
-    bottom: 0.4rem;
+    bottom: calc(0.1rem + 0.525em);
     z-index: 3;
   }
 
@@ -395,6 +392,16 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
     .lt-studio-lines span {
       animation: lt-dub 10.8s calc(var(--i) * 1.8s) infinite both;
     }
+  }
+
+  /* Claude pushes the lines out one at a time. */
+  .lt-studio-lines[data-live] span {
+    animation: none;
+    opacity: 0;
+  }
+
+  .lt-studio-lines[data-live] span[data-on] {
+    opacity: 1;
   }
 
   @keyframes lt-dub {

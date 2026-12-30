@@ -55,7 +55,7 @@ const SUITE = [
   { file: 'test/lib/locales.test.ts', subject: '../../src/i18n/locales', module: 'src/i18n/locales.ts', tests: 8 },
   { file: 'test/lib/landing.test.ts', subject: '../../src/lib/landing/feed', module: 'src/lib/landing/feed.ts', tests: 3 },
   { file: 'test/lib/sound.test.ts', subject: '../../src/lib/landing/sound', module: 'src/lib/landing/sound.ts', tests: 5 },
-  { file: 'test/lib/cast.test.ts', subject: '../../src/lib/cast/physics', module: 'src/lib/cast/physics.ts', tests: 7 },
+  { file: 'test/lib/cast.test.ts', subject: '../../src/lib/cast/actor', module: 'src/lib/cast/actor.ts', tests: 5 },
   { file: 'test/lib/logo.test.ts', subject: '../../src/lib/logo/shape', module: 'src/lib/logo/shape.ts', tests: 4 },
   { file: 'test/lib/episodes.test.ts', subject: '../../src/data/episodes', module: 'src/data/episodes.ts', tests: 4 },
   { file: 'test/lib/i18n.test.ts', subject: '../../src/i18n/index', module: 'src/i18n/index.ts', tests: 15 },

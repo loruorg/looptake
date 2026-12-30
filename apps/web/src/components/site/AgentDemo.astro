@@ -3,7 +3,6 @@
  * An agent at work, as a short exchange: the ask, the tools it calls, the storyboard it stops at.
  * The tool names are the MCP server's own.
  */
-import Board from './Board.astro';
 import { EPISODE } from '../../data/episodes';
 
 interface Props {
@@ -25,7 +24,7 @@ const BOARDS = EPISODE.scenes.slice(0, 4);
   </ul>
   <p class="lt-agent-reply">{reply}</p>
   <div class="lt-agent-boards" data-boards>
-    {BOARDS.map(({ still, board }) => <span>{still ? <img src={still} alt="" width="270" height="480" loading="lazy" decoding="async" /> : board && <Board board={board} />}</span>)}
+    {BOARDS.map(({ still }) => <span><img src={still} alt="" width="270" height="480" loading="lazy" decoding="async" /></span>)}
   </div>
   <figcaption>{example}</figcaption>
 </figure>

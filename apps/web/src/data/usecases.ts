@@ -22,10 +22,10 @@ const L = {
   models: { href: '/ai-video-generator', title: 'AI video generator', blurb: 'Clips and whole videos, open source.' },
 };
 
-const dramaClips = clipsOf(['story-rice-job', 'cast-doorbell-rice', 'cast-gpus-melting', 'prod-not-a-diamond']);
-const seriesClips = clipsOf(['story-rice-job', 'cast-kaiju-harbor', 'cast-tornado-tub', 'cast-doorbell-rice', 'cast-night-drift']);
+const dramaClips = clipsOf(['story-drop-it', 'cast-doorbell-rice', 'cast-gpus-melting', 'prod-not-a-diamond']);
+const seriesClips = clipsOf(['story-drop-it', 'cast-kaiju-harbor', 'cast-tornado-tub', 'cast-doorbell-rice', 'cast-night-drift']);
 const trendClips = clipsOf(['cast-gym-right', 'cast-kaiju-harbor', 'cast-sub-agents', 'cast-goose-rider', 'cast-train-duel', 'cast-banana-dive']);
-const musicClips = clipsOf(['cast-subway-drums', 'pug-courier', 'grandma-dj', 'story-rice-job']);
+const musicClips = clipsOf(['cast-subway-drums', 'pug-courier', 'grandma-dj', 'story-drop-it']);
 const ugcClips = slotClips('ugc-ads', ['ugc-serum', 'pug-translator'], 6);
 const productClips = slotClips('promos', ['ugc-hot-sauce', 'ugc-storm-jacket', 'toaster-trailer', 'glass-strawberry'], 6);
 const explainerClips = slotClips('explainers', ['office-safari', 'penguin-reporter', 'seagull-interview'], 5);
@@ -246,7 +246,7 @@ export const USE_CASES: readonly FamilyPage[] = [
         body: [
           'Keep the cast small and the places few. Two people and two rooms give you more usable shots than ten of each.',
           'Give each shot one action. "She opens the letter" works. "She opens the letter, cries, runs out and calls a taxi" is four shots.',
-          'Use the camera to tell the story. In The rice job, a 43-second heist with six scenes, every scene has its own camera: a phone in the van, the warehouse CCTV, a head lamp, a worker’s phone, a police dashcam and a phone on the roof. The changes in picture quality look planned because they are.',
+          'Use the camera to tell the story. In Drop it, a 42-second chase with six scenes, every scene has its own camera: an exhibit camera, the museum CCTV, a guard’s body camera, an elevator camera, a tourist’s phone and the dashboard camera of a taxi. The changes in picture quality look planned because they are.',
         ],
         clips: dramaClips.slice(0, 1),
       },

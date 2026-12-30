@@ -35,7 +35,7 @@ const { label, soundLabel, pauseLabel, titles } = Astro.props;
     }
   </ul>
 
-  <Chibi pose="deepseek/sulk" part="feed" eager class="lt-feed-sitter" />
+  <Chibi take="deepseek-sit" part="feed" eager class="lt-feed-sitter" />
 
   <div class="lt-feed-chrome" data-chrome data-network={FEED[0].network}>
     <span class="lt-feed-network">{PLATFORM_INFO.map(({ id }) => <AppIcon network={id} />)}</span>
@@ -150,7 +150,7 @@ const { label, soundLabel, pauseLabel, titles } = Astro.props;
     cursor: pointer;
   }
 
-  .lt-feed li[data-card] :is(img, video) {
+  .lt-feed li[data-card] :is(img, video, :global(canvas)) {
     position: absolute;
     inset: 0;
     width: 100%;

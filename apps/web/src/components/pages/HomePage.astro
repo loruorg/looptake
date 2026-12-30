@@ -39,7 +39,6 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const dict = t(lang);
 const k = dict.home;
-const story = k.story.episodes[EPISODE.id];
 const href = (path: string) => localizeHref(path, lang);
 
 const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
@@ -59,7 +58,7 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
       <h1>{k.hero.title}</h1>
       <p class="lt-lede">{k.hero.lede}</p>
       <div class="lt-home-start" data-start>
-        <Chibi pose="gemini/pin" part="start" eager class="lt-home-sitter" />
+        <Chibi take="gemini-lie" part="start" eager class="lt-home-sitter" />
         <StartForm formatLabel={k.hero.format} formats={k.hero.formats} idea={k.hero.idea} submit={k.hero.start} />
       </div>
       <a class="lt-btn lt-btn-ghost" href={GITHUB_URL} rel="noopener">
@@ -80,7 +79,7 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
       <h2 id="episode-title">{k.story.title}</h2>
       <p>{k.story.lede}</p>
     </div>
-    <Timeline episode={EPISODE} title={story.title} idea={story.idea} tracks={k.story.tracks} play={k.story.play} playLabel={k.story.pause} soundLabel={k.sound.label} />
+    <Timeline episode={EPISODE} title={dict.showcase[EPISODE.clip.slug]?.title ?? EPISODE.clip.title} idea={k.story.idea} tracks={k.story.tracks} play={k.story.play} playLabel={k.story.pause} soundLabel={k.sound.label} />
   </section>
 
   <div class="lt-home-part">
@@ -118,7 +117,7 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
       <p>{k.agent.lede}</p>
       <a class="lt-btn lt-btn-primary" href="/developers/docs/mcp">{k.agent.cta}</a>
     </div>
-    <AgentDemo ask={fmt(k.agent.ask, { title: story.title })} reply={k.agent.reply} example={k.agent.example} />
+    <AgentDemo ask={fmt(k.agent.ask, { title: EPISODE.clip.title })} reply={k.agent.reply} example={k.agent.example} />
   </section>
 
   <section class="lt-home-part lt-rail lt-rail-wide" id="tools" aria-labelledby="tools-title">
@@ -157,7 +156,7 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
       </div>
       </div>
     <div class="lt-home-strip" data-strip>
-      <Chibi pose="grok/squint" part="strip" class="lt-home-closer" />
+      <Chibi take="grok-ride" part="strip" class="lt-home-closer" />
       <ClipWall rows={CLOSING_ROWS} label={k.hero.reel} speed={120} soundLabel={k.sound.label} titles={dict.showcase} />
     </div>
   </section>
@@ -301,12 +300,20 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
   }
 
   .lt-home-tools {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: var(--lt-space-2);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* The text above ends over the first pill, so Gemini needs room. */
+  @media (max-width: 40rem) {
+    .lt-home-tools {
+      margin-top: 1.5rem;
+    }
   }
 
   /* Grok stands on the row of clips and rides it. */

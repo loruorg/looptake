@@ -44,15 +44,15 @@ const T = {
   brief: link('ugc-brief', 'UGC brief template', 'What a creator or a model must know.'),
 };
 
-const RICE_JOB = 'The rice job is a 43-second heist in six scenes that we made in Looptake.';
+const DROP_IT = 'Drop it is a 42-second museum chase in six scenes that we made in Looptake.';
 
 const STILLS = [
-  'Three of the crew in a van, with a crumpled plan of the warehouse',
-  'CCTV of a warehouse: a guard with his back to a cardboard box',
-  'One girl stands on the shoulders of another at a red keypad',
-  'Four of the crew surf on a pallet over a wave of rice',
-  'A dashcam films three of the crew in the back of a truck full of rice',
-  'The five of the crew eat rice on the edge of a roof at sunrise',
+  'Two girls lie on a museum floor beside a bone, a third looks at them, and a T. rex skeleton looks at the bone',
+  'CCTV of a marble hall: two girls slide away on the bone, the skeleton runs after them',
+  'The crew in an elevator. The skeleton stands in the open doors',
+  'Inside the elevator, one girl holds the bone and the skeleton stands over her',
+  'The bone flies over the museum steps, the skeleton looks after it, five girls wait at a taxi',
+  'The five of the crew on the back seat of a taxi with the bone, a skull in the rear window',
 ].map((alt, i) => ({ src: `/media/cast/scene-${i + 1}.webp`, alt }));
 
 export const TEMPLATES: readonly Template[] = [
@@ -77,15 +77,15 @@ export const TEMPLATES: readonly Template[] = [
       { name: 'References', help: 'The character, place and product sheets that the shot needs.' },
     ],
     example: [
-      ['1', 'Van, night, rain', 'Medium', 'Phone, handheld, whips to the driver', 'She holds up a crayon plan of the warehouse', '"The plan is simple."', '9', 'Whole crew'],
-      ['2', 'Warehouse, night', 'Wide', 'CCTV, still, from above', 'A box with eight small shoes runs behind the guard', 'Humming lamps, "Ow."', '6', 'Guard, box'],
-      ['3', 'Warehouse door', 'Close', 'Head lamp, point of view', 'She presses one key and the alarm goes off', '"Think faster." Siren', '6', 'Two of the crew'],
-      ['4', 'Yard, night', 'Wide', 'A worker’s phone, shaky', 'A wave of rice breaks the door, the crew surfs on it', 'A roar, "Rice!"', '7', 'Whole crew'],
-      ['5', 'Street, night', 'Wide', 'Police dashcam, moving', 'Pigeons cover the windscreen', '"They’re throwing rice."', '9', 'Van, three of the crew'],
-      ['6', 'Roof, dawn', 'Medium', 'Phone on the edge, still', 'They eat. A seagull steals one bowl', '"Worth it."', '6', 'Whole crew'],
+      ['1', 'Museum hall, day', 'Wide', 'Exhibit camera, still', 'Two of the crew pull a bone off a T. rex skeleton. The skull turns', '"Put it back."', '10', 'Three of the crew, skeleton, bone'],
+      ['2', 'Marble corridor', 'Wide', 'CCTV, still, from above', 'They slide away on the bone, the skeleton runs after them', '"LEAN LEFT!" Claws on marble', '6', 'Two of the crew, skeleton, bone'],
+      ['3', 'Elevator, outside', 'Medium', 'The guard’s body camera, runs', 'The crew runs in, the doors close on a snout', '"Room for four!" "Oh, no."', '7', 'Whole crew, skeleton'],
+      ['4', 'Elevator, inside', 'Medium', 'Elevator camera, still', 'She holds up the bone and the skeleton sits down', '"Sit?" The music stops', '6', 'Whole crew, skeleton, bone'],
+      ['5', 'Museum steps, day', 'Wide', 'A tourist’s phone, shaky', 'She throws the bone and the skeleton goes after it', '"FETCH!"', '7', 'Whole crew, skeleton, taxi'],
+      ['6', 'Taxi, day', 'Medium', 'Dashboard camera, still', 'The bone falls through the roof. A skull fills the rear window', '"Can we keep him?"', '6', 'Whole crew, skeleton, bone'],
     ],
     exampleTitle: 'A filled example',
-    exampleLede: `${RICE_JOB} Each scene has another kind of camera, and the shot list is where that was decided.`,
+    exampleLede: `${DROP_IT} Each scene has another kind of camera, and the shot list is where that was decided.`,
     steps: [
       { title: 'Fill the Action column first', body: 'Read the script and write one line for each thing that we must see.' },
       { title: 'Choose the size and the camera', body: 'Change one of the two at each cut, or the cut looks like a mistake. The [camera moves](/camera-moves) page shows each move on a clip.' },
@@ -128,16 +128,16 @@ export const TEMPLATES: readonly Template[] = [
       { name: 'Approved', help: 'Yes, or what to change.' },
     ],
     example: [
-      ['1', 'scene-1', 'The crew in the van with a crayon plan', 'Medium, phone, whips to the driver', '"The plan is simple."', '9', 'Yes'],
-      ['2', 'scene-2', 'The guard drinks coffee, a box moves behind him', 'Wide, CCTV from above', 'Small steps, "Ow."', '6', 'Yes'],
-      ['3', 'scene-3', 'One stands on the other’s shoulders at the keypad', 'Close, head lamp', '"Thinking." A beep', '6', 'Yes'],
-      ['4', 'scene-4', 'The door bursts, a wave of rice', 'Wide, a worker’s phone', 'A siren, then a roar', '7', 'Yes'],
-      ['5', 'scene-5', 'The van leaks rice in front of the police car', 'Wide, dashcam', '"I repeat, rice."', '9', 'Yes'],
-      ['6', 'scene-6', 'Five bowls of rice on the edge of a roof', 'Medium, still', '"Worth it."', '6', 'Yes'],
+      ['1', 'scene-1', 'The bone comes off the skeleton, and the skull turns to look', 'Wide, exhibit camera', '"Put it back."', '10', 'Yes'],
+      ['2', 'scene-2', 'Two of the crew ride the bone, the skeleton runs after them', 'Wide, CCTV from above', '"LEAN LEFT!"', '6', 'Yes'],
+      ['3', 'scene-3', 'The skeleton stands in the doors of the elevator', 'Medium, the guard’s body camera', '"Room for four!"', '7', 'Yes'],
+      ['4', 'scene-4', 'One of the crew shows it the bone', 'Medium, elevator camera', '"Sit?" The music stops', '6', 'Yes'],
+      ['5', 'scene-5', 'The bone flies over the steps', 'Wide, a tourist’s phone', '"FETCH!"', '7', 'Yes'],
+      ['6', 'scene-6', 'Five on the back seat, a skull in the rear window', 'Medium, dashboard camera', '"Can we keep him?"', '6', 'Yes'],
     ],
     stills: STILLS,
     exampleTitle: 'A filled example, in pictures',
-    exampleLede: `${RICE_JOB} These are its six frames, in order.`,
+    exampleLede: `${DROP_IT} These are its six frames, in order.`,
     steps: [
       { title: 'Make one still for each shot', body: 'Draw it, photograph it or generate it. A rough picture is enough to see if the cut works.' },
       { title: 'Look at them in a row', body: 'Read only the pictures. If you cannot follow the story without the words, a frame is missing.' },
@@ -170,19 +170,19 @@ export const TEMPLATES: readonly Template[] = [
       'A free series bible template for AI series and micro-dramas: premise, tone, cast, places, rules and an episode log, with a filled example. No sign-up.',
     lede: 'A series bible keeps the facts of your story in one place, so that episode 20 agrees with episode 1. Fill it once, and give it to each writer, editor or AI agent.',
     fields: [
-      { name: 'Premise', help: 'Who wants what, and what stops them, in one or two sentences.', example: 'Five friends plan perfect crimes and only ever steal food.' },
+      { name: 'Premise', help: 'Who wants what, and what stops them, in one or two sentences.', example: 'Five friends steal one thing in each episode, and it always wants to come along.' },
       { name: 'Tone', help: 'Three words, and one thing it never is.', example: 'Fast, silly, warm. Never cruel: nobody gets hurt.' },
       { name: 'Format', help: 'Length, shape and how often it comes out.', example: '40 to 60 seconds, vertical, one a week.' },
-      { name: 'Cast', help: 'For each person: name, look, voice, what they want, what they never do.', example: 'The planner. Orange hair, tidy, polite voice. Wants the plan to work. Never admits that it did not.' },
-      { name: 'Places', help: 'The sets that come back, with light and time of day.', example: 'The van: always rain on the roof, one warm lamp, night.' },
-      { name: 'Props', help: 'Objects that people must recognise.', example: 'The plan, drawn in crayon, with a red arrow.' },
-      { name: 'Camera rules', help: 'How this series is filmed.', example: 'Each scene is filmed by a device that is in the story: a phone, CCTV, a dashcam.' },
-      { name: 'Running jokes', help: 'What repeats, and how it changes.', example: 'She whispers the name of the food. Each time closer to the lens.' },
-      { name: 'Shape of an episode', help: 'The beats that each episode has.', example: 'Plan, entry, the wrong button, the chase, the meal.' },
-      { name: 'Episode log', help: 'For each episode: what happened, what changed, what is still open.', example: '1. The rice job. They have the rice. A seagull has one bowl. The police saw the van.' },
+      { name: 'Cast', help: 'For each person: name, look, voice, what they want, what they never do.', example: 'The careful one. Long orange hair, a flower, a polite voice. Wants to put it back. Never raises her voice.' },
+      { name: 'Places', help: 'The sets that come back, with light and time of day.', example: 'The taxi: yellow, black leather seats, an open roof, always day.' },
+      { name: 'Props', help: 'Objects that people must recognise.', example: 'The bone, as long as a girl is tall, with a chipped red museum tag.' },
+      { name: 'Camera rules', help: 'How this series is filmed.', example: 'Each scene is filmed by a device that is in the story: a phone, CCTV, a dashboard camera.' },
+      { name: 'Running jokes', help: 'What repeats, and how it changes.', example: '"Put it back." Nobody ever does.' },
+      { name: 'Shape of an episode', help: 'The beats that each episode has.', example: 'The theft, the owner wakes up, the chase, the trick, the ride home.' },
+      { name: 'Episode log', help: 'For each episode: what happened, what changed, what is still open.', example: '1. Drop it. They have the bone. The skeleton follows the taxi. The museum has their faces.' },
     ],
     exampleTitle: 'A filled example',
-    exampleLede: `${RICE_JOB} This is how its bible could look for a second episode.`,
+    exampleLede: `${DROP_IT} This is how its bible could look for a second episode.`,
     steps: [
       { title: 'Write the premise and the tone', body: 'If you cannot say it in two sentences, the first episode will not say it either.' },
       { title: 'Make a sheet for each person and place', body: 'Words are not enough for a model. See [character, set and prop sheets](/blog/character-set-prop-sheets).' },

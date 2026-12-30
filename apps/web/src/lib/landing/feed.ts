@@ -8,6 +8,7 @@
  * reduced motion or Save-Data nothing plays by itself: the visitor taps.
  */
 import { prefersReducedMotion } from '../motion';
+import { onScreen as onCanvas } from './screen';
 import { sound, type Source } from './sound';
 
 const STAY_MS = 6500;
@@ -57,6 +58,7 @@ export function startFeed(): void {
 
   const play = (video: HTMLVideoElement) => {
     if (!video.src) video.src = (small ? video.dataset.preview : video.dataset.medium) ?? '';
+    onCanvas(video);
     video.play().catch(() => {});
   };
 

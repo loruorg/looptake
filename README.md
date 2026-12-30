@@ -24,7 +24,7 @@
 </div>
 
 <p align="center">
-  <img src="assets/readme/reel.webp" alt="Fifteen vertical clips in three sets: a giant anime girl eats the containers off a cargo ship, a tiny one lifts a barbell in a real gym, seagulls carry a man away, a bear delivers pizza on a moped, a crew surfs out of a warehouse on a wave of rice, and more." width="100%">
+  <img src="assets/readme/reel.webp" alt="Fifteen vertical clips in three sets: an anime girl with a stolen chicken jumps into a police car, a giant one eats a cargo ship, an old lady flees on a scooter, a dinosaur skeleton chases its rib through a museum, a horse rings a doorbell, and more." width="100%">
 </p>
 <p align="center"><sub>Every clip is made with AI. The anime girls are fan characters, not affiliated with the model makers.</sub></p>
 
@@ -88,12 +88,12 @@ runs generations on your Cloud plan, with no other model keys.
 <table>
   <tr>
     <td align="center" width="33%">
-      <a href="https://looptake.com/use-cases/ai-micro-drama"><img src="assets/readme/micro-drama.jpg" width="180" alt="A frame from The rice job: four anime thieves on a wave of rice"></a><br>
+      <a href="https://looptake.com/use-cases/ai-micro-drama"><img src="assets/readme/micro-drama.jpg" width="180" alt="A frame from Drop it: anime thieves in an elevator, a dinosaur skull at the door"></a><br>
       <a href="https://looptake.com/use-cases/ai-micro-drama">Micro-dramas</a><br>
-      <sub>The rice job: 6 scenes, 5 characters, 1 heist</sub>
+      <sub>Drop it: 6 scenes, 5 characters, 1 dinosaur</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://looptake.com/use-cases/anime-character-in-real-life"><img src="assets/readme/fan-characters.jpg" width="180" alt="A giant anime girl holds an empty cargo ship in a real harbour"></a><br>
+      <a href="https://looptake.com/use-cases/anime-character-in-real-life"><img src="assets/readme/fan-characters.jpg" width="180" alt="An anime cat girl sees herself in a toaster, a red dot on her forehead"></a><br>
       <a href="https://looptake.com/use-cases/anime-character-in-real-life">Characters in real life</a><br>
       <sub>Fan characters, not affiliated</sub>
     </td>
@@ -110,9 +110,9 @@ runs generations on your Cloud plan, with no other model keys.
       <sub>One can, one bolt of lightning</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://looptake.com/use-cases/ai-music-video"><img src="assets/readme/music-video.jpg" width="180" alt="An anime girl jumps over a drum kit on a subway platform"></a><br>
+      <a href="https://looptake.com/use-cases/ai-music-video"><img src="assets/readme/music-video.jpg" width="180" alt="An anime girl plays a church organ at a funeral"></a><br>
       <a href="https://looptake.com/use-cases/ai-music-video">Music videos</a><br>
-      <sub>A drum solo on a real platform</sub>
+      <sub>An organ solo at a funeral</sub>
     </td>
     <td align="center" width="33%">
       <a href="https://looptake.com/use-cases/explainer-videos"><img src="assets/readme/explainer.jpg" width="180" alt="A phone in the snow with the caption Broken"></a><br>

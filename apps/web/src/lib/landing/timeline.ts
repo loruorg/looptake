@@ -1,7 +1,7 @@
 /**
  * The episode on its timeline: the playhead follows the video, the scene and the line on air are
  * marked, and a tap on a scene plays the episode from there. The clock is the video that the visitor
- * sees: the silent preview, or the one with sound (`sound.ts`). A storyboard has a clock of its own.
+ * sees: the silent preview, or the one with sound (`sound.ts`).
  */
 import { sound } from './sound';
 
@@ -23,32 +23,6 @@ interface Clock {
   readonly paused: boolean;
   play(): void;
   pause(): void;
-}
-
-/** The clock of a storyboard: it runs with no video. */
-function storyClock(seconds: number, still: boolean): Clock {
-  let at = 0;
-  let since = still ? 0 : performance.now();
-  const now = () => (since ? (at + (performance.now() - since) / 1000) % seconds : at);
-  return {
-    get time() {
-      return now();
-    },
-    set time(value) {
-      at = value;
-      if (since) since = performance.now();
-    },
-    get paused() {
-      return since === 0;
-    },
-    play() {
-      since ||= performance.now();
-    },
-    pause() {
-      at = now();
-      since = 0;
-    },
-  };
 }
 
 function videoClock(host: HTMLElement, preview: HTMLVideoElement): Clock {
@@ -87,9 +61,9 @@ export function startTimeline(): void {
   if (!root || !host || !playButton) return;
   const seconds = Number(root.dataset.seconds);
   const preview = host.querySelector<HTMLVideoElement>('video[data-lazy-video]');
-  const clock = preview ? videoClock(host, preview) : storyClock(seconds, matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!preview) return;
+  const clock = videoClock(host, preview);
   const scenes = [...root.querySelectorAll<HTMLButtonElement>('[data-scene]')];
-  const boards = [...root.querySelectorAll<HTMLElement>('[data-board]')];
   const lines = [...root.querySelectorAll<HTMLElement>('[data-line]')];
   const portraits = [...root.querySelectorAll<HTMLElement>('[data-portrait]')];
   const starts = scenes.map((scene) => Number(scene.dataset.scene));
@@ -102,7 +76,6 @@ export function startTimeline(): void {
     const scene = onAir(starts, time);
     if (scene !== shown) {
       scenes.forEach((el, i) => el.setAttribute('aria-pressed', String(i === scene)));
-      boards.forEach((el, i) => (el.hidden = i !== scene));
       shown = scene;
     }
     let who = '';
@@ -142,8 +115,8 @@ export function startTimeline(): void {
     if (!frame) frame = requestAnimationFrame(follow);
   };
 
-  preview?.addEventListener('playing', kick);
-  preview?.addEventListener('seeked', kick);
+  preview.addEventListener('playing', kick);
+  preview.addEventListener('seeked', kick);
   document.addEventListener('lt-sound', () => {
     // A tap on the speaker of a paused episode plays it.
     if (sound.has(host) && held) hold(false);

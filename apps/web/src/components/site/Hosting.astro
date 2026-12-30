@@ -30,7 +30,7 @@ const COMMANDS = [
 
 <div class="lt-hosting" data-hosting>
   <article data-side="self">
-    <Chibi pose="gpt/seat" part="self" class="lt-hosting-cast" />
+    <Chibi take="gpt-seat" part="self" class="lt-hosting-cast" />
     <h3>{self.title}</h3>
     <p>{self.body}</p>
     <pre data-reveal><code set:html={COMMANDS.map((line) => `<span>${line.replaceAll('&', '&amp;')}\n</span>`).join('')} /></pre>
@@ -40,7 +40,7 @@ const COMMANDS = [
     </div>
   </article>
   <article data-side="cloud">
-    <Chibi pose="claude/calm" part="cloud" class="lt-hosting-cast" />
+    <Chibi take="claude-stand" part="cloud" class="lt-hosting-cast" />
     <h3>{cloud.title}</h3>
     <p>{cloud.body}</p>
     <div class="lt-actions">

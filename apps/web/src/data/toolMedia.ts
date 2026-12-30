@@ -53,18 +53,18 @@ export interface EmptyMedia {
 
 /** Named by file, not looked up in `SHOWCASE`: the list would ship to every screen. */
 const clip = (file: string): EmptyMedia => ({
-  poster: `${CDN}/v5/${file}-360.jpg`,
-  preview: `${CDN}/v5/${file}-360.mp4`,
+  poster: `${CDN}/${file}-360.jpg`,
+  preview: `${CDN}/${file}-360.mp4`,
 });
 
 /** What each screen fills with, fanned in its empty state. */
 export const EMPTY_MEDIA = {
-  posts: [clip('cast-gym-right'), clip('viral-bear-delivery'), clip('cast-tornado-tub-b')],
-  calendar: [clip('cast-night-drift'), clip('cast-kaiju-harbor-b'), clip('viral-one-fry')],
-  analytics: [clip('viral-granny-chase'), clip('cast-sub-agents'), clip('promo-burger-drop')],
-  assets: [clip('promo-storm-can'), clip('cast-subway-drums'), clip('ugc-dragon-sauce')],
-  generations: [clip('cast-goose-rider'), clip('viral-trex-wash-b'), clip('cast-penalty-b')],
-  runs: [clip('cast-banana-dive'), clip('cast-gpus-melting'), clip('cast-train-duel')],
-  influencers: [clip('ugc-jet-vacuum'), clip('ugc-dragon-sauce'), clip('viral-one-fry')],
-  automations: [clip('cast-doorbell-rice'), clip('cast-gym-right'), clip('viral-duck-roll')],
+  posts: [clip('v6/play-dead'), clip('v6/he-let-me-in'), clip('v6/get-inside')],
+  calendar: [clip('v6/check-the-bag'), clip('v6/she-ate-the-ship'), clip('v6/aisle-seat')],
+  analytics: [clip('v5/viral-granny-chase'), clip('v6/i-bought-one'), clip('v5/promo-burger-drop')],
+  assets: [clip('v5/promo-storm-can'), clip('v6/open-casket'), clip('v5/ugc-dragon-sauce')],
+  generations: [clip('v6/floor-level'), clip('v6/i-cast-nine-millimeter'), clip('v6/two-minutes-in-the-box')],
+  runs: [clip('v6/the-quiet-floor'), clip('v6/wrong-backpack'), clip('v6/the-last-dumpling')],
+  influencers: [clip('v5/ugc-jet-vacuum'), clip('v5/ugc-dragon-sauce'), clip('v6/aisle-seat')],
+  automations: [clip('v6/do-you-accept-cookies'), clip('v6/play-dead'), clip('v5/viral-duck-roll')],
 } as const satisfies Record<string, readonly EmptyMedia[]>;

@@ -52,7 +52,7 @@ export class Loopy {
     const origin = low ? ORIGIN.header : ORIGIN.footer;
     this.home = { ...origin, scale: unit };
     this.stage = low
-      ? { x: origin.x + (small ? 40 : 60), y: origin.y + (small ? 86 : 112), scale: small ? 2.5 : 3.3 }
+      ? { x: origin.x + (small ? 40 : 60), y: origin.y + (small ? 104 : 146), scale: small ? 2.5 : 3.3 }
       : { x: origin.x + 50, y: origin.y - 32, scale: 2.5 };
     Object.assign(this.look, this.home);
     const box = svg.getBoundingClientRect();

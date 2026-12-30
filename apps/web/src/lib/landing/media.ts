@@ -13,6 +13,7 @@
  */
 
 import { prefersReducedMotion } from '../motion';
+import { onScreen } from './screen';
 
 export function startMedia(): void {
   if (document.readyState === 'complete') runMedia();
@@ -59,6 +60,7 @@ function runMedia(): void {
   const start = (v: HTMLVideoElement) => {
     load(v);
     playing.add(v);
+    if (v.closest('.lt-tile')) onScreen(v);
     if (v.dataset.held !== undefined) return;
     v.play().catch(() => playing.delete(v));
   };

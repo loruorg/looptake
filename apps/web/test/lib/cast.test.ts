@@ -1,57 +1,40 @@
-/** The springs of the drawings, and the table that says where each drawing stands and bends. */
+/** The takes: each one has its files, its size and its anchor, and the pushes say where the block is. */
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { FEEL, swing, weigh, type Push } from '../../src/lib/cast/physics';
-import { ART } from '../../src/lib/cast/art.gen';
-import { RIGS, type Bone } from '../../src/lib/cast/rigs';
+import { edgeAt, takeUrl } from '../../src/lib/cast/actor';
+import { FPS, TAKES, type TakeId } from '../../src/lib/cast/takes.gen';
 
-const still: Push = { ax: 0, ay: 0, turn: 0, wind: 0, time: 0 };
-const run = (push: Push, seconds: number, spring = { angle: 0, speed: 0 }, along = Math.PI / 2) => {
-  for (let t = 0; t < seconds; t += 1 / 60) swing(spring, 'hair', along, push, 1 / 60);
-  return spring;
-};
+const all = Object.entries(TAKES) as [TakeId, (typeof TAKES)[TakeId]][];
 
-test('a spring comes back to rest', () => {
-  const spring = run(still, 3, { angle: 0.6, speed: 0 });
-  assert.ok(Math.abs(spring.angle) < 0.01, String(spring.angle));
-});
-
-test('hair that hangs down trails behind a start to the right', () => {
-  // Down is the positive y axis, so a positive angle swings its tip to the left.
-  assert.ok(run({ ...still, ax: 10 }, 0.15).angle > 0.05);
-  assert.ok(run({ ...still, ax: -10 }, 0.15).angle < -0.05);
-});
-
-test('wind to the right carries it to the right', () => {
-  assert.ok(run({ ...still, wind: 1 }, 1).angle < -0.1);
-});
-
-test('no push swings a bone past its limit', () => {
-  assert.ok(Math.abs(run({ ...still, ax: 500 }, 1).angle) <= FEEL.hair.limit);
-});
-
-test('a point at the root of a bone holds still and its tip follows', () => {
-  const bone: Bone = { kind: 'hair', from: [5, 2], to: [5, 8], reach: 1 };
-  assert.equal(weigh(bone, 50, 20, 10, 10), 0);
-  assert.equal(weigh(bone, 50, 80, 10, 10), 1);
-  assert.equal(weigh(bone, 90, 80, 10, 10), 0);
-});
-
-test('every drawing in the table exists and has its foot in reach', () => {
-  for (const [pose, rig] of Object.entries(RIGS)) {
-    assert.ok(pose in ART, pose);
-    assert.ok(existsSync(new URL(`../../public/media/cast/${pose}.webp`, import.meta.url)), pose);
-    for (const n of rig.foot) assert.ok(n >= 0 && n <= 12, `${pose}: foot ${n}`);
+test('every take has a clip and a still', () => {
+  for (const [name] of all) {
+    for (const still of [true, false]) assert.ok(existsSync(new URL(`../../public${takeUrl(name, still)}`, import.meta.url)), name);
   }
 });
 
-test('every bone has a length and lies in its drawing', () => {
-  for (const [pose, rig] of Object.entries(RIGS)) {
-    for (const { from, to, reach } of rig.bones as readonly Bone[]) {
-      assert.ok(Math.hypot(to[0] - from[0], to[1] - from[1]) > 0.3 && reach > 0, pose);
-      for (const n of [...from, ...to]) assert.ok(n >= 0 && n <= 10, `${pose}: ${n}`);
-    }
+test('the takes are fluid: 48 pictures a second, for two seconds or more', () => {
+  assert.equal(FPS, 48);
+  for (const [name, { frames }] of all) assert.ok(frames >= FPS * 2, `${name}: ${frames}`);
+});
+
+test('video needs even sides, and she stands inside or on the edge of the picture', () => {
+  for (const [name, { width, height, anchor, unit }] of all) {
+    assert.ok(width % 2 === 0 && height % 2 === 0, name);
+    assert.ok(anchor[0] >= 0 && anchor[0] <= width + 2 && anchor[1] > 0 && anchor[1] <= height + 2, name);
+    assert.ok(unit > 200, name);
   }
+});
+
+test('Claude is pushed to the right and then pushes to the left', () => {
+  assert.equal(edgeAt('claude-push', 0), 0);
+  const end = edgeAt('claude-push', Infinity);
+  assert.ok(end < -60, String(end));
+  assert.ok(Math.max(...TAKES['claude-push'].edge) > 5);
+});
+
+test('GPT only pushes forward', () => {
+  assert.ok(edgeAt('gpt-push', Infinity) > 100);
+  assert.ok(edgeAt('gpt-push', 0.01) < 2);
 });

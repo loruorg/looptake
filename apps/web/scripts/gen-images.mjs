@@ -124,16 +124,16 @@ await writeFile(join(pub, 'icon-512.png'), png(icon(512), 512));
 // The square logo that MCP directories ask for.
 await writeFile(join(web, '../../assets/logo-400.png'), png(icon(400, { rounded: false }), 400));
 
-const DEEPSEEK = { name: 'deepseek-sit', x: 470, width: 187, height: 260 };
-const GPT = { name: 'gpt-type', x: 470, width: 214, height: 234 };
-const CLAUDE = { name: 'claude-tea', x: 520, width: 145, height: 270 };
-const GROK = { name: 'grok-lean', x: 520, width: 126, height: 280 };
+const DEEPSEEK = { name: 'deepseek', x: 455, width: 262, height: 262 };
+const GPT = { name: 'gpt', x: 455, width: 280, height: 262 };
+const CLAUDE = { name: 'claude', x: 490, width: 179, height: 262 };
+const GROK = { name: 'grok', x: 500, width: 157, height: 262 };
 const cards = {
-  home: { title: 'Open-source AI video studio with every Higgsfield feature', clips: ['gym', 'kaiju', 'fry'], cast: DEEPSEEK },
-  productions: { title: 'One idea, a finished episode', clips: ['agents', 'rice', 'tub'], cast: DEEPSEEK },
-  pricing: { title: 'Monthly credits on every model', clips: ['can', 'granny', 'drums'], cast: CLAUDE },
-  developers: { title: 'Make whole videos from code', room: 12, clips: ['tub', 'agents', 'gym'], cast: GPT },
-  blog: { title: 'Guides to AI video that people watch', clips: ['bear', 'drums', 'granny'], cast: GROK },
+  home: { title: 'Open-source AI video studio with every Higgsfield feature', clips: ['floor', 'drive', 'ship'], cast: DEEPSEEK },
+  productions: { title: 'One idea, a finished episode', clips: ['duel', 'drop', 'bag'], cast: DEEPSEEK },
+  pricing: { title: 'Monthly credits on every model', clips: ['can', 'granny', 'belt'], cast: CLAUDE },
+  developers: { title: 'Make whole videos from code', room: 12, clips: ['box', 'floor', 'drive'], cast: GPT },
+  blog: { title: 'Guides to AI video that people watch', clips: ['horse', 'bag', 'granny'], cast: GROK },
 };
 for (const [name, card] of Object.entries(cards)) {
   await writeFile(join(pub, 'og', `${name}.png`), png(await og(card), 1200));

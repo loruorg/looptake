@@ -127,6 +127,7 @@
 }
 
 .lt-tile > img,
+.lt-tile > .lt-screen,
 .lt-tile > video {
   position: absolute;
   inset: 0;
@@ -146,12 +147,14 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .lt-tile > img,
+  .lt-tile > .lt-screen,
   .lt-tile > video {
     transition:
       opacity var(--lt-dur-ui) var(--lt-ease-move),
       scale var(--lt-dur-slow) var(--lt-ease-enter);
   }
   .lt-tile:hover > img,
+  .lt-tile:hover > .lt-screen,
   .lt-tile:hover > video {
     scale: 1.04;
   }
@@ -451,6 +454,9 @@
 /* ── FAQ ───────────────────────────────────────────────────────────────────── */
 
 .lt-site .lt-faq-list {
+  /* The place and the layer of the character who comes up behind an answer. */
+  position: relative;
+  isolation: isolate;
   border-top: 0;
   max-width: 48rem;
   display: grid;

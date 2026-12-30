@@ -152,19 +152,14 @@ export const en = {
     trends: {
       title: 'Recreate a clip',
       tabsLabel: 'Kind of clip',
-      tabs: { all: 'All', anime: 'Anime in real life', chaos: 'Chaos', ads: 'Ads' },
+      tabs: { all: 'All', anime: 'Anime in real life', camera: 'Caught on camera', chaos: 'Chaos' },
       recreate: 'Recreate',
       credits: '{n} credits',
     },
     story: {
       title: 'One idea, a finished episode',
       lede: 'Looptake writes the script, keeps the cast, shoots each scene and adds the music and the captions. You approve each stage.',
-      /** By episode id (`data/episodes.ts`). The titles stay in English. */
-      episodes: {
-        'rice-job': { title: 'The rice job', idea: 'Five anime girls rob a rice warehouse. Film every scene with a different camera.' },
-        'drop-it': { title: 'Drop it', idea: 'Five anime girls steal a bone from a museum. The rest of the dinosaur wants it back. Film every scene with a different camera.' },
-        'one-more-try': { title: 'One more try', idea: 'Four anime girls try to win their friend back from an arcade claw machine. Film every scene with a different camera.' },
-      },
+      idea: 'Five anime girls steal a bone from a museum. The rest of the dinosaur wants it back. Film every scene with a different camera.',
       tracks: { cast: 'Cast', scenes: 'Scenes', voices: 'Voices', music: 'Music' },
       play: 'Play from scene {n}',
       pause: 'Pause',
