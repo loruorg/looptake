@@ -236,11 +236,12 @@ const hide = ({ loopy, size }: Stand): Gag => async (cut) => {
 const GAGS = [slide, hang, stop, hide];
 let turn = 0;
 
-export async function next(loopy: Loopy, asked: boolean): Promise<void> {
-  if (loopy.held) return;
+/** Plays the next gag. Returns whether it ran to its end. */
+export async function next(loopy: Loopy, asked: boolean): Promise<boolean> {
+  if (loopy.held) return false;
   const gag = GAGS[turn % GAGS.length];
   const size = `${Math.round(loopy.stage.scale * 18)}px`;
-  await play(loopy.root, async (cut) => {
+  return play(loopy.root, async (cut) => {
     loopy.held = true;
     turn += 1;
     await gag({ loopy, size })(cut);

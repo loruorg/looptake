@@ -12,8 +12,8 @@ import { FLOOR, MID } from './shape';
 
 const WIDTH = 300;
 const HEIGHT = 260;
-/** Where the floor of the resting mark is in the canvas. */
-const ORIGIN = { x: 90, y: 92 };
+/** Where the floor of the resting mark is in the canvas. In the footer he plays above his name, in the header below it. */
+const ORIGIN = { header: { x: 90, y: 92 }, footer: { x: 90, y: 190 } } as const;
 const DWELL_MS = 650;
 
 export class Loopy {
@@ -47,15 +47,16 @@ export class Loopy {
   constructor(private readonly mark: Mark, readonly root: HTMLElement, svg: SVGElement, readonly low: boolean) {
     const small = innerWidth < 600;
     const unit = svg.getBoundingClientRect().width / 32;
-    this.home = { ...ORIGIN, scale: unit };
+    const origin = low ? ORIGIN.header : ORIGIN.footer;
+    this.home = { ...origin, scale: unit };
     this.stage = low
-      ? { x: ORIGIN.x + (small ? 40 : 60), y: ORIGIN.y + (small ? 86 : 112), scale: small ? 2.5 : 3.3 }
-      : { x: ORIGIN.x + 50, y: ORIGIN.y, scale: 2.5 };
+      ? { x: origin.x + (small ? 40 : 60), y: origin.y + (small ? 86 : 112), scale: small ? 2.5 : 3.3 }
+      : { x: origin.x + 50, y: origin.y - 32, scale: 2.5 };
     Object.assign(this.look, this.home);
     const box = svg.getBoundingClientRect();
     const from = root.getBoundingClientRect();
-    const left = box.left - from.left + MID[0] * unit - ORIGIN.x;
-    const top = box.top - from.top + FLOOR * unit - ORIGIN.y;
+    const left = box.left - from.left + MID[0] * unit - origin.x;
+    const top = box.top - from.top + FLOOR * unit - origin.y;
     for (const layer of [this.behind, mark.canvas, this.front]) {
       Object.assign(layer.style, { position: 'absolute', left: `${left}px`, top: `${top}px`, pointerEvents: 'none' });
       layer.setAttribute('aria-hidden', 'true');
@@ -82,10 +83,6 @@ export class Loopy {
 
   knock(strength: number): void {
     this.squashSpeed += strength * 9;
-  }
-
-  spin(speed: number): void {
-    this.yawSpeed += speed;
   }
 
   private readonly tick = (now: number): void => {
@@ -200,12 +197,12 @@ function wakeUp(root: HTMLElement, low: boolean): void {
   svg.unpauseAnimations();
   svg.pauseAnimations();
 
-  const perform = (asked: boolean) => void import('./gags').then(({ next }) => next(loopy, asked));
+  const perform = (asked: boolean) => import('./gags').then(({ next }) => next(loopy, asked));
   let timer = 0;
   const come = () => {
     loopy.hover = true;
     clearTimeout(timer);
-    timer = window.setTimeout(() => perform(true), DWELL_MS);
+    timer = window.setTimeout(() => void perform(true), DWELL_MS);
   };
   const go = () => {
     loopy.hover = false;
@@ -221,7 +218,13 @@ function wakeUp(root: HTMLElement, low: boolean): void {
   link.addEventListener('pointerdown', () => (loopy.pressed = true));
   addEventListener('pointerup', () => (loopy.pressed = false));
 
-  if (!low) return void setTimeout(() => perform(false), 900);
+  if (!low) {
+    // Somebody else on the screen can have the turn, so it tries again.
+    const attempt = async (left: number): Promise<void> => {
+      if (!(await perform(false)) && left > 0) setTimeout(() => void attempt(left - 1), 1500);
+    };
+    return void setTimeout(() => void attempt(8), 900);
+  }
   // Back at the top after a trip down the page.
   let deep = false;
   let done = false;
@@ -229,6 +232,6 @@ function wakeUp(root: HTMLElement, low: boolean): void {
     if (scrollY > innerHeight * 2) deep = true;
     if (!deep || done || scrollY > 40) return;
     done = true;
-    setTimeout(() => perform(false), 500);
+    setTimeout(() => void perform(false), 500);
   }, { passive: true });
 }

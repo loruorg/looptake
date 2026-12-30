@@ -97,11 +97,6 @@ let running: Run | null = null;
 let turn = 0;
 /** Gags of the visitor that wait for an old one to clean up. */
 let waiting = 0;
-/** What the visitor has seen on this page. Later gags use it. Nothing is stored. */
-const memory = new Set<string>();
-export const remember = (event: string): void => void memory.add(event);
-export const recalls = (event: string): boolean => memory.has(event);
-
 /** No gags under reduced motion or Save-Data: the still drawings stay. */
 export function quiet(): boolean {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;

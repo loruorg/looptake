@@ -52,6 +52,10 @@ Other generated files:
 - `npm run fonts` in `apps/web` (needs uv) after a web font update or a new OpenType feature in
   the site CSS. After new copy, `npm run build && npm run fonts:check` names the characters that a
   source font has and the shipped fonts lack.
+- `npm run cast` in `apps/web` (needs uv) after a change to the art of the characters. The script
+  names the folders that it reads. Then check the points in `src/lib/cast/rigs.ts`.
+- To see a story with no footage in the episode section, run the web app and open
+  `/preview/drop-it` or `/preview/one-more-try`. `apps/web/src/data/episodes.ts` picks the live one.
 
 ## Environment variables
 

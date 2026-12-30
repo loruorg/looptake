@@ -35,15 +35,13 @@ export interface Look {
   /** How far the crown sinks, in units, and where. */
   dent: number;
   dentX: number;
-  /** A round opening in the picture: x, y and radius in CSS pixels. */
-  hole: readonly [number, number, number];
   /** The colour that comes in from the side, 0 to 1. */
   glow: readonly [number, number, number];
 }
 
 export const FLAT: Look = {
   x: 0, y: 0, scale: 1, yaw: 0, pitch: 0, roll: 0, wide: 1, tall: 1, lean: 0, phase: 0, live: 0, light: 0, sweep: -1,
-  blink: 0, smile: 0, gazeX: 0, gazeY: 0, cross: 0, dent: 0, dentX: 0, hole: [0, 0, 0], glow: [0.5, 0.5, 0.5],
+  blink: 0, smile: 0, gazeX: 0, gazeY: 0, cross: 0, dent: 0, dentX: 0, glow: [0.5, 0.5, 0.5],
 };
 
 const VERTEX = `attribute vec3 at; attribute vec3 away;
@@ -77,7 +75,7 @@ void main() {
 const n = (value: number) => value.toFixed(3);
 const FRAGMENT = `precision highp float;
 varying vec3 normal; varying vec2 rest; varying float front;
-uniform vec3 ink; uniform vec3 paper; uniform vec4 eyes; uniform vec3 mood; uniform vec2 light; uniform vec3 glow; uniform vec3 hole; uniform float unit; uniform vec2 room; uniform float density;
+uniform vec3 ink; uniform vec3 paper; uniform vec4 eyes; uniform vec3 mood; uniform vec2 light; uniform vec3 glow; uniform float unit;
 float bend(vec2 p, vec2 a, vec2 b, vec2 c) {
   float best = 1e3; vec2 last = a;
   for (int i = 1; i <= 14; i++) {
@@ -89,7 +87,6 @@ float bend(vec2 p, vec2 a, vec2 b, vec2 c) {
 }
 float cover(float d) { return clamp(0.5 - d / unit, 0.0, 1.0); }
 void main() {
-  if (hole.z > 0.0 && distance(vec2(gl_FragCoord.x, room.y * density - gl_FragCoord.y) / density, hole.xy) < hole.z) discard;
   vec3 up = normalize(normal);
   vec3 colour = ink;
   if (light.x > 0.0) {
@@ -149,7 +146,7 @@ export class Mark {
     }
   }
 
-  private constructor(private readonly width: number, private readonly height: number, ink: string, paper: string) {
+  private constructor(width: number, height: number, ink: string, paper: string) {
     this.density = Math.min(3, Math.max(2, devicePixelRatio || 1));
     this.canvas.width = width * this.density;
     this.canvas.height = height * this.density;
@@ -185,7 +182,6 @@ export class Mark {
     this.set('ink', ...channel(ink));
     this.set('paper', ...channel(paper));
     this.set('room', width, height);
-    this.set('density', this.density);
   }
 
   private set(name: string, ...values: number[]): void {
@@ -210,13 +206,7 @@ export class Mark {
     this.set('mood', look.smile, look.smile * 0.3, look.smile * 0.12);
     this.set('light', look.light, look.sweep);
     this.set('glow', ...look.glow);
-    this.set('hole', ...look.hole);
     this.set('unit', 1 / (look.scale * this.density));
     gl.drawElements(gl.TRIANGLES, this.count, gl.UNSIGNED_SHORT, 0);
-  }
-
-  /** The canvas edges, for whoever places it. */
-  get box(): { width: number; height: number } {
-    return { width: this.width, height: this.height };
   }
 }

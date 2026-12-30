@@ -16,6 +16,7 @@
     "fonts": "uv run scripts/subset-fonts.py",
     "fonts:check": "uv run scripts/subset-fonts.py --check",
     "postbuild": "node scripts/check-links.mjs && node scripts/check-meta.mjs && node scripts/check-csp.mjs && node scripts/check-schema.mjs && node scripts/check-consent.mjs",
+    "cast": "uv run --script scripts/build-cast.py",
     "images": "node scripts/gen-images.mjs"
   },
   "dependencies": {
