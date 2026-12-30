@@ -40,6 +40,7 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
     lede: 'The same face in every shot, and ideas that carry more than one clip.',
     posts: [
       'character-set-prop-sheets',
+      'vertical-micro-drama-script-template',
       'ai-movie-trailer',
       'ai-motion-transfer',
       'face-swap-a-video',

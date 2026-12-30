@@ -6,7 +6,7 @@ import { CAMERA_MOVES } from '../data/cameraMoves';
 import { cloudPlan } from '../data/cloudPlans';
 import { EFFECTS } from '../data/effects';
 import { examplesOf, type FamilyPage as Page } from '../data/family';
-import { FORMAT_COUNT } from '../data/formats';
+import { PROMPT_FORMAT_COUNT } from '../data/formats';
 import { MODEL_COUNT, VIDEO_MODEL_COUNT } from '../data/landing';
 import { COMPOSE_COMMANDS } from '../data/selfHost';
 import { clipsOf } from '../data/showcase';
@@ -60,7 +60,7 @@ const page: Page = {
     {
       title: 'Videos for TikTok, Reels and Shorts',
       body: [
-        `One sentence also makes a captioned 9:16 video in one of ${FORMAT_COUNT} formats, such as a list, a talking head or a wall of text. A CSV makes up to 100 at once.`,
+        `One sentence also makes a captioned 9:16 video in one of ${PROMPT_FORMAT_COUNT} formats, such as a list, a ranking or a wall of text. A CSV makes up to 100 at once.`,
         'You can [clip a long video](/clip-long-videos), make [UGC ads](/ai-ugc) from a product, or [post on a schedule](/tiktok-automation) through ViceVox.',
       ],
     },
