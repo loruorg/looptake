@@ -47,16 +47,16 @@ const list = pages.map((p) => ({ name: p.name, href: p.href, description: p.summ
       </div>
     </header>
     {
-      groups.map((group) => (
+      groups.map((group, g) => (
         <section class="lt-ph-group" aria-label={group.label}>
           <h2>{group.label}</h2>
           {group.items.some((item) => item.clip) && (
             <ul class="lt-ph-grid" role="list">
               {group.items.map(
-                (item) =>
+                (item, i) =>
                   item.clip && (
                     <li>
-                      <ClipTile clip={item.clip} label={item.name} title="" href={item.href} play="hover" />
+                      <ClipTile clip={item.clip} label={item.name} title="" href={item.href} play="hover" priority={g === 0 && i === 0} eager={g === 0 && i < 4} />
                     </li>
                   ),
               )}

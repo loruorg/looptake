@@ -142,7 +142,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/glass-skin-v2-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/glass-skin-v2-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/glass-skin-v2.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/glass-skin-v2-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/glass-skin-v2-360.webp",
     "prompt": "Glass skin takes three steps and two minutes. Step one, rinse with lukewarm water, because hot water dries your skin out. Step two, press in two drops of vitamin C serum. Step three, sunscreen goes on last, every morning. Follow for the night routine."
   },
   {
@@ -160,7 +160,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/volt-caffeine-v2-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/volt-caffeine-v2-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/volt-caffeine-v2.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/volt-caffeine-v2-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/volt-caffeine-v2-360.webp",
     "prompt": "One can of Volt has a hundred and twenty milligrams of caffeine, and all of it comes from green tea. There is no sugar in it, so there is no crash at three p.m. Grab a can at the link in bio."
   },
   {
@@ -178,7 +178,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/coldbrew-ranked-v2-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/coldbrew-ranked-v2-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/coldbrew-ranked-v2.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/coldbrew-ranked-v2-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/coldbrew-ranked-v2-360.webp",
     "prompt": "I ranked four ways to make cold brew, by taste. Instant coffee over ice is C tier, because it tastes thin. Cold brew bags are B tier. They are easy, but a little weak. Japanese iced coffee is A tier, and it is ready in four minutes. The winner is a coarse grind, steeped overnight in the fridge. Comment where yours goes."
   },
   {
@@ -196,7 +196,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/aero-launch-v2-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/aero-launch-v2-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/aero-launch-v2.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/aero-launch-v2-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/aero-launch-v2-360.webp",
     "prompt": "This is the Aero 2, and it weighs two hundred and twelve grams. The foam gives back more energy on every step. The upper is one knitted piece with no seams. It ships on Friday. Tap the link to get a pair."
   },
   {
@@ -213,7 +213,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/pug-courier-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/pug-courier-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/pug-courier.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/pug-courier-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/pug-courier-360.webp",
     "prompt": "A pug courier’s first day: an upbeat funk track at 118 BPM, four 4-second shots of the same pug, cut on the beat, film look.\n\nThe plan the Brief made: a 30-second funk track, four 4-second shots at 720p without sound, a join cut on the beat over the track, then the Film grade.\n\nShot 1 of 4:\nGoal: A pug courier races across the city on his first day.\nSet: A city at golden hour, warm light between tall buildings.\nBeats:\n- 0-4s: A fawn pug in a red bike helmet and a navy messenger bag rides a kick scooter between yellow taxis, ears flapping.\nLook: Shot on 35mm Kodak Portra 400, 50mm lens, gentle halation on highlights, fine organic grain, warm skin, slightly lifted blacks, natural vignetting.\nCamera: Low tracking shot alongside the scooter at street level.\nContinuity: The same fawn pug in every shot, in a red bike helmet with a navy messenger bag.",
     "look": "35mm-film",
     "brief": "A pug courier’s first day: an upbeat funk track at 118 BPM, four 4-second shots of the same pug, cut on the beat, film look"
@@ -232,7 +232,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/grandma-getaway-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/grandma-getaway-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/grandma-getaway.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/grandma-getaway-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/grandma-getaway-360.webp",
     "prompt": "Goal: A 15-second movie trailer for a film where a retired grandma is the city’s last getaway driver: four cuts that build, then the title.\nSet: Night city streets, wet asphalt, a garage lit by one bulb.\nBeats:\n- 0-3s: Cut 1: a slow push in on the hero in silence, one deep breath.\n- 3-7s: Cut 2: the setup, one image that shows a retired grandma is the city’s last getaway driver.\n- 7-11s: Cut 3: the action, fast, a near miss and a spray of sparks.\n- 11-15s: Cut 4: smash to black, a bold title fades in, then a last one-liner.\nLook: A big-budget movie trailer shot on large-format digital cinema with anamorphic lenses, 2.39:1 framing feel, oval bokeh and blue horizontal flares, teal shadows and warm orange skin, deep contrast, atmospheric haze and dust in the light.\nCamera: Anamorphic, low angles, one fast whip pan into the action. A slow steady push in toward the subject’s face. A fast whip pan toward the unexpected event, with motion blur during the turn.\nSound:\n- Dialogue: A gravelly trailer narrator: \"This summer... nobody saw her coming.\"\n- SFX: A deep trailer boom on each cut, tyres screeching.\n- Music: A rising orchestral trailer score with hits, 90 BPM.\nContinuity: The hero looks the same in every cut.",
     "moves": [
       "push-in",
@@ -254,7 +254,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/rooftop-cutscene-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/rooftop-cutscene-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/rooftop-cutscene.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/rooftop-cutscene-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/rooftop-cutscene-360.webp",
     "prompt": "Goal: The opening cutscene of an original action video game, one continuous sequence of four cuts, that introduces a woman in her 20s with short blue hair and a silver bomber jacket and ends on a hook.\nCast:\n- A, hero: A woman in her 20s with short blue hair and a silver bomber jacket. Voice: relaxed, low, a half smile in it.\nSet: A rooftop garage above a harbour city at dusk, the city lights and the sea behind.\nBeats:\n- 0-3s: Cut 1: an aerial drone shot sweeps over the city toward the hero.\n- 3-7s: Cut 2: wide shot, the hero tunes an old sports car, music from its radio.\n- 7-11s: Cut 3: medium shot, a phone buzzes on the car roof and the hero answers: her crew needs a driver tonight.\n- 11-15s: Cut 4: close-up, the hero listens, smirks and says the line to the phone.\nLook: A cinematic cutscene from a modern open-world video game, real-time 3D render in a current game engine, ray-traced reflections and global illumination, slightly stylised characters with detailed skin and fabric, saturated sunset colour, lens flare and light bloom.\nCamera: Cinematic game camera: drone sweep, slow dolly, then a close-up at eye level.\nSound:\n- Dialogue: Hero, into the phone, amused: \"Tonight? ... How fast?\" A voice on the phone answers: \"Faster than last time.\"\n- SFX: Wind on the rooftop, a wrench on metal, the phone buzzing.\n- Music: A driving synthwave beat, 100 BPM.\nContinuity: The hero keeps the same face, hair and clothes in every cut.",
     "look": "game-cinematic"
   },
@@ -272,7 +272,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/office-safari-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/office-safari-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/office-safari.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/office-safari-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/office-safari-360.webp",
     "prompt": "Goal: A wildlife documentary that studies office workers at the coffee machine in an open-plan office on a Monday morning with the gravity of a nature film.\nSet: An open-plan office on a Monday morning, filmed from a distance as if from a hide.\nBeats:\n- 0-3s: A long telephoto shot of office workers at the coffee machine going about their routine.\n- 3-6s: One of them makes a bold move and the others react.\n- 6-8s: A slow close-up of the winner, triumphant and unaware.\nLook: Observational documentary, handheld 35mm on a small cinema camera, natural light only, the operator reacts late to the action, soft focus pulls, muted true-to-life colour.\nCamera: Long telephoto lens from far away, shallow focus, slow careful pans.\nSound:\n- Dialogue: A hushed, earnest narrator, never seen: \"Here, in the early hours, the dominant male approaches the last croissant.\"\n- SFX: Quiet room tone, a distant printer like birdsong.\n- Music: Soft documentary strings.\nContinuity: The narrator is never seen.",
     "look": "handheld-doc"
   },
@@ -290,7 +290,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/goat-news-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/goat-news-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/goat-news.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/goat-news-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/goat-news-360.webp",
     "prompt": "Goal: A local TV reporter does a live report while a herd of escaped goats takes over the town fountain behind her, and she pretends not to notice.\nCast:\n- A, reporter: A woman in a navy blazer holding a branded microphone. Voice: bright, professional, slowly losing it.\nSet: A town square in daylight, a news lower third on screen.\nBeats:\n- 0-3s: The reporter speaks to camera, all calm.\n- 3-6s: Behind her, a herd of escaped goats takes over the town fountain, getting closer.\n- 6-8s: She glances back, freezes, and keeps smiling.\nCamera: News camera on a tripod at eye level, then a sudden crash zoom on the chaos. A sudden fast crash zoom onto the key moment, as if the operator was surprised.\nSound:\n- Dialogue: Reporter, brightly: \"Live from the square, where everything is completely under control.\"\n- SFX: Street noise, the chaos getting louder.\nContinuity: The reporter stays in the left third of the frame.",
     "moves": [
       "crash-zoom"
@@ -310,7 +310,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/cat-grwm-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/cat-grwm-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/cat-grwm.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/cat-grwm-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/cat-grwm-360.webp",
     "prompt": "Vertical phone vlog propped on a kitchen counter, a ring light reflected in the eyes. From the very first frame a fluffy grey British shorthair cat sits close to the lens and talks straight to the camera, its mouth clearly moving with each word, in a calm, confident voice: 'Hi besties. Today I'm pushing a glass off the counter. Let's go.' The cat walks to a full glass of water at the edge of the counter, keeps eye contact with the camera and slowly pushes it off with one paw. The glass smashes on the floor. The cat stares at the lens, unbothered. Sound: soft vlog music, the glass shattering, a gasp off camera. No on-screen text.",
     "look": "phone-selfie"
   },
@@ -327,7 +327,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/bodycam-leopard.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/bodycam-leopard-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/bodycam-leopard.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/bodycam-leopard-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/bodycam-leopard-360.webp",
     "prompt": "Firefighter body camera footage, vertical, fisheye, bright daylight, looking up a red ladder into a big oak tree in a suburban front yard. From the very first frame a thick spotted tail hangs down out of the leaves, twitching. The firefighter's gloved hand reaches up and a calm, friendly man's voice says: 'Okay kitty, come here, you're okay.' The glove pushes the branches aside and reveals a full-grown snow leopard lying on the branch, calmly staring into the camera. A pause. The firefighter whispers: 'That is not a kitty.' The leopard yawns wide, showing its teeth. Sound: radio crackle, leaves rustling, a low rumbling purr. No on-screen text.",
     "moves": [
       "handheld-drift"
@@ -346,7 +346,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/trailcam-raccoon.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/trailcam-raccoon-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/trailcam-raccoon.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/trailcam-raccoon-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/trailcam-raccoon-360.webp",
     "prompt": "Night-vision trail camera footage strapped to a tree in a forest, black-and-white infrared, grainy, wide lens. From the very first frame a raccoon's face is pressed right up to the lens, eyes glowing white, staring straight in. Its paws grab the camera; the picture jolts, tilts and spins as the camera is yanked off the tree. The footage tumbles and swings as the raccoon carries it through the bushes, then plonks it down on the ground facing a small clearing where five other raccoons sit around an open picnic cooler full of grapes, marshmallows and a whole roast chicken, all turning to stare into the lens at the same time. Sound: leaves crunching, a strap snapping, plastic clattering, excited raccoon chittering. No labels, no packaging, no brand names, no on-screen text, no timestamp.",
     "moves": [
       "handheld-drift"
@@ -365,7 +365,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/seagull-interview.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/seagull-interview-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/seagull-interview.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/seagull-interview-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/seagull-interview-360.webp",
     "prompt": "Vertical phone video of a street interview on a seaside boardwalk, handheld, sunny. From the very first frame a foam microphone is pushed toward a big seagull standing on the boardwalk railing at eye level. A woman's voice off camera asks: 'Have you ever stolen someone's chips?' The seagull looks into the camera, its beak moving with each word, and says in a raspy, shifty voice: 'Define... stolen.' Then it snatches a chip from the interviewer's paper cone at the edge of the frame and flies off. She shrieks and laughs. Sound: waves, gulls crying, wind on the microphone. Real phone colour. No on-screen text, no captions.",
     "moves": [
       "handheld-drift"
@@ -384,7 +384,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/bigfoot-vlog.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/bigfoot-vlog-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/bigfoot-vlog.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/bigfoot-vlog-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/bigfoot-vlog-360.webp",
     "prompt": "Vertical selfie vlog filmed on a phone held at arm's length in a misty pine forest. From the very first frame Bigfoot, a huge hairy sasquatch, fills the frame close to the lens and talks to the camera in a tired, deep voice, his mouth moving with each word: 'Hey guys. People keep saying my photos are blurry. I'm not blurry. I'm just busy.' A camera flash pops from the bushes behind him. His eyes go wide, he whispers: 'Gotta go.' He turns and runs, the phone shakes wildly and everything smears into motion blur. Sound: birds, twigs snapping, the click of the flash, heavy running footsteps. Real phone look. No on-screen text.",
     "moves": [
       "handheld-drift"
@@ -404,7 +404,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/doorbell-bear.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/doorbell-bear-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/doorbell-bear.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/doorbell-bear-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/doorbell-bear-360.webp",
     "prompt": "Doorbell camera footage at night, vertical, extreme fisheye lens, washed-out low-light colour, a front porch lit by one porch light. From the very first frame a large black bear's wet nose and face fill the lens, sniffing the camera. The bear steps back and we see it holds a cardboard delivery box gently in its mouth. It sets the box down neatly on the doormat, nudges it straight with a paw, then presses the doorbell button with its nose. The doorbell chimes. The bear looks into the camera, gives one slow nod, and lumbers off down the steps into the dark. Sound: heavy snuffling breath right on the microphone, the doorbell chime, crickets, a distant dog barking. No on-screen text, no timestamp, no people.",
     "look": "security-cam"
   },
@@ -421,7 +421,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/hydraulic-duck.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/hydraulic-duck-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/hydraulic-duck.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/hydraulic-duck-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/hydraulic-duck-360.webp",
     "prompt": "Vertical video in a hydraulic press workshop, steel table, harsh overhead light. From the very first frame a yellow rubber duck sits under a huge steel press plate that is already coming down. The plate presses on the duck with a loud hydraulic whine; the duck squeaks once and does not flatten at all. The steel plate cracks in a star pattern and the press groans and throws sparks, while the duck sits there perfectly unharmed. Sound: hydraulic motor, one loud squeak, metal groaning and cracking, sparks. No text."
   },
   {
@@ -437,7 +437,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/glass-strawberry.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/glass-strawberry-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/glass-strawberry.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/glass-strawberry-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/glass-strawberry-360.webp",
     "prompt": "Extreme macro ASMR video, vertical, black studio background, soft top light. From the very first frame a sharp chef's knife presses into a giant strawberry made entirely of clear red glass on a dark slate board. The blade glides through with a crisp crunch and the two glass halves fall apart. Each half is hollow glass, and inside each half a tiny purple galaxy swirls with glowing stars, sparkling stardust spilling out onto the slate. Slow, smooth, satisfying. Sound: crisp glass crunch, a high crystal chime, soft sparkle. No text.",
     "moves": [
       "push-in"
@@ -457,7 +457,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/toaster-trailer.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/toaster-trailer-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/toaster-trailer.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/toaster-trailer-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/toaster-trailer-360.webp",
     "prompt": "Cinematic action movie trailer shot, vertical, a dark kitchen at night, dramatic blue rim light and haze. From the very first frame a chrome toaster sits on the counter in a beam of light while a deep, gravelly trailer voice says: 'This summer... breakfast... gets personal.' The toaster lever slams down by itself, and two slices of toast launch out in extreme slow motion, spinning past exploding jam jars and flying strawberry jam droplets, lit like a blockbuster. A huge booming trailer hit. Sound: the deep trailer voice, booming drums, a slow-motion whoosh, the toaster pop. No on-screen text, no title cards."
   },
   {
@@ -473,7 +473,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/capybara-spa.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/capybara-spa-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/capybara-spa.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/capybara-spa-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/capybara-spa-360.webp",
     "prompt": "Vertical phone video of a street-style interview at a steaming outdoor hot spring in winter, light snow falling. From the very first frame a black foam microphone is held toward a capybara sitting chest-deep in the hot water with a small yellow yuzu balanced on its head, eyes half closed. A man's voice off camera asks: 'What's your secret to staying so calm?' The capybara slowly turns to the camera, its mouth moving with each word, and says in a slow, sleepy, deep voice: 'I don't check my emails.' It closes its eyes again. The yuzu rolls off its head into the water with a plop. Sound: bubbling water, a soft breeze, the plop. No on-screen text.",
     "moves": [
       "handheld-drift"
@@ -492,7 +492,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/saturn-sand.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/saturn-sand-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/saturn-sand.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/saturn-sand-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/saturn-sand-360.webp",
     "prompt": "Satisfying ASMR macro video, vertical, 45 degree angle. From the very first frame a knife cuts into a small planet Saturn made of pastel kinetic sand, with its rings, sitting on a white marble board. The blade slices straight down; one half falls away in soft crumbling layers of lavender, peach, mint and sky blue sand, revealing a glowing golden core. The rings crumble into fine sand. Sound: the soft crunchy hiss of kinetic sand, a gentle thud. Clean studio light, shallow depth of field. No text."
   },
   {
@@ -508,7 +508,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/penguin-reporter.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/penguin-reporter-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/penguin-reporter.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/penguin-reporter-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/penguin-reporter-360.webp",
     "prompt": "Vertical live TV news field report in a howling Antarctic blizzard. From the very first frame an emperor penguin in a tiny red rain jacket stands close to the camera holding a fluffy news microphone in its flipper and shouts over the wind, its beak moving with every word: 'The winds out here are absolutely brutal. Back to you in the stud...' A huge gust knocks it onto its belly and it slides away across the ice, still holding up the microphone. The camera whips around to follow it shooting off into the snow, getting smaller. Sound: roaring wind, snow pelting the microphone, the penguin's voice, a faint wheee as it slides. Shaky broadcast camera. No on-screen text, no lower third.",
     "moves": [
       "whip-pan"
@@ -527,7 +527,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/cloud-slice.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/cloud-slice-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/cloud-slice.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/cloud-slice-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/cloud-slice-360.webp",
     "prompt": "ASMR kitchen video, vertical, bright window light, close-up of a wooden cutting board. From the very first frame a small fluffy white cloud floats just above the board. A knife slowly slices it in half; the halves drift apart, a tiny flash of lightning flickers inside, and a gentle shower of rain falls from the cut onto the board. Sound: a soft whoosh of the blade, light rain pattering on wood, a tiny distant thunder rumble. Calm and satisfying. No text."
   },
   {
@@ -543,7 +543,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/tiny-firefighters.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tiny-firefighters-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tiny-firefighters.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tiny-firefighters-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tiny-firefighters-360.webp",
     "prompt": "Miniature tilt-shift macro video, vertical. From the very first frame a tiny toy-sized red fire truck with flashing lights races across a kitchen table toward a big birthday cake with lit candles. Thumb-sized firefighters jump out, unroll a tiny hose and spray water at the candles until they go out, and they cheer. Then one trick candle relights with a spark, and all the tiny firefighters groan and drop their shoulders. Sound: a tiny high-pitched siren, tiny voices shouting, water spray, a tiny groan. Warm party light, shallow focus. No text."
   },
   {
@@ -559,7 +559,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/raccoon-barista.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/raccoon-barista-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/raccoon-barista.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/raccoon-barista-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/raccoon-barista-360.webp",
     "prompt": "Vertical phone video in a busy Brooklyn coffee shop in the morning. Behind the counter a raccoon in a tiny brown apron stands on a stool and pours latte art with both paws, concentrating hard, tongue out. The customer filming laughs quietly. The camera pushes in close as the raccoon finishes a perfect heart and slides the cup across the counter without looking up. Camera: handheld, slight shake, push in. Look: soft window light, steam rising, shallow focus, real phone colour. Sound: espresso machine hiss, cafe chatter, the customer whispering 'no way'.",
     "moves": [
       "handheld-drift",
@@ -579,7 +579,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/kaiju-cat.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/kaiju-cat-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/kaiju-cat.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/kaiju-cat-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/kaiju-cat-360.webp",
     "prompt": "Vertical phone footage from the back seat of a taxi at night in Shinjuku, Tokyo. Through the rain-streaked side window, a gigantic orange tabby cat the size of a building lies across the intersection and lazily bats at a bus with one paw. The camera whip-pans from the window to the taxi driver, who just shrugs, then back to the cat yawning. Look: neon signs reflecting on wet streets, window reflections and raindrops, motion blur, phone night mode noise. Sound: rain on the roof, wipers, a deep purr that rattles the windows.",
     "moves": [
       "whip-pan"
@@ -599,7 +599,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/dragon-night-market.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/dragon-night-market-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/dragon-night-market.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/dragon-night-market-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/dragon-night-market-360.webp",
     "prompt": "Handheld vertical phone video at a crowded Bangkok night market. A small green dragon the size of a house cat perches on the edge of a street-food grill and breathes a short burst of fire onto the skewers while the vendor flips them and nods approvingly. Tourists gasp and lift their phones. Camera: crash zoom onto the flame, then a small pull back. Look: string lights, smoke, oily sparkle on the grill, phone night noise. Sound: sizzling, the whoosh of the flame, crowd cheering, a tuk-tuk horn.",
     "moves": [
       "crash-zoom"
@@ -618,7 +618,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/knight-drive-thru.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/knight-drive-thru-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/knight-drive-thru.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/knight-drive-thru-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/knight-drive-thru-360.webp",
     "prompt": "Vertical phone video filmed through the windshield of the car waiting behind, at a fast-food drive-thru at night. A knight in full medieval plate armour on a white horse is stopped at the speaker box. He lifts his visor and says in a deep, serious voice: 'One large fries. And a bucket of oats for him.' The horse snorts. The person filming whispers 'you have got to be kidding me' and laughs. Camera: handheld behind the dashboard, slight shake, small focus hunt on the armour. Look: orange sodium street light, menu board glow reflecting on the steel, windshield reflections. Sound: idling engine, the crackling speaker voice saying 'pull forward please'.",
     "moves": [
       "handheld-drift",
@@ -638,7 +638,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/grandpa-kickflip.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/grandpa-kickflip-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/grandpa-kickflip.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/grandpa-kickflip-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/grandpa-kickflip-360.webp",
     "prompt": "Vertical phone video at a concrete skatepark on a sunny afternoon. A 78-year-old grandpa in a cardigan, flat cap and orthopaedic shoes rolls toward the camera and lands a clean kickflip. The teenagers sitting on the ledge jump up screaming and grab their heads. He rolls away and gives a small calm wave. Camera: low angle near the ground, 12mm fisheye, whip pan to the screaming teens. Look: hard sun, deep shadows, slight lens flare. Sound: wheels on concrete, the board pop, the teens screaming.",
     "moves": [
       "whip-pan"
@@ -658,7 +658,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/grandma-dj.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/grandma-dj-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/grandma-dj.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/grandma-dj-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/grandma-dj-360.webp",
     "prompt": "Shaky vertical phone footage filmed from inside a packed underground warehouse rave at 2am. On a small stage an 82-year-old grandmother in a floral cardigan, pearl necklace and oversized headphones is DJing behind the decks, nodding hard to the beat. She raises one hand, counts down with her fingers and drops the bass. The crowd in front explodes, jumping with hands in the air. Strobes and green lasers cut through haze. Camera: handheld, bobbing with the crowd; someone's arm briefly blocks the lens; a crash zoom onto her face as she smirks. Look: grainy low-light phone sensor noise, blown strobe highlights. Sound: pounding techno, the crowd screaming when the bass drops.",
     "moves": [
       "handheld-drift",
@@ -679,7 +679,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/pug-translator.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/pug-translator-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/pug-translator.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/pug-translator-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/pug-translator-360.webp",
     "prompt": "Vertical UGC ad shot on a phone in a cozy living room, natural window light, slight handheld shake. From the very first frame a woman's hand clips a small round speaker collar onto a pug sitting on the couch, and she says off camera: 'Okay, translator collar. Let's see.' The collar beeps. The pug looks straight into the camera and a deep, tired man's voice comes from the collar in sync with its mouth: 'Finally. We need to talk about the cat.' She gasps and bursts out laughing. Sound: the beep, the deep voice, her laugh. No logos, no on-screen text.",
     "moves": [
       "handheld-drift"
@@ -699,7 +699,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/ugc-serum.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/ugc-serum-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/ugc-serum.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/ugc-serum-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/ugc-serum-360.webp",
     "prompt": "Vertical selfie video on a front phone camera in a bright bathroom. A woman in her late twenties with natural freckled skin and a messy bun holds a small amber glass serum bottle with a plain white label reading 'GLOW' next to her cheek and says, excited and casual: 'Okay, two weeks with this and my skin has honestly never looked like this. I'm obsessed.' She taps the bottle on the lens and laughs. Look: natural window light, visible skin texture, slight arm shake, authentic creator style. Sound: small bathroom echo.",
     "moves": [
       "handheld-drift"
@@ -719,7 +719,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/street-interview-bottle.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/street-interview-bottle-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/street-interview-bottle.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/street-interview-bottle-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/street-interview-bottle-360.webp",
     "prompt": "Vertical street-interview video on a busy city sidewalk in daylight. A young woman holding a handheld microphone asks a guy in a denim jacket: 'What's the one thing in your bag you can't live without?' He grins, pulls out a matte orange insulated water bottle, and says: 'This. Ice stays frozen for a whole day. I'm not joking.' He shakes it so the ice rattles. Camera: handheld interviewer framing, slight push in on the bottle. Look: natural daylight, real skin, city bokeh. Sound: traffic, the ice rattling, both laughing.",
     "moves": [
       "handheld-drift",
@@ -740,7 +740,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/sneaker-explode-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/sneaker-explode-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/sneaker-explode.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/sneaker-explode-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/sneaker-explode-360.webp",
     "prompt": "Premium studio product commercial. A white running sneaker floats in a dark studio, then slowly separates into its layers: outsole, foam midsole, mesh upper and laces, suspended in mid-air with tiny gaps, then snaps back together with a crisp impact. Camera: slow orbit around the shoe, macro detail on the mesh. Look: rim lighting, glossy black floor reflection, crisp highlights, cinematic contrast. Sound: deep whoosh, a satisfying click as it snaps together.",
     "moves": [
       "orbit"
@@ -760,7 +760,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/energy-can-ice.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/energy-can-ice-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/energy-can-ice.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/energy-can-ice-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/energy-can-ice-360.webp",
     "silent": true,
     "prompt": "Neon-lit macro product shot: a cold unbranded aluminium energy drink can bursts up through a mound of crushed ice, droplets and ice shards frozen mid-air around it, electric blue and magenta rim light, condensation beading on the metal, ultra slow motion, camera dolly in.",
     "moves": [
@@ -781,7 +781,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/perfume-splash.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/perfume-splash-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/perfume-splash.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/perfume-splash-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/perfume-splash-360.webp",
     "silent": true,
     "prompt": "Luxury perfume commercial: a faceted glass perfume bottle on black marble; a wave of amber liquid rises and curls around it in ultra slow motion, golden backlight shining through the liquid, gold dust particles in the air, a slow push in to the bottle, shallow depth of field, elegant and expensive.",
     "moves": [
@@ -803,7 +803,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/serum-selfie-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/serum-selfie-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/serum-selfie.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/serum-selfie-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/serum-selfie-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Front camera selfie in a small bathroom in morning window light. A Black woman in her early 30s with short natural hair, in a grey t-shirt, holds a small amber glass dropper bottle with a plain white label without text up next to her cheek. From the very first frame she is already talking to the camera, smiling: 'Okay, three weeks on this serum and my skin has never been this calm.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "testimonial",
     "product": "vitamin C serum",
@@ -895,7 +895,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/energy-street-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/energy-street-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/energy-street.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/energy-street-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/energy-street-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Street interview on a sunny city sidewalk, handheld phone. From the very first frame a white-haired Black man in his 60s in a tweed flat cap holds a plain matte silver can without any print, a microphone with a small foam cover is held toward him from the left edge of the frame. He takes a sip and answers into the mic, surprised and amused: 'Honestly? That's way better than I expected. No crash either.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "street-interview",
     "product": "energy drink",
@@ -967,7 +967,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/language-podcast-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/language-podcast-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/language-podcast.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/language-podcast-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/language-podcast-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Clip from a casual two-person podcast filmed on a phone on a small tripod, cozy living room with a bookshelf and a warm lamp, two podcast microphones on boom arms. A woman in her late 20s with braids sits on the left and laughs; a red-haired man in his 30s with glasses sits on the right. From the very first frame the man is already talking to her, grinning: 'I learned enough Italian in a month to order dinner without pointing.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "podcast",
     "product": "language-learning app",
@@ -1049,7 +1049,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/coffee-kitchen-es-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/coffee-kitchen-es-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/coffee-kitchen-es.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/coffee-kitchen-es-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/coffee-kitchen-es-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Phone propped on a kitchen counter in warm morning light. A Latina woman in her mid 40s with curly hair in a bun, in a cardigan, stirs a spoonful of dark coffee granules from a small clear glass jar with no label at all into a white enamel mug of hot water. From the very first frame she is already talking to the camera in Spanish with a Mexican accent: '¿Café en diez segundos? Mira. Y sabe increíble.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "demo",
     "product": "instant coffee",
@@ -1111,7 +1111,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/sneaker-unboxing-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/sneaker-unboxing-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/sneaker-unboxing.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/sneaker-unboxing-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/sneaker-unboxing-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Handheld phone on a bedroom floor, overhead ceiling light. A white man in his early 20s in a beanie and an oversized t-shirt lifts the lid of a plain white shoe box and pulls out one chunky white and sage green running sneaker without any logo, squeezing the sole. From the very first frame he is already talking excitedly to the camera: 'They finally came! Look at this sole, it's so soft.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "unboxing",
     "product": "running sneakers",
@@ -1183,7 +1183,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/budget-app-car-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/budget-app-car-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/budget-app-car.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/budget-app-car-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/budget-app-car-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Car selfie, phone held at arm's length in the driver's seat of a parked car, daylight through the windshield. A Korean-American woman in her early 30s with a ponytail and a denim jacket holds up her other phone toward the camera, its screen a soft blurry green chart. From the very first frame she is already talking, amazed: 'This app found two hundred dollars I was wasting on subscriptions.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "review",
     "product": "budgeting app",
@@ -1250,7 +1250,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/candle-cozy-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/candle-cozy-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/candle-cozy.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/candle-cozy-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/candle-cozy-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Front camera selfie on a sofa in a cozy living room in the evening, warm lamp light. A white woman in her 60s with a silver bob and reading glasses on her head holds a lit candle in a plain cream ceramic jar without any label near her face. From the very first frame she is already talking to the camera, warm and amused: 'My whole apartment smells like a bakery, and I'm not mad about it.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "testimonial",
     "product": "scented candle",
@@ -1337,7 +1337,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/cleaning-before-after-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/cleaning-before-after-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/cleaning-before-after.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/cleaning-before-after-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/cleaning-before-after-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Phone held over a greasy black glass stovetop covered in brown burnt-on stains, home kitchen, ceiling light. Only her hands are in the frame, no face. Her hand sprays a plain white spray bottle without any label onto the grime, then wipes once with a yellow cloth: the wiped stripe is spotless glossy black next to the dirty area, an obvious before and after. From the very first frame a cheerful woman's voice says, close to the phone: 'Look at this stovetop. One spray... and it's gone.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "before-after",
     "product": "cleaning spray",
@@ -1404,7 +1404,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/hoodie-mirror-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/hoodie-mirror-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/hoodie-mirror.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/hoodie-mirror-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/hoodie-mirror-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Phone filmed in a bedroom full-length mirror in daylight. A Filipino person in their early 20s with a buzz cut and small silver earrings wears a thick oversized washed charcoal hoodie without any print, tugging the hood and the sleeve. From the very first frame they are already talking to the mirror, pleased: 'This is the heaviest hoodie I own, and it was forty bucks.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "review",
     "product": "heavyweight hoodie",
@@ -1486,7 +1486,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/jewel-reaction-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/jewel-reaction-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/jewel-reaction.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/jewel-reaction-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/jewel-reaction-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Handheld phone filmed by a partner across a kitchen table in evening light. A Middle Eastern woman in her late 20s with long dark hair opens a small plain blue gift box and lifts out a thin gold chain necklace with a tiny round pendant, her hand to her mouth. From the very first frame she is already talking, stunned: 'Wait. Is this the one I showed you? Oh my god.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "reaction",
     "product": "gold necklace",
@@ -1563,7 +1563,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/hair-grwm-ja-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/hair-grwm-ja-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/hair-grwm-ja.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/hair-grwm-ja-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/hair-grwm-ja-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Get ready with me video, phone propped on a vanity desk in a small bedroom in soft daylight. A Japanese woman in her early 20s with long straight black hair holds a slim plain white curling iron without any logo and wraps a strand of hair around it. From the very first frame she is already talking to the camera in Japanese, friendly and soft: '今日はこのヘアアイロンで、五分で巻いていきます。' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "grwm",
     "product": "curling iron",
@@ -1610,7 +1610,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/pet-treats-ptbr-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/pet-treats-ptbr-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/pet-treats-ptbr.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/pet-treats-ptbr-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/pet-treats-ptbr-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Handheld phone in a sunny living room. A Brazilian woman in her late 30s with wavy brown hair kneels on the floor and holds up a clear glass jar of bone-shaped dog biscuits with no label; a scruffy tan mixed-breed dog sits in front of her, tail wagging, staring at the bag. From the very first frame she is already talking to the camera in Brazilian Portuguese, laughing: 'Gente, olha a cara dele quando eu abro esse pacote!' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "testimonial",
     "product": "dog treats",
@@ -1692,7 +1692,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/headphones-de-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/headphones-de-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/headphones-de.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/headphones-de-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/headphones-de-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Front camera selfie on a crowded regional train, daylight through the window. A German man in his 50s with a short grey beard and a plain navy wool sweater without any logo wears plain matte black over-ear headphones without any logo, pushes one ear cup and nods. From the very first frame he is already talking to the camera in German, dry and impressed: 'Ehrlich, die Geräuschunterdrückung ist der Wahnsinn. Ich höre gar nichts mehr.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "review",
     "product": "noise-cancelling headphones",
@@ -1769,7 +1769,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/language-app-selfie-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/language-app-selfie-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/language-app-selfie.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/language-app-selfie-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/language-app-selfie-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Front camera selfie on a park bench in afternoon light. A young Black man in his early 20s with a short twist-out and a green bomber jacket holds his phone up, earbuds in one ear. From the very first frame he is already talking to the camera, proud and a little shy: 'Ten minutes a day, and I just had my first full conversation in French.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "testimonial",
     "product": "language-learning app",
@@ -1861,7 +1861,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/sneaker-street-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/sneaker-street-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/sneaker-street.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/sneaker-street-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/sneaker-street-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Street interview outside a busy market, handheld phone, overcast daylight. From the very first frame a Vietnamese woman in her 30s in a trench coat stands facing the camera and points down at her plain white running sneakers without any logo, a microphone with a small foam cover is held toward her from the right edge of the frame. She answers into the mic, cheerful: 'Honestly, the comfiest shoes I own. I walk everywhere in them.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "street-interview",
     "product": "running sneakers",
@@ -1938,7 +1938,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/headphones-unboxing-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/headphones-unboxing-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/headphones-unboxing.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/headphones-unboxing-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/headphones-unboxing-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Phone held at a home desk with a monitor in the background, soft daylight. A Black man in his 30s with a short beard and a grey sweater lifts plain matte sand-colored over-ear headphones without any logo out of a plain grey box and turns them in his hands. From the very first frame he is already talking to the camera, impressed: 'Okay, these feel way more expensive than they were.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "unboxing",
     "product": "noise-cancelling headphones",
@@ -2005,7 +2005,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/coffee-car-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/coffee-car-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/coffee-car.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/coffee-car-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/coffee-car-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Car selfie, phone held at arm's length in the driver's seat of a parked pickup truck, early morning light. A weathered white man in his 60s with a grey mustache and a work jacket raises a plain steel travel mug with steam rising. From the very first frame he is already talking to the camera, gruff and friendly: 'Gas station coffee is over. I make this at home in one minute.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "review",
     "product": "instant coffee",
@@ -2092,7 +2092,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/protein-blender-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/protein-blender-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/protein-blender.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/protein-blender-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/protein-blender-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Phone propped on a kitchen counter in bright morning light. A Puerto Rican woman in her early 50s with short grey curls and a striped apron drops a scoop of light brown powder from a clear glass jar with no label into a small blender with banana and milk, then pours a thick shake into a glass. From the very first frame she is already talking to the camera, brisk and cheerful: 'Banana, oat milk, one scoop. That's breakfast, and it's actually good.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "demo",
     "product": "protein shake",
@@ -2169,7 +2169,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/serum-grwm-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/serum-grwm-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/serum-grwm.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/serum-grwm-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/serum-grwm-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Get ready with me video, phone propped on a bathroom sink in bright morning window light. A Mexican-American woman in her late 20s with her hair in a towel turban pats two drops from a small bare amber glass dropper bottle onto her cheeks; the bottle has no label and no sticker at all, just smooth brown glass. From the very first frame she is already talking to the camera, upbeat: 'Get ready with me. Step one, two drops of this, and that's it.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "grwm",
     "product": "vitamin C serum",
@@ -2256,7 +2256,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/headphones-gym-mirror-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/headphones-gym-mirror-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/headphones-gym-mirror.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/headphones-gym-mirror-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/headphones-gym-mirror-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Mirror selfie in a busy gym under fluorescent light: we see her reflection in the mirror. An Indian-American woman in her late 20s with a high ponytail, a sports bra and an open grey zip jacket holds her phone in a thick plain matte black case that covers the whole back in front of her chest with one hand; plain matte white over-ear headphones without any logo sit on her ears. She has nothing else in her hands. From the very first frame she is already talking to the mirror, a bit out of breath: 'Leg day, gym is packed, and I can't hear a single thing. Love these.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "review",
     "product": "noise-cancelling headphones",
@@ -2348,7 +2348,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/mealkit-dad-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/mealkit-dad-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/mealkit-dad.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/mealkit-dad-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/mealkit-dad-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Phone held in one hand in a busy family kitchen in evening light. A Nigerian-American father in his early 40s in a plain t-shirt spoons salmon, rice and green beans from one frying pan onto plates, two children's drawings on the fridge behind him. No boxes, bags or printed packaging anywhere. From the very first frame he is already talking to the camera, tired and proud: 'Fifteen minutes, one pan, and the kids actually ate it.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "tutorial",
     "product": "meal kit",
@@ -2420,7 +2420,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/ring-selfie-ko-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/ring-selfie-ko-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/ring-selfie-ko.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/ring-selfie-ko-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/ring-selfie-ko-360.webp",
     "prompt": "Real amateur creator video filmed on a smartphone, vertical 9:16, slight natural hand-held shake, natural available light, real skin texture with pores, no beauty filter, ordinary lived-in space, slightly imperfect framing. Looks like an unedited social media post, not an ad, not a studio shoot. Front camera selfie by a sunny cafe window in the afternoon. A Korean man in his mid 20s with a soft middle-part haircut and a cream knit sweater holds his hand up next to his face to show a thick plain polished silver ring on his index finger, turning it in the light. He holds nothing else. From the very first frame he is already talking to the camera in Korean, calm and pleased: '이 반지, 삼 주째 매일 끼고 있어요. 하나도 안 변했어요.' The speech is clear, casual and natural, with real breaths, lips in perfect sync. No music. No on-screen text, no subtitles, no captions, no logos, no brand names anywhere. This is raw camera footage before editing: the frame never shows any text.",
     "format": "testimonial",
     "product": "silver ring",
@@ -2491,7 +2491,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/penguin-seedance.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/penguin-seedance-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/penguin-seedance.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/penguin-seedance-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/penguin-seedance-360.webp",
     "prompt": "Vertical follow-cam video from a skateboard rolling just behind an emperor penguin that is skateboarding down a steep San Francisco street at golden hour, flippers out for balance. Cable car tracks, parked cars, pedestrians turning their heads. Camera: low angle, wide lens, bumping over the road seams. Look: low golden sun flaring into the lens, long shadows. Sound: wheels on asphalt, wind, a pedestrian yelling 'is that a penguin?'",
     "moves": [
       "walk-back"
@@ -2511,7 +2511,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/penguin-kling.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/penguin-kling-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/penguin-kling.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/penguin-kling-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/penguin-kling-360.webp",
     "prompt": "Vertical follow-cam video from a skateboard rolling just behind an emperor penguin that is skateboarding down a steep San Francisco street at golden hour, flippers out for balance. Cable car tracks, parked cars, pedestrians turning their heads. Camera: low angle, wide lens, bumping over the road seams. Look: low golden sun flaring into the lens, long shadows. Sound: wheels on asphalt, wind, a pedestrian yelling 'is that a penguin?'",
     "moves": [
       "walk-back"
@@ -2531,7 +2531,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/penguin-wan.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/penguin-wan-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/penguin-wan.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/penguin-wan-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/penguin-wan-360.webp",
     "prompt": "Vertical follow-cam video from a skateboard rolling just behind an emperor penguin that is skateboarding down a steep San Francisco street at golden hour, flippers out for balance. Cable car tracks, parked cars, pedestrians turning their heads. Camera: low angle, wide lens, bumping over the road seams. Look: low golden sun flaring into the lens, long shadows. Sound: wheels on asphalt, wind, a pedestrian yelling 'is that a penguin?'",
     "moves": [
       "walk-back"
@@ -2551,7 +2551,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/penguin-hailuo.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/penguin-hailuo-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/penguin-hailuo.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/penguin-hailuo-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/penguin-hailuo-360.webp",
     "prompt": "Vertical follow-cam video from a skateboard rolling just behind an emperor penguin that is skateboarding down a steep San Francisco street at golden hour, flippers out for balance. Cable car tracks, parked cars, pedestrians turning their heads. Camera: low angle, wide lens, bumping over the road seams. Look: low golden sun flaring into the lens, long shadows. Sound: wheels on asphalt, wind, a pedestrian yelling 'is that a penguin?'",
     "moves": [
       "walk-back"
@@ -2571,7 +2571,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/bulldog-draft.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/bulldog-draft-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/bulldog-draft.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/bulldog-draft-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/bulldog-draft-360.webp",
     "prompt": "Vertical phone video at a beach break on a bright morning. An English bulldog in a small life vest rides a longboard on a waist-high wave, leaning into a turn while spray flies, then wipes out into the foam and pops up looking proud. The person filming on the beach shouts 'he did it!'. Camera: zoomed handheld from the shore, slight shake, a focus hunt as the dog surfaces. Look: harsh morning sun, sparkling water. Sound: waves, wind on the mic, cheering.",
     "moves": [
       "handheld-drift",
@@ -2591,7 +2591,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/bulldog-final.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/bulldog-final-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/bulldog-final.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/bulldog-final-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/bulldog-final-360.webp",
     "prompt": "Vertical phone video at a beach break on a bright morning. An English bulldog in a small life vest rides a longboard on a waist-high wave, leaning into a turn while spray flies, then wipes out into the foam and pops up looking proud. The person filming on the beach shouts 'he did it!'. Camera: zoomed handheld from the shore, slight shake, a focus hunt as the dog surfaces. Look: harsh morning sun, sparkling water. Sound: waves, wind on the mic, cheering.",
     "moves": [
       "handheld-drift",
@@ -2611,7 +2611,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/edit-raccoon-to-panda.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/edit-raccoon-to-panda-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/edit-raccoon-to-panda.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/edit-raccoon-to-panda-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/edit-raccoon-to-panda-360.webp",
     "prompt": "Replace the raccoon with a red panda wearing the same tiny brown apron, doing the same pour with its paws. Keep everything else identical: the cafe, the cup, the camera move and the light.",
     "source": "raccoon-barista"
   },
@@ -2628,7 +2628,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/lipsync-photo.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/lipsync-photo-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/lipsync-photo.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/lipsync-photo-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/lipsync-photo-360.webp",
     "prompt": "A frame from the creator testimonial clip plus a generated voice line: \"Okay, two weeks with this and my skin has honestly never looked better. I'm obsessed.\"",
     "source": "ugc-serum"
   },
@@ -2645,7 +2645,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/capybara-ceo.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/capybara-ceo-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/capybara-ceo.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/capybara-ceo-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/capybara-ceo-360.webp",
     "prompt": "Documentary-style handheld vertical video inside a glass-walled corporate boardroom. A capybara in a tiny navy suit and tie sits calmly at the head of a long table in front of a big screen showing a steep rising chart labelled Q3. Six executives in suits applaud slowly and seriously. The camera, held by an employee in the doorway, whip-pans from the clapping executives to the capybara, which keeps chewing a leaf. Look: cold office fluorescent light mixed with daylight, muted corporate colours, autofocus hunting briefly. Sound: slow applause, a cough, the hum of the air conditioning.",
     "moves": [
       "whip-pan",
@@ -2666,7 +2666,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/astronaut-groceries.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/astronaut-groceries-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/astronaut-groceries.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/astronaut-groceries-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/astronaut-groceries-360.webp",
     "prompt": "Vertical phone video in a fluorescent-lit suburban supermarket. An astronaut in a full white spacesuit with a gold visor pushes a squeaky shopping cart down the cereal aisle and carefully reads the back of a cereal box. An elderly woman walks past without looking. The camera peeks around the end of the aisle, half hidden behind a shelf, as if no one should see this. Look: flat greenish fluorescent light, glossy floor reflections, slight phone compression. Sound: squeaky cart wheel, store music, the heavy breathing of the suit.",
     "moves": [
       "peek"
@@ -2685,7 +2685,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/horse-elevator.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/horse-elevator-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/horse-elevator.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/horse-elevator-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/horse-elevator-360.webp",
     "prompt": "Vertical phone video at an office building lobby in the morning. The elevator doors open and a large brown horse stands calmly inside among businesspeople holding coffee cups, everyone looking straight ahead. The person filming hesitates, then steps in; the horse slowly turns its head toward the lens and blinks. Camera: handheld, the exposure overshoots and settles as the bright elevator opens. Look: warm overhead elevator light, mirrored walls, real skin and fabric. Sound: elevator ding, a horse exhale, someone clearing their throat.",
     "moves": [
       "exposure-shift",
@@ -2705,7 +2705,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/octopus-chef.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/octopus-chef-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/octopus-chef.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/octopus-chef-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/octopus-chef-360.webp",
     "prompt": "Vertical documentary footage in a busy restaurant kitchen during the dinner rush. A giant red octopus in a white chef's hat works the line, each arm doing a different job: flipping a pan, plating a dish, ringing the service bell, grabbing a ticket. The cooks around it shout 'yes chef'. Camera: the operator walks backwards in front of it with uneven steps. Look: flames from the stove, stainless steel reflections, steam, warm tungsten light. Sound: sizzling pans, the bell, shouting.",
     "moves": [
       "walk-back"
@@ -2724,7 +2724,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/goose-bouncer.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/goose-bouncer-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/goose-bouncer.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/goose-bouncer-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/goose-bouncer-360.webp",
     "prompt": "Vertical phone video at night outside a nightclub with a long queue. A large Canada goose wearing a tiny yellow security vest stands at the velvet rope next to a huge bouncer. A guy in a shiny shirt tries to cut the line; the goose spreads its wings and honks at him, and he backs away with his hands up. The bouncer says flatly: 'You heard him.' People in the queue burst out laughing. Camera: handheld from the queue, someone briefly passes in front of the lens. Look: pink and blue neon, wet pavement, phone night noise. Sound: muffled bass from inside, the goose honk, laughter.",
     "moves": [
       "handheld-drift",
@@ -2744,7 +2744,7 @@ const LEGACY: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/anime-train-race.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/anime-train-race-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/anime-train-race.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/anime-train-race-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/anime-train-race-360.webp",
     "prompt": "2D anime with hand-drawn cel shading: a schoolgirl on a red bicycle races a bullet train along a seaside track at sunset, hair and scarf whipping in the wind, speed lines, the train windows flashing past, a determined grin, the camera tracking alongside then swinging ahead of her. Painted sky with towering orange clouds, glittering sea, soft bloom on highlights, limited animation on twos.",
     "moves": [
       "orbit"
@@ -2786,7 +2786,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-image.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-image-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-image.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-image-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-image-360.webp",
     "note": "Four stills, one per model, with a slow push-in."
   },
   "video": {
@@ -2802,7 +2802,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-video.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-video-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-video.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-video-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-video-360.webp",
     "note": "Cuts from bodycam-leopard, hydraulic-duck, cat-grwm, glass-strawberry and toaster-trailer."
   },
   "speech": {
@@ -2816,7 +2816,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-speech.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-speech-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-speech.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-speech-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-speech-360.webp",
     "note": "A stock voice with audio tags: \"[whispers] Okay. Nobody move. [pause] The cat... has learned to open the fridge.\" The still is AI-made too."
   },
   "voice": {
@@ -2831,7 +2831,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-voice.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-voice-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-voice.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-voice-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-voice-360.webp",
     "note": "\"Hi. I would like to speak to the manager.\" First on a light speech model, then on an expressive one, deep male voice."
   },
   "music": {
@@ -2845,7 +2845,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-music.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-music-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-music.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-music-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-music-360.webp",
     "note": "A bouncy lo-fi jazz groove at 90 BPM. The first 10 seconds over AI-made cover art."
   },
   "lipsync": {
@@ -2860,7 +2860,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-lipsync.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-lipsync-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-lipsync.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-lipsync-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-lipsync-360.webp",
     "note": "One still and one voice line: \"Welcome back to the podcast. Today's guest is a banana. Unfortunately... I ate him before the show.\""
   },
   "dub": {
@@ -2875,7 +2875,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-dub.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-dub-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-dub.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-dub-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-dub-360.webp",
     "note": "The same still and the same stock voice in two languages: \"Good evening. Breaking news: the office coffee machine has been fixed. Nobody believes it.\""
   },
   "caption": {
@@ -2889,7 +2889,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-caption.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-caption-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-caption.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-caption-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-caption-360.webp",
     "note": "The cat-grwm clip with captions timed from Scribe v2 word timestamps."
   },
   "remix": {
@@ -2903,7 +2903,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-remix.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-remix-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-remix.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-remix-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-remix-360.webp",
     "note": "The doorbell-bear clip, edited: \"Replace the black bear with a giant panda doing exactly the same thing.\" A moving divider shows both."
   },
   "upscale": {
@@ -2917,7 +2917,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-upscale.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-upscale-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-upscale.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-upscale-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-upscale-360.webp",
     "note": "A 480p draft and its 2x upscale, the same crop on both sides of a moving divider."
   },
   "influencer": {
@@ -2930,7 +2930,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-influencer.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-influencer-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-influencer.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-influencer-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-influencer-360.webp",
     "note": "One portrait, then three new scenes made from it as a reference."
   },
   "faceswap": {
@@ -2944,7 +2944,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-faceswap.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-faceswap-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-faceswap.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-faceswap-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-faceswap-360.webp",
     "note": "The ugc-serum clip with the face of a portrait made for it; the wipe shows the source and the swap."
   },
   "cutout": {
@@ -2957,7 +2957,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-cutout.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-cutout-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-cutout.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-cutout-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-cutout-360.webp",
     "note": "The studio look photo cut out on green and keyed to alpha, shown on a pastel."
   },
   "relight": {
@@ -2970,7 +2970,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-relight.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-relight-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-relight.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-relight-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-relight-360.webp",
     "note": "The handheld look photo relit with the neon preset."
   },
   "expand": {
@@ -2983,7 +2983,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-expand.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-expand-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-expand.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-expand-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-expand-360.webp",
     "note": "The phone selfie look photo expanded to 16:9; the zoom starts on the original frame."
   },
   "grade": {
@@ -2994,7 +2994,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-grade.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-grade-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-grade.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-grade-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-grade-360.webp",
     "note": "The street interview clip with the VHS preset; ffmpeg only, no model."
   },
   "resync": {
@@ -3008,7 +3008,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-resync.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-resync-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-resync.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-resync-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-resync-360.webp",
     "note": "The street interview clip re-animated from its frame at 7.5 s, on a new line spoken first."
   },
   "product": {
@@ -3022,7 +3022,7 @@ export const TOOL_LOOPS: Readonly<Record<string, ToolLoop>> = {
     "video": "https://cdn.looptake.com/media/showcase/tool-product.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/tool-product-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/tool-product.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/tool-product-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/tool-product-360.webp",
     "note": "A portrait and the energy can photo made into one photo, then that photo speaking a script."
   }
 };
@@ -3076,85 +3076,85 @@ export const LOOK_SUBJECT = "A golden retriever in a yellow raincoat sits on a b
 export const LOOK_FRAMES: Readonly<Record<string, ShowcaseImage>> = {
   "game-cinematic": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-game-cinematic.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-game-cinematic-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-game-cinematic-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "blockbuster": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-blockbuster.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-blockbuster-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-blockbuster-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "disposable-flash": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-disposable-flash.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-disposable-flash-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-disposable-flash-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "night-camcorder": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-night-camcorder.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-night-camcorder-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-night-camcorder-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "phone-selfie": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-phone-selfie.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-phone-selfie-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-phone-selfie-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "skate-fisheye": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-skate-fisheye.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-skate-fisheye-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-skate-fisheye-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "security-cam": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-security-cam.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-security-cam-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-security-cam-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "handheld-doc": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-handheld-doc.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-handheld-doc-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-handheld-doc-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "studio-editorial": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-studio-editorial.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-studio-editorial-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-studio-editorial-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "35mm-film": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-35mm-film.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-35mm-film-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-35mm-film-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "golden-hour": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-golden-hour.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-golden-hour-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-golden-hour-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "neon-noir": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-neon-noir.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-neon-noir-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-neon-noir-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "anime-cel": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-anime-cel.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-anime-cel-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-anime-cel-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   },
   "claymation": {
     "image": "https://cdn.looptake.com/media/showcase/img/look-claymation.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/look-claymation-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/look-claymation-512.webp",
     "model": "bytedance-seed/seedream-5-0-pro",
     "usd": 0.045
   }
@@ -3166,37 +3166,37 @@ export const IMAGE_COMPARE: readonly ShowcaseImage[] = [
   {
     "model": "openai/gpt-image-2.5-flare",
     "image": "https://cdn.looptake.com/media/showcase/img/cmp-flare.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-flare-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-flare-512.webp",
     "usd": 0.0126
   },
   {
     "model": "google/gemini-nano-banana-2.1",
     "image": "https://cdn.looptake.com/media/showcase/img/cmp-nanobanana.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-nanobanana-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-nanobanana-512.webp",
     "usd": 0.0401
   },
   {
     "model": "bytedance-seed/seedream-5-0-pro",
     "image": "https://cdn.looptake.com/media/showcase/img/cmp-seedream.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-seedream-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-seedream-512.webp",
     "usd": 0.045
   },
   {
     "model": "black-forest-labs/flux.2-pro",
     "image": "https://cdn.looptake.com/media/showcase/img/cmp-flux2pro.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-flux2pro-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-flux2pro-512.webp",
     "usd": 0.045
   },
   {
     "model": "black-forest-labs/flux-3-image",
     "image": "https://cdn.looptake.com/media/showcase/img/cmp-flux3.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-flux3-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-flux3-512.webp",
     "usd": 0.048
   },
   {
     "model": "qwen/qwen-image-3-pro",
     "image": "https://cdn.looptake.com/media/showcase/img/cmp-qwen.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-qwen-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/cmp-qwen-512.webp",
     "usd": 0.04
   }
 ];
@@ -3206,19 +3206,19 @@ export const SHEETS: Readonly<Record<string, ShowcaseImage>> = {
   "character": {
     "model": "openai/gpt-image-2.5-flare",
     "image": "https://cdn.looptake.com/media/showcase/img/sheet-character.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/sheet-character-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/sheet-character-512.webp",
     "usd": 0.0089
   },
   "set": {
     "model": "bytedance-seed/seedream-5-0-pro",
     "image": "https://cdn.looptake.com/media/showcase/img/sheet-set.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/sheet-set-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/sheet-set-512.webp",
     "usd": 0.045
   },
   "prop": {
     "model": "openai/gpt-image-2.5-sunburst",
     "image": "https://cdn.looptake.com/media/showcase/img/sheet-prop.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/img/sheet-prop-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/img/sheet-prop-512.webp",
     "usd": 0.0088
   }
 };

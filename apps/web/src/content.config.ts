@@ -20,7 +20,8 @@ const blog = defineCollection({
     /** Sibling post slugs for the related block. Unknown slugs are skipped. */
     related: z.array(z.string()),
     draft: z.boolean().default(false),
-    /** Cover on the CDN: `.../media/blog/<slug>/cover.webp`, 1600x894. `og.jpg` (1200x630) sits beside it. */
+    /** Cover on the CDN: `.../media/blog/<slug>/cover.webp`, 1600x894. `og.jpg` (1200x630) and
+     * `cover-800.webp` (800 wide) sit beside it. */
     image: z.string().url().regex(/\/cover\.webp$/).optional(),
     imageAlt: z.string().min(1).optional(),
   }).refine((data) => !data.image === !data.imageAlt, {

@@ -11,6 +11,7 @@ import {
   ORGANIZATION_LOGO,
 } from './site';
 import { CLOUD_PLANS } from '../data/cloudPlans';
+import { LOCALES, LOCALE_INFO } from '../i18n/locales';
 import { plain } from './prose';
 
 /** Stable node ids. Referenced across pages, so they are constants rather than literals. */
@@ -55,7 +56,7 @@ export function websiteSchema(): object {
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
     publisher: { '@id': ORG_ID },
-    inLanguage: 'en-US',
+    inLanguage: LOCALES.map((lang) => LOCALE_INFO[lang].tag),
   };
 }
 

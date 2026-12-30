@@ -5,7 +5,7 @@
  * card is the `data-hover-host`); `hero` plays it in view instead. Both keep the still under
  * reduced motion.
  */
-import { blogCover } from '../lib/blogArt';
+import { blogCover, coverSizes } from '../lib/blogArt';
 
 interface Props {
   id: string;
@@ -24,7 +24,7 @@ const { clip, topic, tone } = blogCover(id);
 >
   {
     image ? (
-      <img src={image} alt="" width="1600" height="894" loading={hero ? 'eager' : 'lazy'} decoding="async" />
+      <img src={image} srcset={coverSizes(image)} sizes="(max-width: 40rem) 92vw, 24rem" alt="" width="1600" height="894" loading={hero ? 'eager' : 'lazy'} decoding="async" />
     ) : (
       <>
         <img src={clip.thumb} alt="" width="360" height="640" loading={hero ? 'eager' : 'lazy'} decoding="async" />
