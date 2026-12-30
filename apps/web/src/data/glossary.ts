@@ -126,7 +126,7 @@ export const GLOSSARY: readonly GlossaryGroup[] = [
       { term: 'Open weights', text: 'The files of a trained model are public, so you can run it on your own graphics card. The license can still limit what you do with it.' },
       { term: 'Provider key', also: 'API key, BYOK', text: 'Your own account at a company that runs models. The app sends jobs there and you pay that company. See [providers](/providers).' },
       { term: 'VRAM', text: 'The memory of a graphics card. It decides which models you can run at home. Many open video models need 12 to 24 GB.' },
-      { term: 'ComfyUI', text: 'A free app that runs open models as a graph of connected steps. Looptake can send jobs to your ComfyUI server.' },
+      { term: 'ComfyUI', text: 'A free app that runs open models as a graph of connected steps. Looptake can send jobs to your ComfyUI server, and there are [Looptake nodes for ComfyUI](/integrations/comfyui).' },
       { term: 'Credits', text: 'The unit that hosted AI tools count in. What one credit buys differs from tool to tool, so compare the price of the same video. See [what AI video costs](/ai-video-cost).' },
       { term: 'MCP', also: 'Model Context Protocol', text: 'A standard way for AI agents to use other software. With an [MCP server](/developers/docs/mcp), you can ask an agent to make a video.' },
     ],

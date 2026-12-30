@@ -309,7 +309,7 @@ export const USE_CASES: readonly FamilyPage[] = [
       {
         title: 'Other clients',
         body: [
-          'Codex takes the same address, and so does each client that accepts a remote MCP server. The [MCP docs](/developers/docs/mcp) have the steps for Claude Desktop, Cursor and others.',
+          'Codex takes the same address, and so does each client that accepts a remote MCP server. The [MCP docs](/developers/docs/mcp) have the steps for Claude Desktop, Cursor and others. For a chat on your own server, see [Looptake in Open WebUI](/integrations/open-webui).',
         ],
         code: 'codex mcp add looptake --url https://looptake.com/mcp\ncodex mcp login looptake\n\ngemini extensions install https://github.com/loruorg/looptake',
       },
@@ -362,6 +362,7 @@ export const USE_CASES: readonly FamilyPage[] = [
       { href: '/agents', title: 'For AI agents', blurb: 'llms.txt, OpenAPI and a guide for coding agents.' },
       { href: '/developers/docs/mcp', title: 'MCP server', blurb: 'Setup for each client, and every tool.' },
       { href: '/how-it-works', title: 'How Looptake works', blurb: 'The ten stages that the agent runs.' },
+      { href: '/integrations', title: 'Integrations', blurb: 'n8n, Activepieces, ComfyUI and more.' },
       L.film,
       L.models,
     ],
