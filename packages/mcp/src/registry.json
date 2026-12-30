@@ -10164,5 +10164,1752 @@
         }
       ]
     }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/me",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/usage",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/billing/invoices",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces",
+      "query": [],
+      "body": [
+        "name",
+        "websiteUrl",
+        "logoUrl"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/{id}",
+      "query": [],
+      "body": [
+        "name",
+        "slug",
+        "websiteUrl",
+        "logoUrl",
+        "timezone"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/{id}/archive",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/{id}/restore",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/{id}/default",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/{id}/brand-kit",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/{id}/brand-kit",
+      "query": [],
+      "body": [
+        "logoAssetId",
+        "primaryColor",
+        "secondaryColor",
+        "textColor",
+        "font",
+        "captions",
+        "voiceId",
+        "outro",
+        "watermark"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/workspaces/{id}/brand-kit",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/accounts",
+      "query": [
+        "ownerType",
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/vicevox",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/vicevox/api-key",
+      "query": [],
+      "body": [
+        "vicevoxKey"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/generations",
+      "query": [],
+      "body": [
+        "count",
+        "format",
+        "prompt",
+        "influencerId",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/videos",
+      "query": [],
+      "body": [
+        "prompt",
+        "length",
+        "format",
+        "language",
+        "voice",
+        "count",
+        "broll",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/remix",
+      "query": [],
+      "body": [
+        "url",
+        "topic",
+        "length",
+        "format",
+        "language",
+        "voice",
+        "count",
+        "broll",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/clips",
+      "query": [],
+      "body": [
+        "assetId",
+        "mediaUrl",
+        "count",
+        "length",
+        "language",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/videos/bulk",
+      "query": [],
+      "body": [
+        "csv",
+        "rows",
+        "timezone",
+        "validateOnly",
+        "broll",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/videos/{id}/edit",
+      "query": [],
+      "body": [
+        "scenes",
+        "outputIndex",
+        "voice",
+        "music",
+        "broll"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/videos/bulk/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/generations",
+      "query": [
+        "status",
+        "page",
+        "limit",
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/generations/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/generations/{id}/accept",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/generations/{id}/variants",
+      "query": [],
+      "body": [
+        "count"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/posts",
+      "query": [],
+      "body": [
+        "suggestionId",
+        "contentId",
+        "deck",
+        "format",
+        "videoUrl",
+        "images",
+        "thumbnailUrl",
+        "selectedAccounts",
+        "schedule",
+        "scheduledTime",
+        "timezone",
+        "caption",
+        "hashtags",
+        "perPlatform",
+        "ownerType",
+        "influencerId",
+        "tiktokOptions",
+        "declarations",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/posts/preview",
+      "query": [],
+      "body": [
+        "selectedAccounts",
+        "contentId",
+        "caption",
+        "hashtags",
+        "perPlatform",
+        "tiktokOptions",
+        "declarations",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/posts/import",
+      "query": [],
+      "body": [
+        "csv",
+        "selectedAccounts",
+        "schedule",
+        "timezone",
+        "declarations",
+        "validateOnly",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/posts",
+      "query": [
+        "status",
+        "approval",
+        "automationId",
+        "influencerId",
+        "from",
+        "to",
+        "page",
+        "limit",
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/posts/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/posts/{id}",
+      "query": [],
+      "body": [
+        "caption",
+        "hashtags",
+        "perPlatform",
+        "declarations"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/posts/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/posts/{id}/approve",
+      "query": [],
+      "body": [
+        "reason"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/posts/{id}/reject",
+      "query": [],
+      "body": [
+        "reason"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/posts/{id}/reschedule",
+      "query": [],
+      "body": [
+        "scheduledTime",
+        "timezone"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/posts/{id}/publish",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/calendar",
+      "query": [
+        "from",
+        "to",
+        "status",
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/automations",
+      "query": [],
+      "body": [
+        "name",
+        "cadence",
+        "selectedAccounts",
+        "settings",
+        "ownerType",
+        "influencerId",
+        "tiktokOptions",
+        "declarations",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/automations",
+      "query": [
+        "page",
+        "limit",
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/automations/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/automations/{id}",
+      "query": [],
+      "body": [
+        "name",
+        "cadence",
+        "selectedAccounts",
+        "settings",
+        "tiktokOptions",
+        "declarations",
+        "ownerType",
+        "influencerId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/automations/{id}/generate",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/automations/{id}/extend",
+      "query": [],
+      "body": [
+        "days"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/automations/{id}/launch",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/automations/{id}/pause",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/automations/{id}/resume",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/automations/{id}/cancel",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/automations/{id}/posts",
+      "query": [
+        "status",
+        "page",
+        "limit"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/influencers",
+      "query": [
+        "search",
+        "niche",
+        "page",
+        "limit",
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/influencers",
+      "query": [],
+      "body": [
+        "name",
+        "imageUrl",
+        "subject",
+        "consent",
+        "description",
+        "niche",
+        "gender",
+        "age",
+        "ethnicity",
+        "tags",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/influencers/consent-artefacts",
+      "query": [],
+      "body": [
+        "kind",
+        "filename",
+        "bytes",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/influencers/{id}/consent",
+      "query": [],
+      "body": [
+        "action",
+        "statement",
+        "subjectName",
+        "artefact"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/influencers/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/influencers/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/influencers/{id}/videos",
+      "query": [],
+      "body": [
+        "script",
+        "imageUrl",
+        "language",
+        "duration",
+        "mode"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/influencers/{id}/videos",
+      "query": [
+        "page",
+        "limit"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/videos/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/assets",
+      "query": [
+        "kind",
+        "source",
+        "liked",
+        "search",
+        "from",
+        "to",
+        "category",
+        "turboEnabled",
+        "page",
+        "limit",
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/uploads",
+      "query": [],
+      "body": [
+        "filename",
+        "contentType",
+        "bytes",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/uploads/{id}/complete",
+      "query": [],
+      "body": [
+        "name",
+        "category",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/assets",
+      "query": [],
+      "body": [
+        "url",
+        "kind",
+        "name",
+        "category",
+        "turboEnabled",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/assets/{id}",
+      "query": [],
+      "body": [
+        "name",
+        "category",
+        "turboEnabled",
+        "liked"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/assets/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/assets/{id}/share",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/assets/{id}/share",
+      "query": [],
+      "body": [
+        "title",
+        "showPrompt"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/assets/{id}/share",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/content/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/content/{id}/download",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/content/character-swap",
+      "query": [],
+      "body": [
+        "videoUrl",
+        "characterImageUrl",
+        "scene",
+        "keepSourceAudio",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/green-screen-mobile",
+      "query": [],
+      "body": [
+        "appScreenshot",
+        "presenterImage",
+        "script",
+        "duration",
+        "language",
+        "captionOverlay",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/clone-video",
+      "query": [],
+      "body": [
+        "imageUrl",
+        "videoUrl",
+        "videoDuration",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/talking-head",
+      "query": [],
+      "body": [
+        "script",
+        "avatarImageUrl",
+        "duration",
+        "language",
+        "mode",
+        "gender",
+        "age",
+        "ethnicity",
+        "appearance",
+        "referenceImages",
+        "captionOverlay",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/talking-head-green-screen",
+      "query": [],
+      "body": [
+        "script",
+        "avatarImageUrl",
+        "demoVideoUrl",
+        "demoThumb",
+        "avatarPosition",
+        "duration",
+        "language",
+        "captionOverlay",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/interview",
+      "query": [],
+      "body": [
+        "script",
+        "avatarImageUrl",
+        "duration",
+        "language",
+        "gender",
+        "age",
+        "ethnicity",
+        "appearance",
+        "captionOverlay",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/product-spokesperson",
+      "query": [],
+      "body": [
+        "script",
+        "spokespersonImage",
+        "avatarImage",
+        "productImage",
+        "instruction",
+        "duration",
+        "language",
+        "captionOverlay",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/grid-video",
+      "query": [],
+      "body": [
+        "prompt",
+        "mentionBusiness",
+        "portrait",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/listicle",
+      "query": [],
+      "body": [
+        "prompt",
+        "mentionBusiness",
+        "layout",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/ask-me-anything",
+      "query": [],
+      "body": [
+        "prompt",
+        "mentionBusiness",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/ranking",
+      "query": [],
+      "body": [
+        "prompt",
+        "mentionBusiness",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/split-screen",
+      "query": [],
+      "body": [
+        "prompt",
+        "caption",
+        "mentionBusiness",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/fade-in-video",
+      "query": [],
+      "body": [
+        "prompt",
+        "imageUrl",
+        "mentionBusiness",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content/hook-demo",
+      "query": [],
+      "body": [
+        "hookVideoUrl",
+        "demoVideoUrl",
+        "caption",
+        "prompt",
+        "hookThumb",
+        "mentionBusiness",
+        "influencerId",
+        "name"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/analytics/overview",
+      "query": [
+        "window",
+        "from",
+        "to",
+        "platform",
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/analytics/posts",
+      "query": [
+        "sort",
+        "order",
+        "from",
+        "to",
+        "platform",
+        "page",
+        "limit",
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/analytics/export",
+      "query": [
+        "sort",
+        "order",
+        "from",
+        "to",
+        "platform",
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/analytics/reports",
+      "query": [],
+      "body": [
+        "recipientLabel",
+        "window",
+        "from",
+        "to",
+        "expiresInDays",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/analytics/reports/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/trends",
+      "query": [
+        "platform",
+        "kind",
+        "page",
+        "limit"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/webhooks",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/webhooks",
+      "query": [],
+      "body": [
+        "url",
+        "events",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/webhooks/{id}",
+      "query": [],
+      "body": [
+        "url",
+        "events",
+        "active"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/webhooks/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/providers",
+      "query": [
+        "scope"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/providers",
+      "query": [],
+      "body": [
+        "scope",
+        "kind",
+        "label",
+        "key",
+        "baseUrl",
+        "settings"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/providers/{id}",
+      "query": [
+        "scope"
+      ],
+      "body": [
+        "label",
+        "key",
+        "baseUrl",
+        "settings",
+        "enabled",
+        "position"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/providers/{id}",
+      "query": [
+        "scope"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/providers/{id}/test",
+      "query": [
+        "scope"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/providers/routes",
+      "query": [
+        "model",
+        "scope"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/providers/routes",
+      "query": [],
+      "body": [
+        "scope",
+        "model",
+        "routes"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/providers/defaults",
+      "query": [],
+      "body": [
+        "role",
+        "model"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/providers/{id}/models",
+      "query": [],
+      "body": [
+        "scope",
+        "slug",
+        "name",
+        "kind",
+        "upstream",
+        "template",
+        "inputs",
+        "aspectRatios",
+        "durations",
+        "voices",
+        "priceUsd"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/providers/models",
+      "query": [
+        "model",
+        "scope"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/brand/analyze",
+      "query": [],
+      "body": [
+        "url",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/brand",
+      "query": [
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/models",
+      "query": [
+        "kind",
+        "tag",
+        "available"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/models/quote",
+      "query": [],
+      "body": [
+        "model",
+        "tier",
+        "seconds",
+        "audio",
+        "count",
+        "characters",
+        "images"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/lab/runs",
+      "query": [],
+      "body": [
+        "kind",
+        "prompt",
+        "models",
+        "draft",
+        "tier",
+        "seconds",
+        "aspectRatio",
+        "audio",
+        "count",
+        "seed",
+        "references",
+        "firstFrame",
+        "lastFrame",
+        "sourceVideoUrl",
+        "sourceImageUrl",
+        "sourceAudioUrl",
+        "sourceLanguage",
+        "voice",
+        "voices",
+        "instructions",
+        "voiceUrl",
+        "turns",
+        "languages",
+        "cloneVoice",
+        "subtitles",
+        "style",
+        "bpm",
+        "key",
+        "audioUrl",
+        "audioSeconds",
+        "script",
+        "speechModel",
+        "frameSeconds",
+        "resyncLips",
+        "captions",
+        "lines",
+        "mode",
+        "consent",
+        "start",
+        "end",
+        "fit",
+        "position",
+        "speed",
+        "preset",
+        "clips",
+        "onBeat",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/lab/runs",
+      "query": [
+        "cursor",
+        "page",
+        "limit",
+        "kind",
+        "model",
+        "from",
+        "to",
+        "failed",
+        "liked",
+        "downloaded",
+        "search",
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/lab/runs/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/lab/items/{id}/finish",
+      "query": [],
+      "body": [
+        "tier",
+        "upscale"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/lab/items/{id}",
+      "query": [],
+      "body": [
+        "liked",
+        "downloaded"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/lab/items/{id}/share",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/lab/items/{id}/share",
+      "query": [],
+      "body": [
+        "title",
+        "showPrompt"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/lab/items/{id}/share",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/lab/advise",
+      "query": [],
+      "body": [
+        "prompt",
+        "kind",
+        "seconds",
+        "tier",
+        "references",
+        "audio",
+        "budgetUsd"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/lab/compose",
+      "query": [],
+      "body": [
+        "idea",
+        "kind",
+        "look",
+        "moves",
+        "director",
+        "cast",
+        "seconds",
+        "prompt",
+        "notes"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/lab/brief",
+      "query": [],
+      "body": [
+        "messages",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/lab/chains",
+      "query": [],
+      "body": [
+        "title",
+        "steps",
+        "sources",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/lab/chains/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/camera-moves",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/apps",
+      "query": [
+        "all"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/effects",
+      "query": [
+        "all"
+      ],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/apps/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/apps/{id}/runs",
+      "query": [],
+      "body": [
+        "inputs",
+        "seconds",
+        "consent",
+        "draft",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/looks",
+      "query": [
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/looks",
+      "query": [],
+      "body": [
+        "name",
+        "summary",
+        "prompt",
+        "palette",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/looks/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/looks/from-image",
+      "query": [],
+      "body": [
+        "imageUrl",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/elements",
+      "query": [
+        "workspaceId",
+        "kind",
+        "q"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/elements",
+      "query": [],
+      "body": [
+        "kind",
+        "name",
+        "handle",
+        "description",
+        "persona",
+        "tags",
+        "images",
+        "voice",
+        "palette",
+        "subject",
+        "consent",
+        "note",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/elements/builder",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/elements/starters",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/elements/starters/{id}",
+      "query": [],
+      "body": [
+        "handle",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/elements/resolve",
+      "query": [],
+      "body": [
+        "prompt",
+        "models",
+        "kind",
+        "references",
+        "pins",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/elements/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/elements/{id}",
+      "query": [],
+      "body": [
+        "handle",
+        "name",
+        "description",
+        "persona",
+        "tags",
+        "images",
+        "voice",
+        "palette",
+        "restoreVersion",
+        "note",
+        "basedOn"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/elements/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/elements/{id}/versions",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/elements/{id}/versions/{version}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/elements/{id}/images",
+      "query": [],
+      "body": [
+        "url",
+        "itemId",
+        "view",
+        "label",
+        "replace"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/elements/{id}/consent",
+      "query": [],
+      "body": [
+        "action",
+        "statement",
+        "subjectName",
+        "artefact"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/elements/from-prompt",
+      "query": [],
+      "body": [
+        "prompt",
+        "kind",
+        "handle",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/elements/from-photos",
+      "query": [],
+      "body": [
+        "photos",
+        "name",
+        "kind",
+        "handle",
+        "subject",
+        "consent",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/elements/from-product",
+      "query": [],
+      "body": [
+        "url",
+        "name",
+        "handle",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/elements/from-script",
+      "query": [],
+      "body": [
+        "script",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/elements/{id}/check",
+      "query": [],
+      "body": [
+        "imageUrl"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/elements/from-builder",
+      "query": [],
+      "body": [
+        "name",
+        "brief",
+        "handle",
+        "model",
+        "tier",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/elements/{id}/sheet",
+      "query": [],
+      "body": [
+        "model",
+        "tier",
+        "style"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/elements/{id}/voice/preview",
+      "query": [],
+      "body": [
+        "text",
+        "model"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/productions/templates",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/productions",
+      "query": [
+        "workspaceId",
+        "seriesId",
+        "status",
+        "limit"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/productions",
+      "query": [],
+      "body": [
+        "title",
+        "template",
+        "idea",
+        "script",
+        "referenceUrl",
+        "aspect",
+        "seconds",
+        "language",
+        "look",
+        "camera",
+        "draft",
+        "cast",
+        "seriesId",
+        "gates",
+        "start",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/productions/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/productions/{id}",
+      "query": [],
+      "body": [
+        "revision",
+        "title",
+        "gates",
+        "captions",
+        "music",
+        "draft",
+        "look",
+        "camera",
+        "script",
+        "storyboard"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/productions/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/productions/{id}/stages/{stage}/run",
+      "query": [],
+      "body": [
+        "notes"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/productions/{id}/stages/{stage}/approve",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/productions/{id}/cancel",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/productions/{id}/takes",
+      "query": [],
+      "body": [
+        "owner",
+        "purpose",
+        "prompt"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/productions/{id}/takes/{take}/pick",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/productions/{id}/timeline",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/productions/{id}/timeline",
+      "query": [],
+      "body": [
+        "revision",
+        "timeline"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/productions/{id}/export",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/productions/{id}/publish",
+      "query": [],
+      "body": [
+        "accounts",
+        "caption",
+        "hashtags",
+        "at",
+        "timezone",
+        "madeForKids"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/series",
+      "query": [
+        "workspaceId"
+      ],
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/series",
+      "query": [],
+      "body": [
+        "title",
+        "bible",
+        "workspaceId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/series/{id}",
+      "query": [],
+      "body": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/series/{id}",
+      "query": [],
+      "body": [
+        "title",
+        "bible"
+      ]
+    }
   ]
 }

@@ -96,7 +96,9 @@ pub fn router(state: AppState, storage: looptake_storage::Storage) -> Router {
 async fn page(State(web): State<Web>, request: Request) -> Response {
     let path = request.uri().path().to_owned();
     if API_PREFIXES.iter().any(|prefix| path.starts_with(prefix)) {
-        return ApiError::NotFound.into_response();
+        return crate::unknown::no_route(request.uri().clone())
+            .await
+            .into_response();
     }
     if !matches!(*request.method(), Method::GET | Method::HEAD) {
         return method_not_allowed();

@@ -296,16 +296,23 @@ pub fn router(state: &AppState) -> Router<AppState> {
         // Undo a first crawl of the wrong site. `workspaces:write`, as the analyse is.
         .route("/brand", delete(brand::clear));
 
+    // Inside the limits: the check reads the body.
+    let known = |router: Router<AppState>| {
+        router.route_layer(axum::middleware::from_fn(crate::unknown::only_known_names))
+    };
     Router::new()
         .merge(crate::routes::limited(
-            generations,
+            known(generations),
             state,
             Group::Generations,
         ))
-        .merge(crate::routes::limited(posts, state, Group::Posts))
-        .merge(crate::routes::limited(studio, state, Group::Studio))
-        .merge(crate::routes::limited(default, state, Group::Default))
-        .route_layer(axum::middleware::from_fn(crate::unknown::only_known_params))
+        .merge(crate::routes::limited(known(posts), state, Group::Posts))
+        .merge(crate::routes::limited(known(studio), state, Group::Studio))
+        .merge(crate::routes::limited(
+            known(default),
+            state,
+            Group::Default,
+        ))
 }
 
 #[cfg(test)]

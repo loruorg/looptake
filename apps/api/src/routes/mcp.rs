@@ -72,6 +72,16 @@ pub struct Registry {
     pub admin_instructions: String,
     pub tools: Vec<Tool>,
     pub admin_tools: Vec<Tool>,
+    pub endpoints: Vec<Endpoint>,
+}
+
+/// An endpoint of the published API and the names that it takes. See [`crate::unknown`].
+#[derive(Debug, Clone, serde::Deserialize)]
+pub struct Endpoint {
+    pub method: String,
+    pub path: String,
+    pub query: Vec<String>,
+    pub body: Vec<String>,
 }
 
 #[derive(Debug, Clone, serde::Deserialize)]
