@@ -428,6 +428,10 @@ export const es: Dict = {
       },
       { q: '¿Puedo usar mis propias claves de proveedor?', a: 'Sí, en cada plan de pago. Los trabajos con tus claves no usan créditos.' },
       { q: '¿Cuánto cuesta un trabajo fallido?', a: 'Nada. Recuperas los créditos. También puedes cancelar un trabajo mientras se ejecuta.' },
+      {
+        q: '¿Puedo pagar con criptomonedas?',
+        a: 'Sí. Un solo pago da 1 o 12 meses de un plan. No se renueva, y te avisamos antes de que termine. Los pagos con tarjeta se renuevan hasta que canceles.',
+      },
       { q: '¿Puedo cancelar cuando quiera?', a: 'Sí. Tu plan sigue hasta el final del periodo pagado y luego se detiene.' },
       {
         q: '¿Cómo funcionan los planes para empresas?',

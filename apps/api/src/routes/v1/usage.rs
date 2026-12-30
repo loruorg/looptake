@@ -79,7 +79,8 @@ fn estimates(meter: &looptake_core::Meter, by_model: &[looptake_db::usage::Group
         .collect()
 }
 
-/// Stripe's invoices for the team, and its receipts from before plans.
+/// Stripe's invoices for the team, and the receipts of its single payments: crypto orders, and the
+/// top-ups from before plans.
 pub(crate) async fn bills(state: &AppState, team: TeamId) -> Result<Value, ApiError> {
     let invoices = match (
         state.billing.stripe(),
@@ -96,13 +97,19 @@ pub(crate) async fn bills(state: &AppState, team: TeamId) -> Result<Value, ApiEr
         }
         _ => Vec::new(),
     };
-    let receipts = state
+    let mut receipts = state
+        .store
+        .order_receipts(team, looptake_db::MAX_PAGE_SIZE)
+        .await?;
+    // Every top-up is older than the first order.
+    let topups = state
         .store
         .receipts(team, looptake_db::Page::of(50))
         .await?;
+    receipts.extend(topups.items);
     Ok(json!({
         "invoices": invoices,
-        "receipts": receipts.items.iter().map(|row| json!({
+        "receipts": receipts.iter().map(|row| json!({
             "id": row.id,
             "amountCents": row.amount_cents,
             "currency": row.currency,

@@ -26,6 +26,7 @@ use crate::state::{AppState, MAX_BODY_BYTES};
 
 pub mod admin;
 pub mod common;
+pub mod crypto;
 pub mod go;
 pub mod mcp;
 pub mod oauth;
@@ -50,6 +51,10 @@ pub fn router(state: AppState) -> Router {
         .nest("/api/v1", v1::router(&state))
         .nest("/api/session", session::router(&state))
         .route("/api/billing/webhook", axum::routing::post(stripe::webhook))
+        .route(
+            "/api/billing/crypto-webhook",
+            axum::routing::post(crypto::webhook),
+        )
         .nest("/api/admin", admin::router(&state))
         .fallback(not_found)
         .layer(cors)

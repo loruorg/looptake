@@ -1,11 +1,12 @@
-//! Stripe billing: subscriptions through Checkout and the Customer Portal, and the webhook.
+//! Billing: Stripe subscriptions through Checkout and the Customer Portal, plans paid for a fixed
+//! time in crypto ([`Crypto`]), and the check of both webhooks.
 //!
 //! The client is `looptake_providers::stripe`. Checkout sells a plan's price, found by its
 //! `lookup_key` (`looptake_<plan>_<interval>`, made by `scripts/stripe-plans.mjs`); the Customer
 //! Portal changes the card, the plan, the seats and cancels. The webhook is verified here; for
 //! every subscription event it reads the subscription from Stripe and mirrors it
-//! ([`subscription_of`]), so an event that arrives late or twice cannot roll a plan back. It is the
-//! only place a plan changes.
+//! ([`subscription_of`]), so an event that arrives late or twice cannot roll a plan back. A crypto
+//! payment gives its order's plan once. The two webhooks are the only places a plan changes.
 
 use std::sync::Arc;
 
@@ -13,10 +14,13 @@ use chrono::{DateTime, Utc};
 use hmac::{KeyInit as _, Mac as _};
 use looptake_core::plan::parse_lookup_key;
 use looptake_core::{
-    BillingMode, Interval, PlanId, Source, Subscription, SubscriptionStatus, TeamId,
+    BillingMode, Interval, PlanId, Purchase, Source, Subscription, SubscriptionStatus, TeamId,
 };
 pub use looptake_providers::stripe::{
     FakeStripe, PRODUCT_TAG, StripeApi, StripeCall, StripeError, StripeHttp, pair,
+};
+pub use looptake_providers::turmite::{
+    FakeTurmite, Finished, NewInvoice, TurmiteApi, TurmiteError, TurmiteHttp,
 };
 use serde_json::Value;
 use uuid::Uuid;
@@ -61,6 +65,80 @@ impl Billing {
             Self::Stripe(stripe) => Some(stripe),
         }
     }
+
+    /// Crypto payments, when billing is on and a payment server is configured.
+    #[must_use]
+    pub fn crypto(&self) -> Option<&Crypto> {
+        self.stripe()?.crypto.as_ref()
+    }
+}
+
+/// Crypto payments, configured. Each one buys a fixed time of a plan: nobody can be charged again.
+#[derive(Clone)]
+pub struct Crypto {
+    pub api: Arc<dyn TurmiteApi>,
+    ipn_secret: Arc<String>,
+}
+
+impl std::fmt::Debug for Crypto {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Crypto").finish_non_exhaustive()
+    }
+}
+
+impl Crypto {
+    pub fn new(api: Arc<dyn TurmiteApi>, ipn_secret: String) -> Self {
+        Self {
+            api,
+            ipn_secret: Arc::new(ipn_secret),
+        }
+    }
+
+    /// Verify the `x-turmite-timestamp` and `x-turmite-signature` headers against the raw body.
+    /// The scheme is Stripe's v1, with the timestamp in a header of its own.
+    pub fn verify(
+        &self,
+        payload: &[u8],
+        timestamp: &str,
+        signature: &str,
+        now: i64,
+    ) -> Result<(), SignatureError> {
+        let timestamp: i64 = timestamp.parse().map_err(|_| SignatureError::Malformed)?;
+        verify_signature(
+            payload,
+            &format!("t={timestamp},{signature}"),
+            self.ipn_secret.as_bytes(),
+            now,
+        )
+    }
+}
+
+/// The order id an invoice carries: the webhook has no session, so the id names the team too.
+#[must_use]
+pub fn order_reference(team: TeamId, order: Uuid) -> String {
+    format!("{team}.{order}")
+}
+
+/// The team and the order of an [`order_reference`].
+#[must_use]
+pub fn parse_order_reference(reference: &str) -> Option<(TeamId, Uuid)> {
+    let (team, order) = reference.split_once('.')?;
+    Some((TeamId::from_uuid(team.parse().ok()?), order.parse().ok()?))
+}
+
+/// What a purchase is called on the payment page and in mail: "Looptake Team, 3 seats, 12 months".
+#[must_use]
+pub fn describe(purchase: Purchase) -> String {
+    let seats = if purchase.plan.plan().is_per_seat() {
+        format!(", {} seats", purchase.seats)
+    } else {
+        String::new()
+    };
+    let time = match purchase.interval {
+        Interval::Monthly => "1 month",
+        Interval::Yearly => "12 months",
+    };
+    format!("Looptake {}{seats}, {time}", purchase.plan.plan().name)
 }
 
 /// Stripe, configured.
@@ -68,6 +146,7 @@ impl Billing {
 pub struct Stripe {
     pub api: Arc<dyn StripeApi>,
     webhook_secret: Arc<String>,
+    crypto: Option<Crypto>,
 }
 
 impl std::fmt::Debug for Stripe {
@@ -81,7 +160,15 @@ impl Stripe {
         Self {
             api,
             webhook_secret: Arc::new(webhook_secret),
+            crypto: None,
         }
+    }
+
+    /// The same billing, with the plans also sold for crypto.
+    #[must_use]
+    pub fn with_crypto(mut self, crypto: Option<Crypto>) -> Self {
+        self.crypto = crypto;
+        self
     }
 
     /// Verify a `Stripe-Signature` header against the raw body.
@@ -531,6 +618,45 @@ mod tests {
             verify_signature(body, "v1=abc", SECRET, NOW),
             Err(SignatureError::Malformed)
         );
+    }
+
+    #[test]
+    fn a_crypto_webhook_is_signed_over_its_time_and_its_body() {
+        let crypto = Crypto::new(Arc::new(FakeTurmite::new()), "ipn_test".to_owned());
+        let signature = format!("v1={}", sign(b"{}", NOW, b"ipn_test"));
+        let at = NOW.to_string();
+        assert_eq!(crypto.verify(b"{}", &at, &signature, NOW + 300), Ok(()));
+        assert_eq!(
+            crypto.verify(b"{}", &at, &signature, NOW + 301),
+            Err(SignatureError::Stale)
+        );
+        assert_eq!(
+            crypto.verify(b"{ }", &at, &signature, NOW),
+            Err(SignatureError::Mismatch)
+        );
+        assert_eq!(
+            crypto.verify(b"{}", &(NOW + 1).to_string(), &signature, NOW),
+            Err(SignatureError::Mismatch)
+        );
+        for (at, signature) in [("", signature.as_str()), (at.as_str(), ""), ("1,v1=0", "")] {
+            assert_eq!(
+                crypto.verify(b"{}", at, signature, NOW),
+                Err(SignatureError::Malformed)
+            );
+        }
+    }
+
+    #[test]
+    fn an_order_reference_names_its_team_and_order() {
+        let team: TeamId = TEAM.parse().expect("a team id");
+        let order = Uuid::from_u128(7);
+        assert_eq!(
+            parse_order_reference(&order_reference(team, order)),
+            Some((team, order))
+        );
+        for bad in ["", "x.y", TEAM, "order-1"] {
+            assert_eq!(parse_order_reference(bad), None, "{bad}");
+        }
     }
 
     fn now() -> DateTime<Utc> {

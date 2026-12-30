@@ -24,6 +24,9 @@ pub const ENV_ADMIN_EMAILS: &str = "LOOPTAKE_ADMIN_EMAILS";
 /// Every variable this binary reads.
 pub const ENV_STRIPE_SECRET_KEY: &str = "LOOPTAKE_STRIPE_SECRET_KEY";
 pub const ENV_STRIPE_WEBHOOK_SECRET: &str = "LOOPTAKE_STRIPE_WEBHOOK_SECRET";
+pub const ENV_TURMITE_URL: &str = "LOOPTAKE_TURMITE_URL";
+pub const ENV_TURMITE_API_KEY: &str = "LOOPTAKE_TURMITE_API_KEY";
+pub const ENV_TURMITE_IPN_SECRET: &str = "LOOPTAKE_TURMITE_IPN_SECRET";
 
 pub const ALL_ENV: &[&str] = &[
     ENV_DATABASE_URL,
@@ -33,6 +36,9 @@ pub const ALL_ENV: &[&str] = &[
     ENV_BIND,
     ENV_STRIPE_SECRET_KEY,
     ENV_STRIPE_WEBHOOK_SECRET,
+    ENV_TURMITE_URL,
+    ENV_TURMITE_API_KEY,
+    ENV_TURMITE_IPN_SECRET,
     ENV_ADMIN_EMAILS,
 ];
 
@@ -41,6 +47,23 @@ pub const ALL_ENV: &[&str] = &[
 pub struct StripeKeys {
     pub secret_key: String,
     pub webhook_secret: String,
+    /// Crypto payments for the same plans.
+    pub turmite: Option<TurmiteKeys>,
+}
+
+/// A project on a Turmite payment server. All three or none.
+#[derive(Clone)]
+pub struct TurmiteKeys {
+    /// Where the server answers, e.g. `https://pay.example.com`.
+    pub url: String,
+    pub api_key: String,
+    pub ipn_secret: String,
+}
+
+impl std::fmt::Debug for TurmiteKeys {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("TurmiteKeys").finish_non_exhaustive()
+    }
 }
 
 impl std::fmt::Debug for StripeKeys {
@@ -214,20 +237,68 @@ fn parse_stripe() -> Result<Option<StripeKeys>, ConfigError> {
             .ok()
             .filter(|v: &String| !v.trim().is_empty())
     };
+    let turmite = turmite_keys(
+        read(ENV_TURMITE_URL),
+        read(ENV_TURMITE_API_KEY),
+        read(ENV_TURMITE_IPN_SECRET),
+    )?;
     match (read(ENV_STRIPE_SECRET_KEY), read(ENV_STRIPE_WEBHOOK_SECRET)) {
         (Some(secret_key), Some(webhook_secret)) => Ok(Some(StripeKeys {
             secret_key,
             webhook_secret,
+            turmite,
         })),
+        // Crypto pays for the plans, and there are none without Stripe.
+        (None, None) if turmite.is_some() => Err(ConfigError::Missing(ENV_STRIPE_SECRET_KEY)),
         (None, None) => Ok(None),
         (Some(_), None) => Err(ConfigError::Missing(ENV_STRIPE_WEBHOOK_SECRET)),
         (None, Some(_)) => Err(ConfigError::Missing(ENV_STRIPE_SECRET_KEY)),
     }
 }
 
+/// The Turmite project, refusing a half-configured one: a key without the webhook secret would take
+/// money for plans that never start.
+fn turmite_keys(
+    url: Option<String>,
+    api_key: Option<String>,
+    ipn_secret: Option<String>,
+) -> Result<Option<TurmiteKeys>, ConfigError> {
+    match (url, api_key, ipn_secret) {
+        (None, None, None) => Ok(None),
+        (Some(url), Some(api_key), Some(ipn_secret)) => Ok(Some(TurmiteKeys {
+            url,
+            api_key,
+            ipn_secret,
+        })),
+        (None, _, _) => Err(ConfigError::Missing(ENV_TURMITE_URL)),
+        (_, None, _) => Err(ConfigError::Missing(ENV_TURMITE_API_KEY)),
+        (_, _, None) => Err(ConfigError::Missing(ENV_TURMITE_IPN_SECRET)),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_turmite_project_needs_its_url_its_key_and_its_secret() {
+        let some = |value: &str| Some(value.to_owned());
+        assert!(matches!(turmite_keys(None, None, None), Ok(None)));
+        assert!(matches!(
+            turmite_keys(some("https://pay.test"), some("k"), some("s")),
+            Ok(Some(_))
+        ));
+        for (url, key, secret, missing) in [
+            (None, some("k"), some("s"), ENV_TURMITE_URL),
+            (some("u"), None, some("s"), ENV_TURMITE_API_KEY),
+            (some("u"), some("k"), None, ENV_TURMITE_IPN_SECRET),
+        ] {
+            assert!(matches!(
+                turmite_keys(url, key, secret),
+                Err(ConfigError::Missing(name)) if name == missing
+            ));
+        }
+    }
 
     #[test]
     fn admin_emails_are_trimmed_lowercased_and_need_an_at() {
@@ -288,6 +359,11 @@ mod tests {
             stripe: Some(StripeKeys {
                 secret_key: "sk_live_shhh".to_owned(),
                 webhook_secret: "whsec_shhh".to_owned(),
+                turmite: Some(TurmiteKeys {
+                    url: "https://pay.test".to_owned(),
+                    api_key: "tm_shhh".to_owned(),
+                    ipn_secret: "ipn_shhh".to_owned(),
+                }),
             }),
             admin_emails: Vec::new(),
             mail: true,

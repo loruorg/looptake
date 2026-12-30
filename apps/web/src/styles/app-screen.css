@@ -2650,8 +2650,13 @@ img.lt-mono-mark {
   transition: color var(--lt-dur-fast) var(--lt-ease-move);
 }
 
-.lt-seg button[aria-selected='true'] {
+.lt-seg button[aria-selected='true'],
+.lt-seg button[aria-checked='true'] {
   color: var(--lt-ink);
+}
+
+.lt-input.lt-billing-seats {
+  width: 5rem;
 }
 
 .lt-seg-pill {

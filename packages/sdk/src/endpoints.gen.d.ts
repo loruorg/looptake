@@ -184,6 +184,7 @@ export type UsageListResponse = {
     status: string;
     graceEndsAt: unknown;
     managedByStripe: boolean;
+    prepaidUntil: unknown;
     features: {
       watermark: boolean;
       api: boolean;

@@ -308,6 +308,10 @@ export const en = {
       },
       { q: 'Can I use my own provider keys?', a: 'Yes, on every paid plan. Jobs on your own keys use no credits.' },
       { q: 'What does a failed job cost?', a: 'Nothing. You get the credits back. You can also cancel a job while it runs.' },
+      {
+        q: 'Can I pay in crypto?',
+        a: 'Yes. One payment gives 1 or 12 months of a plan. It does not renew, and we send a reminder before it ends. Card payments renew until you cancel.',
+      },
       { q: 'Can I cancel any time?', a: 'Yes. Your plan runs to the end of the period you paid for, then stops.' },
       {
         q: 'How do business plans work?',

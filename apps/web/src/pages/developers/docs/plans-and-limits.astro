@@ -179,6 +179,13 @@ const rate = (credits: number | undefined) => (credits === undefined ? '' : cred
     and billing. An upgrade applies now. A downgrade or a cancel applies at the end of the period.
   </p>
   <p>
+    A plan can also be paid in crypto. One payment gives 1 month at the monthly price or 12 months at
+    the yearly price, and it does not renew. The owners get a mail 7 days and 1 day before the end.
+    More time of the same plan is added at the end. When you buy another plan, it starts now, and the
+    time that is left on the old one moves to it at the prices of the two plans. A team pays by card
+    or in crypto, one at a time.
+  </p>
+  <p>
     When a payment fails, the plan keeps working for {PAST_DUE_GRACE_DAYS} days. If the card is not
     fixed by then, the team moves to Free.
   </p>
@@ -206,7 +213,7 @@ const rate = (credits: number | undefined) => (credits === undefined ? '' : cred
     <code>balance</code> in credits (<code>used</code>, <code>total</code>, <code>left</code>), and
     the credits and about how many more of a few common jobs fit.
     <code>GET /me</code> shows the same summary. <code>GET /billing/invoices</code> lists the Stripe
-    invoices.
+    invoices and the crypto payments.
   </p>
   <Code code={read} lang="bash" title="Request" />
 

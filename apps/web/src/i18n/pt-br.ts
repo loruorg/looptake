@@ -428,6 +428,10 @@ export const ptBr: Dict = {
       },
       { q: 'Posso usar minhas próprias chaves de provedor?', a: 'Sim, em todo plano pago. Trabalhos com suas chaves não usam créditos.' },
       { q: 'Quanto custa um trabalho que falha?', a: 'Nada. Você recebe os créditos de volta. Também dá para cancelar um trabalho enquanto ele roda.' },
+      {
+        q: 'Posso pagar com criptomoedas?',
+        a: 'Sim. Um único pagamento dá 1 ou 12 meses de um plano. Ele não renova, e avisamos antes do fim. Pagamentos com cartão renovam até você cancelar.',
+      },
       { q: 'Posso cancelar quando quiser?', a: 'Sim. Seu plano vai até o fim do período pago e depois para.' },
       {
         q: 'Como funcionam os planos para empresas?',

@@ -791,7 +791,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
           billing: 'plans',
           plan: {
             id: 'plus', name: 'Plus', interval: 'monthly', seats: 1, status: 'active',
-            graceEndsAt: null, managedByStripe: true,
+            graceEndsAt: null, managedByStripe: true, prepaidUntil: null,
             features: { watermark: false, api: true, ownKeys: true, priorityQueue: false, firstMonthRollover: false },
           },
           period: { start: '2026-08-04T10:00:00Z', end: '2026-09-04T10:00:00Z' },
@@ -809,6 +809,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     notes: [
       'status is active, canceling (ends at the period end), past_due (the plan stays for 7 days from the first failed payment) or free.',
       'A yearly plan resets its credits each month on the day it started.',
+      'prepaidUntil is the end of a plan paid in crypto, which does not renew. It is null on every other plan.',
       'Every job takes credits from one table: its provider price plus a 5.5% payment fee, one credit to the cent, rounded up once per job.',
       'Jobs on the team’s own provider keys use no credits.',
     ],
@@ -816,7 +817,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
   {
     id: 'get-billing-invoices', resource: 'usage', method: 'GET', path: '/billing/invoices',
     summary: 'List the invoices.',
-    description: 'Lists the team’s Stripe invoices, newest first, with links to each invoice page and PDF, and the receipts of payments made before plans. Empty with billing off.',
+    description: 'Lists the team’s Stripe invoices, newest first, with links to each invoice page and PDF, and the receipts of single payments: crypto payments, and top-ups from before plans. Empty with billing off.',
     scope: 'usage:read', status: 200, rateLimit: 'default', usage: null, idempotent: false, paginated: false,
     example: { path: '/billing/invoices', response: { success: true, data: {
       invoices: [{ id: 'in_1Q2w3E', number: 'LT-0042', status: 'paid', amountPaidCents: 3500, amountDueCents: 3500, currency: 'usd',

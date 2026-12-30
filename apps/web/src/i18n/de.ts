@@ -422,6 +422,10 @@ export const de: Dict = {
       },
       { q: 'Kann ich eigene Anbieter-Schlüssel nutzen?', a: 'Ja, in jedem bezahlten Plan. Jobs mit eigenen Schlüsseln kosten keine Credits.' },
       { q: 'Was kostet ein fehlgeschlagener Job?', a: 'Nichts. Du bekommst die Credits zurück. Du kannst einen Job auch während des Laufs abbrechen.' },
+      {
+        q: 'Kann ich mit Krypto bezahlen?',
+        a: 'Ja. Eine Zahlung gibt dir 1 oder 12 Monate eines Plans. Sie verlängert sich nicht, und wir erinnern dich vor dem Ende. Kartenzahlungen verlängern sich, bis du kündigst.',
+      },
       { q: 'Kann ich jederzeit kündigen?', a: 'Ja. Dein Plan läuft bis zum Ende des bezahlten Zeitraums und endet dann.' },
       {
         q: 'Wie funktionieren Business-Pläne?',

@@ -26,6 +26,7 @@ pub mod speech;
 pub mod stripe;
 pub mod transcribe;
 pub mod trends;
+pub mod turmite;
 pub mod video;
 pub mod webhook;
 

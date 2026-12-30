@@ -103,7 +103,7 @@ pub use state::{
     PostStatus, RenderStatus, StateMachine, UnknownState, VideoStatus,
 };
 pub use subscription::{
-    Allowance, BillingMode, Entitlement, PAST_DUE_GRACE_DAYS, Rollover, Source,
+    Allowance, BillingMode, Entitlement, PAST_DUE_GRACE_DAYS, Purchase, Rollover, Source,
     Status as SubscriptionStatus, Subscription,
 };
 pub use trend::{Trend, TrendKind, UnknownTrendKind, fold_title};
