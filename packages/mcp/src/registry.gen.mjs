@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE — DO NOT EDIT.
  *
- * Source:      apps/web/src/data/api-spec.ts (sha256 d1dda6de8990e8fb…)
+ * Source:      apps/web/src/data/api-spec.ts (sha256 cc439f857ab3e28c…)
  * Regenerate:  node scripts/generate-registry.mjs
  * Verify:      node scripts/generate-registry.mjs --check
  *
@@ -10,7 +10,7 @@
  */
 
 /** The sha256 of the registry this file was generated from, so `--check` can be exact. */
-export const SOURCE_SHA256 = "d1dda6de8990e8fb34aad168f0c13a242a2e2de8906b785eae5265a9a1e97fb9";
+export const SOURCE_SHA256 = "cc439f857ab3e28c9435bbacd8409453bc2551632a47f45ecf354c86534356b5";
 
 /** Base URL of the public REST API. Overridable at runtime by LOOPTAKE_API_BASE. */
 export const API_BASE = "https://looptake.com/api/v1";
@@ -410,8 +410,8 @@ export const ENDPOINTS = [
             },
             "balance": {
               "used": 820,
-              "total": 2200,
-              "left": 1380
+              "total": 1800,
+              "left": 980
             },
             "costUsd": null,
             "parallelJobs": 4,

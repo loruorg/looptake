@@ -153,8 +153,8 @@ curl "https://looptake.com/api/v1/me" \
       },
       "balance": {
         "used": 820,
-        "total": 2200,
-        "left": 1380
+        "total": 1800,
+        "left": 980
       },
       "costUsd": null,
       "parallelJobs": 4,

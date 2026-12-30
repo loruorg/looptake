@@ -31,6 +31,16 @@
 A video with more than one shot needs a script, the same faces in every shot, sound, a cut and a
 place to post it. Looptake does each step in one app, with every top model.
 
+## Key facts
+
+<!-- key-facts: node scripts/sync-key-facts.mjs writes this part -->
+- What it is: An open-source AI video studio with every Higgsfield feature. It makes clips, ads, music videos and whole series with the same cast in every shot.
+- Self-host: Free under AGPL-3.0 with Docker, your own provider keys or local models. There are no limits. See [the self-host guide](https://looptake.com/developers/docs/self-host).
+- Looptake Cloud: The hosted version. The Free plan has 50 credits a month and a watermark, and needs no card. Paid plans cost from $9 a month, or $8 a month billed yearly. See [pricing](https://looptake.com/pricing).
+- How to start: Run three commands on a server with Docker, or [sign up](https://looptake.com/app/sign-up) for the Free plan. An agent connects to https://looptake.com/mcp with your sign-in, or uses the CLI: npx looptake instructions.
+- What is different: One production takes an idea to a finished video: script, cast, storyboard, shots, sound, edit and render. Each job shows its credits before it runs, and a failed job costs nothing.
+<!-- /key-facts -->
+
 ## Quick start
 
 ```sh
@@ -204,6 +214,14 @@ codex mcp login looptake
 
 ```json
 { "mcpServers": { "looptake": { "url": "https://looptake.com/mcp" } } }
+```
+
+**An agent in a terminal**, with an [API key](https://looptake.com/developers/docs/authentication):
+
+```sh
+npx looptake instructions   # the guide for coding agents
+npx looptake check          # what the setup still needs
+npx looptake init           # adds a short skill to this project
 ```
 
 **Local, over stdio**, with an [API key](https://looptake.com/developers/docs/authentication):

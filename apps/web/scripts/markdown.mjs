@@ -88,6 +88,8 @@ function converter(page, copies) {
     const wrap = (open, close = open) => inner.replace(text, () => open + text + close);
     if (node.name === 'a') {
       const href = address(attribute(node, 'href') ?? '', page, copies);
+      // An address that is its own text stays as it is.
+      if (/^https?:\/\/\S+$/.test(text)) return inner;
       return href ? wrap('[', `](${href})`) : inner;
     }
     if (node.name === 'code' || node.name === 'kbd') return wrap('`');

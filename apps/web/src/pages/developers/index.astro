@@ -5,6 +5,8 @@ import Section from '../../components/Section.astro';
 import LinkCard from '../../components/LinkCard.astro';
 import FaqList from '../../components/FaqList.astro';
 import Code from '../../components/Code.astro';
+import KeyFacts from '../../components/KeyFacts.astro';
+import { KEY_FACTS } from '../../data/keyFacts';
 import { DOCS, DOC_GROUPS, REFERENCE, docHref } from '../../data/docs';
 import { ENDPOINT_COUNT, RESOURCES, MCP_TOOL_COUNT } from '../../data/api-spec';
 import { FREE_ACTIONS } from '../../data/plans';
@@ -160,6 +162,10 @@ const docList = DOCS.map((d) => ({ name: d.title, href: docHref(d.slug), descrip
         />
       </div>
     </div>
+  </Section>
+
+  <Section title={KEY_FACTS.title} id="key-facts">
+    <KeyFacts />
   </Section>
 
   <Section title="Developer questions" narrow id="faq">

@@ -183,7 +183,7 @@ export const HUBS: readonly Hub[] = [
   { path: '/alternatives', label: 'Alternatives', data: 'competitors', expected: 9 },
   { path: '/compare', label: 'Comparisons', data: 'competitors', expected: 10 },
   // Counts everything under /developers/: the docs plus the reference.
-  { path: '/developers', label: 'Developer docs', data: 'docs', expected: 18 },
+  { path: '/developers', label: 'Developer docs', data: 'docs', expected: 19 },
 ];
 
 /** Every top-level page outside a hub, so nothing is unreachable. */

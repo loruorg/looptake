@@ -339,6 +339,22 @@ export const es: Dict = {
         a: 'Un estudio de vídeo con IA de código abierto para clips, anuncios, videoclips y series. Lleva un guion hasta el montaje final con {count} modelos de {labs} laboratorios y lo publica con ViceVox.',
       },
       {
+        q: '¿Para quién es?',
+        a: 'Para quien hace series, microdramas, videoclips, anuncios y vídeos explicativos, solo o en equipo. Las agencias tienen un espacio de trabajo por cliente. Los desarrolladores y los agentes de IA usan la API, la CLI y MCP.',
+      },
+      {
+        q: '¿En qué se diferencia de otras herramientas de vídeo con IA?',
+        a: 'El código es abierto y puedes ejecutarlo en tu propio servidor. Hace el vídeo entero, con un mismo elenco en el guion, el storyboard, las tomas, el sonido, el montaje y el render. Mira [las comparaciones](/compare).',
+      },
+      {
+        q: '¿Cuánto cuesta?',
+        a: 'Alojarlo tú mismo es gratis: solo pagas a tus proveedores de modelos. Looptake Cloud tiene un plan Free con {credits} créditos al mes, sin tarjeta. Los planes de pago cuestan desde {monthly} al mes, o {yearly} al mes con pago anual. Mira [los precios]({pricingHref}).',
+      },
+      {
+        q: '¿Cómo empiezo?',
+        a: '[Regístrate](/app/sign-up) en el plan Free, escribe una idea y elige un formato. Para usar tu propio servidor, sigue [la guía para alojarlo tú mismo](/developers/docs/self-host).',
+      },
+      {
         q: '¿Puedo usarlo en mi propio servidor?',
         a: 'Sí. Se inicia con tres comandos de Docker. El código tiene licencia AGPL-3.0 y, con tus propias claves de proveedor, no hay límites. Mira [la guía para alojarlo tú mismo](/developers/docs/self-host).',
       },
@@ -414,6 +430,25 @@ export const es: Dict = {
     start: 'Empieza gratis',
     choose: 'Elegir {plan}',
     contact: 'Contactar con ventas',
+    table: {
+      title: 'Todos los planes en una tabla',
+      plan: 'Plan',
+      monthly: 'Al mes, pago mensual',
+      yearly: 'Al mes, pago anual',
+      credits: 'Créditos al mes',
+      videos: 'Videos, 10 s, 720p, con sonido',
+      images: 'Imágenes, 1K',
+      parallel: 'Trabajos a la vez',
+      seats: 'Puestos',
+      includes: 'Incluye',
+      perSeat: '{n} por puesto',
+      about: 'unos {n}',
+      anySeats: 'sin límite',
+    },
+    example: {
+      title: 'Cuánto cuesta un episodio',
+      text: 'Un ejemplo: un episodio de 40 segundos con {shots} tomas. Cada toma necesita un primer fotograma en 1K ({image} créditos) y un video de 5 segundos en 720p con sonido ({short} créditos). Un intento por toma son {total} créditos. {plan} tiene {credits} créditos al mes, suficiente para unos {count} episodios así. El guion, las voces y la música también usan créditos.',
+    },
     faqTitle: 'Preguntas sobre precios',
     faq: [
       {
@@ -441,6 +476,32 @@ export const es: Dict = {
       title: 'Empieza gratis. Elige un plan después.',
       lede: 'El plan Free da {n} créditos al mes en cada modelo. Sin tarjeta.',
     },
+  },
+
+  keyFacts: {
+    title: 'Datos clave',
+    rows: [
+      {
+        label: 'Qué es',
+        text: 'Un estudio de vídeo con IA de código abierto con todas las funciones de Higgsfield. Hace clips, anuncios, videoclips y series enteras con el mismo elenco en cada toma.',
+      },
+      {
+        label: 'En tu servidor',
+        text: 'Gratis con licencia AGPL-3.0, con Docker, tus propias claves de proveedor o modelos locales. No hay límites. Mira [la guía para alojarlo tú mismo](/developers/docs/self-host).',
+      },
+      {
+        label: 'Looptake Cloud',
+        text: 'La versión alojada. El plan Free tiene {credits} créditos al mes y marca de agua, y no pide tarjeta. Los planes de pago cuestan desde {monthly} al mes, o {yearly} al mes con pago anual. Mira [los precios](/pricing).',
+      },
+      {
+        label: 'Cómo empezar',
+        text: 'Ejecuta tres comandos de Docker en tu servidor o [regístrate](/app/sign-up) en el plan Free. Un agente se conecta a https://looptake.com/mcp con tu sesión o usa la CLI: npx looptake instructions.',
+      },
+      {
+        label: 'Qué lo diferencia',
+        text: 'Una producción lleva una idea hasta el vídeo terminado: guion, elenco, storyboard, tomas, sonido, montaje y render. Cada trabajo muestra sus créditos antes de ejecutarse, y un trabajo fallido no cuesta nada.',
+      },
+    ],
   },
 
   notFound: {
