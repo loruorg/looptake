@@ -15,7 +15,7 @@ Short-form script templates are beat maps that give each beat of a video a word 
 
 These templates are for solo creators, faceless channel owners, small brands, ecommerce sellers and paid social marketers. The usual problem is a one-sentence idea with a 90 word draft for a 30 second slot, or a script of bracketed placeholders with no word count per beat.
 
-You will be able to pick a template by goal, set its word budget, write to it, time it aloud and check each factual line before you render.
+You will be able to pick a template by goal, set its word budget, write to it, time it aloud and check each factual line before you render. When the script is ready, plan the pictures with the free [shot list and storyboard templates](/templates).
 
 ## Key takeaways
 

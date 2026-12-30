@@ -81,7 +81,9 @@ If a voiceover is missing, write it to the clip's length at about 2.5 words per 
 
 Rebuild a silent screen recording in a text-only format. In Looptake, Wall of text, Slideshow and Green screen meme use no AI media, so you pay only for the writing. The post on the [text-based video format for TikTok](/blog/text-based-video-format-for-tiktok) shows how to lay one out, and the [guide to faceless video content](/blog/ultimate-guide-to-faceless-video-content) covers the other formats.
 
-For everything else, [Looptake's pricing page](/pricing) states that a failed job costs nothing. The FAQ adds that ## Variants of a finished short
+For everything else, [Looptake's pricing page](/pricing) states that a failed job costs nothing.
+
+## Variants of a finished short
 
 Each variant of a finished short should change one variable only: a new hook, a different caption style, another language, a 1:1 or 4:5 crop with Reframe, or a faster cut with Speed.
 

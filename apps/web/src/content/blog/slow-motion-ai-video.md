@@ -66,7 +66,7 @@ Setup takes a few minutes with a Looptake plan. Each generated clip then takes t
 
 [Looptake's pricing page](/pricing) states that a failed job costs nothing. 
 
-The model page shows the rate per second, so a 5 second clip costs 5 times that rate.
+Video is priced per second, so a 5 second clip costs 5 times the rate of the model. See [what AI video costs](/ai-video-cost).
 
 ## How to make slow motion AI video: step by step
 

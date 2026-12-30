@@ -71,7 +71,7 @@ AI dubbing a short 9:16 clip takes nine steps in the Looptake Lab, and each step
 
 ### Where lip sync has limits
 
-The lip option re-animates one frame of the clip to the dubbed voice with Avatar IV. The head, face and hands move, while the clothes and background come from that frame.
+The lip option re-animates one frame of the clip to the dubbed voice. The head, face and hands move, while the clothes and background come from that frame.
 
 It needs a clip of one person talking, up to 120 seconds. With two people talking, the one face in the frame speaks every line.
 
@@ -85,7 +85,7 @@ Cut the source script to about 65 words and record it again, with the hook line 
 
 ### What a dub costs
 
-A dub costs the sum of receipts for transcription, translation and speech, plus Avatar IV per second when you re-sync the lips. Looptake's [pricing](/pricing) states that a failed job costs nothing.
+A dub costs the sum of receipts for transcription, translation and speech, plus a rate per second when you re-sync the lips. Looptake's [pricing](/pricing) states that a failed job costs nothing.
 
 Each successful run pays its own receipts, so a re-run after a good result costs again. [Looptake's FAQ](/faq) says a failed job costs nothing.
 

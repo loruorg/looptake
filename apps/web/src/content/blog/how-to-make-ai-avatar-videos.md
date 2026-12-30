@@ -36,7 +36,7 @@ You also need to decide which kind of AI avatar video you are making. A presente
 
 | Goal | Approach | What is billed |
 |---|---|---|
-| One spoken line from a still | Lipsync (a portrait plus a voice track, runs on Avatar IV) | The avatar render, plus the voice if you generate it |
+| One spoken line from a still | Lipsync (a portrait plus a voice track) | The avatar render, plus the voice if you generate it |
 | Show an item in someone's hands | Product avatar | The avatar render, plus the script |
 | Put a character into an existing shot | Studio, character swap | The video model call |
 | Test a claim, or run a faceless channel | Wall of text, Slideshow | Only the writing |
