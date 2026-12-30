@@ -128,7 +128,7 @@ export const GLOSSARY: readonly GlossaryGroup[] = [
       { term: 'VRAM', text: 'The memory of a graphics card. It decides which models you can run at home. Many open video models need 12 to 24 GB.' },
       { term: 'ComfyUI', text: 'A free app that runs open models as a graph of connected steps. Looptake can send jobs to your ComfyUI server, and there are [Looptake nodes for ComfyUI](/integrations/comfyui).' },
       { term: 'Credits', text: 'The unit that hosted AI tools count in. What one credit buys differs from tool to tool, so compare the price of the same video. See [what AI video costs](/ai-video-cost).' },
-      { term: 'MCP', also: 'Model Context Protocol', text: 'A standard way for AI agents to use other software. With an [MCP server](/developers/docs/mcp), you can ask an agent to make a video.' },
+      { term: 'MCP', also: 'Model Context Protocol', text: 'A standard way for AI agents to use other software. With an [MCP server](/developers/docs/mcp), you can ask an agent to make a video. See [videos from Claude, Cursor or Codex](/use-cases/ai-video-from-claude).' },
     ],
   },
 ];

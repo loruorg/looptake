@@ -13,6 +13,7 @@ const L = {
   drama: link('ai-micro-drama', 'AI micro-drama', 'Vertical episodes with cliffhangers.'),
   series: link('ai-series', 'AI series', 'One cast, many episodes.'),
   characters: link('consistent-characters', 'Consistent characters', 'The same face in every shot.'),
+  agent: link('ai-video-from-claude', 'Videos from Claude or Cursor', 'Ask your AI agent for the next episode.'),
   film: link('ai-short-film', 'AI short films', 'Script, cast, storyboard, shots and cut.'),
   trend: link('anime-character-in-real-life', 'Anime characters in real life', 'The trend, as a workflow.'),
   music: link('ai-music-video', 'AI music videos', 'Cuts on the beat of your track.'),
@@ -143,7 +144,7 @@ export const USE_CASES: readonly FamilyPage[] = [
         a: 'Yes, through ViceVox. Connect your ViceVox account and Looptake posts each episode at its slot.',
       },
     ],
-    related: [L.drama, L.characters, L.film, L.explainer, L.models],
+    related: [L.drama, L.characters, L.film, L.agent, L.models],
     close: 'Episode 1 starts here.',
   },
   {
@@ -640,7 +641,7 @@ export const USE_CASES: readonly FamilyPage[] = [
         a: 'Under a minute for a feed. The hook decides if anyone sees the rest.',
       },
     ],
-    related: [L.series, L.ugc, L.product, L.pricing],
+    related: [L.series, L.ugc, L.product, L.agent, L.pricing],
     close: 'Explain it in a minute.',
   },
 ];
