@@ -45,11 +45,12 @@ export async function episode(root: HTMLElement): Promise<void> {
   };
 
   const chase = (from: number, to: number): Gag => async (cut) => {
-    const her = summon(tracks, '5.5rem');
+    const her = summon(tracks, 'clamp(3.5rem, 3rem + 1.4vw, 4.25rem)');
     try {
       const rail = edges(her, lane);
       const x = (share: number) => rail.left + rail.width * share;
-      await runTo(cut, her, { from: x(from), to: x(to), y: rail.top + 2 });
+      // Never on the first scene's corner: the name of the track is above it.
+      await runTo(cut, her, { from: x(from), to: Math.max(x(to), rail.left + her.size), y: rail.top + 2 });
       const scene = scenes.find((el) => el.getAttribute('aria-pressed') === 'true');
       if (scene) dip(scene, 6, to > from ? 1 : -1);
       await her.start('gemini-rest');

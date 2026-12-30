@@ -237,6 +237,8 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
 
   /* The labels sit over the lanes, so the lanes and the playhead share one width. */
   .lt-episode-tracks {
+    /* Gemini runs along the scenes, below the names of the cast. */
+    margin-top: 2.25rem;
     position: relative;
     display: grid;
     gap: var(--lt-space-2);
