@@ -134,7 +134,7 @@ If a week comes up short during a test, keep the cadence where it is. Note the g
 
 Wall of text, Slideshow and Green screen meme are text-first formats with no AI media, so you pay only for the writing, which still takes credits.
 
-Run a cadence in one of these formats before you pay for heavier video. If a higher cadence holds up in text, you know the workload and the analytics before any render cost. [Looptake's pricing page](/pricing) states that 
+Run a cadence in one of these formats before you pay for heavier video. If a higher cadence holds up in text, you know the workload and the analytics before any render cost.
 
 Each option fits a different setup:
 

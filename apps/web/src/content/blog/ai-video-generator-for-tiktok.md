@@ -21,7 +21,7 @@ After reading, you can judge a generator on those points. You can also make a 9:
 
 - Write to a word count: at a rule-of-thumb 150 words per minute, a 25-second video is about 60 words.
 - Test each claim in a text-only format before you pay for a presenter or generated clips.
-- Use a viral score to pick which draft to review first. It does not predict views.
+- Use the score of a draft to pick which one to review first. It does not predict views.
 - A generated presenter is never a customer or a testimonial.
 
 ## What is an AI video generator for TikTok?
@@ -45,7 +45,7 @@ A faceless video shows no person, only text, images or footage. AI UGC (user-gen
 
 A text-to-video model gives you a few seconds of footage. Starting from a clip model, you write the hook, script and scenes yourself, then add voice, captions, music and the vertical render by hand.
 
-In [Looptake's AI video generator](/ai-video-generator) you describe the video in one sentence, and it does the whole chain and gives each video a viral score. You can change any scene before you post.
+In [Looptake's AI video generator](/ai-video-generator) you describe the video in one sentence, and it does the whole chain and scores each draft. You can change any scene before you post.
 
 The [Looptake FAQ](/faq) says your plan's credits cover every model call (clips, images, voice, music and avatars) and for language-model writing and planning (scripts, hooks, captions and briefs). Scheduling, posting, editing and analytics use no credits.
 
@@ -129,7 +129,7 @@ If each platform gets its own cut, the count is 90. Cutting one video for each p
 
 Give every draft in the queue a status and a decision: approve, fix or reject. Looptake Turbo is a review queue of suggested videos. Make more drafts than you need and reject freely, because a rejected draft costs you less than a weak post.
 
-If your tool scores drafts, as Looptake's viral score does, use the score as a sort key. It tells you which draft to open first. The score is no forecast of views, so the top-scored draft still gets the full sound-on, sound-off review from habit 5.
+If your tool scores drafts, as Looptake does, use the score as a sort key. It tells you which draft to open first. The score is no forecast of views, so the top-scored draft still gets the full sound-on, sound-off review from habit 5.
 
 ## Tools for AI video generator for TikTok: formats and models compared
 

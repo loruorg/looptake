@@ -56,7 +56,8 @@ Have ready:
 - The clips or stills for both sides of every join.
 - The tools for the later steps: Video, Trim, Speed, Reframe and Join clips.
 
-A bridging clip is generated media, so it takes credits. [Looptake's pricing](/pricing) sets
+A bridging clip is generated media, so it takes credits. You see how many before you run it.
+
 ## How to make AI video transitions: step by step
 
 You make an AI video transition by generating a short bridging clip from the last frame of clip A, then trimming, timing and joining it between the two scenes. The example here is one 30-second vertical short with three scenes and two joins.
@@ -87,7 +88,7 @@ You make an AI video transition by generating a short bridging clip from the las
  - Hands and faces stay stable.
  - The motion lands where clip B starts.
 
- Each model page lists its clip lengths and aspect ratios. Keep the cleanest result.
+ The Lab lists the clip lengths and aspect ratios of each model. Keep the cleanest result.
 
 5. Open Trim and cut the bridge to the moving part. Cut inside the blur so the join hides, and show the before for 1 to 2 seconds so the after lands. You should see no still frames at either end of the bridge.
 
@@ -108,7 +109,7 @@ The most common AI video transition mistakes are warped faces, light jumps, misa
 1. A face or hand warps during a morph. Keep the subject small in the frame, show it from behind or in profile, and shorten the bridge. If it still warps, rerun the same prompt on another model in the Lab, or use a cut.
 2. The light jumps between clips. Describe the light of both clips in the prompt, for example "warm window light, late afternoon". You can also use Relight on the start photo, or match tone with Colour look presets.
 3. The subject sits in different parts of the frame on each side of the join. Place the subject in the same part of the frame at the end of clip A and the start of clip B. For continuity across shots, see the [multi-shot AI video guide](/blog/multi-shot-ai-video).
-4. The first and last frames differ in framing. If the model you use takes a last frame (its model page says so), make that image with the start image as a reference, so distance and angle match.
+4. The first and last frames differ in framing. If the model you use takes a last frame (the Lab shows it), make that image with the start image as a reference, so distance and angle match.
 5. The two frames sit too far apart for the clip length. Give a move across the frame 5 seconds or more, or pick frames that sit closer together.
 6. A bridge sits before the hook, or runs longer than the move needs. Put the first join after the hook, then trim to the moving part with Trim.
 7. Five transitions land in ten seconds. Use one per idea, at the scene changes you marked in the shot list.

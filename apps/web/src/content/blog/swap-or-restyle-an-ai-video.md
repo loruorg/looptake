@@ -145,7 +145,7 @@ You can keep the same faces by naming what stays in the prompt, such as "keep th
 
 ### How long can the clip be?
 
-Remix takes a source clip of up to 30 seconds. Edit models are priced per second of the source clip, as each model page shows. Cut the clip to the key moment with Trim first: a shorter clip costs less and gives the model fewer frames to keep consistent.
+Remix takes a source clip of up to 30 seconds. Edit models are priced per second of the source clip. Cut the clip to the key moment with Trim first: a shorter clip costs less and gives the model fewer frames to keep consistent.
 
 ### Do I have to label a restyled video as AI?
 

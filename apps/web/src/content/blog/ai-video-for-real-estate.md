@@ -158,7 +158,7 @@ Use the label each platform offers: [TikTok's AI-generated content label](https:
 
 [Looptake's pricing](/pricing) says a failed job costs nothing.
 
-Scripts and captions take credits too, while scheduling and posting use none, according to [the Looptake FAQ](/faq). To estimate, add the price of each clip, voice and music track from its model page.
+Scripts and captions take credits too, while scheduling and posting use none, according to [the Looptake FAQ](/faq). To estimate, count the seconds of all clips and use the [AI video cost calculator](/ai-video-cost). Voice and music add little.
 
 ### Can an AI agent give a client testimonial?
 

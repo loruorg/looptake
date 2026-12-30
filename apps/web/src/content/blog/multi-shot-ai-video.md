@@ -20,7 +20,7 @@ With a shot list, one prompt line per shot and a short check routine, you can ge
 ## Key takeaways
 
 - Use one generation for short dialogue scenes, and one clip per shot when shots need different models or retakes.
-- Shot counts, clip lengths and aspect ratios differ by model and version, so check the model page for the exact version you use.
+- Shot counts, clip lengths and aspect ratios differ by model and version, so check the limits that the Lab shows for the version you use.
 - A scene made one run per shot lets you redo a single shot without paying for the rest.
 - Test a claim in a text-only format before you pay for generated shots.
 
@@ -39,7 +39,7 @@ Scenes with cuts of 15 to 30 seconds fit this method. For anything past 30 secon
 ### What to have ready
 
 - A one-sentence idea, for example "a 15 second vertical ad for a ceramic mug".
-- A shot list with one line per shot.
+- A shot list with one line per shot. The free [shot list template](/templates/shot-list) has the columns and a filled example.
 - One written description per character or product, reused word for word in every shot.
 - A reference image or character sheet of the subject, plus one set description and one light line.
 - A script, if the video has a voiceover.
