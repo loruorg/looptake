@@ -218,13 +218,42 @@ impl Purchase {
         }
     }
 
+    /// The team's subscription after this purchase is refunded: its time is taken off the end, and
+    /// a plan with no time left is over. Only a prepaid plan changes.
+    #[must_use]
+    pub fn taken_from(self, held: &Subscription, now: DateTime<Utc>) -> Subscription {
+        if held.source != Source::Prepaid {
+            return held.clone();
+        }
+        let months = chrono::Months::new(u32::try_from(self.interval.months()).unwrap_or(1));
+        let end = if held.plan == self.plan && held.seats == self.seats {
+            held.period_end.checked_sub_months(months)
+        } else {
+            // The plan changed after this purchase, so its time moved there at the two prices.
+            let bought = now.checked_add_months(months).map(|end| end - now);
+            bought.map(|time| {
+                held.period_end
+                    - TimeDelta::seconds(ratio(
+                        time.num_seconds(),
+                        month_cents(self.plan, self.interval, self.seats),
+                        month_cents(held.plan, held.interval, held.seats),
+                    ))
+            })
+        };
+        match end {
+            Some(end) if end > now && end > held.period_start => Subscription {
+                period_end: end,
+                ..held.clone()
+            },
+            _ => Subscription {
+                status: Status::Canceled,
+                ..held.clone()
+            },
+        }
+    }
+
     /// The time `held` is worth on this plan.
     fn carried(self, held: &Subscription, unused: (i64, i64), now: DateTime<Utc>) -> TimeDelta {
-        let month_cents = |plan: PlanId, interval: Interval, seats: u32| {
-            plan.plan()
-                .invoice_cents(interval)
-                .map_or(0, |cents| cents / interval.months() * i64::from(seats))
-        };
         let period = BillingPeriod::containing(held.period_start, now);
         let period_end = period.end.min(held.period_end);
         let (left, budget) = unused;
@@ -456,6 +485,13 @@ impl Allowance {
             Self::Unlimited { .. } | Self::Plan(_) => Lane::Metered,
         }
     }
+}
+
+/// What a month of a plan costs, in cents, for all its seats.
+fn month_cents(plan: PlanId, interval: Interval, seats: u32) -> i64 {
+    plan.plan()
+        .invoice_cents(interval)
+        .map_or(0, |cents| cents / interval.months() * i64::from(seats))
 }
 
 /// `amount * part / whole`, rounded down. Zero when there is nothing to take a part of.
@@ -796,6 +832,29 @@ mod tests {
             (ultra.period_end - at("2027-12-10T00:00:00Z")).num_seconds(),
             334 * 86_400 * 2_300 / 4_700
         );
+    }
+
+    #[test]
+    fn a_refund_takes_its_time_back_and_ends_a_plan_with_none_left() {
+        let start = at("2026-12-01T00:00:00Z");
+        let month = buy(PlanId::Plus, Interval::Monthly, 1);
+        let year = buy(PlanId::Plus, Interval::Yearly, 1);
+        let one = month.applied_to(None, UNUSED, start);
+        let both = year.applied_to(Some(&one), UNUSED, start);
+        let now = at("2026-12-05T00:00:00Z");
+        assert_eq!(
+            year.taken_from(&both, now).period_end,
+            at("2027-01-01T00:00:00Z")
+        );
+        assert_eq!(month.taken_from(&one, now).status, Status::Canceled);
+
+        // Refunded after a change: the time that moved to the new plan goes too.
+        let ultra = buy(PlanId::Ultra, Interval::Monthly, 1).applied_to(Some(&one), UNUSED, start);
+        let left = month.taken_from(&ultra, start).period_end;
+        assert!((left - at("2027-01-01T00:00:00Z")).num_seconds().abs() <= 1);
+
+        let card = plus(Status::Active);
+        assert_eq!(month.taken_from(&card, now), card, "a card plan stays");
     }
 
     #[test]

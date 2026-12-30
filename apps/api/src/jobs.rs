@@ -162,6 +162,19 @@ pub const ALL: &[&str] = &[
 /// Higher is later, so this runs behind request-driven jobs (default 100).
 const BACKGROUND_PRIORITY: i32 = 200;
 
+/// [`plan_ending`] for a plan that a refund made shorter: only the mails whose day is not over.
+pub fn plan_ending_after(
+    ids: [JobId; PLAN_ENDING_DAYS.len()],
+    plan: &looptake_core::Subscription,
+    team: TeamId,
+    now: chrono::DateTime<chrono::Utc>,
+) -> impl Iterator<Item = NewJob> {
+    let ends = plan.prepaid_until(now);
+    ends.into_iter()
+        .flat_map(move |until| plan_ending(ids, until, team))
+        .filter(move |job| job.run_at.is_some_and(|at| at > now))
+}
+
 /// The mails before a prepaid plan ends at `until`. Queued by the payment that set that end. When
 /// a later payment moves the end, the worker sees another end and sends nothing.
 #[must_use]

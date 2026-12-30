@@ -366,7 +366,7 @@ packages/sdk      TypeScript SDK (MIT)
 packages/cli      npm CLI, no runtime dependencies (MIT)
 packages/mcp      MCP server over stdio (MIT)
 packages/skill    Agent skill (MIT)
-workers/          Cloudflare Workers for Looptake Cloud: site, media, email, status
+workers/          Cloudflare Workers for Looptake Cloud: site, media, status
 deploy/           Looptake Cloud deploy, see deploy/README.md
 tests/e2e         End-to-end tests against Postgres
 scripts/          Checks and generators

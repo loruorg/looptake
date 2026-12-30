@@ -106,6 +106,25 @@ impl BillingStore for PgStore {
         Ok(payment)
     }
 
+    async fn refund_order(
+        &self,
+        team: TeamId,
+        id: Uuid,
+        amount_cents: i64,
+        now: DateTime<Utc>,
+        job_ids: [JobId; crate::jobs::PLAN_ENDING_DAYS.len()],
+    ) -> Result<Option<Subscription>> {
+        let mut scope = self.db.scope(team).await?;
+        let left = looptake_db::orders::refund(&mut scope, id, amount_cents, now).await?;
+        if let Some(plan) = &left {
+            for job in crate::jobs::plan_ending_after(job_ids, plan, team, now) {
+                looptake_db::jobs::enqueue(&mut scope, &job).await?;
+            }
+        }
+        scope.commit().await?;
+        Ok(left)
+    }
+
     async fn order_receipts(
         &self,
         team: TeamId,
