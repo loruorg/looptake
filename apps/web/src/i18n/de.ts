@@ -178,7 +178,7 @@ export const de: Dict = {
       },
       {
         label: 'Vergleich',
-        links: ['Higgsfield-Alternative', 'Vergleiche', 'Alternativen', 'Bestenlisten', 'Nach Branche'],
+        links: ['Higgsfield-Alternative', 'Vergleiche', 'Alternativen', 'Bestenlisten', 'Open-Source-Tools', 'Nach Branche'],
       },
       {
         label: 'Entwickler',

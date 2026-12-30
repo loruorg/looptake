@@ -65,7 +65,8 @@ Extend it to a 9:16 frame with Expand, and leave open space on the right, where 
 
 [Looptake's FAQ](/faq) says your plan's credits cover every model call, and that scheduling, posting, editing and analytics use none.
 
-On price,
+The price depends on the seconds, the resolution and the model. [What AI video costs](/ai-video-cost) shows the range.
+
 ## How to use image to video AI: step by step
 
 Image to video AI takes six steps: prepare the still, write a one-action prompt, set 9:16, pick a model, compare results, then generate and review.

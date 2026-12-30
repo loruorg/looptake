@@ -183,6 +183,7 @@ export const ptBr: Dict = {
           'Comparações',
           'Alternativas',
           'Guias dos melhores',
+          'Ferramentas open source',
           'Por setor',
         ],
       },

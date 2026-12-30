@@ -75,7 +75,6 @@ async fn deleting_a_presenter_leaves_its_release_in_the_bucket() {
             &format!("/api/v1/influencers/{influencer}/consent"),
             serde_json::json!({
                 "action": "attest",
-                "subject": "real_person",
                 "subjectName": "Mara Oyelaran",
                 "statement": "I hold a signed release from the subject for commercial use.",
                 "artefact": {

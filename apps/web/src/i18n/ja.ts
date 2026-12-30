@@ -170,7 +170,7 @@ export const ja: Dict = {
       },
       {
         label: '比較',
-        links: ['Higgsfieldの代替', '比較', '代替ツール', 'おすすめガイド', '業界別'],
+        links: ['Higgsfieldの代替', '比較', '代替ツール', 'おすすめガイド', 'オープンソースのツール', '業界別'],
       },
       {
         label: '開発者',

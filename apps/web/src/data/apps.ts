@@ -603,7 +603,7 @@ export const APPS: readonly PresetApp[] = [
     tags: ['url to video', 'product page', 'ecommerce ad', 'shopify'],
     slug: 'url-to-video-ad',
     seo: {
-      title: 'Click to Ad: Turn a Product Link into a Video Ad',
+      title: 'URL to Video Ad: Turn a Product Link into an Ad',
       description:
         'Paste a product page link and get a vertical video ad. Looptake reads the page, makes a hero shot of the product and animates it into a 5-second ad.',
       steps: howTo('Click to ad', 'Paste the link of a product page and pick a style.'),
@@ -1775,7 +1775,7 @@ export const APPS: readonly PresetApp[] = [
     tags: ['relighting', 'lighting', 'golden hour', 'studio light'],
     slug: 'ai-relight-photo',
     seo: {
-      title: 'AI Relight: Change the Light in a Photo',
+      title: 'AI Relight Photo: Change the Light in a Picture',
       description:
         'Change the light in any photo: golden hour, studio softbox, neon, overcast or candle. Same subject and scene, new light and shadows. One click.',
       steps: howTo('Relight', 'Add a photo and pick the light.'),
@@ -2640,7 +2640,7 @@ export const APPS: readonly PresetApp[] = [
     tags: ['subtitles', 'captions', 'auto captions', 'accessibility'],
     slug: 'auto-caption-video',
     seo: {
-      title: 'Auto Captions: Word-Timed Captions on Any Clip',
+      title: 'Auto Caption Video: Word-Timed Captions on Any Clip',
       description:
         'Add word-timed captions to any clip with speech. Looptake listens, times each word and burns the captions in. Ready for Reels, TikTok and Shorts.',
       steps: howTo('Caption clip', 'Add your clip.'),
@@ -2683,7 +2683,7 @@ export const APPS: readonly PresetApp[] = [
     tags: ['9:16', 'vertical video', 'resize', 'shorts'],
     slug: 'convert-video-to-vertical',
     seo: {
-      title: 'Vertical Reframe: Turn Any Video into 9:16',
+      title: 'Convert Video to Vertical: Any Clip in 9:16',
       description:
         'Turn a wide video into a 9:16 vertical clip for Reels, TikTok and Shorts. The frame is cropped to fill the screen. Free, and no model runs.',
       steps: howTo('Vertical reframe', 'Add your clip.'),

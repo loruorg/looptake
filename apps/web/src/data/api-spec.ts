@@ -602,7 +602,7 @@ function studio(
     usage: { per: 'render' },
     idempotent: true,
     paginated: false,
-    body: [...body, influencerIdBody, nameBody],
+    body: [...body, influencerIdBody, nameBody, workspaceIdBody],
     example,
     notes,
   };
@@ -5250,6 +5250,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       { name: 'seconds', type: 'integer', required: false, min: 1, description: 'The clip length the beats fit.' },
       { name: 'prompt', type: 'string', required: false, max: 8000, description: 'With `notes`: the prompt of the take to do again, as `GET /lab/runs/{id}` gives it.' },
       { name: 'notes', type: 'string', required: false, max: 1000, description: 'With `prompt`: what to change in the take, in plain words, such as "Open on his face. The line sounds stiff."' },
+      workspaceIdBody,
     ],
     example: {
       path: '/lab/compose',

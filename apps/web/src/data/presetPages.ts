@@ -7,6 +7,7 @@
  * takes, counting only the models Looptake Cloud serves (`NOT_SERVED` are failing at the provider
  * today). The server makes the same check per instance (`pick` in `crates/agent/src/presets.rs`).
  */
+import { APP_GUIDES, type PresetGuide } from './appGuides';
 import { APPS } from './apps';
 import { CAMERA_MOVES, type CameraMove, type MoveGroup } from './cameraMoves';
 import { CATALOG } from './catalog.gen';
@@ -119,16 +120,48 @@ export const GROUP_ORDER = {
   app: Object.values(APP_GROUPS),
 } as const;
 
+/** What to do with an input that has no hint of its own. */
+const INPUT_HINTS: Readonly<Record<PresetInput['kind'], string>> = {
+  image: 'Upload a picture, or pick one from your library.',
+  video: 'Upload a clip, or pick one from your library.',
+  audio: 'Upload a recording, or pick one from your library.',
+  character: 'Pick one from Cast, or upload a picture.',
+  product: 'Pick one from Cast, or upload a picture.',
+  location: 'Pick one from Cast, or upload a picture.',
+  text: 'Type it in your own words.',
+  url: 'Paste the link.',
+  choice: 'Pick one.',
+};
+
 const inputPoints = (inputs: readonly PresetInput[]) =>
   inputs.map((input) => ({
     title: input.optional ? `${input.label} (optional)` : input.label,
-    body: input.hint ?? (input.options ? `One of: ${listOf(input.options.map((o) => o.label))}.` : 'Type it in, or pick it from Cast.'),
+    body: input.hint ?? (input.options ? `One of: ${listOf(input.options.map((o) => o.label))}.` : INPUT_HINTS[input.kind]),
   }));
+
+/** Words that keep their capital inside a heading. */
+const PROPER = new Set(['Dutch', 'Renaissance', 'Snorricam']);
+
+/**
+ * The heading of a page, from its search title: "AI Headshot Generator from One Selfie: ..." is
+ * "AI headshot generator from one selfie". People search for these words, and the preset's own name
+ * ("Headshot") is only a label in the app.
+ */
+function headingOf(searchTitle: string): string {
+  const words = searchTitle.split(/:| \| /)[0].split(' ');
+  return words
+    .map((word, i) => {
+      if (PROPER.has(word) || /^[A-Z0-9]{2,}/.test(word)) return word;
+      const lower = word.toLowerCase();
+      return i === 0 ? lower.charAt(0).toUpperCase() + lower.slice(1) : lower;
+    })
+    .join(' ');
+}
 
 const stepTitle = (step: PresetStep): string => step.tool.charAt(0).toUpperCase() + step.tool.slice(1);
 
 /** Extra depth for the highest-volume pages: what the shot is, where it comes from, how to prompt it. */
-const GUIDES: Readonly<Record<string, { sections: FamilySection[]; faq: FamilyPage['faq'] }>> = {
+const GUIDES: Readonly<Record<string, PresetGuide>> = {
   'dolly-zoom': {
     sections: [
       {
@@ -207,7 +240,7 @@ function related(all: readonly PresetPage[], self: PresetPage, hub: FamilyLink):
   const ring = same.length > RELATED_COUNT ? same : all;
   const at = ring.findIndex((p) => p.id === self.id);
   const next = Array.from({ length: Math.min(RELATED_COUNT, ring.length - 1) }, (_, i) => ring[(at + i + 1) % ring.length]);
-  return [...next.map((p) => ({ href: p.href, title: p.name, blurb: p.summary })), hub];
+  return [...next.map((p) => ({ href: p.href, title: p.page.title, blurb: p.summary })), hub];
 }
 
 function movePage(move: CameraMove): PresetPage {
@@ -224,7 +257,7 @@ function movePage(move: CameraMove): PresetPage {
     clip,
     page: {
       slug: move.slug,
-      title: move.name,
+      title: headingOf(move.seo.title),
       metaTitle: move.seo.title,
       metaDescription: move.seo.description,
       lede: `${move.summary}. Pick it in the Camera row of the Director, and the prompt gets the exact words a video model follows.`,
@@ -274,7 +307,7 @@ function effectPage(effect: Effect): PresetPage {
     clip,
     page: {
       slug: effect.slug,
-      title: `${effect.name} effect`,
+      title: headingOf(effect.seo.title),
       metaTitle: effect.seo.title,
       metaDescription: effect.seo.description,
       lede: `${effect.summary}. One ${effect.inputs[0]?.kind === 'video' ? 'clip' : 'photo'} in, one ${effect.output} out, in one click.`,
@@ -315,27 +348,32 @@ function appPage(app: PresetApp): PresetPage {
     clip,
     page: {
       slug: app.slug,
-      title: app.name,
+      title: headingOf(app.seo.title),
       metaTitle: app.seo.title,
       metaDescription: app.seo.description,
-      lede: `${app.summary}. ${app.steps.length > 1 ? `${app.steps.length} steps run as one job` : 'One step'}, with the usage, cancel and retries of a single run.`,
+      lede: `${app.summary}. ${app.steps.length > 1 ? `The app runs ${app.steps.length} steps as one job, and shows` : 'The app shows'} the credits before it starts.`,
       hero: clip ? [clip] : [],
       note: clip ? 'The clip is a real run in the Lab. AI-made.' : undefined,
       cta: { href: startAt(`/app/apps?id=${app.id}`), label: `Open ${app.name}` },
       secondary: { href: '/apps', label: 'All apps' },
       sections: [
         { title: 'What you give it', body: [], points: inputPoints(app.inputs), tone: 'bone' },
-        {
-          title: 'What it runs',
-          body: [`Each step takes the last one’s result. The app makes ${app.output === 'image' ? 'an image' : `a ${app.output} file`}.`],
-          points: app.steps.map((step, i) => ({ title: stepTitle(step), body: i === 0 ? 'Starts from your inputs.' : 'Takes the step before it.' })),
-        },
+        ...(app.steps.length > 1
+          ? [
+              {
+                title: 'What it runs',
+                body: [`Each step takes the last one’s result. The app makes ${app.output === 'image' ? 'an image' : `a ${app.output} file`}.`],
+                points: app.steps.map((step, i) => ({ title: stepTitle(step), body: i === 0 ? 'Starts from your inputs.' : 'Takes the step before it.' })),
+              },
+            ]
+          : []),
+        ...(APP_GUIDES[app.slug]?.sections ?? []),
         ...runSection(clip),
       ],
       examples: [],
       howToTitle: `How to use ${app.name}`,
       steps: app.seo.steps.map((step) => ({ title: step, body: '' })),
-      faq: app.seo.faq,
+      faq: [...app.seo.faq, ...(APP_GUIDES[app.slug]?.faq ?? [])],
       related: [],
       close: `${app.name}, one click.`,
     },

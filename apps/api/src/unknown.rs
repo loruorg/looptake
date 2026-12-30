@@ -5,21 +5,24 @@
 //! and the list of all of them. Both keep the published envelope and its `not_found` type. The
 //! message has no part of the request, as everywhere in this API.
 //!
-//! [`only_known_params`] does the same for a query parameter that the endpoint does not have. A
-//! program that sends `top_k` would get an answer to another question if the API ignored it.
+//! [`only_known_names`] does the same for a query parameter or a body field that the endpoint does
+//! not have. A program that sends `top_k` would get an answer to another question if the API ignored
+//! it.
 
+use std::borrow::Cow;
 use std::collections::BTreeSet;
 use std::sync::LazyLock;
 
 use axum::Json;
-use axum::extract::{MatchedPath, Request};
+use axum::body::{Body, Bytes};
+use axum::extract::{FromRequest as _, MatchedPath, Request};
 use axum::http::{HeaderMap, StatusCode, Uri, header};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
 use looptake_core::ApiErrorType;
 
 use crate::error::{ApiError, ErrorBody, ErrorDetail};
-use crate::routes::mcp::{REGISTRY, ToolRoute};
+use crate::routes::mcp::{Endpoint, REGISTRY};
 
 /// Every endpoint, as Markdown.
 pub const REFERENCE: &str = "https://looptake.com/developers/reference.md";
@@ -27,13 +30,12 @@ pub const REFERENCE: &str = "https://looptake.com/developers/reference.md";
 /// How many endpoints an answer names.
 const MAX_NAMED: usize = 4;
 
-/// Method and path of each endpoint that a tool calls, sorted, so equal matches keep one order.
+/// Path and method of each endpoint, sorted, so equal matches keep one order.
 static ENDPOINTS: LazyLock<Vec<(String, String)>> = LazyLock::new(|| {
     REGISTRY
-        .tools
+        .endpoints
         .iter()
-        .flat_map(|tool| &tool.routes)
-        .map(|route| (format!("/api/v1{}", route.path), route.method.clone()))
+        .map(|endpoint| (format!("/api/v1{}", endpoint.path), endpoint.method.clone()))
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect()
@@ -128,44 +130,80 @@ pub(crate) fn closest_tools(name: &str) -> Vec<&'static str> {
 }
 
 /// The registry's row for a matched route. A dispatched tool call has no `/api/v1` before the path.
-fn published(method: &str, matched: &str) -> Option<&'static ToolRoute> {
+fn published(method: &str, matched: &str) -> Option<&'static Endpoint> {
     let path = matched.strip_prefix("/api/v1").unwrap_or(matched);
     REGISTRY
-        .tools
+        .endpoints
         .iter()
-        .flat_map(|tool| &tool.routes)
-        .find(|route| route.method == method && route.path == path)
+        .find(|endpoint| endpoint.method == method && endpoint.path == path)
 }
 
 fn carries_a_key(headers: &HeaderMap) -> bool {
     headers.contains_key(header::AUTHORIZATION) || headers.contains_key("x-api-key")
 }
 
-/// Refuse a query parameter that the published endpoint does not have, for a caller with a key. Our
-/// own app signs in with a cookie and is not checked.
-pub async fn only_known_params(request: Request, next: Next) -> Response {
-    let route = request
+/// Refuse a query parameter or a body field that the published endpoint does not have, for a caller
+/// with a key. Our own app signs in with a cookie and is not checked.
+pub async fn only_known_names(request: Request, next: Next) -> Response {
+    let endpoint = request
         .extensions()
         .get::<MatchedPath>()
         .filter(|_| carries_a_key(request.headers()))
         .and_then(|matched| published(request.method().as_str(), matched.as_str()));
-    if let (Some(route), Some(query)) = (route, request.uri().query()) {
-        let known = |name: &str| route.query.iter().any(|param| param == name);
-        if !url::form_urlencoded::parse(query.as_bytes()).all(|(name, _)| known(&name)) {
-            return ApiError::Takes(unknown_param(&route.query)).into_response();
+    let Some(endpoint) = endpoint else {
+        return next.run(request).await;
+    };
+    if let Some(query) = request.uri().query() {
+        let mut names = url::form_urlencoded::parse(query.as_bytes()).map(|(name, _)| name);
+        if !names.all(|name| endpoint.query.iter().any(|param| *param == name)) {
+            return ApiError::Takes(format!(
+                "The query has a parameter this endpoint does not have. {}",
+                takes(&endpoint.query, "query parameters")
+            ))
+            .into_response();
         }
     }
-    next.run(request).await
+
+    let (parts, body) = request.into_parts();
+    let whole = Request::from_parts(parts.clone(), body);
+    let bytes = match Bytes::from_request(whole, &()).await {
+        Ok(bytes) => bytes,
+        Err(rejection) => return crate::extract::body_read_refusal(&rejection).into_response(),
+    };
+    // Anything but an object goes on to the handler, which says what is wrong with it.
+    let sent = serde_json::from_slice::<serde_json::Map<String, serde_json::Value>>(&bytes);
+    let names = body_names(endpoint);
+    let known = |name: &String| names.contains(name);
+    if sent.is_ok_and(|fields| !fields.keys().all(known)) {
+        return ApiError::Takes(format!(
+            "This body names a field this endpoint does not have. Unknown fields are refused rather \
+             than ignored. {}",
+            takes(&names, "body fields")
+        ))
+        .into_response();
+    }
+    next.run(Request::from_parts(parts, Body::from(bytes)))
+        .await
 }
 
-fn unknown_param(takes: &[String]) -> String {
-    let takes = if takes.is_empty() {
-        "It takes no query parameters.".to_owned()
-    } else {
-        let names: Vec<String> = takes.iter().map(|name| format!("`{name}`")).collect();
-        format!("It takes {}.", names.join(", "))
-    };
-    format!("The query has a parameter this endpoint does not have. {takes}")
+/// The fields that the endpoint takes. The preview of a post takes the body of the post itself, so
+/// that a caller sends the same one twice.
+fn body_names(endpoint: &Endpoint) -> Cow<'_, [String]> {
+    if endpoint.path != "/posts/preview" {
+        return Cow::Borrowed(&endpoint.body);
+    }
+    let post = published("POST", "/posts").map_or(&[][..], |post| &post.body);
+    let more = endpoint.body.iter().filter(|name| !post.contains(name));
+    Cow::Owned(post.iter().chain(more).cloned().collect())
+}
+
+/// "It takes `a`, `b`."
+fn takes(names: &[String], what: &str) -> String {
+    if names.is_empty() {
+        return format!("It takes no {what}.");
+    }
+    let names: Vec<String> = names.iter().map(|name| format!("`{name}`")).collect();
+    format!("It takes {}.", names.join(", "))
 }
 
 fn refusal(status: StatusCode, message: String) -> Response {
@@ -256,7 +294,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn a_query_parameter_the_endpoint_does_not_have_is_refused_for_a_key() {
+    async fn a_name_the_endpoint_does_not_have_is_refused_for_a_key() {
         let harness = Harness::new().await;
         let refused = harness.get("/api/v1/posts?limit=5&top_k=5").await;
         assert_eq!(refused.status, 400, "{}", refused.body());
@@ -273,6 +311,16 @@ mod tests {
                 .to_string()
                 .contains("no query parameters")
         );
+
+        let body = serde_json::json!({ "prompt": "x", "promt": "y" });
+        let refused = harness.post("/api/v1/videos", body).await;
+        assert_eq!(refused.status, 400, "{}", refused.body());
+        let message = refused.body()["error"]["message"].to_string();
+        assert!(
+            message.contains("`prompt`") && !message.contains("promt"),
+            "{message}"
+        );
+
         // The browser app sends a cookie and no key.
         let app = harness
             .get_as_session(&harness.session, "/api/v1/posts?limit=5&top_k=5")

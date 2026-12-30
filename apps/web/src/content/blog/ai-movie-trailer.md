@@ -15,7 +15,7 @@ To make an AI movie trailer, write a five-beat script (hook, setup, escalation, 
 
 You have a one-line idea for a film, a book or a game, and you want a trailer for it on TikTok, Instagram Reels or YouTube Shorts. Generated clips cost money, so the hook and script get tested as plain text before any clip is rendered.
 
-The result is a 9:16 trailer of about 45 seconds, with its cost worked out before you render and the AI labels set.
+The result is a 9:16 trailer of about 45 seconds, with its cost worked out before you render and the AI labels set. If you want to make the film too, start with [how to make an AI short film](/use-cases/ai-short-film). The free [storyboard template](/templates/storyboard) works for both.
 
 ## Key takeaways
 

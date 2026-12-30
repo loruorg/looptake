@@ -170,7 +170,7 @@ export const ko: Dict = {
       },
       {
         label: '비교',
-        links: ['Higgsfield 대안', '비교', '대안', '추천 가이드', '업종별'],
+        links: ['Higgsfield 대안', '비교', '대안', '추천 가이드', '오픈소스 도구', '업종별'],
       },
       {
         label: '개발자',
