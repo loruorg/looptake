@@ -85,7 +85,7 @@ const SUITE = [
 ];
 
 /** The total. At least the sum of the rows above, and it is asserted to be, below. */
-const MIN_TESTS = 635;
+const MIN_TESTS = 636;
 
 /**
  * The value exports of a covered module that no test imports, asserted exactly in both
