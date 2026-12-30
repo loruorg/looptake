@@ -15,7 +15,7 @@ export async function episode(root: HTMLElement): Promise<void> {
   const claude = await enter(root, 'episode-claude');
   if (!claude) return;
   const hidden = () => ({ y: claude.size * 1.05 });
-  const waiting = () => ({ y: claude.size * 0.48 });
+  const waiting = () => ({ y: claude.size * 0.58 });
   let up = false;
   claude.reset(hidden());
   claude.show(false);
@@ -48,9 +48,9 @@ export async function episode(root: HTMLElement): Promise<void> {
     const her = summon(tracks, 'clamp(3.5rem, 3rem + 1.4vw, 4.25rem)');
     try {
       const rail = edges(her, lane);
-      const x = (share: number) => rail.left + rail.width * share;
-      // Never on the first scene's corner: the name of the track is above it.
-      await runTo(cut, her, { from: x(from), to: Math.max(x(to), rail.left + her.size), y: rail.top + 2 });
+      // The name of the track is above the corner of the first scene, so she stays to the right of it.
+      const x = (share: number) => rail.left + Math.max(rail.width * share, her.size * 1.35);
+      await runTo(cut, her, { from: x(from), to: x(to), y: rail.top + 2 });
       const scene = scenes.find((el) => el.getAttribute('aria-pressed') === 'true');
       if (scene) dip(scene, 6, to > from ? 1 : -1);
       await her.start('gemini-rest');

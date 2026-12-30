@@ -109,6 +109,8 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
 
 <style>
   .lt-episode {
+    /* Claude's head fits between the text and the player. */
+    padding-top: 1.25rem;
     --at: 0;
     display: grid;
     gap: clamp(1.5rem, 1rem + 3vw, 4rem);
@@ -128,7 +130,7 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
 
   /* She stands behind the player. Only what is above its top edge shows. */
   .lt-episode-player > :global(.lt-episode-claude) {
-    --stand: 10.5rem;
+    --stand: 8rem;
     left: 26%;
     top: 0;
     z-index: -1;

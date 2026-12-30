@@ -59,6 +59,8 @@ export class Loopy {
     const from = root.getBoundingClientRect();
     const left = box.left - from.left + MID[0] * unit - origin.x;
     const top = box.top - from.top + FLOOR * unit - origin.y;
+    // Its own stack, so a character in it stays below his canvas.
+    this.behind.style.isolation = 'isolate';
     for (const layer of [this.behind, mark.canvas, this.front]) {
       Object.assign(layer.style, { position: 'absolute', left: `${left}px`, top: `${top}px`, pointerEvents: 'none' });
       layer.setAttribute('aria-hidden', 'true');
