@@ -305,6 +305,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .merge(crate::routes::limited(posts, state, Group::Posts))
         .merge(crate::routes::limited(studio, state, Group::Studio))
         .merge(crate::routes::limited(default, state, Group::Default))
+        .route_layer(axum::middleware::from_fn(crate::unknown::only_known_params))
 }
 
 #[cfg(test)]

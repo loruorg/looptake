@@ -34,8 +34,21 @@ const PACKAGE = JSON.parse(readFileSync(new URL('../package.json', import.meta.u
 export const SUPPORTED_PROTOCOL_VERSIONS = Object.freeze(['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']);
 export const LATEST_PROTOCOL_VERSION = SUPPORTED_PROTOCOL_VERSIONS[0];
 
+/**
+ * The revision with no `initialize` and no session: each request names it in `params._meta`. A
+ * client of both eras asks `server/discover` first.
+ */
+export const STATELESS_VERSION = '2026-07-28';
+const META_VERSION = 'io.modelcontextprotocol/protocolVersion';
+const META_SERVER = 'io.modelcontextprotocol/serverInfo';
+const UNSUPPORTED_VERSION = -32022;
+/** How long a client may keep a list. */
+const LIST_TTL_MS = 3_600_000;
+
 /** `structuredContent` on a tool result was added in this revision. Older clients get the text. */
 const STRUCTURED_CONTENT_SINCE = '2025-06-18';
+
+const SERVER_INFO = Object.freeze({ name: PACKAGE.name, title: 'Looptake', version: PACKAGE.version });
 
 /** `data`, plus the parts of the response an agent has to act on. */
 function successPayload({ status, data, pagination, rateLimit }, endpoint) {
@@ -337,6 +350,32 @@ export function createServer({ env, stderr, client: injectedClient } = {}) {
     }
   }
 
+  /** One request of the revision without `initialize`. */
+  async function handleStateless({ id, method, params }, revision) {
+    if (revision !== STATELESS_VERSION) {
+      const supported = [STATELESS_VERSION, ...SUPPORTED_PROTOCOL_VERSIONS];
+      throw failure(id, UNSUPPORTED_VERSION, `This server speaks MCP ${supported.join(', ')}.`, { supported, requested: revision });
+    }
+    const complete = (value) => ({ resultType: 'complete', ...value, _meta: { [META_SERVER]: SERVER_INFO } });
+    switch (method) {
+      case 'server/discover':
+        return complete({
+          supportedVersions: [STATELESS_VERSION],
+          capabilities: { tools: {} },
+          instructions,
+          ttlMs: LIST_TTL_MS,
+          cacheScope: 'public',
+        });
+      case 'tools/list':
+        // The list follows the scopes of the key.
+        return complete({ tools: (await visibleTools()).map(toolDescriptor), ttlMs: LIST_TTL_MS, cacheScope: 'private' });
+      case 'tools/call':
+        return complete(await callTool(params));
+      default:
+        throw failure(id, ERROR_CODES.METHOD_NOT_FOUND, `unknown method: ${method}`);
+    }
+  }
+
   /**
    * Handles one request and returns its JSON-RPC result value.
    *
@@ -344,6 +383,9 @@ export function createServer({ env, stderr, client: injectedClient } = {}) {
    */
   async function handleRequest(message) {
     const { method, params } = message;
+
+    const revision = params?._meta?.[META_VERSION];
+    if (revision !== undefined) return handleStateless(message, revision);
 
     if (method === 'initialize') {
       const asked = params?.protocolVersion;
@@ -355,7 +397,7 @@ export function createServer({ env, stderr, client: injectedClient } = {}) {
         // Tools only. No resources, no prompts, no sampling: this server is one surface, and
         // declaring a capability it does not implement is how a client ends up calling one.
         capabilities: { tools: {} },
-        serverInfo: { name: PACKAGE.name, title: 'Looptake', version: PACKAGE.version },
+        serverInfo: SERVER_INFO,
         instructions,
       };
     }

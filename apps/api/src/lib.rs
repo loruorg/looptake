@@ -29,6 +29,7 @@ pub mod signup;
 pub mod state;
 pub mod store;
 pub mod trace;
+pub mod unknown;
 pub mod vicevox;
 pub mod web;
 

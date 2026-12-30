@@ -215,6 +215,40 @@ test('initialize answers with a negotiated version, tool capability and instruct
   assert.equal(negotiated.result.protocolVersion, '2025-11-25');
 });
 
+test('a client of the stateless revision discovers, lists and calls with no initialize', async (t) => {
+  const api = await startApi((call) => ({ json: call.path.endsWith('/me') ? meResponse() : { success: true, data: [] } }));
+  const client = startClient({ LOOPTAKE_API_BASE: api.url });
+  t.after(async () => {
+    client.close();
+    await api.close();
+  });
+  const _meta = {
+    'io.modelcontextprotocol/protocolVersion': '2026-07-28',
+    'io.modelcontextprotocol/clientInfo': { name: 't', version: '1' },
+    'io.modelcontextprotocol/clientCapabilities': {},
+  };
+
+  const found = (await client.request('server/discover', { _meta })).result;
+  assert.equal(found.resultType, 'complete');
+  assert.deepEqual(found.supportedVersions, ['2026-07-28']);
+  assert.equal(found._meta['io.modelcontextprotocol/serverInfo'].name, '@looptake/mcp');
+  assert.equal(found.cacheScope, 'public');
+
+  const listed = (await client.request('tools/list', { _meta })).result;
+  assert.ok(listed.tools.length > 0);
+  assert.equal(listed.cacheScope, 'private');
+  assert.equal(typeof listed.ttlMs, 'number');
+
+  const called = await client.request('tools/call', { name: 'looptake_get_me', arguments: {}, _meta });
+  assert.equal(called.result.resultType, 'complete');
+  assert.ok(payloadOf(called).data);
+
+  assert.equal((await client.request('ping', { _meta })).error.code, -32601);
+  const newer = await client.request('tools/list', { _meta: { ..._meta, 'io.modelcontextprotocol/protocolVersion': '2099-01-01' } });
+  assert.equal(newer.error.code, -32022);
+  assert.equal(newer.error.data.supported[0], '2026-07-28');
+});
+
 test('ping answers an empty result, before and after initialize', async (t) => {
   const api = await startApi(() => ({ json: meResponse() }));
   const client = startClient({ LOOPTAKE_API_BASE: api.url });

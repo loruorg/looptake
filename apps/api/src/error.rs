@@ -41,6 +41,10 @@ pub enum ApiError {
     /// A 400 on the request, so the customer finds out before the render is paid for.
     InvalidForPlatform(looptake_core::PlatformViolation),
 
+    /// A body or a query with a name or a value that this endpoint does not take. The message lists
+    /// the ones that it takes, which are this API's own, and has nothing the caller sent.
+    Takes(String),
+
     /// Every authentication failure, on both surfaces. See the module docs.
     Unauthorized,
 
@@ -163,6 +167,11 @@ impl ApiError {
             Self::InvalidForPlatform(violation) => Rendered {
                 kind: ApiErrorType::InvalidInput,
                 message: violation.to_string(),
+                retry_after_secs: None,
+            },
+            Self::Takes(message) => Rendered {
+                kind: ApiErrorType::InvalidInput,
+                message: message.clone(),
                 retry_after_secs: None,
             },
             // Vague on purpose, and identical for every cause.
@@ -474,7 +483,10 @@ mod tests {
         // If a second unauthorized variant ever appears, it must be justified here.
         let rendered = ApiError::Unauthorized.render();
         assert_eq!(rendered.kind, ApiErrorType::Unauthorized);
-        assert_eq!(rendered.message, "Authentication failed.");
+        assert_eq!(
+            rendered.message,
+            ApiErrorType::Unauthorized.default_message()
+        );
         assert_eq!(rendered.retry_after_secs, None);
         assert_eq!(ApiError::Unauthorized.status(), 401);
     }

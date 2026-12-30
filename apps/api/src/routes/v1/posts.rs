@@ -3570,8 +3570,8 @@ mod tests {
 
     #[tokio::test]
     async fn an_import_naming_a_brand_only_in_the_query_string_writes_nothing_by_accident() {
-        // A brand named only in the query string. This does not require the query to be ignored
-        // forever; it pins that such a request never writes into a different brand.
+        // A brand named only in the query string, which this endpoint does not read. The request
+        // must say so and never write into a different brand.
         let harness = Harness::new().await;
         let before = post_count(&harness).await;
         let elsewhere =
@@ -3593,10 +3593,10 @@ mod tests {
                 }),
             )
             .await;
-        assert_eq!(
-            reply.status,
-            404,
-            "the query string is read after all — good, but then say so here: {}",
+        assert_eq!(reply.status, 400, "{}", reply.text());
+        assert!(
+            reply.text().contains("no query parameters"),
+            "{}",
             reply.text()
         );
         assert_eq!(

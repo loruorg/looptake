@@ -48,13 +48,7 @@ async fn once(
 /// A body read as `T`, its fields checked.
 fn read<T: serde::de::DeserializeOwned>(raw: Value) -> Result<T, ApiError> {
     let raw = if raw.is_null() { json!({}) } else { raw };
-    serde_json::from_value(raw).map_err(|error| {
-        ApiError::Invalid(if error.to_string().contains("unknown field") {
-            "This body names a field this endpoint does not have."
-        } else {
-            "The request body is not valid JSON for this endpoint."
-        })
-    })
+    serde_json::from_value(raw).map_err(|error| crate::extract::body_refusal(&error))
 }
 
 fn stage_of(name: &str) -> Result<Stage, ApiError> {

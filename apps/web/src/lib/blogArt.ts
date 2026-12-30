@@ -79,3 +79,8 @@ export function blogCover(id: string): BlogCover {
   const clip = BY_SLUG.get(slug) ?? SHOWCASE[hash(id) % SHOWCASE.length];
   return { clip, topic, tone: TOPIC_TONE[topic] };
 }
+
+/** The two sizes of a post's cover. The CDN answers with the full image when the small one is missing. */
+export function coverSizes(image: string): string {
+  return `${image.replace(/\/cover\.webp$/, '/cover-800.webp')} 800w, ${image} 1600w`;
+}
