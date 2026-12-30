@@ -158,8 +158,13 @@ const CONFIRM_LABEL = { publish: 'Publishes', spend: 'Uses the plan', destructiv
   <h3>For client developers</h3>
   <ul>
     <li>
-      Without a token, <code>initialize</code>, <code>ping</code> and <code>tools/list</code>{' '}
-      answer, so a client can connect and list every tool. Any other call without a valid token
+      Both servers speak MCP 2026-07-28, which has no handshake and starts with{' '}
+      <code>server/discover</code>, and 2024-11-05 to 2025-11-25, which start with <code>initialize</code>. There
+      are no sessions.
+    </li>
+    <li>
+      Without a token, <code>server/discover</code>, <code>initialize</code>, <code>ping</code> and{' '}
+      <code>tools/list</code> answer, so a client can connect and list every tool. Any other call without a valid token
       answers 401. Its <code>WWW-Authenticate</code> header points to{' '}
       <code>{SITE_ORIGIN}/.well-known/oauth-protected-resource/mcp</code>, which names the
       authorization server <code>{SITE_ORIGIN}</code>.

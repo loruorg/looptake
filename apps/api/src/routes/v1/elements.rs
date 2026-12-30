@@ -1138,13 +1138,7 @@ where
 }
 
 fn parsed<T: serde::de::DeserializeOwned>(raw: &Value) -> Result<T, ApiError> {
-    serde_json::from_value(raw.clone()).map_err(|error| {
-        ApiError::Invalid(if error.to_string().contains("unknown field") {
-            "This body names a field this endpoint does not have."
-        } else {
-            "The request body is not valid JSON for this endpoint."
-        })
-    })
+    serde_json::from_value(raw.clone()).map_err(|error| crate::extract::body_refusal(&error))
 }
 
 /// `POST /elements/{id}/sheet`: render the element's model sheet on an image model. A run,

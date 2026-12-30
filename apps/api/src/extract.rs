@@ -745,24 +745,82 @@ where
         }
         serde_json::from_slice(&bytes).map(Self).map_err(|error| {
             tracing::debug!(error = %error, "rejected a malformed body");
-            ApiError::Invalid(unknown_field_or_malformed(&error))
+            body_refusal(&error)
         })
     }
 }
 
-/// Which of the two kinds of "not valid" this was, without echoing a byte of the caller's body.
-///
-/// Malformed JSON and an unknown field (from `#[serde(deny_unknown_fields)]`) need different
-/// fixes. Reads serde's classification and answers with one of two fixed strings; an unrecognised
-/// message reads as malformed.
-fn unknown_field_or_malformed(error: &serde_json::Error) -> &'static str {
-    if error.to_string().contains("unknown field") {
-        "This body names a field this endpoint does not have. Unknown fields are refused rather \
-         than ignored, so a misspelled key is a 400 instead of a request that quietly does \
-         something else."
-    } else {
-        "The request body is not valid JSON for this endpoint."
+/// The refusal for a body that is not valid, with nothing the caller sent.
+pub(crate) fn body_refusal(error: &serde_json::Error) -> ApiError {
+    let text = error.to_string();
+    // A body read as a value first has no position.
+    let at = |what: &str| match (error.line(), error.column()) {
+        (0, _) => what.to_owned(),
+        (line, column) => format!("{what} See line {line}, column {column}."),
+    };
+    if let Some(field) = missing_field(&text) {
+        return ApiError::Takes(format!("The request body needs the field `{field}`."));
     }
+    let takes = expected_names(&text).map(|names| format!(" It takes {names}."));
+    if text.starts_with("unknown field `") {
+        return ApiError::Takes(format!(
+            "This body names a field this endpoint does not have. Unknown fields are refused \
+             rather than ignored, so a misspelled key is a 400 instead of a request that quietly \
+             does something else.{}",
+            takes.unwrap_or_default()
+        ));
+    }
+    if let (true, Some(takes)) = (text.starts_with("unknown variant `"), takes) {
+        return ApiError::Takes(format!(
+            "{}{takes}",
+            at("A field has a value that it does not take.")
+        ));
+    }
+    ApiError::Takes(at("The request body is not valid JSON for this endpoint."))
+}
+
+/// The refusal for a query string that is not valid, with nothing the caller sent.
+fn query_refusal(text: &str) -> ApiError {
+    let takes = expected_names(text).map(|names| format!(" It takes {names}."));
+    ApiError::Takes(format!(
+        "A query parameter is not valid for this endpoint.{}",
+        takes.unwrap_or_default()
+    ))
+}
+
+/// Our own names at the end of a serde message, such as "unknown field `x`, expected one of `a`,
+/// `b` at line 1 column 9". What the caller sent comes before the last "expected". Anything but a
+/// list of names is refused, so no other text can pass.
+fn expected_names(text: &str) -> Option<&str> {
+    let (_, rest) = text.rsplit_once(", expected ")?;
+    let rest = rest.strip_prefix("one of ").unwrap_or(rest);
+    let names = rest
+        .rsplit_once(" at line ")
+        .map_or(rest, |(names, _)| names);
+    let plain = names
+        .split(", ")
+        .flat_map(|part| part.split(" or "))
+        .all(is_quoted_name);
+    plain.then_some(names)
+}
+
+/// The field of "missing field `x`", which is one of ours.
+fn missing_field(text: &str) -> Option<&str> {
+    let (name, _) = text.strip_prefix("missing field `")?.split_once('`')?;
+    is_name(name).then_some(name)
+}
+
+fn is_quoted_name(part: &str) -> bool {
+    part.strip_prefix('`')
+        .and_then(|rest| rest.strip_suffix('`'))
+        .is_some_and(is_name)
+}
+
+fn is_name(text: &str) -> bool {
+    !text.is_empty()
+        && text
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | ':' | '.'))
 }
 
 /// A query string that fails as `invalid_input`.
@@ -785,7 +843,7 @@ where
             .map(|axum::extract::Query(value)| Self(value))
             .map_err(|error| {
                 tracing::debug!(error = %error, "rejected a malformed query");
-                ApiError::Invalid("A query parameter is not valid for this endpoint.")
+                query_refusal(&error.body_text())
             })
     }
 }
@@ -1215,5 +1273,57 @@ mod tests {
                 assert_ne!(reply.status, 429, "{path}: {}", reply.text());
             }
         }
+    }
+
+    /// The answer names what the endpoint takes and nothing the caller sent.
+    #[test]
+    fn a_body_that_does_not_fit_names_our_fields_only() {
+        #[derive(Debug, serde::Deserialize)]
+        #[serde(rename_all = "camelCase", deny_unknown_fields)]
+        #[allow(dead_code)]
+        struct Post {
+            prompt: String,
+            size: Option<Size>,
+        }
+        #[derive(Debug, serde::Deserialize)]
+        #[serde(rename_all = "kebab-case")]
+        enum Size {
+            Small,
+            VeryLarge,
+        }
+        let refusal = |body: &str| {
+            let error = serde_json::from_str::<Post>(body).expect_err("a refusal");
+            super::body_refusal(&error).render().message
+        };
+
+        let unknown = refusal(r#"{"prompt":"x","secret-word":1}"#);
+        assert!(
+            unknown.contains("a field this endpoint does not have")
+                && unknown.ends_with("It takes `prompt` or `size`."),
+            "{unknown}"
+        );
+        assert_eq!(
+            refusal("{}"),
+            "The request body needs the field `prompt`.",
+            "a missing field"
+        );
+        let value = refusal(r#"{"prompt":"x","size":"secret-word"}"#);
+        assert!(value.contains("`small` or `very-large`"), "{value}");
+        let syntax = refusal(r#"{"prompt": secret-word}"#);
+        assert!(syntax.contains("line 1, column 12"), "{syntax}");
+        let kind = refusal(r#"{"prompt":7}"#);
+        for message in [&unknown, &value, &syntax, &kind] {
+            assert!(!message.contains("secret-word"), "{message}");
+        }
+        // Text of the caller that looks like a list of names is refused as one.
+        let trap = refusal(r#"{"prompt":"x","size":{", expected `a b":1}}"#);
+        assert!(!trap.contains("a b"), "{trap}");
+
+        assert_eq!(
+            super::query_refusal("unknown field `x`, expected one of `page`, `limit`")
+                .render()
+                .message,
+            "A query parameter is not valid for this endpoint. It takes `page`, `limit`."
+        );
     }
 }

@@ -14,6 +14,8 @@
 //! The one exception: a POST to `/mcp` without a credential may send [`OPEN_METHODS`], so an MCP
 //! directory can connect and list the tools. There are no sessions, so a client that signs in after
 //! it connects goes on as it is, and there is no session for another credential to take.
+//!
+//! The revision without `initialize` is in [`super::mcp_modern`].
 
 use std::sync::LazyLock;
 
@@ -30,9 +32,10 @@ use tower::ServiceExt as _;
 use crate::error::ApiError;
 use crate::extract::{Auth, ViaMcp, resolve_any, resolve_platform_admin};
 use crate::ratelimit::Group;
+use crate::routes::mcp_modern;
 use crate::state::AppState;
 
-/// The protocol versions this server speaks, newest first.
+/// The protocol versions with `initialize` that this server speaks, newest first.
 pub const PROTOCOL_VERSIONS: &[&str] = &["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
 /// The largest tool response read back from a handler.
@@ -42,10 +45,11 @@ const MAX_RESPONSE_BYTES: usize = 8 * 1024 * 1024;
 const LOCAL_ARGS: &[&str] = &["confirm", "idempotencyKey"];
 
 /// What `/mcp` answers without a credential: enough to connect and list the tools.
-const OPEN_METHODS: [&str; 4] = [
+const OPEN_METHODS: [&str; 5] = [
     "initialize",
     "notifications/initialized",
     "ping",
+    "server/discover",
     "tools/list",
 ];
 
@@ -285,17 +289,23 @@ fn without_credential(state: &AppState, headers: &HeaderMap, body: &[u8]) -> Res
     let mut response = match message.get("id") {
         // A notification: `notifications/initialized`.
         None => StatusCode::ACCEPTED.into_response(),
-        Some(id) => {
-            let params = message.get("params").unwrap_or(&Value::Null);
-            rpc(&answer(
-                state,
-                id,
-                method,
-                params,
-                Surface::User,
-                &KEY_SCOPES,
-            ))
-        }
+        Some(id) => match mcp_modern::speaks(headers, &message) {
+            Err(refusal) => refused(&refusal, id),
+            Ok(modern) => {
+                let params = message.get("params").unwrap_or(&Value::Null);
+                let call = Request {
+                    id,
+                    method,
+                    params,
+                    modern,
+                };
+                call.finish(
+                    state,
+                    Surface::User,
+                    call.answer(state, Surface::User, &KEY_SCOPES),
+                )
+            }
+        },
     };
     decision.write_headers(response.headers_mut());
     response
@@ -375,7 +385,21 @@ async fn handle(state: &AppState, headers: &HeaderMap, body: &[u8], surface: Sur
         // A notification, e.g. `notifications/initialized`.
         return StatusCode::ACCEPTED.into_response();
     };
+    let modern = match mcp_modern::speaks(headers, &message) {
+        Ok(modern) => modern,
+        Err(refusal) => {
+            let mut response = refused(&refusal, &id);
+            decision.write_headers(response.headers_mut());
+            return response;
+        }
+    };
     let params = object.get("params").cloned().unwrap_or(Value::Null);
+    let request = Request {
+        id: &id,
+        method,
+        params: &params,
+        modern,
+    };
 
     let answer = match method {
         "tools/call" => {
@@ -395,28 +419,56 @@ async fn handle(state: &AppState, headers: &HeaderMap, body: &[u8], surface: Sur
                 Err(message) => rpc_error(&id, -32602, &message),
             }
         }
-        _ => answer(state, &id, method, &params, surface, &scopes),
+        _ => request.answer(state, surface, &scopes),
     };
-    let mut response = rpc(&answer);
+    let mut response = request.finish(state, surface, answer);
     decision.write_headers(response.headers_mut());
     response
 }
 
-/// The answer to every request but `tools/call`.
-fn answer(
-    state: &AppState,
-    id: &Value,
-    method: &str,
-    params: &Value,
-    surface: Surface,
-    scopes: &ScopeSet,
-) -> Value {
-    match method {
-        "initialize" => rpc_result(id, &initialize(params, surface, &state.config.public_url)),
-        "ping" => rpc_result(id, &json!({})),
-        "tools/list" => rpc_result(id, &json!({ "tools": list(surface, scopes) })),
-        _ => rpc_error(id, -32601, "Method not found"),
+/// One request, and whether it speaks the revision of [`mcp_modern`].
+#[derive(Clone, Copy)]
+struct Request<'a> {
+    id: &'a Value,
+    method: &'a str,
+    params: &'a Value,
+    modern: bool,
+}
+
+impl Request<'_> {
+    /// The answer to every request but `tools/call`.
+    fn answer(self, state: &AppState, surface: Surface, scopes: &ScopeSet) -> Value {
+        match (self.method, self.modern) {
+            ("server/discover", true) => {
+                rpc_result(self.id, &mcp_modern::discover(surface.instructions()))
+            }
+            ("initialize", false) => rpc_result(
+                self.id,
+                &initialize(self.params, surface, &state.config.public_url),
+            ),
+            ("ping", false) => rpc_result(self.id, &json!({})),
+            ("tools/list", _) => rpc_result(self.id, &json!({ "tools": list(surface, scopes) })),
+            _ => rpc_error(self.id, -32601, "Method not found"),
+        }
     }
+
+    /// The response with `answer`, in the form of the revision that the request speaks.
+    fn finish(self, state: &AppState, surface: Surface, mut answer: Value) -> Response {
+        if !self.modern {
+            return rpc(&answer);
+        }
+        let server = server_info(surface, &state.config.public_url);
+        let status = mcp_modern::finish(self.method, &server, &mut answer);
+        let mut response = rpc(&answer);
+        *response.status_mut() = status;
+        response
+    }
+}
+
+fn refused(refusal: &mcp_modern::Refusal, id: &Value) -> Response {
+    let mut response = rpc(&refusal.reply(id));
+    *response.status_mut() = StatusCode::BAD_REQUEST;
+    response
 }
 
 fn rpc(message: &Value) -> Response {
@@ -436,7 +488,6 @@ fn rpc_error(id: &Value, code: i64, message: &str) -> Value {
     json!({ "jsonrpc": "2.0", "id": id, "error": { "code": code, "message": message } })
 }
 
-/// `site` is the public origin, which serves the logo files.
 fn initialize(params: &Value, surface: Surface, site: &str) -> Value {
     let asked = params.get("protocolVersion").and_then(Value::as_str);
     let version = asked
@@ -445,17 +496,22 @@ fn initialize(params: &Value, surface: Surface, site: &str) -> Value {
     json!({
         "protocolVersion": version,
         "capabilities": { "tools": { "listChanged": false } },
-        "serverInfo": {
-            "name": surface.name(),
-            "version": env!("CARGO_PKG_VERSION"),
-            "websiteUrl": site,
-            "icons": [
-                { "src": format!("{site}/favicon.svg"), "mimeType": "image/svg+xml", "sizes": ["any"] },
-                { "src": format!("{site}/apple-touch-icon.png"), "mimeType": "image/png", "sizes": ["180x180"] },
-                { "src": format!("{site}/icon-512.png"), "mimeType": "image/png", "sizes": ["512x512"] },
-            ],
-        },
+        "serverInfo": server_info(surface, site),
         "instructions": surface.instructions(),
+    })
+}
+
+/// `site` is the public origin, which serves the logo files.
+fn server_info(surface: Surface, site: &str) -> Value {
+    json!({
+        "name": surface.name(),
+        "version": env!("CARGO_PKG_VERSION"),
+        "websiteUrl": site,
+        "icons": [
+            { "src": format!("{site}/favicon.svg"), "mimeType": "image/svg+xml", "sizes": ["any"] },
+            { "src": format!("{site}/apple-touch-icon.png"), "mimeType": "image/png", "sizes": ["180x180"] },
+            { "src": format!("{site}/icon-512.png"), "mimeType": "image/png", "sizes": ["512x512"] },
+        ],
     })
 }
 
@@ -530,7 +586,7 @@ async fn call(
         .tools()
         .iter()
         .find(|tool| tool.name == name)
-        .ok_or_else(|| format!("Unknown tool: {name}"))?;
+        .ok_or_else(|| unknown_tool(name, surface))?;
     let empty = Map::new();
     let args = match params.get("arguments") {
         None | Some(Value::Null) => &empty,
@@ -597,6 +653,36 @@ async fn call(
     Ok(dispatch(state, request, route, surface).await)
 }
 
+/// The error for a tool that does not exist, with the ones the name may mean.
+fn unknown_tool(name: &str, surface: Surface) -> String {
+    let near = match surface {
+        Surface::User => crate::unknown::closest_tools(name),
+        Surface::Admin => Vec::new(),
+    };
+    if near.is_empty() {
+        format!("Unknown tool: {name}. tools/list has the names.")
+    } else {
+        format!("Unknown tool: {name}. The closest: {}.", near.join(", "))
+    }
+}
+
+/// What a tool takes, for the caller that sent something else.
+fn takes(tool: &Tool) -> String {
+    let names: Vec<String> = tool
+        .input_schema
+        .get("properties")
+        .and_then(Value::as_object)
+        .into_iter()
+        .flat_map(Map::keys)
+        .map(|name| format!("`{name}`"))
+        .collect();
+    if names.is_empty() {
+        "It takes no arguments.".to_owned()
+    } else {
+        format!("It takes {}.", names.join(", "))
+    }
+}
+
 /// A query or path value as text.
 fn as_text(value: &Value) -> String {
     match value {
@@ -648,20 +734,21 @@ fn build_request(
     }
     if !unknown.is_empty() {
         return Err(format!(
-            "{} does not take {}.",
+            "{} does not take {}. {}",
             tool.name,
             unknown
                 .iter()
                 .map(|name| format!("`{name}`"))
                 .collect::<Vec<_>>()
-                .join(", ")
+                .join(", "),
+            takes(tool)
         ));
     }
     for name in &route.path_params {
         let value = args
             .get(name)
             .filter(|value| !value.is_null())
-            .ok_or_else(|| format!("`{name}` is required."))?;
+            .ok_or_else(|| format!("`{name}` is required. {}", takes(tool)))?;
         path = path.replace(&format!("{{{name}}}"), &encode(&as_text(value)));
     }
     if !query.is_empty() {
@@ -1014,6 +1101,22 @@ mod tests {
         )
         .await;
         assert_eq!(unknown.body()["error"]["code"], -32602);
+
+        let extra = post(
+            &harness,
+            "/mcp",
+            &harness.key,
+            &rpc_call(
+                "tools/call",
+                &json!({ "name": "looptake_list_posts", "arguments": { "top_k": 5 } }),
+            ),
+        )
+        .await;
+        let message = extra.body()["result"]["structuredContent"]["error"]["message"].to_string();
+        assert!(
+            message.contains("does not take `top_k`") && message.contains("`limit`"),
+            "{message}"
+        );
     }
 
     fn initialize_call() -> Value {

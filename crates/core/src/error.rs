@@ -123,7 +123,10 @@ impl ApiErrorType {
     pub const fn default_message(self) -> &'static str {
         match self {
             Self::InvalidInput => "The request body or query is not valid.",
-            Self::Unauthorized => "Authentication failed.",
+            Self::Unauthorized => {
+                "Authentication failed. The API takes a key as `Authorization: Bearer lt_live_...`. \
+                 See https://looptake.com/developers/docs/authentication.md"
+            }
             Self::ForbiddenScope => "This API key does not have the scope required for that.",
             Self::EmailUnverified => {
                 "Verify the team owner's email address to start paid work. Open the link in the \

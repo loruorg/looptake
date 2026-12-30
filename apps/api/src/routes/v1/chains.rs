@@ -747,13 +747,8 @@ pub async fn create(
 }
 
 async fn start(state: &AppState, auth: &Auth, raw: Value) -> Result<Value, ApiError> {
-    let body: PlanBody = serde_json::from_value(raw).map_err(|error| {
-        ApiError::Invalid(if error.to_string().contains("unknown field") {
-            "This body names a field this endpoint does not have."
-        } else {
-            "The request body is not valid JSON for this endpoint."
-        })
-    })?;
+    let body: PlanBody =
+        serde_json::from_value(raw).map_err(|error| crate::extract::body_refusal(&error))?;
     let steps = body
         .steps
         .as_deref()
