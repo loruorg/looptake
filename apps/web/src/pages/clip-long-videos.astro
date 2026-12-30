@@ -11,7 +11,7 @@ const steps = [
   { name: 'Add the long video', text: 'Upload a file or paste a YouTube link: a podcast, webinar, interview, talk or stream.' },
   { name: 'Looptake finds the moments', text: 'It reads the transcript and picks the parts with a strong opening line, a clear point and a clean ending.' },
   { name: 'Clips are cut and styled', text: 'Each moment becomes a 9:16 clip with word-timed captions, a hook title and your brand kit.' },
-  { name: 'Review, score, post', text: 'Every clip gets a viral score. Keep the best, edit the rest, and schedule them all at once.' },
+  { name: 'Review, score, post', text: 'Every clip gets a score for its opening, its payoff and its length. Keep the best, edit the rest, and schedule them all at once.' },
 ];
 
 const sources = ['Podcasts', 'Webinars', 'Interviews', 'Conference talks', 'Livestreams', 'Courses', 'Sales demos', 'YouTube videos'];
@@ -42,13 +42,13 @@ const faq: readonly FaqEntry[] = [
   },
   {
     q: 'How is this different from a clipping-only tool?',
-    a: 'Clips land in the same place as your generated videos: one calendar, one viral score, one set of analytics, and [auto-post](/auto-post-to-tiktok) to all three platforms.',
+    a: 'Clips land in the same place as your generated videos: one calendar and one set of analytics, and [auto-post](/auto-post-to-tiktok) to all three platforms.',
   },
 ];
 ---
 
 <Base
-  title="Clip long videos into viral shorts with AI"
+  title="AI Clipping Tool: Long Videos to Shorts | Looptake"
   description="Turn podcasts, webinars and YouTube videos into captioned 9:16 shorts. Looptake finds the best moments, adds hooks and captions, scores each clip and posts it."
   schema={[
     softwareApplicationSchema(),
@@ -59,8 +59,8 @@ const faq: readonly FaqEntry[] = [
 >
   <PageHero
     kicker="Long video to shorts"
-    title="Clip long videos into viral shorts"
-    lede="One podcast or webinar in. A week of captioned TikToks, Reels and Shorts out, each with a hook and a viral score."
+    title="AI clipping tool for long videos"
+    lede="One podcast or webinar in. A week of captioned TikToks, Reels and Shorts out, each with a hook title."
     cta={{ href: '/app/sign-up', label: 'Clip a video free' }}
     secondary={{ href: '/ai-video-generator', label: 'Or start from a prompt' }}
     mood="work"
