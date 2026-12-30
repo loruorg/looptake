@@ -431,7 +431,7 @@ pub fn clear_share(png_bytes: &[u8]) -> Option<f64> {
         clippy::cast_precision_loss,
         reason = "pixel counts are far below 2^52"
     )]
-    let share = (total > 0).then(|| clear as f64 / total as f64);
+    let share = (total > 0).then_some(clear as f64 / total as f64);
     share
 }
 

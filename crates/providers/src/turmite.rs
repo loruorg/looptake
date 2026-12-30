@@ -160,8 +160,7 @@ impl FakeTurmite {
     pub fn invoices(&self) -> Vec<NewInvoice> {
         self.invoices
             .lock()
-            .map(|rows| rows.clone())
-            .unwrap_or_default()
+            .map_or_else(|_| Vec::new(), |rows| rows.clone())
     }
 
     /// Fail the next call.

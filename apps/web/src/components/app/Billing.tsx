@@ -224,17 +224,17 @@ function PlanRow({
   const total = cents === null ? null : (cents / 100) * seats * (yearly ? 12 : 1);
   const seatsId = `lt-seats-${plan.id}`;
   return (
-    <div className="lt-billing-meter-head">
-      <p className="lt-stat-label">
+    <div className="lt-plan-row">
+      <p className="lt-stat-label lt-plan-row-name">
         {plan.name}
         {plan.popular && <span className="lt-badge">Most popular</span>}
       </p>
-      <p className="lt-num">
+      <p className="lt-num lt-plan-row-price">
         {cents === null ? '' : `${dollars(cents / 100)} a month${plan.perSeat ? ' a seat' : ''}`}
         {method === 'crypto' && total !== null && allowed && `, ${dollars(total)} for ${yearly ? '12 months' : '1 month'}`}
       </p>
       {plan.perSeat && (
-        <p className="lt-cluster">
+        <p className="lt-cluster lt-plan-row-seats">
           <label htmlFor={seatsId}>Seats</label>
           <input
             id={seatsId}
@@ -254,7 +254,7 @@ function PlanRow({
       )}
       <button
         type="button"
-        className={plan.popular ? 'lt-btn lt-btn-sm' : 'lt-btn lt-btn-quiet lt-btn-sm'}
+        className={plan.popular ? 'lt-btn lt-btn-primary lt-btn-sm' : 'lt-btn lt-btn-quiet lt-btn-sm'}
         aria-busy={busy === plan.id}
         disabled={busy !== null || !allowed}
         onClick={() => onChoose(plan, seats)}
