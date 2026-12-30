@@ -102,6 +102,27 @@ const showcaseEmbeds = {
 };
 
 /**
+ * Images in posts load when they come near the screen. Those of the blog's own set all have one size,
+ * so the page keeps their place before they load.
+ */
+const OWN_IMAGE = /^https:\/\/cdn\.looptake\.com\/media\/blog\/[^/]+\/inline-\d+\.webp$/;
+
+/** @type {import('satteri').HastPluginDefinition} */
+const postImages = {
+  name: 'looptake-post-images',
+  element: {
+    filter: ['img'],
+    visit(node, ctx) {
+      ctx.setProperty(node, 'loading', 'lazy');
+      ctx.setProperty(node, 'decoding', 'async');
+      if (!OWN_IMAGE.test(String(node.properties?.src ?? ''))) return;
+      ctx.setProperty(node, 'width', 1376);
+      ctx.setProperty(node, 'height', 768);
+    },
+  },
+};
+
+/**
  * Wraps markdown tables in `.lt-table-wrap` and adds `.lt-table`, so they scroll on narrow screens
  * instead of being clipped. The wrapper is a focusable `role="region"` named after the preceding
  * heading (with the `#` from `headingAnchors` trimmed).
@@ -238,7 +259,7 @@ export default defineConfig({
      */
     processor: satteri({
       features: { gfm: true, smartPunctuation: true },
-      hastPlugins: [showcaseEmbeds, headingAnchors, tableWrappers],
+      hastPlugins: [showcaseEmbeds, headingAnchors, tableWrappers, postImages],
     }),
   },
   vite: {

@@ -19,7 +19,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-kaiju-harbor-b-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-kaiju-harbor-b-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-kaiju-harbor-b.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-kaiju-harbor-b-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-kaiju-harbor-b-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people, and the giant anime girl from image 1 living in it. The giant anime girl from image 1 stay flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, never a figurine, toy or cosplay. The drawing is really there: it casts a contact shadow, takes the colour of the real light, moves real objects, and real people react to it. Everything that is not the anime character is photoreal, with natural skin, real materials and correct physics.\n\nCAMERA. A terrified resident films with a phone from a 20th-floor balcony, vertical, handheld, breathing and shaking, fast digital zooms, autofocus hunting, blown-out grey sky. A real container port and city harbour at midday, overcast.\n\nSCALE. The girl is 100 metres tall, taller than the port cranes. She moves slowly and heavily, like something that weighs thousands of tonnes. Mist hangs between the camera and her.\n\nACTION, one continuous take.\n0 to 2 s: The phone films the calm harbour, then whips right.\n2 to 5 s: Behind the red port cranes the giant girl wades waist-deep through the harbour. Water pours off her white apron in sheets, moored boats rise and slam into the pier.\n5 to 8 s: She lifts a real, rusty, 300-metre container ship out of the water with both hands, water streaming off its red hull, tips it like a snack box, and dozens of tiny coloured steel containers slide off the deck into her open mouth. Some miss and crash into the water next to the cranes with huge splashes. She chews happily, crumbs of steel on her cheeks.\n8 to 10 s: She still holds the empty steel ship, which keeps its size and shape. The view zooms in hard on her face. She stops chewing, cheeks full. Her eyes slide to the camera.\n10 to 12 s: She leans towards the balcony until one enormous blue eye fills the whole picture, and blinks once. Wind from her breath whips the curtain into frame.\n\nSOUND. Wind, distant sirens, car alarms, deep water roar, metal groaning, a crunch like a thousand cans. A shaky real voice behind the phone: \"What is that? What IS that?\" and at the end, whispering: \"Please don't eat me.\"  No on-screen text, no captions, no subtitles, no watermark, no logos, no music.",
     "brief": "A 100-metre anime girl wades through a real harbour and eats the containers off a cargo ship, filmed from a balcony.",
     "characters": [
@@ -41,7 +41,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-gym-right-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-gym-right-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-gym-right.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-gym-right-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-gym-right-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people, and the anime girl from image 1 living in it. The anime girl from image 1 stay flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, never a figurine, toy or cosplay. The drawing is really there: it casts a contact shadow, takes the colour of the real light, moves real objects, and real people react to it. Everything that is not the anime character is photoreal, with natural skin, real materials and correct physics.\n\nCAMERA. A friend films with a phone, vertical, handheld at chest height, small natural shake, phone auto-exposure, slight overexposed windows. A real, crowded powerlifting gym in the daytime: black rubber floor, chalk dust in the air, steel racks.\n\nACTION, one continuous take.\n0 to 3 s: A barbell with four big red plates on each side lies on the floor. A huge bearded lifter in a tank top stands behind it and looks down at the girl, who only reaches his knee. He laughs and says his line.\n3 to 5 s: She puts one hand on her chest, closes her eyes, smiles politely and says her line.\n5 to 7 s: She turns, takes the middle of the bar with one hand and snaps it straight up over her head. The bar bends at both ends. A ring of white chalk dust blasts outward across the floor, the lifter's cap flies off, towels and shaker bottles tumble from a bench. The phone jolts back.\n7 to 10 s: She stands perfectly still under the bar with one arm up, and calmly sips tea from a small white cup in her other hand. The lifter has fallen on his backside, mouth open. Everybody behind him screams and jumps.\n\nSOUND. Gym noise and clinking plates. The lifter, deep voice, laughing: \"No way you lift that.\" The girl, sweet and polite: \"You're absolutely right!\" Then a metallic crack, a deep boom, bottles falling, and the whole gym screaming. No on-screen text, no captions, no subtitles, no watermark, no logos, no music.",
     "brief": "A tiny polite anime girl lifts a barbell with one hand in front of real powerlifters, filmed on a phone.",
     "characters": [
@@ -63,7 +63,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-sub-agents-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-sub-agents-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-sub-agents.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-sub-agents-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-sub-agents-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people. Every copy of the anime girl from image 1 stays flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, figurine, toy or cosplay. The drawing is really there: contact shadow on the ground, tinted by the real light, moves real objects, and real people react. EVERY object, vehicle, animal and prop is photoreal, also when an anime character holds it: real materials, dirt, wear, correct weight and physics. Natural skin, real faces. The filming device and the hands of the person who films are never visible.\n\nCAMERA. A coworker films from the next desk, vertical, handheld, natural shake, reacts late, one whip pan. A real, slightly messy open-plan tech office at night, cold ceiling lights, monitors, cables, coffee cups.\n\nACTION, one continuous take.\n0 to 3 s: A tired developer in a grey hoodie sits at his desk, leans to his laptop, says his line and hits Enter with one finger.\n3 to 5 s: Silence. The coffee in his cup starts to ripple in rings. A deep rumble grows. He slowly looks up at the double doors at the end of the room.\n5 to 9 s: The double doors burst off their hinges. Hundreds of identical copies of the girl pour in like a flood, a river of orange hair and rust skirts, each with an open laptop. They roll over desks and chairs, monitors topple, paper fills the air. The camera whips to the side as the wave hits.\n9 to 12 s: Every surface is packed with copies of the girl, all typing at crazy speed: on desks, on shelves, under the lamps, on the shoulders of coworkers. One sits on the developer's head and types. He stares into the camera, frozen.\n\nSOUND. Quiet office hum. The developer, tired: \"Okay. Spawn a few sub-agents.\" One key press. A growing rumble, a door explosion, thousands of tiny footsteps, papers, then a roar of keyboards. At the end hundreds of cute voices in chorus: \"On it!\"  No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "A tired developer asks for a few sub-agents. Hundreds of identical anime girls with laptops flood the office.",
     "characters": [
@@ -85,7 +85,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-tornado-tub-b-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-tornado-tub-b-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-tornado-tub-b.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-tornado-tub-b-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-tornado-tub-b-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people. The anime girl from image 1 stays flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, figurine, toy or cosplay. The drawing is really there: contact shadow on the ground, tinted by the real light, moves real objects, and real people react. EVERY object, vehicle, animal and prop is photoreal, also when an anime character holds it: real materials, dirt, wear, correct weight and physics. Natural skin, real faces. The filming device and the hands of the person who films are never visible.\n\nCAMERA. Storm chasers film through the windscreen and then out of the open side window of a parked pickup, vertical, handheld, shaking, hail on the glass, wipers beating, autofocus hunting. Real flat farmland, a dark green sky, a huge real tornado 200 metres away that tears up a barn.\n\nACTION, one continuous take.\n0 to 3 s: The tornado roars across the field. Planks, a tractor and fence posts spin around it.\n3 to 5 s: The camera zooms in hard. In the debris a white cast-iron bathtub flies in a wide circle around the funnel. The girl sits in it.\n5 to 8 s: The tub sweeps past close to the truck, tilted, water sloshing over the edge. She holds a bowl of rice and chopsticks and eats with closed eyes, totally relaxed, her hair pulled sideways by the wind. A cow flies past behind her.\n8 to 10 s: As she passes she opens one eye, waves politely with the chopsticks at the camera, and is swept away up into the cloud. The truck rocks.\n\nSOUND. A freight-train roar, hail, metal tearing, wipers. Two real men scream over each other: \"There's somebody in it! There's SOMEBODY in it!\" The girl, small and sleepy, passing by: \"Hello.\" A cow moos past. No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "Storm chasers film a tornado. An anime girl flies past in a bathtub and eats rice.",
     "characters": [
@@ -107,7 +107,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-subway-drums-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-subway-drums-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-subway-drums.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-subway-drums-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-subway-drums-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people. The anime girl from image 1 stays flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, figurine, toy or cosplay. The drawing is really there: contact shadow on the ground, tinted by the real light, moves real objects, and real people react. EVERY object, vehicle, animal and prop is photoreal, also when an anime character holds it: real materials, dirt, wear, correct weight and physics. Natural skin, real faces. The filming device and the hands of the person who films are never visible.\n\nCAMERA. A commuter films on a real, crowded subway platform, vertical, handheld, moves closer step by step, other people's shoulders pass in front of the lens. Greenish tube light, tiled walls, wet floor.\n\nACTION, one continuous take.\n0 to 2 s: Between two pillars stands an old, battered street drum kit with plastic buckets. The girl sits behind it on a crate, only her ears and eyes visible over the snare. She twirls two real wooden sticks, breathes in.\n2 to 6 s: She explodes into an insanely fast drum solo. Her arms turn into a fan of smear frames, sticks everywhere, twin tails whip in circles, water jumps off the floor on each kick. Commuters stop and turn.\n6 to 8 s: A train rushes in behind her, its wind blows hair and newspapers, and she plays even faster, standing up on the crate. The people around jump with the beat.\n8 to 10 s: She leaps up, hits both cymbals at once with a huge crash, lands, and holds the pose with a fanged grin. One stick breaks and flies past the lens. The crowd goes wild.\n\nSOUND. Station echo, then a tight, very fast, powerful live drum solo with deep kicks and cracking snare, exactly in sync with her hands, train brakes, cheering, one last cymbal crash. The girl, hyper: \"Again!\"  No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names.",
     "brief": "An anime girl plays an insane drum solo on a real subway platform while a train rushes in.",
     "characters": [
@@ -129,7 +129,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-night-drift-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-night-drift-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-night-drift.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-night-drift-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-night-drift-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people. The anime girl from image 1 stays flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, figurine, toy or cosplay. The drawing is really there: contact shadow on the ground, tinted by the real light, moves real objects, and real people react. EVERY object, vehicle, animal and prop is photoreal, also when an anime character holds it: real materials, dirt, wear, correct weight and physics. Natural skin, real faces. The filming device and the hands of the person who films are never visible.\n\nCAMERA. Point of view from the front passenger seat, vertical, handheld, violent shake, the camera gets thrown against the side window in the corners. Inside a real, worn 1990s sports coupe at night on a narrow mountain road, only headlights and dashboard light, rain on the windscreen.\n\nACTION, one continuous take.\n0 to 2 s: The camera looks at the driver's seat. The girl sits on a pile of thick phone books behind the real steering wheel, one hand on top of the wheel. She turns her head to the camera and smirks.\n2 to 3 s: She flips her sunglasses down over her eyes.\n3 to 7 s: She rips the handbrake. The car goes fully sideways into a hairpin, headlights sweep over a rock wall, the guard rail slides past centimetres from the side window, sparks and tyre smoke outside. The camera is pressed into the window, then thrown back.\n7 to 10 s: The car snaps straight. A truck's headlights and horn blast past. The girl takes both hands off the wheel, leans back with her hands behind her head and grins at the camera while the wheel turns by itself.\n\nSOUND. A screaming engine, tyres shrieking, rain, gravel, a truck horn passing. A real man behind the camera, scared: \"Do you even have a licence?\" The girl, raspy and cocky: \"No.\" The man screams through the whole corner. At the end she says: \"Autopilot.\"  No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "An anime girl drifts a real car down a mountain road at night, filmed from the passenger seat.",
     "characters": [
@@ -151,7 +151,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-gpus-melting-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-gpus-melting-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-gpus-melting.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-gpus-melting-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-gpus-melting-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people. The anime girl from image 1 stays flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, figurine, toy or cosplay. The drawing is really there: contact shadow on the ground, tinted by the real light, moves real objects, and real people react. EVERY object, vehicle, animal and prop is photoreal, also when an anime character holds it: real materials, dirt, wear, correct weight and physics. Natural skin, real faces. The filming device and the hands of the person who films are never visible.\n\nCAMERA. Point of view of a technician who films while running, vertical, very shaky, motion blur, exposure pumping between darkness and red strobe. A real data centre aisle: tall black server racks on both sides with blinking lights, white floor tiles, red alarm lights turning, smoke under the ceiling.\n\nACTION, one continuous take.\n0 to 2 s: The camera runs down the aisle to the girl. She stands in front of an open rack with real flames and sparks inside, and holds a full-size, scratched, bright red fire extinguisher with a black hose, as tall as she is. Her eyes are wide with panic.\n2 to 3 s: She shuts her eyes and squeezes the lever.\n3 to 5 s: A violent white jet hits the rack and kills the fire. The recoil shoots her backwards along the aisle, sneakers skidding, straight at the camera and past it. The camera whips around to follow her.\n5 to 8 s: Still holding the roaring extinguisher she flies down the aisle like a rocket, feet off the floor, slams off the left rack, then the right rack, doors flying open, a thick white trail behind her.\n8 to 10 s: She crashes into a wall of cardboard boxes at the end. The boxes collapse over her. White powder settles. One small arm rises out of the boxes with a thumbs up.\n\nSOUND. Loud alarm, running steps, fans. The technician, out of breath: \"The GPUs are melting!\" A long roaring hiss, the girl's long scream passing by, metal bangs, a cardboard crash, one second of silence, then in a quick nervous voice: \"Fixed.\"  No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "A server rack burns. An anime girl puts it out and the fire extinguisher shoots her down the aisle.",
     "characters": [
@@ -173,7 +173,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-goose-rider-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-goose-rider-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-goose-rider.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-goose-rider-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-goose-rider-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people. The anime girl from image 1 stays flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, figurine, toy or cosplay. The drawing is really there: contact shadow on the ground, tinted by the real light, moves real objects, and real people react. EVERY object, vehicle, animal and prop is photoreal, also when an anime character holds it: real materials, dirt, wear, correct weight and physics. Natural skin, real faces. The filming device and the hands of the person who films are never visible.\n\nCAMERA. A jogger films while running after it, vertical, handheld, bouncing with each step, fast whip pans. A real city park on a sunny Sunday, picnic blankets, cyclists, a pond.\n\nACTION, one continuous take.\n0 to 2 s: A huge, angry goose, a living photoreal animal with real wet feathers in every single frame, never drawn, sprints straight at the camera with wings open. The girl rides on its back, holds its neck like reins and laughs. They shoot past, the camera whips around.\n2 to 5 s: The goose charges through a picnic. Plates, sandwiches and a birthday cake fly up. People roll out of the way. The girl grabs a banana out of the air.\n5 to 7 s: A cyclist swerves into a hedge. A big dog barks at the goose, the goose hisses once, the dog turns and flees.\n7 to 10 s: The goose runs down a wooden jetty and takes off over the pond, feet slapping the water, ducks scattering. The girl raises the banana like a sword as they climb over the trees.\n\nSOUND. Fast footsteps, heavy breathing, furious honking, plates smashing, people screaming and laughing. The girl, loud and hyper: \"Faster! Faster!\" The jogger, out of breath: \"Whose goose is that?!\"  No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "An anime girl rides an angry goose through a real park picnic and takes off over the pond.",
     "characters": [
@@ -195,7 +195,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-doorbell-rice-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-doorbell-rice-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-doorbell-rice.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-doorbell-rice-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-doorbell-rice-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people, and the anime girl from image 1 living in it. The anime girl from image 1 stay flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, never a figurine, toy or cosplay. The drawing is really there: it casts a contact shadow, takes the colour of the real light, moves real objects, and real people react to it. Everything that is not the anime character is photoreal, with natural skin, real materials and correct physics.\n\nCAMERA. A video doorbell recording. The camera is fixed on the door frame at chest height and never moves. Ultra-wide fisheye with curved edges, slightly soft, compressed, a bit of night noise, flat security-camera colour. Suburban concrete porch at night, warm porch lamp, wet driveway and a parked hatchback behind.\n\nACTION, one continuous take.\n0 to 2 s: A big white 10 kg sack of rice lies on the doormat. The girl tiptoes in from the left, only as tall as the sack, and looks left and right.\n2 to 5 s: She hugs one end of the sack and drags it backwards across the porch towards the steps, heels slipping, cheeks puffed.\n5 to 7 s: A tired man's voice comes from the doorbell speaker. She freezes. Her head turns slowly to the lens, close to it now, huge shining guilty eyes, one drop of sweat.\n7 to 10 s: She squeaks, swings the whole sack above her head and sprints away down the driveway, legs a blurred wheel, straight past the hatchback. The garage floodlight snaps on and lights her back as she disappears into the street.\n\nSOUND. Crickets, the sack scraping on concrete, small effort grunts. At 5 s the man through a tinny speaker: \"Hey. That's my rice.\" A tiny gasp, a high squeak, very fast little footsteps, a dog barking far away. No on-screen text, no captions, no subtitles, no watermark, no logos, no music.",
     "brief": "A doorbell camera catches an anime girl who drags away a sack of rice at night.",
     "characters": [
@@ -217,7 +217,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-penalty-b-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-penalty-b-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-penalty-b.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-penalty-b-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-penalty-b-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people. The anime girl from image 1 stays flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, figurine, toy or cosplay. The drawing is really there: contact shadow on the ground, tinted by the real light, moves real objects, and real people react. EVERY object, vehicle, animal and prop is photoreal, also when an anime character holds it: real materials, dirt, wear, correct weight and physics. Natural skin, real faces. The filming device and the hands of the person who films are never visible.\n\nCAMERA. A photographer films from the grass directly behind the girl, low, vertical, handheld, rain drops on the lens. In front of the camera, seen from behind: the girl and the ball. Eleven metres further away, facing the camera: a real goalkeeper on his line, the goal, the net and a packed dark stand behind it. The low advertising boards are plain dark blue, empty, with no letters, no symbols and no pictures. A real football stadium at night in heavy rain under floodlights.\n\nACTION, one continuous take.\n0 to 2 s: The girl stands behind the wet ball with her back to the camera, tiny. The two-metre goalkeeper in green slaps his gloves together and laughs.\n2 to 4 s: She flips her sunglasses down, looks back over her shoulder into the camera, smirks, and takes three fast steps. She kicks.\n4 to 6 s: The ball leaves with a boom, away from the camera, straight at the goal. A ring of water blasts off the grass around her. The ball glows like a comet and leaves a tunnel in the rain.\n6 to 8 s: It hits the goalkeeper in the gloves, lifts him off his feet and carries him backwards into the net. The net stretches, the whole goal frame rips off its anchors and slides back with him into the advertising boards.\n8 to 10 s: Steam rises from the wreck. The goalkeeper sits in the torn net and hugs the smoking ball. In front, the girl turns to the camera and shrugs. The whole stand goes wild.\n\nSOUND. Heavy rain, 60,000 people humming, a referee whistle, a cannon boom, metal tearing, then the stadium explodes in a roar. The girl, raspy and cocky: \"Easy.\"  No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "An anime girl takes a penalty in a real stadium. The ball rips the whole goal off the pitch.",
     "characters": [
@@ -239,7 +239,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-banana-dive-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-banana-dive-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-banana-dive.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-banana-dive-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-banana-dive-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people. The anime girl from image 1 stays flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, figurine, toy or cosplay. The drawing is really there: contact shadow on the ground, tinted by the real light, moves real objects, and real people react. EVERY object, vehicle, animal and prop is photoreal, also when an anime character holds it: real materials, dirt, wear, correct weight and physics. Natural skin, real faces. The filming device and the hands of the person who films are never visible.\n\nCAMERA. Helmet action camera of another skydiver, vertical, ultra-wide lens, wind buffeting, sun flares. A real small aeroplane at 4,000 metres, clouds and farmland far below.\n\nACTION, one continuous take.\n0 to 2 s: At the open door the girl sits astride a real, giant yellow inflatable banana, four metres long, and grins at the camera with a fanged smile. She kicks off.\n2 to 5 s: Free fall. She rides the banana like a rodeo bull, twin tails whipping straight up, spins twice, punches through a cloud and comes out the other side covered in mist.\n5 to 7 s: She flies up close to the lens, slaps a high five at the camera, laughs, and pulls a cord.\n7 to 10 s: The banana bursts open like a peel into a huge yellow parachute that yanks her upward out of the frame. The camera tilts up: she hangs under the banana-peel parachute against the sun, waving.\n\nSOUND. Engine, then a hard rush of wind. The girl, loud and hyper: \"Banana!\" Laughter, a loud pop of fabric, the wind drops, a faint happy \"Wooo!\" from above. No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "An anime girl jumps out of a plane on a giant inflatable banana that opens into a parachute.",
     "characters": [
@@ -261,7 +261,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-train-duel-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-train-duel-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-train-duel.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-train-duel-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-train-duel-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people. Both anime girls, the black-haired one from image 1 and the lavender-haired one with horns from image 2, stay flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, figurine, toy or cosplay. The drawing is really there: contact shadow on the ground, tinted by the real light, moves real objects, and real people react. EVERY object, vehicle, animal and prop is photoreal, also when an anime character holds it: real materials, dirt, wear, correct weight and physics. Natural skin, real faces. The filming device and the hands of the person who films are never visible.\n\nCAMERA. A passenger films out of the open window of a commuter train that runs next to another train at the same speed, vertical, handheld, wind buffeting, quick zooms, focus hunting. Real European suburb in the late afternoon, overhead wires, signals and houses rush by with motion blur.\n\nACTION, one continuous take.\n0 to 3 s: On the roof of the other moving train the two girls fight with real, long, crusty baguettes like swords. Hair and clothes whip in the wind. The black-haired girl attacks with fast wide swings, the horned girl blocks in a panic and slides back.\n3 to 6 s: The baguettes clash hard, crumbs explode into the wind. The black-haired girl spins, jumps and strikes down. The horned girl's baguette breaks in half.\n6 to 8 s: Both suddenly look ahead, eyes huge. A low stone tunnel rushes at them. They drop flat onto the roof at the last moment and the tunnel mouth swallows the train.\n8 to 10 s: The train comes out into the light again. Both sit side by side on the roof, hair blown straight back, calmly eating the baguettes.\n\nSOUND. Loud rail noise, wind, dry crunchy clashes, a train horn, the hollow roar of the tunnel. Passengers inside laugh and shout. A real woman behind the camera: \"Are they fighting with bread?\"  No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "Two anime girls duel with baguettes on the roof of a moving train, filmed from the next train.",
     "characters": [
@@ -284,7 +284,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/cast-roller-coaster-b-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/cast-roller-coaster-b-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/cast-roller-coaster-b.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-roller-coaster-b-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/cast-roller-coaster-b-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage of a real place with real people. The five anime girls from the reference images stay flat hand-drawn 2D TV anime for the whole clip: dark ink outlines, flat colour fills, one hard-edged cel shadow, big glossy anime eyes, limited animation on twos with smear frames on fast moves. Chibi, big head, small body, exactly the hair, colours and outfit of the reference. Never a 3D render, figurine, toy or cosplay. The drawing is really there: contact shadow on the ground, tinted by the real light, moves real objects, and real people react. EVERY object, vehicle, animal and prop is photoreal, also when an anime character holds it: real materials, dirt, wear, correct weight and physics. Natural skin, real faces. The filming device and the hands of the person who films are never visible.\n\nCAMERA. The fixed on-ride camera on the front of a real, big steel roller coaster, looking back at the riders, ultra-wide, rattling, wind noise, hard sunlight. Real theme park, track and sky behind them. \n\nSEATS. The front row has exactly five seats and exactly five anime girls, each of them only once, from left to right: 1 the black-haired girl with sunglasses, 2 the girl with orange hair, 3 the blue-haired girl with whale fins, 4 the lavender-haired girl with horns, 5 the girl with cat ears and twin tails. All rows behind them are filled only with real, photoreal adult riders. There is no other anime character.\n\nACTION, one continuous take.\n0 to 3 s: The train creeps over the top of the lift hill, chain clanking. The horned girl grips the bar and shakes, the cat-eared girl bounces with both arms up, the orange-haired girl sips tea from a cup, the blue-haired girl eats rice from a bowl, the black-haired girl yawns.\n3 to 8 s: The drop. Hair and cheeks blow straight back, the horizon tips, the track twists into a loop and a corkscrew behind them. The horned girl screams with tears flying upwards. The cat-eared girl screams with joy. The orange-haired girl's tea floats out of the cup as a brown blob, she calmly catches it again with the cup. The blue-haired girl keeps eating, every grain of rice streams back into the face of the man behind her. The black-haired girl stands up on her seat like a surfer.\n8 to 12 s: Hard brakes. Everybody is thrown forward. All five have the same wild blown-back hair. One second of silence. Then the blue-haired girl says her line.\n\nSOUND. Chain clank, clicks, a roar of wheels and wind, real riders screaming, one very long high scream, laughter, brakes hissing. At the end, small and sleepy: \"Again.\"  No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "Five anime girls ride a real roller coaster, filmed by the on-ride camera. Each one reacts in her own way.",
     "characters": [
@@ -310,7 +310,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/viral-one-fry-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/viral-one-fry-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/viral-one-fry.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-one-fry-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-one-fry-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage that somebody posted from their phone. Photoreal in every detail: natural skin with pores, real fur, real dirt and wear, correct weight and physics, natural light, slight compression. Not cinematic, no colour grade, no slow motion. The filming device is never visible.\n\nCAMERA. A friend films from a few steps away on a seaside promenade, vertical, handheld, laughing, then running backwards. Bright windy afternoon.\n\nACTION, one continuous take.\n0 to 2 s: A cheerful heavy man in a yellow raincoat holds a plain white paper cone of french fries. He holds one fry up to a single seagull on the railing.\n2 to 4 s: The seagull takes it politely. The man smiles at the camera. Behind him, over the sea, the whole horizon turns white and starts to move.\n4 to 7 s: Thousands of real seagulls hit the promenade like an avalanche of wings. The man disappears inside a tornado of birds, only his yellow arms stick out. Chairs and an umbrella blow over.\n7 to 10 s: The birds take off together. Dozens of them hold his yellow raincoat in their beaks at the shoulders, sleeves and hem and flap hard, and lift him slowly off the ground, tilted, legs kicking, still holding the empty cone. The birds stay attached to him the whole time, a dense cloud of wings around him. The camera tilts up as they carry him out over the sea.\n\nSOUND. Waves, wind. The man: \"Just one fry.\" A growing thunder of wings and screaming gulls. The friend stops laughing: \"Dave? DAVE!\" Far away: \"I'm fine!\"  No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "A man gives one fry to one seagull. Thousands come and carry him out over the sea.",
     "order": 1
@@ -329,7 +329,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/viral-bear-delivery-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/viral-bear-delivery-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/viral-bear-delivery.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-bear-delivery-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-bear-delivery-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage that somebody posted from their phone. Photoreal in every detail: natural skin with pores, real fur, real dirt and wear, correct weight and physics, natural light, slight compression. Not cinematic, no colour grade, no slow motion. The filming device is never visible.\n\nCAMERA. The passenger films straight through the windscreen of a car in slow city traffic, vertical, handheld, small shake. The street fills the whole frame, no dashboard, no car interior, only a few rain drops on the glass. Light rain, evening. Two people talk in the car.\n\nACTION, one continuous take.\n0 to 3 s: Traffic crawls at a red light. A full-grown brown bear on a small red moped rolls up from the right between the cars. It sits upright, holds the handlebars with both paws, a stack of pizza boxes strapped to the back. Its weight squashes the suspension flat.\n3 to 5 s: It stops right in front of the car, puts one foot on the road, turns its big wet head and looks straight into the windscreen, breath steaming.\n5 to 7 s: The light turns green. The bear gives one short nod, twists the throttle, the front wheel lifts a little.\n7 to 10 s: It weaves through the cars, a pizza box slides off and bursts on the road, the bear brakes, reverses with its feet, eats the pizza off the asphalt in one bite, and rides off.\n\nSOUND. Wipers, engine hum, a tiny two-stroke moped straining. A woman, very calm: \"That's a bear.\" A man: \"He's late.\" The moped whines away. No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "A bear on a red moped delivers pizza in city traffic, filmed through a windscreen.",
     "order": 2
@@ -348,7 +348,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/viral-trex-wash-b-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/viral-trex-wash-b-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/viral-trex-wash-b.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-trex-wash-b-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-trex-wash-b-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage that somebody posted from their phone. Photoreal in every detail: natural skin with pores, real fur, real dirt and wear, correct weight and physics, natural light, slight compression. Not cinematic, no colour grade, no slow motion. The filming device is never visible.\n\nCAMERA. A customer films from behind the window of the waiting area of a real drive-through car wash, vertical, handheld, reflections on the glass, water on the window.\n\nACTION, one continuous take.\n0 to 3 s: The big blue brushes turn, foam everywhere. Instead of a car a full-size, photoreal Tyrannosaurus rex walks slowly along the track, head low, covered in white foam. The brushes roll over its back. It closes its eyes and leans into them.\n3 to 6 s: The water jets hit its belly. One hind leg starts to kick fast like a dog that gets scratched. The floor shakes with each kick and the vending machine next to the camera drops its cans.\n6 to 8 s: The blowers at the end dry it, its cheeks and lips flap in the wind.\n8 to 10 s: It stops right in front of the window, looks at the people, and shakes itself like a wet dog. A wall of water and foam blasts through the open door and hits the camera.\n\nSOUND. Brush motors, water jets, deep content rumbling, cans falling. A child: \"Good boy.\" A calm employee: \"That's the premium wash.\" Then a wall of water and everybody screams. No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "A T. rex goes through a drive-through car wash and shakes itself dry.",
     "order": 3
@@ -367,7 +367,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/viral-washer-escape-b-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/viral-washer-escape-b-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/viral-washer-escape-b.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-washer-escape-b-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-washer-escape-b-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage that somebody posted from their phone. Photoreal in every detail: natural skin with pores, real fur, real dirt and wear, correct weight and physics, natural light, slight compression. Not cinematic, no colour grade, no slow motion. The filming device is never visible.\n\nCAMERA. A neighbour films from across the street, vertical, handheld, laughing, camera shake, one quick zoom. The picture fills the whole frame, no black border. A real brick house with a front door, three steps, a small garden with a wooden gate, and a steep residential street that goes downhill to the right. Overcast daylight.\n\nACTION, one continuous take.\n0 to 2 s: Quiet street. A violent rattling grows inside the house.\n2 to 4 s: The front door bursts open and a white front-loading washing machine in full spin cycle hops out, rocking hard from corner to corner, soapy water sloshing in the window, its hose and plug dragging behind.\n4 to 7 s: It bounces down the steps, cracks the garden path, smashes through the little wooden gate and reaches the steep street. It tips onto its back and starts to slide downhill, faster and faster, foam spraying.\n7 to 10 s: A man in a long blue striped bathrobe and rubber boots runs out of the house after it, slips in the foam, slides down the street on his stomach behind the machine. A cyclist going uphill stops and watches both pass.\n\nSOUND. Birds, a rattling that becomes a jackhammer, wood breaking, metal scraping on asphalt. The man: \"No, no, no, not again!\" A long fading scream, the happy end-of-cycle melody of the washing machine far away. No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "A washing machine in spin cycle breaks out of a house and slides down the street.",
     "order": 4
@@ -386,7 +386,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/viral-granny-chase-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/viral-granny-chase-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/viral-granny-chase.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-granny-chase-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-granny-chase-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage that somebody posted from their phone. Photoreal in every detail: natural skin with pores, real fur, real dirt and wear, correct weight and physics, natural light, slight compression. Not cinematic, no colour grade, no slow motion. The filming device is never visible.\n\nCAMERA. The chest camera of a police officer who runs through a real supermarket, vertical, wide lens, bouncing hard, breathing. Bright tube light.\n\nACTION, one continuous take.\n0 to 2 s: A small old lady with white curls, big glasses and a pink cardigan speeds down the aisle on a red mobility scooter, a basket full of cat food on the front. The officer runs after her.\n2 to 5 s: She looks back, narrows her eyes, and drifts the scooter sideways around the corner. A tall pyramid of toilet paper explodes. Shoppers jump away.\n5 to 7 s: In the next aisle she pulls one oranges crate from the shelf with her walking stick. Hundreds of oranges roll across the floor. The officer slips and falls flat, the camera slides on the floor.\n7 to 10 s: From the floor: the automatic doors open, she shoots out into the sunlight on two wheels, and raises one fist without looking back.\n\nSOUND. Supermarket hum, a whining electric motor, running boots, tyres squeaking. The officer, out of breath: \"Ma'am! Stop the vehicle!\" The old lady, cheerful: \"Make me, sweetheart!\" A crash, oranges drumming, a thud, a groan. No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "An old lady on a red mobility scooter escapes from a police officer through a supermarket, filmed by his chest camera.",
     "order": 5
@@ -405,7 +405,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/viral-duck-roll-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/viral-duck-roll-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/viral-duck-roll.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-duck-roll-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/viral-duck-roll-360.webp",
     "prompt": "STYLE. Real, ordinary, unretouched camera footage that somebody posted from their phone. Photoreal in every detail: natural skin with pores, real fur, real dirt and wear, correct weight and physics, natural light, slight compression. Not cinematic, no colour grade, no slow motion. The filming device is never visible.\n\nCAMERA. A pedestrian films on a real, wide downtown street, vertical, handheld, then runs backwards, wild shake. Bright windy day.\n\nACTION, one continuous take.\n0 to 3 s: People on the sidewalk look up the street. Between the tall buildings a gigantic yellow inflatable rubber duck, eight storeys high, rolls slowly around the corner, pushed by the wind, torn ropes hanging from it.\n3 to 6 s: It rolls down the street towards the camera, squeezes between the buildings, bends street lamps, bounces softly over a row of parked cars and sets off every car alarm. People run and laugh.\n6 to 8 s: The camera runs backwards. The duck's giant orange beak fills the frame and bumps the camera.\n8 to 10 s: The person bounces off the soft duck, lands on the back, and films from the ground how the giant yellow belly rolls over the lens and everything glows yellow.\n\nSOUND. Wind, a deep rubber squeak like a huge bath toy with each roll, car alarms, running feet. A woman: \"Is that a DUCK?\" A man: \"Run!\" A giant slow squeak right on top of the camera, then muffled laughter. No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "An eight-storey inflatable rubber duck rolls down a city street and over the person who films it.",
     "order": 6
@@ -458,7 +458,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/hero-flame-dress-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/hero-flame-dress-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-flame-dress.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-flame-dress-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-flame-dress-360.webp",
     "prompt": "Fashion film shot, photoreal, dark stage with haze and one warm spotlight. Continue exactly from the first frame. From the very first frame the dancer spins fast and the camera orbits her in the opposite direction. Mid-spin the hem of her red silk dress catches fire and the whole flaring skirt turns into a swirling ring of real orange flame and glowing embers that follows her spin, lighting her face, sparks spiralling up into the haze. She stops sharply in a strong pose, arms out, and the flames trail off her dress into drifting embers. Her face stays the same and calm throughout. Sound: a big whoosh of fire, crackling embers, one deep drum hit. No on-screen text.",
     "brief": "A dancer spins on a dark stage and her red silk dress turns into a ring of fire, then she stops in a pose",
     "order": 1
@@ -477,7 +477,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/hero-kraken-lighthouse-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/hero-kraken-lighthouse-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-kraken-lighthouse.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-kraken-lighthouse-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-kraken-lighthouse-360.webp",
     "prompt": "Epic monster movie shot, photoreal, night storm at sea. Continue exactly from the first frame. From the very first frame lightning flashes and the colossal red tentacle squeezes the lighthouse: stones crack and burst out of the tower, the lamp at the top shatters in a shower of sparks and the beam dies, a second tentacle smashes up out of the boiling sea and a huge wave explodes over the rocks toward the camera. Camera: a fast aerial push-in through the sheets of rain toward the tower, shaking in the wind, another lightning bolt lights everything blue-white. Sound: thunder, roaring sea, cracking stone, a deep creature groan. No on-screen text.",
     "brief": "A giant kraken tentacle crushes a lighthouse in a lightning storm and a huge wave explodes toward the camera",
     "order": 2
@@ -496,7 +496,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-sprint-chalk-360.webp",
     "prompt": "Bullet-time sports commercial shot, photoreal, anamorphic. Continue exactly from the first frame. From the very first frame the sprinter explodes out of the starting blocks: a huge cloud of white chalk bursts off her hands and the track in super slow motion, chalk particles hanging and swirling in the hard white light while the camera glides around her in a half orbit at ground level, her face fierce, every muscle tense. Then time snaps back to full speed and she rockets away down the red track, the camera whipping to follow her as the chalk cloud is left behind. Sound: the crack of a starting pistol, a deep slowed-down boom, then a sharp whoosh. No on-screen text.",
     "brief": "Bullet-time shot of a sprinter exploding off the blocks in a cloud of chalk, then snapping back to full speed",
     "order": 3
@@ -515,7 +515,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-falls-dive-360.webp",
     "prompt": "FPV drone dive, one continuous shot, photoreal, big-budget film look. Continue exactly from the first frame. From the very first frame the drone plunges straight down the face of the roaring waterfall at high speed, skimming the falling water, droplets smacking the lens. After one second it barrel-rolls and rips through the thin veil of mist in a split second, and the vast neon city at night is instantly sharp and clear below: the drone dives between glowing magenta and cyan towers, past streams of flying traffic, still accelerating, the towers rushing past on both sides for the rest of the shot. The city is always visible after the first second; never a grey frame. Sound: roaring water and a wind rush that drops into a deep synth bass hit and city hum. No on-screen text.",
     "brief": "An FPV drone dives down a giant jungle waterfall, punches through the mist and bursts out over a neon city at night",
     "order": 4
@@ -534,7 +534,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/hero-flambe-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/hero-flambe-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-flambe.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-flambe-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-flambe-360.webp",
     "prompt": "Slow-motion macro food commercial shot, photoreal, dark kitchen. Continue exactly from the first frame. From the very first frame the brandy ignites: a huge orange and blue fireball erupts out of the pan and rolls up toward the camera in super slow motion, flames curling like liquid, glowing droplets of butter flying through the fire, the golden scallops glistening underneath. The chef's hand gives the pan one flick and the scallops jump and flip through the flames. The camera pushes in through the fire. Sound: a deep whump of ignition, a roaring flame, sizzling butter. No on-screen text.",
     "brief": "Slow-motion macro of a flambé: a fireball erupts from a pan of scallops and rolls toward the lens",
     "order": 5
@@ -553,7 +553,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/hero-night-drift-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/hero-night-drift-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-night-drift.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-night-drift-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-night-drift-360.webp",
     "prompt": "High-octane car chase shot, photoreal, anamorphic, night, heavy rain. Continue exactly from the first frame. From the very first frame the black coupe whips into a full sideways drift across the wet neon street, tyres smoking and throwing up walls of spray; its rear quarter scrapes along a steel barrier and a long fountain of orange sparks sprays across the puddles. The camera crash-zooms in on the sliding car as it passes inches from the lens, then whip-pans to follow it fishtailing away down the street under the pink and teal neon. Sound: engine roar, tyre squeal, a screech of metal on metal, rain. No on-screen text.",
     "brief": "A black coupe drifts sideways through a rainy neon street, scrapes a barrier in a fountain of sparks, crash zoom"
   },
@@ -571,7 +571,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/hero-skate-gap-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/hero-skate-gap-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/hero-skate-gap.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-skate-gap-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/hero-skate-gap-360.webp",
     "prompt": "Fisheye skate video shot, photoreal, golden hour. Continue exactly from the first frame. From the very first frame the skater pushes hard and rolls fast toward the stair set, pops a huge ollie and flies over all the stairs; the camera, low on a follow board, races right under him so his board passes over the lens with the low sun flaring through the gap. He lands hard at the bottom with a crack of wheels, rolls away fast and throws one fist in the air; the camera whips around to follow him. Sound: wheels roaring on concrete, the snap of the tail, the landing slam, a friend shouting. No on-screen text.",
     "brief": "Fisheye skate shot at golden hour: a skater ollies a big stair set, the board passes over the lens, he lands and throws a fist up"
   },
@@ -589,7 +589,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/story-rice-job-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/story-rice-job-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/story-rice-job.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/story-rice-job-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/story-rice-job-360.webp",
     "prompt": "A 43-second heist in six scenes, each filmed by another camera: a phone in the van, the warehouse CCTV, a head lamp, a worker's phone, a police dashcam, a phone on the roof. Five character sheets keep the crew the same in every scene. Music: a cheeky heist cue at 126 BPM that explodes when the door bursts.\n\nScene 1. 0 to 4 s: The orange-haired girl holds up a crumpled sheet of paper with a crayon drawing of a warehouse and a big red arrow, serious like a general, and says her line. The lavender-haired girl nods too fast. The blue-haired girl stares at the drawing with an open mouth and drools.\n4 to 7 s: The camera whips to the driver's seat. The black-haired girl looks over her shoulder, flips her sunglasses down, grins and says her line.\n7 to 10 s: The camera whips back. The blue-haired girl leans in until her face fills the picture and whispers one word, eyes sparkling.\n\nSOUND. Rain on the van roof. Orange-haired girl, warm and polite: \"The plan is simple.\" Black-haired girl, raspy: \"This is a terrible plan. I love it.\" Blue-haired girl, a small sleepy whisper: \"Rice.\"\n\nScene 2. 0 to 3 s: A bored real guard in uniform stands in the middle and drinks coffee. Behind him a big, dented, photoreal brown cardboard box with tape and stains, upside down, moves on its own across the floor. Under its edge you see eight small anime shoes: white sneakers, black boots, navy shoes and brown loafers.\n3 to 5 s: The guard turns around. The box drops flat and stands perfectly still. He looks at it. He shrugs and turns back.\n5 to 8 s: The box gets up and runs. It bumps into a pallet, a small navy whale tail sticks out under the back edge and is quickly pulled in. The box disappears behind the sacks.\n\nSOUND. Humming lamps, tiny shuffling feet, a cup being put down. Silence. Then fast little steps and a muffled \"Ow.\"\n\nScene 3. 0 to 4 s: The horned girl stands on the shoulders of the black-haired girl and stares at the keypad, a finger in the air, eyes closed, completely still. The black-haired girl's legs shake under the weight.\n4 to 6 s: The horned girl opens her eyes, proud, and presses one key. The keypad flashes red.\n6 to 8 s: Every alarm in the building goes off, red lights spin. The steel door behind them starts to bulge outwards and groan, single rice grains shoot out of the gap. Both turn their heads slowly to the door, eyes huge.\n\nSOUND. A quiet hum. Horned girl, quick and nervous: \"Thinking.\" A long pause. Black-haired girl, raspy, strained: \"Think faster.\" One beep. A loud alarm siren, bending steel, grains hitting the floor like rain.\n\nScene 4. 0 to 2 s: The big steel roller door of the warehouse bulges and glows red at the edges.\n2 to 5 s: It bursts. A tidal wave of white rice, ten metres high, explodes out into the yard, throws pallets and a forklift aside and rolls over a parked car.\n5 to 8 s: On top of the wave the four girls surf on a wooden pallet: the black-haired girl stands in front like a surfer, the horned girl screams and holds on to her leg, the orange-haired girl sits straight and holds her skirt, the blue-haired girl swims next to the pallet with an open mouth and eats.\n8 to 10 s: The wave carries them straight at the camera, over it, everything goes white with grains.\n\nSOUND. A siren, steel tearing, then the roar of an avalanche made of millions of grains. The horned girl screams. The blue-haired girl, blissful: \"Rice!\" The worker: \"Run! RUN!\"\n\nScene 5. 0 to 3 s: An old real delivery van swerves in front of the police car, so overloaded with rice that the back doors are open and rice pours onto the road. Inside on the pile sit exactly three girls: the blue-haired girl with whale fins in front, the orange-haired girl on the left, the lavender-haired girl with horns on the right. The black-haired girl drives and is not visible yet. The police car starts to slide on the grains.\n3 to 6 s: The blue-haired girl throws one single handful of rice into the air at the police car. A shadow falls over the road.\n6 to 8 s: Thousands of real pigeons dive onto the road and onto the windscreen. The view is only wings and beaks. The wipers push pigeons left and right.\n8 to 10 s: Through a gap the van is seen turning a corner on two wheels, the black-haired girl leans out of the driver's window and salutes.\n\nSOUND. Siren, engine, rice hissing under the tyres. A police officer, tired: \"They're throwing rice. I repeat, rice.\" A thunder of wings, cooing, wipers squeaking on feathers, the van's horn far away.\n\nScene 6. 0 to 4 s: The five girls sit side by side on the edge of the roof, dusty and scratched, hair messy, each with one small real bowl of steaming rice. All take one bite at the same time.\n4 to 7 s: The blue-haired girl with whale fins closes her eyes, one happy tear runs down her cheek. She says her line. The others smile at her.\n7 to 10 s: A real seagull lands next to her, looks at her, grabs her whole bowl and flies off. She stares after it with empty hands. Without a word the orange-haired girl gives her own bowl to her.\n\nSOUND. Soft wind, distant city, chopsticks. Blue-haired girl, small and sleepy: \"Worth it.\" A wing flap, a gull cry. A long silence. The black-haired girl snorts with laughter.",
     "brief": "Five anime girls rob a rice warehouse. Every scene is filmed by another camera.",
     "characters": [
@@ -615,7 +615,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/ugc-jet-vacuum-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/ugc-jet-vacuum-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/ugc-jet-vacuum.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/ugc-jet-vacuum-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/ugc-jet-vacuum-360.webp",
     "prompt": "STYLE. A real creator video filmed on a phone that stands on a shelf, vertical, real living room in daylight, slight wide angle, natural skin. Photoreal, not cinematic. The filming device is never visible.\n\nPRODUCT. A small white cordless hand vacuum with an orange nozzle, no text.\n\nACTION, one continuous take.\n0 to 2 s: A cheerful woman in her 30s with curly hair and a striped shirt holds the vacuum to the camera and switches it on.\n2 to 5 s: She points it at some crumbs on the sofa. The crumbs vanish, then the cushion shoots into the nozzle and sticks. The curtains pull sideways off the rail, papers and a lamp slide towards her.\n5 to 8 s: Her hair stands straight towards the nozzle, the rug rolls up, a very calm grey cat glides backwards across the wooden floor into the picture, sitting. She holds on to a door frame with one hand.\n8 to 10 s: She switches it off. Everything drops at once. Silence. She looks at the camera, hair in all directions, and nods.\n\nSOUND. A small motor that grows into a jet engine, fabric tearing off a rail, objects clattering, one unimpressed meow. The woman at the start: \"Let's test the suction.\" At the end, out of breath: \"Okay. Five stars.\"  No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "A creator tests a small hand vacuum. It sucks in the curtains, the sofa and almost the cat.",
     "order": 1
@@ -634,7 +634,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/ugc-dragon-sauce-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/ugc-dragon-sauce-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/ugc-dragon-sauce.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/ugc-dragon-sauce-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/ugc-dragon-sauce-360.webp",
     "prompt": "STYLE. A real creator video filmed on a phone in selfie mode, vertical, front camera, arm's length, real kitchen in the evening, warm ceiling light, slight wide-angle distortion, natural skin with pores. Photoreal, not cinematic. The filming device is never visible.\n\nPRODUCT. A small square glass bottle of dark red hot sauce with a black cap and a plain orange label with no text.\n\nACTION, one continuous take.\n0 to 3 s: A friendly man in his 30s with a short beard and a green T-shirt holds the bottle to the lens, then pours a lot of it on a taco and takes a big bite, sure of himself.\n3 to 5 s: He chews. He stops. His cheeks and ears flush naturally, sweat beads on his forehead, his eyes water. He raises one finger: wait.\n5 to 8 s: He turns his head to the side and burps a real, roaring, two-metre jet of flame. It burns the house plant next to him to a black stick and sets off the smoke alarm.\n8 to 10 s: Smoke hangs in the kitchen. He looks at the burnt plant, looks at the lens, takes a second bite.\n\nSOUND. Kitchen room tone. The man: \"They said it's mild.\" Crunch. A gulp. A deep flamethrower roar, a smoke alarm. Then, hoarse: \"It's really good.\"  No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "A creator tries a mild hot sauce, breathes fire and burns the house plant.",
     "order": 2
@@ -653,7 +653,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/ugc-car-stars-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/ugc-car-stars-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/ugc-car-stars.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/ugc-car-stars-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/ugc-car-stars-360.webp",
     "prompt": "Handheld vertical selfie video on a phone's front camera, held at arm's length inside a parked car at night, orange streetlight through the windshield, slight sensor noise, a real creator clip. In the first second he clicks the button on the tiny black cylinder projector and points it at the roof: the whole car ceiling instantly fills with a vivid, slowly turning galaxy of white stars and purple and blue nebula clouds, and the colored light washes over his face. He gasps, looks up at the ceiling, then back into the lens, stunned, and says: \"No way. It's smaller than a lighter. Nova just turned my car into a planetarium.\" He tilts the phone up to show the starry ceiling for a moment, then back to his grinning face. His lips move in sync with every word. Sound: a soft click, a low whoosh as the stars appear, his gasp, quiet car interior. No music. No subtitles, no captions, no on-screen text.",
     "brief": "UGC ad: a guy in his parked car at night clicks on a tiny star projector called Nova and the roof turns into a galaxy"
   },
@@ -671,7 +671,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/ugc-hot-sauce-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/ugc-hot-sauce-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/ugc-hot-sauce.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/ugc-hot-sauce-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/ugc-hot-sauce-360.webp",
     "prompt": "Vertical video from a phone propped on a kitchen table, front camera at eye level, warm tungsten light from one ceiling lamp at night, slight sensor grain, a real creator clip. From the first frame the man is in agony from the hot sauce: he coughs hard, slaps the table so the chips jump in the bowl, his eyes stream with tears. He grabs the small glass bottle of dark red hot sauce, holds it up close to the lens and shouts at the camera, wheezing and laughing at the same time: \"Oh no. Ember Nine is not a joke. Who made this? I need milk!\" Then he jumps up out of his chair and rushes out of frame toward the fridge. His lips move in sync with every word. Sound: hard coughing, the slap on the table, chips rattling, his wheezing voice, the chair scraping back. No music. No subtitles, no captions, no on-screen text.",
     "brief": "UGC ad: a guy tries a hot sauce called Ember Nine on camera, coughs, slaps the table, yells for milk and runs to the fridge"
   },
@@ -689,7 +689,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/ugc-palm-drone-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/ugc-palm-drone-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/ugc-palm-drone.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/ugc-palm-drone-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/ugc-palm-drone-360.webp",
     "prompt": "Handheld vertical selfie video on a phone's front camera, held at arm's length on a city rooftop at golden hour, natural shake, slight sensor grain, a real creator clip. In the first second she tosses the tiny grey drone up off her palm; its four propellers spin up with a whir, it zips up and loops once around her head and then hovers right beside her face, following her as she turns. She shrieks with laughter, then says to the camera, fast and excited: \"I just threw it, and it follows me! This is Flit. It fits in my pocket.\" She points at the hovering drone. It is the same small grey drone with four propellers the whole time. Her lips move in sync with every word. Sound: the high propeller whir, wind on the rooftop, her laugh. No music. No subtitles, no captions, no on-screen text.",
     "brief": "UGC ad: a woman on a rooftop at sunset throws a palm-sized drone called Flit into the air and it follows her around"
   },
@@ -707,7 +707,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/ugc-storm-jacket-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/ugc-storm-jacket-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/ugc-storm-jacket.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/ugc-storm-jacket-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/ugc-storm-jacket-360.webp",
     "prompt": "Handheld vertical selfie video on a phone's front camera, held at arm's length on a stormy coastal cliff path, the phone shaking in the wind, raindrops hitting the lens, overcast storm light, a real creator clip. In the first second the huge wave behind her explodes against the black rocks and a blast of white spray and sideways rain hits her; she shrieks and laughs. Then she walks forward into the wind, hood up, and shouts to the camera over the storm, thrilled: \"Raining sideways and I'm bone dry. This is the Squall jacket. I'm fifty-four. Best day ever!\" She pats the wet front of the orange jacket, the water beading and running off. Her lips move in sync with every word. Sound: roaring wind, rain drumming on the hood, the boom of the wave, her shouting over the storm. No music. No subtitles, no captions, no on-screen text.",
     "brief": "UGC ad: a 54-year-old woman on a storm cliff gets hit by wave spray and shouts that her Squall jacket keeps her bone dry"
   },
@@ -725,7 +725,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/promo-burger-drop-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/promo-burger-drop-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/promo-burger-drop.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/promo-burger-drop-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/promo-burger-drop-360.webp",
     "prompt": "STYLE. A high-end food commercial, photoreal, black background, hard warm rim light, high-speed camera with speed ramps, macro lens.\n\nACTION, one continuous shot.\n0 to 2 s: A thick beef patty slams down onto a black iron grill in front of the lens. Fire and sparks burst up around it.\n2 to 5 s: The grill launches the patty into the air. In slow rotation all layers fly in from the sides and spin around it: a toasted sesame bun, melting cheddar, tomato slices, wet lettuce, red onion rings, pickles, drops of sauce and water. The camera spirals up through the middle of the ring.\n5 to 7 s: Everything snaps together in one hard hit, from bottom to top, juice and crumbs blast outwards.\n7 to 8 s: The finished burger lands on dark stone and settles. Cheese runs down one side. Steam.\n\nSOUND. A violent sizzle, a whoosh of fire, wind and fluttering in the slow part, six fast wet slaps, one deep thud, soft sizzling. No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "A burger builds itself in the air over a fire and lands in one hit.",
     "order": 1
@@ -744,7 +744,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/promo-storm-can-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/promo-storm-can-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/promo-storm-can.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/promo-storm-can-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/promo-storm-can-360.webp",
     "prompt": "STYLE. A high-end drink commercial, photoreal, black studio that turns into a storm, hard rim light, high-speed camera, macro lens.\n\nPRODUCT. One slim matte violet drink can with a plain silver lightning bolt and no text, covered in cold drops.\n\nACTION, one continuous shot.\n0 to 2 s: The can stands on a black mirror of water. A thumb-sized drop runs down. Thunder. The camera pushes in fast.\n2 to 4 s: A real lightning bolt strikes the can from above. A ring of water blasts outward, violet electricity crawls over the metal.\n4 to 7 s: The can shoots up into the air, spins, and the liquid bursts out in a giant spiral that turns into a storm cloud with lightning inside. The camera spirals up around it.\n7 to 8 s: The can drops, a real hand catches it hard in front of the lens, water flies off, the tab cracks open with a hiss.\n\nSOUND. Thunder, a violent electric crack, rushing liquid, wind, a hard slap of a hand on metal, and the crisp hiss of the tab. No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "Lightning strikes a drink can. The liquid turns into a storm and a hand catches the can.",
     "order": 2
@@ -763,7 +763,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v5/promo-lava-run-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v5/promo-lava-run-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v5/promo-lava-run.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v5/promo-lava-run-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v5/promo-lava-run-360.webp",
     "prompt": "STYLE. A high-end sports commercial, one continuous extreme action shot, photoreal, hard light, deep contrast, high-speed camera feel with speed ramps, wide lens very low above the ground.\n\nPRODUCT. One pair of running shoes, bright orange knit upper, thick white foam sole, no logo.\n\nACTION.\n0 to 2 s: Macro: the sole slams onto wet black volcanic rock in front of the lens, the foam compresses, water explodes in a crown.\n2 to 5 s: The camera races backwards at ankle height in front of the runner, over a black lava field at dusk. With each step the rock cracks open and glowing lava bursts up behind her heels. Sparks fly over the lens.\n5 to 7 s: She jumps over a river of lava, the camera flies under her and looks up at the soles against an orange sky.\n7 to 8 s: She lands, one shoe stops dead in front of the lens, clean, steam around it.\n\nSOUND. Heavy fast footfalls like drums, rock cracking, a deep whoosh under the jump, one hard impact, then a hiss of steam. No on-screen text, no captions, no subtitles, no timestamp, no watermark, no logos, no brand names, no music.",
     "brief": "A runner crosses a lava field. The ground cracks and glows under every step.",
     "order": 3
@@ -782,7 +782,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/promo-bass-shockwave-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/promo-bass-shockwave-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/promo-bass-shockwave.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/promo-bass-shockwave-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/promo-bass-shockwave-360.webp",
     "prompt": "Headphones commercial, hyper-motion product film, photoreal. Continue exactly from the first frame. From the very first frame a deep bass pulse blasts out of the floating headphones: a visible ring-shaped shockwave ripples through the air across the room, the water in the glass on the table leaps up in a column, the magazines fly open and slide off the table, the floor lamp shade swings, the plant leaves whip back, the big window glass flexes. A second, bigger pulse throws magazine pages swirling into the air while the headphones hang perfectly still and sharp in the centre. Camera: slow push-in that shakes on each pulse. Sound: two huge sub-bass drops, rattling glass, flapping paper. No text.",
     "brief": "A headphones ad: a bass pulse from floating headphones sends a shockwave through a living room, water jumps, pages fly"
   },
@@ -800,7 +800,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/promo-can-ice-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/promo-can-ice-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/promo-can-ice.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/promo-can-ice-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/promo-can-ice-360.webp",
     "prompt": "Energy drink commercial, hyper-motion product film, photoreal, ultra sharp. Continue exactly from the first frame. From the very first frame white frost races up the violet can and a thick shell of clear ice grows over it with crackling sounds. Then the ice shell splits with bright lightning-shaped cracks and explodes outward in slow motion, shards and frozen droplets flying toward the camera, revealing the glistening ice-cold can with condensation running down the metal while cold mist swirls around it. The can's shape and lime lightning stripe never change. Camera: slow push in with a slight orbit. Sound: crackling ice, a sharp shatter, a fizzy hiss. No text.",
     "brief": "An energy drink ad: frost races up a violet can, an ice shell forms, cracks with lightning and explodes off the can"
   },
@@ -818,7 +818,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/promo-perfume-orbit-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/promo-perfume-orbit-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/promo-perfume-orbit.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/promo-perfume-orbit-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/promo-perfume-orbit-360.webp",
     "prompt": "Luxury perfume commercial, hyper-motion product film, photoreal, ultra sharp. Continue exactly from the first frame. From the very first frame the ribbon of glowing amber liquid whips around the crystal bottle in a fast spiral while the camera orbits half way around the bottle. A second wave of liquid erupts up from the black plinth in a crown splash, golden droplets fly toward the lens in slow motion, catching the warm light. The liquid ribbons collapse back down and the bottle stands gleaming and still, one last drop falls from the cap. The bottle shape and cap never change. Sound: a liquid whoosh, a deep bass hit, a crystal chime. No text.",
     "brief": "A hyper-motion perfume ad: amber liquid spirals around a crystal bottle, erupts in a crown splash, and the camera ends on the cap"
   },
@@ -836,7 +836,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/promo-sneaker-shatter-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/promo-sneaker-shatter-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/promo-sneaker-shatter.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/promo-sneaker-shatter-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/promo-sneaker-shatter-360.webp",
     "prompt": "Sneaker launch commercial, hyper-motion product film, photoreal, ultra sharp. Continue exactly from the first frame. From the very first frame the floating sneaker bursts apart into an exploded view: the orange foam midsole, the outsole, the white knit upper, the laces, the black heel counter and the insole fly apart in slow motion into dozens of floating pieces, spinning, with streaks of orange light between them. Then, in a fraction of a second, every piece snaps back together into the complete sneaker with a punchy impact flash, and the finished shoe turns once in the air. Camera: slow orbit. Sound: a glassy burst, a whoosh, a hard snap-back hit. No text, no letters on the shoe.",
     "brief": "A sneaker launch ad: the shoe bursts into an exploded view of every layer, then snaps back together"
   },
@@ -854,7 +854,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/exp-camera-moves-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/exp-camera-moves-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/exp-camera-moves.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/exp-camera-moves-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/exp-camera-moves-360.webp",
     "prompt": "Voice-over (elevenlabs/eleven-v4):\n[excited] Your shots look boring? Steal these three moves.\nOne: the dolly zoom. Push in, zoom out, and the whole world stretches.\nTwo: the whip pan. Snap the camera so fast, the blur becomes the cut.\nThree: the low orbit. Get low, circle your subject, and they look like a hero.\nUse all three, and your phone shoots like a movie.\n\nShots:\n- Low-angle orbit hero shot, vertical 9:16, cinematic night. The camera sits just above the wet asphalt, looking up at a young woman with a short glossy black bob and a bright red glossy raincoat standing in a rain-soaked neon city street, and sweeps fast in a smooth half circle around her from her side to her front. The neon buildings and falling rain rotate behind her, puddles flash with magenta and cyan reflections in the foreground. She slowly lifts her chin and looks down into the lens like a hero. Smooth, fast, continuous motion, anamorphic film look.\n- Hitchcock dolly zoom, the vertigo effect, vertical 9:16, cinematic night, photoreal. A young woman with a short glossy black bob, a bright red glossy raincoat and white sneakers stands perfectly still in the centre of a long rain-soaked neon city street, puddles reflecting magenta and cyan light, and stares into the lens. From the very first frame the camera dollies forward toward her while the lens zooms out at the same speed: she stays exactly the same size and position in the frame the whole time, while the street, buildings and neon lights behind her stretch wider and rush away into the distance, the perspective warping dramatically. Rain falls. One continuous shot, no cuts. No text.\n- Whip pan, vertical 9:16, cinematic night. Start on a young woman with a short glossy black bob and a bright red glossy raincoat standing under a glowing neon awning on a rain-soaked city street. After one second the camera whips violently to the right, a fast snap pan with heavy horizontal motion blur streaking all the neon lights, and lands sharp on a yellow taxi splashing through a big puddle, water spraying toward the lens. Fast, kinetic, handheld energy. Magenta and cyan neon, rain, anamorphic film look.",
     "brief": "A 20-second explainer: 3 camera moves that make any shot cinematic, each move shown on screen, fast cuts and bold captions"
   },
@@ -872,7 +872,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/exp-cold-phone-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/exp-cold-phone-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/exp-cold-phone.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/exp-cold-phone-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/exp-cold-phone-360.webp",
     "prompt": "Voice-over (elevenlabs/eleven-v4):\n[excited] Your phone isn't broken. It's freezing.\nAt minus ten, a battery at thirty percent can just... die.\nInside, lithium ions swim through a liquid. Cold makes that liquid thick, like honey.\nThe ions crawl, the voltage drops, and your phone thinks it's empty.\nThe fix? Keep it in an inside pocket, close to your body.\nWarm it up, and your charge comes back.\n\nShots:\n- Vertical 9:16 extreme macro shot at night. A black smartphone lies face up in fresh powder snow under cold blue moonlight. From the very first frame white frost crystals race across its glass screen in fast fractal patterns, branching and spreading edge to edge, snowflakes landing and sparkling. Slow push in. Photoreal. The screen shows nothing: no text, no icons, no numbers.\n- Vertical 9:16 wide shot from a chairlift seat climbing into a howling mountain blizzard at dusk, the empty chairs ahead swinging in the wind, snow blasting sideways past the lens, ice on the steel cable, the camera shaking in the gusts. Photoreal, cold blue light. No text, no people's faces.\n- Vertical 9:16 close shot over the shoulder of a skier in a red ski jacket and thick black gloves on a chairlift in a snowstorm, snow whipping sideways past the camera. The gloved hand holds up a smartphone with a bright plain white glowing screen; suddenly the screen dies and goes completely black; the skier shakes the phone hard. Handheld, photoreal. No text, no icons, no numbers on the screen.\n- Vertical 9:16 abstract macro science visual, photoreal. Hundreds of glowing electric-blue particles stream fast and energetically through a clear liquid channel between two polished metal plates, swirling and flashing, little sparks of light, deep black background, fast camera glide along the channel. No text.\n- Vertical 9:16 macro shot, photoreal. Thick golden honey pours slowly and folds onto itself in heavy ribbons, cold blue light, white frost crystals growing over its surface, tiny glowing blue particles trapped inside the honey barely moving. Slow push in. No text.\n- Vertical 9:16 abstract macro, photoreal. Glowing blue particles in a thick icy gel slow down to a crawl and dim out one by one, frost creeping across the frame from the edges, the light fading until the frame is almost dark. Slow push in. No text.\n- Vertical 9:16 close-up, snow falling, warm evening light. A gloved hand slides a black smartphone into the inside chest pocket of an open orange puffer jacket, then pulls the zip up fast. Handheld, photoreal, natural hand movement. No text.\n- Vertical 9:16 close-up, cosy warm golden light, snowflakes drifting. Two bare hands cup a black smartphone close to the chest; the screen wakes up and glows bright plain warm white, lighting the fingers, breath vapour curling past, a few snowflakes melt on the glass. Slow push in, photoreal. No text, no icons, no numbers on the screen.",
     "brief": "A 20-second explainer: why your phone dies in the cold, with fast visuals, bold captions and the fix at the end"
   },
@@ -890,7 +890,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-3d-figure-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-3d-figure-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-3d-figure.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-3d-figure-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-3d-figure-360.webp",
     "prompt": "The camera starts on the skateboarder. At 1 s the skateboarder shrinks and turns into a glossy collectible figure, about 20 cm tall, on a round clear base on a desk. The camera slowly pushes in, a box with the same figure stands behind it. Soft desk lamp light.",
     "brief": "3D figure effect on one photo: a young woman skateboarder in a mustard yellow jacket and beanie posing with her skateboard on a city street"
   },
@@ -908,7 +908,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-aerial-pullback-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-aerial-pullback-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-aerial-pullback.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-aerial-pullback-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-aerial-pullback-360.webp",
     "prompt": "A lone surfer in a red wetsuit rides the curl of a turquoise wave. The camera rises and flies back to reveal the whole coastline from high above: green cliffs, white surf lines and a tiny lighthouse on the point.\nSound: Crashing surf and wind.\nCamera: An aerial pullback: starting close on the subject, the camera flies backward and upward in one smooth move, the subject shrinks and the landscape opens out until the shot ends in a high wide view.",
     "brief": "A lone surfer in a red wetsuit rides the curl of a turquoise wave. Camera: Aerial pullback."
   },
@@ -926,7 +926,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-arc-shot-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-arc-shot-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-arc-shot.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-arc-shot-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-arc-shot-360.webp",
     "prompt": "A chef in a white jacket caramelises the top of a creme brulee with a blue torch flame on a dark marble counter, the sugar bubbling and turning amber.\nSound: A torch hiss and the crackle of sugar.\nCamera: An arc shot: the camera moves in a quarter circle around the subject at eye level, starting from the side and ending in front of them, at the same distance the whole way.",
     "brief": "A chef in a white jacket caramelises the top of a creme brulee with a blue torch flame on a dark marble counter, the sugar bubbling and turning amber. Camera: Arc shot."
   },
@@ -944,7 +944,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-barrel-roll-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-barrel-roll-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-barrel-roll.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-barrel-roll-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-barrel-roll-360.webp",
     "prompt": "A fast first-person flight low over a golden wheat field toward a lone red barn at sunset, wheat rushing just below the lens.\nSound: Rushing wind.\nCamera: A barrel roll: the camera moves forward and rolls a full 360 degrees around its lens axis, the horizon turns all the way round once at a steady speed and ends level.",
     "brief": "A fast first-person flight low over a golden wheat field toward a lone red barn at sunset, wheat rushing just below the lens. Camera: Barrel roll."
   },
@@ -962,7 +962,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-360.webp",
     "prompt": "A street dancer in a yellow jacket leaps high over a fountain in a sunny plaza. At the top of the jump time freezes: he hangs in mid-air with his legs tucked, and hundreds of water drops and splashes hang still around him, glittering in the sun.\nSound: A deep slow-motion whoosh.\nCamera: Bullet time: the action freezes in mid-air at its peak while the camera sweeps smoothly in a half circle around the subject, dust and drops hang still in the air, then time snaps back to normal speed.",
     "brief": "A street dancer in a yellow jacket leaps high over a fountain in a sunny plaza. Camera: Bullet time."
   },
@@ -980,7 +980,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-scene-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-scene-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-scene.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-scene-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-bullet-time-scene-360.webp",
     "prompt": "The woman in the black jacket hangs frozen in mid-air mid-kick in the rainy neon alley, rain drops hang still around her, then she lands as time returns.\nCamera: Bullet time: the action freezes in mid-air at its peak while the camera sweeps smoothly in a half circle around the subject, dust and drops hang still in the air, then time snaps back to normal speed. Time freezes at the peak of the action while the camera keeps moving, then snaps back to speed.",
     "brief": "A woman in a black jacket mid-kick in a rainy neon alley, frozen while the camera circles."
   },
@@ -998,7 +998,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-claymation-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-claymation-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-claymation.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-claymation-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-claymation-360.webp",
     "prompt": "At 0 s the photo turns into stop-motion claymation: the baker and everything around them become plasticine with visible thumbprints. the baker waves and smiles with slightly jerky frame-by-frame motion on a tiny handmade set. Soft tabletop light.",
     "brief": "Claymation effect on one photo: a cheerful older man with a grey moustache in a blue apron holding a loaf of bread in a small bakery"
   },
@@ -1016,7 +1016,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-comic-book-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-comic-book-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-comic-book.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-comic-book-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-comic-book-360.webp",
     "prompt": "At 0 s the photo turns into a bold comic book panel: thick ink lines, halftone dots, flat bright colours. the woman in the red bomber jacket strikes an action pose, speed lines burst behind them and a blank speech bubble pops in. Punchy whoosh.",
     "brief": "Comic book effect on one photo: a young woman in a red bomber jacket leaping between two rooftops at dusk"
   },
@@ -1034,7 +1034,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-down-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-down-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-down.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-down-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-down-360.webp",
     "prompt": "A starry night sky over a pine forest. The camera descends past the dark treetops to a glowing campfire in a clearing, where four friends in warm jackets laugh around the fire.\nSound: Crackling fire and soft laughter.\nCamera: A crane down: the camera starts high above the scene looking down and descends smoothly in an arc to eye level, ending in a medium shot of the subject.",
     "brief": "A starry night sky over a pine forest. Camera: Crane down."
   },
@@ -1052,7 +1052,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-up-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-up-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-up.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-up-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crane-up-360.webp",
     "prompt": "A street food vendor flips skewers over a flaming charcoal grill on a busy night street, smoke and sparks rising. The camera rises past string lights and lit windows to reveal a glittering city skyline at dusk. No signs, no text.\nSound: Sizzling grill and street bustle that fades as the camera rises.\nCamera: A crane up: the camera rises straight up smoothly from eye level to high above the street, ending on the wide view.",
     "brief": "A street food vendor flips skewers over a flaming charcoal grill on a busy night street, smoke and sparks rising. Camera: Crane up."
   },
@@ -1070,7 +1070,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crash-zoom-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crash-zoom-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crash-zoom.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crash-zoom-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-crash-zoom-360.webp",
     "prompt": "A cowboy in a dusty hat stands alone at the far end of an empty desert town street at noon, hand near his holster. At 1 s the shot snaps in to his narrowed eyes.\nSound: A sharp whoosh and a hit at the zoom.\nCamera: A sudden crash zoom: the lens snaps from a wide view to a tight close-up on the key moment in less than half a second, as if the operator was surprised, then holds with a small jolt.",
     "brief": "A cowboy in a dusty hat stands alone at the far end of an empty desert town street at noon, hand near his holster. Camera: Crash zoom."
   },
@@ -1088,7 +1088,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-disintegrate-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-disintegrate-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-disintegrate.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-disintegrate-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-disintegrate-360.webp",
     "prompt": "The camera holds still on the man in the black leather jacket. At 1 s the edges of the man in the black leather jacket start to crack into fine grey ash. From 2 s the ash lifts away in the wind, piece by piece, from the shoulders down, until nothing is left at 4 s. The background stays sharp and still. Soft wind sound, dry crackle.",
     "brief": "Disintegrate effect on one photo: a young man in a black leather jacket standing in the middle of an empty city street at golden hour"
   },
@@ -1106,7 +1106,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dolly-zoom-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dolly-zoom-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dolly-zoom.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dolly-zoom-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dolly-zoom-360.webp",
     "prompt": "A young chef in a white jacket stands still in the exact centre of a long narrow night market street, food stalls with red lanterns and steam on both sides running to a bright gate far behind him. He stares into the lens in shock and does not move. Cinematic, sharp.\nSound: A low rising drone.\nCamera: A dolly zoom: the camera tracks backward while the lens zooms in, so the subject keeps the same size in frame while the background stretches and warps behind them.",
     "brief": "A young chef in a white jacket stands still in the centre of a long night market street. Camera: Dolly zoom."
   },
@@ -1124,7 +1124,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-doorbell-cam-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-doorbell-cam-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-doorbell-cam.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-doorbell-cam-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-doorbell-cam-360.webp",
     "prompt": "Doorbell camera footage: a fisheye view from a front door at night, a porch light, a timestamp in the corner. a brown bear from the reference picture walks up the path and rings the bell and does a little dance. Slight compression, low frame rate. A tinny doorbell chime.",
     "brief": "Doorbell cam effect on one photo: fisheye doorbell camera view of a front porch at dusk"
   },
@@ -1142,7 +1142,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dutch-angle-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dutch-angle-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dutch-angle.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dutch-angle-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-dutch-angle-360.webp",
     "prompt": "A detective in a trench coat and hat stands in a rain-soaked alley at night under a flickering green light, steam rising from a grate. The whole frame is strongly tilted from the first frame: the walls, the door frames and the horizon all lean at about 25 degrees. He turns his head slowly toward a sound.\nSound: Rain, a dripping pipe, a low tense hum.\nCamera: A dutch angle: the camera is rolled about 25 degrees so the horizon tilts, and it slowly rolls a few degrees more during the shot, so the scene feels tense and off balance.",
     "brief": "A detective in a trench coat and hat stands in a rain-soaked alley at night under a flickering green light, steam rising from a grate. Camera: Dutch angle."
   },
@@ -1160,7 +1160,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-earth-zoom-out-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-earth-zoom-out-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-earth-zoom-out.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-earth-zoom-out-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-earth-zoom-out-360.webp",
     "prompt": "The camera starts close on the woman in the red jacket and pulls straight up and away very fast: the street, the city, the coast, the clouds, then the whole Earth turning in black space, all in one smooth move. Rising whoosh and a deep calm tone at the end.",
     "brief": "Earth zoom out effect on one photo: top-down photo of a young woman in a red jacket lying on her back on a green rooftop lawn in a city"
   },
@@ -1178,7 +1178,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-explode-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-explode-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-explode.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-explode-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-explode-360.webp",
     "prompt": "The camera holds on the red alarm clock. At 1 s cracks of bright light run across the red alarm clock. At 1.5 s the red alarm clock bursts into thousands of colourful pieces that fly toward the camera in slow motion, then drift and settle. The background stays the same. A deep boom, then soft tinkling.",
     "brief": "Explode effect on one photo: product photo of a glossy red alarm clock with two bells"
   },
@@ -1196,7 +1196,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eye-portal-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eye-portal-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eye-portal.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eye-portal-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eye-portal-360.webp",
     "prompt": "The camera starts on the face in the photo and pushes in fast to one eye, into the iris, the pupil fills the frame and the camera flies through it into a glowing galaxy of stars. One smooth continuous move. A rising whoosh.",
     "brief": "Eye portal effect on one photo: extreme close-up photo of a man's hazel eye with long lashes"
   },
@@ -1214,7 +1214,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eyes-in-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eyes-in-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eyes-in.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eyes-in-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-eyes-in-360.webp",
     "prompt": "A close-up of a young woman's face, her bright green eyes wide open, soft light. Every fleck of the iris is sharp, and a tiny starry galaxy glows in the reflection of her pupil.\nSound: A deep swelling whoosh.\nCamera: The camera pushes fast and straight into the subject's eye, from a close-up of the face to an extreme macro of the iris that fills the frame, the pupil grows dark and the shot ends inside it.",
     "brief": "A close-up of a young woman's face, her bright green eyes wide open, soft light. Camera: Eyes in."
   },
@@ -1232,7 +1232,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-fpv-drone-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-fpv-drone-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-fpv-drone.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-fpv-drone-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-fpv-drone-360.webp",
     "prompt": "A first-person drone flight at high speed, low over a turquoise river in a narrow red-rock canyon: skimming the water, banking hard around a bend, then diving down over the edge of a roaring waterfall into the misty pool below.\nSound: Rushing wind and water, a drone whine.\nCamera: An fpv drone shot: the camera flies fast and low through the scene, dives over an edge, banks hard around obstacles and skims past surfaces with a slight fisheye look, never stopping.",
     "brief": "A first-person drone flight at high speed, low over a turquoise river in a narrow red-rock canyon: skimming the water, banking hard around a bend, then diving down over the edge of a roaring waterfall into the misty pool below. Camera: FPV drone."
   },
@@ -1250,7 +1250,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-freeze-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-freeze-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-freeze.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-freeze-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-freeze-360.webp",
     "prompt": "The camera holds on the woman in the cream coat. At 1 s frost spreads over the woman in the cream coat from the feet up, white crystals grow fast. At 3 s the woman in the cream coat is a clear blue ice statue, cold mist rolls off it and small icicles hang down. Crackling ice sounds.",
     "brief": "Freeze effect on one photo: a young woman in a cream wool coat standing in a snowy pine forest"
   },
@@ -1268,7 +1268,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-giant-product-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-giant-product-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-giant-product.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-giant-product-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-giant-product-360.webp",
     "prompt": "A wide cinematic shot of the teal water bottle with a bamboo lid from the reference picture, giant, 50 metres tall, standing in a busy city square at golden hour. Same shape and colours. People and cars look tiny around it. The camera cranes up slowly from street level to its top. Crowd sounds and a deep swell.",
     "brief": "Giant product effect: a teal water bottle 50 metres tall in a city square."
   },
@@ -1286,7 +1286,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hand-drawn-anime-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hand-drawn-anime-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hand-drawn-anime.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hand-drawn-anime-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hand-drawn-anime-360.webp",
     "prompt": "At 0 s the photo turns into a hand-painted 2D anime scene: soft watercolour backgrounds, clean ink lines, warm light. the girl looks around and smiles, hair moving in a gentle breeze, clouds drift slowly in a bright sky. Soft wind and birds.",
     "brief": "Hand-drawn anime effect on one photo: a teenage girl with a short black bob and a school blazer standing on a train platform at sunset"
   },
@@ -1304,7 +1304,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hero-low-angle-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hero-low-angle-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hero-low-angle.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hero-low-angle-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hero-low-angle-360.webp",
     "prompt": "A firefighter in full gear and helmet stands tall among thick smoke and floating orange embers, holding an axe at her side, a burning building behind, the low sun breaking through the haze.\nSound: Roaring fire and heavy boots.\nCamera: A hero low angle: the camera sits low near the ground and looks up at the subject, then pushes in slowly and rises a little as the subject stands tall against the sky, ending on a powerful close shot.",
     "brief": "A firefighter in full gear and helmet stands tall among thick smoke and floating orange embers, holding an axe at her side, a burning building behind, the low sun breaking through the haze. Camera: Hero low angle."
   },
@@ -1322,7 +1322,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hyperlapse-b-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hyperlapse-b-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hyperlapse-b.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hyperlapse-b-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-hyperlapse-b-360.webp",
     "prompt": "A hyperlapse moving forward along a wide city avenue from sunset into night: crowds blur into streaks, cars draw red and white light trails, clouds race over the towers and the windows light up one by one. No signs, no text.\nSound: A rhythmic ticking city pulse.\nCamera: A hyperlapse: the camera moves forward steadily through the place while time runs very fast, people and cars streak past, clouds race and the light changes, with small jumps between frames.",
     "brief": "A city avenue at dusk, the camera moves fast through traffic and lights. Camera: Hyperlapse."
   },
@@ -1340,7 +1340,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-inflate-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-inflate-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-inflate.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-inflate-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-inflate-360.webp",
     "prompt": "The camera holds on the ginger cat. At 1 s the ginger cat starts to puff up like a balloon, round and shiny, still the same colours. At 3 s the round shape lifts off the ground and floats up out of the top of the frame. Rubbery squeaks and a soft whoosh.",
     "brief": "Inflate effect on one photo: a fluffy ginger cat sitting on a green velvet sofa in a bright living room"
   },
@@ -1358,7 +1358,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-levitate-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-levitate-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-levitate.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-levitate-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-levitate-360.webp",
     "prompt": "The camera holds still on the woman in the white dress. At 1 s the woman in the white dress slowly rises off the ground, feet and shadow separate, dust and small stones lift with them. At 3 s the woman in the white dress floats half a metre in the air, turning a little, calm. A low hum.",
     "brief": "Levitate effect on one photo: a young woman in a flowing white linen dress standing in a golden sunflower field at sunset"
   },
@@ -1376,7 +1376,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-melt-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-melt-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-melt.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-melt-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-melt-360.webp",
     "prompt": "The camera holds still on the man in the white suit. At 1 s the man in the white suit starts to soften and sag like warm wax. From 2 s the shape slides down and pools on the floor in a thick glossy puddle that keeps the colours of the man in the white suit. At 4.5 s only the puddle is left. Slow wet dripping sounds.",
     "brief": "Melt effect on one photo: a man in a crisp white suit sitting upright on a park bench on a blazing hot summer day"
   },
@@ -1394,7 +1394,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-news-report-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-news-report-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-news-report.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-news-report-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-news-report-360.webp",
     "prompt": "A TV news report: a reporter in a smart coat, who looks like the person in the reference picture if there is one, stands outside a town hall with a microphone and speaks to the camera: \"Breaking news. A pumpkin in this town is now bigger than a car.\" A lower-third bar at the bottom, steady tripod shot, daylight. Clear voice, light wind.",
     "brief": "News report effect on one photo: a news reporter"
   },
@@ -1412,7 +1412,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-orbit-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-orbit-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-orbit.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-orbit-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-orbit-360.webp",
     "prompt": "A shiny vintage red motorcycle stands alone on a white salt flat at sunset, mountains far behind. As the camera circles, the front wheel, the side with the chrome engine and then the back of the motorcycle come into view.\nSound: Soft wind.\nCamera: A slow smooth orbit around the subject at chest height, the camera circles about half way round at an even speed and keeps the subject in the centre while the background turns behind them.",
     "brief": "A shiny vintage red motorcycle stands alone on a white salt flat at sunset, mountains far behind. Camera: Orbit."
   },
@@ -1430,7 +1430,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-overhead-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-overhead-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-overhead.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-overhead-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-overhead-360.webp",
     "prompt": "A swimmer in a red cap glides across a bright turquoise pool, seen from straight above, lane ropes and sunlight ripples sharp on the water, her shadow on the tiled floor.\nSound: Water splashes and a calm echo.\nCamera: An overhead shot: the camera looks straight down from directly above the subject, the frame is flat like a map, and the camera turns slowly through a quarter turn as it holds.",
     "brief": "A swimmer in a red cap glides across a bright turquoise pool, seen from straight above, lane ropes and sunlight ripples sharp on the water, her shadow on the tiled floor. Camera: Overhead."
   },
@@ -1448,7 +1448,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-plushie-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-plushie-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-plushie.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-plushie-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-plushie-360.webp",
     "prompt": "The camera holds on the corgi. At 1 s soft fabric spreads over the corgi, with stitched seams and button eyes. At 3 s the corgi is a cute plush toy on the same spot, it gives a small squishy bounce. Soft squeak.",
     "brief": "Plushie effect on one photo: a corgi puppy sitting on a white bed"
   },
@@ -1466,7 +1466,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-pull-out-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-pull-out-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-pull-out.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-pull-out-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-pull-out-360.webp",
     "prompt": "A close-up of a young man in a white shirt, eyes closed, lit by one spotlight. As the camera pulls back he is revealed standing alone in the middle of a vast, empty opera house stage, rows of red velvet seats and gold balconies all around.\nSound: A single echoing piano note in a large hall.\nCamera: A pull-out: the camera starts on a close-up and moves straight backward at a steady pace, revealing more and more of the space around the subject.",
     "brief": "A close-up of a young man in a white shirt, eyes closed, lit by one spotlight. Camera: Pull out."
   },
@@ -1484,7 +1484,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-push-in-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-push-in-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-push-in.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-push-in-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-push-in-360.webp",
     "prompt": "An old chess player with a white beard sits alone at a stone table in a night park under one warm street lamp. He studies the board, then slowly raises his eyes to the lens.\nSound: Quiet night ambience, a distant tense string note.\nCamera: A push-in: the camera moves straight forward at a steady pace from a wide shot to a close-up of the face.",
     "brief": "An old chess player with a white beard sits alone at a stone table in a night park under one warm street lamp. Camera: Push in."
   },
@@ -1502,7 +1502,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-rack-focus-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-rack-focus-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-rack-focus.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-rack-focus-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-rack-focus-360.webp",
     "prompt": "Big raindrops run down a cafe window in the foreground, sharp. Behind the glass a woman in a yellow raincoat waits on a rainy street, a soft blur. At 2 s the focus moves to her face and she turns to look in, while the drops melt into a blur.\nSound: Rain on glass.\nCamera: A rack focus: the camera stays still with a shallow depth of field, focus starts sharp on an object in the foreground, then shifts smoothly to the subject in the background, which turns sharp while the foreground blurs.",
     "brief": "Big raindrops run down a cafe window in the foreground, sharp. Camera: Rack focus."
   },
@@ -1520,7 +1520,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-robo-arm-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-robo-arm-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-robo-arm.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-robo-arm-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-robo-arm-360.webp",
     "prompt": "A plain glass bottle of bright orange soda with no label bursts up through a splash of orange liquid and ice cubes on a glossy black studio set, every drop sharp. No text, no logo.\nSound: A fizzing splash and clinking ice.\nCamera: A robotic arm camera move: the camera whips in fast and close to the subject, stops dead, then swings in a tight arc to a new angle and stops again, every move precise and perfectly smooth like a motion control rig.",
     "brief": "A plain glass bottle of bright orange soda with no label bursts up through a splash of orange liquid and ice cubes on a glossy black studio set, every drop sharp. Camera: Robo arm."
   },
@@ -1538,7 +1538,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-security-cam-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-security-cam-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-security-cam.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-security-cam-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-security-cam-360.webp",
     "prompt": "Night footage from a fixed security camera high in a corner, black and white with an infrared glow, wide lens, a timestamp in the corner. a raccoon from the reference picture grabs a slice of pizza off the counter, eats it fast and looks up at the camera. Low frame rate, grainy, nobody else around. Faint room hum.",
     "brief": "Security cam effect on one photo: A grainy black and white high-angle security camera view of a small corner shop at night"
   },
@@ -1556,7 +1556,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-set-on-fire-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-set-on-fire-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-set-on-fire.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-set-on-fire-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-set-on-fire-360.webp",
     "prompt": "The camera holds on the white sneaker. At 1 s small orange flames appear around the edges of the white sneaker without harming them. From 2 s the flames grow into a bright ring of fire that lights the whole scene warm orange, sparks rise into the air. the white sneaker stays calm and unhurt. Roaring fire, crackle.",
     "brief": "Set on fire effect on one photo: product photo of a plain white leather sneaker with no logo standing on a black stone pedestal in a dark studio"
   },
@@ -1574,7 +1574,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-shatter-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-shatter-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-shatter.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-shatter-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-shatter-360.webp",
     "prompt": "The camera holds on the man in the grey hoodie. At 1 s a crack runs across the man in the grey hoodie like glass. At 2 s the man in the grey hoodie shatters into sharp glass shards that fly out in slow motion and catch the light, then fall to the floor. Loud glass break, tinkling shards.",
     "brief": "Shatter effect on one photo: a man in a grey hoodie standing in an empty white gallery room"
   },
@@ -1592,7 +1592,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-snorricam-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-snorricam-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-snorricam.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-snorricam-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-snorricam-360.webp",
     "prompt": "A dazed young man in a green hoodie stumbles through a crowded night market full of hanging lanterns. His face stays locked in the centre of the frame while the lanterns and crowd behind him sway and swing.\nSound: Muffled crowd noise and a heavy heartbeat.\nCamera: A snorricam shot: the camera is rigged to the subject's body and points at their face, so the face stays locked in the centre of the frame while the background lurches and swings around them as they move.",
     "brief": "A dazed young man in a green hoodie stumbles through a crowded night market full of hanging lanterns. Camera: Snorricam."
   },
@@ -1610,7 +1610,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-street-interview-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-street-interview-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-street-interview.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-street-interview-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-street-interview-360.webp",
     "prompt": "A street interview filmed on a phone on a busy city pavement in the day. A hand holds a microphone toward a passer-by, who looks like the person in the reference picture if there is one. The interviewer asks: \"What is the best advice you ever got?\" The passer-by looks at the camera and answers: \"Never trust a cat with a plan.\" Natural city sounds, real voices.",
     "brief": "Street interview effect on one photo: a cheerful woman in her 60s with silver hair and a green scarf on a busy city sidewalk"
   },
@@ -1628,7 +1628,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-through-object-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-through-object-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-through-object.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-through-object-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-through-object-360.webp",
     "prompt": "A snowy log cabin at night with one small round window glowing gold. The camera flies toward the window, through the glass, and into a warm room where an old man in a red sweater reads by a crackling fireplace.\nSound: Winter wind that turns into the crackle of a fire.\nCamera: The camera moves forward through a small opening such as a keyhole, a window, a gap in the leaves or a crack in a wall, the edges fill the frame for a moment, then the camera comes out on the other side into the scene.",
     "brief": "A snowy log cabin at night with one small round window glowing gold. Camera: Through object."
   },
@@ -1646,7 +1646,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tilt-up-reveal-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tilt-up-reveal-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tilt-up-reveal.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tilt-up-reveal-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tilt-up-reveal-360.webp",
     "prompt": "Worn leather boots of a hiker stand on a rock ledge. The camera tilts up past her red backpack and her face to reveal an enormous snowy mountain peak rising high above her in morning light.\nSound: Mountain wind and a distant eagle cry.\nCamera: A tilt up reveal: the camera stays in place and tilts slowly upward, starting on the feet of the subject or the base of a building, and reveals it up to the face or the top, ending there.",
     "brief": "Worn leather boots of a hiker stand on a rock ledge. Camera: Tilt up reveal."
   },
@@ -1664,7 +1664,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tiny-me-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tiny-me-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tiny-me.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tiny-me-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tiny-me-360.webp",
     "prompt": "A real phone video of a tiny version of the young man with curly hair in the striped t-shirt from the reference picture, 5 cm tall, standing on the rim of a coffee cup on a café table. Same face, hair and clothes. At 1 s he waves at the camera, at 3 s he sits down on the rim and swings his legs. Real light and shadows, a blurry café behind. Café sounds.",
     "brief": "Tiny me effect: a 5 cm tall young man waves on the rim of a coffee cup."
   },
@@ -1682,7 +1682,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tracking-shot-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tracking-shot-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tracking-shot.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tracking-shot-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-tracking-shot-360.webp",
     "prompt": "A woman in a long red coat walks away from the camera down a misty autumn avenue lined with tall golden trees, leaves falling around her and drifting across the path.\nSound: Footsteps on dry leaves and a soft breeze.\nCamera: A tracking shot: the camera follows the walking subject from behind at the same speed and distance, smooth and steady, while the place moves past around them.",
     "brief": "A woman in a long red coat walks away from the camera down a misty autumn avenue lined with tall golden trees, leaves falling around her and drifting across the path. Camera: Tracking shot."
   },
@@ -1700,7 +1700,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-transformation-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-transformation-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-transformation.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-transformation-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-transformation-360.webp",
     "prompt": "The camera holds on the man. At 1 s the man spins once on the spot and a swirl of light wraps around them. At 2.5 s the light bursts away and the man is now a knight in shining silver armour, same face, a proud pose. Whoosh, then a deep impact hit.",
     "brief": "Transformation effect on one photo: a young man in a plain grey t-shirt standing in an empty warehouse with light beams"
   },
@@ -1718,7 +1718,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-turn-to-gold-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-turn-to-gold-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-turn-to-gold.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-turn-to-gold-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-turn-to-gold-360.webp",
     "prompt": "The camera holds on the woman. At 1 s a gold shine starts at the top of the woman and flows down over the whole surface like liquid metal. At 3.5 s the woman is a polished solid gold statue that reflects the room, a slow glint passes across it. A bright metallic chime.",
     "brief": "Turn to gold effect on one photo: portrait photo of a woman in her 30s with dark curly hair and a black turtleneck against a deep green backdrop"
   },
@@ -1736,7 +1736,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/presets/preset-whip-pan-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/presets/preset-whip-pan-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/presets/preset-whip-pan.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-whip-pan-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/presets/preset-whip-pan-360.webp",
     "prompt": "A sunny stone plaza. On the left a street violinist in a black waistcoat plays; on the right, across the square, a little girl in a yellow dress spins and dances to the music.\nSound: Lively violin music and a fast whoosh at the pan.\nCamera: A whip pan: the camera holds on the violinist, then at 2 s swings very fast to the right with heavy horizontal motion blur and lands sharp on the dancing girl.",
     "brief": "A sunny stone plaza. Camera: Whip pan."
   },
@@ -1893,7 +1893,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/absolutely-right-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/absolutely-right-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/absolutely-right.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/absolutely-right-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/absolutely-right-360.webp",
     "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles.\nLocation: a real kitchen table in soft window daylight, a fruit bowl in the background.\n0-3 s: the real orange tabby cat stares straight into the phone camera and slowly pushes the full glass of water toward the table edge with its paw. Sunny-chan, the elegant girl with long straight orange hair, a cream flower hair ornament, a cream blouse and a long terracotta skirt, sits primly on the table sipping from her tiny teacup and calmly watches.\n3-5 s: the glass tips over the edge and falls out of frame; a loud glass shatter is heard off-screen. The cat looks pleased.\n5-10 s: Sunny-chan sets her teacup on its saucer, nods eagerly with sparkling eyes and says warmly: \"You're absolutely right!\" Then she politely claps her tiny hands toward the cat. The cat blinks slowly at her.\nSound: quiet kitchen ambience, a glass sliding on wood, the shatter, a short cat meow, her line, tiny claps.",
     "brief": "A real cat pushes a glass off the table and the orange mascot agrees: \"You're absolutely right!\"",
     "characters": [
@@ -1913,7 +1913,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/v4/anime2/bubble-tea.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/v4/anime2/bubble-tea-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v4/anime2/bubble-tea.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/bubble-tea-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/bubble-tea-360.webp",
     "prompt": "Mixed-media clip: real live-action smartphone footage of a real place, with small 3D chibi anime characters living in it. The characters stay stylized rendered anime for the whole clip, exactly as in the first frame (big glossy anime eyes, soft painterly shading, same hair, outfit and hair clip); they are never real humans. Everything else is real footage with real physics: the characters have weight, cast real shadows, and push, lift and hit real objects at their small scale. Nothing appears from nowhere. Voices: high, cute, child-like anime girl voices, clear and close to the mic. Real foley, crisp and loud. No music, no subtitles, no captions, no on-screen text, no logos.\nShot: one fixed phone shot at table height on a real cafe table by a sunny window, the real cup of bubble milk tea between the two characters. There are exactly two straws in the cup, one for each girl, as in the first frame.\n0-3 s: The blue whale girl: \"我先喝！\" The twin-tail girl: \"不行，是我的！\" They shove each other with their shoulders; the cup wobbles and the ice rattles.\n3-6 s: They both suck on their straws at the same time with all their might, cheeks puffed, a long loud slurping sound. The milk tea level drops fast.\n6-8 s: A loud empty gurgle: the cup is empty except for the black tapioca pearls at the bottom. Both freeze and slowly look down into the cup.\n8-10 s: One last tapioca pearl shoots up the twin-tail girl's straw and she catches it in her mouth. She chews smugly: \"やった～\". The blue girl stares at her, then bursts into fake crying: \"呜哇——！\"\nSound: cafe ambience, ice rattle, loud slurping, empty-cup gurgle, a small pop.\nNo character gains or loses parts: no extra tails, ears or wings.\n",
     "brief": "Two friends race to drink one bubble tea, and the last pearl decides who wins."
   },
@@ -1930,7 +1930,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/v4/anime2/cat-lesson.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/v4/anime2/cat-lesson-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v4/anime2/cat-lesson.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/cat-lesson-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/cat-lesson-360.webp",
     "prompt": "Mixed-media clip: real live-action smartphone footage of a real place, with small 3D chibi anime characters living in it. The characters stay stylized rendered anime for the whole clip, exactly as in the first frame (big glossy anime eyes, soft painterly shading, same hair, outfit and hair clip); they are never real humans. Everything else is real footage with real physics: the characters have weight, cast real shadows, and push, lift and hit real objects at their small scale. Nothing appears from nowhere. Voices: high, cute, child-like anime girl voices, clear and close to the mic. Real foley, crisp and loud. No music, no subtitles, no captions, no on-screen text, no logos.\nShot: one fixed shot at sofa-seat height, soft afternoon window light, the real orange tabby cat loafed on the sofa cushion between the two characters.\n0-3 s: The black-bob girl in the white shirt and tie raises one finger and lectures calmly: \"猫咪喜欢被摸下巴。\" The twin-tail girl nods eagerly and reaches out.\n3-6 s: The black-bob girl demonstrates and scratches the cat under the chin. The real cat opens its eyes, flattens its ears and gives her one quick soft paw swat. She tumbles backwards onto the soft cushion and bounces once, unhurt, her tie flipped over her face.\n6-8 s: The twin-tail girl gasps and covers her mouth: \"えっ？！\" The cat yawns widely.\n8-10 s: The cat stands up, steps over and flops down on top of the twin-tail girl, covering her completely except for her two long twin tails sticking out, which twitch. Muffled small voice from under the cat: \"……救命。\" The cat purrs loudly.\nSound: soft cushion thump, a short cat chirp, loud purring, room tone.\nNo character gains or loses parts: no extra tails, ears or wings.\n",
     "brief": "She explains how to pet a cat, gets swatted, and the cat lies down on her friend."
   },
@@ -1947,7 +1947,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/v4/anime2/pudding-pan.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/v4/anime2/pudding-pan-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v4/anime2/pudding-pan.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/pudding-pan-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/pudding-pan-360.webp",
     "prompt": "Mixed-media clip: real live-action smartphone footage of a real place, with small 3D chibi anime characters living in it. The characters stay stylized rendered anime for the whole clip, exactly as in the first frame (big glossy anime eyes, soft painterly shading, same hair, outfit and hair clip); they are never real humans. Everything else is real footage with real physics: the characters have weight, cast real shadows, and push, lift and hit real objects at their small scale. Nothing appears from nowhere. Voices: high, cute, child-like anime girl voices, clear and close to the mic. Real foley, crisp and loud. No music, no subtitles, no captions, no on-screen text, no logos.\nShot: one fixed shot, the phone lies propped on the real kitchen tile floor at night, low angle.\n0-2 s: The blue-haired whale girl glares at the silver-haired girl, who sits with caramel on her cheek next to an empty pudding cup. Blue girl, angry: \"我的布丁呢？\" Silver girl, avoiding her eyes: \"……不知道。\"\n2-6 s: The blue girl grabs the handle of the real black frying pan, swings it high up above her head so it is clearly in the air, and slams it down flat onto the tile floor with full force. She does this three times: up, BANG; up, BANG; up, BANG, about a second apart. Each hit makes the camera on the floor jump and shake hard, and the pan rings. The silver girl flinches at every bang.\n6-8 s: The silver girl throws both hands up and squeaks: \"是我吃的！是我吃的！\" Then a small cute hiccup: \"嗝！\"\n8-10 s: The blue girl stops, breathing hard, and slowly pushes the frying pan across the tiles to the silver girl's feet, and says, cold: \"洗碗。\" The silver girl salutes with a trembling hand: \"是！\"\nSound: fridge hum, heavy metallic pan slams ringing on tile, the pan scraping on tile.\nNo character gains or loses parts: no extra tails, ears or wings.\n",
     "brief": "She finds her pudding gone and slams a frying pan on the kitchen floor until her friend confesses."
   },
@@ -1964,7 +1964,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/v4/anime2/puddle-jump.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/v4/anime2/puddle-jump-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v4/anime2/puddle-jump.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/puddle-jump-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/puddle-jump-360.webp",
     "prompt": "Mixed-media clip: real live-action smartphone footage of a real place, with small 3D chibi anime characters living in it. The characters stay stylized rendered anime for the whole clip, exactly as in the first frame (big glossy anime eyes, soft painterly shading, same hair, outfit and hair clip); they are never real humans. Everything else is real footage with real physics: the characters have weight, cast real shadows, and push, lift and hit real objects at their small scale. Nothing appears from nowhere. Voices: high, cute, child-like anime girl voices, clear and close to the mic. Real foley, crisp and loud. No music, no subtitles, no captions, no on-screen text, no logos.\nShot: low handheld phone shot near the ground on a real rainy sidewalk, light rain falling, real raindrops rippling the puddle.\n0-3 s: The blue whale girl crouches at the edge of the puddle and grins at the camera: \"看好了！\" The orange-haired girl under her small clear umbrella shakes her head: \"不要……\"\n3-5 s: The blue girl jumps and lands with both feet in the middle of the puddle. Real-looking dirty rain water splashes up in a spray of droplets, not a solid crown, and flies sideways under the umbrella and soaks the orange-haired girl's face, hair and cardigan.\n5-7 s: The orange-haired girl stands dripping, hair flat and wet, completely silent, staring at the blue girl. The blue girl points and laughs: \"哈哈哈哈！\"\n7-10 s: A real car drives past on the road behind them through the water by the curb and throws a big real wave of spray over the blue girl. When it clears she stands soaked, mouth open, hair plastered down. The orange-haired girl, still dripping, gives one polite clap and says softly: \"嗯，扯平了。\"\nSound: steady rain, splashes, tire hiss on wet road, a big water spray.\nNo character gains or loses parts: no extra tails, ears or wings.\n",
     "brief": "She soaks her friend with a puddle jump, and a passing car soaks her back."
   },
@@ -1981,7 +1981,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/v4/anime2/robot-ride.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/v4/anime2/robot-ride-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v4/anime2/robot-ride.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/robot-ride-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/robot-ride-360.webp",
     "prompt": "Mixed-media clip: real live-action smartphone footage of a real place, with small 3D chibi anime characters living in it. The characters stay stylized rendered anime for the whole clip, exactly as in the first frame (big glossy anime eyes, soft painterly shading, same hair, outfit and hair clip); they are never real humans. Everything else is real footage with real physics: the characters have weight, cast real shadows, and push, lift and hit real objects at their small scale. Nothing appears from nowhere. Voices: high, cute, child-like anime girl voices, clear and close to the mic. Real foley, crisp and loud. No music, no subtitles, no captions, no on-screen text, no logos.\nShot: one fixed shot, the phone on the real wooden floor, low angle, morning daylight.\n0-3 s: The silver-haired girl sits on top of the real robot vacuum and points forward: \"冲啊！\" The robot vacuum starts with a beep and hums forward, its side brushes spinning. The orange-haired girl runs after it: \"停下！快停下！\"\n3-6 s: The robot vacuum bumps into the sofa leg, turns, bumps again and spins in place. The silver girl clings on, hair flying: \"哇啊啊啊！\"\n6-8 s: The robot vacuum makes a sudden turn and the silver girl slides off the back onto the wooden floor and rolls once, unhurt, dizzy.\n8-10 s: The robot vacuum stops right in front of the orange-haired girl. She calmly climbs on and sits down politely, and the robot vacuum slowly drives her away toward its charging dock, smooth and quiet. She waves at the silver girl. The silver girl, flat on the floor: \"……不公平！\"\nSound: robot vacuum motor hum and beeps, soft bumps against the sofa, a small thud on wood, room tone.\nNo character gains or loses parts: no extra tails, ears or wings.\n",
     "brief": "She rides a robot vacuum into the sofa and falls off, and her friend rides it calmly back to the dock."
   },
@@ -1998,7 +1998,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "video": "https://cdn.looptake.com/media/showcase/v4/anime2/soup-dumplings.mp4",
     "preview": "https://cdn.looptake.com/media/showcase/v4/anime2/soup-dumplings-360.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v4/anime2/soup-dumplings.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/soup-dumplings-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v4/anime2/soup-dumplings-360.webp",
     "prompt": "Mixed-media clip: real live-action smartphone footage of a real place, with small 3D chibi anime characters living in it. The characters stay stylized rendered anime for the whole clip, exactly as in the first frame (big glossy anime eyes, soft painterly shading, same hair, outfit and hair clip); they are never real humans. Everything else is real footage with real physics: the characters have weight, cast real shadows, and push, lift and hit real objects at their small scale. Nothing appears from nowhere. Voices: high, cute, child-like anime girl voices, clear and close to the mic. Real foley, crisp and loud. No music, no subtitles, no captions, no on-screen text, no logos.\nShot: one handheld phone shot at table height in a real busy restaurant, steam rising from the real bamboo steamer of xiaolongbao.\n0-3 s: The silver-haired girl in the black leather jacket licks her lips, raises the big chopstick like a spear and says: \"我的了！\" The black-bob girl, arms crossed: \"要先咬个小口。\"\n3-6 s: The silver girl ignores her and stabs a real soup dumpling with the chopstick. The dumpling skin bursts and a jet of warm soup squirts right into her face. She drops the chopstick and flails, face dripping: \"啊啊啊烫烫烫！\"\n6-8 s: The black-bob girl sighs, steps to another dumpling, carefully nibbles a tiny hole in its top, and sips the soup neatly.\n8-10 s: She squeezes the dumpling slightly to sip more, and a thin jet of soup squirts sideways out of the hole straight into the silver girl's face again. The silver girl freezes, dripping, eyes dead. The black-bob girl, deadpan: \"……Oops.\"\nSound: restaurant chatter, steamer steam hiss, a juicy soup squirt, splat, chopstick clatter on the table.\nNo character gains or loses parts: no extra tails, ears or wings.\n",
     "brief": "She stabs a soup dumpling and gets soup in the face, then her friend does it right and gets her again."
   },
@@ -2016,7 +2016,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/be-quiet-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/be-quiet-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/be-quiet.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/be-quiet-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/be-quiet-360.webp",
     "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. Two flat 2D anime chibi characters are composited into real phone footage. Each character is composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles.\nLocation: a real living room in soft afternoon light, a light gray fabric sofa.\n0-3 s: Whale-chan, the chubby whale girl in the navy maid dress, sits on the sofa cushion eating potato chips from a big foil bag, crunching loudly, crumbs flying. Above her on the sofa back, Zen-chan, the silver-white dragon girl with small horns, a white tail and a black hoodie, sits with her eyes closed and arms crossed, meditating; her eyebrow twitches at each crunch.\n3-5 s: Zen-chan opens one eye and says calmly, in a cool, slightly lower anime girl voice: \"Quiet, please. Your senior is thinking.\"\n5-7 s: Whale-chan looks straight into the camera, slowly puts one more chip into her mouth and crunches it extremely loudly on purpose.\n7-10 s: Zen-chan's tail swishes, she leans down and snatches the bag away. Whale-chan's lip trembles for a second, then she smugly pulls a second bag of chips out from behind a cushion and keeps crunching. Zen-chan sighs.\nSound: a quiet living room, loud chip crunches, foil bag rustles, Zen-chan's line, a sigh.",
     "brief": "The calm mascot meditates on the sofa while the whale mascot crunches chips louder on purpose.",
     "characters": [
@@ -2038,7 +2038,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/brief-reply-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/brief-reply-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/brief-reply.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/brief-reply-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/brief-reply-360.webp",
     "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles.\nLocation: a real home office desk in daylight, a white home inkjet printer, scattered printed pages.\n0-2 s: off-screen, a man's voice says only: \"Hi.\" Sunny-chan, the elegant girl with long straight orange hair, a cream flower hair ornament, a cream blouse and a long terracotta skirt, stands next to the printer holding a few pages and smiles politely.\n2-7 s: the printer whirs and prints page after page very fast; pages shoot out, pile up and slide across the desk. Sunny-chan catches each page and stacks them neatly; the stack grows taller than she is.\n7-10 s: she stands proudly beside a wobbling stack of paper twice her height and says politely: \"I kept it brief!\" A few pages slide off the top.\nSound: printer whir and paper feed, paper rustle, his one word, her line.",
     "brief": "Someone says \"Hi\" and the orange mascot's printer will not stop printing her reply: \"I kept it brief!\"",
     "characters": [
@@ -2059,7 +2059,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/director-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/director-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/director.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/director-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/director-360.webp",
     "prompt": "Vertical smartphone video, handheld, filmed by a person at a real desk: natural light, slight handheld shake, real depth of field, real objects. Three flat 2D anime characters are composited into the real phone footage: clean line art and cel shading, exactly the designs from the reference sheets; they stay 2D the whole time and keep their designs, sizes and colors, with realistic lighting and soft contact shadows, and they hold and move real pencils. Everything except the characters is photoreal. Real ambient sound and sound effects. No music, no captions, no subtitles.\nLocation: a real wooden desk in warm afternoon light, an open laptop, a coffee mug, yellow pencils, a pink eraser.\n0-2 s: Loopy, the small glossy black jelly blob with white oval eyes, wobbles, raises its tiny clapperboard and shouts in a small squeaky voice: \"Action!\" It snaps the clapperboard shut with a sharp clack.\n2-8 s: Whale-chan (the whale girl in the navy maid dress) and Zen-chan (the silver-white dragon girl in the black hoodie) start a dramatic tiny sword fight with real yellow pencils: the pencils clash with wooden clacks, they spin, Whale-chan jumps over the pink eraser, Zen-chan blocks with a swish of her tail. The phone camera follows the fight closely.\n8-10 s: they freeze in a dramatic crossed-pencils pose, panting.\n10-12 s: Loopy wobbles happily, nods twice and squeaks: \"Cut! Perfect.\"\nSound: desk room tone, wooden pencil clacks, little battle cries, Loopy's two lines.",
     "brief": "Loopy claps a tiny clapperboard, two chibi mascots sword-fight with pencils on a desk, Loopy says \"Cut! Perfect.\"",
     "characters": [
@@ -2082,7 +2082,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/gpus-melting-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/gpus-melting-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/gpus-melting.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/gpus-melting-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/gpus-melting-360.webp",
     "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles.\nLocation: a real computer desk at night, blue monitor glow, warm desk lamp.\n0-3 s: Zen-chan, the silver-white long-haired dragon girl with small white horns, a white dragon tail and a black hoodie, hugs a big graphics card lying on the desk, rubbing her cheek on it, eyes sparkling greedily, and says: \"Mine. All the compute is mine.\"\n3-6 s: thin white smoke starts to rise from the card's fans. Her eyes go wide, she sweats and panics: \"Wait... our GPUs are melting!\"\n6-10 s: she grabs a tiny paper hand fan and fans the smoking card as fast as she can, her tail whipping, coughing in the smoke, while the smoke gets thicker. The phone shakes a little as the person filming laughs quietly.\nSound: a rising fan whine, an electric sizzle, her two lines, small coughs, a quiet human laugh.",
     "brief": "The calm mascot hugs a real graphics card until it smokes, then fans it in a panic.",
     "characters": [
@@ -2103,7 +2103,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/grok-roast-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/grok-roast-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/grok-roast.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/grok-roast-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/grok-roast-360.webp",
     "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles.\nLocation: a real living room in the evening, warm lamp light, a dark gray sofa.\n0-2 s: the phone camera tilts down for a moment to show the filmer's own real feet on a rug: white socks inside sandals. Then it tilts back up to the sofa.\n2-5 s: Silver-chan, the girl with messy black hair with one silver streak, sunglasses on her head and a black techwear jacket, sits on the sofa armrest. Already grinning, she points straight at the camera and bursts out laughing, rocking back: \"Socks with sandals? Bold!\"\n5-8 s: she wipes a tear of laughter, pulls her sunglasses down over her eyes and gives a thumbs up: \"Ten out of ten. For courage.\"\n8-10 s: she pushes the sunglasses back up and smirks at the camera with one eyebrow raised.\nHer voice: a cheeky, confident anime girl voice. Sound: living room ambience, TV murmur, her laugh and lines.",
     "brief": "The silver mascot on a sofa armrest laughs at the filmer's socks with sandals: \"Ten out of ten. For courage.\"",
     "characters": [
@@ -2124,7 +2124,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/more-tokens-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/more-tokens-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/more-tokens.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/more-tokens-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/more-tokens-360.webp",
     "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles.\nLocation: a real residential street at night, wet asphalt reflecting warm orange streetlights, parked scooters. The phone is held low, close to the ground.\n0-4 s: Whale-chan, the chubby whale girl in the navy maid dress with whale-fin ears and a whale tail, bangs the upside-down steel rice pot with the wooden rice paddle again and again (loud metallic bongs) and shouts: \"The rice is gone! More tokens! More tokens!\"\n4-7 s: she drums faster and faster, stomping her feet, her tail flapping; a passing scooter's headlight sweeps across the street.\n7-10 s: she stops, drops the paddle, turns to the camera with big teary eyes, clasps her hands and whimpers: \"Please?\"\nSound: loud metallic bongs echoing between the buildings, distant traffic, a dog barking far away, her lines.",
     "brief": "The whale mascot drums an empty rice pot on a night street, shouting for more tokens, then begs: \"Please?\"",
     "characters": [
@@ -2145,7 +2145,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/nano-banana-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/nano-banana-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/nano-banana.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/nano-banana-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/nano-banana-360.webp",
     "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles.\nLocation: a real kitchen counter in bright morning sunlight, a wooden cutting board.\n0-3 s: Star-chan, the cat girl with blue-to-purple-to-pink twin tails, gradient cat ears and a fluffy tail, wrestles a real ripe banana on the cutting board, hugging it and rolling over with it, her tail flailing.\n3-6 s: she sits up and peels the banana open from the top like unzipping a sleeping bag; the peel strips flop down.\n6-10 s: she climbs into the open peel, lies down inside it, pulls one strip of peel up to her chin like a blanket, wiggles her cat ears and says sleepily: \"Good night.\" She closes her eyes and purrs.\nSound: morning kitchen ambience, a soft thump, squishy peel sounds, purring, her line.",
     "brief": "The starry mascot peels a real banana like a sleeping bag and climbs in: \"Good night.\"",
     "characters": [
@@ -2166,7 +2166,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/not-for-sale-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/not-for-sale-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/not-for-sale.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/not-for-sale-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/not-for-sale-360.webp",
     "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles.\nLocation: a real home kitchen at night, warm under-cabinet lights, a white rice cooker on the tiled counter with steam rising from its vent.\n0-2 s: the phone camera holds on the counter. Whale-chan, the chubby whale girl in the navy maid dress with whale-fin ears and a whale tail, stands in front of the rice cooker with her arms spread wide to guard it, cheeks puffed.\n2-4 s: a real adult human hand reaches in from the right side of the frame toward the rice cooker lid. Whale-chan slaps the back of the hand with her tiny hand (a soft pat) and shouts: \"Not for sale!\"\n4-7 s: the hand pulls back, then gently pokes her round tummy with one finger. She squeaks, her face turns red, she stamps her foot and shouts: \"And I'm NOT fat!\"\n7-10 s: she climbs up onto the rice cooker lid, sits on it with her arms crossed and her whale tail swishing, and glares at the camera. The rice cooker clicks and puffs a small cloud of steam around her.\nSound: kitchen room tone, fridge hum, the pat, the rice cooker click and steam hiss, her two lines.",
     "brief": "The whale mascot guards a rice cooker in a real kitchen: \"Not for sale! And I'm NOT fat!\"",
     "characters": [
@@ -2187,7 +2187,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/prod-not-a-diamond-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/prod-not-a-diamond-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/prod-not-a-diamond.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/prod-not-a-diamond-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/prod-not-a-diamond-360.webp",
     "prompt": "Shot 1: Night heist thriller, vertical, photoreal, anamorphic 35 mm, deep teal shadows and hard red laser light in haze. Continue exactly from the first frame. Mara Vex (platinum-silver chin-length bob, black tactical turtleneck, red leather gloves, earpiece) crawls fast on her belly toward the camera across the black marble floor under a grid of red laser beams. One red beam sweeps down toward her; she drops flat and the beam passes a finger's width over her head; she freezes, eyes locked on it, then surges forward under it. Camera: on the floor, very low, pulling back as she advances, a quick rack focus from the beam to her eyes. Sound: the low electric hum of the lasers, her controlled breathing, and a young man's tense whisper through her earpiece, slightly radio-filtered: \"Ten seconds, Mara.\" No music. No on-screen text.\n\nShot 2: Night heist thriller, vertical, photoreal, anamorphic 35 mm. Continue exactly from the first frame. Juno, the young man with curly copper-orange hair, brass goggles on his forehead and a mustard-yellow rain jacket, sits in the back of a surveillance van at night. The red alarm light pulses and every monitor flashes red. He slams his palm on the desk, leans into his boom mic and shouts in panic: \"They know! Get out, now!\" Camera: a fast push in to his face. Sound: an alarm wailing from the monitors, the slam on the desk, his shout. No music. No subtitles, no on-screen text.\n\nShot 3: Night heist thriller, vertical, photoreal, anamorphic 35 mm, red alarm strobes in haze. Continue exactly from the first frame. Mara Vex (platinum-silver bob, black turtleneck, red leather gloves) snatches the glowing blue gem off the pedestal. At once red alarm strobes flare and the steel security shutter behind her starts to slam down. She spins, sprints toward it and dives into a roll under the falling shutter, sliding through the gap on the marble floor a split second before it crashes shut with a shower of sparks. Camera: handheld, whips around to follow her dive, ends low on the slammed shutter. Sound: alarm klaxon, the metal roar and slam of the shutter. No music. No dialogue. No on-screen text.\n\nShot 4: Night heist thriller, vertical, photoreal, anamorphic 35 mm, heavy rain, teal city light. Continue exactly from the first frame. Mara Vex (platinum-silver bob, black turtleneck, black cargo trousers, red leather gloves) sprints along the rain-soaked roof edge as the police helicopter's searchlight sweeps after her, then leaps off the edge across the gap to the lower rooftop on the other side of the alley. The camera flies with her through the rain over the drop; she lands hard, rolls across the wet roof and comes up running, the blue gem still glowing in her fist. Sound: helicopter rotors thumping, heavy rain, the impact of her landing. No music. No dialogue. No on-screen text.\n\nShot 5: Night heist thriller, vertical, photoreal, anamorphic 35 mm, soft cyan monitor light, rain on the window. Continue exactly from the first frame. Inside the getaway van, Juno (curly copper-orange hair, brass goggles on his forehead, mustard-yellow rain jacket), grinning and out of breath, says to Mara: \"We did it. Show me.\" Mara (platinum-silver bob, red leather gloves), deadpan, turns her closed red-gloved fist palm up and slowly opens it: a brilliant blue gem glows in her palm and lights both faces blue. Juno's jaw drops. Camera: a slow push in. Sound: rain drumming on the van roof, heavy breathing, a soft crystalline shimmer. No music. No subtitles, no on-screen text.\n\nShot 6: Night heist thriller turning into a comic twist, vertical, photoreal, anamorphic 35 mm, cyan van light. Continue exactly from the first frame. Mara Vex (platinum-silver bob, red leather gloves) and Juno Pike (curly copper-orange hair, brass goggles on his forehead, mustard-yellow rain jacket) keep their exact look. The glowing blue gem in Mara's open palm cracks with a sharp snap; light bursts through the cracks and the shell breaks open like an egg. A tiny blue baby dragon with wet folded wings uncurls from it, blinks its big golden eyes at Juno, wrinkles its snout and sneezes a small burst of orange flame right at Juno's face; the tips of his curly hair smoke as he jerks back in shock. Mara looks up at the camera and says, deadpan: \"That's not a diamond.\" Sound: a sharp crack, a crystalline shatter, a tiny squeak, a whoosh of flame. No music. No subtitles, no on-screen text.",
     "brief": "A 35-second heist mini-episode: two thieves steal a glowing blue diamond, escape over the rooftops, and in the van it hatches into a tiny dragon",
     "characters": [
@@ -2209,7 +2209,7 @@ export const SHOWCASE_V3: readonly ShowcaseClip[] = [
     "preview": "https://cdn.looptake.com/media/showcase/v3/server-busy-360.mp4",
     "medium": "https://cdn.looptake.com/media/showcase/v3/server-busy-540.mp4",
     "poster": "https://cdn.looptake.com/media/showcase/v3/server-busy.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/server-busy-360.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/server-busy-360.webp",
     "prompt": "Vertical smartphone video, handheld, filmed by a person in a real place: natural light, slight handheld shake and small reframing, real depth of field, real objects. The character is a flat 2D anime chibi character composited into real phone footage: clean line art and cel shading, exactly the design from the reference sheet; she stays 2D anime the whole time and keeps her face, outfit, size and colors. Realistic lighting and a soft contact shadow on the character, and she touches and moves the real objects. Everything except the character is photoreal. Her voice: a cute, high anime girl voice speaking clear English. Real ambient sound and sound effects. No music, no captions, no subtitles. The only text in the frame is the little paper sign that reads \"SERVER BUSY\"; keep it sharp, unchanged and still.\nLocation: a real busy dumpling shop at lunchtime, fluorescent lights, customers chatting and eating in the background.\n0-3 s: Whale-chan, the chubby whale girl in the navy maid dress with whale-fin ears and a whale tail, sits on the table next to a bamboo steamer of dumplings, chewing happily with her eyes closed. A real human hand slides a smartphone with a glowing screen across the table toward her.\n3-6 s: without opening her eyes and still chewing, she pushes the phone away with one tiny hand, points at the little \"SERVER BUSY\" sign in front of her, and mumbles with her mouth full: \"Server busy. Try again later.\"\n6-10 s: she picks another dumpling from the steamer with her tiny chopsticks and stuffs it into her mouth, cheeks bulging, blissful. The hand slowly pulls the phone back out of frame.\nSound: restaurant chatter, clinking bowls and chopsticks, her muffled chewing, her one line.",
     "brief": "The whale mascot eats dumplings in a real dumpling shop and waves off a phone: \"Server busy. Try again later.\"",
     "characters": [
@@ -2225,7 +2225,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Rooftop mecha",
     "model": "openai/gpt-image-2",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-anime-rooftop.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-anime-rooftop-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-anime-rooftop-512.webp",
     "usd": 0.13,
     "aspect": "16:9",
     "prompt": "Anime key visual, 16:9, original characters: a girl in a school uniform with a red scarf stands on the edge of a rooftop water tower at sunset, wind whipping her hair, looking up as a colossal white and orange mecha rises behind the city skyline, its eyes glowing, birds scattering, dramatic clouds lit pink and gold, lens flare. Clean cel shading, painterly background art, highly detailed, cinematic composition, in the style of a modern theatrical anime film. No text, no logos."
@@ -2236,7 +2236,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Moon train",
     "model": "x-ai/grok-imagine-image-2.0",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-anime-train.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-anime-train-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-anime-train-512.webp",
     "usd": 0.08,
     "aspect": "9:16",
     "prompt": "Anime key visual, vertical 9:16, original scene: a small two-car train glides across a long low bridge just above a calm sea at night, its windows glowing warm yellow, a single passenger silhouette at a window, a gigantic full moon filling the sky behind with a sea of stars, the moon reflected in the glassy water, faint fireflies. Painterly background art, soft glow, highly detailed, a quiet, magical modern theatrical anime film look. No text, no logos."
@@ -2247,7 +2247,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Sky towers",
     "model": "x-ai/grok-imagine-image-2.0",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-arch-floating.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-arch-floating-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-arch-floating-512.webp",
     "usd": 0.08,
     "aspect": "16:9",
     "prompt": "Surreal architecture, 16:9: monumental brutalist concrete towers floating above a sea of clouds at sunrise, connected by impossibly long thin staircases and bridges, waterfalls pouring off their undersides into the clouds, a flock of birds, soft pink and gold light, tiny human figures on the stairs for scale. Photoreal, epic, crisp detail. No text."
@@ -2258,7 +2258,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Canyon library",
     "model": "openai/gpt-image-2",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-arch-library.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-arch-library-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-arch-library-512.webp",
     "usd": 0.13,
     "aspect": "9:16",
     "prompt": "Surreal architecture, vertical 9:16: an infinite spiral library carved into the walls of a deep sandstone canyon, thousands of bookshelves and tiny arched windows spiralling down out of sight, rope bridges and floating staircases crossing the void, warm sunlight pouring in from far above in a single shaft, dust in the light, a few tiny figures for scale. Photoreal, epic scale, matte painting quality, rich warm colour. No text."
@@ -2269,7 +2269,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Lava cake",
     "model": "x-ai/grok-imagine-image-2.0",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-food-chocolate.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-food-chocolate-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-food-chocolate-512.webp",
     "usd": 0.08,
     "aspect": "1:1",
     "prompt": "Square food macro: a fork cuts into a dark chocolate lava cake and molten chocolate floods out in a glossy wave onto a black slate plate, a scoop of vanilla ice cream beginning to melt beside it, a dusting of cocoa powder and a few raspberries, steam rising, warm side light, dark moody background. Extreme close detail, photoreal food photography. No text."
@@ -2280,7 +2280,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Tonkotsu lift",
     "model": "bytedance-seed/seedream-5-0-pro",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-food-ramen.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-food-ramen-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-food-ramen-512.webp",
     "usd": 0.09,
     "aspect": "1:1",
     "prompt": "Square food macro: chopsticks lift a tangle of glossy ramen noodles out of a steaming black bowl of rich tonkotsu broth, droplets falling, a soft-boiled egg with a jammy orange yolk, chashu pork with charred edges, spring onions, nori, sesame seeds, thick steam lit by warm backlight against a dark background. Extreme detail, shallow depth of field, photoreal food photography. No text."
@@ -2291,7 +2291,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Dune rider",
     "model": "google/gemini-3-pro-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-portrait-desert.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-portrait-desert-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-portrait-desert-512.webp",
     "usd": 0.139,
     "aspect": "16:9",
     "prompt": "Epic cinematic wide portrait, 16:9: an invented nomad rider in her 30s on a black horse at the top of a giant red sand dune at golden hour, a long indigo scarf streaming sideways in the wind, sand blowing off the dune crest in a glowing veil, her face turned toward the camera with a steady gaze, the sun low behind her making a rim of light around horse and rider, vast empty desert below. Anamorphic lens, film still, photoreal. No text."
@@ -2302,7 +2302,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Storm fisherman",
     "model": "bytedance-seed/seedream-5-0-pro",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-portrait-fisherman.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-portrait-fisherman-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-portrait-fisherman-512.webp",
     "usd": 0.045,
     "aspect": "9:16",
     "prompt": "Cinematic close-up portrait of an invented old fisherman in his 70s on the deck of a trawler in a North Atlantic storm at dusk: deep weathered wrinkles, a white beard soaked with sea spray, piercing pale blue eyes looking straight into the lens, a yellow oilskin hood dripping water, sea spray frozen in the air around him, one hard warm light from the wheelhouse on one side of his face, cold blue storm light on the other. 85 mm lens, shallow depth of field, film grain, photoreal. No text."
@@ -2313,7 +2313,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Neon rain",
     "model": "black-forest-labs/flux-3-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-portrait-neon.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-portrait-neon-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-portrait-neon-512.webp",
     "usd": 0.1,
     "aspect": "9:16",
     "prompt": "Cinematic portrait of an invented woman in her late 20s standing in heavy rain at night under a neon-lit overpass, wet short black hair stuck to her face, rain drops on her skin, a clear vinyl rain jacket, hot pink and cyan neon reflected on her cheekbones and in her dark eyes, she looks just past the camera with a calm, defiant expression. Raindrops streak past in the foreground bokeh. 50 mm lens at f1.4, film still, photoreal, rich colour. No text, no signs with letters."
@@ -2324,7 +2324,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Blood orange",
     "model": "bytedance-seed/seedream-5-0-pro",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-product-juice.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-product-juice-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-product-juice-512.webp",
     "usd": 0.045,
     "aspect": "9:16",
     "prompt": "Vertical product hero shot: an invented cold-pressed juice in a clear glass bottle (no label text, a plain matte white cap) bursting up out of a splash of blood-orange juice, sliced blood oranges, mint leaves and ice cubes exploding around it in mid-air, frozen droplets, bright sunny high-key light on a saturated coral background. Ultra sharp, photoreal commercial photography, vivid colour. No text, no logos."
@@ -2335,7 +2335,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Gold crown",
     "model": "black-forest-labs/flux-3-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-product-lipstick.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-product-lipstick-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-product-lipstick-512.webp",
     "usd": 0.1,
     "aspect": "1:1",
     "prompt": "Square beauty product hero shot: an invented lipstick in a heavy faceted black-and-gold metal case, the bullet a deep crimson, rising out of a pool of molten liquid gold that splashes up around it in a crown, glowing gold droplets in the air, dark studio, warm rim light, glossy reflections. Ultra sharp, photoreal luxury advertising. No text, no logos."
@@ -2346,7 +2346,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Green dial",
     "model": "google/gemini-3-pro-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/img-product-watch.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-product-watch-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/img-product-watch-512.webp",
     "usd": 0.137,
     "aspect": "1:1",
     "prompt": "Luxury product hero shot, square: an invented chronograph wristwatch with a brushed titanium case and a deep green sunburst dial (no brand name, no text on the dial, only clean indices), resting on black volcanic rock, a splash of water frozen mid-air crashing over the rock behind it, droplets sparkling, dramatic hard side light, deep shadows, glossy reflections. Ultra sharp macro detail, photoreal advertising photography. No text, no logos."
@@ -2357,7 +2357,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Orange mascot",
     "model": "google/gemini-3-pro-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/claude-chan-sheet.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/claude-chan-sheet-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/claude-chan-sheet-512.webp",
     "usd": 0.1397,
     "prompt": "Character turnaround sheet for an original mascot named \"Sunny-chan\". At the top center, the name \"Sunny-chan\" in elegant warm terracotta-orange lettering (spell it exactly: Sunny-chan).\nCharacter: a refined, strict young lady of a good family: elegant posture, cool and polite, a little tsundere. Long straight warm orange (terracotta) hair down to her waist, neatly brushed, with a cream-colored starburst flower hair ornament on one side (a flower made of many thin radiating petals, like an asterisk). Calm amber eyes, a composed, slightly cool expression. Outfit: an elegant cream blouse with a terracotta ribbon bow at the collar, a long terracotta pleated skirt to mid-calf, cream stockings, brown polished shoes. Props: she holds a small hardcover book under one arm and a teacup on a saucer in the other hand.\nExpressions: cool polite smile while sipping tea; tsundere blush looking away with arms crossed; eagerly nodding with sparkling eyes and a big smile (her \"You're absolutely right!\" face); politely lecturing with eyes closed and one finger raised.\nLayout, left to right on one wide sheet: three full-body views of the same character standing in a relaxed neutral pose (front view, side view facing right, back view), then a 2x2 grid of four head-and-shoulders expression close-ups. Style: polished modern anime chibi character design, 2 heads tall (super-deformed proportions: big head, small body), crisp clean line art, soft cel shading, bright saturated colors, big glossy expressive eyes, flat pure white background, soft gray floor shadow under each full-body view. Same outfit, colors and details in every view. The character is an adult drawn in cute chibi proportions: wholesome, modest clothing, never sexualized. Original character design. No logos of real companies, no watermark, no signature, no text labels anywhere except the name at the top."
   },
@@ -2367,7 +2367,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Whale mascot, hoodie day",
     "model": "google/gemini-3-pro-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/deepseek-chan-hoodie-sheet.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/deepseek-chan-hoodie-sheet-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/deepseek-chan-hoodie-sheet-512.webp",
     "usd": 0.1398,
     "prompt": "Character turnaround sheet for an original mascot named \"Whale-chan\". At the top center, the name \"Whale-chan\" in cute bold rounded navy lettering with a tiny whale icon (spell it exactly: Whale-chan).\nCharacter: a whale girl. She wears an oversized navy-blue whale hoodie that reaches her knees: the hood has two small round white-and-black whale eyes and a little whale mouth line on its front edge, a small whale tail fin sticking up from the top of the hood, and two soft fin-shaped flaps on the shoulders; the sleeves are long and cover half her hands; a white belly panel on the hoodie front like a whale's underside. Long wavy hair flowing out of the hood, fading from deep navy at the roots to bright cyan at the tips. One ahoge strand sticking up through the hood. Big round deep-blue eyes with white star highlights. Navy shorts barely visible under the hoodie, white socks, navy sneakers. She hugs a tiny blue whale plush toy.\nExpressions: cheerful smile; thinking very hard (eyes looking up, a sweat drop, finger on chin); sleepy and overloaded (eyes as tired lines, a small \"zzz\"); excited shouting with mouth wide open.\nLayout, left to right on one wide sheet: three full-body views of the same character standing in a relaxed neutral pose (front view, side view facing right, back view), then a 2x2 grid of four head-and-shoulders expression close-ups. Style: polished modern anime chibi character design, 2 heads tall (super-deformed proportions: big head, small body), crisp clean line art, soft cel shading, bright saturated colors, big glossy expressive eyes, flat pure white background, soft gray floor shadow under each full-body view. Same outfit, colors and details in every view. The character is an adult drawn in cute chibi proportions: wholesome, modest clothing, never sexualized. Original character design. No logos of real companies, no watermark, no signature, no labels under the views."
   },
@@ -2377,7 +2377,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Whale mascot",
     "model": "google/gemini-3-pro-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/deepseek-chan-sheet.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/deepseek-chan-sheet-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/deepseek-chan-sheet-512.webp",
     "usd": 0.1418,
     "prompt": "Character turnaround sheet for an original mascot named \"Whale-chan\". At the top center, the name \"Whale-chan\" in cute bold rounded navy lettering with a tiny whale icon (spell it exactly: Whale-chan).\nCharacter: a chubby, round, soft whale girl (puffy round cheeks, a soft round little body; she insists she is not fat). Long wavy hair with a gradient from deep navy at the top to bright cyan at the tips, one ahoge strand. Two whale-fin ears (navy on top, white underneath) sticking out sideways from the sides of her head. A small navy whale tail with a white underside and a forked fluke peeking out behind her from under the skirt. Big round deep-blue eyes with white highlights. Outfit, our own maid design: a navy knee-length dress with puffy short sleeves, a wide white collar with wave-shaped scalloped edges, a white apron with a small whale-shaped pocket, a white frilly headband with two tiny water-spout curls on top, white knee socks, navy strap shoes. Prop: in the full-body views she holds a small bowl of plain white rice and chopsticks.\nExpressions: lazy and sleepy (half-closed eyes, a small snot bubble); panicking with tears because her rice bowl is empty; pouting with puffed cheeks in angry denial (\"I am NOT fat\"); blissful, eating a big mouthful of rice.\nLayout, left to right on one wide sheet: three full-body views of the same character standing in a relaxed neutral pose (front view, side view facing right, back view), then a 2x2 grid of four head-and-shoulders expression close-ups. Style: polished modern anime chibi character design, 2 heads tall (super-deformed proportions: big head, small body), crisp clean line art, soft cel shading, bright saturated colors, big glossy expressive eyes, flat pure white background, soft gray floor shadow under each full-body view. Same outfit, colors and details in every view. The character is an adult drawn in cute chibi proportions: wholesome, modest clothing, never sexualized. Original character design. No logos of real companies, no watermark, no signature, no text labels anywhere except the name at the top."
   },
@@ -2387,7 +2387,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Starry mascot",
     "model": "google/gemini-3-pro-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/gemini-chan-sheet.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/gemini-chan-sheet-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/gemini-chan-sheet-512.webp",
     "usd": 0.1406,
     "prompt": "Character turnaround sheet for an original mascot named \"Star-chan\". At the top center, the name \"Star-chan\" in bold rounded lettering with a blue-to-purple-to-pink gradient (spell it exactly: Star-chan).\nCharacter: an energetic, hyper cat girl. Fluffy cat ears with fur in a blue-to-purple-to-pink gradient, a fluffy cat tail with the same gradient. Long twin tails with a smooth gradient from bright blue at the roots through purple to pink at the tips. Two hair pins shaped like four-pointed sparkle stars. Eyes of two different colors (left eye blue, right eye pink), each with a four-pointed star-shaped highlight. Huge excited grin with one tiny cat fang. Outfit: white cropped sporty jacket with blue-purple-pink gradient trim over a lavender top, navy shorts over black leggings, white sneakers with pink laces. Prop: she holds a yellow banana like a trophy.\nExpressions: excited open-mouth grin with star eyes; mischievous wink with tongue out; dizzy and overwhelmed (swirl eyes) from doing too many things at once; blissful hugging a banana.\nLayout, left to right on one wide sheet: three full-body views of the same character standing in a relaxed neutral pose (front view, side view facing right, back view), then a 2x2 grid of four head-and-shoulders expression close-ups. Style: polished modern anime chibi character design, 2 heads tall (super-deformed proportions: big head, small body), crisp clean line art, soft cel shading, bright saturated colors, big glossy expressive eyes, flat pure white background, soft gray floor shadow under each full-body view. Same outfit, colors and details in every view. The character is an adult drawn in cute chibi proportions: wholesome, modest clothing, never sexualized. Original character design. No logos of real companies, no watermark, no signature, no text labels anywhere except the name at the top."
   },
@@ -2397,7 +2397,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Zen-chan",
     "model": "google/gemini-3-pro-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/gpt-chan-sheet.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/gpt-chan-sheet-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/gpt-chan-sheet-512.webp",
     "usd": 0.1402,
     "prompt": "Character turnaround sheet for an original mascot named \"Zen-chan\". At the top center, the name \"Zen-chan\" in clean bold black rounded lettering (spell it exactly: Zen-chan).\nCharacter: the calm, slightly smug \"senior\": a silver-white dragon girl. Very long straight silver-white hair down to her knees with a soft lavender sheen and blunt bangs. Two small pearl-white dragon horns curving back from her head. A slender white dragon tail with pale silver scales. Sparkly pale-silver eyes with little star glints, a confident half-lidded smile. Outfit: an oversized black hoodie-dress with long sleeves and white drawstrings; on its chest a white emblem shaped like a woven knot flower: a rosette of six interlocking rounded loops (an original design). Black tights, white chunky sneakers.\nExpressions: smug calm senior smile; warm and reassuring with sparkles around her, one hand on her chest (her \"I've got you\" face); greedy sparkling eyes and a little drool, staring at something she wants (compute); panicking and sweating with wide eyes.\nLayout, left to right on one wide sheet: three full-body views of the same character standing in a relaxed neutral pose (front view, side view facing right, back view), then a 2x2 grid of four head-and-shoulders expression close-ups. Style: polished modern anime chibi character design, 2 heads tall (super-deformed proportions: big head, small body), crisp clean line art, soft cel shading, bright saturated colors, big glossy expressive eyes, flat pure white background, soft gray floor shadow under each full-body view. Same outfit, colors and details in every view. The character is an adult drawn in cute chibi proportions: wholesome, modest clothing, never sexualized. Original character design. No logos of real companies, no watermark, no signature, no text labels anywhere except the name at the top."
   },
@@ -2407,7 +2407,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Silver mascot",
     "model": "google/gemini-3-pro-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/grok-chan-sheet.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/grok-chan-sheet-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/grok-chan-sheet-512.webp",
     "usd": 0.1394,
     "prompt": "Character turnaround sheet for an original mascot named \"Silver-chan\". At the top center, the name \"Silver-chan\" in bold black lettering with a silver outline (spell it exactly: Silver-chan).\nCharacter: a playful, cheeky, chaotic girl. Messy black hair, shoulder length with spiky tufts, and one bold silver streak in her bangs. A small silver hair clip shaped like two crossed slashes. Black sunglasses pushed up on top of her head. Sharp silver-gray eyes, a sharp confident grin with one tiny fang. Black techwear jacket with straps, buckles and a high collar, sleeves pushed up, black cargo shorts over dark leggings, chunky black boots.\nExpressions: sharp smug grin; laughing hard while pointing forward; deadpan unimpressed half-lidded look; mischievous scheming smile with a raised eyebrow.\nLayout, left to right on one wide sheet: three full-body views of the same character standing in a relaxed neutral pose (front view, side view facing right, back view), then a 2x2 grid of four head-and-shoulders expression close-ups. Style: polished modern anime chibi character design, 2 heads tall (super-deformed proportions: big head, small body), crisp clean line art, soft cel shading, bright saturated colors, big glossy expressive eyes, flat pure white background, soft gray floor shadow under each full-body view. Same outfit, colors and details in every view. The character is an adult drawn in cute chibi proportions: wholesome, modest clothing, never sexualized. Original character design. No logos of real companies, no watermark, no signature, no labels under the views."
   },
@@ -2417,7 +2417,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Loopy",
     "model": "google/gemini-3-pro-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/loopy-sheet.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/loopy-sheet-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/loopy-sheet-512.webp",
     "usd": 0.1409,
     "prompt": "Character turnaround sheet for an original mascot named \"Loopy\". At the top center, the name \"Loopy\" in bold rounded black lettering (spell it exactly: Loopy). No other text anywhere.\nCharacter: Loopy, a small glossy black jelly blob, exactly the shape and face of the attached reference image: a soft rounded dome that is wider at the bottom, slightly lopsided, pure black (#09090b) body with glossy white jelly highlights on top, two small white vertical oval eyes and one thin white curved smile, the face placed a little to the right and tilted. Two tiny stubby black nub arms. It is about the size of a coffee mug. It is a film director: in the full-body views it holds a tiny black-and-white film clapperboard (the slate is blank, no writing).\nLayout: top row, three full-body views: front view; three-quarter view turned to the right (the same face seen at an angle, two eyes and one smile); back view (plain glossy black, no face). Bottom row, four expressions: happy; shouting with its mouth open wide; proud with eyes closed as happy arcs; surprised with big round eyes and wobble lines.\nStyle: clean 2D anime cel-shaded mascot style, crisp clean line art, flat pure white background, soft gray floor shadow under each figure. No labels, no captions, no watermark."
   },
@@ -2427,7 +2427,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Juno Pike, character sheet",
     "model": "google/gemini-3-pro-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/prod-sheet-juno.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/prod-sheet-juno-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/prod-sheet-juno-512.webp",
     "usd": 0.14,
     "aspect": "16:9",
     "prompt": "Character reference sheet for an original film character, photoreal, cinematic lighting, plain neutral mid-grey studio background, 16:9 layout.\nCharacter \"Juno Pike\": a man in his mid 20s, a nervous hacker. Messy curly copper-orange hair, freckles across his nose and cheeks, light brown eyes, a thin build, an anxious lopsided grin. Round brass-rimmed goggles pushed up on his forehead, a black headset with a small boom microphone around his neck, a mustard-yellow hooded rain jacket open over a dark green hoodie, grey jeans, worn sneakers.\nLayout: left two thirds: full-body turnaround in four poses side by side at the same scale: front, three-quarter, side profile, back. Right third: two large face close-ups stacked (front worried, three-quarter grinning) and one close-up of his hands on a small laptop.\nSame person, same outfit and same hair in every view. Real skin texture, correct hands with five fingers. No text, no labels, no watermark."
@@ -2438,7 +2438,7 @@ export const SHOWCASE_V3_IMAGES: readonly ShowcaseStill[] = [
     "title": "Mara Vex, character sheet",
     "model": "google/gemini-3-pro-image",
     "image": "https://cdn.looptake.com/media/showcase/v3/img/prod-sheet-mara.jpg",
-    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/prod-sheet-mara-512.jpg",
+    "thumb": "https://cdn.looptake.com/media/showcase/v3/img/prod-sheet-mara-512.webp",
     "usd": 0.14,
     "aspect": "16:9",
     "prompt": "Character reference sheet for an original film character, photoreal, cinematic lighting, plain neutral mid-grey studio background, 16:9 layout.\nCharacter \"Mara Vex\": a woman in her mid 40s, an expert thief. Sharp platinum-silver chin-length bob haircut, a thin pale scar through her left eyebrow, grey-green eyes, strong cheekbones, calm deadpan expression. Wears a black fitted tactical turtleneck, black cargo trousers, black boots, deep red leather gloves, a small black earpiece in her right ear.\nLayout: left two thirds: full-body turnaround in four poses side by side at the same scale: front, three-quarter, side profile, back. Right third: two large face close-ups stacked (front neutral, three-quarter with a slight smirk) and one close-up of a red-gloved hand.\nSame person, same outfit and same hair in every view. Real skin texture, correct hands with five fingers. No text, no labels, no watermark."

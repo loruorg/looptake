@@ -14,6 +14,8 @@ interface Env {
 }
 
 const KEY = /^\/media\/[A-Za-z0-9._\/-]+$/;
+/** `cover-800.webp`: a smaller size of `cover.webp`. When it does not exist, the full image answers. */
+const SIZED = /-\d{3,4}(?=\.webp$)/;
 const PASS = ['content-type', 'content-length', 'content-range', 'accept-ranges', 'etag', 'last-modified'];
 
 export default {
@@ -34,17 +36,25 @@ export default {
     // Always a GET: Cloudflare sends a HEAD to the origin as a GET, which breaks a signature made for
     // HEAD, and the bucket then answers 403.
     const aws = new AwsClient({ accessKeyId: env.S3_KEY_ID, secretAccessKey: env.S3_SECRET, service: 's3', region: env.S3_REGION });
-    const origin = await aws.fetch(`${env.S3_ENDPOINT}/${env.S3_BUCKET}${url.pathname}`, {
-      headers: ranged ? { range: request.headers.get('range')! } : {},
-    });
-    if (origin.status === 404 || origin.status === 403) return new Response('not found', { status: 404 });
+    const read = (path: string) =>
+      aws.fetch(`${env.S3_ENDPOINT}/${env.S3_BUCKET}${path}`, { headers: ranged ? { range: request.headers.get('range')! } : {} });
+    const missing = (response: Response) => response.status === 404 || response.status === 403;
+    let origin = await read(url.pathname);
+    let standIn = false;
+    if (missing(origin) && SIZED.test(url.pathname)) {
+      await origin.body?.cancel();
+      origin = await read(url.pathname.replace(SIZED, ''));
+      standIn = true;
+    }
+    if (missing(origin)) return new Response('not found', { status: 404 });
 
     const headers = new Headers();
     for (const name of PASS) {
       const value = origin.headers.get(name);
       if (value) headers.set(name, value);
     }
-    headers.set('cache-control', 'public, max-age=31536000, immutable');
+    // A stand-in is kept for an hour, so the right size is served soon after it is added.
+    headers.set('cache-control', standIn ? 'public, max-age=3600' : 'public, max-age=31536000, immutable');
     headers.set('access-control-allow-origin', '*');
     headers.set('x-content-type-options', 'nosniff');
     if (head) {
