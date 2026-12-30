@@ -26,7 +26,7 @@ const { title, tabs, tabsLabel, recreate, credits, soundLabel, titles, lang } = 
 const modelName = (id: string) => CATALOG.models.find((model) => model.id === id)?.name ?? id;
 ---
 
-<section class="lt-trends lt-rail lt-rail-wide" id="recreate" aria-labelledby="recreate-title" data-trends>
+<section class="lt-trends lt-rail lt-rail-wide" id="recreate" aria-labelledby="recreate-title" data-trends data-no-copy>
   <div class="lt-trends-head">
     <h2 id="recreate-title">{title}</h2>
     <fieldset class="lt-tabs">

@@ -68,6 +68,7 @@ export const zhTw: Dict = {
     startFree: '免費開始',
     account: '帳戶',
     github: 'GitHub',
+    stars: '星標',
     header: [
       {
         label: '創作',

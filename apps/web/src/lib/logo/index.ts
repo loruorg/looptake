@@ -1,7 +1,7 @@
 /**
  * The living logo. The flat mark (`components/Wordmark.astro`) is in the page and stays for visitors
  * with no script, no WebGL or reduced motion. Here a solid Loopy takes its place: he turns to the
- * pointer, light runs over him when he moves, and at rest he is the flat mark again.
+ * pointer, and at rest he is the flat mark again.
  *
  * Rest the pointer or the focus on him and he jumps out of the logo, and one of the cast is there
  * (`gags.ts`). The link around him works all the time.
@@ -15,6 +15,8 @@ const HEIGHT = 260;
 /** Where the floor of the resting mark is in the canvas. In the footer he plays above his name, in the header below it. */
 const ORIGIN = { header: { x: 90, y: 92 }, footer: { x: 90, y: 190 } } as const;
 const DWELL_MS = 650;
+/** How far he turns in the logo, in radians. More, and he stops looking like the logo. */
+const TURN = 0.34;
 
 export class Loopy {
   readonly look: Look = { ...FLAT };
@@ -132,16 +134,15 @@ export class Loopy {
       const x = this.pointer.x - box.left - 14;
       const y = this.pointer.y - box.top - 14;
       const pull = Math.max(0, 1 - Math.hypot(x, y) / 900);
-      yaw = Math.max(-0.75, Math.min(0.75, x / 260)) * pull;
-      pitch = Math.max(-0.35, Math.min(0.45, y / 420)) * pull;
+      yaw = Math.max(-TURN, Math.min(TURN, x / 500)) * pull;
+      pitch = Math.max(-TURN, Math.min(TURN, y / 700)) * pull;
     } else {
       // A look at his own name.
       this.nextLook -= seconds;
       if (this.nextLook < 0) {
-        this.lookTo = Math.random() < 0.25 ? -0.35 : 0.5;
+        this.lookTo = Math.random() < 0.25 ? -TURN : TURN;
         this.lookUntil = this.clock + 1.3;
         this.nextLook = 7 + Math.random() * 6;
-        look.sweep = -0.2;
       }
       if (this.clock < this.lookUntil) yaw = this.lookTo;
     }
@@ -159,11 +160,6 @@ export class Loopy {
     look.smile = ease(look.smile, this.hover ? 1 : 0, 18);
     look.tall = ease(look.tall, this.pressed ? 0.86 : this.hover ? 1.07 : 1, 20);
     look.wide = ease(look.wide, this.pressed ? 1.08 : this.hover ? 0.96 : 1, 20);
-    // No light at rest: then he is the flat mark.
-    const moving = Math.min(1, Math.abs(Math.sin(look.yaw)) * 1.7 + Math.abs(look.pitch) * 1.2 + (this.hover ? 0.5 : 0));
-    look.light = ease(look.light, moving < 0.02 ? 0 : moving, 8);
-    if (look.light < 0.004) look.light = 0;
-    look.sweep = look.sweep < -0.5 || look.sweep > 1.4 ? -1 : look.sweep + seconds * 1.5;
   }
 
   /** Back in the logo after a gag. */

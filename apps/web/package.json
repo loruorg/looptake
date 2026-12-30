@@ -15,7 +15,7 @@
     "test": "node scripts/run-lib-tests.mjs",
     "fonts": "uv run scripts/subset-fonts.py",
     "fonts:check": "uv run scripts/subset-fonts.py --check",
-    "postbuild": "node scripts/check-links.mjs && node scripts/check-meta.mjs && node scripts/check-csp.mjs && node scripts/check-schema.mjs && node scripts/check-consent.mjs",
+    "postbuild": "node scripts/markdown.mjs && node scripts/check-links.mjs && node scripts/check-meta.mjs && node scripts/check-csp.mjs && node scripts/check-schema.mjs && node scripts/check-consent.mjs",
     "cast": "uv run --script scripts/build-cast.py",
     "images": "node scripts/gen-images.mjs"
   },
@@ -37,6 +37,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "tsrs": "^7.1.0-rc.4"
+    "tsrs": "^7.1.0-rc.4",
+    "ultrahtml": "^1.7.0"
   }
 }

@@ -42,7 +42,7 @@ export function outlinePoints(steps: number): Pt[] {
 }
 
 /** How thick the solid is at its middle, from the outline to the front. */
-export const DEPTH = 9.5;
+export const DEPTH = 13;
 
 export interface Mesh {
   /** x, y, z of each point, front half first. */

@@ -1,3 +1,5 @@
+# Search engines, AI assistants and coding agents may read every page.
+# The index for agents: https://looptake.com/llms.txt
 User-agent: *
 Allow: /
 

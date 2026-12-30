@@ -247,7 +247,7 @@ export default function InviteJoin() {
           </p>
           <p className="lt-label lt-faint lt-auth-terms">
             Creating an account accepts the <a href="/terms">Terms</a> and the{' '}
-            <a href="/privacy">Privacy notice</a>.
+            <a href="/privacy">Privacy policy</a>.
           </p>
         </form>
       )}

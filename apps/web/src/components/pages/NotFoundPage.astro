@@ -1,5 +1,9 @@
 ---
-/** The page for any unknown path, in any language. noindex, but links stay followable. */
+/**
+ * The page for any unknown path, in any language. noindex, but links stay followable. The site
+ * worker puts the closest pages between the two `similar` comments, one card of the template each
+ * (`workers/web/src/readers.ts`).
+ */
 import Base from '../../layouts/Base.astro';
 import Section from '../Section.astro';
 import LinkCard from '../LinkCard.astro';
@@ -29,6 +33,7 @@ const links = HREFS.map((href, i) => ({ href: localizeHref(href, lang), ...k.lin
 
   <Section title={k.try}>
     <div class="lt-grid" data-stagger>
+      <Fragment set:html="<!--similar-->" />
       {
         links.map((l) => (
           <div class="lt-lift">
@@ -36,7 +41,13 @@ const links = HREFS.map((href, i) => ({ href: localizeHref(href, lang), ...k.lin
           </div>
         ))
       }
+      <Fragment set:html="<!--/similar-->" />
     </div>
+    <template data-similar-card>
+      <div class="lt-lift">
+        <LinkCard href="/" title="%title%" blurb="%line%" />
+      </div>
+    </template>
   </Section>
 </Base>
 

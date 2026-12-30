@@ -33,7 +33,7 @@ const COMMANDS = [
     <Chibi pose="gpt/seat" part="self" class="lt-hosting-cast" />
     <h3>{self.title}</h3>
     <p>{self.body}</p>
-    <pre data-reveal><code set:html={COMMANDS.map((line) => `<span>${line.replaceAll('&', '&amp;')}</span>`).join('')} /></pre>
+    <pre data-reveal><code set:html={COMMANDS.map((line) => `<span>${line.replaceAll('&', '&amp;')}\n</span>`).join('')} /></pre>
     <div class="lt-actions">
       <button class="lt-btn" type="button" data-copy={COMMANDS.join('\n')} data-copied={copied}>{copy}</button>
       <a class="lt-btn" href={selfHref}>{self.cta}</a>

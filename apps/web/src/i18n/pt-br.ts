@@ -68,6 +68,7 @@ export const ptBr: Dict = {
     startFree: 'Comece grátis',
     account: 'Conta',
     github: 'GitHub',
+    stars: 'estrelas',
     header: [
       {
         label: 'Criar',

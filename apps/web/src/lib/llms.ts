@@ -28,12 +28,6 @@ import {
   curlFor,
   endpointById,
   endpointsFor,
-  responseFenceFor,
-  responseFor,
-  signature,
-  typeLabel,
-  type Endpoint,
-  type Field,
 } from '../data/api-spec';
 import { FORMAT_COUNT, FORMATS, STUDIO_FORMATS, TURBO_FORMATS } from '../data/formats';
 import {
@@ -46,6 +40,7 @@ import {
 } from '../data/plans';
 import { CLOUD_PLANS } from '../data/cloudPlans';
 import { DOCS, REFERENCE, docHref } from '../data/docs';
+import { doc, endpointBlock, fence, list } from './apiMarkdown';
 import { INDUSTRIES } from '../data/industries';
 import { USE_CASES } from '../data/usecases';
 import { ROUNDUPS } from '../data/best';
@@ -56,7 +51,6 @@ import { CATALOG } from '../data/catalog.gen';
 import { EFFECTS } from '../data/effects';
 import { MOVE_PAGES } from '../data/presetPages';
 
-const FENCE = '```';
 const LLMS_URL = `${SITE_ORIGIN}/llms.txt`;
 const LLMS_FULL_URL = `${SITE_ORIGIN}/llms-full.txt`;
 const OPENAPI_URL = `${SITE_ORIGIN}/openapi/v1.json`;
@@ -66,56 +60,8 @@ const EXAMPLES_PER_FAMILY = 3;
 
 // ── primitives ──
 
-/** Joins blocks with a blank line. Em dashes from registry prose become commas. */
-function doc(blocks: readonly string[]): string {
-  const text = blocks.filter((b) => b.trim().length > 0).join('\n\n');
-  return `${text.replace(/\s*\u2014\s*/g, ', ')}\n`;
-}
-
-const fence = (lang: string, body: string): string => `${FENCE}${lang}\n${body}\n${FENCE}`;
-const list = (items: readonly string[]): string => items.map((i) => `- ${i}`).join('\n');
 const pageUrl = (href: string): string => (href === '/' ? SITE_ORIGIN : `${SITE_ORIGIN}${href}`);
 const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
-
-function fieldLine(field: Field): string {
-  const facts: string[] = [typeLabel(field), field.required ? 'required' : 'optional'];
-  if (field.format) facts.push(`format ${field.format}`);
-  if (field.default !== undefined) facts.push(`default ${JSON.stringify(field.default)}`);
-  const bounded = field.min !== undefined && field.max !== undefined;
-  if (!bounded && field.min !== undefined) facts.push(`minimum ${field.min}`);
-  if (!bounded && field.max !== undefined) facts.push(`maximum ${field.max}`);
-  if (field.values?.length) facts.push(`one of: ${field.values.join(' | ')}`);
-  return `- ${field.name} (${facts.join('; ')}): ${field.description}`;
-}
-
-function fieldBlock(label: string, fields: readonly Field[] | undefined): string {
-  return fields?.length ? `${label}\n${fields.map(fieldLine).join('\n')}` : '';
-}
-
-function endpointBlock(endpoint: Endpoint): string {
-  const limit = RATE_LIMIT_GROUPS[endpoint.rateLimit];
-  return [
-    `### ${signature(endpoint)}`,
-    endpoint.summary,
-    endpoint.description,
-    list([
-      `Scope: ${endpoint.scope === 'any' ? 'none required' : endpoint.scope}`,
-      `Success: ${endpoint.status}${endpoint.status === 202 ? ' (poll statusUrl)' : ''}`,
-      `Rate limit: ${limit.limit} per ${limit.windowSeconds} s (${limit.id})`,
-      `Uses the plan: ${endpoint.usage ? `per ${endpoint.usage.per}` : 'no'}`,
-      `Idempotency-Key: ${endpoint.idempotent ? 'honoured' : 'ignored'}`,
-      `Paginated: ${endpoint.paginated ? 'yes' : 'no'}`,
-    ]),
-    endpoint.notes?.length ? `Notes:\n${list(endpoint.notes)}` : '',
-    fieldBlock('Path parameters:', endpoint.pathParams),
-    fieldBlock('Query parameters:', endpoint.query),
-    fieldBlock('Body fields:', endpoint.body),
-    `Example request:\n${fence('bash', curlFor(endpoint))}`,
-    `Example response (${endpoint.status}):\n${fence(responseFenceFor(endpoint), responseFor(endpoint))}`,
-  ]
-    .filter((p) => p.trim().length > 0)
-    .join('\n\n');
-}
 
 // ── shared copy ──
 
@@ -400,7 +346,7 @@ export async function buildLlmsFullTxt(): Promise<string> {
 
   for (const resource of RESOURCES) {
     const endpoints = endpointsFor(resource.id);
-    if (endpoints.length > 0) blocks.push(`## ${resource.name}`, resource.blurb, ...endpoints.map(endpointBlock));
+    if (endpoints.length > 0) blocks.push(`## ${resource.name}`, resource.blurb, ...endpoints.map((endpoint) => endpointBlock(endpoint)));
   }
 
   blocks.push('# Guides');

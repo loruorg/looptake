@@ -4,7 +4,11 @@
  * (`/.well-known/oauth-*`, `/.well-known/openid-configuration`), and the share pages, their player
  * and `/oembed`, which the API renders. Same origin keeps the session cookie first-party, which the
  * OAuth consent step reads. `/.well-known/security.txt` stays static.
+ *
+ * Static pages have a Markdown copy, and a wrong address gets the closest pages (`readers.ts`).
  */
+import { forReader } from './readers.ts';
+
 interface Env {
   ASSETS: Fetcher;
   API_ORIGIN: string;
@@ -45,6 +49,37 @@ function signInFirst(request: Request, url: URL): Response | null {
   });
 }
 
+const REPO = 'https://api.github.com/repos/loruorg/looptake';
+
+/** The stars of the repository, at most an hour old. Null when GitHub is slow or refuses: the page keeps the number of its build. */
+async function stars(): Promise<number | null> {
+  try {
+    const answer = await fetch(REPO, {
+      headers: { 'user-agent': 'looptake-web', accept: 'application/vnd.github+json' },
+      signal: AbortSignal.timeout(700),
+      cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 3600, '400-599': 300 } },
+    });
+    if (!answer.ok) return null;
+    const { stargazers_count: count } = (await answer.json()) as { stargazers_count?: unknown };
+    return typeof count === 'number' ? count : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The page, with the present number of stars on its GitHub button. */
+async function page(request: Request, env: Env): Promise<Response> {
+  const [response, count] = await Promise.all([
+    env.ASSETS.fetch(request).then((file) => forReader(request, file, env.ASSETS)),
+    request.headers.get('accept')?.includes('text/html') ? stars() : null,
+  ]);
+  if (count === null || !response.headers.get('content-type')?.startsWith('text/html')) return response;
+  return new HTMLRewriter()
+    .on('.lt-nav-stars', { element: (el) => void el.removeAttribute('hidden') })
+    .on('[data-stars]', { element: (el) => void el.setInnerContent(String(count)) })
+    .transform(response);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -54,7 +89,7 @@ export default {
     }
     const signIn = signInFirst(request, url);
     if (signIn) return signIn;
-    if (!PROXIED.some((re) => re.test(url.pathname))) return env.ASSETS.fetch(request);
+    if (!PROXIED.some((re) => re.test(url.pathname))) return page(request, env);
 
     const target = new URL(url.pathname + url.search, env.API_ORIGIN);
     const headers = new Headers(request.headers);

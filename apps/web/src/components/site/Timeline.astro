@@ -27,7 +27,7 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
 const face = (id: CastId) => (faces === 'chibi' ? CAST[id].face : `/media/cast/${id}-face.webp`);
 ---
 
-<div class="lt-episode" data-timeline data-seconds={total}>
+<div class="lt-episode" data-no-copy data-timeline data-seconds={total}>
   <div class="lt-episode-player">
     <Chibi pose="claude/crossed" part="episode-claude" hidden class="lt-episode-claude" />
     <figure class="lt-tile" data-hover-host data-title={title} data-sound-host={clip ? '' : undefined} data-storyboard={clip ? undefined : ''}>
