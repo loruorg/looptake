@@ -6,6 +6,7 @@
  * floor.
  */
 import { useEffect, useId, useRef, useState } from 'react';
+import { count } from '../../lib/analytics';
 import { API_V1, apiRequest, apiErrorMessage, ApiError, SESSION_API } from '../../lib/api';
 import { MIN_PASSWORD } from './password';
 import { nextParam, withNext } from './query';
@@ -149,6 +150,8 @@ export default function AuthForm({ mode, next }: Props) {
           ...(mode === 'sign-up' && website ? { websiteUrl: website } : {}),
         },
       });
+
+      if (mode === 'sign-up') count('sign_up');
 
       // A full page navigation rather than a client-side route change. The session cookie is
       // HttpOnly and set by this response; the next screen has to be rendered by a request that

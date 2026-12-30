@@ -13,6 +13,7 @@ import { SESSION_API, apiErrorMessage, apiRequest, field } from '../../lib/api';
 import { dollars, formatUsd } from '../../lib/catalog';
 import { credits, isUsedUp, parseUsage, resetDay, usedShare } from '../../lib/usage';
 import type { Usage } from '../../lib/usage';
+import { count } from '../../lib/analytics';
 import { receiptLink } from '../../lib/teamBilling';
 import SpendCaps from './SpendCaps';
 import Mascot from './Mascot';
@@ -273,6 +274,7 @@ function Choices({ data, onError }: { readonly data: Overview; readonly onError:
   async function choose(plan: PlanChoice, seats: number) {
     setBusy(plan.id);
     try {
+      count('checkout', { plan: plan.id, method });
       await goTo(CHECKOUT, { plan: plan.id, interval: yearly ? 'yearly' : 'monthly', seats, method });
     } catch (cause) {
       onError(apiErrorMessage(cause));
@@ -338,7 +340,11 @@ export default function Billing() {
   // Read after mount: the server render has no query string.
   const [outcome, setOutcome] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => setOutcome(checkoutOutcome()), []);
+  useEffect(() => {
+    const back = checkoutOutcome();
+    setOutcome(back);
+    if (back === 'success' || back === 'crypto') count('plan_paid', { method: back === 'crypto' ? 'crypto' : 'card' });
+  }, []);
 
   const billing = useLoad<Overview | null>(
     (signal) => apiRequest<unknown>('GET', `${SESSION_API}/billing`, { signal }).then(toOverview),

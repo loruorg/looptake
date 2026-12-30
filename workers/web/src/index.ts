@@ -6,12 +6,16 @@
  * OAuth consent step reads. `/.well-known/security.txt` stays static.
  *
  * Static pages have a Markdown copy, and a wrong address gets the closest pages (`readers.ts`).
+ * Visits are counted in `analytics.ts`.
  */
+import { reportAgent, withCounter, withCounterPolicy } from './analytics.ts';
 import { forReader } from './readers.ts';
 
 interface Env {
   ASSETS: Fetcher;
   API_ORIGIN: string;
+  /** A secret of the Worker. Without it, reads by crawlers and AI agents are not counted. */
+  MICAFORGE_INGEST_KEY?: string;
 }
 
 const PROXIED = [
@@ -67,21 +71,26 @@ async function stars(): Promise<number | null> {
   }
 }
 
-/** The page, with the present number of stars on its GitHub button. */
+/** The page, with the visit counter and the present number of stars on its GitHub button. */
 async function page(request: Request, env: Env): Promise<Response> {
-  const [response, count] = await Promise.all([
-    env.ASSETS.fetch(request).then((file) => forReader(request, file, env.ASSETS)),
+  const [file, count] = await Promise.all([
+    env.ASSETS.fetch(request).then((asset) => forReader(request, asset, env.ASSETS)),
     request.headers.get('accept')?.includes('text/html') ? stars() : null,
   ]);
-  if (count === null || !response.headers.get('content-type')?.startsWith('text/html')) return response;
-  return new HTMLRewriter()
-    .on('.lt-nav-stars', { element: (el) => void el.removeAttribute('hidden') })
-    .on('[data-stars]', { element: (el) => void el.setInnerContent(String(count)) })
-    .transform(response);
+  const response = withCounterPolicy(file);
+  if (!response.headers.get('content-type')?.startsWith('text/html')) return response;
+  const rewriter = withCounter(new HTMLRewriter(), new URL(request.url).pathname);
+  if (count !== null) {
+    rewriter
+      .on('.lt-nav-stars', { element: (el) => void el.removeAttribute('hidden') })
+      .on('[data-stars]', { element: (el) => void el.setInnerContent(String(count)) });
+  }
+  return rewriter.transform(response);
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, context: ExecutionContext): Promise<Response> {
+    const startedAt = Date.now();
     const url = new URL(request.url);
     if (url.hostname.startsWith('www.')) {
       url.hostname = url.hostname.slice(4);
@@ -89,7 +98,11 @@ export default {
     }
     const signIn = signInFirst(request, url);
     if (signIn) return signIn;
-    if (!PROXIED.some((re) => re.test(url.pathname))) return page(request, env);
+    if (!PROXIED.some((re) => re.test(url.pathname))) {
+      const response = await page(request, env);
+      context.waitUntil(reportAgent(request, response, startedAt, env.MICAFORGE_INGEST_KEY));
+      return response;
+    }
 
     const target = new URL(url.pathname + url.search, env.API_ORIGIN);
     const headers = new Headers(request.headers);

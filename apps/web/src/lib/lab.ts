@@ -9,6 +9,7 @@
  * The tools at the end (caption, remix, face swap and the influencer builder) are pure: their
  * fields, the checks before Run, and the body each one sends.
  */
+import { count } from './analytics';
 import { API_V1, ApiError, apiErrorMessage, apiPage, apiRequest, apiStream, field } from './api';
 import { withWorkspace } from './workspace';
 import type { BriefCardAction, BriefTurn, RunKind, DirectorKind, ImageFields, RunSettings, VideoFields } from './director';
@@ -619,6 +620,7 @@ export async function startRun(body: RunRequest, idempotencyKey?: string): Promi
     idempotencyKey,
     idempotent: idempotencyKey === undefined,
   });
+  count('make', { with: 'create' });
   return accepted(data);
 }
 
