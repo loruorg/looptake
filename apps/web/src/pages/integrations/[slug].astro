@@ -1,0 +1,137 @@
+---
+/** Looptake inside one other tool. The facts are in `src/data/integrations.ts`. */
+import Base from '../../layouts/Base.astro';
+import Code from '../../components/Code.astro';
+import PageHero from '../../components/PageHero.astro';
+import Prose from '../../components/Prose.astro';
+import Section from '../../components/Section.astro';
+import Steps from '../../components/Steps.astro';
+import LinkCard from '../../components/LinkCard.astro';
+import { INTEGRATIONS, type Integration } from '../../data/integrations';
+import { howToSchema, webPageSchema } from '../../lib/schema';
+
+export const getStaticPaths = () =>
+  INTEGRATIONS.map((integration) => ({ params: { slug: integration.slug }, props: { integration } }));
+
+interface Props {
+  readonly integration: Integration;
+}
+
+const { integration: it } = Astro.props;
+const path = `/integrations/${it.slug}`;
+const [main, ...others] = it.links;
+const siblings = INTEGRATIONS.filter(({ slug }) => slug !== it.slug).slice(0, 4);
+---
+
+<Base
+  title={it.title}
+  description={it.description}
+  crumbs={[{ name: 'Integrations', href: '/integrations' }]}
+  schema={[
+    webPageSchema(it.heading, it.description, path),
+    howToSchema(
+      `Set up Looptake in ${it.tool}`,
+      it.lede,
+      it.setup.map(({ title, body }) => ({ name: title, text: body })),
+    ),
+  ]}
+>
+  <PageHero title={it.heading} lede={it.lede} cta={{ href: main.href, label: main.label }}>
+    <p class="lt-dim in-links">
+      {others.map((link) => <a href={link.href}>{link.label}</a>)}
+      <a href="/developers/docs/self-host">Run Looptake on your own server</a>
+    </p>
+  </PageHero>
+
+  {
+    it.image && (
+      <Section tight>
+        <img
+          class="in-shot"
+          src={it.image.src}
+          alt={it.image.alt}
+          width={it.image.width}
+          height={it.image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </Section>
+    )
+  }
+
+  <Section title="Set it up" narrow id="setup">
+    <Steps steps={it.setup} />
+    {it.code && <div class="in-code">{it.code.map(({ title, code }) => <Code code={code} lang="text" title={title} />)}</div>}
+  </Section>
+
+  {
+    it.tables.map((table) => (
+      <Section title={table.title} lede={table.lede} narrow>
+        <div class="lt-table-wrap" tabindex="0" role="region" aria-label={table.title}>
+          <table class="lt-table">
+            <thead>
+              <tr>
+                {table.head.map((cell) => <th scope="col">{cell}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.name}</th>
+                  <td class="lt-dim"><Prose text={row.text} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+    ))
+  }
+
+  <Section title={it.example.title} lede={it.example.lede} narrow id="example">
+    <Steps steps={it.example.steps} />
+  </Section>
+
+  <Section title="Limits" narrow id="limits">
+    <ul class="lt-prose">
+      {it.limits.map((limit) => <li><Prose text={limit} /></li>)}
+    </ul>
+  </Section>
+
+  {
+    siblings.length > 0 && (
+      <Section title="Looptake in other tools" id="more">
+        <div class="lt-grid-even">
+          {siblings.map((other) => (
+            <LinkCard href={`/integrations/${other.slug}`} title={other.tool} blurb={other.blurb} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+</Base>
+
+<style>
+  .in-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2) var(--lt-space-6);
+    margin: 0;
+  }
+
+  .in-links a {
+    text-decoration: underline;
+  }
+
+  .in-shot {
+    width: 100%;
+    height: auto;
+    border-radius: var(--lt-radius);
+  }
+
+  .in-code {
+    display: grid;
+    gap: var(--lt-space-4);
+    margin-top: var(--lt-space-8);
+  }
+</style>
