@@ -390,7 +390,7 @@ export const INTEGRATIONS: readonly Integration[] = [
       src: '/media/integrations/open-webui.webp',
       alt: 'A chat in Open WebUI: the user asks for a 4 second clip that starts on a picture, and the clip of a corgi in a yellow raincoat plays in the chat',
       width: 1910,
-      height: 1312,
+      height: 1290,
     },
   },
 ];
