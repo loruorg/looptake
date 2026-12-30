@@ -107,7 +107,7 @@ jobs:
         run: node --test
       - name: Web worker tests
         working-directory: workers/web
-        run: node --test
+        run: npm ci --no-audit --no-fund && node --test
 
   # Dokploy deploys the API and the worker from the same push, in 5 to 10 minutes. The site can need
   # the new API, so it waits for every job: `rust` alone takes longer than that.

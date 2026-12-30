@@ -2,6 +2,8 @@
   "name": "looptake-web",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-01",
+  // @micaforge/sdk-server signs its reports with node:crypto.
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
   "routes": [
     { "pattern": "looptake.com", "custom_domain": true },

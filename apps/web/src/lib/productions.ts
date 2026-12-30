@@ -5,6 +5,7 @@
  *
  * Shapes mirror `looptake_core::production` as `GET /productions/{id}` writes it.
  */
+import { count } from './analytics';
 import { API_V1, apiRequest, newIdempotencyKey } from './api';
 import { formatCost } from './cost';
 
@@ -257,8 +258,11 @@ export const listProductions = (signal?: AbortSignal) => apiRequest<ProductionSu
 export const listSeries = (signal?: AbortSignal) => apiRequest<Series[]>('GET', PRODUCTION_PATHS.series, { signal });
 export const getProduction = (id: string, signal?: AbortSignal) => apiRequest<Production>('GET', PRODUCTION_PATHS.one(id), { signal });
 
-export const createProduction = (body: NewProduction) =>
-  apiRequest<Production>('POST', PRODUCTION_PATHS.list, { body, idempotencyKey: newIdempotencyKey() ?? undefined });
+export async function createProduction(body: NewProduction): Promise<Production> {
+  const made = await apiRequest<Production>('POST', PRODUCTION_PATHS.list, { body, idempotencyKey: newIdempotencyKey() ?? undefined });
+  count('make', { with: 'production' });
+  return made;
+}
 
 export const createSeries = (title: string, premise: string) =>
   apiRequest<Series>('POST', PRODUCTION_PATHS.series, { body: { title, bible: { premise } } });

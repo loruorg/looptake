@@ -12,5 +12,8 @@
     "@cloudflare/workers-types": "^5.20261210.1",
     "tsrs": "^7.1.0-rc.4",
     "wrangler": "^4.173.1"
+  },
+  "dependencies": {
+    "@micaforge/sdk-server": "^1.1.0"
   }
 }
