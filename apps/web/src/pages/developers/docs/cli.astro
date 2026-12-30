@@ -51,7 +51,7 @@ looptake posts cancel 973821cf-5cc7-44f7-8795-e68da31c59ef --dry-run`;
 
 const COMMANDS = [
   { command: 'login | logout | whoami', does: 'Store, remove and check the key.' },
-  { command: 'instructions | check | init', does: 'The guide for coding agents, what the setup still needs, and a skill for this project.' },
+  { command: 'instructions | check | signup | init', does: 'The guide for coding agents, what the setup still needs, the first account on your own server, and a skill for this project.' },
   { command: 'create | remix | edit | clip | bulk', does: 'Make a video from a sentence, a link, new scenes, a long video or a CSV file.' },
   { command: 'productions templates | create | get | run | approve | export | publish', does: 'A video with many shots, stage by stage.' },
   { command: 'series list | create | get | update', does: 'Episodes with the same cast and story.' },
@@ -113,7 +113,8 @@ export LOOPTAKE_API_BASE="${API_BASE}"`;
   <h2 id="agents">For agents</h2>
   <p>
     <code>instructions</code> prints the <a href="/developers/docs/agents">guide for coding agents</a>.{' '}
-    <code>check</code> says what the setup still needs and exits 0 when the key can make videos. <code>init</code>{' '}
+    <code>check</code> says what the setup still needs and exits 0 when the key can make videos. <code>signup</code>{' '}
+    makes the first account and its key on your own server, with no browser. <code>init</code>{' '}
     adds a short skill to <code>.claude/skills</code> and <code>.agents/skills</code> of the project.
   </p>
   <Code code={agents} lang="bash" title="Terminal" />
