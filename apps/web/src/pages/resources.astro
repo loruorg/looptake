@@ -10,17 +10,19 @@ import { itemListSchema, webPageSchema } from '../lib/schema';
 import { SITE_NAME } from '../lib/site';
 
 const GUIDES: readonly Omit<FreeTool, 'slug' | 'browser'>[] = [
+  { href: '/templates', name: 'Video templates', blurb: 'A shot list, a storyboard, a series bible and a UGC brief to download.' },
+  { href: '/glossary', name: 'AI video glossary', blurb: 'The terms in plain words, each with a page that shows it.' },
   { href: '/viral-content-principles', name: 'Viral content principles', blurb: 'Hooks, retention, loops and captions, in one short page.' },
   { href: '/camera-moves', name: 'Camera moves', blurb: 'What each move does, with the words that ask a model for it.' },
-  { href: '/blog', name: 'Blog', blurb: 'Posts on hooks, formats, faceless video and posting cadence.' },
+  { href: '/blog', name: 'Blog', blurb: 'Guides to prompts, characters, sound, ads and posting.' },
 ];
 const others = FREE_TOOLS.filter((tool) => !tool.browser);
 const items = [...FREE_TOOLS, ...GUIDES].map(({ name, href, blurb }) => ({ name, href, description: blurb }));
 ---
 
 <Base
-  title="Free TikTok, Reels and Shorts tools | Looptake"
-  description="Free tools for short video: a video prompt builder, last frame extractor, safe zone checker, hook analyzer, script timer, and engagement and UGC rate calculators."
+  title="Free AI Video Tools and Templates | Looptake"
+  description="Free video tools: a prompt builder, a cost calculator, a last frame extractor, a safe zone checker, a script timer and more. They run in your browser, no account."
   crumbs={[]}
   noCta
   schema={[
@@ -30,7 +32,7 @@ const items = [...FREE_TOOLS, ...GUIDES].map(({ name, href, blurb }) => ({ name,
 >
   <section class="lt-tool-hero">
     <div class="lt-rail">
-      <h1>Free tools for short video</h1>
+      <h1>Free AI video tools</h1>
       <p class="lt-lede">These run in your browser. No account, and your files stay on your device.</p>
       <h2 class="lt-sr-only">Browser tools</h2>
       <ToolList tools={BROWSER_TOOLS} />
@@ -41,13 +43,13 @@ const items = [...FREE_TOOLS, ...GUIDES].map(({ name, href, blurb }) => ({ name,
     <ToolList tools={others} />
   </Band>
 
-  <Band title="Guides" tight>
+  <Band title="Templates and guides" tight>
     <ToolList tools={GUIDES} />
   </Band>
 
   <CloseBand
     title="Want the whole video?"
-    lede="Describe it in one sentence. Looptake writes, renders and posts it."
+    lede="Type an idea. Looptake writes, shoots and cuts it."
     primary={{ href: '/ai-video-generator', label: 'AI video generator' }}
     secondary={{ href: '/pricing', label: 'Pricing' }}
   />

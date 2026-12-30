@@ -60,6 +60,10 @@
 /blog/4k-ai-video  /blog/draft-then-finish-ai-video  301
 /blog/ai-video-cost-per-second  /pricing  301
 
+# One page says how Looptake works.
+/go-viral  /how-it-works  301
+/product-demo  /how-it-works  301
+
 # Addresses that people and agents try. The site worker finds a page for the words of an address
 # (src/lib/pageIndex.ts), and sends the .md form of each rule to the copy of its page, so only
 # other names need a row here.
@@ -149,7 +153,6 @@
 /studio  /productions  301
 /product  /productions  301
 /examples  /use-cases  301
-/templates  /use-cases  301
 /solutions  /use-cases  301
 /industries  /for  301
 /vs  /compare  301

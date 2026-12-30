@@ -9,11 +9,14 @@ const items = ALTERNATIVES_PAGES.flatMap((c) =>
 ---
 
 <HubPage
-  metaTitle="AI Video Studio Alternatives in 2026 | Looptake"
-  metaDescription="Leaving an AI video studio? Alternatives to Krea, Runway, OpenArt, Magnific, Kling, LTX Studio, Pika, Hedra and invideo, with published prices."
+  metaTitle="Alternatives to AI Video Studios, With Prices | Looptake"
+  metaDescription="Alternatives to Higgsfield, Krea, Runway, OpenArt, Magnific, Kling AI, LTX Studio, Pika, Hedra and invideo AI: why people leave and what fits instead."
   path="/alternatives"
-  title="Leaving your studio?"
-  lede="Alternatives to each studio, with prices as they publish them and what each does best. Looptake is first on every list: open source, no credits."
-  items={items}
-  more={[{ href: '/higgsfield-alternative', title: 'Higgsfield alternatives', blurb: 'No credits, and you can self-host.' }]}
+  title="AI video studio alternatives"
+  lede="A short list for each studio: why people leave it, which five tools fit instead, and what they cost. Looptake is first on each list, because we make it. It is open source."
+  items={[{ href: '/higgsfield-alternative', title: 'Higgsfield alternative', blurb: 'Every Higgsfield feature, open source.' }, ...items]}
+  more={[
+    { href: '/compare', title: 'Comparisons', blurb: 'Looptake against one studio at a time.' },
+    { href: '/best/open-source-ai-video-generators', title: 'Open-source tools', blurb: 'Nine AI video generators to self-host.' },
+  ]}
 />

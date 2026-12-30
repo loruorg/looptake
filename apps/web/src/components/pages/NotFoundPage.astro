@@ -16,7 +16,7 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 const k = t(lang).notFound;
-const HREFS = ['/ai-video-generator', '/go-viral', '/pricing', '/for/agencies', '/resources', '/blog', '/developers', '/faq'];
+const HREFS = ['/ai-video-generator', '/how-it-works', '/pricing', '/for/agencies', '/resources', '/blog', '/developers', '/faq'];
 const links = HREFS.map((href, i) => ({ href: localizeHref(href, lang), ...k.links[i] }));
 ---
 

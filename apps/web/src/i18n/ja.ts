@@ -108,7 +108,7 @@ export const ja: Dict = {
         links: [
           {
             label: 'Higgsfieldの代替',
-            blurb: '同じモデルを、もっと安く。',
+            blurb: '全機能をオープンソースで。',
           },
           {
             label: 'すべての比較',
@@ -182,7 +182,7 @@ export const ja: Dict = {
       },
       {
         label: '学ぶ',
-        links: ['ブログ', '使い方', '製品デモ', 'コンテンツの原則', 'TikTokに投稿', 'Instagramに投稿', 'YouTubeに投稿', 'よくある質問'],
+        links: ['ブログ', '使い方', 'テンプレート', '用語集', 'コンテンツの原則', 'TikTokに投稿', 'Instagramに投稿', 'YouTubeに投稿', 'よくある質問'],
       },
     ],
     nav: 'フッター',
@@ -291,6 +291,7 @@ export const ja: Dict = {
         'last-frame-extractor': '最後のフレームを保存',
         'hook-analyzer': 'フック分析',
         'safe-zone-checker': 'セーフゾーン確認',
+        'ai-video-cost': 'AI動画コスト計算ツール',
         'script-timer': '台本タイマー',
         'caption-length-checker': 'キャプション文字数チェック',
         'engagement-rate-calculator': 'エンゲージメント率計算',

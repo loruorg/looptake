@@ -6,7 +6,7 @@ import Section from '../../components/Section.astro';
 import BlogCover from '../../components/BlogCover.astro';
 import { getCollection } from 'astro:content';
 import { itemListSchema } from '../../lib/schema';
-import { PLATFORMS } from '../../lib/site';
+import { BLOG_TOPICS, topicOf } from '../../data/blogTopics';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.published.getTime() - a.data.published.getTime(),
@@ -35,68 +35,71 @@ const items = entries.map((entry) => ({
   description: entry.description,
 }));
 
-const platforms = `${PLATFORMS[0]}, ${PLATFORMS[1]} and ${PLATFORMS[2]}`;
+/** Each topic with its posts in the topic's order, then the posts that no topic names. */
+const groups = [
+  ...BLOG_TOPICS.map((topic) => ({
+    ...topic,
+    entries: topic.posts.flatMap((slug) => entries.find((entry) => entry.id === slug) ?? []),
+  })),
+  { id: 'more', title: 'More guides', lede: '', entries: entries.filter((entry) => !topicOf(entry.id)) },
+].filter((group) => group.entries.length);
 ---
 
 <Base
-  title="Looptake blog: guides to viral short-form video"
-  description="Guides to viral short-form video: hooks, scripts, faceless videos, AI UGC and avatars, captions, posting times and auto-posting for TikTok, Reels and Shorts."
+  title="AI Video Guides: Prompts, Characters, Sound | Looptake"
+  description="Guides to making video with AI: prompts, camera moves, consistent characters, voices, captions, UGC ads, faceless channels and posting, with worked examples."
   crumbs={[]}
   ogImage="/og/blog.png"
   schema={[itemListSchema(items, 'The Looptake blog')]}
 >
   <PageHero
-    title="Guides to short-form video that goes viral"
-    lede={`How to write hooks and scripts, pick a format, make faceless and AI avatar videos, and post on ${platforms} at a pace you can keep.`}
+    title="Guides to making video with AI"
+    lede="Prompts, characters, sound, ads and posting. Each guide has steps, a worked example and a way to check the result."
     kicker="Blog"
-    cta={{ href: '/ai-video-generator', label: 'Make a video from one sentence' }}
-    secondary={{ href: '/go-viral', label: 'How it works' }}
+    cta={{ href: '/ai-video-generator', label: 'AI video generator' }}
+    secondary={{ href: '/glossary', label: 'AI video glossary' }}
   >
     <div slot="aside" class="lt-blog-fan" aria-hidden="true">
       {entries.slice(0, 3).map((entry) => <BlogCover id={entry.id} image={entry.image} hero />)}
     </div>
   </PageHero>
 
-  <Section
-    title={`All ${posts.length} posts`}
-    lede="Newest first. Each post explains how something works and how to check it on your own account."
-    tight
-    id="index"
-  >
-    <ul class="lt-blog-grid" role="list" data-stagger>
-      {
-        entries.map((entry, i) => (
-          <li class:list={[i === 0 && 'lt-blog-lead']}>
-            <article class="lt-card lt-linkbox lt-lift lt-blog-card" data-hover-host>
-              <BlogCover id={entry.id} image={entry.image} />
-              <span class="lt-label lt-faint">
-                <time datetime={entry.iso}>{entry.date}</time>
-              </span>
-              <h3 class="lt-card-title">
-                <a href={entry.href}>{entry.title}</a>
-              </h3>
-              <p class="lt-dim">{entry.description}</p>
-            </article>
-          </li>
-        ))
-      }
-    </ul>
-  </Section>
+  {
+    groups.map((group) => (
+      <Section title={group.title} lede={group.lede || undefined} tight id={group.id}>
+        <ul class="lt-blog-grid" role="list" data-stagger>
+          {group.entries.map((entry) => (
+            <li>
+              <article class="lt-card lt-linkbox lt-lift lt-blog-card" data-hover-host>
+                <BlogCover id={entry.id} image={entry.image} />
+                <span class="lt-label lt-faint">
+                  <time datetime={entry.iso}>{entry.date}</time>
+                </span>
+                <h3 class="lt-card-title">
+                  <a href={entry.href}>{entry.title}</a>
+                </h3>
+                <p class="lt-dim">{entry.description}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    ))
+  }
 
   <Section title="Skip the reading, make the video" narrow centered id="next">
     <div class="lt-blog-end" data-reveal>
       <p class="lt-lede">
-        Describe the video you want in one sentence. Looptake writes the hook and script, picks a
-        viral format, adds visuals, voiceover and captions, and posts it for you.
+        Type an idea. Looptake writes the script, keeps the same characters in every shot, and cuts the
+        video with voice, music and captions.
       </p>
       <div class="lt-cluster lt-blog-end-actions">
         <a class="lt-btn lt-btn-primary" href="/app/sign-up">Get started</a>
         <a class="lt-btn lt-btn-quiet" href="/ai-video-generator">AI video generator</a>
       </div>
       <p class="lt-dim">
-        More: <a href="/resources">free tools</a>, <a href="/viral-content-principles"
-          >viral content principles</a
-        >, <a href="/faq">FAQ</a> and <a href="/pricing">pricing</a>.
+        More: <a href="/templates">free templates</a>, <a href="/resources">free tools</a>, the
+        <a href="/glossary">AI video glossary</a> and the <a href="/faq">FAQ</a>.
       </p>
     </div>
   </Section>
@@ -143,31 +146,6 @@ const platforms = `${PLATFORMS[0]}, ${PLATFORMS[1]} and ${PLATFORMS[2]}`;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     overflow: hidden;
-  }
-
-  /* The newest post spans two columns, its cover beside the text. */
-  @media (min-width: 52rem) {
-    .lt-blog-lead {
-      grid-column: span 2;
-    }
-    .lt-blog-lead .lt-blog-card {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      grid-template-rows: auto auto 1fr;
-      column-gap: var(--lt-space-4);
-      padding: var(--lt-space-2);
-    }
-    .lt-blog-lead .lt-blog-card > :global(.lt-cover) {
-      grid-row: 1 / -1;
-      margin: 0;
-      aspect-ratio: auto;
-      min-height: 16rem;
-    }
-    .lt-blog-lead .lt-blog-card > :first-of-type:not(:global(.lt-cover)) {
-      padding-top: var(--lt-space-4);
-    }
-    .lt-blog-lead .lt-card-title {
-      font-size: 1.5rem;
-    }
   }
 
   /* Three clips fanned behind each other. The side padding holds the two outer clips, which are

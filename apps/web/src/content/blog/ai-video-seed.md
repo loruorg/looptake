@@ -1,7 +1,7 @@
 ---
 title: "What a seed does in AI video, and when to keep it"
 description: "A seed picks the random noise an AI video starts from. When to keep it, when to change it, which 16 catalog models take one, and why the same seed can still differ."
-metaTitle: "AI Video Seed: What Does and When to Keep It"
+metaTitle: "AI Video Seed: What It Does and When to Keep It"
 published: 2026-10-06
 updated: 2026-10-31
 keywords: [ai video seed, what is a seed in ai, same seed same result, seed number ai video, reproduce ai video]

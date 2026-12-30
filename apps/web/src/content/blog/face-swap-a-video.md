@@ -1,7 +1,7 @@
 ---
 title: "Face swap video: how it works, consent and what to film"
 description: "How to make a face swap video: film one clear face, use a face you have the right to use, run the swap, then trim, reframe to 9:16, caption and label it."
-metaTitle: "Face Swap Video: How Works, Consent and What to Film"
+metaTitle: "Face Swap Video: How It Works, Consent and Filming"
 published: 2026-10-30
 updated: 2026-12-05
 keywords: [face swap video, ai face swap, swap face in video, face swap consent, video face replacement]

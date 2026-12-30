@@ -21,7 +21,11 @@ const { roundup } = Astro.props;
 const pagePath = `/best/${roundup.slug}`;
 
 const anchorOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+/** The site of a tool, or the repository when the link goes to GitHub. */
+const labelOf = (url: string) => {
+  const { hostname, pathname } = new URL(url);
+  return hostname === 'github.com' ? pathname.slice(1) : hostname.replace(/^www\./, '');
+};
 const isOurs = (name: string) => name === SITE_NAME;
 
 const ourIndex = roundup.items.findIndex((item) => isOurs(item.name));
@@ -86,10 +90,10 @@ const related = roundup.related.flatMap((slug) => {
               {isOurs(item.name) && <p class="lt-label lt-faint">Our product</p>}
               {
                 isOurs(item.name) ? (
-                  <a class="lt-rank-out" href="/ai-video-generator">How {SITE_NAME} works</a>
+                  <a class="lt-rank-out" href="/how-it-works">How {SITE_NAME} works</a>
                 ) : item.url ? (
                   <a class="lt-rank-out" href={item.url} target="_blank" rel="nofollow noopener">
-                    {hostOf(item.url)}
+                    {labelOf(item.url)}
                     <span class="lt-sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : null
@@ -111,6 +115,51 @@ const related = roundup.related.flatMap((slug) => {
     </ol>
     <p class="lt-label lt-faint lt-rank-note">Prices change often, so check each tool's pricing page. Ours is on <a href="/pricing">pricing</a>.</p>
   </Band>
+
+  {
+    roundup.table && (
+      <Band id="facts" title="Side by side" wide>
+        <div class="lt-table-wrap" tabindex="0" role="region" aria-label={roundup.table.caption}>
+          <table class="lt-table lt-rank-table">
+            <caption class="lt-sr-only">{roundup.table.caption}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tool</th>
+                {roundup.table.columns.map((column) => (
+                  <th scope="col">{column}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {roundup.table.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.name}</th>
+                  {row.cells.map((cell) => (
+                    <td>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="lt-label lt-faint lt-rank-note">{roundup.table.note}</p>
+      </Band>
+    )
+  }
+
+  {
+    roundup.sections?.map((section) => (
+      <Band title={section.title} tight wide>
+        <div class="lt-rank-prose">
+          {section.body.map((para) => (
+            <p>
+              <Prose text={para} />
+            </p>
+          ))}
+        </div>
+      </Band>
+    ))
+  }
 
   <Band id="faq" title="Questions" wide>
     <FaqList entries={roundup.faq} />
@@ -231,6 +280,22 @@ const related = roundup.related.flatMap((slug) => {
 
   .lt-rank-note {
     margin: var(--lt-space-6) 0 0;
+  }
+
+  .lt-rank-table th[scope='row'] {
+    white-space: nowrap;
+  }
+
+  .lt-rank-prose {
+    display: grid;
+    gap: var(--lt-space-4);
+    max-width: 52rem;
+  }
+
+  .lt-rank-prose p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--lt-ink-dim);
   }
 
   .lt-related-links {

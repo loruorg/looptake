@@ -108,7 +108,7 @@ export const ptBr: Dict = {
         links: [
           {
             label: 'Alternativa ao Higgsfield',
-            blurb: 'Os mesmos modelos, mais barato.',
+            blurb: 'Todos os recursos, open source.',
           },
           {
             label: 'Todas as comparações',
@@ -209,7 +209,8 @@ export const ptBr: Dict = {
         links: [
           'Blog',
           'Como funciona',
-          'Demo do produto',
+          'Modelos prontos',
+          'Glossário',
           'Princípios de conteúdo',
           'Postar no TikTok',
           'Postar no Instagram',
@@ -324,6 +325,7 @@ export const ptBr: Dict = {
         'last-frame-extractor': 'Extrator do último quadro',
         'hook-analyzer': 'Analisador de gancho',
         'safe-zone-checker': 'Verificador de zona segura',
+        'ai-video-cost': 'Calculadora de custo de vídeo com IA',
         'script-timer': 'Cronômetro de roteiro',
         'caption-length-checker': 'Verificador de tamanho da legenda',
         'engagement-rate-calculator': 'Calculadora de engajamento',

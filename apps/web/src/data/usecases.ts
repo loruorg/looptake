@@ -11,13 +11,15 @@ const link = (slug: string, title: string, blurb: string) => ({ href: `/use-case
 const L = {
   drama: link('ai-micro-drama', 'AI micro-drama', 'Vertical episodes with cliffhangers.'),
   series: link('ai-series', 'AI series', 'One cast, many episodes.'),
+  characters: link('consistent-characters', 'Consistent characters', 'The same face in every shot.'),
+  film: link('ai-short-film', 'AI short films', 'Script, cast, storyboard, shots and cut.'),
   trend: link('anime-character-in-real-life', 'Anime characters in real life', 'The trend, as a workflow.'),
   music: link('ai-music-video', 'AI music videos', 'Cuts on the beat of your track.'),
   ugc: link('ai-ugc-ads', 'AI UGC ads', 'Creator-style ads, labelled as AI.'),
   product: link('ai-product-video', 'AI product videos', 'From a product photo to a promo.'),
   explainer: link('explainer-videos', 'Explainer videos', 'Facts and steps, narrated.'),
   pricing: { href: '/pricing', title: 'Pricing', blurb: 'Monthly credits on every model.' },
-  models: { href: '/ai-video-generator', title: 'AI video generator', blurb: 'One idea in, a finished video out.' },
+  models: { href: '/ai-video-generator', title: 'AI video generator', blurb: 'Clips and whole videos, open source.' },
 };
 
 const dramaClips = clipsOf(['story-rice-job', 'cast-doorbell-rice', 'cast-gpus-melting', 'prod-not-a-diamond']);
@@ -85,7 +87,7 @@ export const USE_CASES: readonly FamilyPage[] = [
         a: 'It takes credits from your plan, and every shot shows its credits before it runs. See [pricing](/pricing).',
       },
     ],
-    related: [L.series, L.trend, L.music, L.pricing],
+    related: [L.series, L.characters, L.film, L.trend, L.pricing],
     close: 'Shoot the pilot tonight.',
   },
   {
@@ -140,8 +142,149 @@ export const USE_CASES: readonly FamilyPage[] = [
         a: 'Yes, through ViceVox. Connect your ViceVox account and Looptake posts each episode at its slot.',
       },
     ],
-    related: [L.drama, L.trend, L.explainer, L.models],
+    related: [L.drama, L.characters, L.film, L.explainer, L.models],
     close: 'Episode 1 starts here.',
+  },
+  {
+    slug: 'consistent-characters',
+    title: 'Consistent characters in AI video',
+    metaTitle: 'Consistent Character AI Video Generator | Looptake',
+    metaDescription:
+      'Keep the same character in every AI video shot: make one reference sheet, save it with a voice, and call it by name in each prompt. Self-host free or use the cloud.',
+    lede: 'A video model does not remember the last shot. Looptake sends it the same reference sheet each time, so the face, the clothes and the voice come back.',
+    hero: seriesClips.slice(1, 4),
+    note: 'Every character in these clips is AI-made.',
+    sections: [
+      {
+        title: 'Why characters change between shots',
+        body: [
+          'Each generation starts from zero. "A woman with short silver hair" is a new woman every time, because the words fit thousands of faces.',
+          'A picture is more exact than words. When the model gets a sheet with the front, the side and the back of one person, it copies that person. The sheet has to go with every shot, in the same order, and that is the part Looptake does for you.',
+        ],
+        clips: seriesClips.slice(3, 5),
+      },
+      {
+        title: 'What you can save',
+        body: ['Each one is an Element. Write @ and its name in any prompt, a script or a storyboard.'],
+        points: [
+          { title: 'Characters', body: 'A sheet from a photo you may use, a drawing or a description. The [character sheet app](/apps/ai-character-sheet-generator) makes the views.' },
+          { title: 'Places and props', body: 'The same kitchen, the same red car. A story falls apart when the room changes too.' },
+          { title: 'Products and outfits', body: 'The real product, from your photos, in each ad.' },
+          { title: 'Voices', body: 'One voice per character, so episode 5 sounds like episode 1.' },
+        ],
+      },
+      {
+        title: 'When a face still drifts',
+        body: [
+          'Start the shot from a still. Make the first frame with the sheet, check the face, then turn the still into video. The model then has the person at second zero.',
+          'Keep each shot short, and cut before a full turn or a fast move. For a direct continuation, take the last frame of the clip as the first frame of the next one with the [last frame extractor](/last-frame-extractor).',
+          'If one model keeps failing on a face, run the same shot on another. The sheet works on every model that takes references.',
+        ],
+      },
+    ],
+    examples: examplesOf(seriesClips.slice(1)),
+    examplesTitle: 'The same cast in different places',
+    howToTitle: 'How to keep a character consistent',
+    steps: [
+      { title: 'Make the sheet', body: 'Front, side, back and a close view of the face, on a plain background and in even light.' },
+      { title: 'Save it as an Element', body: 'Give it a short name and a voice.' },
+      { title: 'Name it in each shot', body: 'Write @ and the name, then what the character does. Leave out the looks: the sheet has them.' },
+      { title: 'Check the first frame', body: 'Approve the still before you pay for the video.' },
+    ],
+    faq: [
+      {
+        q: 'Which AI video generator has the best character consistency?',
+        a: 'The one that sends references with every shot. Looptake does this on many video models, and you can compare up to six on one shot. OpenArt, LTX Studio and Kling AI have character references too. See [the best AI video generators](/best/ai-video-generators).',
+      },
+      {
+        q: 'How many characters can be in one shot?',
+        a: 'It depends on how many reference pictures the model takes. Two or three people work well in one shot. For a crowd, keep the leads as Elements and describe the rest.',
+      },
+      {
+        q: 'Can I use a real person?',
+        a: 'Only yourself, or someone who agreed to it. Do not use a public figure or a stock photo. Label realistic AI-made people as AI.',
+      },
+      {
+        q: 'Can I do this for free?',
+        a: 'Yes. Self-host Looptake with your own keys or local models, or use the free plan of the hosted version.',
+      },
+    ],
+    related: [
+      L.series,
+      L.drama,
+      { href: '/blog/character-set-prop-sheets', title: 'Character sheets', blurb: 'How to make a sheet for a person, a set and a prop.' },
+      { href: '/templates/series-bible', title: 'Series bible template', blurb: 'Write down who is who before you shoot.' },
+      L.models,
+    ],
+    close: 'Make the sheet once.',
+  },
+  {
+    slug: 'ai-short-film',
+    title: 'Make an AI short film, scene by scene',
+    metaTitle: 'AI Short Film Generator, From Script to Cut | Looptake',
+    metaDescription:
+      'Make an AI short film with a script, a cast, a storyboard, shots, sound and a cut. You approve each stage. Self-host Looptake free or start in the cloud.',
+    lede: 'A short film is a script, a few people and twenty or so shots that belong together. Looptake keeps all of it in one production, and you decide at every stage.',
+    hero: dramaClips,
+    note: 'Every person in these clips is AI-made.',
+    sections: [
+      {
+        title: 'Direct it like a film',
+        body: ['The order is the same as on a set. Only the camera is different.'],
+        points: [
+          { title: 'Script', body: 'Paste your own, or start from one line and edit what the Director agent writes.' },
+          { title: 'Casting and places', body: 'A sheet for each actor and location, so that scene 9 still matches scene 1.' },
+          { title: 'Storyboard', body: 'A still for each shot. Move, cut or reframe here, before anything costs much. The [storyboard template](/templates/storyboard) helps you plan on paper first.' },
+          { title: 'Coverage', body: 'Wide, medium and close. Pick a [camera move](/camera-moves), a lens and a light for each shot, or leave the camera still.' },
+          { title: 'Sound', body: 'Voices for each role, music, and effects on the frame where they happen.' },
+          { title: 'Cut', body: 'Trims, transitions, title cards and captions on a timeline. Export the MP4, the stems and the project.' },
+        ],
+      },
+      {
+        title: 'What to write for AI',
+        body: [
+          'Keep the cast small and the places few. Two people and two rooms give you more usable shots than ten of each.',
+          'Give each shot one action. "She opens the letter" works. "She opens the letter, cries, runs out and calls a taxi" is four shots.',
+          'Use the camera to tell the story. In The rice job, a 43-second heist with six scenes, every scene has its own camera: a phone in the van, the warehouse CCTV, a head lamp, a worker’s phone, a police dashcam and a phone on the roof. The changes in picture quality look planned because they are.',
+        ],
+        clips: dramaClips.slice(0, 1),
+      },
+    ],
+    examples: examplesOf(dramaClips),
+    examplesTitle: 'Scenes from short AI films',
+    howToTitle: 'How to make an AI short film',
+    steps: [
+      { title: 'Write one page', body: 'About one minute of film. Mark who speaks and where each scene is.' },
+      { title: 'Cast it', body: 'Make a sheet for each role and place, and give each role a voice.' },
+      { title: 'Board it, then shoot', body: 'Approve the stills. Draft the shots on a cheap model, and make the keepers on a better one.' },
+      { title: 'Cut to the sound', body: 'Lay the voices first, then the pictures, then music and effects.' },
+    ],
+    faq: [
+      {
+        q: 'How long can an AI short film be?',
+        a: 'As long as your shot list. One shot runs up to 30 seconds, and most are 3 to 8. A three-minute film is often 30 to 50 shots.',
+      },
+      {
+        q: 'How much does an AI short film cost?',
+        a: 'Count the seconds you generate, not the seconds you keep. With two takes per shot, a three-minute film is six minutes of video. The [AI video cost calculator](/ai-video-cost) does the sum.',
+      },
+      {
+        q: 'Can I enter it in a festival?',
+        a: 'Many festivals have an AI section or rules about AI. Read them first, and say how the film was made.',
+      },
+      {
+        q: 'Do I own the film?',
+        a: 'You own the output from Looptake. The terms of each model apply too, so check them before you sell the film.',
+      },
+    ],
+    related: [
+      L.drama,
+      L.music,
+      { href: '/blog/ai-movie-trailer', title: 'How to make an AI movie trailer', blurb: 'Five beats, a voice and a score.' },
+      { href: '/templates/shot-list', title: 'Shot list template', blurb: 'Free, with a filled example.' },
+      { href: '/use-cases/consistent-characters', title: 'Consistent characters', blurb: 'The same face in every shot.' },
+    ],
+    close: 'Write the first scene.',
   },
   {
     slug: 'anime-character-in-real-life',

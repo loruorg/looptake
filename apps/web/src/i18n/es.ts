@@ -108,7 +108,7 @@ export const es: Dict = {
         links: [
           {
             label: 'Alternativa a Higgsfield',
-            blurb: 'Los mismos modelos, más barato.',
+            blurb: 'Todas las funciones, open source.',
           },
           {
             label: 'Todas las comparaciones',
@@ -209,7 +209,8 @@ export const es: Dict = {
         links: [
           'Blog',
           'Cómo funciona',
-          'Demo del producto',
+          'Plantillas',
+          'Glosario',
           'Principios del contenido',
           'Publicar en TikTok',
           'Publicar en Instagram',
@@ -324,6 +325,7 @@ export const es: Dict = {
         'last-frame-extractor': 'Extractor del último fotograma',
         'hook-analyzer': 'Analizador de ganchos',
         'safe-zone-checker': 'Comprobador de zona segura',
+        'ai-video-cost': 'Calculadora de coste de vídeo con IA',
         'script-timer': 'Cronómetro de guion',
         'caption-length-checker': 'Comprobador de largo del texto',
         'engagement-rate-calculator': 'Calculadora de engagement',

@@ -163,7 +163,7 @@ Once a week:
 
 5. Schedule the next batch in the Publish Calendar.
 6. After post 12, open Publish Analytics and compare the same metrics across posts: watch time, completion and shares. Mark the posts that held attention and write down each one's pillar and hook.
-7. Repeat the pillar and hook that held attention in next week's posts, and drop the weakest one. Compare against your own earlier posts. For more hook ideas to test next, see our [go-viral guide](/go-viral).
+7. Repeat the pillar and hook that held attention in next week's posts, and drop the weakest one. Compare against your own earlier posts. For more hook ideas to test next, see [how to write video hooks](/blog/how-to-write-video-hooks-that-stop-the-scroll).
 
 A working account shows one person across the five-post row, a voice track that fits every clip and an AI label on each live post.
 

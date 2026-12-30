@@ -108,7 +108,7 @@ export const zhCn: Dict = {
         links: [
           {
             label: 'Higgsfield替代方案',
-            blurb: '同样的模型，更低的价格。',
+            blurb: '全部功能，开源。',
           },
           {
             label: '全部对比',
@@ -182,7 +182,7 @@ export const zhCn: Dict = {
       },
       {
         label: '学习',
-        links: ['博客', '工作原理', '产品演示', '内容原则', '发布到TikTok', '发布到Instagram', '发布到YouTube', '常见问题'],
+        links: ['博客', '工作原理', '模板', '术语表', '内容原则', '发布到TikTok', '发布到Instagram', '发布到YouTube', '常见问题'],
       },
     ],
     nav: '页脚',
@@ -291,6 +291,7 @@ export const zhCn: Dict = {
         'last-frame-extractor': '提取最后一帧',
         'hook-analyzer': '钩子分析器',
         'safe-zone-checker': '安全区检查',
+        'ai-video-cost': 'AI 视频成本计算器',
         'script-timer': '脚本计时器',
         'caption-length-checker': '文案长度检查',
         'engagement-rate-calculator': '互动率计算器',

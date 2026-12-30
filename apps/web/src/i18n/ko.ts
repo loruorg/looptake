@@ -108,7 +108,7 @@ export const ko: Dict = {
         links: [
           {
             label: 'Higgsfield 대안',
-            blurb: '같은 모델, 더 저렴하게.',
+            blurb: '모든 기능을 오픈 소스로.',
           },
           {
             label: '모든 비교',
@@ -182,7 +182,7 @@ export const ko: Dict = {
       },
       {
         label: '배우기',
-        links: ['블로그', '작동 방식', '제품 데모', '콘텐츠 원칙', 'TikTok에 게시', 'Instagram에 게시', 'YouTube에 게시', '자주 묻는 질문'],
+        links: ['블로그', '작동 방식', '템플릿', '용어집', '콘텐츠 원칙', 'TikTok에 게시', 'Instagram에 게시', 'YouTube에 게시', '자주 묻는 질문'],
       },
     ],
     nav: '하단 메뉴',
@@ -291,6 +291,7 @@ export const ko: Dict = {
         'last-frame-extractor': '마지막 프레임 추출',
         'hook-analyzer': '훅 분석기',
         'safe-zone-checker': '세이프존 확인',
+        'ai-video-cost': 'AI 영상 비용 계산기',
         'script-timer': '대본 타이머',
         'caption-length-checker': '캡션 길이 확인',
         'engagement-rate-calculator': '참여율 계산기',

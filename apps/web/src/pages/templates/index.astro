@@ -1,0 +1,25 @@
+---
+/** Every planning template. */
+import HubPage from '../../components/site/HubPage.astro';
+import { TEMPLATES } from '../../data/templates';
+
+const items = TEMPLATES.map((template) => ({
+  href: `/templates/${template.slug}`,
+  title: `${template.name} template`,
+  blurb: template.blurb,
+}));
+---
+
+<HubPage
+  metaTitle="Free Video Templates: Shot List, Storyboard | Looptake"
+  metaDescription="Free templates to plan a video: a shot list, a storyboard, a series bible and a UGC brief. Each one is a file you can download, with a filled example."
+  path="/templates"
+  title="Free video planning templates"
+  lede="Files to plan a video before you film it or generate it. Each one has a filled example. No sign-up."
+  items={items}
+  more={[
+    { href: '/blog/short-form-script-templates', title: 'Script templates', blurb: 'Six short scripts with the seconds and words of each beat.' },
+    { href: '/video-prompt-builder', title: 'Video prompt builder', blurb: 'Pick the camera, the lens and the light, and copy the prompt.' },
+    { href: '/resources', title: 'Free tools', blurb: 'Timers, checkers and calculators for short video.' },
+  ]}
+/>
