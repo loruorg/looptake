@@ -9,9 +9,6 @@ import { dismiss, summon, warm } from '../landing/gags/stage';
 import type { Loopy } from './index';
 import { FLOOR, MID, outlinePoints } from './shape';
 
-const BLUE = [0.25, 0.42, 1] as const;
-const LILAC = [0.72, 0.55, 1] as const;
-const ORANGE = [1, 0.5, 0.22] as const;
 
 /** The left side of the outline from the crown to the floor: the slope. */
 const SLOPE = outlinePoints(24).slice(72).reverse().map(([x, y]) => [x - MID[0], y - FLOOR] as const);
@@ -29,7 +26,7 @@ async function out(cut: Cut, loopy: Loopy): Promise<void> {
   await cut.run(130, (t) => Object.assign(look, { tall: 1 - 0.24 * t, wide: 1 + 0.12 * t, live: 1 - t }), ease.out);
   const high = Math.max(14, (home.y - stage.y) * -0.1 + 22);
   await cut.run(400, (t) => {
-    Object.assign(look, { tall: 1.12, wide: 0.94, light: t * 0.9, smile: 1 - t });
+    Object.assign(look, { tall: 1.12, wide: 0.94, smile: 1 - t });
     look.scale = home.scale + (stage.scale - home.scale) * ease.both(t);
     look.x = home.x + (stage.x - home.x) * t;
     look.y = home.y + (stage.y - home.y) * t * t - high * 4 * t * (1 - t);
@@ -44,7 +41,7 @@ async function back(cut: Cut, loopy: Loopy): Promise<void> {
   const { look, home, stage } = loopy;
   await cut.run(110, (t) => Object.assign(look, { tall: 1 - 0.22 * t, wide: 1 + 0.1 * t }), ease.out);
   await cut.run(330, (t) => {
-    Object.assign(look, { tall: 1.1, wide: 0.95, light: 0.9 * (1 - t) });
+    Object.assign(look, { tall: 1.1, wide: 0.95 });
     look.scale = stage.scale + (home.scale - stage.scale) * ease.both(t);
     look.x = stage.x + (home.x - stage.x) * t;
     look.y = stage.y + (home.y - stage.y) * t - 18 * 4 * t * (1 - t);
@@ -59,7 +56,6 @@ const slide = ({ loopy, size }: Stand): Gag => async (cut) => {
   const her = await summon(loopy.front, 'deepseek/crouch', size);
   try {
     await out(cut, loopy);
-    loopy.look.glow = BLUE;
     const crown = spot(loopy, [2, 3.8 - FLOOR]);
     Object.assign(her.at, { x: crown.x + 4, y: crown.y - her.size * 1.5, alpha: 1 });
     gaze(loopy, 0.1, -1.5);
@@ -106,7 +102,6 @@ const hang = ({ loopy, size }: Stand): Gag => async (cut) => {
   warm('gpt/seat');
   try {
     await out(cut, loopy);
-    loopy.look.glow = LILAC;
     const edge = (): { x: number; y: number } => spot(loopy, [14.4, 11.5 - FLOOR]);
     Object.assign(her.at, edge(), { alpha: 1, turn: -0.5 });
     loopy.knock(-0.5);
@@ -152,11 +147,10 @@ const stop = ({ loopy, size }: Stand): Gag => async (cut) => {
   try {
     await out(cut, loopy);
     const { look } = loopy;
-    look.glow = ORANGE;
     let angle = 0;
     await cut.run(850, (t) => {
       angle = 30 * t * t;
-      Object.assign(look, { yaw: angle, tall: 1 + 0.1 * t, wide: 1 - 0.08 * t, light: 1 });
+      Object.assign(look, { yaw: angle, tall: 1 + 0.1 * t, wide: 1 - 0.08 * t });
     });
     const rim = () => spot(loopy, [14.6, 17 - FLOOR]);
     const palm = her.size * 0.44;
@@ -203,7 +197,6 @@ const hide = ({ loopy, size }: Stand): Gag => async (cut) => {
   try {
     await out(cut, loopy);
     const { look } = loopy;
-    look.glow = [0.6, 0.6, 0.7];
     group.forEach((actor, i) => Object.assign(actor.at, { x: look.x + crew[i][1] * look.scale, y: look.y - 2, alpha: 1 }));
     // They start behind him: he is wide enough for that.
     const low = group.map((actor) => look.y + actor.size * 0.3);

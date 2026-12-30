@@ -68,6 +68,7 @@ export const es: Dict = {
     startFree: 'Empieza gratis',
     account: 'Cuenta',
     github: 'GitHub',
+    stars: 'estrellas',
     header: [
       {
         label: 'Crear',

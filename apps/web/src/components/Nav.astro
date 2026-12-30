@@ -5,6 +5,7 @@ import { SITE_NAME } from '../lib/site';
 import Wordmark from './Wordmark.astro';
 import LangSwitch from './LangSwitch.astro';
 import GitHubMark from './GitHubMark.astro';
+import { STARS } from '../lib/stars';
 import { fmt, localizeHref, splitPath, t } from '../i18n';
 
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
@@ -79,7 +80,15 @@ const drawer = [
 
     <div class="lt-nav-actions">
       <div class="lt-nav-lang"><LangSwitch /></div>
-      <a class="lt-btn lt-btn-ghost lt-nav-github" href={GITHUB_URL} rel="noopener" aria-label={words.github}><GitHubMark /></a>
+      <a class="lt-btn lt-btn-ghost lt-nav-github" href={GITHUB_URL} rel="noopener">
+        <GitHubMark />
+        <span class="lt-sr-only">{words.github},&nbsp;</span>
+        <span class="lt-nav-stars" hidden={STARS === null}>
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="m8 .9 2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7Z" /></svg>
+          <span data-stars>{STARS ?? ''}</span>
+          <span class="lt-sr-only">&nbsp;{words.stars}</span>
+        </span>
+      </a>
       <a class="lt-btn lt-btn-ghost lt-nav-signin" href={signIn.href}>
         {signIn.label}
       </a>
@@ -281,6 +290,18 @@ const drawer = [
   .lt-nav-actions .lt-btn {
     min-height: var(--lt-control-h);
     padding-block: 0;
+  }
+
+  .lt-nav-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--lt-step-ui);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lt-nav-stars[hidden] {
+    display: none;
   }
 
   .lt-nav-cta {

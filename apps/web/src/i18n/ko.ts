@@ -68,6 +68,7 @@ export const ko: Dict = {
     startFree: '무료로 시작',
     account: '계정',
     github: 'GitHub',
+    stars: '스타',
     header: [
       {
         label: '만들기',
