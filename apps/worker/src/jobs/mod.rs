@@ -28,6 +28,7 @@ pub mod launch;
 mod mark;
 pub mod media;
 pub mod period;
+pub mod plan_ending;
 pub mod production;
 pub mod publish;
 pub mod reconcile;
@@ -97,6 +98,8 @@ pub enum JobKind {
     Release,
     /// One team's period housekeeping: reconcile the meter, prune old quota counters.
     Period,
+    /// Tell a team's owners that its prepaid plan ends soon.
+    PlanEnding,
     /// Re-queue one team's scheduled posts that have come due with nothing publishing them.
     Reconcile,
     /// Delete session rows that expired or were revoked long enough ago. Belongs to no tenant.
@@ -107,7 +110,7 @@ pub enum JobKind {
 
 impl JobKind {
     /// Every kind, so the dispatcher's coverage is walked rather than listed again.
-    pub const ALL: [Self; 26] = [
+    pub const ALL: [Self; 27] = [
         Self::Render,
         Self::Publish,
         Self::Analytics,
@@ -130,6 +133,7 @@ impl JobKind {
         Self::WebhookDeliver,
         Self::Release,
         Self::Period,
+        Self::PlanEnding,
         Self::Reconcile,
         Self::SessionSweep,
         Self::EmailSend,
@@ -164,6 +168,7 @@ impl JobKind {
             Self::WebhookDeliver => "webhook.deliver",
             Self::Release => "usage.release",
             Self::Period => "usage.period",
+            Self::PlanEnding => "plan.ending",
             Self::Reconcile => "post.reconcile",
             Self::SessionSweep => "session.sweep",
             Self::EmailSend => "email.send",
@@ -301,6 +306,7 @@ pub async fn dispatch(context: &WorkerContext, job: &Job) -> WorkerResult<serde_
         JobKind::WebhookDeliver => webhook::run(context, job).await,
         JobKind::Release => release::run(context, job).await,
         JobKind::Period => period::run(context, job).await,
+        JobKind::PlanEnding => plan_ending::run(context, job).await,
         JobKind::Reconcile => reconcile::run(context, job).await,
         JobKind::SessionSweep => session::run(context, job).await,
         JobKind::EmailSend => email::run_send(context, job).await,

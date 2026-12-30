@@ -19,6 +19,8 @@ export interface UsagePlan {
   readonly graceEndsAt: string | null;
   /** Whether the Customer Portal manages the plan. A grant or an Enterprise deal does not. */
   readonly managedByStripe: boolean;
+  /** The end of a plan paid in advance, which does not renew. */
+  readonly prepaidUntil: string | null;
 }
 
 /** The month in credits. */
@@ -81,6 +83,7 @@ export function parseUsage(raw: unknown): Usage | null {
             status: (text(field(plan, 'status')) ?? 'free') as SubscriptionStatus,
             graceEndsAt: text(field(plan, 'graceEndsAt')),
             managedByStripe: field(plan, 'managedByStripe') === true,
+            prepaidUntil: text(field(plan, 'prepaidUntil')),
           }
         : null,
     periodStart: text(field(period, 'start')) ?? '',

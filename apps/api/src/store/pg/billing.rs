@@ -1,8 +1,10 @@
 //! [`super::super::BillingStore`] over `looptake-db`.
 
 use chrono::{DateTime, Utc};
-use looptake_core::{Subscription, TeamId, WorkspaceId};
+use looptake_core::{JobId, Purchase, Subscription, TeamId, WorkspaceId};
+use looptake_db::orders::Payment;
 use looptake_db::{Page, Paginated};
+use uuid::Uuid;
 
 use super::PgStore;
 use crate::store::{Applied, BillingStore, Result};
@@ -71,5 +73,47 @@ impl BillingStore for PgStore {
         looptake_db::subscriptions::save_stripe(&mut scope, subscription).await?;
         scope.commit().await?;
         Ok(Applied::Done)
+    }
+
+    async fn open_order(
+        &self,
+        team: TeamId,
+        id: Uuid,
+        purchase: Purchase,
+        amount_cents: i64,
+    ) -> Result<()> {
+        let mut scope = self.db.scope(team).await?;
+        looptake_db::orders::open(&mut scope, id, purchase, amount_cents).await?;
+        scope.commit().await
+    }
+
+    async fn pay_order(
+        &self,
+        team: TeamId,
+        id: Uuid,
+        amount_cents: i64,
+        now: DateTime<Utc>,
+        job_ids: [JobId; crate::jobs::PLAN_ENDING_DAYS.len()],
+    ) -> Result<Payment> {
+        let mut scope = self.db.scope(team).await?;
+        let payment = looptake_db::orders::pay(&mut scope, id, amount_cents, now).await?;
+        if let Payment::Applied(plan) = &payment {
+            for job in crate::jobs::plan_ending(job_ids, plan.period_end, team) {
+                looptake_db::jobs::enqueue(&mut scope, &job).await?;
+            }
+        }
+        scope.commit().await?;
+        Ok(payment)
+    }
+
+    async fn order_receipts(
+        &self,
+        team: TeamId,
+        limit: u32,
+    ) -> Result<Vec<looptake_db::billing::Receipt>> {
+        let mut scope = self.db.scope(team).await?;
+        let rows = looptake_db::orders::receipts(&mut scope, limit).await?;
+        scope.commit().await?;
+        Ok(rows)
     }
 }

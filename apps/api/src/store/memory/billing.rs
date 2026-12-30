@@ -1,11 +1,23 @@
 //! [`super::super::BillingStore`] over the in-memory tables, applying the statements' predicates.
 
 use chrono::{DateTime, Utc};
-use looptake_core::{Subscription, TeamId, WorkspaceId};
+use looptake_core::{JobId, Purchase, Subscription, TeamId, WorkspaceId};
+use looptake_db::orders::Payment;
 use looptake_db::{DbError, Page, Paginated};
+use uuid::Uuid;
 
 use super::MemoryStore;
 use crate::store::{Applied, BillingStore, Result};
+
+/// `crypto_orders`.
+#[derive(Debug, Clone)]
+pub(super) struct Order {
+    id: Uuid,
+    team: TeamId,
+    purchase: Purchase,
+    amount_cents: i64,
+    paid_at: Option<DateTime<Utc>>,
+}
 
 #[async_trait::async_trait]
 impl BillingStore for MemoryStore {
@@ -111,5 +123,94 @@ impl BillingStore for MemoryStore {
         }
         inner.subscriptions.insert(team, next);
         Ok(Applied::Done)
+    }
+
+    async fn open_order(
+        &self,
+        team: TeamId,
+        id: Uuid,
+        purchase: Purchase,
+        amount_cents: i64,
+    ) -> Result<()> {
+        self.inner.lock().orders.push(Order {
+            id,
+            team,
+            purchase,
+            amount_cents,
+            paid_at: None,
+        });
+        Ok(())
+    }
+
+    async fn pay_order(
+        &self,
+        team: TeamId,
+        id: Uuid,
+        amount_cents: i64,
+        now: DateTime<Utc>,
+        job_ids: [JobId; crate::jobs::PLAN_ENDING_DAYS.len()],
+    ) -> Result<Payment> {
+        let loaded = crate::store::UsageStore::subscription(self, team).await?;
+        let terms = looptake_db::usage::Terms::of(
+            &loaded.allowance(looptake_core::BillingMode::Plans, now),
+        );
+        let mut inner = self.inner.lock();
+        let Some(order) = inner
+            .orders
+            .iter_mut()
+            .find(|row| row.id == id && row.team == team && row.amount_cents == amount_cents)
+        else {
+            return Ok(Payment::Unknown);
+        };
+        if order.paid_at.is_some() {
+            return Ok(Payment::Repeated);
+        }
+        order.paid_at = Some(now);
+        let purchase = order.purchase;
+        let held = loaded.subscription.as_ref();
+        if held.is_some_and(Subscription::is_billed_by_stripe) {
+            return Ok(Payment::Held);
+        }
+        let meter = inner
+            .books
+            .get(&team)
+            .cloned()
+            .unwrap_or_default()
+            .reading(&terms)
+            .meter;
+        let bought = purchase.applied_to(held, meter.unused(), now);
+        inner.subscriptions.insert(team, bought.clone());
+        for job in crate::jobs::plan_ending(job_ids, bought.period_end, team) {
+            inner.queue(team, job, now);
+        }
+        Ok(Payment::Applied(bought))
+    }
+
+    async fn order_receipts(
+        &self,
+        team: TeamId,
+        limit: u32,
+    ) -> Result<Vec<looptake_db::billing::Receipt>> {
+        let mut rows: Vec<_> = self
+            .inner
+            .lock()
+            .orders
+            .iter()
+            .filter(|row| row.team == team)
+            .filter_map(|row| {
+                Some(looptake_db::billing::Receipt {
+                    id: row.id,
+                    team_id: team,
+                    amount_cents: row.amount_cents,
+                    currency: "usd".to_owned(),
+                    method: looptake_db::orders::METHOD.to_owned(),
+                    receipt_url: None,
+                    created_at: row.paid_at?,
+                })
+            })
+            .collect();
+        rows.sort_by_key(|row| std::cmp::Reverse((row.created_at, row.id)));
+        rows.truncate(limit as usize);
+        Ok(rows)
     }
 }

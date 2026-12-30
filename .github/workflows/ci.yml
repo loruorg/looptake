@@ -137,6 +137,7 @@ jobs:
         run: |
           npm ci
           npm run build
+          node scripts/sitemap-dates.mjs
       - name: Install the workers
         run: |
           for worker in web cdn email status; do

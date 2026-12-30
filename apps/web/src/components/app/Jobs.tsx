@@ -52,6 +52,7 @@ const WORK: Readonly<Record<string, string>> = {
   'account.refresh': 'Refreshing a platform connection',
   'usage.period': 'Starting a new usage month',
   'usage.release': 'Releasing what a job held',
+  'plan.ending': 'Reminder that the plan ends',
   'post.reconcile': 'Re-checking unfinished work',
 };
 

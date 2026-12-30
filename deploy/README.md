@@ -9,7 +9,8 @@ Each push to `main` deploys everything:
    the tests.
 2. When all jobs in [ci.yml](../.github/workflows/ci.yml) pass, its `deploy` job deploys the four
    Cloudflare Workers. A new site can call API routes that only the new API has, so it goes after
-   the API.
+   the API. `apps/web/scripts/sitemap-dates.mjs` first dates the pages whose text changed since the
+   last deploy.
 
 ## API, worker and migrations
 
@@ -26,6 +27,8 @@ The variables come from the Dokploy environment. [.env.example](../.env.example)
 with a note. `api` and `worker` must have the same `LOOPTAKE_APP_KEY_V1`. The Cloud also sets:
 
 - `LOOPTAKE_STRIPE_SECRET_KEY` and `LOOPTAKE_STRIPE_WEBHOOK_SECRET`, which turn billing on.
+- `LOOPTAKE_TURMITE_URL`, `LOOPTAKE_TURMITE_API_KEY` and `LOOPTAKE_TURMITE_IPN_SECRET`, for crypto
+  payments (`api` only).
 - `LOOPTAKE_EMAIL_URL` and `LOOPTAKE_EMAIL_TOKEN`, for the email worker.
 - `LOOPTAKE_CDN_BASE`, for public media through `workers/cdn`.
 
@@ -84,3 +87,23 @@ Put its signing secret in `LOOPTAKE_STRIPE_WEBHOOK_SECRET`.
 Without `LOOPTAKE_STRIPE_SECRET_KEY`, billing is off: the server has no plans and no limits. It
 records the provider cost of each job, and owners can set spend caps. This is the self-hosted
 default.
+
+## Crypto payments
+
+The API sells the same plans for crypto through a [Turmite](https://turmite.com) server. One payment
+buys 1 month at the monthly price or 12 months at the yearly price. It does not renew.
+
+1. In Turmite, make a project with a wallet for each coin. Then make its API key and read its IPN
+   secret:
+
+   ```sh
+   turmite project create Looptake
+   turmite project api-key ID
+   turmite project ipn-secret ID
+   ```
+
+2. Set the three `LOOPTAKE_TURMITE_*` variables on `api`. The server names its webhook,
+   `/api/billing/crypto-webhook`, in each invoice, so there is no webhook to set up.
+
+To try it with no money, run `turmite serve --demo` and point `LOOPTAKE_TURMITE_URL` at it. Then open
+an invoice in Settings, Plan and billing, and call `POST /v1/demo/deposit` on the demo server.

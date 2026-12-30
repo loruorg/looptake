@@ -44,6 +44,8 @@ pub enum BootError {
     Storage(#[from] looptake_storage::SetupError),
     #[error("billing: {0}")]
     Billing(#[from] crate::billing::StripeError),
+    #[error("crypto payments could not start: {0}")]
+    Crypto(#[from] crate::billing::TurmiteError),
     #[error("could not bind {bind}: {source}")]
     Bind {
         bind: String,
@@ -116,12 +118,26 @@ async fn boot(config: &Config) -> Result<(AppState, looptake_storage::Storage), 
         // Billing is on exactly when Stripe is configured; a self-hosted instance without it has
         // no plans and no limits.
         billing: match &config.stripe {
-            Some(keys) => crate::billing::Billing::Stripe(crate::billing::Stripe::new(
-                Arc::new(crate::billing::StripeHttp::new(keys.secret_key.clone())?),
-                keys.webhook_secret.clone(),
-            )),
+            Some(keys) => crate::billing::Billing::Stripe(
+                crate::billing::Stripe::new(
+                    Arc::new(crate::billing::StripeHttp::new(keys.secret_key.clone())?),
+                    keys.webhook_secret.clone(),
+                )
+                .with_crypto(keys.turmite.as_ref().map(crypto).transpose()?),
+            ),
             None => crate::billing::Billing::Off,
         },
     };
     Ok((state, storage))
+}
+
+/// Crypto payments through the project of `keys`.
+fn crypto(
+    keys: &crate::config::TurmiteKeys,
+) -> Result<crate::billing::Crypto, crate::billing::TurmiteError> {
+    let api = crate::billing::TurmiteHttp::new(&keys.url, keys.api_key.clone())?;
+    Ok(crate::billing::Crypto::new(
+        Arc::new(api),
+        keys.ipn_secret.clone(),
+    ))
 }

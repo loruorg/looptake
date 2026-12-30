@@ -7,11 +7,11 @@
 //
 //     node packages/cli/scripts/generate-api-spec.mjs
 //
-// Source sha256: ff7a7660ffb6532a7e8250696aaba1d235323b0b081449e272cabc85e6fa6e07
+// Source sha256: 88b4566aac1b1b945e50dd0a39a29a5e2bc59fd56a5783e4063ca79211758e88
 // The helpers at the bottom are the registry's own functions with types erased.
 
 /** sha256 over the TypeScript sources this file was generated from. */
-export const SOURCE_DIGEST = "ff7a7660ffb6532a7e8250696aaba1d235323b0b081449e272cabc85e6fa6e07";
+export const SOURCE_DIGEST = "88b4566aac1b1b945e50dd0a39a29a5e2bc59fd56a5783e4063ca79211758e88";
 
 export const API_BASE = "https://looptake.com/api/v1";
 
@@ -655,6 +655,7 @@ export const ENDPOINTS = [
             "status": "active",
             "graceEndsAt": null,
             "managedByStripe": true,
+            "prepaidUntil": null,
             "features": {
               "watermark": false,
               "api": true,
@@ -697,6 +698,7 @@ export const ENDPOINTS = [
     "notes": [
       "status is active, canceling (ends at the period end), past_due (the plan stays for 7 days from the first failed payment) or free.",
       "A yearly plan resets its credits each month on the day it started.",
+      "prepaidUntil is the end of a plan paid in crypto, which does not renew. It is null on every other plan.",
       "Every job takes credits from one table: its provider price plus a 5.5% payment fee, one credit to the cent, rounded up once per job.",
       "Jobs on the team’s own provider keys use no credits."
     ]
@@ -707,7 +709,7 @@ export const ENDPOINTS = [
     "method": "GET",
     "path": "/billing/invoices",
     "summary": "List the invoices.",
-    "description": "Lists the team’s Stripe invoices, newest first, with links to each invoice page and PDF, and the receipts of payments made before plans. Empty with billing off.",
+    "description": "Lists the team’s Stripe invoices, newest first, with links to each invoice page and PDF, and the receipts of single payments: crypto payments, and top-ups from before plans. Empty with billing off.",
     "scope": "usage:read",
     "status": 200,
     "rateLimit": "default",

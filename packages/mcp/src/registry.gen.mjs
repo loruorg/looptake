@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE — DO NOT EDIT.
  *
- * Source:      apps/web/src/data/api-spec.ts (sha256 cc439f857ab3e28c…)
+ * Source:      apps/web/src/data/api-spec.ts (sha256 906cb24afda22c02…)
  * Regenerate:  node scripts/generate-registry.mjs
  * Verify:      node scripts/generate-registry.mjs --check
  *
@@ -10,7 +10,7 @@
  */
 
 /** The sha256 of the registry this file was generated from, so `--check` can be exact. */
-export const SOURCE_SHA256 = "cc439f857ab3e28c9435bbacd8409453bc2551632a47f45ecf354c86534356b5";
+export const SOURCE_SHA256 = "906cb24afda22c029eebd1e74b5da76b3b957c67160f30f7dcef9f347d8074f1";
 
 /** Base URL of the public REST API. Overridable at runtime by LOOPTAKE_API_BASE. */
 export const API_BASE = "https://looptake.com/api/v1";
@@ -499,6 +499,7 @@ export const ENDPOINTS = [
             "status": "active",
             "graceEndsAt": null,
             "managedByStripe": true,
+            "prepaidUntil": null,
             "features": {
               "watermark": false,
               "api": true,
@@ -541,6 +542,7 @@ export const ENDPOINTS = [
     "notes": [
       "status is active, canceling (ends at the period end), past_due (the plan stays for 7 days from the first failed payment) or free.",
       "A yearly plan resets its credits each month on the day it started.",
+      "prepaidUntil is the end of a plan paid in crypto, which does not renew. It is null on every other plan.",
       "Every job takes credits from one table: its provider price plus a 5.5% payment fee, one credit to the cent, rounded up once per job.",
       "Jobs on the team’s own provider keys use no credits."
     ]
@@ -551,7 +553,7 @@ export const ENDPOINTS = [
     "method": "GET",
     "path": "/billing/invoices",
     "summary": "List the invoices.",
-    "description": "Lists the team’s Stripe invoices, newest first, with links to each invoice page and PDF, and the receipts of payments made before plans. Empty with billing off.",
+    "description": "Lists the team’s Stripe invoices, newest first, with links to each invoice page and PDF, and the receipts of single payments: crypto payments, and top-ups from before plans. Empty with billing off.",
     "scope": "usage:read",
     "status": 200,
     "rateLimit": "default",

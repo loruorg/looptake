@@ -434,6 +434,12 @@ impl Meter {
             .map(|budget| budget.saturating_sub(self.used).max(0))
     }
 
+    /// What is left of the budget, and the budget. Nothing of nothing without one.
+    #[must_use]
+    pub fn unused(self) -> (i64, i64) {
+        (self.left().unwrap_or(0), self.budget.unwrap_or(0))
+    }
+
     /// Whether `amount` more fits. Always with no budget; zero always fits.
     #[must_use]
     pub fn fits(self, amount: i64) -> bool {

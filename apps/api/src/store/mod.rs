@@ -2078,6 +2078,33 @@ pub trait BillingStore: Send + Sync {
         customer: Option<&str>,
         subscription: &looptake_core::Subscription,
     ) -> Result<Applied>;
+
+    /// Write a crypto order, before its invoice opens.
+    async fn open_order(
+        &self,
+        team: TeamId,
+        id: Uuid,
+        purchase: looptake_core::Purchase,
+        amount_cents: i64,
+    ) -> Result<()>;
+
+    /// Mark a crypto order paid, give the team its plan and queue the mails before its end (with
+    /// `job_ids`), in one transaction, at most once.
+    async fn pay_order(
+        &self,
+        team: TeamId,
+        id: Uuid,
+        amount_cents: i64,
+        now: DateTime<Utc>,
+        job_ids: [looptake_core::JobId; crate::jobs::PLAN_ENDING_DAYS.len()],
+    ) -> Result<looptake_db::orders::Payment>;
+
+    /// The team's paid crypto orders as receipts, newest first.
+    async fn order_receipts(
+        &self,
+        team: TeamId,
+        limit: u32,
+    ) -> Result<Vec<looptake_db::billing::Receipt>>;
 }
 
 /// Share links: a public page and an embed for one Lab take or asset. See `looptake_db::shares`.

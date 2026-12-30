@@ -65,6 +65,12 @@ pub const MEDIA_INGEST: &str = "media.ingest";
 /// [`usage_period_bootstrap`].
 pub const USAGE_PERIOD: &str = "usage.period";
 
+/// One mail to the owners before a plan paid in advance ends.
+pub const PLAN_ENDING: &str = "plan.ending";
+
+/// How many days before the end of a prepaid plan its owners get a mail.
+pub const PLAN_ENDING_DAYS: [i64; 2] = [7, 1];
+
 /// The webhook event sent when a period reaches 80% and 100% of its budget.
 pub const USAGE_THRESHOLD_EVENT: &str = "usage.threshold";
 
@@ -155,6 +161,29 @@ pub const ALL: &[&str] = &[
 ///
 /// Higher is later, so this runs behind request-driven jobs (default 100).
 const BACKGROUND_PRIORITY: i32 = 200;
+
+/// The mails before a prepaid plan ends at `until`. Queued by the payment that set that end. When
+/// a later payment moves the end, the worker sees another end and sends nothing.
+#[must_use]
+pub fn plan_ending(
+    ids: [JobId; PLAN_ENDING_DAYS.len()],
+    until: chrono::DateTime<chrono::Utc>,
+    team: TeamId,
+) -> [NewJob; PLAN_ENDING_DAYS.len()] {
+    std::array::from_fn(|index| {
+        let days = PLAN_ENDING_DAYS[index];
+        NewJob {
+            id: ids[index],
+            workspace_id: None,
+            kind: PLAN_ENDING.to_owned(),
+            payload: serde_json::json!({ "until": until, "days": days }),
+            run_at: Some(until - chrono::TimeDelta::days(days)),
+            priority: Some(BACKGROUND_PRIORITY),
+            max_attempts: None,
+            dedupe_key: Some(format!("{PLAN_ENDING}:{team}:{}:{days}", until.timestamp())),
+        }
+    })
+}
 
 /// The first `usage.period` for a team, queued by the sign-up that created it.
 ///

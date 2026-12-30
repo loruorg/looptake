@@ -37,7 +37,7 @@
     },
     {
       "name": "looptake_get_usage",
-      "description": "Read the plan and this period’s credits.\n\nReturns the team’s plan, the current period, the credits balance (used, total, left), the parallel-job limit, and the credits of a few jobs with about how many more fit in what is left. With billing off (a self-hosted instance without Stripe) there is no plan and no limit: costUsd is what the team’s own provider keys spent this month.\n\nGET /usage · scope `usage:read` · 600 requests per 300s.\n- status is active, canceling (ends at the period end), past_due (the plan stays for 7 days from the first failed payment) or free.\n- A yearly plan resets its credits each month on the day it started.\n- Every job takes credits from one table: its provider price plus a 5.5% payment fee, one credit to the cent, rounded up once per job.\n- Jobs on the team’s own provider keys use no credits.",
+      "description": "Read the plan and this period’s credits.\n\nReturns the team’s plan, the current period, the credits balance (used, total, left), the parallel-job limit, and the credits of a few jobs with about how many more fit in what is left. With billing off (a self-hosted instance without Stripe) there is no plan and no limit: costUsd is what the team’s own provider keys spent this month.\n\nGET /usage · scope `usage:read` · 600 requests per 300s.\n- status is active, canceling (ends at the period end), past_due (the plan stays for 7 days from the first failed payment) or free.\n- A yearly plan resets its credits each month on the day it started.\n- prepaidUntil is the end of a plan paid in crypto, which does not renew. It is null on every other plan.\n- Every job takes credits from one table: its provider price plus a 5.5% payment fee, one credit to the cent, rounded up once per job.\n- Jobs on the team’s own provider keys use no credits.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -69,7 +69,7 @@
     },
     {
       "name": "looptake_list_invoices",
-      "description": "List the invoices.\n\nLists the team’s Stripe invoices, newest first, with links to each invoice page and PDF, and the receipts of payments made before plans. Empty with billing off.\n\nGET /billing/invoices · scope `usage:read` · 600 requests per 300s.",
+      "description": "List the invoices.\n\nLists the team’s Stripe invoices, newest first, with links to each invoice page and PDF, and the receipts of single payments: crypto payments, and top-ups from before plans. Empty with billing off.\n\nGET /billing/invoices · scope `usage:read` · 600 requests per 300s.",
       "inputSchema": {
         "type": "object",
         "properties": {},
