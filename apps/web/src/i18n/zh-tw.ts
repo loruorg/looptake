@@ -170,7 +170,7 @@ export const zhTw: Dict = {
       },
       {
         label: '對比',
-        links: ['Higgsfield替代方案', '對比', '替代方案', '精選指南', '按行業'],
+        links: ['Higgsfield替代方案', '對比', '替代方案', '精選指南', '開源工具', '按行業'],
       },
       {
         label: '開發者',

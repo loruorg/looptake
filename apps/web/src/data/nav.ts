@@ -111,6 +111,7 @@ export const FOOTER_SECTIONS: readonly NavSection[] = [
       { href: '/compare', label: 'Comparisons' },
       { href: '/alternatives', label: 'Alternatives' },
       { href: '/best', label: 'Best-of guides' },
+      { href: '/best/open-source-ai-video-generators', label: 'Open-source tools' },
       { href: '/for', label: 'By industry' },
     ],
   },

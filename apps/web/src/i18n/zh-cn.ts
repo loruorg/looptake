@@ -170,7 +170,7 @@ export const zhCn: Dict = {
       },
       {
         label: '对比',
-        links: ['Higgsfield替代方案', '对比', '替代方案', '精选指南', '按行业'],
+        links: ['Higgsfield替代方案', '对比', '替代方案', '精选指南', '开源工具', '按行业'],
       },
       {
         label: '开发者',

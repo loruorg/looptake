@@ -183,6 +183,7 @@ export const es: Dict = {
           'Comparaciones',
           'Alternativas',
           'Guías de lo mejor',
+          'Herramientas open source',
           'Por sector',
         ],
       },
