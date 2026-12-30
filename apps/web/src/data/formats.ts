@@ -192,3 +192,18 @@ export function formatById(id: FormatId): VideoFormat {
 
 /** Format count. Derived. */
 export const FORMAT_COUNT = FORMATS.length;
+
+/** The formats that one prompt or a CSV row can make. Mirrors `PROMPT_FORMATS` in `crates/agent/src/create.rs`. */
+const PROMPT_FORMATS: readonly FormatId[] = [
+  'walloftext',
+  'slideshow',
+  'greenscreen',
+  'listicle',
+  'ranking',
+  'splitscreen',
+  'askmeanything',
+  'statvideo',
+  'fadein',
+];
+
+export const PROMPT_FORMAT_COUNT = PROMPT_FORMATS.length;

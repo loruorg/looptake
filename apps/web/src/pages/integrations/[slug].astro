@@ -124,8 +124,10 @@ const siblings = INTEGRATIONS.filter(({ slug }) => slug !== it.slug).slice(0, 4)
   }
 
   .in-shot {
-    width: 100%;
+    width: auto;
     height: auto;
+    max-width: 100%;
+    max-height: 44rem;
     border-radius: var(--lt-radius);
   }
 

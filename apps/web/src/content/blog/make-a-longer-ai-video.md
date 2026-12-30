@@ -138,7 +138,7 @@ Split the script into 5 to 10 second shots and generate each one, extending from
 
 ### How long can one AI video clip be?
 
-In Looptake, most video models stop at 8 to 15 seconds, and three go to 30. To go past that, use a clip's last frame as the first frame of the next.
+In Looptake, most video models stop at 8 to 15 seconds, and some go to 30. To go past that, use a clip's last frame as the first frame of the next.
 
 ### Can I make a 60 second AI video?
 

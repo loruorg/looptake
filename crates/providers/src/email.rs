@@ -737,7 +737,7 @@ pub mod templates {
         if let Some((label, url)) = action {
             let _ = write!(text, "{label}: {url}\n\n");
         }
-        let _ = writeln!(text, "\u{2014} {}", sender.name);
+        let _ = writeln!(text, "{}", sender.name);
 
         let accent = if is_hex_colour(&sender.accent) {
             sender.accent.as_str()

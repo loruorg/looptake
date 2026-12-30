@@ -13,7 +13,7 @@ draft: false
 
 AI video for real estate follows one sequence: pick photos, write 50 to 75 words (about 150 words per minute x 20 to 30 seconds), set seconds per room, animate, add captions and voiceover, then post. Before posting, check every clip against the original photos and apply each platform's AI label where it applies.
 
-You have a listing's photos, no video, and a Reel, TikTok or Short to post about the listing, the neighborhood or this month's market. The workflow suits short-form creators and small brands posting to social; it does not produce a full MLS tour.
+You have a listing's photos, no video, and a Reel, TikTok or Short to post about the listing, the neighborhood or this month's market. The workflow suits short-form creators and small brands posting to social; it does not produce a full MLS tour. For prompts by type of post, see [AI video for real estate agents](/for/real-estate).
 
 With it, you can build a 9:16 clip with a timed shot order, check it against the original photos, label it correctly and put it on a posting schedule.
 

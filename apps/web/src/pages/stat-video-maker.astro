@@ -6,7 +6,7 @@ import LinkCard from '../components/LinkCard.astro';
 import FaqList from '../components/FaqList.astro';
 import StatVideoMaker from '../components/app/StatVideoMaker';
 import { faqSchema, toolSchema, webPageSchema, type FaqEntry } from '../lib/schema';
-import { formatById, FORMAT_COUNT } from '../data/formats';
+import { formatById, PROMPT_FORMAT_COUNT } from '../data/formats';
 import { STAT_VIDEO_DURATION_MS, STAT_VIDEO_FPS } from '../data/tools';
 import { PLATFORMS } from '../lib/site';
 
@@ -32,7 +32,7 @@ const faq: readonly FaqEntry[] = [
   },
   {
     q: 'Can Looptake make these for me?',
-    a: `Yes. ${statFormat.name} is one of ${FORMAT_COUNT} formats in the [AI video generator](/ai-video-generator).`,
+    a: `Yes. ${statFormat.name} is one of ${PROMPT_FORMAT_COUNT} formats in the [AI video generator](/ai-video-generator).`,
   },
 ];
 

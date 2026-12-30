@@ -147,11 +147,17 @@ for (const [path, count] of outbound) {
 // Every hub in src/data/nav.ts must be built with the children it declares and link to all of them.
 const navSource = await readFile(join(web, 'src', 'data', 'nav.ts'), 'utf8');
 const hubBlock = navSource.match(/export const HUBS[\s\S]*?\n\];/);
+const publishedPosts = async () => {
+  const folder = join(web, 'src', 'content', 'blog');
+  const files = (await readdir(folder)).filter((name) => name.endsWith('.md'));
+  const posts = await Promise.all(files.map((name) => readFile(join(folder, name), 'utf8')));
+  return posts.filter((post) => !/^draft:\s*true\s*$/m.test(post.split('\n---')[0])).length;
+};
 if (hubBlock) {
   for (const [, path, expected] of hubBlock[0].matchAll(
-    /path:\s*'([^']+)'[\s\S]*?expected:\s*(\d+)/g,
+    /path:\s*'([^']+)'[\s\S]*?expected:\s*(\d+|'posts')/g,
   )) {
-    const want = Number(expected);
+    const want = expected === "'posts'" ? await publishedPosts() : Number(expected);
     const children = [...built].filter((p) => p.startsWith(`${path}/`));
     if (!built.has(path)) {
       errors.push(`hub ${path}: the hub page itself was not built`);

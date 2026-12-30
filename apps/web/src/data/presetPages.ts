@@ -232,12 +232,14 @@ function runSection(clip: ShowcaseClip | null): FamilySection[] {
   ];
 }
 
-/** The next pages in the group, as a ring, so each page gets as many links as it gives. */
+/**
+ * The next pages, group by group, as one ring over the whole library: each page links to its own kind
+ * first, and gets as many links as it gives, also in a group of two.
+ */
 const RELATED_COUNT = 5;
 
 function related(all: readonly PresetPage[], self: PresetPage, hub: FamilyLink): FamilyLink[] {
-  const same = all.filter((p) => p.group === self.group);
-  const ring = same.length > RELATED_COUNT ? same : all;
+  const ring = [...all].sort((a, b) => a.group.localeCompare(b.group));
   const at = ring.findIndex((p) => p.id === self.id);
   const next = Array.from({ length: Math.min(RELATED_COUNT, ring.length - 1) }, (_, i) => ring[(at + i + 1) % ring.length]);
   return [...next.map((p) => ({ href: p.href, title: p.page.title, blurb: p.summary })), hub];
