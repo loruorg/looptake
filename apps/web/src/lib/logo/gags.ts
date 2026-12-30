@@ -60,7 +60,7 @@ const climb = ({ loopy, size }: Stand): Gag => async (cut) => {
     await Promise.all([her.load('deepseek-miss').catch(() => null), out(cut, loopy)]);
     Object.assign(her.at, crown(loopy));
     gaze(loopy, 0.2, 1.2);
-    const marks = beats([[0.75, () => (loopy.knock(-0.7), sink(cut, loopy, 2.4), gaze(loopy, 0.1, -1.4))], [1.9, () => loopy.knock(-0.3)], [3.1, () => (loopy.knock(-0.6), sink(cut, loopy, 3))]]);
+    const marks = beats([[0.79, () => (loopy.knock(-0.7), sink(cut, loopy, 2.4), gaze(loopy, 0.1, -1.4))], [1.9, () => loopy.knock(-0.3)], [3.1, () => (loopy.knock(-0.6), sink(cut, loopy, 3))]]);
     await cut.take(her, 'deepseek-miss', { rate: 1.1, each: marks });
     await her.start('deepseek-sit');
     loopy.look.smile = 1;
@@ -81,7 +81,7 @@ const over = ({ loopy, size }: Stand): Gag => async (cut) => {
   try {
     await Promise.all([her.load('gpt-climb').catch(() => null), out(cut, loopy)]);
     Object.assign(her.at, crown(loopy));
-    await cut.take(her, 'gpt-climb', { each: beats([[0.1, () => gaze(loopy, 0.1, -1.6)], [1.9, () => (loopy.knock(-0.6), sink(cut, loopy, 2.6))]]) });
+    await cut.take(her, 'gpt-climb', { each: beats([[0.1, () => gaze(loopy, 0.1, -1.6)], [1.75, () => (loopy.knock(-0.6), sink(cut, loopy, 2.6))]]) });
     await her.start('gpt-seat');
     loopy.look.smile = 1;
     await cut.wait(2200);

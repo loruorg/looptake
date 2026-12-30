@@ -5,7 +5,7 @@
  */
 import { edgeAt } from '../../cast/actor';
 import type { Effect } from '../../cast/painter';
-import { busy, ease, onFirstView, play, type Cut, type Gag } from '../../cast/director';
+import { busy, ease, firstTurn, play, type Cut, type Gag } from '../../cast/director';
 import { FPS, TAKES } from '../../cast/takes.gen';
 import { beats, dip, edges, enter, shove } from './stage';
 
@@ -158,13 +158,13 @@ async function compare(root: HTMLElement): Promise<void> {
       await cut.move(her, { alpha: 0, y: her.at.y + her.size * 0.2 }, 140, ease.in);
       on = i;
       her.reset(spot(i));
-      await cut.take(her, 'gpt-climb', { each: beats([[1.9, () => dip(places[i], 6, i ? -1 : 1)]]) });
+      await cut.take(her, 'gpt-climb', { each: beats([[1.75, () => dip(places[i], 6, i ? -1 : 1)]]) });
     } finally {
       her.reset(spot(on));
       void her.start('gpt-seat');
     }
   };
-  onFirstView(grid, () => void play(root, go(on), false), 0.6);
+  firstTurn(grid, root, go(on), 0.6);
   places.forEach((image, i) => image.addEventListener('pointerenter', () => i !== on && void play(root, go(i))));
   addEventListener('resize', () => {
     her.measure();
@@ -319,7 +319,7 @@ async function ads(root: HTMLElement): Promise<void> {
       her.reset();
     }
   };
-  onFirstView(root, () => void play(root, push, false), 0.7);
+  firstTurn(root, root, push, 0.7);
   let timer = 0;
   root.addEventListener('pointerenter', () => (timer = window.setTimeout(() => void play(root, push), 200)));
   root.addEventListener('pointerleave', () => clearTimeout(timer));

@@ -41,43 +41,54 @@ UNIT = {
 }
 
 
-def moving(clip: Path, folder: Path, cut: dict) -> int:
-    """Writes the source pictures that show movement. A picture that repeats the one before it is a stutter."""
+def drawings(clip: Path, folder: Path, cut: dict) -> list[int]:
+    """Writes the pictures that differ from the one before, and gives the place of each in the clip.
+
+    Many takes are drawn on twos: each drawing shows for two pictures. Such a repeat differs only by the noise
+    of the video, far less than the pictures beside it."""
     reader = cv2.VideoCapture(str(clip))
     first, last = cut.get("in", 0), cut.get("out", 10**6)
-    dropped = [range(a, b + 1) for a, b in cut.get("drop", [])]
-    before, count, i = None, 0, -1
+    dropped = {i for a, b in cut.get("drop", []) for i in range(a, b + 1)}
+    pictures, soft = [], []
     while True:
         ok, frame = reader.read()
-        i += 1
-        if not ok or i > last:
-            return count
-        if i < first or any(i in span for span in dropped):
+        if not ok or len(pictures) > last:
+            break
+        pictures.append(frame)
+        small = cv2.resize(frame, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+        soft.append(cv2.GaussianBlur(small, (0, 0), 1.5).astype(np.int16))
+    change = [0] + [int(np.count_nonzero(np.abs(b - a).max(2) > 14)) for a, b in zip(soft, soft[1:])]
+    kept = []
+    for i in range(first, len(pictures)):
+        beside = max(change[max(0, i - 1) : i + 2])
+        if i in dropped or (kept and change[i] < max(120, 0.06 * beside)):
             continue
-        small = cv2.resize(frame, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA).astype(np.int16)
-        if before is not None and np.count_nonzero(np.abs(small - before).max(2) > 14) < 40:
-            continue
-        before = small
-        count += 1
-        cv2.imwrite(str(folder / f"{count:05d}.png"), frame)
+        kept.append(i)
+        cv2.imwrite(str(folder / f"{len(kept):05d}.png"), pictures[i])
+    return kept
 
 
 def frames_of(clip: Path, rife: Path, work: Path, loop: bool, cut: dict) -> list[Path]:
-    """The pictures of a clip at twice its rate. A loop does not repeat its first picture at the end."""
+    """The pictures of a take at 48 a second. Each drawing keeps its time in the clip, and a hold becomes short.
+
+    The clips have 24 pictures a second. The network makes three pictures between two drawings: all of them show
+    when a drawing lasts for two pictures of the clip, and the middle one when it lasts for one."""
     source, smooth = work / "in", work / "out"
-    if (work / "done").exists():
-        return sorted(smooth.glob("*.png"))
-    for folder in (source, smooth):
-        shutil.rmtree(folder, ignore_errors=True)
-        folder.mkdir(parents=True)
-    count = moving(clip, source, cut)
-    want = round(cut["seconds"] * FPS) if "seconds" in cut else 2 * (count - 1)
-    # The network spreads the pictures over one more than it needs, so the last one is the end pose.
-    subprocess.run([rife, "-i", source, "-o", smooth, "-n", str(round(want * count / (count - 1))), "-m", rife.parent / "rife-v4.6", "-f", "%05d.png"], check=True, capture_output=True)
-    for extra in sorted(smooth.glob("*.png"))[want:]:
-        extra.unlink()
-    (work / "done").touch()
-    return sorted(smooth.glob("*.png"))
+    if not (work / "done").exists():
+        for folder in (source, smooth):
+            shutil.rmtree(folder, ignore_errors=True)
+            folder.mkdir(parents=True)
+        kept = drawings(clip, source, cut)
+        subprocess.run([rife, "-i", source, "-o", smooth, "-n", str(4 * len(kept)), "-m", rife.parent / "rife-v4.6", "-f", "%05d.png"], check=True, capture_output=True)
+        (work / "done").write_text(json.dumps(kept))
+    kept = json.loads((work / "done").read_text())
+    order = []
+    for i, (at, then) in enumerate(zip(kept, kept[1:])):
+        order += [4 * i + part for part in ((0, 2) if then - at == 1 else (0, 1, 2, 3))]
+    # The last drawing of a loop is its first one again.
+    if not loop:
+        order.append(4 * (len(kept) - 1))
+    return [smooth / f"{n + 1:05d}.png" for n in order]
 
 
 def matte(bgr: np.ndarray, pink: float) -> np.ndarray:
@@ -195,9 +206,6 @@ def main() -> None:
     takes["gemini-rest"] = {"loop": True, "first": {"anchor": takes["gemini-stop"]["last"]["anchor"]}}
     cuts = args.takes.parent / "Cuts.json"
     cut_at = json.loads(cuts.read_text()) if cuts.exists() else {}
-    # Two takes were drawn on twos: fewer pictures over their full length.
-    cut_at.get("claude-push", {})["seconds"] = 3.4
-    cut_at.get("gpt-climb", {})["seconds"] = 3.0
     names = args.names or [n for n in takes if (args.clips / f"t-{n}.mp4").exists()]
     known = OUT / "takes.json"
     made = json.loads(known.read_text()) if known.exists() else {}

@@ -189,3 +189,12 @@ export function onFirstView(target: Element, enter: () => void, share = 0.55): v
   );
   seen.observe(target);
 }
+
+/** Plays a gag once, the first time a part of the page is well on screen. It waits until no other gag plays. */
+export function firstTurn(target: Element, stage: Element, gag: Gag, share?: number): void {
+  const attempt = () => {
+    if (busy() || document.hidden || !visible(stage)) return void setTimeout(attempt, 400);
+    void play(stage, gag, false);
+  };
+  onFirstView(target, attempt, share);
+}

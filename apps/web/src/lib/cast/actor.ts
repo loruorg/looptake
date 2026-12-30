@@ -72,7 +72,10 @@ export class Actor {
   private hidden = false;
   private height: number;
 
-  constructor(readonly host: HTMLElement) {
+  readonly host: HTMLElement;
+
+  constructor(host: HTMLElement) {
+    this.host = host;
     this.target = this.canvas.getContext('2d')!;
     this.height = standOf(host);
     this.flip = host.dataset.flip !== undefined;

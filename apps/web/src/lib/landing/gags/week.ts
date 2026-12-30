@@ -2,7 +2,7 @@
  * Gemini runs along the seven posts and stamps the network icons on as she passes. She runs past
  * Sunday, scrambles back and stands there out of breath.
  */
-import { onFirstView, play, type Gag } from '../../cast/director';
+import { firstTurn, type Gag } from '../../cast/director';
 import { runTo } from './run';
 import { dip, edges, enter } from './stage';
 
@@ -30,6 +30,6 @@ export async function week(root: HTMLElement): Promise<void> {
       void her.start('gemini-rest');
     }
   };
-  onFirstView(root, () => void play(root, run, false), 0.5);
+  firstTurn(root, root, run, 0.5);
   posts.forEach((post, i) => post.addEventListener('pointerenter', () => stamp(i)));
 }

@@ -6,8 +6,8 @@ import { play, type Cut } from '../../cast/director';
 import { beats, dip, edges, enter } from './stage';
 
 /** When she leaves the row in `grok-jump`, and when she lands, in seconds. */
-const LEAVES = 0.95;
-const LANDS = 1.75;
+const LEAVES = 1.03;
+const LANDS = 1.88;
 
 export async function strip(root: HTMLElement): Promise<void> {
   const her = await enter(root, 'strip', 'grok-jump');

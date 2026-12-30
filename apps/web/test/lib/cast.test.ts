@@ -36,5 +36,6 @@ test('Claude is pushed to the right and then pushes to the left', () => {
 
 test('GPT only pushes forward', () => {
   assert.ok(edgeAt('gpt-push', Infinity) > 100);
-  assert.ok(edgeAt('gpt-push', 0.01) < 2);
+  const path: readonly number[] = TAKES['gpt-push'].edge;
+  assert.ok(path.every((at, i) => i === 0 || at >= path[i - 1]), String(path));
 });

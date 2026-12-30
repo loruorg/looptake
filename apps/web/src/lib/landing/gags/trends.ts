@@ -41,7 +41,7 @@ export function trends(root: HTMLElement): void {
     try {
       const box = edges(her, card);
       Object.assign(her.at, { x: box.mid, y: box.top + 2 });
-      const marks = beats([[0.75, () => dip(card, 11, 1.4)], [1.4, () => dip(card, 5, -1)], [3.1, () => dip(card, 8)]]);
+      const marks = beats([[0.79, () => dip(card, 11, 1.4)], [1.4, () => dip(card, 5, -1)], [3.1, () => dip(card, 8)]]);
       await cut.take(her, 'deepseek-miss', { rate: 1.1, each: marks });
       await her.start('deepseek-sit');
       await cut.wait(2600);
@@ -101,7 +101,7 @@ export function trends(root: HTMLElement): void {
     try {
       const box = edges(her, card);
       Object.assign(her.at, { x: box.mid, y: box.top + 2 });
-      await cut.take(her, 'gpt-climb', { each: beats([[0.1, () => dip(card, 4)], [1.9, () => dip(card, 9, -1)]]) });
+      await cut.take(her, 'gpt-climb', { each: beats([[0.1, () => dip(card, 4)], [1.75, () => dip(card, 9, -1)]]) });
       await her.start('gpt-seat');
       await cut.wait(3000);
       await cut.move(her, { y: her.at.y + her.size * 0.3, alpha: 0 }, 200, ease.in);

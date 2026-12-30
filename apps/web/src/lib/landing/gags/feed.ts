@@ -14,7 +14,7 @@ export async function feed(root: HTMLElement): Promise<void> {
   const miss = (way: number): Gag => async (cut) => {
     try {
       await cut.move(her, { x: -way * her.size * 0.5, y: her.size * 0.5 }, 150, ease.in);
-      const marks = beats([[0.75, () => dip(card(), 7, way * 0.6)], [3.1, () => dip(card(), 6)]]);
+      const marks = beats([[0.79, () => dip(card(), 7, way * 0.6)], [3.1, () => dip(card(), 6)]]);
       Object.assign(her.at, { x: 0, y: 0 });
       await cut.take(her, 'deepseek-miss', { rate: 1.15, each: marks });
     } finally {

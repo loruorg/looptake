@@ -1,5 +1,5 @@
 /** The storyboard is ready: DeepSeek jumps for the last frame, hangs from it, climbs up and stays there. */
-import { onFirstView, play, type Gag } from '../../cast/director';
+import { firstTurn, type Gag } from '../../cast/director';
 import { beats, dip, dismiss, edges, summon } from './stage';
 
 export function agent(root: HTMLElement): void {
@@ -13,7 +13,7 @@ export function agent(root: HTMLElement): void {
     try {
       const box = edges(her, last);
       Object.assign(her.at, { x: box.mid, y: box.top + 2 });
-      stays = await cut.take(her, 'deepseek-miss', { each: beats([[0.75, () => dip(last, 11, 1.6)], [3.1, () => dip(last, 7)]]) });
+      stays = await cut.take(her, 'deepseek-miss', { each: beats([[0.79, () => dip(last, 11, 1.6)], [3.1, () => dip(last, 7)]]) });
     } finally {
       if (!stays) dismiss(her);
       else {
@@ -24,5 +24,5 @@ export function agent(root: HTMLElement): void {
       }
     }
   };
-  onFirstView(boards, () => void play(root, climb, false), 0.6);
+  firstTurn(boards, root, climb, 0.6);
 }

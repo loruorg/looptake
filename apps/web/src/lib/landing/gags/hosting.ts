@@ -2,7 +2,7 @@
  * GPT climbs up behind the self-host card and sits down on it. Claude stands on the Cloud card. Copy the
  * commands and a copy of the lines jumps up to GPT.
  */
-import { onFirstView, play, type Gag } from '../../cast/director';
+import { firstTurn, type Gag } from '../../cast/director';
 import { beats, dip, edges, enter } from './stage';
 
 export async function hosting(root: HTMLElement): Promise<void> {
@@ -14,12 +14,12 @@ export async function hosting(root: HTMLElement): Promise<void> {
 
   const climb: Gag = async (cut) => {
     try {
-      await cut.take(gpt, 'gpt-climb', { each: beats([[0.1, () => dip(mine, 3)], [1.9, () => (dip(mine, 9, -0.3), dip(theirs, 4, 0.3))]]) });
+      await cut.take(gpt, 'gpt-climb', { each: beats([[0.1, () => dip(mine, 3)], [1.75, () => (dip(mine, 9, -0.3), dip(theirs, 4, 0.3))]]) });
     } finally {
       void gpt.start('gpt-seat');
     }
   };
-  onFirstView(root, () => void play(mine, climb, false), 0.4);
+  firstTurn(root, mine, climb, 0.4);
 
   copy.addEventListener('click', () => {
     const sheet = code.cloneNode(true) as HTMLElement;
