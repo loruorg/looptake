@@ -207,6 +207,11 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     text-align: left;
   }
 
+  /* Room for Gemini below the text. */
+  .lt-home-top > .lt-home-start {
+    margin-top: 3.5rem;
+  }
+
   .lt-home-start > :global(.lt-home-sitter) {
     --stand: clamp(6.75rem, 5.5rem + 3vw, 8.5rem);
     right: 4.75rem;
@@ -214,13 +219,19 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     z-index: 1;
   }
 
+  /* In one row, her hands hang over the text field and never over the button. */
+  @media (min-width: 48.01rem) {
+    .lt-home-start > :global(.lt-home-sitter) {
+      --stand: 6.5rem;
+      right: 13.5rem;
+      top: 0.1rem;
+    }
+  }
+
   @media (max-width: 48rem) {
     /* Room for DeepSeek between the link and the feed. */
     .lt-home-top {
       margin-bottom: 5.75rem;
-    }
-    .lt-home-top > .lt-home-start {
-      margin-top: 3.5rem;
     }
   }
 
