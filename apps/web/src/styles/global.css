@@ -8,6 +8,9 @@
 @import './theme.css';
 @import './fonts.css';
 @import 'tailwindcss';
+/* A post never changes the stylesheet. So when only posts change, the page shells in the API's image
+   still name the right file. */
+@source not '../content';
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Reset

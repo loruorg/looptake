@@ -100,6 +100,7 @@ export const FOOTER_SECTIONS: readonly NavSection[] = [
     links: [
       { href: '/roadmap', label: 'Roadmap' },
       { href: '/pricing', label: 'Pricing' },
+      { href: '/about', label: 'About' },
     ],
   },
   {

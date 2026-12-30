@@ -166,7 +166,7 @@ export const ko: Dict = {
       },
       {
         label: '제품',
-        links: ['로드맵', '요금'],
+        links: ['로드맵', '요금', '소개'],
       },
       {
         label: '비교',

@@ -1,0 +1,134 @@
+---
+/** The page about Looptake itself: what it is, who makes it, and the facts that listings ask for. */
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import FaqList from '../components/FaqList.astro';
+import Prose from '../components/Prose.astro';
+import { cloudPlan, FROM_USD } from '../data/cloudPlans';
+import { GITHUB_URL } from '../data/nav';
+import { LOCALE_INFO } from '../i18n';
+import { faqSchema, softwareApplicationSchema, webPageSchema, type FaqEntry } from '../lib/schema';
+import {
+  CLI_PACKAGE,
+  COMPANY_NAME,
+  FOUNDED_YEAR,
+  MCP_PACKAGE,
+  MCP_URL,
+  SDK_PACKAGE,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SUPPORT_CONTACT_EMAIL,
+} from '../lib/site';
+
+const TITLE = 'About Looptake, the open-source AI video studio';
+const DESCRIPTION =
+  'Looptake is an open-source AI video studio made by Internet Technology Services LLC. Its license, prices, source code, languages and contact addresses.';
+
+const free = cloudPlan('free').credits?.toLocaleString('en-US');
+const languageNames = new Intl.DisplayNames('en', { type: 'language' });
+const SCRIPTS: Readonly<Record<string, string>> = { 'zh-CN': 'zh-Hans', 'zh-TW': 'zh-Hant' };
+const languages = new Intl.ListFormat('en').format(Object.values(LOCALE_INFO).map(({ tag }) => languageNames.of(SCRIPTS[tag] ?? tag) ?? tag));
+const repo = GITHUB_URL.replace('https://', '');
+
+const facts: readonly { readonly name: string; readonly value: string; readonly href?: string }[] = [
+  { name: 'Name', value: SITE_NAME },
+  { name: 'What it is', value: 'An open-source AI video studio for clips, ads, music videos, short films and series' },
+  { name: 'Made by', value: COMPANY_NAME },
+  { name: 'Started', value: String(FOUNDED_YEAR) },
+  { name: 'Source code', value: repo, href: GITHUB_URL },
+  { name: 'License', value: 'AGPL-3.0 for the server and the app, MIT for the SDK, the CLI, the MCP server and the agent skill' },
+  { name: 'Self-hosted', value: 'Free, with Docker on Linux (x64 and arm64). See [the guide](/developers/docs/self-host)' },
+  {
+    name: 'Looptake Cloud',
+    value: `The hosted version: a Free plan with ${free} credits a month, and paid plans from $${FROM_USD} a month billed yearly. See [pricing](/pricing)`,
+  },
+  { name: 'Payment', value: 'Card, or crypto for 1 or 12 months' },
+  {
+    name: 'For developers',
+    value: `[REST API](/developers), [MCP server](/developers/docs/mcp) at ${MCP_URL}, and the npm packages ${CLI_PACKAGE}, ${SDK_PACKAGE} and ${MCP_PACKAGE}`,
+  },
+  { name: 'Site languages', value: languages },
+  { name: 'Contact', value: SUPPORT_CONTACT_EMAIL, href: `mailto:${SUPPORT_CONTACT_EMAIL}` },
+];
+
+const faq: readonly FaqEntry[] = [
+  {
+    q: 'What is Looptake?',
+    a: `${SITE_TAGLINE} It takes one idea through script, cast, storyboard, shots, sound and edit to a finished video, with the same characters in every shot.`,
+  },
+  {
+    q: 'Who makes Looptake?',
+    a: `${COMPANY_NAME}. The code is public at ${repo}, and anyone can send a change there.`,
+  },
+  {
+    q: 'What is the difference between Looptake and Looptake Cloud?',
+    a: 'Looptake is the program. You run it on your own server with your own provider keys or local models, with no limits. Looptake Cloud is the same code, hosted for you, with monthly credits.',
+  },
+  {
+    q: 'How does Looptake make money?',
+    a: 'With the paid plans of Looptake Cloud. The self-hosted version is free.',
+  },
+  {
+    q: 'Can I use the code in my own product?',
+    a: 'Yes, under the license of each part. If you change the server or the app and other people use your copy, AGPL-3.0 asks you to offer them your source. The SDK, the CLI, the MCP server and the agent skill are MIT.',
+  },
+  {
+    q: 'How do I reach a person?',
+    a: `Write to ${SUPPORT_CONTACT_EMAIL}. Bugs and ideas go to the issues at ${repo}, and a vulnerability to the Security tab there.`,
+  },
+];
+---
+
+<Base
+  title={TITLE}
+  description={DESCRIPTION}
+  crumbs={[]}
+  schema={[webPageSchema(TITLE, DESCRIPTION, '/about'), softwareApplicationSchema(), faqSchema(faq)]}
+>
+  <PageHero
+    title="About Looptake"
+    lede={SITE_TAGLINE}
+    cta={{ href: '/how-it-works', label: 'How it works' }}
+    secondary={{ href: GITHUB_URL, label: 'Source code' }}
+  />
+
+  <Section title="Facts" narrow>
+    <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Facts about Looptake">
+      <table class="lt-table lt-about-facts">
+        <tbody>
+          {
+            facts.map(({ name, value, href }) => (
+              <tr>
+                <th scope="row">{name}</th>
+                <td>{href ? <a href={href}>{value}</a> : <Prose text={value} />}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section title="Questions" narrow>
+    <FaqList entries={faq} />
+  </Section>
+</Base>
+
+<style>
+  .lt-about-facts {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .lt-about-facts th {
+    width: 8.5rem;
+    vertical-align: top;
+  }
+
+  .lt-about-facts td {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+</style>
