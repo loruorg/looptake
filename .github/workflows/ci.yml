@@ -137,6 +137,7 @@ jobs:
         run: |
           npm ci
           npm run build
+          curl -fsS https://looptake.com/page-dates.json -o "$RUNNER_TEMP/page-dates.json" || echo null > "$RUNNER_TEMP/page-dates.json"
           node scripts/sitemap-dates.mjs
       - name: Install the workers
         run: |
@@ -156,6 +157,11 @@ jobs:
           for url in https://looptake.com/ https://looptake.com/app/sign-in https://status.looptake.com/; do
             curl -fsS -o /dev/null -w '%{http_code} %{url}\n' --retry 5 --retry-all-errors "$url"
           done
+      # The deploy is done, so a search engine that does not answer must not mark it as failed.
+      - name: Send new and changed pages to IndexNow
+        continue-on-error: true
+        working-directory: apps/web
+        run: node scripts/indexnow.mjs "$RUNNER_TEMP/page-dates.json"
 
   # Publishes the npm packages that changed, after the API they describe is live. npm trusts this file
   # and this environment (trusted publishing), so there is no token.
