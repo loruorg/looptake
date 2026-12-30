@@ -107,6 +107,9 @@ const howTo = page.steps.length
             </div>
           )}
         </div>
+        {section.screen && (
+          <img class="lt-family-screen" src={section.screen.src} alt={section.screen.alt} width="1600" height="1075" loading="lazy" decoding="async" />
+        )}
       </Band>
     ))
   }
@@ -195,6 +198,15 @@ const howTo = page.steps.length
   .lt-family-intro {
     display: grid;
     gap: var(--lt-space-6);
+  }
+
+  .lt-family-screen {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+    border: 1px solid var(--lt-line);
+    border-radius: var(--lt-radius-lg);
   }
 
   .lt-family-stack {

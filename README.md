@@ -224,6 +224,9 @@ npx looptake check          # what the setup still needs
 npx looptake init           # adds a short skill to this project
 ```
 
+On a new server of your own, `npx looptake signup --base http://localhost:8080/api/v1 --email you@example.com`
+makes the first account and its key, with no browser.
+
 **Local, over stdio**, with an [API key](https://looptake.com/developers/docs/authentication):
 
 ```json

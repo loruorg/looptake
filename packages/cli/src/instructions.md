@@ -2,7 +2,7 @@ Looptake makes AI videos: one clip, or a whole production with a script, a cast,
 
 ## What only a person does
 
-- Makes the account at https://looptake.com/app/sign-up and confirms the email address.
+- Makes the account on Looptake Cloud, at https://looptake.com/app/sign-up, and confirms the email address.
 - Chooses a plan and pays for it. API keys come with every paid plan and every self-hosted server. The Free plan has no API keys, but you can use it through the hosted MCP server: the person signs in once in the browser.
 - Makes the API key in Settings > Developers (https://looptake.com/app/settings/developers). The key is shown once. To make and download videos it needs the scopes `generations:read`, `generations:write` and `content:write`. To post it also needs `accounts:read`, `posts:read` and `posts:write`.
 - Connects ViceVox, which does the posting, on the Accounts page.
@@ -19,11 +19,20 @@ npx looptake check
 
 `check` names each thing that is missing and the command or page that fixes it. `npx looptake login` stores the key on this machine instead. It also reads the key from stdin. Never print a key. A key that starts with `lt_test_` runs everything and never posts, so use one while you build.
 
-For the user's own server, set its address too:
+### On the user's own server
+
+You can do all of this without a browser. Start the server with Docker, then make the first account and its key:
 
 ```sh
-export LOOPTAKE_API_BASE=https://studio.example.com/api/v1
+mkdir looptake && cd looptake
+curl -O https://raw.githubusercontent.com/loruorg/looptake/main/docker-compose.yml
+docker compose up -d
+export LOOPTAKE_API_BASE=http://localhost:8080/api/v1
+npx looptake signup --email you@example.com
+npx looptake check
 ```
+
+Use the user's email address. `signup` stores the key, and writes the password for the web app to a file. Tell the user where that file is. A new server has no model yet: `check` says so. The user gives you a provider key, or runs local models. `npx looptake providers add --help` has the fields, and https://looptake.com/developers/docs/providers.md has the providers.
 
 ## Make a video from one sentence
 

@@ -1,12 +1,15 @@
 /**
  * The commands for coding agents: `instructions` prints the guide, `check` says what the setup still
- * needs, and `init` adds a short skill to a project.
+ * needs, `signup` makes the first account and key on your own server, and `init` adds a short skill
+ * to a project.
  */
+import { randomBytes } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { redactKey, isTestKey } from './config.mjs';
-import { CliError, EXIT, failure } from './exit.mjs';
+import { API_BASE, SCOPES } from './api-spec.gen.mjs';
+import { configDir, configPath, isTestKey, readConfig, redactKey, writeConfig } from './config.mjs';
+import { CliError, EXIT, authError, failure, usageError } from './exit.mjs';
 
 const GUIDE = new URL('./instructions.md', import.meta.url);
 const SKILL = new URL('./skill/SKILL.md', import.meta.url);
@@ -28,10 +31,10 @@ const JOBS = Object.freeze([
 ]);
 
 export async function checkDryRun({ auth }) {
-  const requests = [`GET ${auth.apiBase}/me`, `GET ${auth.apiBase}/accounts`];
+  const requests = [`GET ${auth.apiBase}/me`, `GET ${auth.apiBase}/models?available=true`, `GET ${auth.apiBase}/accounts`];
   return {
     envelope: { success: true, data: { dryRun: true, wouldRequest: requests } },
-    human: `Would send ${requests.join(' and ')}, and change nothing.`,
+    human: `Would send ${requests.join(', ')}, and change nothing.`,
   };
 }
 
@@ -90,6 +93,13 @@ export async function checkCommand(ctx) {
     );
   }
 
+  // A new self-hosted server has no provider yet, so no model can run.
+  const models = (await request({ method: 'GET', path: '/models', query: { available: true } })).envelope?.data?.models ?? [];
+  if (models.length === 0) ready.make = false;
+  steps.push(
+    step('models', models.length > 0, models.length > 0 ? `${models.length} models can run` : 'no model can run: the server has no provider', `Add a provider key or a local model server at ${app}/settings/providers, or see: looptake providers add --help`),
+  );
+
   if (ready.post) {
     const accounts = (await request({ method: 'GET', path: '/accounts' })).envelope?.data ?? [];
     const connected = accounts.filter((account) => account.status === 'connected');
@@ -113,6 +123,85 @@ function report(auth, steps, ready) {
     envelope: { success: true, data: { ready, apiBase: auth.apiBase, steps } },
     human: [...lines, '', answer].join('\n'),
     exitCode: ready.make ? EXIT.OK : EXIT.AUTH,
+  };
+}
+
+// ─────────────────────────────── signup ───────────────────────────────
+
+const hostOf = (url) => new URL(url).host;
+
+/** Where the login for the web app goes. The user needs it, and the terminal must not show it. */
+const loginPath = (origin) => join(configDir(), `login-${hostOf(origin).replace(/[^a-z0-9.-]+/gi, '-')}.txt`);
+
+function ownServer(auth) {
+  const { origin } = new URL(auth.apiBase);
+  if (origin === new URL(API_BASE).origin) {
+    throw usageError(
+      'signup is for your own server',
+      'On Looptake Cloud a person makes the account: https://looptake.com/app/sign-up. For your own server set LOOPTAKE_API_BASE, for example http://localhost:8080/api/v1.',
+    );
+  }
+  return origin;
+}
+
+export async function signupDryRun({ auth, values }) {
+  const origin = ownServer(auth);
+  const data = {
+    dryRun: true,
+    wouldRequest: [`POST ${origin}/api/session/sign-up`, `POST ${origin}/api/session/api-keys`],
+    email: values.email ?? null,
+    wouldWrite: [configPath(), loginPath(origin)],
+  };
+  return { envelope: { success: true, data }, human: `Would make an account and a key on ${origin}, and write ${data.wouldWrite.join(' and ')} at 0600.` };
+}
+
+/**
+ * The first account of a server is its admin, and sign-up closes after it. The password is made here
+ * and goes to a file with the email address, because a person needs both for the web app.
+ */
+export async function signupCommand({ auth, values, version }) {
+  const origin = ownServer(auth);
+  if (!values.email) throw usageError('missing --email', 'It is the address the user signs in with: looptake signup --email you@example.com');
+  const password = randomBytes(18).toString('base64url');
+
+  const send = async (path, body, cookie) => {
+    let response;
+    try {
+      response = await fetch(`${origin}/api/session${path}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'user-agent': `looptake-cli/${version}`, ...(cookie ? { cookie } : {}) },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(30_000),
+      });
+    } catch (error) {
+      throw failure(`${origin} does not answer: ${error.message}`, 'Is the server running? See https://looptake.com/developers/docs/self-host.md');
+    }
+    const answer = await response.json().catch(() => null);
+    if (response.ok && answer?.success) return { data: answer.data, cookie: response.headers.getSetCookie().map((line) => line.split(';')[0]).join('; ') };
+    const message = answer?.error?.message ?? `HTTP ${response.status}`;
+    throw authError(
+      `${origin} refused: ${message}`,
+      `The server may have an account already. Sign in at ${origin}/app and make a key in Settings > Developers, then: looptake login`,
+    );
+  };
+
+  const account = await send('/sign-up', { email: values.email, password });
+  // Before the key: from here on the account exists, and only this file has its password.
+  const login = loginPath(origin);
+  await mkdir(configDir(), { recursive: true, mode: 0o700 });
+  await writeFile(login, `${origin}/app/sign-in\nemail: ${values.email}\npassword: ${password}\n`, { mode: 0o600 });
+
+  const scopes = SCOPES.filter((scope) => !scope.sessionOnly).map((scope) => scope.name);
+  const { data } = await send('/api-keys', { password, name: 'Looptake CLI', scopes }, account.cookie);
+  await writeConfig({ ...(await readConfig()), apiKey: data.key, apiBase: auth.apiBase, keyId: data.id, savedAt: new Date().toISOString() });
+
+  return {
+    envelope: { success: true, data: { server: origin, email: values.email, key: redactKey(data.key), config: configPath(), login } },
+    human: [
+      `Made the account ${values.email} on ${origin} and stored its key at ${configPath()} (0600).`,
+      `The login for the web app is in ${login} (0600). Tell the user where it is.`,
+      'Next: looptake check',
+    ].join('\n'),
   };
 }
 

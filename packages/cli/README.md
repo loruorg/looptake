@@ -15,6 +15,7 @@ For a coding agent:
 ```sh
 npx looptake instructions   # the guide: setup, one example for each job, MCP
 npx looptake check          # what the setup still needs, with the fix for each
+npx looptake signup         # the first account and key on your own server, with no browser
 npx looptake init           # adds a short skill to .claude/skills and .agents/skills
 ```
 

@@ -175,6 +175,13 @@ if (hubBlock) {
 //
 // A rule with `:splat` must have built pages under its target. Another site is not checked.
 const redirects = await readFile(join(web, 'public', '_redirects'), 'utf8');
+// Cloudflare refuses the deploy above these limits, and counts every rule after the first wildcard as
+// dynamic. Neither the dry run nor `wrangler dev` checks this.
+const rules = redirects.split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
+const firstDynamic = rules.findIndex((rule) => /[*:]/.test(rule.split(/\s+/)[0]));
+const dynamicRules = firstDynamic < 0 ? 0 : rules.length - firstDynamic;
+if (dynamicRules > 100) errors.push(`_redirects: ${dynamicRules} rules from the first wildcard on, and Cloudflare takes 100. Put the wildcard rules last.`);
+if (rules.length - dynamicRules > 2000) errors.push(`_redirects: ${rules.length - dynamicRules} static rules, and Cloudflare takes 2,000.`);
 for (const line of redirects.split('\n')) {
   const parts = line.trim().split(/\s+/);
   if (parts.length !== 3 || parts[0].startsWith('#') || parts[2] !== '301') continue;

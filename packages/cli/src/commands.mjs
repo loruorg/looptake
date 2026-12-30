@@ -7,7 +7,7 @@ import { usageError } from './exit.mjs';
 import { GLOBAL_OPTIONS, IDEMPOTENCY_OPTION, WAIT_OPTIONS, hasAnyAccount, mergeSelectedAccounts, optionsForEndpoint, platformAccountOptions } from './options.mjs';
 import { CREATE_OPTIONS, createCommand, createDryRun } from './create.mjs';
 import { EDIT_OPTIONS, bulkCommand, bulkDryRun, clipCommand, clipDryRun, editCommand, editDryRun, remixCommand, remixDryRun } from './remix.mjs';
-import { checkCommand, checkDryRun, initCommand, initDryRun, instructionsCommand } from './agent-commands.mjs';
+import { checkCommand, checkDryRun, initCommand, initDryRun, instructionsCommand, signupCommand, signupDryRun } from './agent-commands.mjs';
 import { loginCommand, loginDryRun, logoutCommand, logoutDryRun, mcpCommand, mcpDryRun } from './local-commands.mjs';
 
 /** An API-backed command. Everything not passed here is derived from the endpoint. */
@@ -565,6 +565,18 @@ export const COMMANDS = Object.freeze([
     handler: checkCommand,
     dryRun: checkDryRun,
     examples: ['looptake check', 'looptake check --json'],
+  },
+  {
+    words: ['signup'],
+    summary: 'Make the first account and key on your own server.',
+    description:
+      'For a self-hosted server with open sign-up, which is every new one. Makes the account, which becomes the admin, and an API key with every scope. Stores the key and the server for the next commands. The password goes to a file at mode 0600 beside the config, for the web app. No browser is needed. On Looptake Cloud a person makes the account.',
+    extraOptions: [
+      { flag: 'email', name: 'email', in: 'local', type: 'string', description: 'The address the user signs in with.' },
+    ],
+    handler: signupCommand,
+    dryRun: signupDryRun,
+    examples: ['looptake signup --base http://localhost:8080/api/v1 --email you@example.com'],
   },
   {
     words: ['init'],
