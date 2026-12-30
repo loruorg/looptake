@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { forReader, wantsMarkdown, withSimilar, type Assets } from '../src/readers.ts';
-import { pageIndex, similarPages, namedPath } from '../src/similar.ts';
+import { pageIndex, similarPages, namedPath } from '../../../apps/web/src/lib/pageIndex.ts';
 
 const PAGES = pageIndex([
   { path: '/', title: 'Open-source AI video studio', line: 'The studio.' },

@@ -61,7 +61,7 @@
 /blog/ai-video-cost-per-second  /pricing  301
 
 # Addresses that people and agents try. The site worker finds a page for the words of an address
-# (workers/web/src/similar.ts), and sends the .md form of each rule to the copy of its page, so only
+# (src/lib/pageIndex.ts), and sends the .md form of each rule to the copy of its page, so only
 # other names need a row here.
 /sitemap.xml  /sitemap-index.xml  301
 /sitemap_index.xml  /sitemap-index.xml  301

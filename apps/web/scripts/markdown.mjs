@@ -15,7 +15,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ELEMENT_NODE, TEXT_NODE, parse } from 'ultrahtml';
-import { copyPath, pageIndex } from '../../../workers/web/src/similar.ts';
+import { copyPath, pageIndex } from '../src/lib/pageIndex.ts';
 
 const SITE = 'https://looptake.com';
 /** Many agents cut a page that they fetch at about this size. */

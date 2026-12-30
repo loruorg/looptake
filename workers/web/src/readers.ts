@@ -3,7 +3,7 @@
  * Markdown, and for an address without a page a redirect to the page that it means, or status 404
  * with the closest pages.
  */
-import { copyPath, namedPath, similarPages, type Page, type PageIndex } from './similar.ts';
+import { copyPath, namedPath, similarPages, type Page, type PageIndex } from '../../../apps/web/src/lib/pageIndex.ts';
 
 export interface Assets {
   fetch(request: Request): Promise<Response>;
