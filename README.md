@@ -367,6 +367,24 @@ scripts/          Checks and generators
 Report a vulnerability privately through GitHub: Security tab, then Report a vulnerability. Do not
 open a public issue. [SECURITY.md](SECURITY.md) says what to include.
 
+## Star History
+
+<a href="https://gitdebt.com/loruorg/looptake?ref=readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.gitdebt.com/api/repos/loruorg/looptake/chart.svg?theme=dark&animate=1" />
+    <img alt="Cumulative GitHub stars for loruorg/looptake over time" src="https://api.gitdebt.com/api/repos/loruorg/looptake/chart.svg?theme=light&animate=1" />
+  </picture>
+</a>
+
+## Contributors
+
+<a href="https://gitdebt.com/loruorg/looptake?ref=readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.gitdebt.com/api/repos/loruorg/looptake/stats/contributors.svg?theme=dark&animate=1" />
+    <img alt="Everyone who has landed commits in loruorg/looptake, ranked by commit count" src="https://api.gitdebt.com/api/repos/loruorg/looptake/stats/contributors.svg?theme=light&animate=1" />
+  </picture>
+</a>
+
 ## License
 
 The server and the app are under the [GNU Affero General Public License v3.0](LICENSE). If you
