@@ -350,7 +350,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/generations",
         scope: "generations:write",
         rate_limit: RateLimit::Generations,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 201,
@@ -460,7 +460,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/generations/{id}/variants",
         scope: "generations:write",
         rate_limit: RateLimit::Generations,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 201,
@@ -658,7 +658,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/automations/{id}/generate",
         scope: "automations:write",
         rate_limit: RateLimit::Default,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 202,
@@ -669,7 +669,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/automations/{id}/extend",
         scope: "automations:write",
         rate_limit: RateLimit::Default,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 202,
@@ -1331,7 +1331,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/brand/analyze",
         scope: "workspaces:write",
         rate_limit: RateLimit::Default,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 202,
@@ -1485,7 +1485,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/lab/advise",
         scope: "generations:write",
         rate_limit: RateLimit::Generations,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 200,
@@ -1496,7 +1496,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/lab/compose",
         scope: "generations:write",
         rate_limit: RateLimit::Generations,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 200,
@@ -1507,7 +1507,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/lab/brief",
         scope: "generations:write",
         rate_limit: RateLimit::Generations,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 200,
@@ -1606,7 +1606,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/looks/from-image",
         scope: "assets:write",
         rate_limit: RateLimit::Generations,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 201,
@@ -1760,7 +1760,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/elements/from-prompt",
         scope: "generations:write",
         rate_limit: RateLimit::Generations,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 201,
@@ -1771,7 +1771,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/elements/from-photos",
         scope: "generations:write",
         rate_limit: RateLimit::Generations,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 201,
@@ -1782,7 +1782,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/elements/from-product",
         scope: "generations:write",
         rate_limit: RateLimit::Generations,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 202,
@@ -1793,7 +1793,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/elements/from-script",
         scope: "generations:write",
         rate_limit: RateLimit::Generations,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 200,
@@ -1804,7 +1804,7 @@ pub static ENDPOINTS: &[Endpoint] = &[
         path: "/elements/{id}/check",
         scope: "generations:write",
         rate_limit: RateLimit::Generations,
-        usage: None,
+        usage: Some("language-model call"),
         idempotent: false,
         paginated: false,
         status: 200,
@@ -2095,9 +2095,11 @@ mod tests {
     }
 
     #[test]
-    fn everything_that_uses_the_plan_is_idempotent() {
-        // A paid POST without a key turns one timed-out request into two reservations.
-        for endpoint in ENDPOINTS.iter().filter(|e| e.usage.is_some()) {
+    fn everything_that_reserves_usage_is_idempotent() {
+        // A paid POST without a key turns one timed-out request into two reservations. A short call
+        // to a language model reserves nothing: it is billed from its receipt.
+        let reserves = |per: &str| per != "language-model call";
+        for endpoint in ENDPOINTS.iter().filter(|e| e.usage.is_some_and(reserves)) {
             assert!(endpoint.idempotent, "{} uses the plan", endpoint.id);
         }
     }

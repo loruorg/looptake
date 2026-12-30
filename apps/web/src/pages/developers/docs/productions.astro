@@ -1,10 +1,12 @@
 ---
 import Docs from '../../../layouts/Docs.astro';
 import Code from '../../../components/Code.astro';
+import { PRODUCTION_TEMPLATES } from '../../../data/productionTemplates.gen';
 import { API_BASE } from '../../../lib/site';
 
 const toc = [
   { id: 'stages', label: 'Stages and gates' },
+  { id: 'templates', label: 'Templates' },
   { id: 'start', label: 'Start one' },
   { id: 'approve', label: 'Approve and revise' },
   { id: 'takes', label: 'Takes' },
@@ -85,10 +87,43 @@ const series = `curl -X POST "${API_BASE}/series" \\
     stage costs to run now.
   </p>
 
+  <h2 id="templates">Templates</h2>
+  <p>
+    The usual length is what the template is made for. <code>seconds</code> takes 5 to 600 with each template.{' '}
+    <code>GET /productions/templates</code> also has the models of each.
+  </p>
+  <div class="lt-table-wrap" tabindex="0" role="region" aria-label="Production templates">
+    <table class="lt-table">
+      <thead>
+        <tr>
+          <th scope="col">Template</th>
+          <th scope="col">Makes</th>
+          <th scope="col">Shape</th>
+          <th scope="col">Usual length</th>
+          <th scope="col">Default</th>
+          <th scope="col">Waits after</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          PRODUCTION_TEMPLATES.map((template) => (
+            <tr>
+              <th scope="row"><code>{template.id}</code></th>
+              <td>{template.summary}</td>
+              <td>{template.aspect}</td>
+              <td>{template.seconds.min} to {template.seconds.max} s</td>
+              <td>{template.seconds.default} s</td>
+              <td>{template.waits.join(', ')}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
   <h2 id="start">Start one</h2>
   <p>
-    Pick a template from <code>GET /productions/templates</code>: series episode, micro-drama, character skit, UGC
-    ad, product film, music video, explainer, trailer, faceless story or documentary montage. Cast Elements from{' '}
+    Pick a template and give it an idea or a script. Cast Elements from{' '}
     <code>GET /elements</code> by id. The script stage starts at once.
   </p>
   <Code lang="bash" code={start} />

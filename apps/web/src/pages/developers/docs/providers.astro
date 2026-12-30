@@ -48,15 +48,20 @@ docker run -d -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu
 # Images and video: ComfyUI, with the models the starter templates name
 python main.py --listen 0.0.0.0 --port 8188`;
 
-const localServer = `{
+const localChat = `{
   "scope": "instance",
   "kind": "openai_compatible",
-  "label": "This machine",
+  "label": "Ollama",
+  "baseUrl": "http://host.docker.internal:11434/v1",
+  "settings": { "chatModels": ["llama3.1:8b"] }
+}`;
+
+const localSpeech = `{
+  "scope": "instance",
+  "kind": "openai_compatible",
+  "label": "Kokoro",
   "baseUrl": "http://host.docker.internal:8880/v1",
-  "settings": {
-    "chatModels": ["llama3.1:8b"],
-    "speechModels": { "hexgrad/kokoro-82m": "kokoro" }
-  }
+  "settings": { "speechModels": { "hexgrad/kokoro-82m": "kokoro" } }
 }`;
 
 const template = `{
@@ -154,8 +159,9 @@ const template = `{
   <h2 id="free">Free self-hosted setup</h2>
   <p>With no paid key, a fresh instance still makes videos from three local servers:</p>
   <Code code={free} lang="bash" />
-  <p>Then add one OpenAI-compatible connection for chat and speech:</p>
-  <Code code={localServer} lang="json" />
+  <p>Then add an OpenAI-compatible connection for each of the first two:</p>
+  <Code code={localChat} lang="json" title="Chat" />
+  <Code code={localSpeech} lang="json" title="Speech" />
   <p>
     and a ComfyUI connection with the starter templates below. Kokoro speaks the voice-over,
     Ollama writes the scripts, ComfyUI makes the stills and clips, and the built-in renderer cuts

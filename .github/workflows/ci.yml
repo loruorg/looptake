@@ -91,6 +91,8 @@ jobs:
           node packages/sdk/scripts/generate.mjs --check
           node packages/skill/scripts/build-reference.mjs --check
           node packages/cli/scripts/copy-instructions.mjs --check
+      - name: Production templates
+        run: node scripts/sync-templates.mjs --check
       - name: Key facts
         run: node scripts/sync-key-facts.mjs --check
       - name: CLI tests

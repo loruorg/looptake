@@ -387,7 +387,7 @@ export const zhCn: Dict = {
     parallelSeat: '同时运行任务：每席位 {n}，最多 {max}',
     seats: '{min} 到 {max} 个席位',
     features: {
-      free: ['所有模型', '导出带水印', '无 API 密钥'],
+      free: ['所有模型', '导出带水印', '登录后可用 MCP，无 API 密钥'],
       paid: ['可商用，无水印', 'API、MCP 和 CLI', '使用自己的服务商密钥', '通过 ViceVox 发布'],
       team: ['共享积分池', '角色和审批', '白标'],
       scale: ['优先队列', '首月未用积分可结转一次'],
@@ -413,7 +413,7 @@ export const zhCn: Dict = {
     },
     example: {
       title: '一集要用多少积分',
-      text: '举例：一集 40 秒，共 {shots} 个镜头。每个镜头需要一张 1K 首帧（{image} 积分）和一段 5 秒、720p、有声的视频（{short} 积分）。每个镜头拍一次，共 {total} 积分。{plan} 每月有 {credits} 积分，大约够做 {count} 集。剧本、配音和音乐也会使用积分。',
+      text: '举例：一集 40 秒，共 {shots} 个镜头。每个镜头需要一张 1K 首帧（{image} 积分）和一段 5 秒、720p、有声的视频（{short} 积分）。每个镜头拍一次，共 {total} 积分。{plan} 每月有 {credits} 积分，大约够做 {count} 集。配音和音乐也会使用积分。',
     },
     faqTitle: '价格问题',
     faq: [

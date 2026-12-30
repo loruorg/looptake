@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE — DO NOT EDIT.
  *
- * Source:      apps/web/src/data/api-spec.ts (sha256 457b6bd9438f3439…)
+ * Source:      apps/web/src/data/api-spec.ts (sha256 85769b5c8ea79e50…)
  * Regenerate:  node scripts/generate-registry.mjs
  * Verify:      node scripts/generate-registry.mjs --check
  *
@@ -10,7 +10,7 @@
  */
 
 /** The sha256 of the registry this file was generated from, so `--check` can be exact. */
-export const SOURCE_SHA256 = "457b6bd9438f3439edfcfbbd6a55616501f8c5acc94cf79ebf27778cdbf3819d";
+export const SOURCE_SHA256 = "85769b5c8ea79e5028223113a61a03b76da06721fc16cd7032f59439987066e5";
 
 /** Base URL of the public REST API. Overridable at runtime by LOOPTAKE_API_BASE. */
 export const API_BASE = "https://looptake.com/api/v1";
@@ -49,11 +49,11 @@ export const FORMAT_IDS = [
 export const SCOPES = [
   {
     "name": "generations:read",
-    "grants": "List suggestions, read one in full, and read the trend library."
+    "grants": "Read suggestions, videos, Lab runs, productions, series, elements and looks, quote a job, and read the trend library."
   },
   {
     "name": "generations:write",
-    "grants": "Generate suggestions, accept one into content, and create A/B hook variants."
+    "grants": "Make videos, Lab runs, productions, series, elements and looks, and write suggestions with their A/B hook variants. Most of these use the plan."
   },
   {
     "name": "posts:read",
@@ -210,28 +210,28 @@ export const RATE_LIMIT_GROUPS = {
     "label": "Generations",
     "limit": 10,
     "windowSeconds": 300,
-    "applies": "Every endpoint under /generations."
+    "applies": "Everything under /generations, each POST that makes or edits a video (/videos, /remix, /clips), GET /trends, and the calls that a language model answers in /lab, /looks and /elements."
   },
   "posts": {
     "id": "posts",
     "label": "Posts",
     "limit": 60,
     "windowSeconds": 300,
-    "applies": "Every endpoint under /posts."
+    "applies": "Everything under /posts, GET /calendar and POST /productions/{id}/publish."
   },
   "studio": {
     "id": "studio",
     "label": "Content studio",
     "limit": 30,
     "windowSeconds": 300,
-    "applies": "Every POST /content/* render endpoint."
+    "applies": "Each POST that starts a paid render: /content, /lab/runs, /lab/chains, /apps, the stages and takes of a production, and the sheets and voices of an element."
   },
   "default": {
     "id": "default",
     "label": "Everything else",
     "limit": 600,
     "windowSeconds": 300,
-    "applies": "Reads, workspaces, accounts, automations, influencers, assets, analytics and webhooks."
+    "applies": "Every other endpoint. The API reference names the limit of each one."
   }
 };
 
@@ -1347,7 +1347,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 201,
     "rateLimit": "generations",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "body": [
@@ -2286,7 +2288,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 201,
     "rateLimit": "generations",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "pathParams": [
@@ -3906,7 +3910,9 @@ export const ENDPOINTS = [
     "scope": "automations:write",
     "status": 202,
     "rateLimit": "default",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "pathParams": [
@@ -3944,7 +3950,9 @@ export const ENDPOINTS = [
     "scope": "automations:write",
     "status": 202,
     "rateLimit": "default",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "pathParams": [
@@ -8676,7 +8684,9 @@ export const ENDPOINTS = [
     "scope": "workspaces:write",
     "status": 202,
     "rateLimit": "default",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "body": [
@@ -8863,7 +8873,7 @@ export const ENDPOINTS = [
       }
     },
     "notes": [
-      "Rates are the provider’s list prices. A run is quoted from the rate and billed from the provider’s receipt, so it can cost less than the quote."
+      "Rates are the provider’s list prices. A run is quoted from the rate. It settles at the quote, or at the provider’s bill when that is higher, and never above what it held."
     ]
   },
   {
@@ -8958,7 +8968,7 @@ export const ENDPOINTS = [
     "method": "POST",
     "path": "/lab/runs",
     "summary": "Run one prompt on one to six models, or a clip or image tool.",
-    "description": "Starts one item per model, all of one kind; a dub starts one item per target language, a caption run one item on its transcriber, and a clip tool one item that runs no model. Each item is quoted from the catalog and held at 1.5 times its quote before the work. When an item finishes its usage settles at the provider’s receipt and the rest of the hold goes back at once; a failed item releases everything. `draft: true` runs each model at its cheapest tier. One `tier` applies to every model that offers it; the others use their default. Poll GET /lab/runs/{id}.",
+    "description": "Starts one item per model, all of one kind; a dub starts one item per target language, a caption run one item on its transcriber, and a clip tool one item that runs no model. Each item is quoted from the catalog and held at 1.5 times its quote before the work. When an item finishes its usage settles at its quote, or at the provider’s receipt when that is higher, and the rest of the hold goes back at once; a failed item releases everything. `draft: true` runs each model at its cheapest tier. One `tier` applies to every model that offers it; the others use their default. Poll GET /lab/runs/{id}.",
     "scope": "generations:write",
     "status": 202,
     "rateLimit": "studio",
@@ -9717,7 +9727,7 @@ export const ENDPOINTS = [
     "method": "GET",
     "path": "/lab/runs/{id}",
     "summary": "Read one run and its items.",
-    "description": "Items move `queued`, `running`, then `succeeded` or `failed`. A succeeded item carries `outputs` and its `lane`; its usage settles at the provider’s receipt. A failed one carries `error` and its usage is released in full. The run’s `params` also carries the speech, dub, music, lip-sync, caption, remix and face swap fields that were sent.",
+    "description": "Items move `queued`, `running`, then `succeeded` or `failed`. A succeeded item carries `outputs` and its `lane`; its usage settles at its quote, or at the provider’s receipt when that is higher. A failed one carries `error` and its usage is released in full. The run’s `params` also carries the speech, dub, music, lip-sync, caption, remix and face swap fields that were sent.",
     "scope": "generations:read",
     "status": 200,
     "rateLimit": "default",
@@ -10109,7 +10119,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 200,
     "rateLimit": "generations",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "body": [
@@ -10222,7 +10234,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 200,
     "rateLimit": "generations",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "body": [
@@ -10365,7 +10379,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 200,
     "rateLimit": "generations",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "body": [
@@ -11093,7 +11109,7 @@ export const ENDPOINTS = [
     "method": "POST",
     "path": "/apps/{id}/runs",
     "summary": "Run an app or an effect as one Lab plan.",
-    "description": "Fills the app’s steps from `inputs`, picks each step’s model from this instance’s catalog, and runs the steps as a plan, exactly as POST /lab/chains does: each step holds 1.5 times its quote of the month when it starts and settles at the receipt, and a failed step stops the plan and releases its hold. Media inputs are https URLs (an Element input takes its picture). Answers with the plan; poll GET /lab/chains/{id}.",
+    "description": "Fills the app’s steps from `inputs`, picks each step’s model from this instance’s catalog, and runs the steps as a plan, exactly as POST /lab/chains does: each step holds 1.5 times its quote of the month when it starts and settles at the quote or the higher receipt, and a failed step stops the plan and releases its hold. Media inputs are https URLs (an Element input takes its picture). Answers with the plan; poll GET /lab/chains/{id}.",
     "scope": "generations:write",
     "status": 202,
     "rateLimit": "studio",
@@ -11371,7 +11387,9 @@ export const ENDPOINTS = [
     "scope": "assets:write",
     "status": 201,
     "rateLimit": "generations",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "body": [
@@ -12514,7 +12532,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 201,
     "rateLimit": "generations",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "body": [
@@ -12602,7 +12622,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 201,
     "rateLimit": "generations",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "body": [
@@ -12745,7 +12767,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 202,
     "rateLimit": "generations",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "body": [
@@ -12828,7 +12852,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 200,
     "rateLimit": "generations",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "body": [
@@ -12898,7 +12924,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 200,
     "rateLimit": "generations",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": false,
     "paginated": false,
     "pathParams": [
@@ -13439,7 +13467,19 @@ export const ENDPOINTS = [
         "name": "template",
         "type": "string",
         "required": true,
-        "description": "A template id from GET /productions/templates, such as `micro-drama` or `ugc-ad`."
+        "values": [
+          "series-episode",
+          "micro-drama",
+          "character-skit",
+          "ugc-ad",
+          "product-film",
+          "music-video",
+          "explainer",
+          "trailer",
+          "faceless-story",
+          "documentary-montage"
+        ],
+        "description": "A template id. GET /productions/templates has the length, the stages that wait and the models of each."
       },
       {
         "name": "idea",
@@ -13480,7 +13520,7 @@ export const ENDPOINTS = [
         "required": false,
         "min": 5,
         "max": 600,
-        "description": "The length to aim for. Defaults to the template’s."
+        "description": "The length to aim for. Every template takes 5 to 600. Defaults to the template’s own."
       },
       {
         "name": "language",
@@ -16237,7 +16277,8 @@ export const MCP_TOOLS = [
       "post-videos"
     ],
     "scope": "generations:write",
-    "does": "Make a finished video from one sentence. No brand profile needed. Poll looptake_get_video."
+    "does": "Make a finished video from one sentence. No brand profile needed. Poll looptake_get_video.",
+    "confirm": "spend"
   },
   {
     "name": "looptake_remix_video",
@@ -16245,7 +16286,8 @@ export const MCP_TOOLS = [
       "post-remix"
     ],
     "scope": "generations:write",
-    "does": "Remix a viral video link onto your topic: same structure, new video. Poll looptake_get_video."
+    "does": "Remix a viral video link onto your topic: same structure, new video. Poll looptake_get_video.",
+    "confirm": "spend"
   },
   {
     "name": "looptake_edit_video",
@@ -16253,7 +16295,8 @@ export const MCP_TOOLS = [
       "post-video-edit"
     ],
     "scope": "generations:write",
-    "does": "Re-render a ready video from your own scenes, hook first. No AI rewrite. Poll looptake_get_video."
+    "does": "Re-render a ready video from your own scenes, hook first. No AI rewrite. Poll looptake_get_video.",
+    "confirm": "spend"
   },
   {
     "name": "looptake_clip_video",
@@ -16761,7 +16804,7 @@ export const MCP_TOOLS = [
       "post-lab-runs"
     ],
     "scope": "generations:write",
-    "does": "Run one prompt on one to six models of one kind. Holds 1.5 times each quote, settles at the provider receipt and releases the rest. Items past the parallel limit wait as queued. Poll looptake_get_lab_run.",
+    "does": "Run one prompt on one to six models of one kind. Holds 1.5 times each quote, settles at the quote or the higher provider receipt, and releases the rest. Items past the parallel limit wait as queued. Poll looptake_get_lab_run.",
     "confirm": "spend"
   },
   {

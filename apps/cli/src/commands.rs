@@ -22,7 +22,7 @@ use crate::values::{
     WEBHOOK_EVENTS, approval_filter_values, artefact_kind_values, consent_action_values,
     element_kind_values, element_view_values, format_values, generation_status_values,
     language_tags, model_role_values, network_values, object_from, one_of, post_status_values,
-    provider_kind_values, subject_kind_values, trend_kind_values,
+    production_templates, provider_kind_values, subject_kind_values, trend_kind_values,
 };
 use crate::wait::WaitKind;
 
@@ -3470,8 +3470,8 @@ pub struct ProductionsCreateBody {
     #[arg(long)]
     title: String,
 
-    /// A template id from `productions templates`, such as `micro-drama`.
-    #[arg(long)]
+    /// A template. `productions templates` has the length and the stages of each.
+    #[arg(long, value_parser = production_templates())]
     template: String,
 
     /// The idea in your own words.

@@ -97,7 +97,7 @@ export const DOCS: readonly DocPage[] = [
     metaTitle: 'Lab API: every image, video and audio model',
     metaDescription:
       'Run one prompt on up to six image, video and audio models, counted at the receipt: quotes, holds, dubbing, lip-sync, Draft and Finish, and the Director.',
-    lede: 'Every image, video and audio model in one API. A job holds its quote, settles at the provider’s receipt, and the rest is released.',
+    lede: 'Every image, video and audio model in one API. You see the credits of a job before it runs, and a failed job costs nothing.',
     group: 'loop',
   },
   {

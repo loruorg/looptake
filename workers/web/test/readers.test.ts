@@ -135,6 +135,7 @@ test('a missing data file answers JSON, a missing script a short text, and neith
   const body = (await data.json()) as { error: { type: string }; files: { openapi: string } };
   assert.equal(body.error.type, 'not_found');
   assert.equal(body.files.openapi, 'https://looptake.com/openapi/v1.json');
+  assert.equal((body as { mcp?: string }).mcp, 'https://looptake.com/mcp');
   for (const accept of ['*/*', BROWSER]) {
     const script = await get('/_astro/none.js', accept);
     assert.equal(script.status, 404);

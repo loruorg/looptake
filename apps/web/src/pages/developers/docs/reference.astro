@@ -8,6 +8,7 @@ const toc = [
   { id: 'envelope', label: 'Envelope' },
   { id: 'pagination', label: 'Pagination' },
   { id: 'ids', label: 'Ids and time' },
+  { id: 'unknown', label: 'Names we do not know' },
   { id: 'async', label: '202 and polling' },
   { id: 'idempotency', label: 'Idempotency' },
   { id: 'resources', label: 'Resources' },
@@ -73,8 +74,9 @@ done`;
 
   <h2 id="idempotency">Idempotency</h2>
   <p>
-    {IDEMPOTENT_ENDPOINTS.length} endpoints read <code>Idempotency-Key</code>: every call that
-    publishes or uses the plan. Same key and body: the stored response is replayed. Same key, other
+    {IDEMPOTENT_ENDPOINTS.length} endpoints read <code>Idempotency-Key</code>: each call that creates a post or
+    starts a paid render. The API reference marks them. A short call to a language model, such as{' '}
+    <code>POST /generations</code>, ignores it. Same key and body: the stored response is replayed. Same key, other
     body: <code>409 conflict</code>.
   </p>
 

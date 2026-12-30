@@ -138,17 +138,20 @@ fn published(method: &str, matched: &str) -> Option<&'static Endpoint> {
         .find(|endpoint| endpoint.method == method && endpoint.path == path)
 }
 
-fn carries_a_key(headers: &HeaderMap) -> bool {
-    headers.contains_key(header::AUTHORIZATION) || headers.contains_key("x-api-key")
+/// Whether the request comes from our own app, which signs in with a cookie.
+fn from_the_app(headers: &HeaderMap) -> bool {
+    !headers.contains_key(header::AUTHORIZATION)
+        && !headers.contains_key("x-api-key")
+        && headers.contains_key(header::COOKIE)
 }
 
-/// Refuse a query parameter or a body field that the published endpoint does not have, for a caller
-/// with a key. Our own app signs in with a cookie and is not checked.
+/// Refuse a query parameter or a body field that the published endpoint does not have. Our own app
+/// is not checked: it also sends names that are not published.
 pub async fn only_known_names(request: Request, next: Next) -> Response {
     let endpoint = request
         .extensions()
         .get::<MatchedPath>()
-        .filter(|_| carries_a_key(request.headers()))
+        .filter(|_| !from_the_app(request.headers()))
         .and_then(|matched| published(request.method().as_str(), matched.as_str()));
     let Some(endpoint) = endpoint else {
         return next.run(request).await;
@@ -294,7 +297,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn a_name_the_endpoint_does_not_have_is_refused_for_a_key() {
+    async fn a_name_the_endpoint_does_not_have_is_refused() {
         let harness = Harness::new().await;
         let refused = harness.get("/api/v1/posts?limit=5&top_k=5").await;
         assert_eq!(refused.status, 400, "{}", refused.body());
@@ -319,6 +322,14 @@ mod tests {
         assert!(
             message.contains("`prompt`") && !message.contains("promt"),
             "{message}"
+        );
+
+        // The public lists take no key, and are checked too.
+        let open = harness.get_raw("/api/v1/models?type=video").await;
+        assert_eq!(open.status, 400, "{}", open.body());
+        assert_eq!(
+            harness.get_raw("/api/v1/models?kind=video").await.status,
+            200
         );
 
         // The browser app sends a cookie and no key.

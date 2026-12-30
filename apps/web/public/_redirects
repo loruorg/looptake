@@ -105,6 +105,11 @@
 /docs/self-hosting  /developers/docs/self-host  301
 /docs/docker  /developers/docs/self-host  301
 /docs/pricing  /pricing  301
+/docs/quickstart  /developers/docs/getting-started  301
+/docs/quick-start  /developers/docs/getting-started  301
+/docs/installation  /developers/docs/self-host  301
+/docs/auth  /developers/docs/authentication  301
+/security  https://github.com/loruorg/looptake/blob/main/SECURITY.md  301
 /docs/agents  /agents  301
 /developers/docs  /developers  301
 /developers/docs/quickstart  /developers/docs/getting-started  301

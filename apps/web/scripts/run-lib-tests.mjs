@@ -58,6 +58,7 @@ const SUITE = [
   { file: 'test/lib/cast.test.ts', subject: '../../src/lib/cast/physics', module: 'src/lib/cast/physics.ts', tests: 7 },
   { file: 'test/lib/logo.test.ts', subject: '../../src/lib/logo/shape', module: 'src/lib/logo/shape.ts', tests: 4 },
   { file: 'test/lib/episodes.test.ts', subject: '../../src/data/episodes', module: 'src/data/episodes.ts', tests: 4 },
+  { file: 'test/lib/openapi.test.ts', subject: '../../src/lib/openapi', module: 'src/lib/openapi.ts', tests: 3 },
   { file: 'test/lib/i18n.test.ts', subject: '../../src/i18n/index', module: 'src/i18n/index.ts', tests: 15 },
   { file: 'test/lib/palette.test.ts', subject: '../../src/lib/palette', module: 'src/lib/palette.ts', tests: 7 },
   { file: 'test/lib/uploads.test.ts', subject: '../../src/lib/uploads', module: 'src/lib/uploads.ts', tests: 15 },
@@ -85,7 +86,7 @@ const SUITE = [
 ];
 
 /** The total. At least the sum of the rows above, and it is asserted to be, below. */
-const MIN_TESTS = 636;
+const MIN_TESTS = 639;
 
 /**
  * The value exports of a covered module that no test imports, asserted exactly in both
@@ -96,6 +97,7 @@ const MIN_TESTS = 636;
  * `readMintedLink` are not tested yet.
  */
 const NOT_EXERCISED = {
+  'src/lib/openapi.ts': [],
   'src/lib/posts.ts': ['SCAN_MAX_PAGES', 'SCAN_PAGE_SIZE', 'browserTimeZone', 'scanPosts'],
   'src/lib/approvals.ts': [
     'DEFAULT_LINK_DAYS',

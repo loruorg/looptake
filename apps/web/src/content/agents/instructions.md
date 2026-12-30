@@ -32,7 +32,7 @@ npx looptake signup --email you@example.com
 npx looptake check
 ```
 
-Use the user's email address. `signup` stores the key, and writes the password for the web app to a file. Tell the user where that file is. A new server has no model yet: `check` says so. The user gives you a provider key, or runs local models. `npx looptake providers add --help` has the fields, and https://looptake.com/developers/docs/providers.md has the providers.
+Use the user's email address. `signup` stores the key, and writes the password for the web app to a file. Tell the user where that file is. A new server has no model yet: `check` says so. The user gives you a provider key, or runs local models. `npx looptake providers add --help` has the fields, and https://looptake.com/developers/docs/providers.md has the providers. Cloud models read pictures and clips by URL, so they also need a bucket that the internet can reach, in place of the MinIO of the compose file: https://looptake.com/developers/docs/self-host.md. `check` cannot see that.
 
 ## Make a video from one sentence
 
@@ -53,11 +53,10 @@ Find a model, read the credits of the job, then run it:
 ```sh
 npx looptake models list --kind video --available --json
 npx looptake models quote --model MODEL_ID --seconds 5 --json
-npx looptake lab run --kind video --models MODEL_ID --seconds 5 --aspect-ratio 9:16 --prompt "A raccoon wipes the steam wand of a café and sighs at the camera" --json
-npx looptake lab get RUN_ID --json
+npx looptake lab run --kind video --models MODEL_ID --seconds 5 --aspect-ratio 9:16 --prompt "A raccoon wipes the steam wand of a café and sighs at the camera" --wait --json
 ```
 
-Read the run every few seconds until each item is `succeeded` or `failed`. The files are in `data.items[].outputs`.
+The files are in `data.items[].outputs`. `npx looptake lab get RUN_ID --wait --json` goes on with a run that you started before.
 
 ## Make a video with many shots
 
@@ -65,13 +64,13 @@ A production goes through ten stages and stops where a person must approve. Most
 
 ```sh
 npx looptake productions templates --json
-npx looptake productions create --title "The note in the dryer" --template micro-drama --idea "A nurse finds a note in a dryer at 3 a.m." --json
+npx looptake productions create --title "The note in the dryer" --template micro-drama --idea "A nurse finds a note in a dryer at 3 a.m." --seconds 60 --wait --json
 npx looptake productions get PRODUCTION_ID --json
 npx looptake productions approve PRODUCTION_ID script --json
 npx looptake productions export PRODUCTION_ID --json
 ```
 
-While `data.status` is `running`, read it again every few seconds. When it is `approval`, show the stage to the user and approve it, or run it again with their notes: `npx looptake productions run PRODUCTION_ID script --notes "Make the owner kinder"`. `export` gives the MP4 and the captions after the render stage.
+`--wait` ends when the status is no longer `running`. Any template takes 5 to 600 seconds. The templates, with their usual lengths, are in https://looptake.com/developers/docs/productions.md. When the status is `approval`, show the stage to the user and approve it, or run it again with their notes: `npx looptake productions run PRODUCTION_ID script --notes "Make the owner kinder"`. `export` gives the MP4 and the captions after the render stage.
 
 ## Post it
 

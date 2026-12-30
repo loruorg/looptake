@@ -1231,6 +1231,36 @@ test('signup does not make accounts on Looptake Cloud', async () => {
   assert.match(stderr, /looptake\.com\/app\/sign-up/);
 });
 
+test('the catalogs need no key, and a missing key says what to run', async () => {
+  await withServer({ 'GET /api/v1/models': () => ok({ models: [] }) }, async ({ base, home, seen }) => {
+    const list = await cli(['models', 'list', '--json'], { base, home });
+    assert.equal(list.code, EXIT.OK, list.stderr);
+    assert.equal(seen[0].headers.authorization, undefined);
+
+    const me = await cli(['whoami', '--json'], { base, home });
+    assert.equal(me.code, EXIT.AUTH);
+    assert.match(JSON.parse(me.stdout).error.message, /looptake check/);
+    assert.equal(seen.length, 1, 'a call that needs a key was sent without one');
+  });
+});
+
+test('a dry run refuses a value that the API does not know, and has one shape', async () => {
+  const run = (args) => cli([...args, '--dry-run', '--json'], { home: tmpdir(), base: 'http://127.0.0.1:9/api/v1', env: { LOOPTAKE_API_KEY: KEY } });
+  const stage = await run(['productions', 'approve', 'p1', 'scrpt']);
+  assert.equal(stage.code, EXIT.USAGE);
+  assert.match(stage.stderr, /scrpt is not one of script, cast/);
+  const template = await run(['productions', 'create', '--title', 't', '--idea', 'i', '--template', 'nope']);
+  assert.equal(template.code, EXIT.USAGE);
+  assert.match(template.stderr, /micro-drama/);
+  for (const args of [['create', 'x'], ['remix', 'https://example.com/v', '--topic', 'x'], ['generate', '--count', '2']]) {
+    const { stdout, stderr } = await run(args);
+    const { data } = JSON.parse(stdout);
+    assert.equal(data.dryRun, true, stderr);
+    assert.equal(data.method, 'POST');
+    assert.match(data.url, /^http:\/\/127\.0\.0\.1:9\/api\/v1\//);
+  }
+});
+
 test('init writes the skill for both kinds of agent and keeps text that is not ours', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'looptake-init-'));
   try {

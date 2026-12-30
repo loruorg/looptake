@@ -17,6 +17,11 @@ import {
   type Field,
 } from '../data/api-spec';
 
+const BOUNDS: Partial<Record<Field['type'], readonly [string, string]>> = {
+  string: ['minLength', 'maxLength'],
+  array: ['minItems', 'maxItems'],
+};
+
 /** JSON Schema for one registry field. */
 function fieldSchema(field: Field): Record<string, unknown> {
   const schema: Record<string, unknown> = {};
@@ -37,14 +42,14 @@ function fieldSchema(field: Field): Record<string, unknown> {
   if (field.format === 'uri') schema.format = 'uri';
   if (field.format === 'date-time') schema.format = 'date-time';
   if (field.format === 'date') schema.format = 'date';
-  // `id` and `timezone` are not JSON Schema formats. They are carried as a pattern hint and a
-  // description instead of an invented format, because an unknown `format` is silently dropped
-  // by strict validators and misinterpreted by lenient ones.
-  if (field.format === 'id') schema.pattern = '^[a-z]+_[a-zA-Z0-9]+$';
+  if (field.format === 'id') schema.format = 'uuid';
+  // `timezone` is not a JSON Schema format, so the description says it.
   if (field.format === 'timezone') schema.description = `${field.description} IANA name, for example "Europe/Berlin".`;
   if (field.default !== undefined) schema.default = field.default;
-  if (field.min !== undefined) schema.minimum = field.min;
-  if (field.max !== undefined) schema.maximum = field.max;
+  // A bound of a text is its length, and a bound of a list is its number of items.
+  const [low, high] = BOUNDS[field.type] ?? ['minimum', 'maximum'];
+  if (field.min !== undefined) schema[low] = field.min;
+  if (field.max !== undefined) schema[high] = field.max;
 
   return schema;
 }
@@ -103,7 +108,8 @@ function requestBody(endpoint: Endpoint): Record<string, unknown> | undefined {
 function errorResponses(endpoint: Endpoint): Record<string, unknown> {
   const statuses = new Set<number>([400, 401, 403, 404, 429, 500]);
   if (endpoint.usage) statuses.add(402);
-  if (endpoint.idempotent) statuses.add(409);
+  const text = [endpoint.description, ...(endpoint.notes ?? [])].join(' ');
+  if (endpoint.idempotent || /\b409\b/.test(text)) statuses.add(409);
 
   const out: Record<string, unknown> = {};
   for (const status of [...statuses].sort((a, b) => a - b)) {
@@ -154,7 +160,7 @@ function operation(endpoint: Endpoint): Record<string, unknown> {
     `Rate limit: ${limit.limit} requests per ${limit.windowSeconds} seconds.`,
     endpoint.usage
       ? `Uses the plan, per ${endpoint.usage.per}.`
-      : 'Uses nothing of the plan.',
+      : 'The call itself uses nothing of the plan.',
   ];
   if (endpoint.idempotent) {
     facts.push('Honours `Idempotency-Key`. Replaying a key with the same body replays the stored response; a different body returns 409.');

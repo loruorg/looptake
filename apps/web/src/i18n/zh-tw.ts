@@ -387,7 +387,7 @@ export const zhTw: Dict = {
     parallelSeat: '同時執行工作：每席位 {n}，最多 {max}',
     seats: '{min} 到 {max} 個席位',
     features: {
-      free: ['所有模型', '匯出帶浮水印', '無 API 金鑰'],
+      free: ['所有模型', '匯出帶浮水印', '登入後可用 MCP，無 API 金鑰'],
       paid: ['可商用，無浮水印', 'API、MCP 和 CLI', '使用自己的供應商金鑰', '透過 ViceVox 發布'],
       team: ['共用點數池', '角色和審核', '白標'],
       scale: ['優先佇列', '首月未用點數可結轉一次'],
@@ -413,7 +413,7 @@ export const zhTw: Dict = {
     },
     example: {
       title: '一集要用多少點數',
-      text: '舉例：一集 40 秒，共 {shots} 個鏡頭。每個鏡頭需要一張 1K 首幀（{image} 點）和一段 5 秒、720p、有聲的影片（{short} 點）。每個鏡頭拍一次，共 {total} 點。{plan} 每月有 {credits} 點，大約夠做 {count} 集。劇本、配音和音樂也會使用點數。',
+      text: '舉例：一集 40 秒，共 {shots} 個鏡頭。每個鏡頭需要一張 1K 首幀（{image} 點）和一段 5 秒、720p、有聲的影片（{short} 點）。每個鏡頭拍一次，共 {total} 點。{plan} 每月有 {credits} 點，大約夠做 {count} 集。配音和音樂也會使用點數。',
     },
     faqTitle: '價格問題',
     faq: [

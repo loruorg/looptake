@@ -8,6 +8,7 @@ const toc = [
   { id: 'keys', label: 'Keys' },
   { id: 'headers', label: 'Headers' },
   { id: 'scopes', label: 'Scopes' },
+  { id: 'oauth', label: 'MCP with a sign-in' },
   { id: 'failures', label: 'Failures' },
   { id: 'rotation', label: 'Rotation' },
 ];
@@ -41,7 +42,10 @@ const forbiddenSample = `{
   <Code code={headers} lang="bash" title="Either header" />
 
   <h2 id="scopes">Scopes</h2>
-  <p>Every endpoint needs exactly one scope. Read and write are separate.</p>
+  <p>
+    An endpoint needs one scope at most. Read and write are separate. <code>GET /me</code> takes any key, and the
+    lists of models, apps, effects and camera moves need no key.
+  </p>
   <div class="lt-table-wrap" tabindex="0" role="region" aria-label="API scopes">
     <table class="lt-table">
       <thead>
@@ -68,6 +72,13 @@ const forbiddenSample = `{
   <p>
     <code>posts:approve</code> is session only: an approval must name a person, so no key can hold
     it. Use client review links for approvals.
+  </p>
+
+  <h2 id="oauth">MCP with a sign-in</h2>
+  <p>
+    The hosted MCP server also takes an OAuth sign-in, on every plan. The client opens Looptake in the browser, you
+    approve it, and no key is needed. See <a href="/developers/docs/mcp#oauth">Connect with OAuth</a>. The REST API,
+    the SDK and the CLI take keys only.
   </p>
 
   <h2 id="failures">Failures</h2>

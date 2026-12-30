@@ -42,7 +42,7 @@ npx ${CLI_PACKAGE} check --json
 npx ${CLI_PACKAGE} init`;
 
 const scripting = `# Pick the best hook from a fresh batch and post it now
-best=$(looptake generate --count 10 --json | jq -r 'max_by(.score).id')
+best=$(looptake generate --count 10 --json | jq -r '.data | max_by(.score).id')
 looptake posts create --suggestion-id "$best" \\
   --vicevox ff9d429b-07c5-4320-a98c-ac6e1791b828 --schedule asap --wait
 
@@ -72,6 +72,11 @@ const COMMANDS = [
   { command: 'analytics overview | posts | export | share | revoke', does: 'Performance and shared reports.' },
   { command: 'usage | trends', does: 'The month’s usage and the daily trend library.' },
   { command: 'webhooks list | create | update | delete', does: 'Webhook endpoints.' },
+  { command: 'providers list | add | test | routes | default', does: 'Your own provider keys, their order and the default models.' },
+  { command: 'looks list | create | from-image | delete', does: 'Saved styles for prompts.' },
+  { command: 'brand-kit get | update | reset', does: 'The captions, fonts, logo and outro of a workspace.' },
+  { command: 'videos get | bulk-status', does: 'One video, or the progress of a bulk batch.' },
+  { command: 'billing invoices', does: 'The invoices of the team.' },
   { command: 'brand analyze | clear', does: 'Rebuild the brand context from a website.' },
   { command: 'mcp', does: 'Start the local MCP server with the stored key.' },
 ];

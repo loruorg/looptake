@@ -669,7 +669,7 @@
     },
     {
       "name": "looptake_create_video",
-      "description": "Make a video from one sentence.\n\nMakes a 9:16 video from a prompt; no brand profile needed. Returns at once; poll GET /videos/{id}. The writing model is billed from its receipt. An explicit `walloftext` format without voice reserves nothing more. Other formats reserve usage for an AI still and a music track; voice adds usage per started 15 seconds; `broll` adds usage per cutaway. Unused usage is released when done, and all of it on failure.\nUses the plan per AI still.\n\nPOST /videos · scope `generations:write` · 10 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- Studio formats such as talking heads use POST /content/{kind}.\n- With no voice, if the team cannot cover the still and music, the video is made without them and costs only the writing model.\n- Each output lists its cutaways in `broll`: the time span, the sentence (`text`), the prompt, and `dropped` with the reason when one was not used.",
+      "description": "IRREVERSIBLE: this uses the team's plan. Requires `confirm: true`.\n\nMake a video from one sentence.\n\nMakes a 9:16 video from a prompt; no brand profile needed. Returns at once; poll GET /videos/{id}. The writing model is billed from its receipt. An explicit `walloftext` format without voice reserves nothing more. Other formats reserve usage for an AI still and a music track; voice adds usage per started 15 seconds; `broll` adds usage per cutaway. Unused usage is released when done, and all of it on failure.\nUses the plan per AI still.\n\nPOST /videos · scope `generations:write` · 10 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- Studio formats such as talking heads use POST /content/{kind}.\n- With no voice, if the team cannot cover the still and music, the video is made without them and costs only the writing model.\n- Each output lists its cutaways in `broll`: the time span, the sentence (`text`), the prompt, and `dropped` with the reason when one was not used.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -734,6 +734,11 @@
           "idempotencyKey": {
             "type": "string",
             "description": "Optional. Reuse the key from a previous attempt to replay its stored response instead of repeating the work. The same key with a different body is a `conflict`. One is generated per call when this is left out."
+          },
+          "confirm": {
+            "type": "boolean",
+            "default": false,
+            "description": "Must be exactly true for this call to run. IRREVERSIBLE: this uses the team's plan. Leave it out, or pass false, and the tool refuses and tells you what it would have done. Set it only after a human has agreed to this specific call."
           }
         },
         "additionalProperties": false,
@@ -749,7 +754,7 @@
         "openWorldHint": true
       },
       "scope": "generations:write",
-      "confirm": null,
+      "confirm": "spend",
       "readOnly": false,
       "selector": null,
       "routes": [
@@ -776,7 +781,7 @@
     },
     {
       "name": "looptake_remix_video",
-      "description": "Remix a viral video onto your topic.\n\nReads the public title, caption and author of a TikTok, YouTube or Instagram link, extracts its structure (hook, beats, pacing, format, on-screen text) and makes a new video on your topic with that structure. The source video is not downloaded. Default topic: the workspace brand. Poll GET /videos/{id}; `source.structure` shows what was copied. Uses the plan as POST /videos does: the writing model at its receipt, the still, the music, the voice per started 15 seconds and each B-roll cutaway.\nUses the plan per AI still.\n\nPOST /remix · scope `generations:write` · 10 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.",
+      "description": "IRREVERSIBLE: this uses the team's plan. Requires `confirm: true`.\n\nRemix a viral video onto your topic.\n\nReads the public title, caption and author of a TikTok, YouTube or Instagram link, extracts its structure (hook, beats, pacing, format, on-screen text) and makes a new video on your topic with that structure. The source video is not downloaded. Default topic: the workspace brand. Poll GET /videos/{id}; `source.structure` shows what was copied. Uses the plan as POST /videos does: the writing model at its receipt, the still, the music, the voice per started 15 seconds and each B-roll cutaway.\nUses the plan per AI still.\n\nPOST /remix · scope `generations:write` · 10 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -846,6 +851,11 @@
           "idempotencyKey": {
             "type": "string",
             "description": "Optional. Reuse the key from a previous attempt to replay its stored response instead of repeating the work. The same key with a different body is a `conflict`. One is generated per call when this is left out."
+          },
+          "confirm": {
+            "type": "boolean",
+            "default": false,
+            "description": "Must be exactly true for this call to run. IRREVERSIBLE: this uses the team's plan. Leave it out, or pass false, and the tool refuses and tells you what it would have done. Set it only after a human has agreed to this specific call."
           }
         },
         "additionalProperties": false,
@@ -861,7 +871,7 @@
         "openWorldHint": true
       },
       "scope": "generations:write",
-      "confirm": null,
+      "confirm": "spend",
       "readOnly": false,
       "selector": null,
       "routes": [
@@ -889,7 +899,7 @@
     },
     {
       "name": "looptake_edit_video",
-      "description": "Re-render a video from edited scenes.\n\nMakes a new video from your scenes, in the format of a ready video. Scene 1 is the hook. No AI rewrite. Poll GET /videos/{id} with the new id. Costs as POST /videos; unused usage is released. B-roll cutaways the original already has are reused, not paid for again, where the edit still says their sentence.\nUses the plan per AI still.\n\nPOST /videos/{id}/edit · scope `generations:write` · 10 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- The video must be `ready`, else `409`. Clips cannot be edited.\n- When the format cannot show every scene, each scene gets its own frame.\n- B-roll is reserved per cutaway. A cutaway of the original whose sentence the new voice-over still says, with the same words, is placed again from the same clip and re-timed to the new voice; it is marked `reused: true` in the output’s `broll`, and its hold goes back. A cutaway whose sentence changed or went, or whose clip the provider no longer keeps, is made again and charged. An edit that keeps the narration pays nothing for B-roll.",
+      "description": "IRREVERSIBLE: this uses the team's plan. Requires `confirm: true`.\n\nRe-render a video from edited scenes.\n\nMakes a new video from your scenes, in the format of a ready video. Scene 1 is the hook. No AI rewrite. Poll GET /videos/{id} with the new id. Costs as POST /videos; unused usage is released. B-roll cutaways the original already has are reused, not paid for again, where the edit still says their sentence.\nUses the plan per AI still.\n\nPOST /videos/{id}/edit · scope `generations:write` · 10 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- The video must be `ready`, else `409`. Clips cannot be edited.\n- When the format cannot show every scene, each scene gets its own frame.\n- B-roll is reserved per cutaway. A cutaway of the original whose sentence the new voice-over still says, with the same words, is placed again from the same clip and re-timed to the new voice; it is marked `reused: true` in the output’s `broll`, and its hold goes back. A cutaway whose sentence changed or went, or whose clip the provider no longer keeps, is made again and charged. An edit that keeps the narration pays nothing for B-roll.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -931,6 +941,11 @@
           "idempotencyKey": {
             "type": "string",
             "description": "Optional. Reuse the key from a previous attempt to replay its stored response instead of repeating the work. The same key with a different body is a `conflict`. One is generated per call when this is left out."
+          },
+          "confirm": {
+            "type": "boolean",
+            "default": false,
+            "description": "Must be exactly true for this call to run. IRREVERSIBLE: this uses the team's plan. Leave it out, or pass false, and the tool refuses and tells you what it would have done. Set it only after a human has agreed to this specific call."
           }
         },
         "additionalProperties": false,
@@ -947,7 +962,7 @@
         "openWorldHint": true
       },
       "scope": "generations:write",
-      "confirm": null,
+      "confirm": "spend",
       "readOnly": false,
       "selector": null,
       "routes": [
@@ -1180,7 +1195,7 @@
     },
     {
       "name": "looptake_generate_suggestions",
-      "description": "Generate suggestions.\n\nSynchronous. Returns finished suggestions, each with caption, platform body, hashtags, hook score, angle and, for a Turbo format, a deck. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up. Rate limited to 10 requests per 300 seconds.\n\nPOST /generations · scope `generations:write` · 10 requests per 300s.\n- The deck is returned only by GET /generations/{id}.\n- A batch of any size counts as one request.\n- Each suggestion has a brand-safety `review`: `pass`, `flagged` or `withheld`. A withheld suggestion cannot be accepted. The batch always has `count` suggestions.",
+      "description": "Generate suggestions.\n\nSynchronous. Returns finished suggestions, each with caption, platform body, hashtags, hook score, angle and, for a Turbo format, a deck. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up. Rate limited to 10 requests per 300 seconds.\nUses the plan per language-model call.\n\nPOST /generations · scope `generations:write` · 10 requests per 300s.\n- The deck is returned only by GET /generations/{id}.\n- A batch of any size counts as one request.\n- Each suggestion has a brand-safety `review`: `pass`, `flagged` or `withheld`. A withheld suggestion cannot be accepted. The batch always has `count` suggestions.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1411,7 +1426,7 @@
     },
     {
       "name": "looptake_create_variants",
-      "description": "Create A/B hook variants.\n\nRewrites only the hook. Angle, deck, format and hashtags are kept. Each variant is a new suggestion with its own id and hook score. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.\n\nPOST /generations/{id}/variants · scope `generations:write` · 10 requests per 300s.",
+      "description": "Create A/B hook variants.\n\nRewrites only the hook. Angle, deck, format and hashtags are kept. Each variant is a new suggestion with its own id and hook score. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.\nUses the plan per language-model call.\n\nPOST /generations/{id}/variants · scope `generations:write` · 10 requests per 300s.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2520,7 +2535,7 @@
     },
     {
       "name": "looptake_generate_automation",
-      "description": "Fill the automation with posts.\n\nWrites one suggestion per cadence slot and moves the automation from `generating` to `review`. Publishes nothing. Poll GET /automations/{id}.\n\nPOST /automations/{id}/generate · scope `automations:write` · 600 requests per 300s.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- Terminal statuses: `review`, or `cancelled`.",
+      "description": "Fill the automation with posts.\n\nWrites one suggestion per cadence slot and moves the automation from `generating` to `review`. Publishes nothing. Poll GET /automations/{id}.\nUses the plan per language-model call.\n\nPOST /automations/{id}/generate · scope `automations:write` · 600 requests per 300s.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- Terminal statuses: `review`, or `cancelled`.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2562,7 +2577,7 @@
     },
     {
       "name": "looptake_extend_automation",
-      "description": "IRREVERSIBLE: this publishes to a live audience under the customer's brand. Requires `confirm: true`.\n\nAdd days to a running automation.\n\nAdds days after the last day and generates the new slots at the same cadence.\n\nPOST /automations/{id}/extend · scope `automations:write` · 600 requests per 300s.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.",
+      "description": "IRREVERSIBLE: this publishes to a live audience under the customer's brand. Requires `confirm: true`.\n\nAdd days to a running automation.\n\nAdds days after the last day and generates the new slots at the same cadence.\nUses the plan per language-model call.\n\nPOST /automations/{id}/extend · scope `automations:write` · 600 requests per 300s.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4479,7 +4494,7 @@
     },
     {
       "name": "looptake_analyze_brand",
-      "description": "Re-derive the brand context.\n\nCrawls the site again and rebuilds the brand context (identity, audience, tone, value propositions, angles, keywords, competitors, palette). Later generations use it. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.\n\nPOST /brand/analyze · scope `workspaces:write` · 600 requests per 300s.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- Poll GET /workspaces/{id} until `brandContext.refreshedAt` is later than this call.",
+      "description": "Re-derive the brand context.\n\nCrawls the site again and rebuilds the brand context (identity, audience, tone, value propositions, angles, keywords, competitors, palette). Later generations use it. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.\nUses the plan per language-model call.\n\nPOST /brand/analyze · scope `workspaces:write` · 600 requests per 300s.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- Poll GET /workspaces/{id} until `brandContext.refreshedAt` is later than this call.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4638,7 +4653,7 @@
     },
     {
       "name": "looptake_list_models",
-      "description": "List every image, video and audio model with its price.\n\nThe catalog the Lab runs: every model with its kind, inputs, resolutions, durations, sound, reference limit, request `params`, tags and the provider’s USD list price by tier. `price.unit` is `second` (of video), `image`, `megapixel_second` (upscale), `thousand_characters` (1,000 characters of speech), `minute` (of audio to transcribe) or `track` (music). `price.estimate` is true where the provider bills by token or by second of speech, converted at 15 characters per second, and for music; the receipt decides. `price.imageInputUsd`, where present, is the price of each picture sent with a job (a reference, a frame or a picture to edit); a per-token price is converted at a high token count per picture. Speech models also list `voices` (stock voice ids, the first is the default) and `formats` (`mp3`, `pcm`). `voiceCloning: true` marks a speech model that clones a voice from a recording; `multiSpeaker: true` one that voices a dialogue in one request. Needs no key. POST /models/quote gives the price of a job.\n\nGET /models · scope `any` · 600 requests per 300s.\n- Rates are the provider’s list prices. A run is quoted from the rate and billed from the provider’s receipt, so it can cost less than the quote.",
+      "description": "List every image, video and audio model with its price.\n\nThe catalog the Lab runs: every model with its kind, inputs, resolutions, durations, sound, reference limit, request `params`, tags and the provider’s USD list price by tier. `price.unit` is `second` (of video), `image`, `megapixel_second` (upscale), `thousand_characters` (1,000 characters of speech), `minute` (of audio to transcribe) or `track` (music). `price.estimate` is true where the provider bills by token or by second of speech, converted at 15 characters per second, and for music; the receipt decides. `price.imageInputUsd`, where present, is the price of each picture sent with a job (a reference, a frame or a picture to edit); a per-token price is converted at a high token count per picture. Speech models also list `voices` (stock voice ids, the first is the default) and `formats` (`mp3`, `pcm`). `voiceCloning: true` marks a speech model that clones a voice from a recording; `multiSpeaker: true` one that voices a dialogue in one request. Needs no key. POST /models/quote gives the price of a job.\n\nGET /models · scope `any` · 600 requests per 300s.\n- Rates are the provider’s list prices. A run is quoted from the rate. It settles at the quote, or at the provider’s bill when that is higher, and never above what it held.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4775,7 +4790,7 @@
     },
     {
       "name": "looptake_plan_brief",
-      "description": "Plan a plain brief into Lab runs.\n\nThe Brief. Send the conversation; a planner reads the catalog, prices, recipes, Looks, the team’s references, its usage, recent runs, trends, the workspace’s posts with the most views, its connected accounts and its plans’ results, and answers with a short `reply` and proposed `actions`. It starts and posts nothing: run a `run` card with POST /lab/runs, load a `recipe` card in the Lab, send a `finish` card to POST /lab/items/{id}/finish, or run a `plan` card with POST /lab/chains. A `plan` card chains up to 8 steps, each priced, and may end with a post step; its `sources` cite the trends and posts it builds on. Each card carries `estimateUsd`, the price of running it. A card model that is not in the catalog, or cannot take the card’s settings, is dropped and the reply says so. `budgetUsd` is the budget the planner read in the conversation, and `totalUsd` the sum of the cards. The planner is counted at the model’s receipt; `402 usage_limit_reached` when the period is used up.\n\nPOST /lab/brief · scope `generations:write` · 10 requests per 300s.\n- 400 when `messages` is empty, a turn is not `user` or `assistant`, a turn is blank or longer than 4,000 characters, or the last turn is not the customer’s.\n- The planner calls at most 8 read-only tools per answer, and the JSON answer comes within about 50 seconds: when time runs short, the planner answers with what it has.\n- Ask how a post or plan did and the planner reads the post’s views, likes, comments, shares and saves, compares them with the workspace’s median, and proposes the next variant as a new `plan` card.\n- A story of several shots (a trailer, a cutscene, a montage) comes back as one `plan` card: a music step, a video step per shot, a join with `onBeat` and a film grade. Each concept is written with the team’s character, set and prop references, and a `run` card or a video step that names it carries their pictures in `references`, so the people and places stay the same from shot to shot.\n- With `Accept: application/x-ndjson` the answer streams: 200 at once, then one JSON object per line: `{\"type\":\"step\",\"label\":\"Checking the price on Video E\"}` as each tool call starts, `{\"type\":\"ping\"}` at least every 8 seconds, and last `{\"type\":\"done\", ...the answer...}` or `{\"type\":\"error\",\"message\":\"...\"}`. A streamed plan may take up to 3 minutes.\n- 503 when the planning model does not answer. Nothing is charged.",
+      "description": "Plan a plain brief into Lab runs.\n\nThe Brief. Send the conversation; a planner reads the catalog, prices, recipes, Looks, the team’s references, its usage, recent runs, trends, the workspace’s posts with the most views, its connected accounts and its plans’ results, and answers with a short `reply` and proposed `actions`. It starts and posts nothing: run a `run` card with POST /lab/runs, load a `recipe` card in the Lab, send a `finish` card to POST /lab/items/{id}/finish, or run a `plan` card with POST /lab/chains. A `plan` card chains up to 8 steps, each priced, and may end with a post step; its `sources` cite the trends and posts it builds on. Each card carries `estimateUsd`, the price of running it. A card model that is not in the catalog, or cannot take the card’s settings, is dropped and the reply says so. `budgetUsd` is the budget the planner read in the conversation, and `totalUsd` the sum of the cards. The planner is counted at the model’s receipt; `402 usage_limit_reached` when the period is used up.\nUses the plan per language-model call.\n\nPOST /lab/brief · scope `generations:write` · 10 requests per 300s.\n- 400 when `messages` is empty, a turn is not `user` or `assistant`, a turn is blank or longer than 4,000 characters, or the last turn is not the customer’s.\n- The planner calls at most 8 read-only tools per answer, and the JSON answer comes within about 50 seconds: when time runs short, the planner answers with what it has.\n- Ask how a post or plan did and the planner reads the post’s views, likes, comments, shares and saves, compares them with the workspace’s median, and proposes the next variant as a new `plan` card.\n- A story of several shots (a trailer, a cutscene, a montage) comes back as one `plan` card: a music step, a video step per shot, a join with `onBeat` and a film grade. Each concept is written with the team’s character, set and prop references, and a `run` card or a video step that names it carries their pictures in `references`, so the people and places stay the same from shot to shot.\n- With `Accept: application/x-ndjson` the answer streams: 200 at once, then one JSON object per line: `{\"type\":\"step\",\"label\":\"Checking the price on Video E\"}` as each tool call starts, `{\"type\":\"ping\"}` at least every 8 seconds, and last `{\"type\":\"done\", ...the answer...}` or `{\"type\":\"error\",\"message\":\"...\"}`. A streamed plan may take up to 3 minutes.\n- 503 when the planning model does not answer. Nothing is charged.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5098,7 +5113,7 @@
     },
     {
       "name": "looptake_run_app",
-      "description": "IRREVERSIBLE: this uses the team's plan. Requires `confirm: true`.\n\nRun an app or an effect as one Lab plan.\n\nFills the app’s steps from `inputs`, picks each step’s model from this instance’s catalog, and runs the steps as a plan, exactly as POST /lab/chains does: each step holds 1.5 times its quote of the month when it starts and settles at the receipt, and a failed step stops the plan and releases its hold. Media inputs are https URLs (an Element input takes its picture). Answers with the plan; poll GET /lab/chains/{id}.\nUses the plan per step, at the provider’s price.\n\nPOST /apps/{id}/runs · scope `generations:write` · 30 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- 400 names the input: `inputs.photo` is required.\n- 409 when this instance serves no model for a step; GET /apps/{id} says which.\n- Click to ad reads the product page in `url` first: its title, summary and main picture fill the steps.",
+      "description": "IRREVERSIBLE: this uses the team's plan. Requires `confirm: true`.\n\nRun an app or an effect as one Lab plan.\n\nFills the app’s steps from `inputs`, picks each step’s model from this instance’s catalog, and runs the steps as a plan, exactly as POST /lab/chains does: each step holds 1.5 times its quote of the month when it starts and settles at the quote or the higher receipt, and a failed step stops the plan and releases its hold. Media inputs are https URLs (an Element input takes its picture). Answers with the plan; poll GET /lab/chains/{id}.\nUses the plan per step, at the provider’s price.\n\nPOST /apps/{id}/runs · scope `generations:write` · 30 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- 400 names the input: `inputs.photo` is required.\n- 409 when this instance serves no model for a step; GET /apps/{id} says which.\n- Click to ad reads the product page in `url` first: its title, summary and main picture fill the steps.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5178,7 +5193,7 @@
     },
     {
       "name": "looptake_start_lab_run",
-      "description": "IRREVERSIBLE: this uses the team's plan. Requires `confirm: true`.\n\nRun one prompt on one to six models, or a clip or image tool.\n\nStarts one item per model, all of one kind; a dub starts one item per target language, a caption run one item on its transcriber, and a clip tool one item that runs no model. Each item is quoted from the catalog and held at 1.5 times its quote before the work. When an item finishes its usage settles at the provider’s receipt and the rest of the hold goes back at once; a failed item releases everything. `draft: true` runs each model at its cheapest tier. One `tier` applies to every model that offers it; the others use their default. Poll GET /lab/runs/{id}.\nUses the plan per job, at the provider’s price.\n\nPOST /lab/runs · scope `generations:write` · 30 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- 402 `usage_limit_reached` when the period cannot hold every item; nothing is reserved.\n- Items past the plan’s parallel-job limit wait as `queued` and start in the order they were created as running items finish. Free runs 1 at once, Starter 2, Plus 4, Ultra 8, Team 3 a seat and Scale 4 a seat. With billing off there is no limit.\n- 429 with `Retry-After` only when the team already has 100 items queued or running.\n- Webhook `lab.item.finished` fires once per item that succeeds.\n- Speech: one to six speech models speak `prompt`, or the dialogue in `turns`. Quoted per character of the text and the instructions. Each item gives one MP3.\n- Voice change: the source is transcribed with the default transcription model, then each speech model speaks each segment again, fitted to its time slot. Quoted as the transcription plus 15 characters of speech per second of source.\n- Music: one or two music models; `style`, `bpm`, `key` and `seed` steer the track. Quoted from the list price per track. Each item gives one MP3.\n- Dub: one speech model and one item per language. The source is transcribed, the chat model translates each segment to fit its time slot, and the speech model speaks it, fitted with tempo between 0.85x and 1.25x and mixed over the original track, which plays at about -18 dB. Quoted from the transcription, $0.005 per started minute of translation, and 15 characters of speech per second of source.\n- Voice change and dub of a recording give one MP3. Of a clip, they give the clip with its voice track replaced, with burned subtitles when a dub sets `subtitles`, plus the new track as an MP3.\n- Lipsync: a model tagged `lipsync` animates the portrait in `firstFrame` to the recording in `audioUrl`, or to `script` spoken first by `speechModel`. Quoted per second of speech at the tier, as an avatar, plus the script’s speech per character. Each item gives one video, as long as the speech, plus the spoken script as an MP3.\n- Resync: one frame of the clip is re-animated to new speech by a model tagged `lipsync`. The head and face move with the speech and the hands can move too; the clothes and background come from that frame, and the clip’s own motion is not kept. The frame is the one at `frameSeconds`, else the sharpest of those with the most face-coloured area near the centre, picked with ffmpeg at no charge. Quoted as a lipsync of the speech. Each item gives one video at the model’s ratio closest to the clip, plus the spoken script as an MP3; its `params` gain `frameSeconds` and `frameUrl`, the frame that was animated.\n- Dub with `resyncLips`: after each language is dubbed, a frame of the clip is re-animated to the new voice as in a resync, and the dubbed track and any subtitles go back on. The quote adds the lip-sync model per second of the clip to each language. With two or more people talking, the one face in the frame speaks every line.\n- Voice, dub and music quotes are estimates. Each item is billed from the sum of its receipts (transcription, chat model and every speech call), up to the hold.\n- Caption: the transcriber hears the clip with each word’s time, the words are cut into short lines, and the lines are burned into the clip in the `captions` look. The item gives the captioned clip and keeps what it heard as `transcript`. Quoted per minute of the clip from the transcriber’s rate. Send the edited `transcript.lines` back as `lines` to burn them again for nothing.\n- Remix: a video model gets the clip and the picture as references and makes a clip as long as the source, at the ratio closest to it; the source’s sound goes back on. An edit model (swap without a picture) works on the clip itself and keeps its sound. Quoted from the tier’s rate for the seconds made plus the seconds read; an edit model for the seconds read.\n- Face swap: a model tagged `faceswap` puts the face in `references` on the person in the clip. Quoted and returned like a remix.\n- Some models refuse a picture or clip that may show a real person, or a known character or brand. The item fails with that reason and its credits are released in full.\n- Clip tools: `trim`, `reframe`, `sound`, `speed`, `grade` and `join` run only ffmpeg on Looptake’s workers. They call no model, so the item is quoted and reserve nothing, even when the period is used up. Each gives one clip as H.264 and AAC in an MP4, or one MP3 for a sound extract. A team may start 20 clip tool runs in 5 minutes, on top of the studio window; the 21st is a 429 with `Retry-After`. A source longer than `seconds` fails the item.\n- Trim cuts `start` to `end`. Reframe makes 1080x1920, 1080x1080, 1080x1350 or 1920x1080. Speed keeps the pitch of the sound. Grade puts one colour preset on the picture. Join fits every clip to the first one’s shape (at most 1920 by 1080) at 30 fps, plays them in order and mixes `audioUrl` under their sound at half volume, or at full volume when no clip has sound. With `onBeat`, the worker finds the track’s beats and ends each clip on one.\n- Image tools: `cutout`, `relight` and `expand` send `sourceImageUrl` to each image model with a fixed instruction and give one picture each. They are quoted as one image at the model’s tier and settle at the receipt. Cutout gives a PNG with a transparent background: a model whose `params` has `background` is asked for one; any other model puts the subject on flat green, which is keyed out. A cutout with no clear pixels fails and its usage is released. Relight and cutout ask for the ratio closest to the picture’s; expand asks for `aspectRatio`.\n- A field the kind does not use is a 400, such as \"`bpm` is not used by this run’s `kind`.\" `voiceUrl` with `voice` or `voices` is a 400.",
+      "description": "IRREVERSIBLE: this uses the team's plan. Requires `confirm: true`.\n\nRun one prompt on one to six models, or a clip or image tool.\n\nStarts one item per model, all of one kind; a dub starts one item per target language, a caption run one item on its transcriber, and a clip tool one item that runs no model. Each item is quoted from the catalog and held at 1.5 times its quote before the work. When an item finishes its usage settles at its quote, or at the provider’s receipt when that is higher, and the rest of the hold goes back at once; a failed item releases everything. `draft: true` runs each model at its cheapest tier. One `tier` applies to every model that offers it; the others use their default. Poll GET /lab/runs/{id}.\nUses the plan per job, at the provider’s price.\n\nPOST /lab/runs · scope `generations:write` · 30 requests per 300s · honours `Idempotency-Key`.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.\n- 402 `usage_limit_reached` when the period cannot hold every item; nothing is reserved.\n- Items past the plan’s parallel-job limit wait as `queued` and start in the order they were created as running items finish. Free runs 1 at once, Starter 2, Plus 4, Ultra 8, Team 3 a seat and Scale 4 a seat. With billing off there is no limit.\n- 429 with `Retry-After` only when the team already has 100 items queued or running.\n- Webhook `lab.item.finished` fires once per item that succeeds.\n- Speech: one to six speech models speak `prompt`, or the dialogue in `turns`. Quoted per character of the text and the instructions. Each item gives one MP3.\n- Voice change: the source is transcribed with the default transcription model, then each speech model speaks each segment again, fitted to its time slot. Quoted as the transcription plus 15 characters of speech per second of source.\n- Music: one or two music models; `style`, `bpm`, `key` and `seed` steer the track. Quoted from the list price per track. Each item gives one MP3.\n- Dub: one speech model and one item per language. The source is transcribed, the chat model translates each segment to fit its time slot, and the speech model speaks it, fitted with tempo between 0.85x and 1.25x and mixed over the original track, which plays at about -18 dB. Quoted from the transcription, $0.005 per started minute of translation, and 15 characters of speech per second of source.\n- Voice change and dub of a recording give one MP3. Of a clip, they give the clip with its voice track replaced, with burned subtitles when a dub sets `subtitles`, plus the new track as an MP3.\n- Lipsync: a model tagged `lipsync` animates the portrait in `firstFrame` to the recording in `audioUrl`, or to `script` spoken first by `speechModel`. Quoted per second of speech at the tier, as an avatar, plus the script’s speech per character. Each item gives one video, as long as the speech, plus the spoken script as an MP3.\n- Resync: one frame of the clip is re-animated to new speech by a model tagged `lipsync`. The head and face move with the speech and the hands can move too; the clothes and background come from that frame, and the clip’s own motion is not kept. The frame is the one at `frameSeconds`, else the sharpest of those with the most face-coloured area near the centre, picked with ffmpeg at no charge. Quoted as a lipsync of the speech. Each item gives one video at the model’s ratio closest to the clip, plus the spoken script as an MP3; its `params` gain `frameSeconds` and `frameUrl`, the frame that was animated.\n- Dub with `resyncLips`: after each language is dubbed, a frame of the clip is re-animated to the new voice as in a resync, and the dubbed track and any subtitles go back on. The quote adds the lip-sync model per second of the clip to each language. With two or more people talking, the one face in the frame speaks every line.\n- Voice, dub and music quotes are estimates. Each item is billed from the sum of its receipts (transcription, chat model and every speech call), up to the hold.\n- Caption: the transcriber hears the clip with each word’s time, the words are cut into short lines, and the lines are burned into the clip in the `captions` look. The item gives the captioned clip and keeps what it heard as `transcript`. Quoted per minute of the clip from the transcriber’s rate. Send the edited `transcript.lines` back as `lines` to burn them again for nothing.\n- Remix: a video model gets the clip and the picture as references and makes a clip as long as the source, at the ratio closest to it; the source’s sound goes back on. An edit model (swap without a picture) works on the clip itself and keeps its sound. Quoted from the tier’s rate for the seconds made plus the seconds read; an edit model for the seconds read.\n- Face swap: a model tagged `faceswap` puts the face in `references` on the person in the clip. Quoted and returned like a remix.\n- Some models refuse a picture or clip that may show a real person, or a known character or brand. The item fails with that reason and its credits are released in full.\n- Clip tools: `trim`, `reframe`, `sound`, `speed`, `grade` and `join` run only ffmpeg on Looptake’s workers. They call no model, so the item is quoted and reserve nothing, even when the period is used up. Each gives one clip as H.264 and AAC in an MP4, or one MP3 for a sound extract. A team may start 20 clip tool runs in 5 minutes, on top of the studio window; the 21st is a 429 with `Retry-After`. A source longer than `seconds` fails the item.\n- Trim cuts `start` to `end`. Reframe makes 1080x1920, 1080x1080, 1080x1350 or 1920x1080. Speed keeps the pitch of the sound. Grade puts one colour preset on the picture. Join fits every clip to the first one’s shape (at most 1920 by 1080) at 30 fps, plays them in order and mixes `audioUrl` under their sound at half volume, or at full volume when no clip has sound. With `onBeat`, the worker finds the track’s beats and ends each clip on one.\n- Image tools: `cutout`, `relight` and `expand` send `sourceImageUrl` to each image model with a fixed instruction and give one picture each. They are quoted as one image at the model’s tier and settle at the receipt. Cutout gives a PNG with a transparent background: a model whose `params` has `background` is asked for one; any other model puts the subject on flat green, which is keyed out. A cutout with no clear pixels fails and its usage is released. Relight and cutout ask for the ratio closest to the picture’s; expand asks for `aspectRatio`.\n- A field the kind does not use is a 400, such as \"`bpm` is not used by this run’s `kind`.\" `voiceUrl` with `voice` or `voices` is a 400.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5764,7 +5779,7 @@
     },
     {
       "name": "looptake_get_lab_run",
-      "description": "Read one run and its items.\n\nItems move `queued`, `running`, then `succeeded` or `failed`. A succeeded item carries `outputs` and its `lane`; its usage settles at the provider’s receipt. A failed one carries `error` and its usage is released in full. The run’s `params` also carries the speech, dub, music, lip-sync, caption, remix and face swap fields that were sent.\n\nGET /lab/runs/{id} · scope `generations:read` · 600 requests per 300s.\n- Each item’s `params` holds what is particular to it: `{\"voice\": \"george\"}` or `{\"clone\": true}` for speech and voice, `{\"language\": \"es-ES\"}` with `voice` or `clone` for a dub, and `{}` for the other kinds.\n- An audio output is `{url, kind: \"audio\", seconds}`, an MP3. A voice change or dub of a clip has two outputs: the video, then its new track as audio.\n- A succeeded caption item carries `transcript`: `{language?, lines: [{start, end, text, words?}]}`, times in seconds. It is `null` on every other item.",
+      "description": "Read one run and its items.\n\nItems move `queued`, `running`, then `succeeded` or `failed`. A succeeded item carries `outputs` and its `lane`; its usage settles at its quote, or at the provider’s receipt when that is higher. A failed one carries `error` and its usage is released in full. The run’s `params` also carries the speech, dub, music, lip-sync, caption, remix and face swap fields that were sent.\n\nGET /lab/runs/{id} · scope `generations:read` · 600 requests per 300s.\n- Each item’s `params` holds what is particular to it: `{\"voice\": \"george\"}` or `{\"clone\": true}` for speech and voice, `{\"language\": \"es-ES\"}` with `voice` or `clone` for a dub, and `{}` for the other kinds.\n- An audio output is `{url, kind: \"audio\", seconds}`, an MP3. A voice change or dub of a clip has two outputs: the video, then its new track as audio.\n- A succeeded caption item carries `transcript`: `{language?, lines: [{start, end, text, words?}]}`, times in seconds. It is `null` on every other item.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5922,7 +5937,7 @@
     },
     {
       "name": "looptake_advise_models",
-      "description": "Rank the models that can make a shot.\n\nThe Model Advisor. Models that cannot meet the length, tier, reference count or sound are excluded first, each with the reason. The rest are ranked with a fit score from 0 to 100, a reason and the price; `budgetPick` is the cheapest that fits `budgetUsd`. When the ranking model does not answer, the ranking falls back to tags and price (`rankedBy: \"tags\"`) and bills nothing. Prices are quotes, as POST /models/quote gives them. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.\n\nPOST /lab/advise · scope `generations:write` · 10 requests per 300s.",
+      "description": "Rank the models that can make a shot.\n\nThe Model Advisor. Models that cannot meet the length, tier, reference count or sound are excluded first, each with the reason. The rest are ranked with a fit score from 0 to 100, a reason and the price; `budgetPick` is the cheapest that fits `budgetUsd`. When the ranking model does not answer, the ranking falls back to tags and price (`rankedBy: \"tags\"`) and bills nothing. Prices are quotes, as POST /models/quote gives them. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.\nUses the plan per language-model call.\n\nPOST /lab/advise · scope `generations:write` · 10 requests per 300s.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6006,7 +6021,7 @@
     },
     {
       "name": "looptake_compose_prompt",
-      "description": "Write the Director fields for an idea.\n\n\"Write it for me\", and Revise. Expands a one-line idea into the Director fields (video: goal, cast, set, timecoded beats, look, camera, sound, continuity; image: shot, subject, place, light, surface, mood), renders them into the prompt with the look and camera moves after, and scores the idea on the Twist meter: 0 Expected, 1 Out of place, 2 Out of place, with attitude, 3 Out of place, with feeling. To revise a take, send the `prompt` it was made with and `notes` on what to change: the fields come back with every change made and the rest kept. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.\n\nPOST /lab/compose · scope `generations:write` · 10 requests per 300s.\n- 503 when the writing model does not answer. Nothing is charged.",
+      "description": "Write the Director fields for an idea.\n\n\"Write it for me\", and Revise. Expands a one-line idea into the Director fields (video: goal, cast, set, timecoded beats, look, camera, sound, continuity; image: shot, subject, place, light, surface, mood), renders them into the prompt with the look and camera moves after, and scores the idea on the Twist meter: 0 Expected, 1 Out of place, 2 Out of place, with attitude, 3 Out of place, with feeling. To revise a take, send the `prompt` it was made with and `notes` on what to change: the fields come back with every change made and the rest kept. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.\nUses the plan per language-model call.\n\nPOST /lab/compose · scope `generations:write` · 10 requests per 300s.\n- 503 when the writing model does not answer. Nothing is charged.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6263,7 +6278,7 @@
     },
     {
       "name": "looptake_look_from_image",
-      "description": "Make a look from a reference image.\n\nA vision model reads the image and writes its style: camera, lens, film stock, grade, light and a hex palette. The look is saved and returned. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.\n\nPOST /looks/from-image · scope `assets:write` · 10 requests per 300s.\n- 503 when the reading model does not answer. Nothing is saved.",
+      "description": "Make a look from a reference image.\n\nA vision model reads the image and writes its style: camera, lens, film stock, grade, light and a hex palette. The look is saved and returned. Recorded at the model’s receipt; `402 usage_limit_reached` when the period is used up.\nUses the plan per language-model call.\n\nPOST /looks/from-image · scope `assets:write` · 10 requests per 300s.\n- 503 when the reading model does not answer. Nothing is saved.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7034,7 +7049,7 @@
     },
     {
       "name": "looptake_element_from_prompt",
-      "description": "Design an element from a sentence.\n\nA model writes an original element (name, description, persona, tags) and it is saved. Render its sheet next with `POST /elements/{id}/sheet`. Billed from the model’s receipt.\n\nPOST /elements/from-prompt · scope `generations:write` · 10 requests per 300s.",
+      "description": "Design an element from a sentence.\n\nA model writes an original element (name, description, persona, tags) and it is saved. Render its sheet next with `POST /elements/{id}/sheet`. Billed from the model’s receipt.\nUses the plan per language-model call.\n\nPOST /elements/from-prompt · scope `generations:write` · 10 requests per 300s.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7101,7 +7116,7 @@
     },
     {
       "name": "looptake_element_from_photos",
-      "description": "Make an identity pack from photos.\n\nA vision model ranks 1 to 20 photos of one subject for sharpness, angle and what hides it. The best photo of each view (front, three-quarter, face, side, back) and the best of the rest become the element’s images, and its description is written from them. Photos of a real person need `consent`. Billed from the model’s receipt.\n\nPOST /elements/from-photos · scope `generations:write` · 10 requests per 300s.",
+      "description": "Make an identity pack from photos.\n\nA vision model ranks 1 to 20 photos of one subject for sharpness, angle and what hides it. The best photo of each view (front, three-quarter, face, side, back) and the best of the rest become the element’s images, and its description is written from them. Photos of a real person need `consent`. Billed from the model’s receipt.\nUses the plan per language-model call.\n\nPOST /elements/from-photos · scope `generations:write` · 10 requests per 300s.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7193,7 +7208,7 @@
     },
     {
       "name": "looptake_element_from_product",
-      "description": "Make a product element from its page.\n\nThe element exists at once, named by the page’s address. A job reads the page: its title names the product, its pictures are ranked like photos and the best become its views, and a description is written from them (from the page’s words when it has no pictures). The result is version 2: poll `GET /elements/{id}`. Billed from the model’s receipt.\n\nPOST /elements/from-product · scope `generations:write` · 10 requests per 300s.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.",
+      "description": "Make a product element from its page.\n\nThe element exists at once, named by the page’s address. A job reads the page: its title names the product, its pictures are ranked like photos and the best become its views, and a description is written from them (from the page’s words when it has no pictures). The result is version 2: poll `GET /elements/{id}`. Billed from the model’s receipt.\nUses the plan per language-model call.\n\nPOST /elements/from-product · scope `generations:write` · 10 requests per 300s.\nReturns 202: the work is queued, not done. Poll the returned `statusUrl` id with the matching read tool until the status is terminal.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7253,7 +7268,7 @@
     },
     {
       "name": "looptake_elements_from_script",
-      "description": "Propose the elements a script needs.\n\nA model reads the script and lists its characters, locations and key props, each as a `POST /elements` body with a free handle. Nothing is saved. A proposal the workspace has already carries `existingId`. Billed from the model’s receipt.\n\nPOST /elements/from-script · scope `generations:write` · 10 requests per 300s.",
+      "description": "Propose the elements a script needs.\n\nA model reads the script and lists its characters, locations and key props, each as a `POST /elements` body with a free handle. Nothing is saved. A proposal the workspace has already carries `existingId`. Billed from the model’s receipt.\nUses the plan per language-model call.\n\nPOST /elements/from-script · scope `generations:write` · 10 requests per 300s.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7301,7 +7316,7 @@
     },
     {
       "name": "looptake_check_element",
-      "description": "Check a take against an element’s identity.\n\nA vision model compares the picture with the element’s own views and scores the likeness from 0 to 100. `consistent` is true from 70. Billed from the model’s receipt.\n\nPOST /elements/{id}/check · scope `generations:write` · 10 requests per 300s.\n- 409 when the element has no pictures.",
+      "description": "Check a take against an element’s identity.\n\nA vision model compares the picture with the element’s own views and scores the likeness from 0 to 100. `consistent` is true from 70. Billed from the model’s receipt.\nUses the plan per language-model call.\n\nPOST /elements/{id}/check · scope `generations:write` · 10 requests per 300s.\n- 409 when the element has no pictures.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7602,7 +7617,19 @@
           },
           "template": {
             "type": "string",
-            "description": "A template id from GET /productions/templates, such as `micro-drama` or `ugc-ad`."
+            "description": "A template id. GET /productions/templates has the length, the stages that wait and the models of each.",
+            "enum": [
+              "series-episode",
+              "micro-drama",
+              "character-skit",
+              "ugc-ad",
+              "product-film",
+              "music-video",
+              "explainer",
+              "trailer",
+              "faceless-story",
+              "documentary-montage"
+            ]
           },
           "idea": {
             "type": "string",
@@ -7631,7 +7658,7 @@
           },
           "seconds": {
             "type": "integer",
-            "description": "The length to aim for. Defaults to the template’s.",
+            "description": "The length to aim for. Every template takes 5 to 600. Defaults to the template’s own.",
             "minimum": 5,
             "maximum": 600
           },

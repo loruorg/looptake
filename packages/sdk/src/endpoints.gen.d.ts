@@ -4480,8 +4480,8 @@ export type ProductionsListResponse = Array<{
 export interface ProductionsCreateParams {
   /** What it is called. At most 120. */
   title: string;
-  /** A template id from GET /productions/templates, such as `micro-drama` or `ugc-ad`. */
-  template: string;
+  /** A template id. GET /productions/templates has the length, the stages that wait and the models of each. */
+  template: "series-episode" | "micro-drama" | "character-skit" | "ugc-ad" | "product-film" | "music-video" | "explainer" | "trailer" | "faceless-story" | "documentary-montage";
   /** The idea in your own words. Send it, `script`, or both. At most 4000. */
   idea?: string;
   /** A script to shoot as it is: the Director only splits it into scenes and lines. At most 40000. */
@@ -4490,7 +4490,7 @@ export interface ProductionsCreateParams {
   referenceUrl?: string;
   /** The frame. Defaults to the template’s. */
   aspect?: "9:16" | "16:9" | "1:1" | "4:5";
-  /** The length to aim for. Defaults to the template’s. From 5 to 600. */
+  /** The length to aim for. Every template takes 5 to 600. Defaults to the template’s own. From 5 to 600. */
   seconds?: number;
   /** The language of the lines, as a BCP 47 tag. Default: `"en"`. */
   language?: string;
