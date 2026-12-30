@@ -1,7 +1,8 @@
 /**
  * Draws the solid Loopy with WebGL. The body is the mesh of `shape.ts`; the face is drawn on its front
- * by the shader, from the same numbers as the flat mark, so it turns with the body. With no turn, no
- * light and no stretch the picture is the flat mark.
+ * by the shader, from the same numbers as the flat mark, so it turns with the body. He is one flat colour, as the
+ * logo is: only his outline and his face show the turn. With no turn and no stretch the picture is the
+ * flat mark.
  */
 import { EYE, FACE, FLOOR, HEIGHT, MID, MOUTH, TILT, solid } from './shape';
 
@@ -21,10 +22,6 @@ export interface Look {
   /** The jelly: where it is in its loop (radians) and how much of it shows. */
   phase: number;
   live: number;
-  /** 0 is the flat black of the logo. */
-  light: number;
-  /** Where the highlight is on its way across, -1 to 2. */
-  sweep: number;
   /** 0 open, 1 shut. */
   blink: number;
   smile: number;
@@ -35,13 +32,11 @@ export interface Look {
   /** How far the crown sinks, in units, and where. */
   dent: number;
   dentX: number;
-  /** The colour that comes in from the side, 0 to 1. */
-  glow: readonly [number, number, number];
 }
 
 export const FLAT: Look = {
-  x: 0, y: 0, scale: 1, yaw: 0, pitch: 0, roll: 0, wide: 1, tall: 1, lean: 0, phase: 0, live: 0, light: 0, sweep: -1,
-  blink: 0, smile: 0, gazeX: 0, gazeY: 0, cross: 0, dent: 0, dentX: 0, glow: [0.5, 0.5, 0.5],
+  x: 0, y: 0, scale: 1, yaw: 0, pitch: 0, roll: 0, wide: 1, tall: 1, lean: 0, phase: 0, live: 0,
+  blink: 0, smile: 0, gazeX: 0, gazeY: 0, cross: 0, dent: 0, dentX: 0,
 };
 
 const VERTEX = `attribute vec3 at; attribute vec3 away;
@@ -56,7 +51,9 @@ void main() {
   float breath = sin(2.0 * body.z) * 0.03 * body.w;
   vec3 p = vec3((q.x - mid.x) * (1.0 - 0.6 * breath), (q.y - ${FLOOR.toFixed(2)}) * (1.0 + breath), at.z);
   p.x += 1.1 * body.w * up * up * cos(body.z - 0.63 * up);
-  float near = exp(-pow((p.x - crown.y) / 6.0, 2.0));
+  // Not pow(): it is undefined below zero, and some browsers then lose the left half of him.
+  float far = (p.x - crown.y) / 6.0;
+  float near = exp(-far * far);
   p.y += crown.x * near * smoothstep(0.45, 1.0, up);
   p *= vec3(body.x, body.y, body.x);
   p.x += crown.z * -p.y;
@@ -75,7 +72,7 @@ void main() {
 const n = (value: number) => value.toFixed(3);
 const FRAGMENT = `precision highp float;
 varying vec3 normal; varying vec2 rest; varying float front;
-uniform vec3 ink; uniform vec3 paper; uniform vec4 eyes; uniform vec3 mood; uniform vec2 light; uniform vec3 glow; uniform float unit;
+uniform vec3 ink; uniform vec3 paper; uniform vec4 eyes; uniform vec3 mood; uniform float unit;
 float bend(vec2 p, vec2 a, vec2 b, vec2 c) {
   float best = 1e3; vec2 last = a;
   for (int i = 1; i <= 14; i++) {
@@ -89,16 +86,6 @@ float cover(float d) { return clamp(0.5 - d / unit, 0.0, 1.0); }
 void main() {
   vec3 up = normalize(normal);
   vec3 colour = ink;
-  if (light.x > 0.0) {
-    vec3 ray = reflect(vec3(0.0, 0.0, -1.0), up);
-    float key = smoothstep(0.55, 0.95, dot(ray, normalize(vec3(-0.45, -0.75, 0.62))));
-    float side = smoothstep(0.5, 1.05, dot(ray, normalize(vec3(0.85, 0.15, 0.3))));
-    float edge = pow(1.0 - clamp(abs(up.z), 0.0, 1.0), 2.6);
-    float soft = 0.5 + 0.5 * dot(up, normalize(vec3(-0.3, -0.8, 0.5)));
-    colour += light.x * (vec3(0.07) * soft + vec3(0.62) * key * key + vec3(0.3) * side + glow * edge * 0.85);
-  }
-  float band = (rest.x * 0.8 + rest.y * 0.6) / 40.0;
-  colour += vec3(0.34) * smoothstep(0.1, 0.0, abs(band - light.y)) * step(0.0, front);
   if (front > 0.0) {
     vec2 p = rest - vec2(${n(FACE[0])}, ${n(FACE[1])});
     float c = ${n(Math.cos((TILT * Math.PI) / 180))}; float s = ${n(Math.sin((TILT * Math.PI) / 180))};
@@ -116,7 +103,8 @@ void main() {
     }
     vec2 m = p - eyes.xy * 0.35; m.y -= ${n(MOUTH.from[1])}; m.y /= 1.0 + mood.y; m.y += ${n(MOUTH.from[1])}; m.x /= 1.0 + mood.z;
     face = max(face, cover(bend(m, vec2(${MOUTH.from.map(n).join(', ')}), vec2(${MOUTH.by.map(n).join(', ')}), vec2(${MOUTH.to.map(n).join(', ')})) - ${n(MOUTH.width / 2)}));
-    colour = mix(colour, paper, face);
+    // The face goes before it reaches the edge, or white on a white page looks like a bite out of him.
+    colour = mix(colour, paper, face * smoothstep(0.1, 0.42, up.z));
   }
   gl_FragColor = vec4(min(colour, 1.0), 1.0);
 }`;
@@ -137,13 +125,27 @@ export class Mark {
   private readonly count: number;
   private readonly density: number;
 
-  /** Null when the browser has no WebGL: the flat mark stays. */
+  /** Null when the browser has no WebGL or draws him wrong: the flat mark stays. */
   static make(width: number, height: number, ink: string, paper: string): Mark | null {
     try {
-      return new Mark(width, height, ink, paper);
+      const mark = new Mark(width, height, ink, paper);
+      return mark.whole() ? mark : null;
     } catch {
       return null;
     }
+  }
+
+  /** Draws him at rest and looks for him in the picture: left, right, top and bottom. */
+  private whole(): boolean {
+    const { gl, canvas } = this;
+    const scale = Math.min(canvas.width, canvas.height) / this.density / 40;
+    const at = { x: 20 * scale, y: 34 * scale };
+    this.draw({ ...FLAT, ...at, scale });
+    const pixel = new Uint8Array(4);
+    return ([[-12, -5], [12, -5], [2, -22], [0, -1.5], [-8, -12], [12, -16]] as const).every(([x, y]) => {
+      gl.readPixels(Math.round((at.x + x * scale) * this.density), canvas.height - Math.round((at.y + y * scale) * this.density), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      return pixel[3] === 255 && pixel[0] < 200;
+    });
   }
 
   private constructor(width: number, height: number, ink: string, paper: string) {
@@ -204,8 +206,6 @@ export class Mark {
     this.set('crown', look.dent, look.dentX, look.lean);
     this.set('eyes', look.gazeX, look.gazeY, look.blink, look.cross);
     this.set('mood', look.smile, look.smile * 0.3, look.smile * 0.12);
-    this.set('light', look.light, look.sweep);
-    this.set('glow', ...look.glow);
     this.set('unit', 1 / (look.scale * this.density));
     gl.drawElements(gl.TRIANGLES, this.count, gl.UNSIGNED_SHORT, 0);
   }

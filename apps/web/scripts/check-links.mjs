@@ -171,14 +171,21 @@ if (hubBlock) {
   }
 }
 
-// ── redirects: every 301 in public/_redirects must land on a built page ──
+// ── redirects: every 301 in public/_redirects must land on a built page or a file of dist/ ──
+//
+// A rule with `:splat` must have built pages under its target. Another site is not checked.
 const redirects = await readFile(join(web, 'public', '_redirects'), 'utf8');
 for (const line of redirects.split('\n')) {
   const parts = line.trim().split(/\s+/);
   if (parts.length !== 3 || parts[0].startsWith('#') || parts[2] !== '301') continue;
   const [from, to] = parts;
   const clean = to.replace(/\/$/, '') || '/';
-  if (!built.has(clean)) errors.push(`_redirects: ${from} -> ${to}, which was not built`);
+  const lands = to.startsWith('https://')
+    ? true
+    : to.endsWith('/:splat')
+      ? [...built].some((page) => page.startsWith(to.slice(0, -':splat'.length)))
+      : built.has(clean) || (/\.\w+$/.test(clean) && (await exists(join(dist, clean))));
+  if (!lands) errors.push(`_redirects: ${from} -> ${to}, which was not built`);
   if (!from.includes('*') && built.has(from)) errors.push(`_redirects: ${from} is redirected but still built`);
 }
 

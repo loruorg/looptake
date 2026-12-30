@@ -68,6 +68,7 @@ export const ja: Dict = {
     startFree: '無料で始める',
     account: 'アカウント',
     github: 'GitHub',
+    stars: 'スター',
     header: [
       {
         label: '作る',

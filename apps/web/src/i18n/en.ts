@@ -87,6 +87,8 @@ export const en = {
     startFree: 'Start free',
     account: 'Account',
     github: 'GitHub',
+    /** After the number of stars, for a screen reader. */
+    stars: 'stars',
     /** The groups in the header, in order: each link's label and blurb. */
     header: HEADER_SECTIONS.map((s) => ({ label: s.label, links: s.links.map((l) => ({ label: l.label, blurb: l.blurb ?? '' })) })),
     /** Free tools and pricing. */

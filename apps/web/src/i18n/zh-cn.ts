@@ -68,6 +68,7 @@ export const zhCn: Dict = {
     startFree: '免费开始',
     account: '账户',
     github: 'GitHub',
+    stars: '星标',
     header: [
       {
         label: '创作',

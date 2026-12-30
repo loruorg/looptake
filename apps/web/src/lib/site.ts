@@ -16,11 +16,8 @@ export const SITE_PROMISE = 'Make clips, ads, music videos and whole series with
 export const SITE_DESCRIPTION =
   'Looptake is the open-source AI video studio with every Higgsfield feature: script, cast, storyboard, shots, edit and posting, on every top model. Start free.';
 
-export const PRIVACY_CONTACT_EMAIL = 'privacy@looptake.com';
 export const SUPPORT_CONTACT_EMAIL = 'support@looptake.com';
 export const CONTACT_EMAIL = 'contact@looptake.com';
-/** Also published at /.well-known/security.txt. */
-export const SECURITY_CONTACT_EMAIL = 'security@looptake.com';
 
 export const API_BASE = `${SITE_ORIGIN}/api/v1`;
 
@@ -45,30 +42,8 @@ export const API_ACCESS =
 /** Publishing targets, in reading order. */
 export const PLATFORMS = ['TikTok', 'Instagram Reels', 'YouTube Shorts'] as const;
 
-/** Paid invoices are kept this long after account deletion, as tax law requires. */
-export const INVOICE_RETENTION_YEARS = 10;
-
-/** Privacy request commitments. Kept by a person, not enforced by code. */
-export const DSR_ACK_DAYS = 3;
-export const DSR_RESPOND_DAYS = 21;
-export const DSR_GDPR_LIMIT = 'one calendar month';
-export const DSR_CCPA_LIMIT_DAYS = 45;
-
 /** Generated media has no automatic expiry. */
 export const MEDIA_RETENTION = 'until you delete it or ask us to remove it';
-
-/** Request and security logs are deleted after this many days. */
-export const LOG_RETENTION_DAYS = 30;
-
-/** Last change to the Terms and privacy notice, and the notice period for material changes. */
-export const POLICY_LAST_UPDATED = '2026-12-28';
-export const POLICY_LAST_UPDATED_LABEL = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-}).format(new Date(`${POLICY_LAST_UPDATED}T00:00:00Z`));
-export const POLICY_CHANGE_NOTICE_DAYS = 30;
 
 /** Social card image. */
 export const DEFAULT_OG_IMAGE: string | null = '/og/home.png';
