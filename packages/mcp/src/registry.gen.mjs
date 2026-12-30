@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE — DO NOT EDIT.
  *
- * Source:      apps/web/src/data/api-spec.ts (sha256 906cb24afda22c02…)
+ * Source:      apps/web/src/data/api-spec.ts (sha256 457b6bd9438f3439…)
  * Regenerate:  node scripts/generate-registry.mjs
  * Verify:      node scripts/generate-registry.mjs --check
  *
@@ -10,7 +10,7 @@
  */
 
 /** The sha256 of the registry this file was generated from, so `--check` can be exact. */
-export const SOURCE_SHA256 = "906cb24afda22c029eebd1e74b5da76b3b957c67160f30f7dcef9f347d8074f1";
+export const SOURCE_SHA256 = "457b6bd9438f3439edfcfbbd6a55616501f8c5acc94cf79ebf27778cdbf3819d";
 
 /** Base URL of the public REST API. Overridable at runtime by LOOPTAKE_API_BASE. */
 export const API_BASE = "https://looptake.com/api/v1";
@@ -5713,6 +5713,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -5846,6 +5853,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -5914,6 +5928,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -6077,6 +6098,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -6224,6 +6252,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -6375,6 +6410,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -6520,6 +6562,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -6587,6 +6636,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -6652,6 +6708,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -6711,6 +6774,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -6769,6 +6839,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -6833,6 +6910,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -6899,6 +6983,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -6985,6 +7076,13 @@ export const ENDPOINTS = [
         "type": "string",
         "required": false,
         "description": "Label for the piece in your library. Defaults to the format name and the creation time."
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {
@@ -10194,6 +10292,13 @@ export const ENDPOINTS = [
         "required": false,
         "max": 1000,
         "description": "With `prompt`: what to change in the take, in plain words, such as \"Open on his face. The line sounds stiff.\""
+      },
+      {
+        "name": "workspaceId",
+        "type": "string",
+        "required": false,
+        "format": "id",
+        "description": "Which workspace. Defaults to the key’s default workspace."
       }
     ],
     "example": {

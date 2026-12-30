@@ -1128,7 +1128,8 @@ export const ENDPOINTS = {
       "scene",
       "keepSourceAudio",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1148,7 +1149,8 @@ export const ENDPOINTS = {
       "language",
       "captionOverlay",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1165,7 +1167,8 @@ export const ENDPOINTS = {
       "videoUrl",
       "videoDuration",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1190,7 +1193,8 @@ export const ENDPOINTS = {
       "referenceImages",
       "captionOverlay",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1212,7 +1216,8 @@ export const ENDPOINTS = {
       "language",
       "captionOverlay",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1235,7 +1240,8 @@ export const ENDPOINTS = {
       "appearance",
       "captionOverlay",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1257,7 +1263,8 @@ export const ENDPOINTS = {
       "language",
       "captionOverlay",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1274,7 +1281,8 @@ export const ENDPOINTS = {
       "mentionBusiness",
       "portrait",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1291,7 +1299,8 @@ export const ENDPOINTS = {
       "mentionBusiness",
       "layout",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1307,7 +1316,8 @@ export const ENDPOINTS = {
       "prompt",
       "mentionBusiness",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1323,7 +1333,8 @@ export const ENDPOINTS = {
       "prompt",
       "mentionBusiness",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1340,7 +1351,8 @@ export const ENDPOINTS = {
       "caption",
       "mentionBusiness",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1357,7 +1369,8 @@ export const ENDPOINTS = {
       "imageUrl",
       "mentionBusiness",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1377,7 +1390,8 @@ export const ENDPOINTS = {
       "hookThumb",
       "mentionBusiness",
       "influencerId",
-      "name"
+      "name",
+      "workspaceId"
     ],
     "idempotent": true,
     "paginated": false,
@@ -1971,7 +1985,8 @@ export const ENDPOINTS = {
       "cast",
       "seconds",
       "prompt",
-      "notes"
+      "notes",
+      "workspaceId"
     ],
     "idempotent": false,
     "paginated": false,

@@ -282,7 +282,7 @@ fn probe(field: &str, kind: &str) -> serde_json::Value {
 /// list; stop honouring one and the build fails. (`product-spokesperson`'s `productImage` is read,
 /// but only once the body also names a presenter.)
 ///
-/// * `influencerId`, `name`: not the renderer's business; `apps/api` consumes them.
+/// * `influencerId`, `name`, `workspaceId`: not the renderer's business; `apps/api` consumes them.
 /// * `mentionBusiness`, `prompt` on `hook-demo`: the customer's own media beats a prompt.
 /// * `captionOverlay`, `keepSourceAudio`, `portrait`, `layout`, `avatarPosition`, `scene`,
 ///   `instruction`, `demoThumb`, `hookThumb`, `referenceImages`: `VideoJobSpec` cannot carry them.
@@ -295,60 +295,74 @@ const NOT_HONOURED: &[(&str, &str)] = &[
     ("character-swap", "keepSourceAudio"),
     ("character-swap", "influencerId"),
     ("character-swap", "name"),
+    ("character-swap", "workspaceId"),
     ("green-screen-mobile", "captionOverlay"),
     ("green-screen-mobile", "influencerId"),
     ("green-screen-mobile", "name"),
+    ("green-screen-mobile", "workspaceId"),
     ("clone-video", "influencerId"),
     ("clone-video", "name"),
+    ("clone-video", "workspaceId"),
     ("talking-head", "language"),
     ("talking-head", "mode"),
     ("talking-head", "referenceImages"),
     ("talking-head", "captionOverlay"),
     ("talking-head", "influencerId"),
     ("talking-head", "name"),
+    ("talking-head", "workspaceId"),
     ("talking-head-green-screen", "demoThumb"),
     ("talking-head-green-screen", "avatarPosition"),
     ("talking-head-green-screen", "captionOverlay"),
     ("talking-head-green-screen", "influencerId"),
     ("talking-head-green-screen", "name"),
+    ("talking-head-green-screen", "workspaceId"),
     ("interview", "language"),
     ("interview", "captionOverlay"),
     ("interview", "influencerId"),
     ("interview", "name"),
+    ("interview", "workspaceId"),
     ("product-spokesperson", "language"),
     ("product-spokesperson", "productImage"),
     ("product-spokesperson", "instruction"),
     ("product-spokesperson", "captionOverlay"),
     ("product-spokesperson", "influencerId"),
     ("product-spokesperson", "name"),
+    ("product-spokesperson", "workspaceId"),
     ("grid-video", "mentionBusiness"),
     ("grid-video", "portrait"),
     ("grid-video", "influencerId"),
     ("grid-video", "name"),
+    ("grid-video", "workspaceId"),
     ("listicle", "mentionBusiness"),
     ("listicle", "layout"),
     ("listicle", "influencerId"),
     ("listicle", "name"),
+    ("listicle", "workspaceId"),
     ("ask-me-anything", "mentionBusiness"),
     ("ask-me-anything", "influencerId"),
     ("ask-me-anything", "name"),
+    ("ask-me-anything", "workspaceId"),
     ("ranking", "mentionBusiness"),
     ("ranking", "influencerId"),
     ("ranking", "name"),
+    ("ranking", "workspaceId"),
     ("split-screen", "caption"),
     ("split-screen", "mentionBusiness"),
     ("split-screen", "influencerId"),
     ("split-screen", "name"),
+    ("split-screen", "workspaceId"),
     ("fade-in-video", "imageUrl"),
     ("fade-in-video", "mentionBusiness"),
     ("fade-in-video", "influencerId"),
     ("fade-in-video", "name"),
+    ("fade-in-video", "workspaceId"),
     ("hook-demo", "caption"),
     ("hook-demo", "prompt"),
     ("hook-demo", "hookThumb"),
     ("hook-demo", "mentionBusiness"),
     ("hook-demo", "influencerId"),
     ("hook-demo", "name"),
+    ("hook-demo", "workspaceId"),
 ];
 
 #[test]
@@ -396,8 +410,8 @@ fn the_documented_fields_the_renderer_ignores_are_exactly_the_ones_declared() {
     }
 
     // Floors, so a probe that stops working fails instead of passing vacuously. The first catches
-    // a registry that stopped parsing (84 optional fields today); the second a `spec_for` that
-    // ignores everything (26 of the 84 move the job today).
+    // a registry that stopped parsing (98 optional fields today); the second a `spec_for` that
+    // ignores everything (26 of the 98 move the job today).
     assert!(
         probed >= 60,
         "only {probed} optional fields were probed; the registry parse is broken"

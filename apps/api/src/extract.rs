@@ -711,7 +711,7 @@ pub const OVER_THE_TRANSPORT_CEILING: &str = "The request body is larger than th
 /// A body over the transport ceiling gets a message that names the size; any other read failure
 /// keeps the generic one. Decided by the rejection variant
 /// (`FailedToBufferBody::LengthLimitError`), not by its text.
-fn body_read_refusal(rejection: &axum::extract::rejection::BytesRejection) -> ApiError {
+pub(crate) fn body_read_refusal(rejection: &axum::extract::rejection::BytesRejection) -> ApiError {
     use axum::extract::rejection::{BytesRejection, FailedToBufferBody};
     match rejection {
         BytesRejection::FailedToBufferBody(FailedToBufferBody::LengthLimitError(_)) => {
