@@ -18,10 +18,11 @@ export function strip(root: HTMLElement): void {
     return { on: under, share: Math.min(0.92, Math.max(0.08, (x - left) / width)) };
   };
   const small = matchMedia('(max-width: 64rem)').matches;
-  /** The part of the screen where each of them lives. On a wide one the words are on the left, on a narrow one above. */
-  const [near, far, meet] = small ? [0.24, 0.8, 0.56] : [0.54, 0.88, 0.74];
+  /** The part of the screen where each of them lives. On a wide one the words are on the left, on a narrow one above.
+   * They meet further right, because the row moves to the left under them during the scene. */
+  const [near, far, meet] = small ? [0.24, 0.8, 0.69] : [0.54, 0.88, 0.74];
   const [left, right] = (['gemini', 'deepseek'] as const).map(
-    (who, i) => new Resident(host(root, who), { who, edges: () => clips, home: () => at(innerWidth * (i ? far : near)), habits: ['sit', 'hop'] }),
+    (who, i) => new Resident(host(root, who), { who, edges: () => clips, home: () => at(innerWidth * (i ? far : near)), habits: small ? ['hop'] : ['sit', 'hop'] }),
   );
   const pair: Pair = [left, right];
 
