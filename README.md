@@ -210,6 +210,10 @@ codex mcp add looptake --url https://looptake.com/mcp
 codex mcp login looptake
 ```
 
+**Kiro**
+
+[Add to Kiro](https://kiro.dev/launch/mcp/add?name=looptake&config=%7B%22url%22%3A%22https%3A%2F%2Flooptake.com%2Fmcp%22%7D)
+
 **Cursor and other clients**
 
 ```json
@@ -374,6 +378,11 @@ deploy/           Looptake Cloud deploy, see deploy/README.md
 tests/e2e         End-to-end tests against Postgres
 scripts/          Checks and generators
 ```
+
+## Support and privacy
+
+For help, write to support@looptake.com or open an [issue](https://github.com/loruorg/looptake/issues).
+The [privacy policy](https://looptake.com/privacy) says what Looptake Cloud keeps.
 
 ## Contributing
 
