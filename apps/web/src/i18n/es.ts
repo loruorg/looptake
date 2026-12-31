@@ -545,6 +545,7 @@ export const es: Dict = {
     'i-bought-one': { title: 'Solo compré una', hook: 'El cajero la escaneó dos veces.' },
     'do-you-accept-cookies': { title: '¿Aceptas las cookies?', hook: 'Ató la cuerda al collar del perro.' },
     'one-small-correction': { title: 'Una pequeña corrección', hook: 'El puente va aquí.' },
+    'cut-the-strings': { title: 'Corta los hilos', hook: 'El reflejo desenvainó primero.' },
     'one-second-of-silence': { title: 'Un segundo de silencio', hook: 'Con un oído bastó.' },
     'the-last-dumpling': { title: 'El último dumpling', hook: 'El camarero zanjó la discusión.' },
     'the-porch-light': { title: 'La luz del porche', hook: '¿Revisó la puerta de atrás?' },

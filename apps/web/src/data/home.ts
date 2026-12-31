@@ -7,7 +7,7 @@ import { EFFECTS } from './effects';
 import { MOVE_PAGES, type PresetPage } from './presetPages';
 import type { CastId } from './episodes';
 import type { NetworkId } from './platforms';
-import { clipOf, type ShowcaseClip } from './showcase';
+import { clipOf, CUT_THE_STRINGS, type FeedClip, type ShowcaseClip } from './showcase';
 
 /** Where the main buttons go: sign-up, then the app. */
 export const START_HREF = `/app/sign-up?next=${encodeURIComponent('/app')}`;
@@ -39,7 +39,7 @@ export const CAST_IDS = Object.keys(CAST) as readonly CastId[];
 // ── the hero feed ──
 
 export interface FeedPost {
-  readonly clip: ShowcaseClip;
+  readonly clip: FeedClip;
   readonly network: NetworkId;
   /** What the cast says under the clip. */
   readonly chat: readonly (readonly [CastId, string])[];
@@ -49,13 +49,15 @@ const post = (slug: string, network: NetworkId, ...chat: (readonly [CastId, stri
 
 export const FEED: readonly FeedPost[] = [
   post('drive-drive-drive', 'tiktok', ['grok', 'Check his badge.'], ['deepseek', 'She went that way.']),
+  { clip: CUT_THE_STRINGS, network: 'youtube', chat: [['gemini', 'AGAIN! AGAIN!'], ['deepseek', 'I could do that.']] },
   post('she-ate-the-ship', 'instagram', ['claude', 'That is a cargo ship.'], ['deepseek', 'It was lunch.']),
-  post('floor-level', 'youtube', ['gpt', 'Whose eyes are those?'], ['gemini', 'I GOT IT!']),
   post('he-let-me-in', 'tiktok', ['claude', 'He makes a good point.'], ['grok', 'Fire the horse.']),
   post('all-you-can-eat', 'instagram', ['gemini', 'Why are you on the belt?'], ['deepseek', 'The salmon was.']),
   post('play-dead', 'youtube', ['claude', 'I stand by the call.'], ['gpt', 'All three are fine.']),
   post('get-inside', 'tiktok', ['gpt', 'GET INSIDE!'], ['deepseek', 'I was inside.']),
 ];
+
+if (FEED.length !== 7) throw new Error(`home: the feed has places for 7 clips, not ${FEED.length}`);
 
 // ── clips to recreate ──
 

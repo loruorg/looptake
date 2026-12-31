@@ -510,6 +510,7 @@ export const ja: Dict = {
     'i-bought-one': { title: '買ったのはひとつ', hook: 'レジの人があの子を2回スキャンした。' },
     'do-you-accept-cookies': { title: 'クッキーを許可しますか？', hook: 'ロープの先は犬の首輪に結んであった。' },
     'one-small-correction': { title: 'ちょっと修正', hook: 'その橋はこっちだよ。' },
+    'cut-the-strings': { title: '糸を断て', hook: '先に刀を抜いたのは、床に映った自分だった。' },
     'one-second-of-silence': { title: '1秒の静寂', hook: '片耳で十分だった。' },
     'the-last-dumpling': { title: '最後の小籠包', hook: '決着をつけたのは店員だった。' },
     'the-porch-light': { title: '玄関の明かり', hook: 'あいつ、裏口も確認したか？' },

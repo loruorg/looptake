@@ -13,7 +13,7 @@
  */
 
 import { KEY_FACTS } from '../data/keyFacts';
-import { SHOWCASE } from '../data/showcase';
+import { CUT_THE_STRINGS, SHOWCASE } from '../data/showcase';
 import { BROWSER_TOOLS } from '../data/freeTools';
 import { FOOTER_SECTIONS, HEADER_LINKS, HEADER_SECTIONS } from '../data/nav';
 
@@ -382,7 +382,7 @@ export const en = {
   },
 
   /** Showcase clip titles and hooks, keyed by slug. A clip with no translation shows English. */
-  showcase: record(SHOWCASE, (c) => c.slug, (c) => ({ title: c.title, hook: c.hook })),
+  showcase: record([...SHOWCASE, CUT_THE_STRINGS], (c) => c.slug, (c) => ({ title: c.title, hook: c.hook })),
 };
 
 export type Dict = typeof en;

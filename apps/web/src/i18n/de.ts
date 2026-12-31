@@ -538,6 +538,7 @@ export const de: Dict = {
     'i-bought-one': { title: 'Ich wollte nur eine', hook: 'Der Kassierer hat sie zweimal gescannt.' },
     'do-you-accept-cookies': { title: 'Cookies akzeptieren?', hook: 'Sie hat das Seil am Hund festgebunden.' },
     'one-small-correction': { title: 'Eine kleine Korrektur', hook: 'Die Brücke gehört hierhin.' },
+    'cut-the-strings': { title: 'Durchtrenn die Fäden', hook: 'Das Spiegelbild zog zuerst.' },
     'one-second-of-silence': { title: 'Eine Sekunde Stille', hook: 'Ein Ohr hat gereicht.' },
     'the-last-dumpling': { title: 'Die letzte Teigtasche', hook: 'Der Kellner hat das geklärt.' },
     'the-porch-light': { title: 'Das Licht an der Haustür', hook: 'Hat er die Hintertür kontrolliert?' },

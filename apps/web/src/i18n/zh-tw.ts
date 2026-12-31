@@ -510,6 +510,7 @@ export const zhTw: Dict = {
     'i-bought-one': { title: '我只買一個耶', hook: '店員把她的條碼刷了兩次。' },
     'do-you-accept-cookies': { title: '接受所有餅乾嗎？', hook: '她把繩子綁在狗身上了。' },
     'one-small-correction': { title: '小改一下', hook: '那座橋要放這裡。' },
+    'cut-the-strings': { title: '一刀斷線', hook: '先拔劍的是倒影。' },
     'one-second-of-silence': { title: '安靜一秒', hook: '聽一邊就夠了。' },
     'the-last-dumpling': { title: '最後一顆小籠包', hook: '服務生一口就解決了。' },
     'the-porch-light': { title: '門口那盞燈', hook: '他有去看後門嗎？' },

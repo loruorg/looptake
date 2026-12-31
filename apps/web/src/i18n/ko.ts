@@ -510,6 +510,7 @@ export const ko: Dict = {
     'i-bought-one': { title: '하나만 샀는데', hook: '계산원이 바코드를 두 번 찍었다.' },
     'do-you-accept-cookies': { title: '쿠키를 허용하시겠어요?', hook: '로프 끝을 개 목줄에 묶어 뒀다.' },
     'one-small-correction': { title: '딱 하나만 고칠게', hook: '그 다리는 여기 놓는 거야.' },
+    'cut-the-strings': { title: '줄을 끊어', hook: '바닥에 비친 쪽이 먼저 칼을 뽑았다.' },
     'one-second-of-silence': { title: '1초의 정적', hook: '한쪽 귀로도 충분했다.' },
     'the-last-dumpling': { title: '마지막 만두', hook: '직원이 싸움을 끝냈다.' },
     'the-porch-light': { title: '현관 앞 불빛', hook: '뒷문도 확인했대?' },

@@ -3038,6 +3038,21 @@ const REMAKE_SET = new Set(REMAKES.values());
 /** Every clip, with each remake in the place of the clip it replaces. */
 export const SHOWCASE: readonly ShowcaseClip[] = ALL.flatMap((clip) => (REMAKE_SET.has(clip) ? [] : [REMAKES.get(clip.slug) ?? clip]));
 
+/** What the feed of the home page needs of a clip. */
+export type FeedClip = Pick<ShowcaseClip, 'slug' | 'title' | 'hook' | 'video' | 'medium' | 'preview' | 'poster' | 'thumb'>;
+
+/** Made with a model that the catalog does not have, so it is not in the showcase and nobody can remake it. */
+export const CUT_THE_STRINGS: FeedClip = {
+  slug: 'cut-the-strings',
+  title: 'Cut the strings',
+  hook: 'The reflection drew first.',
+  video: 'https://cdn.looptake.com/media/showcase/v6/cut-the-strings.mp4',
+  medium: 'https://cdn.looptake.com/media/showcase/v6/cut-the-strings-540.mp4',
+  preview: 'https://cdn.looptake.com/media/showcase/v6/cut-the-strings-360.mp4',
+  poster: 'https://cdn.looptake.com/media/showcase/v6/cut-the-strings.jpg',
+  thumb: 'https://cdn.looptake.com/media/showcase/v6/cut-the-strings-360.jpg',
+};
+
 /** By slug. An old slug finds its remake, so lists that name it show the new clip. */
 const BY_SLUG = new Map<string, ShowcaseClip>([...SHOWCASE.map((clip) => [clip.slug, clip] as const), ...REMAKES]);
 

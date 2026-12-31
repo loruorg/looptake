@@ -510,6 +510,7 @@ export const zhCn: Dict = {
     'i-bought-one': { title: '我就买了一个', hook: '收银员扫了她两次。' },
     'do-you-accept-cookies': { title: '接受所有曲奇吗？', hook: '她把绳子拴在狗身上了。' },
     'one-small-correction': { title: '稍微改一下', hook: '那座桥该放这儿。' },
+    'cut-the-strings': { title: '斩断提线', hook: '是倒影先拔的剑。' },
     'one-second-of-silence': { title: '清静一秒', hook: '一只耳朵就够了。' },
     'the-last-dumpling': { title: '最后一个小笼包', hook: '服务员一口就解决了。' },
     'the-porch-light': { title: '门口那盏灯', hook: '他看过后门了吗？' },

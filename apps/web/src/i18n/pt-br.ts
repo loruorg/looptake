@@ -545,6 +545,7 @@ export const ptBr: Dict = {
     'i-bought-one': { title: 'Só comprei uma', hook: 'O caixa passou ela duas vezes.' },
     'do-you-accept-cookies': { title: 'Você aceita cookies?', hook: 'Ela amarrou a corda no cachorro.' },
     'one-small-correction': { title: 'Só um ajuste', hook: 'Essa ponte fica aqui.' },
+    'cut-the-strings': { title: 'Corta os fios', hook: 'O reflexo sacou a espada primeiro.' },
     'one-second-of-silence': { title: 'Um segundo de silêncio', hook: 'Um ouvido só bastou.' },
     'the-last-dumpling': { title: 'O último bolinho', hook: 'O garçom resolveu a disputa.' },
     'the-porch-light': { title: 'A luz da varanda', hook: 'Ele conferiu a porta dos fundos?' },
