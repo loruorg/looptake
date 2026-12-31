@@ -56,6 +56,8 @@ Other generated files:
 - `npm run fonts` in `apps/web` (needs uv) after a web font update or a new OpenType feature in
   the site CSS. After new copy, `npm run build && npm run fonts:check` names the characters that a
   source font has and the shipped fonts lack.
+- `npm run tones` in `apps/web` after new showcase clips: the colors that a tile shows until its picture
+  is there.
 - `npm run takes` in `apps/web` (needs uv, ffmpeg and a frame interpolation tool) after a change to an
   animated take of the characters, and `npm run cast` after a change to their portraits. Each script
   names the folders that it reads.
