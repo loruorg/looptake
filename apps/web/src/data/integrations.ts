@@ -145,7 +145,7 @@ export const INTEGRATIONS: readonly Integration[] = [
       },
       {
         title: 'Enter the key',
-        body: 'In ComfyUI, open Settings, then Looptake, and paste the key. For your own server, change the server address. The key never goes into a workflow, so you can share your workflows.',
+        body: 'In ComfyUI, open Settings, then Looptake, and paste the key. For your own server, make the file looptake-server.txt in the user folder of ComfyUI, with the address of your server as its only line. The key never goes into a workflow, so you can share your workflows.',
       },
     ],
     code: [{ title: 'Install from the command line', code: 'comfy node install looptake' }],
