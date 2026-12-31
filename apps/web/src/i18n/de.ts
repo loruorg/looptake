@@ -437,7 +437,7 @@ export const de: Dict = {
     },
     example: {
       title: 'Was eine Folge kostet',
-      text: 'Ein Beispiel: eine Folge von 40 Sekunden mit {shots} Einstellungen. Jede Einstellung braucht ein erstes Bild in 1K ({image} Credits) und ein 5-Sekunden-Video in 720p mit Ton ({short} Credits). Ein Take pro Einstellung kostet also {total} Credits. {plan} hat {credits} Credits im Monat, genug für etwa {count} solche Folgen. Stimmen und Musik kosten auch Credits.',
+      text: 'Ein Beispiel: eine Folge von 40 Sekunden mit {shots} Einstellungen. Jede Einstellung braucht ein erstes Bild in 1K ({image} Credits) und ein 5-Sekunden-Video in 720p mit Ton ({short} Credits). Ein Take pro Einstellung kostet also {total} Credits. {plan} hat {credits} Credits im Monat, genug für etwa {count} solche Folgen. Drehbuch, Stimmen und Musik kosten auch Credits.',
     },
     faqTitle: 'Fragen zu den Preisen',
     faq: [

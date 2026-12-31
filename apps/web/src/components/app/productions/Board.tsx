@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiErrorMessage } from '../../../lib/api';
 import {
+  MODEL_CALL_STAGES,
   PAID_STAGES,
   POLL_IDLE_MS,
   POLL_RUNNING_MS,
@@ -28,7 +29,7 @@ import Review from './Review';
 import ScriptEditor from './ScriptEditor';
 import Storyboard from './Storyboard';
 import TimelineEditor from './TimelineEditor';
-import { useCostUnit } from '../../../lib/cost';
+import { inCredits, useCostUnit } from '../../../lib/cost';
 
 type Tab = 'script' | 'storyboard' | 'edit' | 'review';
 
@@ -117,6 +118,9 @@ function StageActions({ production, state, onChange }: StageActionsProps) {
             {state.runs > 0 ? 'Run again' : 'Run'}
           </button>
         </div>
+      )}
+      {runnable && inCredits() && MODEL_CALL_STAGES.includes(state.stage) && (
+        <p className="lt-faint">{state.runs > 0 ? 'A new run' : 'The run'} takes at least 1 credit.</p>
       )}
       {active && (
         <button type="button" className="lt-btn lt-btn-quiet" disabled={busy} onClick={() => act(() => cancelStage(production.id))}>

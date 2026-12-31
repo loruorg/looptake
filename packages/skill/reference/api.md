@@ -8310,7 +8310,7 @@ curl "https://looptake.com/api/v1/productions?status=approval" \
 
 Start a production from an idea, a script or a video to remake. `operationId: post-productions`
 
-scope `generations:write` · → 201 · limit 600/300s · free · honours `Idempotency-Key`
+scope `generations:write` · → 201 · limit 600/300s · uses the plan per language-model call · honours `Idempotency-Key`
 
 Makes the production and, unless `start` is false, queues its script stage at once. The Director writes the script from the idea (or keeps the words of `script`), the cast and, for an episode, the series bible. Then each stage runs when the one before it is done: the stages with gate `approve` stop and wait for POST /productions/{id}/stages/{stage}/approve, the others go on. The cast, storyboard, shots and sound stages start Lab takes, each held as a run and billed from its receipt; a failed take is not billed. Poll GET /productions/{id}.
 
@@ -8336,7 +8336,8 @@ Makes the production and, unless `start` is false, queues its script stage at on
 | `workspaceId` | `string` | — | Which workspace. Defaults to the key’s default workspace. Format `id`. |
 
 - 400 names what is wrong: an unknown template, an Element this workspace does not have, a length out of bounds.
-- Nothing is spent until a paid stage starts its takes. `stages[].estimateUsd` is what each paid stage will cost to run now.
+- The Director’s calls to the language model take credits at their bill: the script, the read of `referenceUrl`, the storyboard plan and the look at the frames in the review. With `start` false nothing is spent yet.
+- `stages[].estimateUsd` is what the takes of each paid stage will cost to run now.
 
 ```bash
 curl -X POST "https://looptake.com/api/v1/productions" \
@@ -8893,7 +8894,7 @@ curl -X DELETE "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-
 
 Run a stage, or run it again with notes. `operationId: post-production-stage-run`
 
-scope `generations:write` · → 202 · limit 30/300s · uses the plan per take, at the provider’s price · honours `Idempotency-Key` · **poll `statusUrl`**
+scope `generations:write` · → 202 · limit 30/300s · uses the plan per take or language-model call, at the provider’s price · honours `Idempotency-Key` · **poll `statusUrl`**
 
 Queues the stage; the Director and the worker do the rest. A stage runs only when every stage before it is done, and one stage runs at a time. With `notes`, the Director changes its last output to follow them: the script is rewritten, the storyboard is planned again. A paid stage starts takes only for the shots, lines or music that have no current take, so running it again after an edit makes only what changed. Every later stage that ran goes stale.
 
@@ -9075,7 +9076,7 @@ curl -X POST "https://looptake.com/api/v1/productions/3d1f6a2b-7c8e-4f90-a1b2-c3
 
 Approve a stage that waits; the next stage starts. `operationId: post-production-stage-approve`
 
-scope `generations:write` · → 202 · limit 30/300s · uses the plan per take, at the provider’s price · honours `Idempotency-Key` · **poll `statusUrl`**
+scope `generations:write` · → 202 · limit 30/300s · uses the plan per take or language-model call, at the provider’s price · honours `Idempotency-Key` · **poll `statusUrl`**
 
 Only a stage in `approval` can be approved. The next stage is queued at once; publish never starts on its own.
 

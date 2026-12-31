@@ -48,6 +48,9 @@ export const STAGE_LABELS: Record<StageId, string> = {
 /** Stages that start paid takes. */
 export const PAID_STAGES: readonly StageId[] = ['cast', 'storyboard', 'shots', 'sound'];
 
+/** The stages whose only cost is a language-model call: its price is known when it has run. */
+export const MODEL_CALL_STAGES: readonly StageId[] = ['script', 'review'];
+
 export type StageStatus = 'waiting' | 'queued' | 'running' | 'approval' | 'done' | 'failed' | 'stale';
 export type ProductionStatus = 'idle' | 'running' | 'approval' | 'failed' | 'done' | 'published';
 export type Gate = 'auto' | 'approve';

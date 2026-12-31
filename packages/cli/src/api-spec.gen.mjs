@@ -7,11 +7,11 @@
 //
 //     node packages/cli/scripts/generate-api-spec.mjs
 //
-// Source sha256: ef254945d52fcc6aee60ce5ae049b6cb370bbd5bedf7534b81129555b951df3b
+// Source sha256: eabc7c17ec1099af264976e613118aee155239c3ebb64ab7ca765a47e413f84b
 // The helpers at the bottom are the registry's own functions with types erased.
 
 /** sha256 over the TypeScript sources this file was generated from. */
-export const SOURCE_DIGEST = "ef254945d52fcc6aee60ce5ae049b6cb370bbd5bedf7534b81129555b951df3b";
+export const SOURCE_DIGEST = "eabc7c17ec1099af264976e613118aee155239c3ebb64ab7ca765a47e413f84b";
 
 export const API_BASE = "https://looptake.com/api/v1";
 
@@ -13608,7 +13608,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 201,
     "rateLimit": "default",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": true,
     "paginated": false,
     "body": [
@@ -13901,7 +13903,8 @@ export const ENDPOINTS = [
     },
     "notes": [
       "400 names what is wrong: an unknown template, an Element this workspace does not have, a length out of bounds.",
-      "Nothing is spent until a paid stage starts its takes. `stages[].estimateUsd` is what each paid stage will cost to run now."
+      "The Director’s calls to the language model take credits at their bill: the script, the read of `referenceUrl`, the storyboard plan and the look at the frames in the review. With `start` false nothing is spent yet.",
+      "`stages[].estimateUsd` is what the takes of each paid stage will cost to run now."
     ]
   },
   {
@@ -14361,7 +14364,7 @@ export const ENDPOINTS = [
     "status": 202,
     "rateLimit": "studio",
     "usage": {
-      "per": "take, at the provider’s price"
+      "per": "take or language-model call, at the provider’s price"
     },
     "idempotent": true,
     "paginated": false,
@@ -14566,7 +14569,7 @@ export const ENDPOINTS = [
     "status": 202,
     "rateLimit": "studio",
     "usage": {
-      "per": "take, at the provider’s price"
+      "per": "take or language-model call, at the provider’s price"
     },
     "idempotent": true,
     "paginated": false,

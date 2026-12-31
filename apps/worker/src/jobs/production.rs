@@ -7,6 +7,9 @@
 //! the render draws the timeline; the review checks the render. A stage's gate then marks it done
 //! and queues the next, or leaves it waiting for approval.
 //!
+//! The Director's calls (the script, the storyboard plan, the look at the frames) count on the
+//! team's plan at their receipt. With nothing left, a stage that must write fails and says so.
+//!
 //! Long work (a model call, a render) runs without the lock and is saved against the revision it
 //! read; a person who changed the production meanwhile wins, and the work is dropped when its
 //! stage moved on. While a stage is active, each look queues one more, a little later each time.
@@ -21,13 +24,14 @@ use looptake_core::production::stage::StageState;
 use looptake_core::production::take::Purpose;
 use looptake_core::production::{Production, Stage, Status};
 use looptake_db::jobs::{Job, NewJob};
+use looptake_providers::Metered;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use uuid::Uuid;
 
 use crate::context::WorkerContext;
 use crate::error::{WorkerError, WorkerResult};
-use crate::jobs::{payload, team};
+use crate::jobs::{payload, record_language_model, team, used_up};
 
 mod render;
 mod review;
@@ -44,6 +48,10 @@ pub struct ProductionPayload {
     #[serde(default)]
     pub ticks: u32,
 }
+
+/// What a stage says when the Director has no credits left to write with.
+const OUT_OF_CREDITS: &str =
+    "This month's credits are used up. Upgrade or wait for the reset, then run this stage again.";
 
 /// The first wait before the next look, in seconds; each look adds one, up to [`MAX_TICK_SECS`].
 pub const TICK_SECS: u64 = 4;
@@ -181,6 +189,25 @@ fn still(production: &Production, stage: Stage, status: Status, runs: u32) -> bo
     state.status == status && state.runs == runs
 }
 
+/// Write a failure on the run of a stage this look started; nothing when the stage moved on.
+async fn fail(
+    context: &WorkerContext,
+    team: TeamId,
+    id: Uuid,
+    run: (Stage, Status, u32),
+    message: &str,
+) -> WorkerResult<Production> {
+    let (stage, status, runs) = run;
+    update(context, team, id, |production| {
+        if !still(production, stage, status, runs) {
+            return false;
+        }
+        production.stages.fail(stage, message);
+        true
+    })
+    .await
+}
+
 /// A failure of the stage's work: retried while the job has attempts and the error is passing,
 /// else written on the stage.
 async fn give_up_or_retry(
@@ -196,15 +223,8 @@ async fn give_up_or_retry(
         return Err(error);
     }
     tracing::warn!(production = %id, stage = stage.as_str(), %error, "a production stage failed");
-    let message = error.to_string();
-    update(context, team, id, |production| {
-        if !still(production, stage, Status::Running, runs) {
-            return false;
-        }
-        production.stages.fail(stage, message.clone());
-        true
-    })
-    .await
+    let run = (stage, Status::Running, runs);
+    fail(context, team, id, run, &error.to_string()).await
 }
 
 /// Mark a queued stage running. The production as it stands after, and the stage's run count;
@@ -282,18 +302,38 @@ async fn script(
     else {
         return context.productions.production(team, production.id).await;
     };
+    if used_up(context, team).await? {
+        let run = (Stage::Script, Status::Running, runs);
+        return fail(context, team, production.id, run, OUT_OF_CREDITS).await;
+    }
+    let workspace = production.workspace_id;
     // A video to remake is read once, the first time the script is written.
     if let (Some(url), None) = (&production.brief.reference_url, &production.brief.reference) {
         let read = match context.sources.resolve(url).await {
             Ok(meta) => {
-                looptake_agent::director::reference::read_reference(context.chat.as_ref(), &meta)
-                    .await
-                    .map_err(WorkerError::from)
+                let meter = Metered::new(context.chat.as_ref());
+                let read = looptake_agent::director::reference::read_reference(&meter, &meta).await;
+                record_language_model(context, team, workspace, "production.reference", &meter)
+                    .await;
+                read.map_err(WorkerError::from)
             }
             Err(error) => Err(error.into()),
         };
         match read {
-            Ok(read) => production.brief.reference = Some(read),
+            // Saved at once: a script that fails after it does not pay for a second read.
+            Ok(read) => {
+                production = update(context, team, production.id, |production| {
+                    if !still(production, Stage::Script, Status::Running, runs) {
+                        return false;
+                    }
+                    production.brief.reference = Some(read.clone());
+                    true
+                })
+                .await?;
+                if !still(&production, Stage::Script, Status::Running, runs) {
+                    return Ok(production);
+                }
+            }
             Err(error) => {
                 return give_up_or_retry(
                     context,
@@ -308,7 +348,6 @@ async fn script(
             }
         }
     }
-    let reference = production.brief.reference.clone();
     let cast = cast_of(context, team, &production).await?;
     let bible = match production.series_id {
         Some(series) => context.productions.bible(team, series).await?,
@@ -321,7 +360,10 @@ async fn script(
         bible: bible.as_ref(),
         notes: state.notes.as_deref(),
     };
-    match write_script(context.chat.as_ref(), &prompt, &mint).await {
+    let meter = Metered::new(context.chat.as_ref());
+    let drafted = write_script(&meter, &prompt, &mint).await;
+    record_language_model(context, team, workspace, "production.script", &meter).await;
+    match drafted {
         Ok(drafted) => {
             update(context, team, production.id, |production| {
                 if !still(production, Stage::Script, Status::Running, runs) {
@@ -330,7 +372,6 @@ async fn script(
                 production.cast.clone_from(&cast);
                 production.cast.extend(drafted.new_cast.iter().cloned());
                 production.script = Some(drafted.script.clone());
-                production.brief.reference.clone_from(&reference);
                 let _ = production.stages.finish(Stage::Script);
                 true
             })
@@ -383,26 +424,26 @@ async fn paid(
     let mint = || context.uuid();
     if state.status == Status::Queued {
         let board = if stage == Stage::Storyboard && needs_plan(production, state) {
+            let run = (stage, Status::Queued, state.runs);
+            if used_up(context, team).await? {
+                return fail(context, team, production.id, run, OUT_OF_CREDITS).await;
+            }
             let prompt = ShotPrompt {
                 production,
                 notes: state.notes.as_deref(),
             };
-            match plan_shots(context.chat.as_ref(), &prompt, &mint).await {
+            let meter = Metered::new(context.chat.as_ref());
+            let planned = plan_shots(&meter, &prompt, &mint).await;
+            let workspace = production.workspace_id;
+            record_language_model(context, team, workspace, "production.storyboard", &meter).await;
+            match planned {
                 Ok(board) => Some(board),
                 Err(error) => {
                     let error = WorkerError::from(error);
                     if error.is_retriable() && job.attempts < job.max_attempts {
                         return Err(error);
                     }
-                    let message = error.to_string();
-                    return update(context, team, production.id, |production| {
-                        if production.stages.get(stage).status != Status::Queued {
-                            return false;
-                        }
-                        production.stages.fail(stage, message.clone());
-                        true
-                    })
-                    .await;
+                    return fail(context, team, production.id, run, &error.to_string()).await;
                 }
             }
         } else {

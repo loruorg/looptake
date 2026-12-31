@@ -75,8 +75,9 @@ messages to enumerate accounts. Do not try to infer which part was wrong from th
 - `POST /elements/from-builder` — per job, at the provider’s price
 - `POST /elements/{id}/sheet` — per job, at the provider’s price
 - `POST /elements/{id}/voice/preview` — per job, at the provider’s price
-- `POST /productions/{id}/stages/{stage}/run` — per take, at the provider’s price
-- `POST /productions/{id}/stages/{stage}/approve` — per take, at the provider’s price
+- `POST /productions` — per language-model call
+- `POST /productions/{id}/stages/{stage}/run` — per take or language-model call, at the provider’s price
+- `POST /productions/{id}/stages/{stage}/approve` — per take or language-model call, at the provider’s price
 - `POST /productions/{id}/takes` — per take, at the provider’s price
 
 Every other endpoint is free. Publishing is free. When the month is used up, use your own provider keys, upgrade, or wait for the reset.

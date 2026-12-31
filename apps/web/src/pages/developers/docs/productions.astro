@@ -83,8 +83,14 @@ const series = `curl -X POST "${API_BASE}/series" \\
   <p>
     The cast, storyboard, shots and sound stages start Lab takes: a cast sheet for each person the Director adds, a
     first frame per shot, a video per shot from that frame, a voice per line and a music bed. Each take is a Lab run,
-    held and billed from its receipt; a failed take is not billed. <code>stages[].estimateUsd</code> is what a paid
-    stage costs to run now.
+    held and billed from its receipt; a failed take is not billed. <code>stages[].estimateUsd</code> is what the
+    takes of a paid stage cost to run now.
+  </p>
+  <p>
+    The Director’s calls to the language model take credits too: the script, the read of a video to remake, the
+    storyboard plan and the look at the frames in the review. Each call takes its bill, at least one credit. When the
+    month’s credits are used up, the script and the storyboard fail with that reason, and the review keeps its file
+    checks.
   </p>
 
   <h2 id="templates">Templates</h2>

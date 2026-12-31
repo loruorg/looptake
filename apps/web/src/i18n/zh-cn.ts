@@ -409,7 +409,7 @@ export const zhCn: Dict = {
     },
     example: {
       title: '一集要用多少积分',
-      text: '举例：一集 40 秒，共 {shots} 个镜头。每个镜头需要一张 1K 首帧（{image} 积分）和一段 5 秒、720p、有声的视频（{short} 积分）。每个镜头拍一次，共 {total} 积分。{plan} 每月有 {credits} 积分，大约够做 {count} 集。配音和音乐也会使用积分。',
+      text: '举例：一集 40 秒，共 {shots} 个镜头。每个镜头需要一张 1K 首帧（{image} 积分）和一段 5 秒、720p、有声的视频（{short} 积分）。每个镜头拍一次，共 {total} 积分。{plan} 每月有 {credits} 积分，大约够做 {count} 集。剧本、配音和音乐也会使用积分。',
     },
     faqTitle: '价格问题',
     faq: [

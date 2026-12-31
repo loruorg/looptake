@@ -60,6 +60,11 @@ export function useCostUnit(): void {
   }, []);
 }
 
+/** Whether costs show in credits: false with billing off. */
+export function inCredits(): boolean {
+  return !shownOff;
+}
+
 /** "55 credits", or "$0.52" with billing off. */
 export function formatCost(usd: number): string {
   if (shownOff) return formatUsd(usd);

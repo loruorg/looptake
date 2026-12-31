@@ -6257,7 +6257,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 201,
     rateLimit: 'default',
-    usage: null,
+    usage: { per: 'language-model call' },
     idempotent: true,
     paginated: false,
     body: [
@@ -6285,7 +6285,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
     },
     notes: [
       '400 names what is wrong: an unknown template, an Element this workspace does not have, a length out of bounds.',
-      'Nothing is spent until a paid stage starts its takes. `stages[].estimateUsd` is what each paid stage will cost to run now.',
+      'The Director’s calls to the language model take credits at their bill: the script, the read of `referenceUrl`, the storyboard plan and the look at the frames in the review. With `start` false nothing is spent yet.',
+      '`stages[].estimateUsd` is what the takes of each paid stage will cost to run now.',
     ],
   },
   {
@@ -6365,7 +6366,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 202,
     rateLimit: 'studio',
-    usage: { per: 'take, at the provider’s price' },
+    usage: { per: 'take or language-model call, at the provider’s price' },
     idempotent: true,
     paginated: false,
     pathParams: [
@@ -6390,7 +6391,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     scope: 'generations:write',
     status: 202,
     rateLimit: 'studio',
-    usage: { per: 'take, at the provider’s price' },
+    usage: { per: 'take or language-model call, at the provider’s price' },
     idempotent: true,
     paginated: false,
     pathParams: [

@@ -14,7 +14,7 @@ use uuid::Uuid;
 
 use super::super::lab::settle_receipt;
 use super::view::production_view;
-use super::{Pair, change};
+use super::{Pair, change, may_write};
 use crate::envelope::{accepted, ok};
 use crate::error::ApiError;
 use crate::extract::{Auth, Body, Id, Paid, Scoped};
@@ -110,6 +110,10 @@ async fn run_stage(
         return Err(ApiError::Invalid(
             "`notes` is longer than 2,000 characters.",
         ));
+    }
+    // The script is always written. The storyboard is planned again when it comes with notes.
+    if stage == Stage::Script || (stage == Stage::Storyboard && notes.is_some()) {
+        may_write(state, auth).await?;
     }
     let saved = change(state, auth, id, |production| {
         production

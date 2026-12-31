@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE — DO NOT EDIT.
  *
- * Source:      apps/web/src/data/api-spec.ts (sha256 85769b5c8ea79e50…)
+ * Source:      apps/web/src/data/api-spec.ts (sha256 2b6a75df71b19f7d…)
  * Regenerate:  node scripts/generate-registry.mjs
  * Verify:      node scripts/generate-registry.mjs --check
  *
@@ -10,7 +10,7 @@
  */
 
 /** The sha256 of the registry this file was generated from, so `--check` can be exact. */
-export const SOURCE_SHA256 = "85769b5c8ea79e5028223113a61a03b76da06721fc16cd7032f59439987066e5";
+export const SOURCE_SHA256 = "2b6a75df71b19f7d59348e0bc7dff013b1ef06c5f242a16600a6f1f590f342c1";
 
 /** Base URL of the public REST API. Overridable at runtime by LOOPTAKE_API_BASE. */
 export const API_BASE = "https://looptake.com/api/v1";
@@ -13452,7 +13452,9 @@ export const ENDPOINTS = [
     "scope": "generations:write",
     "status": 201,
     "rateLimit": "default",
-    "usage": null,
+    "usage": {
+      "per": "language-model call"
+    },
     "idempotent": true,
     "paginated": false,
     "body": [
@@ -13745,7 +13747,8 @@ export const ENDPOINTS = [
     },
     "notes": [
       "400 names what is wrong: an unknown template, an Element this workspace does not have, a length out of bounds.",
-      "Nothing is spent until a paid stage starts its takes. `stages[].estimateUsd` is what each paid stage will cost to run now."
+      "The Director’s calls to the language model take credits at their bill: the script, the read of `referenceUrl`, the storyboard plan and the look at the frames in the review. With `start` false nothing is spent yet.",
+      "`stages[].estimateUsd` is what the takes of each paid stage will cost to run now."
     ]
   },
   {
@@ -14205,7 +14208,7 @@ export const ENDPOINTS = [
     "status": 202,
     "rateLimit": "studio",
     "usage": {
-      "per": "take, at the provider’s price"
+      "per": "take or language-model call, at the provider’s price"
     },
     "idempotent": true,
     "paginated": false,
@@ -14410,7 +14413,7 @@ export const ENDPOINTS = [
     "status": 202,
     "rateLimit": "studio",
     "usage": {
-      "per": "take, at the provider’s price"
+      "per": "take or language-model call, at the provider’s price"
     },
     "idempotent": true,
     "paginated": false,

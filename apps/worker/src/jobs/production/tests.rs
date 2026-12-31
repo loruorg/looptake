@@ -227,6 +227,104 @@ async fn a_production_runs_from_the_brief_to_a_reviewed_render() {
     );
     // Every take ran as a Lab item.
     assert_eq!(h.store.enqueued_of("lab.item").len(), made.takes.len());
+    // The script and the storyboard plan count on the team's plan, at their receipts.
+    assert_eq!(
+        h.store.records(),
+        vec![
+            (team(), "production.script".to_owned(), 2_000),
+            (team(), "production.storyboard".to_owned(), 2_000),
+        ]
+    );
+}
+
+/// Use up the month of a team on Free.
+fn use_up(h: &Harness) {
+    h.store.set_used(team(), 750_000, h.now());
+}
+
+#[tokio::test]
+async fn a_used_up_month_stops_the_script_before_any_model_call() {
+    let h = Harness::new();
+    h.store.seed_team(team(), h.now());
+    use_up(&h);
+    seed(&h, vec![]);
+    dispatch(&h.context, &look(0)).await.expect("a look");
+    let made = production(&h);
+    let script = made.stages.get(Stage::Script);
+    assert_eq!(script.status, Status::Failed);
+    assert_eq!(script.error.as_deref(), Some(OUT_OF_CREDITS));
+    assert_eq!(h.chat.call_count(), 0, "no model was asked");
+    assert!(h.store.records().is_empty());
+}
+
+#[tokio::test]
+async fn a_used_up_month_stops_the_storyboard_plan() {
+    let h = Harness::new();
+    h.store.seed_team(team(), h.now());
+    seed(
+        &h,
+        vec![(Stage::Script, Gate::Auto), (Stage::Cast, Gate::Approve)],
+    );
+    run_until_settled(&h).await;
+    let mut made = production(&h);
+    assert_eq!(made.stages.get(Stage::Cast).status, Status::Approval);
+    made.stages.approve(Stage::Cast).expect("approved");
+    h.store.seed_production(team(), made);
+    use_up(&h);
+    dispatch(&h.context, &look(0)).await.expect("a look");
+    let made = production(&h);
+    let storyboard = made.stages.get(Stage::Storyboard);
+    assert_eq!(storyboard.status, Status::Failed);
+    assert_eq!(storyboard.error.as_deref(), Some(OUT_OF_CREDITS));
+    assert!(h.chat.call_for(ChatTask::LabPlanning).is_none());
+}
+
+#[tokio::test]
+async fn a_video_to_remake_is_read_and_counted_once_when_the_script_is_tried_again() {
+    const URL: &str = "https://www.tiktok.com/@a/video/1";
+    let h = Harness::new();
+    h.sources.insert(looptake_providers::SourceMeta {
+        url: URL.to_owned(),
+        caption: Some("I tried this for 30 days".to_owned()),
+        ..Default::default()
+    });
+    h.chat.push_json(
+        ChatTask::ScriptWriting,
+        json!({
+            "hookPattern": "I tried X for N days",
+            "beats": ["Challenge", "Result"],
+            "pacing": "Fast",
+            "format": "listicle",
+            "onScreenText": "Big captions",
+            "lengthS": 30,
+            "whyItWorks": "Promise then payoff."
+        }),
+    );
+    h.chat.push_json_error(
+        ChatTask::ScriptWriting,
+        looptake_providers::ProviderError::RateLimited {
+            provider: "fake-chat",
+            retry_after: None,
+            message: "slow down".to_owned(),
+        },
+    );
+    seed(&h, vec![(Stage::Script, Gate::Approve)]);
+    let mut made = production(&h);
+    made.brief.reference_url = Some(URL.to_owned());
+    h.store.seed_production(team(), made);
+
+    let error = dispatch(&h.context, &look(0))
+        .await
+        .expect_err("the model refused the script");
+    assert!(error.is_retriable(), "{error:?}");
+    assert!(production(&h).brief.reference.is_some(), "the read is kept");
+    dispatch(&h.context, &look(0)).await.expect("a look");
+    assert_eq!(
+        production(&h).stages.get(Stage::Script).status,
+        Status::Approval
+    );
+    let features: Vec<String> = h.store.records().into_iter().map(|row| row.1).collect();
+    assert_eq!(features, ["production.reference", "production.script"]);
 }
 
 #[tokio::test]
@@ -291,33 +389,64 @@ async fn a_failed_frame_fails_the_storyboard_and_names_the_shot() {
         looptake_core::production::ProductionStatus::Failed
     );
 }
-#[tokio::test]
-async fn a_shot_the_look_finds_broken_is_made_again_once() {
-    let h = Harness::new();
+
+/// Run a production up to a finished render that waits, with the render's file to look at.
+async fn rendered(h: &Harness) -> Production {
     let mut gates: Vec<(Stage, Gate)> = Stage::ALL
         .iter()
         .map(|stage| (*stage, Gate::Auto))
         .collect();
     gates.push((Stage::Render, Gate::Approve));
-    seed(&h, gates);
-    run_until_settled(&h).await;
-    let mut made = production(&h);
+    seed(h, gates);
+    run_until_settled(h).await;
+    let made = production(h);
     assert_eq!(made.stages.get(Stage::Render).status, Status::Approval);
     let render = made.output.as_ref().expect("a render").video_url.clone();
     h.remote_media.insert(
         &render,
         b"\0\0\0\x18ftypisom\0\0\x02\0isomiso2mp41".to_vec(),
     );
+    made
+}
+
+/// Approve the render, so the review runs.
+async fn reviewed(h: &Harness, mut made: Production) -> Production {
+    made.stages.set_gate(Stage::Render, Gate::Auto);
+    made.stages.approve(Stage::Render).expect("approved");
+    h.store.seed_production(team(), made);
+    run_until_settled(h).await;
+    production(h)
+}
+
+#[tokio::test]
+async fn a_used_up_month_leaves_the_file_checks_of_the_review() {
+    let h = Harness::new();
+    let made = rendered(&h).await;
+    h.store.seed_team(team(), h.now());
+    use_up(&h);
+    let made = reviewed(&h, made).await;
+    assert_eq!(made.stages.get(Stage::Review).status, Status::Done);
+    let review = made.review.as_ref().expect("a review");
+    assert!(!review.checks.is_empty());
+    assert!(h.chat.call_for(ChatTask::SafetyReview).is_none());
+}
+
+#[tokio::test]
+async fn a_shot_the_look_finds_broken_is_made_again_once() {
+    let h = Harness::new();
+    let made = rendered(&h).await;
     h.chat.push_json(
         ChatTask::SafetyReview,
         json!({ "issues": [{ "frame": 1, "kind": "anatomy", "detail": "Six fingers on her hand." }] }),
     );
-    made.stages.set_gate(Stage::Render, Gate::Auto);
-    made.stages.approve(Stage::Render).expect("approved");
-    h.store.seed_production(team(), made);
-    run_until_settled(&h).await;
-
-    let made = production(&h);
+    let made = reviewed(&h, made).await;
+    let looks = h
+        .store
+        .records()
+        .iter()
+        .filter(|row| row.1 == "production.review")
+        .count();
+    assert_eq!(looks, 2, "each look at the frames is counted");
     let board = made.storyboard.as_ref().expect("a storyboard");
     let first = board.shots[0].id;
     let review = made.review.as_ref().expect("a review");

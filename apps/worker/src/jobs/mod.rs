@@ -337,6 +337,15 @@ pub fn team(job: &Job) -> WorkerResult<looptake_core::TeamId> {
         .ok_or_else(|| WorkerError::payload(format!("a `{}` job must name a team", job.kind)))
 }
 
+/// Whether the team's period has nothing left. Never with billing off.
+///
+/// # Errors
+///
+/// A store that will not answer.
+pub async fn used_up(context: &WorkerContext, team: looptake_core::TeamId) -> WorkerResult<bool> {
+    Ok(context.usage.left(team, context.now()).await? == Some(0))
+}
+
 /// Skip a language-model step when the team's period is used up.
 ///
 /// # Errors
@@ -348,7 +357,7 @@ pub async fn require_usage(
     team: looptake_core::TeamId,
     what: &str,
 ) -> WorkerResult<()> {
-    if context.usage.left(team, context.now()).await? == Some(0) {
+    if used_up(context, team).await? {
         return Err(WorkerError::Skipped {
             reason: format!(
                 "this month's usage is used up; upgrade, use your own keys or wait for the reset \

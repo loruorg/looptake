@@ -444,7 +444,7 @@ export const es: Dict = {
     },
     example: {
       title: 'Cuánto cuesta un episodio',
-      text: 'Un ejemplo: un episodio de 40 segundos con {shots} tomas. Cada toma necesita un primer fotograma en 1K ({image} créditos) y un video de 5 segundos en 720p con sonido ({short} créditos). Un intento por toma son {total} créditos. {plan} tiene {credits} créditos al mes, suficiente para unos {count} episodios así. Las voces y la música también usan créditos.',
+      text: 'Un ejemplo: un episodio de 40 segundos con {shots} tomas. Cada toma necesita un primer fotograma en 1K ({image} créditos) y un video de 5 segundos en 720p con sonido ({short} créditos). Un intento por toma son {total} créditos. {plan} tiene {credits} créditos al mes, suficiente para unos {count} episodios así. El guion, las voces y la música también usan créditos.',
     },
     faqTitle: 'Preguntas sobre precios',
     faq: [

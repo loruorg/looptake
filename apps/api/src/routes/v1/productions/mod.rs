@@ -32,7 +32,7 @@ pub use actions::{approve, cancel, export, pick, publish, retake, run, timeline,
 use self::view::{production_view, summary_view};
 use crate::envelope::{created, ok};
 use crate::error::ApiError;
-use crate::extract::{Auth, Body, Id, Query, Scoped};
+use crate::extract::{Auth, Body, Id, Query, Scoped, require_verified_owner};
 use crate::idempotency::{Claim, claim};
 use crate::routes::common;
 use crate::state::AppState;
@@ -238,6 +238,12 @@ pub async fn create(
     Ok(created(outcome?))
 }
 
+/// Refuse work that the Director writes unless the team may spend and has credits left.
+async fn may_write(state: &AppState, auth: &Auth) -> Result<(), ApiError> {
+    require_verified_owner(state, auth.team).await?;
+    common::require_usage(state, auth.team).await
+}
+
 async fn start(state: &AppState, auth: &Auth, raw: Value) -> Result<Value, ApiError> {
     let body: CreateBody = serde_json::from_value(raw).map_err(|error| {
         ApiError::Invalid(if error.to_string().contains("unknown field") {
@@ -321,6 +327,7 @@ async fn start(state: &AppState, auth: &Auth, raw: Value) -> Result<Value, ApiEr
     )?;
     let look = body.start.unwrap_or(true);
     if look {
+        may_write(state, auth).await?;
         production
             .stages
             .run(Stage::Script, None)
@@ -596,6 +603,41 @@ mod tests {
         assert_eq!(listed.status, 200);
         assert_eq!(listed.data()[0]["id"], data["id"]);
         assert_eq!(listed.data()[0]["stages"][1]["status"], "queued");
+    }
+
+    #[tokio::test]
+    async fn the_director_writes_only_with_credits_left() {
+        let harness = Harness::new().await;
+        let production = made(&harness).await;
+        worker_finishes(&harness, &production, Stage::Script).await;
+        harness.drain().await;
+        let refused = harness.post("/api/v1/productions", body()).await;
+        assert_eq!(refused.status, 402);
+        assert_eq!(refused.error_type().as_deref(), Some("usage_limit_reached"));
+        let path = format!("/api/v1/productions/{}/stages", production.id);
+        for (stage, notes) in [
+            ("script", json!({})),
+            ("storyboard", json!({ "notes": "Fewer shots." })),
+        ] {
+            let again = harness.post(&format!("{path}/{stage}/run"), notes).await;
+            assert_eq!(again.status, 402, "{stage}");
+        }
+        assert_eq!(looks(&harness).len(), 1, "only the first one is queued");
+
+        let mut idle = body();
+        idle["start"] = json!(false);
+        let kept = harness.post("/api/v1/productions", idle).await;
+        assert_eq!(kept.status, 201, "nothing is written yet");
+    }
+
+    #[tokio::test]
+    async fn an_unverified_owner_starts_no_script() {
+        let harness = Harness::new().await;
+        harness.store.unverify_email(harness.user);
+        let refused = harness.post("/api/v1/productions", body()).await;
+        assert_eq!(refused.status, 403);
+        assert_eq!(refused.error_type().as_deref(), Some("email_unverified"));
+        assert!(looks(&harness).is_empty());
     }
 
     #[tokio::test]

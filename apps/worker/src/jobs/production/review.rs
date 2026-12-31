@@ -3,9 +3,11 @@
 //! remembered in its series.
 
 use bytes::Bytes;
+use looptake_agent::director::review::{ReviewPrompt, look};
 use looptake_core::TeamId;
 use looptake_core::production::take::Purpose;
 use looptake_core::production::{Output, Production, Stage, Status, qa};
+use looptake_providers::Metered;
 use looptake_storage::ObjectKind;
 use uuid::Uuid;
 
@@ -14,6 +16,7 @@ use super::render::put;
 use super::{begin, still, update};
 use crate::context::WorkerContext;
 use crate::error::WorkerResult;
+use crate::jobs::{record_language_model, used_up};
 
 /// What the render measures: its length, frame and sound from the file itself, and one frame of
 /// each shot, stored for the vision look. A render that cannot be read is measured as planned,
@@ -82,6 +85,29 @@ async fn measure(
     (measured, frames, None)
 }
 
+/// The checks of a vision model that looks at the frames, counted on the team's plan. The look is
+/// a second opinion: with no credits left or a model that fails, the file checks still stand.
+async fn look_at(
+    context: &WorkerContext,
+    team: TeamId,
+    production: &Production,
+    frames: &[(Uuid, String)],
+) -> WorkerResult<Vec<qa::Check>> {
+    if used_up(context, team).await? {
+        tracing::info!(production = %production.id, "no credits left to look at the frames");
+        return Ok(Vec::new());
+    }
+    let meter = Metered::new(context.chat.as_ref());
+    let prompt = ReviewPrompt { production, frames };
+    let found = look(&meter, &prompt).await;
+    let workspace = production.workspace_id;
+    record_language_model(context, team, workspace, "production.review", &meter).await;
+    Ok(found.unwrap_or_else(|error| {
+        tracing::warn!(production = %production.id, %error, "the frames were not looked at");
+        Vec::new()
+    }))
+}
+
 pub(super) async fn review(
     context: &WorkerContext,
     team: TeamId,
@@ -104,17 +130,7 @@ pub(super) async fn review(
     if let Some(reason) = unread {
         tracing::warn!(production = %production.id, %reason, "the render could not be measured");
     }
-    let prompt = looptake_agent::director::review::ReviewPrompt {
-        production: &production,
-        frames: &frames,
-    };
-    match looptake_agent::director::review::look(context.chat.as_ref(), &prompt).await {
-        Ok(found) => checks.extend(found),
-        // The look is a second opinion: without it the file checks still stand.
-        Err(error) => {
-            tracing::warn!(production = %production.id, %error, "the frames were not looked at");
-        }
-    }
+    checks.extend(look_at(context, team, &production, &frames).await?);
     let fixes = qa::fixes(&checks);
     let mint = || context.uuid();
     let saved = update(context, team, production.id, |production| {

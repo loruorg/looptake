@@ -409,7 +409,7 @@ export const zhTw: Dict = {
     },
     example: {
       title: '一集要用多少點數',
-      text: '舉例：一集 40 秒，共 {shots} 個鏡頭。每個鏡頭需要一張 1K 首幀（{image} 點）和一段 5 秒、720p、有聲的影片（{short} 點）。每個鏡頭拍一次，共 {total} 點。{plan} 每月有 {credits} 點，大約夠做 {count} 集。配音和音樂也會使用點數。',
+      text: '舉例：一集 40 秒，共 {shots} 個鏡頭。每個鏡頭需要一張 1K 首幀（{image} 點）和一段 5 秒、720p、有聲的影片（{short} 點）。每個鏡頭拍一次，共 {total} 點。{plan} 每月有 {credits} 點，大約夠做 {count} 集。劇本、配音和音樂也會使用點數。',
     },
     faqTitle: '價格問題',
     faq: [

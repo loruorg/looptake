@@ -18,8 +18,9 @@ import {
 } from '../../../lib/productions';
 import type { Aspect, ProductionSummary, Series, Template } from '../../../lib/productions';
 import { Failed, Loading } from '../ScreenState';
+import { RunVerifyPrompt } from '../VerifyPrompt';
 import { useLoad } from '../useLoad';
-import { useCostUnit } from '../../../lib/cost';
+import { inCredits, useCostUnit } from '../../../lib/cost';
 
 const STATUS_WORDS: Record<ProductionSummary['status'], string> = {
   idle: 'Paused',
@@ -160,10 +161,12 @@ function NewProduction({ templates, series, ask }: { readonly templates: Templat
           {error}
         </p>
       )}
-      <div>
+      <div className="lt-pr-actions">
         <button type="submit" className="lt-btn lt-btn-primary" disabled={busy || !title.trim() || !idea.trim()}>
           {busy ? 'Starting…' : 'Write the script'}
         </button>
+        {inCredits() && <p className="lt-field-hint lt-faint">The script takes at least 1 credit.</p>}
+        <RunVerifyPrompt />
       </div>
     </form>
   );

@@ -444,7 +444,7 @@ export const ptBr: Dict = {
     },
     example: {
       title: 'Quanto custa um episódio',
-      text: 'Um exemplo: um episódio de 40 segundos com {shots} tomadas. Cada tomada precisa de um primeiro quadro em 1K ({image} créditos) e de um vídeo de 5 segundos em 720p com som ({short} créditos). Uma tentativa por tomada dá {total} créditos. O {plan} tem {credits} créditos por mês, o bastante para cerca de {count} episódios assim. As vozes e a música também usam créditos.',
+      text: 'Um exemplo: um episódio de 40 segundos com {shots} tomadas. Cada tomada precisa de um primeiro quadro em 1K ({image} créditos) e de um vídeo de 5 segundos em 720p com som ({short} créditos). Uma tentativa por tomada dá {total} créditos. O {plan} tem {credits} créditos por mês, o bastante para cerca de {count} episódios assim. O roteiro, as vozes e a música também usam créditos.',
     },
     faqTitle: 'Perguntas sobre preços',
     faq: [

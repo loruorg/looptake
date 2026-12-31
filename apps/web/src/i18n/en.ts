@@ -323,7 +323,7 @@ export const en = {
     },
     example: {
       title: 'What an episode costs',
-      text: 'For example, a 40-second episode with {shots} shots. Each shot needs a first frame at 1K ({image} credits) and a 5-second 720p video with sound ({short} credits), so one take of every shot is {total} credits. {plan} has {credits} credits a month, enough for about {count} such episodes. The voices and the music take credits too.',
+      text: 'For example, a 40-second episode with {shots} shots. Each shot needs a first frame at 1K ({image} credits) and a 5-second 720p video with sound ({short} credits), so one take of every shot is {total} credits. {plan} has {credits} credits a month, enough for about {count} such episodes. The script, the voices and the music take credits too.',
     },
     faqTitle: 'Pricing questions',
     faq: [
