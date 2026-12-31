@@ -249,8 +249,13 @@ On your own server, use `https://studio.example.com/mcp`, or set `LOOPTAKE_API_B
 one. Then ask: "Make a 30-second micro-drama about a lost umbrella. Stop at the storyboard."
 
 The [MCP docs](https://looptake.com/developers/docs/mcp) list each tool and scope. Looptake is also
-on [Glama](https://glama.ai/mcp/connectors/com.looptake/looptake) and in the
-[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.looptake/looptake).
+in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.looptake/looptake).
+
+### Looptake on Glama
+
+[Glama](https://glama.ai/mcp/servers/loruorg/looptake) lists this server with its tools and quality
+score. You can test it there in the [MCP Inspector](https://glama.ai/mcp/inspector) before you
+install it. The hosted server has [its own page](https://glama.ai/mcp/connectors/com.looptake/looptake).
 
 ## For developers
 
