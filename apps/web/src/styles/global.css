@@ -634,6 +634,35 @@ small,
   transform: scale(0.97);
 }
 
+/* While a button works, a soft light goes through it. Its label stays. */
+.lt-btn[aria-busy='true'] {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lt-btn[aria-busy='true'] {
+    background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklab, currentColor 15%, transparent) 50%, transparent 70%);
+    background-size: 220% 100%;
+    background-repeat: no-repeat;
+    animation: lt-btn-busy 1.5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-btn[aria-busy='true'] {
+    opacity: 0.72;
+  }
+}
+
+@keyframes lt-btn-busy {
+  from {
+    background-position: 170% 0;
+  }
+  to {
+    background-position: -70% 0;
+  }
+}
+
 .lt-btn svg {
   flex: none;
 }

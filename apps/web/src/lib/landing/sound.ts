@@ -93,7 +93,11 @@ function make(): HTMLVideoElement {
   video.className = 'lt-loud';
   video.setAttribute('aria-hidden', 'true');
   video.tabIndex = -1;
-  video.addEventListener('playing', () => (video.dataset.on = ''));
+  video.addEventListener('playing', () => {
+    video.dataset.on = '';
+    current?.host.removeAttribute('data-buffering');
+  });
+  video.addEventListener('waiting', () => current?.host.setAttribute('data-buffering', ''));
   video.addEventListener('ended', () => current?.ended?.());
   return video;
 }
@@ -102,7 +106,8 @@ function make(): HTMLVideoElement {
 function release(): void {
   if (!player || !current) return;
   player.pause();
-  const { preview } = current;
+  const { preview, host } = current;
+  host.removeAttribute('data-buffering');
   if (!preview.paused && Number.isFinite(player.currentTime)) preview.currentTime = player.currentTime;
   delete player.dataset.on;
   player.remove();
@@ -120,6 +125,7 @@ function hear(source: Source, at?: number): void {
   on = true;
   refused = false;
   if (!same) source.preview.after(video);
+  if (!same) source.host.setAttribute('data-buffering', '');
   video.loop = !source.ended;
   if (video.getAttribute('src') !== source.full) video.src = source.full;
   const seek = () => {

@@ -130,10 +130,10 @@
 }
 
 /*
-  The busy state dims and blocks the pointer without `disabled`, so focus is kept mid-submit.
+  The busy state blocks the pointer without `disabled`, so focus is kept mid-submit. The light in it is in
+  `global.css`.
 */
 .lt-auth-submit[aria-busy='true'] {
-  opacity: 0.72;
   pointer-events: none;
 }
 

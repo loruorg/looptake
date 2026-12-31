@@ -141,7 +141,10 @@ const jsonLd = graph([
     <LangSuggest />
     <script>
       import '../lib/reveal';
+      import { startDevelop } from '../lib/landing/develop';
       import { startLogo } from '../lib/logo';
+
+      startDevelop();
 
       if (document.readyState === 'complete') startLogo();
       else addEventListener('load', startLogo, { once: true });

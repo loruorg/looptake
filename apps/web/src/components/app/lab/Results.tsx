@@ -19,6 +19,7 @@ import { sourceLinks } from '../../../lib/labSource';
 import { Empty, LoopMark, Loading } from '../ScreenState.tsx';
 import { takesSeed } from './Settings';
 import { DownloadTake, LikeTake } from './TakeMarks';
+import Runner from '../Runner';
 import { ShareButton } from '../share/SharePanel';
 import UseIn from './UseIn';
 import ReviseTake from './ReviseTake';
@@ -265,7 +266,7 @@ function Cell({
           <span className="lt-lab-cell-empty lt-faint">No file came back.</span>
         ) : (
           <span className="lt-lab-cell-empty lt-lab-cell-wait">
-            {shown.status === 'running' ? <LoopMark /> : <span className="lt-skel lt-lab-cell-skel" aria-hidden="true" />}
+            {shown.status === 'running' ? <Runner seed={shown.id} /> : <span className="lt-skel lt-lab-cell-skel" aria-hidden="true" />}
           </span>
         )}
         <span className="lt-lab-cell-status">

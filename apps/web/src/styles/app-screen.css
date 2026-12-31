@@ -1450,7 +1450,7 @@
    States: loading, empty, error
    ───────────────────────────────────────────────────────────────────────────── */
 
-/* The skeleton mirrors the shape of what is coming. A soft shimmer crosses it. */
+/* The skeleton mirrors the shape of what is coming. A slow wave goes through its blocks, one after the other. */
 .lt-skel {
   position: relative;
   overflow: hidden;
@@ -1464,22 +1464,40 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      100deg,
-      transparent 20%,
-      color-mix(in oklab, var(--lt-surface) 70%, transparent) 42%,
-      rgb(255 255 255 / 0.9) 50%,
-      color-mix(in oklab, var(--lt-surface) 70%, transparent) 58%,
-      transparent 80%
-    );
-    transform: translateX(-100%);
-    animation: lt-skel-sweep 1.6s var(--lt-ease-in-out) infinite;
+    background: var(--lt-bg);
+    opacity: 0;
+    animation: lt-skel-wave 2s calc(var(--lt-wave, 0) * 130ms) ease-in-out infinite;
+  }
+
+  :is(.lt-skel, :has(> .lt-skel)):nth-child(2) {
+    --lt-wave: 1;
+  }
+
+  :is(.lt-skel, :has(> .lt-skel)):nth-child(3) {
+    --lt-wave: 2;
+  }
+
+  :is(.lt-skel, :has(> .lt-skel)):nth-child(4) {
+    --lt-wave: 3;
+  }
+
+  :is(.lt-skel, :has(> .lt-skel)):nth-child(5) {
+    --lt-wave: 4;
+  }
+
+  :is(.lt-skel, :has(> .lt-skel)):nth-child(n + 6) {
+    --lt-wave: 5;
   }
 }
 
-@keyframes lt-skel-sweep {
-  to {
-    transform: translateX(100%);
+@keyframes lt-skel-wave {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.62;
   }
 }
 
@@ -1652,14 +1670,15 @@ p.lt-note {
 }
 
 .lt-loop-mark {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1.5rem;
+  height: 1.25rem;
   flex: none;
+  overflow: visible;
 }
 
-.lt-loop-mark circle {
+.lt-loop-mark path {
   fill: none;
-  stroke-width: 9;
+  stroke-width: 2.6;
 }
 
 .lt-loop-track {
@@ -1669,6 +1688,103 @@ p.lt-note {
 .lt-loop-run {
   stroke: var(--lt-ink);
   stroke-linecap: round;
+}
+
+.lt-loop-eyes {
+  fill: var(--lt-ink);
+}
+
+/* The line gets longer as it speeds up over his head and shorter as it lands. His eyes follow it. */
+@media (prefers-reduced-motion: no-preference) {
+  .lt-loop-run {
+    stroke-dasharray: 22 78;
+    animation: lt-loopy-run 1.7s linear infinite;
+  }
+
+  .lt-loop-eyes {
+    animation: lt-loopy-look 1.7s linear infinite;
+  }
+}
+
+@keyframes lt-loopy-run {
+  0% {
+    stroke-dasharray: 34 66;
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.3, 0.5, 0.6, 1);
+  }
+  55% {
+    stroke-dasharray: 14 86;
+    stroke-dashoffset: -62;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.6);
+  }
+  100% {
+    stroke-dasharray: 34 66;
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes lt-loopy-look {
+  0%,
+  100% {
+    transform: translate(1px, -2px);
+  }
+  20% {
+    transform: translate(3px, 0);
+  }
+  42% {
+    transform: translate(1px, 2px);
+  }
+  68% {
+    transform: translate(-3px, 0.6px);
+  }
+}
+
+/* One of the cast runs on the spot while a model works, and the floor goes by under her. */
+.lt-runner {
+  --stand: 6rem;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 12rem);
+  height: calc(var(--stand) * 1.15);
+}
+
+.lt-runner > .lt-chibi {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 0;
+  height: 0;
+  font-size: var(--stand);
+  pointer-events: none;
+}
+
+.lt-runner canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+}
+
+.lt-runner-floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--lt-mark) 0 1.25rem, transparent 1.25rem 2.25rem, var(--lt-mark) 2.25rem 2.75rem, transparent 2.75rem 4rem);
+  background-size: 4rem 2px;
+  mask-image: linear-gradient(90deg, transparent, #000 25% 75%, transparent);
+  opacity: 0;
+}
+
+.lt-runner[data-live] .lt-runner-floor {
+  opacity: 1;
+  animation: lt-runner-floor calc(4rem / var(--pace, 1px) * 1s) linear infinite;
+}
+
+@keyframes lt-runner-floor {
+  to {
+    background-position: -4rem 0;
+  }
 }
 
 /*
@@ -5356,7 +5472,7 @@ img.lt-mono-mark {
   padding: var(--lt-space-4);
 }
 
-/* Three panels with a slow shimmer while the sheet renders. */
+/* Three panels with the wave of the skeletons while the sheet renders. */
 .lt-cast-sheet-ghost {
   display: flex;
   gap: 4px;
@@ -5376,15 +5492,17 @@ img.lt-mono-mark {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 20%, color-mix(in oklab, var(--lt-muted) 60%, transparent) 50%, transparent 80%);
-  transform: translateX(-100%);
-  animation: lt-cast-shimmer 1.4s var(--lt-ease-move) infinite;
+  background: var(--lt-bg);
+  opacity: 0;
+  animation: lt-skel-wave 2s ease-in-out infinite;
 }
 
-@keyframes lt-cast-shimmer {
-  to {
-    transform: translateX(100%);
-  }
+.lt-cast-sheet-ghost > :nth-child(2)::after {
+  animation-delay: 160ms;
+}
+
+.lt-cast-sheet-ghost > :nth-child(3)::after {
+  animation-delay: 320ms;
 }
 
 .lt-cast-sheet-body {

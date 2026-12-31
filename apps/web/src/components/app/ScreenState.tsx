@@ -11,6 +11,9 @@ import type { Mood } from '../../lib/blob';
 import Mascot from './Mascot';
 import type { EmptyMedia } from '../../data/toolMedia';
 import { reducedMotion } from './media';
+import { REST, outline } from '../../lib/logo/shape';
+
+const LOOPY = outline(REST);
 
 /**
  * A sentence that is announced rather than merely present: the region is committed empty and the
@@ -32,16 +35,18 @@ function Announced({ children }: { readonly children: string }) {
 }
 
 /**
- * The loop, as a progress mark for longer waits (re-reading a website, contacting ViceVox).
- *
- * Animated by `.lt-loop-path` in `global.css` with `--lt-loop-cycle`. Radius 42 gives a
- * circumference of 264 against the keyframes' 268, so the dash completes one lap per cycle.
+ * Loopy, as a mark for longer waits (re-reading a website, contacting ViceVox): a line runs round his outline
+ * and his eyes go with it. The motion is in `app-screen.css`.
  */
 export function LoopMark() {
   return (
-    <svg className="lt-loop-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
-      <circle className="lt-loop-track" cx="48" cy="48" r="42" />
-      <circle className="lt-loop-run lt-loop-path" cx="48" cy="48" r="42" />
+    <svg className="lt-loop-mark" viewBox="-1 1.8 34 28.4" aria-hidden="true" focusable="false">
+      <path className="lt-loop-track" d={LOOPY} pathLength={100} />
+      <path className="lt-loop-run" d={LOOPY} pathLength={100} />
+      <g className="lt-loop-eyes">
+        <ellipse cx="12.4" cy="15.6" rx="2" ry="2.8" />
+        <ellipse cx="21.2" cy="15.6" rx="2" ry="2.8" />
+      </g>
     </svg>
   );
 }

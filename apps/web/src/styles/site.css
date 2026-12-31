@@ -114,7 +114,8 @@
   aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: var(--lt-radius);
-  background: var(--lt-surface);
+  /* The colours of its poster, until the poster is there. */
+  background: linear-gradient(var(--tones, var(--lt-surface), var(--lt-surface)));
   isolation: isolate;
 }
 
@@ -145,8 +146,42 @@
   opacity: 1;
 }
 
+/* A poster comes out of its colours when it is there (`lib/landing/develop.ts`). */
+@media (prefers-reduced-motion: no-preference) {
+  .lt-tile > img {
+    transition:
+      opacity 520ms var(--lt-ease-enter),
+      scale 900ms var(--lt-ease-enter);
+  }
+
+  .lt-tile > img[data-wait] {
+    opacity: 0;
+    scale: 1.06;
+    transition: none;
+  }
+
+  /* A soft light goes over a tile that waits. */
+  .lt-tile:has(> img[data-wait])::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.18) 50%, transparent 70%);
+    animation: lt-tile-wait 1.9s ease-in-out infinite;
+  }
+}
+
+@keyframes lt-tile-wait {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lt-tile > img,
+  .lt-tile > img:not([data-wait]),
   .lt-tile > .lt-screen,
   .lt-tile > video {
     transition:
@@ -684,20 +719,6 @@
   pointer-events: none;
 }
 
-/* A copy of the commands on its way into a hood. */
-.lt-hosting .lt-code-copy {
-  position: absolute;
-  z-index: 6;
-  margin: 0;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  background: #333333;
-  color: #ffffff;
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  pointer-events: none;
-}
-
 /* ── sound: a speaker on clips that have sound ───────────────────────────── */
 
 .lt-tile[data-sound-host] {
@@ -718,6 +739,34 @@
   background: rgb(0 0 0 / 0.6);
   color: #ffffff;
   cursor: pointer;
+}
+
+/* A ring runs round the speaker while its sound loads. It waits a moment, so a fast one never flashes. */
+@media (prefers-reduced-motion: no-preference) {
+  .lt-tile[data-buffering] > .lt-tile-sound::before,
+  .lt-feed:has([data-buffering]) [data-feed-sound]::before {
+    content: '';
+    position: absolute;
+    inset: 0.1875rem;
+    border-radius: 50%;
+    background: conic-gradient(from 0turn, transparent 25%, currentColor);
+    mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+    animation:
+      lt-ring 0.9s linear infinite,
+      lt-ring-in 200ms 220ms linear backwards;
+  }
+}
+
+@keyframes lt-ring {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes lt-ring-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .lt-tile-sound .lt-sound-on,
@@ -758,4 +807,37 @@ html:not(.lt-js) [data-feed-pause] {
 /* A tile with a speaker keeps its caption clear of it. */
 .lt-tile[data-sound-host] figcaption {
   padding-right: 3.75rem;
+}
+
+/* ── from page to page: the header stays and the page goes over into the next one ── */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .lt-nav {
+    view-transition-name: lt-nav;
+  }
+
+  ::view-transition-old(root) {
+    animation: 130ms var(--lt-ease-exit) both lt-page-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 320ms var(--lt-ease-enter) both lt-page-in;
+  }
+}
+
+@keyframes lt-page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lt-page-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
 }

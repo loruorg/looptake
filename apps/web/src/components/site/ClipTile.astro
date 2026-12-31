@@ -6,6 +6,7 @@
  * `lib/landing/sound.ts` the sound.
  */
 import type { ShowcaseClip } from '../../data/showcase';
+import { TONES } from '../../data/tones.gen';
 
 interface Props {
   clip: Pick<ShowcaseClip, 'slug' | 'title' | 'hook' | 'thumb' | 'preview' | 'video' | 'aspect' | 'silent'>;
@@ -34,6 +35,8 @@ interface Props {
 
 const { clip, label, title = clip.title, meta, href, play = 'view', eager = false, priority = false, copy = false, sound = false, soundLabel = 'Sound', name = clip.title } = Astro.props;
 const audible = sound && !clip.silent;
+/** The colours of its poster, from top to bottom, until the poster is there. */
+const tones = TONES[clip.slug]?.split(' ').join(', ');
 ---
 
 <figure
@@ -45,6 +48,7 @@ const audible = sound && !clip.silent;
   data-clip={clip.slug}
   data-sound-host={audible ? '' : undefined}
   data-title={audible ? name : undefined}
+  style={tones && `--tones: ${tones}`}
   aria-hidden={copy ? 'true' : undefined}>
   <img src={clip.thumb} alt={clip.hook} width="360" height={clip.aspect === '16:9' ? 203 : clip.aspect === '1:1' ? 360 : 640} loading={eager || priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
   <video
