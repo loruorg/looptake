@@ -4,7 +4,7 @@
  * logo is: only his outline and his face show the turn. With no turn and no stretch the picture is the
  * flat mark.
  */
-import { EYE, FACE, FLOOR, HEIGHT, MID, MOUTH, TILT, solid } from './shape';
+import { EYE, FACE, FLOOR, HEIGHT, JELLY, MID, MOUTH, TILT, solid } from './shape';
 
 export interface Look {
   /** The middle of the floor, in CSS pixels of the canvas, and pixels per unit of the 32 unit drawing. */
@@ -14,56 +14,41 @@ export interface Look {
   /** Radians. */
   yaw: number;
   pitch: number;
-  roll: number;
-  wide: number;
   tall: number;
-  /** Sideways lean of the top. */
-  lean: number;
   /** The jelly: where it is in its loop (radians) and how much of it shows. */
   phase: number;
   live: number;
-  /** 0 open, 1 shut. */
+  /** 0 open, 1 shut: both eyes, and the right one alone. */
   blink: number;
+  wink: number;
   smile: number;
   gazeX: number;
   gazeY: number;
-  /** Turns both eyes in. */
-  cross: number;
-  /** How far the crown sinks, in units, and where. */
-  dent: number;
-  dentX: number;
 }
 
 export const FLAT: Look = {
-  x: 0, y: 0, scale: 1, yaw: 0, pitch: 0, roll: 0, wide: 1, tall: 1, lean: 0, phase: 0, live: 0,
-  blink: 0, smile: 0, gazeX: 0, gazeY: 0, cross: 0, dent: 0, dentX: 0,
+  x: 0, y: 0, scale: 1, yaw: 0, pitch: 0, tall: 1, phase: 0, live: 0,
+  blink: 0, wink: 0, smile: 0, gazeX: 0, gazeY: 0,
 };
 
 const VERTEX = `attribute vec3 at; attribute vec3 away;
-uniform vec3 place; uniform vec3 turn; uniform vec4 body; uniform vec3 crown; uniform vec2 room;
+uniform vec3 place; uniform vec2 turn; uniform vec3 body; uniform vec2 room;
 varying vec3 normal; varying vec2 rest; varying float front;
 void main() {
   rest = at.xy; front = at.z;
   float up = clamp((${FLOOR.toFixed(2)} - at.y) / ${HEIGHT.toFixed(2)}, 0.0, 1.0);
   vec2 mid = vec2(${MID[0].toFixed(2)}, ${MID[1].toFixed(2)});
-  float wave = sin(2.0 * atan(at.y - mid.y, at.x - mid.x) - body.z) * 0.035 * body.w * clamp((${FLOOR.toFixed(2)} - at.y) / 5.0, 0.0, 1.0);
+  float wave = sin(2.0 * atan(at.y - mid.y, at.x - mid.x) - body.y) * ${JELLY.wave.toFixed(3)} * body.z * clamp((${FLOOR.toFixed(2)} - at.y) / 5.0, 0.0, 1.0);
   vec2 q = mid + (at.xy - mid) * (1.0 + wave);
-  float breath = sin(2.0 * body.z) * 0.03 * body.w;
+  float breath = sin(2.0 * body.y) * ${JELLY.breath.toFixed(3)} * body.z;
   vec3 p = vec3((q.x - mid.x) * (1.0 - 0.6 * breath), (q.y - ${FLOOR.toFixed(2)}) * (1.0 + breath), at.z);
-  p.x += 1.1 * body.w * up * up * cos(body.z - 0.63 * up);
-  // Not pow(): it is undefined below zero, and some browsers then lose the left half of him.
-  float far = (p.x - crown.y) / 6.0;
-  float near = exp(-far * far);
-  p.y += crown.x * near * smoothstep(0.45, 1.0, up);
-  p *= vec3(body.x, body.y, body.x);
-  p.x += crown.z * -p.y;
+  p.x += ${JELLY.sway.toFixed(2)} * body.z * up * up * cos(body.y - 0.63 * up);
+  p.y *= body.x;
   vec3 n = away;
   float c = cos(turn.x); float s = sin(turn.x);
   p.xz = vec2(p.x * c + p.z * s, p.z * c - p.x * s); n.xz = vec2(n.x * c + n.z * s, n.z * c - n.x * s);
   c = cos(turn.y); s = sin(turn.y); p.y += 12.0;
   p.yz = vec2(p.y * c - p.z * s, p.z * c + p.y * s); n.yz = vec2(n.y * c - n.z * s, n.z * c + n.y * s); p.y -= 12.0;
-  c = cos(turn.z); s = sin(turn.z);
-  p.xy = vec2(p.x * c - p.y * s, p.x * s + p.y * c); n.xy = vec2(n.x * c - n.y * s, n.x * s + n.y * c);
   normal = n;
   vec2 on = place.xy + p.xy * place.z;
   gl_Position = vec4(on.x / room.x * 2.0 - 1.0, 1.0 - on.y / room.y * 2.0, -p.z / 60.0, 1.0);
@@ -72,7 +57,7 @@ void main() {
 const n = (value: number) => value.toFixed(3);
 const FRAGMENT = `precision highp float;
 varying vec3 normal; varying vec2 rest; varying float front;
-uniform vec3 ink; uniform vec3 paper; uniform vec4 eyes; uniform vec3 mood; uniform float unit;
+uniform vec3 ink; uniform vec3 paper; uniform vec4 eyes; uniform vec2 mood; uniform float unit;
 float bend(vec2 p, vec2 a, vec2 b, vec2 c) {
   float best = 1e3; vec2 last = a;
   for (int i = 1; i <= 14; i++) {
@@ -93,15 +78,13 @@ void main() {
     float face = 0.0;
     for (int side = -1; side <= 1; side += 2) {
       float w = float(side);
-      vec2 e = p - vec2(w * ${n(EYE.x)}, ${n(EYE.y)}) - eyes.xy - vec2(-w * eyes.w, 0.0);
-      vec2 r = vec2(${n(EYE.rx)}, ${n(EYE.ry)} * (1.0 - 0.9 * eyes.z)); e.y -= 0.4 * eyes.z;
+      vec2 e = p - vec2(w * ${n(EYE.x)}, ${n(EYE.y)}) - eyes.xy;
+      float shut = side > 0 ? max(eyes.z, eyes.w) : eyes.z;
+      vec2 r = vec2(${n(EYE.rx)}, ${n(EYE.ry)} * (1.0 - 0.9 * shut)); e.y -= 0.4 * shut;
       float d = length(e / r); float g = length(e / (r * r));
-      face = max(face, cover(g > 0.0 ? d * (d - 1.0) / g : -1.0) * (1.0 - mood.x));
-      vec2 h = p - eyes.xy;
-      float arc = bend(h, vec2(w * 5.9, -2.4), vec2(w * 4.3, -5.4), vec2(w * 2.7, -2.4)) - 0.85;
-      face = max(face, cover(arc) * mood.x);
+      face = max(face, cover(g > 0.0 ? d * (d - 1.0) / g : -1.0));
     }
-    vec2 m = p - eyes.xy * 0.35; m.y -= ${n(MOUTH.from[1])}; m.y /= 1.0 + mood.y; m.y += ${n(MOUTH.from[1])}; m.x /= 1.0 + mood.z;
+    vec2 m = p - eyes.xy * 0.35; m.y -= ${n(MOUTH.from[1])}; m.y /= 1.0 + mood.x; m.y += ${n(MOUTH.from[1])}; m.x /= 1.0 + mood.y;
     face = max(face, cover(bend(m, vec2(${MOUTH.from.map(n).join(', ')}), vec2(${MOUTH.by.map(n).join(', ')}), vec2(${MOUTH.to.map(n).join(', ')})) - ${n(MOUTH.width / 2)}));
     // The face goes before it reaches the edge, or white on a white page looks like a bite out of him.
     colour = mix(colour, paper, face * smoothstep(0.1, 0.42, up.z));
@@ -201,11 +184,10 @@ export class Mark {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     this.set('place', look.x, look.y, look.scale);
-    this.set('turn', look.yaw, look.pitch, look.roll);
-    this.set('body', look.wide, look.tall, look.phase, look.live);
-    this.set('crown', look.dent, look.dentX, look.lean);
-    this.set('eyes', look.gazeX, look.gazeY, look.blink, look.cross);
-    this.set('mood', look.smile, look.smile * 0.3, look.smile * 0.12);
+    this.set('turn', look.yaw, look.pitch);
+    this.set('body', look.tall, look.phase, look.live);
+    this.set('eyes', look.gazeX, look.gazeY, look.blink, look.wink);
+    this.set('mood', look.smile * 0.2, look.smile * 0.06);
     this.set('unit', 1 / (look.scale * this.density));
     gl.drawElements(gl.TRIANGLES, this.count, gl.UNSIGNED_SHORT, 0);
   }

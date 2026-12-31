@@ -5,42 +5,35 @@
  * The body loops every 8s: it breathes twice, its top sways and lags the middle like jelly, and
  * a slow wave runs round the outline. Body and face are SMIL on one clock, so the face rides the
  * body exactly. The eyes run on their own 10s CSS cycle: blinks, and a glance at the name where
- * the eyes lead and the face follows. Hover stretches it up, hover and keyboard focus make it
- * smile, press squashes it, and reduced motion shows the rest pose.
+ * the eyes lead and the face follows. On hover and keyboard focus it winks and its smile widens, press
+ * makes it duck a little, and reduced motion shows the rest pose. It never gets bigger.
  *
  * The keyframes are computed here at build time and ship as static markup. The outline is in
  * `lib/logo/shape.ts`; with a script, a solid Loopy of the same outline takes over (`lib/logo`).
  */
-import { FACE, FLOOR, HEIGHT, MID, REST, type Pt } from '../lib/logo/shape';
+import { FACE, FLOOR, HEIGHT, JELLY, MID, REST, outline, pt, type Pt } from '../lib/logo/shape';
 
 const LOOP_S = 8;
 /** Sampled phases per loop; the morph is linear between them. */
 const FRAMES = 24;
-/** Squash and stretch, as a fraction of height, twice per loop. */
-const BREATH = 0.03;
-/** Sway of the top in viewBox units, and how far behind the middle it runs, in loops. */
-const SWAY = 1.1;
+/** How far the top runs behind the middle, in loops. */
 const LAG = 0.1;
-/** The wave round the outline, as a fraction of radius. */
-const WAVE = 0.035;
 
 const TAU = Math.PI * 2;
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
-const num = (n: number) => String(Math.round(n * 10) / 10).replace(/^(-?)0\./, '$1.');
-const pt = ([x, y]: Pt) => `${num(x)} ${num(y)}`;
 
 /** Where a point of the rest body is at loop phase `th`. The floor stays put. */
 function deform([x, y]: Pt, th: number, wave = true): Pt {
   const up = clamp((FLOOR - y) / HEIGHT, 0, 1);
   if (wave) {
-    const w = Math.sin(2 * Math.atan2(y - MID[1], x - MID[0]) - th) * WAVE * clamp((FLOOR - y) / 5, 0, 1);
+    const w = Math.sin(2 * Math.atan2(y - MID[1], x - MID[0]) - th) * JELLY.wave * clamp((FLOOR - y) / 5, 0, 1);
     x = MID[0] + (x - MID[0]) * (1 + w);
     y = MID[1] + (y - MID[1]) * (1 + w);
   }
-  const b = Math.sin(2 * th) * BREATH;
+  const b = Math.sin(2 * th) * JELLY.breath;
   x = MID[0] + (x - MID[0]) * (1 - 0.6 * b);
   y = FLOOR - (FLOOR - y) * (1 + b);
-  return [x + SWAY * up * up * Math.cos(th - TAU * LAG * up), y];
+  return [x + JELLY.sway * up * up * Math.cos(th - TAU * LAG * up), y];
 }
 
 /** The body at phase `th`. Each anchor's handles move with the anchor's local Jacobian, so the outline stays smooth. */
@@ -64,12 +57,6 @@ function body(th: number): string {
   }
   out[12] = out[0];
   return outline(out);
-}
-
-function outline(p: readonly Pt[]): string {
-  let d = `M${pt(p[0])}`;
-  for (let i = 1; i < p.length; i += 3) d += `C${pt(p[i])} ${pt(p[i + 1])} ${pt(p[i + 2])}`;
-  return `${d}Z`;
 }
 
 /** The face's offset at phase `th`: it rides the breath and the sway. */
@@ -105,10 +92,9 @@ const dur = `${LOOP_S}s`;
               <g class="lt-mark-open">
                 <g class="lt-mark-blink">
                   <ellipse cx="-4.3" cy="-3.2" rx="1.7" ry="2.6"></ellipse>
-                  <ellipse cx="4.3" cy="-3.2" rx="1.7" ry="2.6"></ellipse>
+                  <ellipse class="lt-mark-wink" cx="4.3" cy="-3.2" rx="1.7" ry="2.6"></ellipse>
                 </g>
               </g>
-              <path class="lt-mark-happy" d="M-5.9-2.4Q-4.3-5.4-2.7-2.4M2.7-2.4Q4.3-5.4 5.9-2.4"></path>
             </g>
           </g>
         </g>
@@ -150,64 +136,43 @@ const dur = `${LOOP_S}s`;
     stroke: var(--lt-blob-face, #fff);
     stroke-linecap: round;
   }
-  .lt-mark-mouth,
-  .lt-mark-happy {
-    fill: none;
-  }
   .lt-mark-mouth {
+    fill: none;
     stroke-width: 2.2;
-  }
-  .lt-mark-happy {
-    stroke-width: 1.7;
   }
   .lt-mark-open {
     stroke: none;
   }
 
-  /* Hover and press move the whole body, anchored on the floor. */
+  /* A press ducks the body, anchored on the floor. Nothing makes it bigger. */
   .lt-mark-pose {
     transform-origin: 16px 28.1px;
-    transition: transform var(--lt-dur-spring) var(--lt-ease-spring);
-  }
-  .lt-mark-mouth,
-  .lt-mark-open,
-  .lt-mark-happy {
-    transform-box: fill-box;
-    transition:
-      transform var(--lt-dur-ui) var(--lt-ease-enter),
-      opacity var(--lt-dur-fast) var(--lt-ease-enter);
+    transition: transform var(--lt-dur-ui) var(--lt-ease-enter);
   }
   .lt-mark-mouth {
+    transform-box: fill-box;
     transform-origin: 50% 0;
+    transition: transform var(--lt-dur-spring) var(--lt-ease-enter);
   }
-  .lt-mark-open,
-  .lt-mark-happy {
-    transform-origin: 50% 70%;
-  }
-  .lt-mark-happy {
-    opacity: 0;
-    transform: scaleY(0.3);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    :global(a:hover) .lt-mark-pose {
-      transform: scale(0.95, 1.07);
-    }
+  .lt-mark-wink {
+    transform-box: fill-box;
+    transform-origin: 50% 65%;
   }
   :global(a:active) .lt-mark-pose {
-    transform: scale(1.07, 0.9);
+    transform: scale(1, 0.95);
     transition-duration: var(--lt-dur-fast);
-    transition-timing-function: var(--lt-ease-enter);
-  }
-  :global(a:is(:hover, :focus-visible)) .lt-mark-open {
-    opacity: 0;
-    transform: scaleY(0.2);
-  }
-  :global(a:is(:hover, :focus-visible)) .lt-mark-happy {
-    opacity: 1;
-    transform: none;
   }
   :global(a:is(:hover, :focus-visible)) .lt-mark-mouth {
-    transform: scale(1.12, 1.3);
+    transform: scale(1.06, 1.2);
+  }
+  :global(a:is(:hover, :focus-visible)) .lt-mark-wink {
+    animation: lt-mark-wink 420ms 140ms var(--lt-ease-move);
+  }
+  @keyframes lt-mark-wink {
+    35%,
+    60% {
+      transform: scaleY(0.1);
+    }
   }
 
   /*
@@ -302,11 +267,10 @@ const dur = `${LOOP_S}s`;
     }
     .lt-mark-blink,
     .lt-mark-eyes,
-    .lt-mark-look {
+    .lt-mark-look,
+    :global(a:is(:hover, :focus-visible)) .lt-mark-wink {
       animation: none;
     }
-    .lt-mark-pose,
-    :global(a:hover) .lt-mark-pose,
     :global(a:active) .lt-mark-pose {
       transform: none;
     }

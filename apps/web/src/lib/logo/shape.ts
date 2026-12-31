@@ -16,6 +16,22 @@ export const FLOOR = 28.1;
 export const MID: Pt = [16, 16.6];
 export const HEIGHT = FLOOR - 3.8;
 
+/**
+ * How much the resting body moves: the breath as a part of its height, the sway of the top in units, and
+ * the wave round the outline as a part of the radius. Small enough that he never looks bigger than the logo.
+ */
+export const JELLY = { breath: 0.018, sway: 0.7, wave: 0.02 } as const;
+
+const num = (n: number) => String(Math.round(n * 10) / 10).replace(/^(-?)0\./, '$1.');
+export const pt = ([x, y]: Pt): string => `${num(x)} ${num(y)}`;
+
+/** The path of an outline: a move, then cubics. */
+export function outline(points: readonly Pt[]): string {
+  let d = `M${pt(points[0])}`;
+  for (let i = 1; i < points.length; i += 3) d += `C${pt(points[i])} ${pt(points[i + 1])} ${pt(points[i + 2])}`;
+  return `${d}Z`;
+}
+
 /** The face: where it sits, its tilt in degrees, the eyes and the mouth in its own space. */
 export const FACE: Pt = [19.4, 14.6];
 export const TILT = -10;
