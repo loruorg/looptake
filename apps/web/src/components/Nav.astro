@@ -410,8 +410,33 @@ const drawer = [
       gap: var(--lt-space-2);
     }
     .lt-nav-actions .lt-btn-primary {
+      flex: none;
       padding-inline: var(--lt-space-3);
       font-size: var(--lt-step-label);
+    }
+    .lt-nav-actions {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    /* The star count wraps to a hidden second line when the label leaves it no room. */
+    .lt-nav-actions .lt-nav-github {
+      flex: 0 1 auto;
+      flex-wrap: wrap;
+      min-width: 2.75rem;
+      height: var(--lt-control-h);
+      padding-inline: var(--lt-space-2);
+      overflow: hidden;
+    }
+    .lt-nav-github > :global(svg),
+    .lt-nav-github > .lt-nav-stars {
+      height: 100%;
+    }
+  }
+
+  /* The footer has the link too. */
+  @media (max-width: 23rem) {
+    .lt-nav-actions .lt-nav-github {
+      display: none;
     }
   }
 
