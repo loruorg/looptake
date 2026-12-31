@@ -131,11 +131,6 @@ pub async fn create(
         // The same answer as a wrong password at sign-in.
         return Err(ApiError::Unauthorized);
     }
-    if !common::allowance(&state, auth.team).await?.features().api {
-        return Err(ApiError::Conflict(
-            "API keys come with a paid plan. Choose one in Settings, Plan & billing.",
-        ));
-    }
 
     let name = common::required_text(
         body.name.as_deref(),
@@ -272,18 +267,17 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn a_free_team_cannot_create_a_key() {
+    async fn a_free_team_can_create_a_key() {
         let harness = Harness::new().await;
         harness.store.drop_subscription(harness.team);
-        let refused = harness
+        let created = harness
             .post_as_session(
                 &harness.session,
                 "/api/session/api-keys",
                 serde_json::json!({ "password": harness.password.clone(), "name": "CI", "scopes": ["posts:read"] }),
             )
             .await;
-        assert_eq!(refused.status, 409, "{}", refused.text());
-        assert!(refused.text().contains("paid plan"), "{}", refused.text());
+        assert_eq!(created.status, 201, "{}", created.text());
     }
 
     #[tokio::test]

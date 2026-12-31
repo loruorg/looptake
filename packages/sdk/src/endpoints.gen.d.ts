@@ -125,6 +125,7 @@ export type MeGetResponse = {
   team: {
     id: string;
     name: string;
+    emailVerified: boolean;
   };
   usage: {
     billing: string;

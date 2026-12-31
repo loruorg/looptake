@@ -60,7 +60,7 @@ export const INTEGRATIONS: readonly Integration[] = [
       },
       {
         title: 'Create an API key',
-        body: 'In Looptake, open Settings, then Developers. Give the key generations:read, generations:write and assets:write. The trigger also needs webhooks:write. Keys come with [your own server](/developers/docs/self-host) and with every [paid plan](/pricing).',
+        body: 'In Looptake, open Settings, then Developers. Give the key generations:read, generations:write and assets:write. The trigger also needs webhooks:write. Keys come with [your own server](/developers/docs/self-host) and with every [plan](/pricing) of Looptake Cloud, also Free.',
       },
       {
         title: 'Add the credential',
@@ -141,7 +141,7 @@ export const INTEGRATIONS: readonly Integration[] = [
       },
       {
         title: 'Create an API key',
-        body: 'In Looptake, open Settings, then Developers. Keys come with [your own server](/developers/docs/self-host) and with every [paid plan](/pricing).',
+        body: 'In Looptake, open Settings, then Developers. Keys come with [your own server](/developers/docs/self-host) and with every [plan](/pricing) of Looptake Cloud, also Free.',
       },
       {
         title: 'Enter the key',
@@ -203,7 +203,7 @@ export const INTEGRATIONS: readonly Integration[] = [
       },
       {
         title: 'Create an API key',
-        body: 'In Looptake, open Settings, then Developers. Give the key generations:read, generations:write and assets:write. The trigger also needs webhooks:write. Keys come with [your own server](/developers/docs/self-host) and with every [paid plan](/pricing).',
+        body: 'In Looptake, open Settings, then Developers. Give the key generations:read, generations:write and assets:write. The trigger also needs webhooks:write. Keys come with [your own server](/developers/docs/self-host) and with every [plan](/pricing) of Looptake Cloud, also Free.',
       },
       {
         title: 'Connect',
@@ -272,7 +272,7 @@ export const INTEGRATIONS: readonly Integration[] = [
       },
       {
         title: 'Create an API key',
-        body: 'In Looptake, open Settings, then Developers. Give the key generations:read and generations:write. Keys come with [your own server](/developers/docs/self-host) and with every [paid plan](/pricing).',
+        body: 'In Looptake, open Settings, then Developers. Give the key generations:read and generations:write. Keys come with [your own server](/developers/docs/self-host) and with every [plan](/pricing) of Looptake Cloud, also Free.',
       },
       {
         title: 'Authorize',

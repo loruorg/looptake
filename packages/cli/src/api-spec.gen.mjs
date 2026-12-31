@@ -7,11 +7,11 @@
 //
 //     node packages/cli/scripts/generate-api-spec.mjs
 //
-// Source sha256: ef254945d52fcc6aee60ce5ae049b6cb370bbd5bedf7534b81129555b951df3b
+// Source sha256: c113576fd6cce282b6e1a56f809a0571839bf19be8352b920127dbb69eb51a3e
 // The helpers at the bottom are the registry's own functions with types erased.
 
 /** sha256 over the TypeScript sources this file was generated from. */
-export const SOURCE_DIGEST = "ef254945d52fcc6aee60ce5ae049b6cb370bbd5bedf7534b81129555b951df3b";
+export const SOURCE_DIGEST = "c113576fd6cce282b6e1a56f809a0571839bf19be8352b920127dbb69eb51a3e";
 
 export const API_BASE = "https://looptake.com/api/v1";
 
@@ -549,7 +549,8 @@ export const ENDPOINTS = [
         "data": {
           "team": {
             "id": "e7293116-fd57-4456-8da0-032f4976145f",
-            "name": "Northwind Labs"
+            "name": "Northwind Labs",
+            "emailVerified": true
           },
           "usage": {
             "billing": "plans",
@@ -624,6 +625,7 @@ export const ENDPOINTS = [
     },
     "notes": [
       "The key secret is never returned.",
+      "team.emailVerified is false until an owner opens the link in the confirmation email. Each call that starts paid work answers 403 email_unverified until then. It is always true on a self-hosted server without billing.",
       "usage is the same summary as GET /usage, without the estimates. With billing off (a self-hosted instance) plan is null and costUsd is what the team's keys spent this month.",
       "quotas.metrics has one row per monthly quota. The quotas are the same for every team. limit and remaining are null when the line is unlimited. These counters decide 429 quota_exceeded."
     ]

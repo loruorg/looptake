@@ -2,15 +2,27 @@ Looptake makes AI videos: one clip, or a whole production with a script, a cast,
 
 ## What only a person does
 
-- Makes the account on Looptake Cloud, at https://looptake.com/app/sign-up, and confirms the email address.
-- Chooses a plan and pays for it. API keys come with every paid plan and every self-hosted server. The Free plan has no API keys, but you can use it through the hosted MCP server: the person signs in once in the browser.
-- Makes the API key in Settings > Developers (https://looptake.com/app/settings/developers). The key is shown once. To make and download videos it needs the scopes `generations:read`, `generations:write` and `content:write`. To post it also needs `accounts:read`, `posts:read` and `posts:write`.
+- Confirms the email address of an account on Looptake Cloud, with the link that Looptake sends. Before that, the key works but no job that takes credits starts.
+- Chooses a paid plan and pays for it. The Free plan has API keys and needs no card.
 - Connects ViceVox, which does the posting, on the Accounts page.
 - Agrees to each publish, and to the credits of a large job.
 
 ## Set up
 
-Put the key in the environment, then check what is missing:
+### With no account yet
+
+You can make the account and its key without a browser. Ask the user which email address to use, and tell them that an account accepts the terms at https://looptake.com/terms.
+
+```sh
+npx looptake signup --email you@example.com
+npx looptake check
+```
+
+`signup` stores the key on this machine, and writes the password for the web app to a file. Tell the user where that file is, and ask them to open the link in the email from Looptake. `check` says if the address is confirmed.
+
+### With an account
+
+The user makes a key in Settings > Developers (https://looptake.com/app/settings/developers). It is shown once. To make and download videos it needs the scopes `generations:read`, `generations:write` and `content:write`. To post it also needs `accounts:read`, `posts:read` and `posts:write`. Put it in the environment, then check what is missing:
 
 ```sh
 export LOOPTAKE_API_KEY=lt_live_...
@@ -94,7 +106,7 @@ A draft stays in Looptake until `posts publish`. Run that only after the user ag
 
 ## MCP
 
-The hosted server needs no key. The user signs in with a browser, on every plan:
+The hosted server needs no key. The user signs in with a browser:
 
 ```sh
 claude mcp add --transport http looptake https://looptake.com/mcp

@@ -47,6 +47,8 @@ pub async fn show(State(state): State<AppState>, auth: Auth) -> Result<Response,
         "team": {
             "id": team.id,
             "name": team.name,
+            // False means that every paid call answers `email_unverified`.
+            "emailVerified": crate::extract::has_verified_owner(&state, auth.team).await?,
         },
         // The plan and the period's usage, as `GET /usage` reports them.
         "usage": view::usage_summary(&allowance, &reading),
@@ -120,6 +122,52 @@ mod tests {
         // The whole key must not appear anywhere in the body.
         let body = response.text();
         assert!(!body.contains(&harness.key), "the key was echoed back");
+    }
+
+    #[tokio::test]
+    async fn a_key_of_an_unconfirmed_account_works_and_says_so() {
+        // An agent signs up and mints a key alone. Paid work waits for the person's email link.
+        let harness = Harness::new().await;
+        let password = "correct horse battery staple";
+        let signed_up = harness
+            .post_anonymous(
+                "/api/session/sign-up",
+                serde_json::json!({ "email": "agent-made@example.com", "password": password }),
+            )
+            .await;
+        let session = harness.session_token_from(&signed_up).expect("a session");
+        let made = harness
+            .post_as_session(
+                &session,
+                "/api/session/api-keys",
+                serde_json::json!({
+                    "password": password,
+                    "name": "Looptake CLI",
+                    "scopes": ["generations:read", "generations:write"],
+                }),
+            )
+            .await;
+        assert_eq!(made.status, 201, "{}", made.body());
+        let key = made.data()["key"].as_str().expect("a key").to_owned();
+
+        let me = harness.get_as(&key, "/api/v1/me").await;
+        assert_eq!(me.status, 200, "{}", me.body());
+        assert_eq!(me.data()["team"]["emailVerified"], serde_json::json!(false));
+        assert_eq!(me.data()["usage"]["plan"]["id"], serde_json::json!("free"));
+        let refused = harness
+            .post_as(
+                &key,
+                "/api/v1/videos",
+                serde_json::json!({ "prompt": "Rain" }),
+            )
+            .await;
+        assert_eq!(refused.error_type().as_deref(), Some("email_unverified"));
+
+        let confirmed = harness.get("/api/v1/me").await;
+        assert_eq!(
+            confirmed.data()["team"]["emailVerified"],
+            serde_json::json!(true)
+        );
     }
 
     #[tokio::test]

@@ -585,7 +585,10 @@ pub mod templates {
             &Sender::looptake(),
             "Confirm your email",
             "Confirm your email",
-            &["Confirm this address for your Looptake account.".to_owned()],
+            &[
+                "Confirm this address for your Looptake account.".to_owned(),
+                "If neither you nor your agent made this account, ignore this email.".to_owned(),
+            ],
             Some(("Confirm email", url)),
         )
     }

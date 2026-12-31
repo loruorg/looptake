@@ -418,7 +418,7 @@ export const es: Dict = {
     parallelSeat: 'Trabajos a la vez: {n} por puesto, hasta {max}',
     seats: 'De {min} a {max} puestos',
     features: {
-      free: ['Cada modelo', 'Marca de agua en las exportaciones', 'MCP con tu sesión, sin claves de API'],
+      free: ['Cada modelo', 'Marca de agua en las exportaciones', 'API, MCP y CLI'],
       paid: ['Uso comercial, sin marca de agua', 'API, MCP y CLI', 'Tus propias claves de proveedor', 'Publicación con ViceVox'],
       team: ['Un fondo de créditos compartido', 'Roles y aprobaciones', 'Marca blanca'],
       scale: ['Cola prioritaria', 'Los créditos sin usar del primer mes pasan una vez'],

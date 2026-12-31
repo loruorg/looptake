@@ -1,11 +1,13 @@
 //! Password reset and email verification by link.
 //!
 //! A reset request always answers 202, so the form says nothing about which addresses have
-//! accounts. A reset token works once, for 30 minutes, and signs every session out.
+//! accounts. A reset token works once, for 30 minutes, and signs every session out. On an address
+//! that was never confirmed it also withdraws the keys and the connected apps ([`withdraw_access`]).
 
 use axum::extract::State;
 use axum::response::Response;
 use chrono::Duration;
+use looptake_core::UserId;
 use looptake_providers::email::templates;
 
 use crate::envelope::{accepted, ok};
@@ -89,9 +91,40 @@ pub async fn confirm(
         .ok_or(ApiError::Invalid(
             "This reset link is used or expired. Ask for a new one.",
         ))?;
+    let confirmed = state
+        .store
+        .find_user(user)
+        .await?
+        .is_some_and(|row| row.email_verified_at.is_some());
+    if !confirmed {
+        withdraw_access(&state, user).await?;
+    }
     Ok(ok(
         serde_json::json!({ "reset": true, "userId": user, "next": "/app/sign-in" }),
     ))
+}
+
+/// Revoke every API key and connected app of `user`, in each of their teams.
+///
+/// Anyone can sign up with an address that is not theirs, and a key outlives a password change. The
+/// reset link reached the person who holds the address, so what was made before it is not theirs.
+async fn withdraw_access(state: &AppState, user: UserId) -> Result<(), ApiError> {
+    let now = state.clock.now();
+    for member in state.store.memberships(user).await? {
+        let team = member.team_id;
+        for key in state.store.list_api_keys(team).await? {
+            if key.created_by == Some(user) && key.revoked_at.is_none() {
+                state.store.revoke_api_key(team, key.id, now).await?;
+            }
+        }
+        for app in state.store.oauth_apps(team, user, now).await? {
+            state
+                .store
+                .revoke_oauth_app(team, user, app.client, now)
+                .await?;
+        }
+    }
+    Ok(())
 }
 
 /// Queue a verification email for `user`. Best effort.
@@ -226,6 +259,63 @@ mod tests {
             .post_anonymous("/api/session/password-reset/confirm", confirm)
             .await;
         assert_eq!(replay.status, 400);
+    }
+
+    /// A key of the signed-in person, minted with their password.
+    async fn mint(harness: &Harness, session: &str, password: &str) -> String {
+        let made = harness
+            .post_as_session(
+                session,
+                "/api/session/api-keys",
+                serde_json::json!({ "password": password, "name": "Agent", "scopes": ["posts:read"] }),
+            )
+            .await;
+        assert_eq!(made.status, 201, "{}", made.body());
+        made.data()["key"].as_str().expect("a key").to_owned()
+    }
+
+    async fn reset(harness: &Harness, email: &str) {
+        harness
+            .post_anonymous(
+                "/api/session/password-reset",
+                serde_json::json!({ "email": email }),
+            )
+            .await;
+        let done = harness
+            .post_anonymous(
+                "/api/session/password-reset/confirm",
+                serde_json::json!({ "token": reset_token(harness), "password": "a brand new long password" }),
+            )
+            .await;
+        assert_eq!(done.status, 200, "{}", done.body());
+    }
+
+    #[tokio::test]
+    async fn a_reset_of_an_unconfirmed_address_withdraws_its_keys() {
+        // Somebody signs up with an address that is not theirs and keeps a key. The person who
+        // holds the address takes the account back with a reset.
+        let harness = Harness::new().await;
+        let password = "correct horse battery staple";
+        let signed_up = harness
+            .post_anonymous(
+                "/api/session/sign-up",
+                serde_json::json!({ "email": "victim@example.com", "password": password }),
+            )
+            .await;
+        let session = harness.session_token_from(&signed_up).expect("a session");
+        let key = mint(&harness, &session, password).await;
+        assert_eq!(harness.get_as(&key, "/api/v1/me").await.status, 200);
+
+        reset(&harness, "victim@example.com").await;
+        assert_eq!(harness.get_as(&key, "/api/v1/me").await.status, 401);
+    }
+
+    #[tokio::test]
+    async fn a_reset_of_a_confirmed_address_keeps_its_keys() {
+        let harness = Harness::new().await;
+        let key = mint(&harness, &harness.session, &harness.password).await;
+        reset(&harness, &harness.email).await;
+        assert_eq!(harness.get_as(&key, "/api/v1/me").await.status, 200);
     }
 
     #[tokio::test]

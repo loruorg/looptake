@@ -383,7 +383,7 @@ export const ja: Dict = {
     parallelSeat: '同時ジョブ数：1席あたり{n}、最大{max}',
     seats: '{min}〜{max}席',
     features: {
-      free: ['すべてのモデル', '書き出しに透かし', 'サインインでMCPを利用、APIキーなし'],
+      free: ['すべてのモデル', '書き出しに透かし', 'API、MCP、CLI'],
       paid: ['商用利用可、透かしなし', 'API、MCP、CLI', '自分のプロバイダーキー', 'ViceVoxで投稿'],
       team: ['共有のクレジットプール', 'ロールと承認', 'ホワイトラベル'],
       scale: ['優先キュー', '初月の未使用クレジットを一度だけ繰り越し'],
