@@ -9,8 +9,10 @@ permissions:
   contents: read
 
 concurrency:
+  # Each run waits for its turn. A newer push cancels no run on main.
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  queue: ${{ github.ref == 'refs/heads/main' && 'max' || 'single' }}
 
 env:
   CARGO_TERM_COLOR: always

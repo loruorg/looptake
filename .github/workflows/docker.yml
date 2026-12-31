@@ -9,8 +9,10 @@ permissions:
   contents: read
 
 concurrency:
+  # Each run waits for its turn. A newer push cancels no run on main.
   group: docker-${{ github.ref }}
-  cancel-in-progress: true
+  queue: max
+  cancel-in-progress: false
 
 env:
   IMAGE: loruorg/looptake
