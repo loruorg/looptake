@@ -1,13 +1,15 @@
 /**
  * The features of the studio, tried out on the cast. A camera move flies round Gemini, who is drawn from
- * all sides. An effect hits DeepSeek when its clip passes under her feet. GPT sits on the images that she
- * compares, and pushes the ad into another format. Claude pushes back at every new caption.
+ * all sides. Claude pushes back at every new caption, and an effect hits her other self when its clip passes
+ * under her feet. GPT sits on the images that she compares. DeepSeek and Grok both want the ad.
  */
-import { edgeAt } from '../../cast/actor';
+import { along, edgeAt, lengthOf, takeOf } from '../../cast/actor';
 import type { Effect } from '../../cast/painter';
 import { busy, ease, firstTurn, play, type Cut, type Gag } from '../../cast/director';
-import { FPS, TAKES } from '../../cast/takes.gen';
-import { beats, dip, edges, enter, shove } from './stage';
+import { FPS } from '../../cast/takes.gen';
+import { Resident } from '../../cast/resident';
+import { duet, nowAndThen, scene, type Pair } from '../../cast/scene';
+import { beats, dip, edges, enter, host, shared, shove } from './stage';
 
 export function studio(root: HTMLElement): void {
   const tile = (name: string) => root.querySelector<HTMLElement>(`[data-tile="${name}"]`)!;
@@ -15,7 +17,7 @@ export function studio(root: HTMLElement): void {
   void dub(tile('dub'));
   void compare(tile('compare'));
   void effects(tile('effects'));
-  void ads(tile('ads'));
+  ads(tile('ads'));
 }
 
 const seen = (target: Element) => {
@@ -30,7 +32,7 @@ async function moves(root: HTMLElement): Promise<void> {
   if (!her) return;
   const clips = [...root.querySelectorAll<HTMLElement>('[data-move]')];
   her.hold(true);
-  const seconds = TAKES['gemini-turn'].frames / FPS;
+  const seconds = lengthOf('gemini-turn');
   /** The side that the camera sees, in turns. */
   const look = (turn: number) => her.seek((((turn % 1) + 1) % 1) * seconds);
   let turning = false;
@@ -144,8 +146,8 @@ async function compare(root: HTMLElement): Promise<void> {
   const images = [...grid.querySelectorAll<HTMLElement>(':scope > img')];
   if (!her) return;
   // Only the top row has room above it.
-  const places = images.slice(0, 2);
-  let on = 1;
+  const places = images.filter((image) => image.offsetTop === images[0].offsetTop);
+  let on = places.length - 1;
   const spot = (i: number) => {
     const box = edges(her, places[i]);
     return { x: box.mid, y: box.top + 2 };
@@ -287,40 +289,37 @@ async function effects(root: HTMLElement): Promise<void> {
   wall.addEventListener('pointerleave', () => clearTimeout(timer));
 }
 
-// ── the ad in another format ──
+// ── the ad that two of them want ──
 
-async function ads(root: HTMLElement): Promise<void> {
+function ads(root: HTMLElement): void {
   const box = root.querySelector<HTMLElement>('[data-ad]')!;
   const frame = root.querySelector<HTMLElement>('[data-ad-frame]')!;
-  const her = await enter(root, 'ad');
-  if (!her) return;
+  const floor = root.querySelector<HTMLElement>('[data-ad-floor]')!;
+  const TAKE = 'deepseek-grok-tug';
+  const { cast = {}, card = [], unit: tall } = takeOf(TAKE);
+  /** The middle of the scene, for one of this height. It is where the stylesheet has the ad. */
+  const middle = (size: number) => box.clientWidth / 2 - size * 0.2;
+  const [left, right] = (['deepseek', 'grok'] as const).map((who) => {
+    const at = host(box, who);
+    const size = Number.parseFloat(getComputedStyle(at).fontSize);
+    const share = (middle(size) + ((cast[who] ?? 0) * size) / tall) / box.clientWidth;
+    return new Resident(at, { who, edges: () => [floor], home: () => ({ on: floor, share }), habits: ['hop'] });
+  });
+  const pair: Pair = [left, right];
 
-  /** Three shoves, and the right side of the ad follows her hands. */
-  const push: Gag = async (cut) => {
-    try {
-      const { unit } = her;
-      const travel = edgeAt('gpt-push', Infinity) * unit;
-      // Room for her beside the wide format.
-      const wide = box.clientWidth - her.size * 0.72;
-      await cut.run(260, (t) => (frame.style.width = `${box.clientWidth + (wide - box.clientWidth) * t}px`), ease.both);
-      her.show(true);
-      her.at.x = wide;
-      await cut.take(her, 'gpt-push', {
-        each: (time) => {
-          frame.style.width = `${wide - edgeAt('gpt-push', time) * unit}px`;
-        },
-      });
-      await cut.wait(1100);
-      her.show(false);
-      await cut.run(380, (t) => (frame.style.width = `${wide - travel + (box.clientWidth - wide + travel) * t}px`), ease.over);
-    } finally {
-      frame.style.removeProperty('width');
-      her.show(false);
-      her.reset();
-    }
-  };
-  firstTurn(root, root, push, 0.7);
-  let timer = 0;
-  root.addEventListener('pointerenter', () => (timer = window.setTimeout(() => void play(root, push), 200)));
-  root.addEventListener('pointerleave', () => clearTimeout(timer));
+  const tug = () =>
+    scene(box, pair, async (cut) => {
+      const both = shared(box, left.actor);
+      const unit = both.unitOf(TAKE);
+      const at = (time: number) => along(card.map(([l]) => l), (time * FPS) / 2) * unit;
+      const rest = at(0);
+      try {
+        await duet(cut, { take: TAKE, pair, both, x: middle(left.actor.size), each: (time) => (frame.style.translate = `${(at(time) - rest).toFixed(2)}px 0`) });
+      } finally {
+        frame.style.removeProperty('translate');
+        both.remove();
+        both.host.remove();
+      }
+    });
+  nowAndThen(box, 1800, 12000, tug);
 }

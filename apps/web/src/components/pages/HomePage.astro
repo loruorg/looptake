@@ -125,10 +125,13 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
       <h2 id="tools-title">{k.tools.title}</h2>
       <p>{k.tools.lede}</p>
     </div>
-    <ul class="lt-home-tools" role="list" data-tools>
+    <div class="lt-home-tools" data-tools>
+    <Chibi take="gemini-idle" part="gemini" class="lt-home-tools-cast" />
+    <ul role="list">
       {BROWSER_TOOLS.map((tool) => <li><a class="lt-btn lt-btn-quiet" href={tool.href}>{k.tools.names[tool.slug] ?? tool.name}</a></li>)}
       <li><a class="lt-btn lt-btn-ghost" href="/resources">{k.tools.cta}</a></li>
     </ul>
+    </div>
   </section>
 
   <section class="lt-home-part lt-rail lt-rail-wide" id="key-facts" aria-labelledby="facts-title">
@@ -156,7 +159,8 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
       </div>
       </div>
     <div class="lt-home-strip" data-strip>
-      <Chibi take="grok-ride" part="strip" class="lt-home-closer" />
+      <Chibi take="gemini-idle" part="gemini" class="lt-home-rider" />
+      <Chibi take="deepseek-idle" part="deepseek" class="lt-home-rider lt-home-rider-last" />
       <ClipWall rows={CLOSING_ROWS} label={k.hero.reel} speed={120} soundLabel={k.sound.label} titles={dict.showcase} />
     </div>
   </section>
@@ -183,7 +187,8 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     display: grid;
     justify-items: center;
     gap: var(--lt-space-4);
-    margin-bottom: clamp(2.75rem, 2.25rem + 1.5vw, 3.75rem);
+    /* The two on the cards jump up to here. */
+    margin-bottom: clamp(4rem, 3rem + 2vw, 4.75rem);
     text-align: center;
   }
 
@@ -229,9 +234,9 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
   }
 
   @media (max-width: 48rem) {
-    /* Room for DeepSeek between the link and the feed. */
+    /* Room for GPT between the link and the feed. */
     .lt-home-top {
-      margin-bottom: 5.75rem;
+      margin-bottom: 6.75rem;
     }
   }
 
@@ -292,9 +297,10 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     transform: rotate(8deg);
   }
 
+  /* Under the pointer an icon straightens. It never gets bigger. */
   @media (hover: hover) {
     .lt-home-icons > span:hover {
-      transform: translateY(-14%) scale(1.08);
+      transform: none;
     }
   }
 
@@ -310,8 +316,13 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     }
   }
 
+  /* The room above the first row is for Gemini, who lives on it. */
   .lt-home-tools {
     position: relative;
+    margin-top: 6.5rem;
+  }
+
+  .lt-home-tools > ul {
     display: flex;
     flex-wrap: wrap;
     gap: var(--lt-space-2);
@@ -320,14 +331,14 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     list-style: none;
   }
 
-  /* The text above ends over the first pill, so Gemini needs room. */
-  @media (max-width: 40rem) {
-    .lt-home-tools {
-      margin-top: 1.5rem;
-    }
+  .lt-home-tools > :global(.lt-home-tools-cast) {
+    --stand: 5rem;
+    left: 4.75rem;
+    top: 0.1rem;
+    z-index: 5;
   }
 
-  /* Grok stands on the row of clips and rides it. */
+  /* Gemini and DeepSeek ride on the row of clips. */
   .lt-home-close {
     overflow-x: clip;
   }
@@ -336,11 +347,25 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
     position: relative;
   }
 
-  .lt-home-strip > :global(.lt-home-closer) {
-    --stand: clamp(8.5rem, 4.5rem + 15vw, 20rem);
-    left: 78%;
-    top: 0.35rem;
-    z-index: 2;
+  .lt-home-strip > :global(.lt-home-rider) {
+    --stand: clamp(7.75rem, 4rem + 15vw, 18rem);
+    left: 54%;
+    top: 0.2rem;
+    z-index: 5;
+  }
+
+  .lt-home-strip > :global(.lt-home-rider-last) {
+    left: 88%;
+  }
+
+  @media (max-width: 64rem) {
+    .lt-home-strip > :global(.lt-home-rider) {
+      --stand: clamp(7.75rem, 6.5rem + 5vw, 9rem);
+      left: 24%;
+    }
+    .lt-home-strip > :global(.lt-home-rider-last) {
+      left: 80%;
+    }
   }
 
   .lt-home-close h2 {
@@ -357,6 +382,13 @@ const faq: readonly FaqEntry[] = k.faq.map((entry) => ({
 
   .lt-home-close > :global(.lt-rail) > div {
     padding-bottom: clamp(2rem, 1rem + 4vw, 4rem);
+  }
+
+  /* On a narrow screen the riders stand below the button. */
+  @media (max-width: 64rem) {
+    .lt-home-close > :global(.lt-rail) > div {
+      padding-bottom: 13.5rem;
+    }
   }
 
   .lt-home-close :global(.lt-wall-row > .lt-tile) {

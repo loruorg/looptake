@@ -4,11 +4,11 @@
  * do not queue. A hidden tab, or a stage that leaves the screen, drops the gag as well.
  */
 import { prefersReducedMotion } from '../motion';
-import type { Actor, Place } from './actor';
-import { FPS, TAKES, type TakeId } from './takes.gen';
+import { lengthOf, takeOf, type Actor, type Place } from './actor';
+import { FPS, type TakeId } from './takes.gen';
 
 /** Thrown inside a gag that was dropped. The gag's `finally` puts everything back. */
-class Dropped extends Error {}
+export class Dropped extends Error {}
 
 export type Ease = (t: number) => number;
 export const ease = {
@@ -63,6 +63,19 @@ export class Cut {
     return this.run(ms, () => {});
   }
 
+  /** Waits for something else, but not when the gag is dropped. */
+  until<T>(work: Promise<T>): Promise<T> {
+    return new Promise((resolve, reject) => {
+      if (this.dropped) return reject(new Dropped());
+      const stop = () => {
+        this.wake.delete(stop);
+        reject(new Dropped());
+      };
+      this.wake.add(stop);
+      work.then((value) => (this.wake.delete(stop), resolve(value)), (error: unknown) => (this.wake.delete(stop), reject(error)));
+    });
+  }
+
   /** Moves an actor from where she is. */
   move(actor: Actor, to: Partial<Place>, ms: number, curve: Ease = ease.out): Promise<void> {
     const from = { ...actor.at };
@@ -89,8 +102,8 @@ export class Cut {
    * Plays a take from `from` to `to` seconds, to its end by default. `each` gets the time in the take
    * for every picture on screen, so the page can move with her hands. Returns false when it did not load.
    */
-  async take(actor: Actor, take: TakeId, { from = 0, to = TAKES[take].frames / FPS - 0.03, rate = 1, each }: { from?: number; to?: number; rate?: number; each?: (time: number) => void } = {}): Promise<boolean> {
-    const video = await actor.start(take, from, rate);
+  async take(actor: Actor, take: TakeId, { from = 0, to = lengthOf(take) - 0.6 / FPS, rate = 1, blend = false, each }: { from?: number; to?: number; rate?: number; blend?: boolean; each?: (time: number) => void } = {}): Promise<boolean> {
+    const video = await actor.start(take, from, rate, blend);
     if (this.dropped) throw new Dropped();
     if (!video) return false;
     // A video can stall. The gag ends after twice its time in every case.
@@ -112,6 +125,42 @@ export class Cut {
       step();
     });
     return true;
+  }
+
+  /**
+   * Plays a loop for a number of its rounds and stops at the end of one, so the next take can follow. `each`
+   * gets the pictures since the start, and `done` ends it at the end of the present round.
+   */
+  async rounds(actor: Actor, take: TakeId, rounds: number, { rate = 1, each, done }: { rate?: number; each?: (pictures: number) => void; done?: () => boolean } = {}): Promise<void> {
+    const video = await actor.start(take, 0, rate);
+    if (this.dropped) throw new Dropped();
+    if (!video) return;
+    const { frames, cycle = frames } = takeOf(take);
+    const late = performance.now() + (((rounds * cycle) / FPS / rate) * 2 + 1) * 1000;
+    let laps = 0;
+    let last = 0;
+    let goal = rounds * cycle;
+    await new Promise<void>((resolve, reject) => {
+      let id = 0;
+      const stop = () => {
+        cancelAnimationFrame(id);
+        this.wake.delete(stop);
+        reject(new Dropped());
+      };
+      const step = () => {
+        const now = video.currentTime * FPS;
+        if (now < last - frames / 2) laps += 1;
+        last = now;
+        const pictures = laps * frames + now;
+        if (done?.()) goal = Math.min(goal, Math.ceil(pictures / cycle) * cycle);
+        each?.(Math.min(pictures, goal));
+        if (pictures < goal && performance.now() < late) return void (id = requestAnimationFrame(step));
+        this.wake.delete(stop);
+        resolve();
+      };
+      this.wake.add(stop);
+      step();
+    });
   }
 }
 

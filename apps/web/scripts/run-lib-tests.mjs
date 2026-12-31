@@ -55,8 +55,9 @@ const SUITE = [
   { file: 'test/lib/locales.test.ts', subject: '../../src/i18n/locales', module: 'src/i18n/locales.ts', tests: 8 },
   { file: 'test/lib/landing.test.ts', subject: '../../src/lib/landing/feed', module: 'src/lib/landing/feed.ts', tests: 3 },
   { file: 'test/lib/sound.test.ts', subject: '../../src/lib/landing/sound', module: 'src/lib/landing/sound.ts', tests: 5 },
-  { file: 'test/lib/cast.test.ts', subject: '../../src/lib/cast/actor', module: 'src/lib/cast/actor.ts', tests: 5 },
-  { file: 'test/lib/logo.test.ts', subject: '../../src/lib/logo/shape', module: 'src/lib/logo/shape.ts', tests: 4 },
+  { file: 'test/lib/cast.test.ts', subject: '../../src/lib/cast/actor', module: 'src/lib/cast/actor.ts', tests: 7 },
+  { file: 'test/lib/crowd.test.ts', subject: '../../src/lib/cast/crowd', module: 'src/lib/cast/crowd.ts', tests: 5 },
+  { file: 'test/lib/logo.test.ts', subject: '../../src/lib/logo/shape', module: 'src/lib/logo/shape.ts', tests: 5 },
   { file: 'test/lib/episodes.test.ts', subject: '../../src/data/episodes', module: 'src/data/episodes.ts', tests: 4 },
   { file: 'test/lib/openapi.test.ts', subject: '../../src/lib/openapi', module: 'src/lib/openapi.ts', tests: 3 },
   { file: 'test/lib/i18n.test.ts', subject: '../../src/i18n/index', module: 'src/i18n/index.ts', tests: 15 },
@@ -86,7 +87,7 @@ const SUITE = [
 ];
 
 /** The total. At least the sum of the rows above, and it is asserted to be, below. */
-const MIN_TESTS = 638;
+const MIN_TESTS = 646;
 
 /**
  * The value exports of a covered module that no test imports, asserted exactly in both

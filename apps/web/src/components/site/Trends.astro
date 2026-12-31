@@ -1,9 +1,10 @@
 ---
 /**
  * Clips to recreate: a dense wall with tabs. The tabs are radio buttons and `:has()`, so they work
- * with no script. "Recreate" opens sign-up with the clip's idea filled in. Each tab has its own
- * scene on the first row of cards (`lib/landing/gags/trends.ts`).
+ * with no script. "Recreate" opens sign-up with the clip's idea filled in. DeepSeek and Grok live on the
+ * first row of cards (`lib/landing/gags/trends.ts`).
  */
+import Chibi from '../cast/Chibi.astro';
 import ClipTile from './ClipTile.astro';
 import { TRENDS, TREND_TABS, recreateHref, type TrendTab } from '../../data/home';
 import { CATALOG } from '../../data/catalog.gen';
@@ -41,6 +42,9 @@ const modelName = (id: string) => CATALOG.models.find((model) => model.id === id
       }
     </fieldset>
   </div>
+  <div class="lt-trends-wall" data-wall>
+  <Chibi take="deepseek-idle" part="deepseek" class="lt-trends-cast" />
+  <Chibi take="grok-idle" part="grok" class="lt-trends-cast lt-trends-last" />
   <ul role="list">
     {
       TRENDS.map(({ clip, tabs: tags }) => {
@@ -59,6 +63,7 @@ const modelName = (id: string) => CATALOG.models.find((model) => model.id === id
       })
     }
   </ul>
+  </div>
 </section>
 
 <style>
@@ -69,7 +74,23 @@ const modelName = (id: string) => CATALOG.models.find((model) => model.id === id
     align-items: center;
     justify-content: space-between;
     gap: var(--lt-space-4);
-    margin-bottom: 4rem;
+    /* Room for the two who live on the first row, and for their jumps. */
+    margin-bottom: clamp(8rem, 7rem + 2.4vw, 9.5rem);
+  }
+
+  .lt-trends-wall {
+    position: relative;
+  }
+
+  .lt-trends-wall > :global(.lt-trends-cast) {
+    --stand: clamp(6rem, 5rem + 2.2vw, 7.25rem);
+    left: 7.6%;
+    top: 0.1rem;
+    z-index: 5;
+  }
+
+  .lt-trends-wall > :global(.lt-trends-last) {
+    left: 92.4%;
   }
 
   .lt-trends h2 {
@@ -149,11 +170,23 @@ const modelName = (id: string) => CATALOG.models.find((model) => model.id === id
     .lt-trends ul {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+    .lt-trends-wall > :global(.lt-trends-cast) {
+      left: 12%;
+    }
+    .lt-trends-wall > :global(.lt-trends-last) {
+      left: 88%;
+    }
   }
 
   @media (max-width: 40rem) {
     .lt-trends ul {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lt-trends-wall > :global(.lt-trends-cast) {
+      left: 24%;
+    }
+    .lt-trends-wall > :global(.lt-trends-last) {
+      left: 76%;
     }
   }
 
@@ -223,8 +256,10 @@ const modelName = (id: string) => CATALOG.models.find((model) => model.id === id
     }
   }
 
+  /* The button always shows on a touch screen, so it stays below the shoes of who sits on the clip. */
   @media (pointer: coarse) {
     .lt-trends .lt-trends-recreate {
+      top: 2.5rem;
       min-height: 2.75rem;
     }
   }

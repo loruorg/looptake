@@ -2,11 +2,12 @@
 /**
  * The hero: a feed that swipes by itself. The clip in the middle wears the network's app icon,
  * hearts, and comments from the cast. `lib/landing/feed.ts` moves the cards and plays the clips.
- * DeepSeek sits on the middle card and has to change cards with it (`lib/landing/gags/feed.ts`).
+ * GPT and Claude stand on the cards beside it and jump each time the feed swipes (`lib/landing/gags/feed.ts`).
  */
 import AppIcon from './AppIcon.astro';
 import Chibi from '../cast/Chibi.astro';
 import { CAST, FEED } from '../../data/home';
+import { TONES } from '../../data/tones.gen';
 import { PLATFORM_INFO } from '../../data/platforms';
 import { placeOf } from '../../lib/landing/feed';
 
@@ -25,7 +26,7 @@ const { label, soundLabel, pauseLabel, titles } = Astro.props;
   <ul role="list">
     {
       FEED.map(({ clip, network }, i) => (
-        <li data-card data-place={placeOf(i, 0, FEED.length)} data-middle={i === 0 ? '' : undefined} data-network={network} data-title={titles[clip.slug]?.title ?? clip.title}>
+        <li data-card data-place={placeOf(i, 0, FEED.length)} data-middle={i === 0 ? '' : undefined} data-network={network} data-title={titles[clip.slug]?.title ?? clip.title} style={TONES[clip.slug] && `--tones: ${TONES[clip.slug].split(' ').join(', ')}`}>
           <button type="button" aria-label={titles[clip.slug]?.title ?? clip.title}>
             <img src={i === 0 ? clip.poster : clip.thumb} alt="" width="540" height="960" loading="eager" fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
             <video data-preview={clip.preview} data-medium={clip.medium} data-full={clip.video} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
@@ -35,7 +36,8 @@ const { label, soundLabel, pauseLabel, titles } = Astro.props;
     }
   </ul>
 
-  <Chibi take="deepseek-sit" part="feed" eager class="lt-feed-sitter" />
+  <Chibi take="gpt-idle" part="gpt" eager class="lt-feed-gpt" />
+  <Chibi take="claude-idle" part="claude" eager class="lt-feed-claude" />
 
   <div class="lt-feed-chrome" data-chrome data-network={FEED[0].network}>
     <span class="lt-feed-network">{PLATFORM_INFO.map(({ id }) => <AppIcon network={id} />)}</span>
@@ -146,7 +148,7 @@ const { label, soundLabel, pauseLabel, titles } = Astro.props;
     border: 0;
     border-radius: 1.5rem;
     overflow: hidden;
-    background: var(--lt-surface);
+    background: linear-gradient(var(--tones, var(--lt-surface), var(--lt-surface)));
     cursor: pointer;
   }
 
@@ -158,6 +160,17 @@ const { label, soundLabel, pauseLabel, titles } = Astro.props;
     object-fit: cover;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-feed li[data-card] img {
+      transition: opacity 520ms var(--lt-ease-enter), scale 900ms var(--lt-ease-enter);
+    }
+    .lt-feed li[data-card] img:global([data-wait]) {
+      opacity: 0;
+      scale: 1.06;
+      transition: none;
+    }
+  }
+
   .lt-feed video {
     opacity: 0;
     transition: opacity var(--lt-dur-ui) linear;
@@ -167,12 +180,30 @@ const { label, soundLabel, pauseLabel, titles } = Astro.props;
     opacity: 1;
   }
 
-  /* On the top edge of the middle card, right of the icon. */
-  .lt-feed > :global(.lt-feed-sitter) {
+  /* On the top edges of the two cards beside the middle one. */
+  .lt-feed > :global(:is(.lt-feed-gpt, .lt-feed-claude)) {
     --stand: clamp(6.5rem, 5.5rem + 2vw, 7.75rem);
-    left: calc(50% + var(--w) * 0.35);
-    top: 0.25rem;
+    top: calc(var(--w) * 0.1244);
     z-index: 2;
+  }
+
+  .lt-feed > :global(.lt-feed-gpt) {
+    left: calc(50% - var(--w) * 0.973 - var(--gap));
+  }
+
+  .lt-feed > :global(.lt-feed-claude) {
+    left: calc(50% + var(--w) * 0.973 + var(--gap));
+  }
+
+  /* A narrow screen has room for one, on the middle card right of the icon. */
+  @media (max-width: 40rem) {
+    .lt-feed > :global(.lt-feed-gpt) {
+      left: calc(50% + var(--w) * 0.3);
+      top: 0;
+    }
+    .lt-feed > :global(.lt-feed-claude) {
+      display: none;
+    }
   }
 
   /* What the network draws over the clip in the middle. Taps go through it to the clip. */

@@ -74,11 +74,15 @@ function runMedia(): void {
     }
   };
 
+  /** The episode plays while any part of its timeline is on screen: on a phone the player is above it. */
+  const stageOf = (v: HTMLVideoElement): Element => v.closest('[data-timeline]') ?? v;
+  const videoOf = new Map<Element, HTMLVideoElement>();
+
   const seen = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        const v = entry.target as HTMLVideoElement;
-        if (still) continue;
+        const v = videoOf.get(entry.target);
+        if (still || !v) continue;
         if (entry.isIntersecting) {
           if (playing.size < max) start(v);
           else waiting.add(v);
@@ -97,7 +101,8 @@ function runMedia(): void {
       continue;
     }
     near.observe(v);
-    seen.observe(v);
+    videoOf.set(stageOf(v), v);
+    seen.observe(stageOf(v));
   }
   document.addEventListener('visibilitychange', () => {
     for (const v of playing) {

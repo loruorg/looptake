@@ -1,8 +1,7 @@
 ---
 /**
- * A week of posts, each under the icon of the network it goes to. Gemini runs along the top of the row
- * and stamps the icons on with her feet (`lib/landing/gags/week.ts`). With no script she stands on
- * the last post.
+ * A week of posts, each under the icon of the network it goes to. Gemini and Grok live on the row and carry
+ * a post to another day now and then (`lib/landing/gags/week.ts`).
  */
 import AppIcon from './AppIcon.astro';
 import Chibi from '../cast/Chibi.astro';
@@ -32,7 +31,8 @@ const days = WEEK.map((entry, i) => ({ ...entry, day: weekday.format(Date.UTC(20
       ))
     }
   </ol>
-  <Chibi take="gemini-rest" part="week" class="lt-week-runner" />
+  <Chibi take="gemini-idle" part="gemini" class="lt-week-cast" />
+  <Chibi take="grok-idle" part="grok" class="lt-week-cast lt-week-last" />
 </div>
 
 <style>
@@ -40,7 +40,7 @@ const days = WEEK.map((entry, i) => ({ ...entry, day: weekday.format(Date.UTC(20
     --columns: 7;
     --gap: var(--lt-space-3);
     position: relative;
-    margin-top: clamp(8.5rem, 7rem + 6vw, 13rem);
+    margin-top: clamp(10.75rem, 9.5rem + 3vw, 12.5rem);
   }
 
   .lt-week ol {
@@ -53,8 +53,19 @@ const days = WEEK.map((entry, i) => ({ ...entry, day: weekday.format(Date.UTC(20
   }
 
   .lt-week li {
+    position: relative;
     display: grid;
     gap: var(--lt-space-2);
+  }
+
+  /* The place of a post that is on its way to another day. */
+  .lt-week li[data-open]::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--lt-radius);
+    background: var(--lt-surface);
   }
 
   .lt-week-day {
@@ -89,12 +100,32 @@ const days = WEEK.map((entry, i) => ({ ...entry, day: weekday.format(Date.UTC(20
     box-shadow: 0 0 0 0.08em var(--lt-bg);
   }
 
-  /* On the last post, in the middle of its top edge. */
-  .lt-week > :global(.lt-week-runner) {
-    --stand: clamp(6.75rem, 5rem + 6vw, 11rem);
-    left: 100%;
+  /* On the first and the last post. */
+  .lt-week > :global(.lt-week-cast) {
+    --stand: clamp(7rem, 6rem + 1.6vw, 7.75rem);
+    left: calc(50% / var(--columns));
     top: 0.1rem;
-    z-index: 2;
+    z-index: 5;
+  }
+
+  .lt-week > :global(.lt-week-last) {
+    left: calc(100% - 50% / var(--columns));
+  }
+
+  /* The post that they carry: between them, behind their hands. */
+  .lt-week > :global(.lt-week-carried) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+
+  .lt-week > :global(.lt-week-carried > img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   @media (max-width: 40rem) {

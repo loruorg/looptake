@@ -1,5 +1,6 @@
 /** What the gags share: finding or making a character, and touching the page. */
 import { Actor } from '../../cast/actor';
+import { Ledge } from '../../cast/ledge';
 import type { TakeId } from '../../cast/takes.gen';
 
 /** The living version of a character that the markup placed. Loads the takes that she needs later. */
@@ -15,15 +16,27 @@ export async function enter(root: ParentNode, part: string, ...later: TakeId[]):
   return actor;
 }
 
-/** A character for one gag, at the top left corner of `parent`. */
-export function summon(parent: HTMLElement, stand: string): Actor {
+function corner(parent: HTMLElement, stand: string): HTMLElement {
   const host = document.createElement('span');
   host.className = 'lt-chibi';
   host.setAttribute('aria-hidden', 'true');
   host.style.setProperty('--stand', stand);
   Object.assign(host.style, { left: '0', top: '0', zIndex: '5' });
   parent.append(host);
-  return new Actor(host);
+  return host;
+}
+
+/** A character for one gag, at the top left corner of `parent`. */
+export const summon = (parent: HTMLElement, stand: string): Actor => new Actor(corner(parent, stand));
+
+/** An actor for a scene of two, as large as one of them. */
+export const shared = (parent: HTMLElement, like: Actor): Actor => summon(parent, `${like.size}px`);
+
+/** The place in the markup of a character who lives in a part of the page. */
+export function host(root: ParentNode, who: string): HTMLElement {
+  const found = root.querySelector<HTMLElement>(`[data-chibi="${who}"]`);
+  if (!found) throw new Error(`cast: ${who} is not in the markup of this section`);
+  return found;
 }
 
 export function dismiss(...actors: Actor[]): void {
@@ -52,17 +65,9 @@ export function edges(actor: Actor, target: Element): Edges {
   return { left, top, right: left + box.width, bottom: top + box.height, width: box.width, height: box.height, mid: left + box.width / 2 };
 }
 
-/** The page gives way under a foot and comes back. It moves the picture only, never the layout. */
-export function dip(target: Element, by = 6, turn = 0): void {
-  target.animate(
-    [
-      { translate: '0 0', rotate: '0deg' },
-      { translate: `0 ${by}px`, rotate: `${turn}deg`, offset: 0.22, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
-      { translate: `0 ${-by * 0.25}px`, rotate: `${-turn * 0.3}deg`, offset: 0.62 },
-      { translate: '0 0', rotate: '0deg' },
-    ],
-    { duration: 420, easing: 'ease-out' },
-  );
+/** The page gives way under a foot and springs back. `turn` tips it to the right. */
+export function dip(target: HTMLElement, by = 6, turn = 0): void {
+  Ledge.of(target).hit(0.5 + Math.max(-0.5, Math.min(0.5, turn / 3)), by / 9);
 }
 
 /** Pushes a part of the page aside for a moment. */

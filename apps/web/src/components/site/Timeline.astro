@@ -1,7 +1,8 @@
 ---
 /**
  * An episode on the timeline it was cut on. The playhead follows the video, the voice and the scene on
- * air light up, and a tap on a scene plays from there (`lib/landing/timeline.ts`).
+ * air light up, and a tap on a scene plays from there (`lib/landing/timeline.ts`). Grok pushes the
+ * playhead (`lib/landing/gags/episode.ts`).
  */
 import Chibi from '../cast/Chibi.astro';
 import { CAST } from '../../data/home';
@@ -27,7 +28,7 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
 
 <div class="lt-episode" data-no-copy data-timeline data-seconds={total}>
   <div class="lt-episode-player">
-    <Chibi take="claude-stand" part="episode-claude" hidden class="lt-episode-claude" />
+    <Chibi take="gpt-idle" part="episode-gpt" hidden class="lt-episode-gpt" />
     <figure class="lt-tile" data-hover-host data-title={title} data-sound-host>
       <img src={clip.poster} alt={clip.hook} width="540" height="960" loading="lazy" decoding="async" />
       <video data-lazy-video data-src={clip.medium} data-sound-src={clip.video} data-poster-only muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
@@ -97,6 +98,7 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
       <div class="lt-lane lt-lane-music" aria-hidden="true">
         {peaks.map((peak) => <i style={`height: ${Math.max(peak, 4)}%`} />)}
       </div>
+      <Chibi take="grok-idle" part="episode" class="lt-episode-grok" />
       <span class="lt-episode-head" data-head aria-hidden="true"></span>
     </div>
   </div>
@@ -109,7 +111,7 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
 
 <style>
   .lt-episode {
-    /* Claude's head fits between the text and the player. */
+    /* GPT's head fits between the text and the player. */
     padding-top: 1.25rem;
     --at: 0;
     display: grid;
@@ -129,7 +131,7 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
   }
 
   /* She stands behind the player. Only what is above its top edge shows. */
-  .lt-episode-player > :global(.lt-episode-claude) {
+  .lt-episode-player > :global(.lt-episode-gpt) {
     --stand: 8rem;
     left: 26%;
     top: 0;
@@ -239,11 +241,23 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
 
   /* The labels sit over the lanes, so the lanes and the playhead share one width. */
   .lt-episode-tracks {
-    /* Gemini runs along the scenes, below the names of the cast. */
-    margin-top: 2.25rem;
+    /* Grok stands on the scenes, below their label. The playhead is as tall beside him as he can push. */
+    --grok: 4.75rem;
+    --label: calc(var(--lt-step-label) + var(--grok) + 0.75rem);
     position: relative;
     display: grid;
     gap: var(--lt-space-2);
+  }
+
+  .lt-episode-tracks h3:first-child {
+    margin-bottom: calc(var(--grok) + 0.25rem);
+  }
+
+  .lt-episode-tracks > :global(.lt-episode-grok) {
+    --stand: var(--grok);
+    left: 0.75rem;
+    top: calc(var(--label) + 0.125rem);
+    z-index: 4;
   }
 
   .lt-episode-tracks h3:not(:first-child) {
@@ -352,7 +366,7 @@ const end = (i: number) => scenes[i + 1]?.at ?? total;
 
   .lt-episode-head {
     position: absolute;
-    inset-block: 1.25rem 0;
+    inset-block: calc(var(--label) - var(--grok) * 0.72) 0;
     left: calc(var(--at) * 100%);
     z-index: 2;
     width: 2px;

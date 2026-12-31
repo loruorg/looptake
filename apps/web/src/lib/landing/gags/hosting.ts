@@ -1,49 +1,42 @@
 /**
- * GPT climbs up behind the self-host card and sits down on it. Claude stands on the Cloud card. Copy the
- * commands and a copy of the lines jumps up to GPT.
+ * GPT lives on the self-host card and Claude on the Cloud card. They meet at the gap for a high five, which
+ * needs two tries, and both cards feel it. Copy the commands and they do it again.
  */
-import { firstTurn, type Gag } from '../../cast/director';
-import { beats, dip, edges, enter } from './stage';
+import { duet, nowAndThen, scene, type Pair } from '../../cast/scene';
+import { Resident } from '../../cast/resident';
+import { beats, dip, host, shared } from './stage';
 
-export async function hosting(root: HTMLElement): Promise<void> {
-  const [gpt, claude] = await Promise.all([enter(root, 'self', 'gpt-climb'), enter(root, 'cloud')]);
-  if (!gpt || !claude) return;
+export function hosting(root: HTMLElement): void {
   const [mine, theirs] = [...root.querySelectorAll<HTMLElement>('article')];
-  const code = mine.querySelector<HTMLElement>('pre')!;
-  const copy = mine.querySelector<HTMLButtonElement>('button[data-copy]')!;
+  const [gpt, claude] = ([['gpt', mine, 0.72], ['claude', theirs, 0.7]] as const).map(
+    ([who, card, share]) => new Resident(host(root, who), { who, box: root, edges: () => [card], home: () => ({ on: card, share }), margin: 0.6 }),
+  );
+  const pair: Pair = [gpt, claude];
+  const beside = () => Math.abs(mine.getBoundingClientRect().top - theirs.getBoundingClientRect().top) < 8;
 
-  const climb: Gag = async (cut) => {
-    try {
-      await cut.take(gpt, 'gpt-climb', { each: beats([[0.1, () => dip(mine, 3)], [1.75, () => (dip(mine, 9, -0.3), dip(theirs, 4, 0.3))]]) });
-    } finally {
-      void gpt.start('gpt-seat');
-    }
+  const clap = async () => {
+    if (!beside()) return false;
+    return scene(root, pair, async (cut) => {
+      const both = shared(root, gpt.actor);
+      const [a, b] = [gpt.place({ on: mine, share: 1 }).x, claude.place({ on: theirs, share: 0 }).x];
+      try {
+        await duet(cut, {
+          take: 'gpt-claude',
+          pair,
+          both,
+          x: (a + b) / 2,
+          each: beats([
+            [1.55, () => dip(mine, 9)],
+            [2.05, () => dip(theirs, 9)],
+            [4.45, () => (dip(mine, 13), dip(theirs, 13))],
+          ]),
+        });
+      } finally {
+        both.remove();
+        both.host.remove();
+      }
+    });
   };
-  firstTurn(root, mine, climb, 0.4);
-
-  copy.addEventListener('click', () => {
-    const sheet = code.cloneNode(true) as HTMLElement;
-    sheet.className = 'lt-code-copy';
-    sheet.setAttribute('aria-hidden', 'true');
-    sheet.removeAttribute('data-reveal');
-    mine.append(sheet);
-    const place = code.getBoundingClientRect();
-    const card = mine.getBoundingClientRect();
-    Object.assign(sheet.style, { left: `${place.left - card.left}px`, top: `${place.top - card.top}px`, width: `${place.width}px` });
-    const from = edges(gpt, sheet);
-    sheet
-      .animate(
-        [
-          { transform: 'none' },
-          { transform: 'translate(0, -14px) rotate(-1.5deg) scale(1.02)', offset: 0.24, easing: 'cubic-bezier(0.6, 0, 0.8, 0.4)' },
-          { transform: `translate(${-from.mid}px, ${-from.top - from.height / 2 - gpt.size * 0.3}px) rotate(18deg) scale(0.05)` },
-        ],
-        { duration: 620 },
-      )
-      .finished.catch(() => {})
-      .then(() => {
-        sheet.remove();
-        dip(mine, 7);
-      });
-  });
+  nowAndThen(root, 5000, 24000, clap);
+  mine.querySelector('button[data-copy]')?.addEventListener('click', () => void clap());
 }

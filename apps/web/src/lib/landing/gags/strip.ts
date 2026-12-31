@@ -1,86 +1,52 @@
 /**
- * Grok rides the moving row of clips like a board. When her clip nears the left edge she jumps back to a
- * later one. When a clip gets the sound she jumps to it.
+ * The last row of clips moves like a train, and Gemini and DeepSeek ride on it. Before it takes them off the
+ * page they go to a later clip. When both stand, Gemini cannot keep her finger to herself.
  */
-import { play, type Cut } from '../../cast/director';
-import { beats, dip, edges, enter } from './stage';
+import { duet, nowAndThen, scene, type Pair } from '../../cast/scene';
+import { Resident, type Spot } from '../../cast/resident';
+import { beats, dip, host, shared } from './stage';
 
-/** When she leaves the row in `grok-jump`, and when she lands, in seconds. */
-const LEAVES = 1.03;
-const LANDS = 1.88;
-
-export async function strip(root: HTMLElement): Promise<void> {
-  const her = await enter(root, 'strip', 'grok-jump');
-  if (!her) return;
+export function strip(root: HTMLElement): void {
   const clips = [...root.querySelectorAll<HTMLElement>('.lt-tile')];
-  let on: HTMLElement | null = null;
-  /** Her place on the clip, as a part of its width. */
-  let share = 0.5;
-  let jumping = false;
-
-  const x = (clip: HTMLElement, at = 0.5) => {
-    const box = edges(her, clip);
-    return box.left + box.width * at;
+  /** The clip under a place on the screen. */
+  const at = (x: number): Spot => {
+    const under = clips.find((clip) => {
+      const { left, right } = clip.getBoundingClientRect();
+      return x >= left - 8 && x <= right + 8;
+    }) ?? clips[0];
+    const { left, width } = under.getBoundingClientRect();
+    return { on: under, share: Math.min(0.92, Math.max(0.08, (x - left) / width)) };
   };
-  const room = () => {
-    const box = edges(her, root);
-    return { left: box.left + her.size * 0.5, right: box.right - her.size * 0.5 };
-  };
-  const under = (at: number) => clips.find((clip) => {
-    const box = edges(her, clip);
-    return at >= box.left && at <= box.right;
-  });
+  const small = matchMedia('(max-width: 64rem)').matches;
+  /** The part of the screen where each of them lives. On a wide one the words are on the left, on a narrow one above. */
+  const [near, far, meet] = small ? [0.24, 0.8, 0.56] : [0.54, 0.88, 0.74];
+  const [left, right] = (['gemini', 'deepseek'] as const).map(
+    (who, i) => new Resident(host(root, who), { who, edges: () => clips, home: () => at(innerWidth * (i ? far : near)), habits: ['sit', 'hop'] }),
+  );
+  const pair: Pair = [left, right];
 
-  const jump = (to: HTMLElement) => async (cut: Cut) => {
-    jumping = true;
-    const from = on;
-    const place = share;
-    her.flip = x(to) < her.at.x;
-    try {
-      const landed = beats([[LANDS, () => dip(to, 9, 0.8)]]);
-      await cut.take(her, 'grok-jump', {
-        each: (time) => {
-          // The clips move while she is in the air, so she leaves one where it is and lands where the other is.
-          const t = Math.min(1, Math.max(0, (time - LEAVES) / (LANDS - LEAVES)));
-          const start = from ? x(from, place) : her.at.x;
-          her.at.x = start + (x(to) - start) * t;
-          landed(time);
-        },
-      });
-    } finally {
-      on = under(her.at.x) ?? to;
-      share = (her.at.x - edges(her, on).left) / Math.max(1, on.offsetWidth);
-      her.flip = false;
-      jumping = false;
-      void her.start('grok-ride');
-    }
-  };
+  // The row carries them to the left. Each goes back in time, one after the other.
+  let until = 0;
+  setInterval(() => {
+    if (performance.now() < until) return;
+    const late = pair.findIndex((one, i) => one.home && root.getBoundingClientRect().left + one.place().x < innerWidth * (i ? far : near) - one.actor.size * (small ? 0.2 : 0.25));
+    if (late < 0 || document.hidden) return;
+    const one = pair[late];
+    // She may have to get up first, and then she jumps.
+    until = performance.now() + 2600;
+    one.ask((cut) => one.jump(cut, at(innerWidth * (late ? far : near)), { rate: 1 }));
+  }, 900);
 
-  let frame = 0;
-  const ride = () => {
-    frame = requestAnimationFrame(ride);
-    if (jumping) return;
-    on ??= under(0) ?? null;
-    if (!on) return;
-    const now = x(on, share);
-    const { left, right } = room();
-    her.at.x = Math.min(right, Math.max(left, now));
-    // She jumps in time: the jump needs a second before she leaves the clip.
-    if (now > left + her.size) return;
-    const next = clips.filter((clip) => x(clip) > left + her.size * 2 && x(clip) < right).pop();
-    if (next && next !== on) void play(root, jump(next), false);
-  };
-  new IntersectionObserver(([entry]) => {
-    cancelAnimationFrame(frame);
-    if (!entry.isIntersecting) return;
-    if (!jumping) on = null;
-    ride();
-  }).observe(root);
-
-  document.addEventListener('lt-sound', (event) => {
-    const { host } = (event as CustomEvent<{ host: HTMLElement | null }>).detail;
-    if (!host || !root.contains(host) || host === on) return;
-    const { left, right } = room();
-    if (x(host) > left && x(host) < right) void play(root, jump(host));
-  });
+  const poke = () =>
+    scene(root, pair, async (cut) => {
+      const both = shared(root, left.actor);
+      const floor = (by: number) => () => pair.forEach((one) => dip(one.at.on, by));
+      try {
+        await duet(cut, { take: 'gemini-deepseek', pair, both, rides: true, x: innerWidth * meet - root.getBoundingClientRect().left, each: beats([[2.85, floor(5)], [3.6, floor(8)], [4.25, floor(6)]]) });
+      } finally {
+        both.remove();
+        both.host.remove();
+      }
+    });
+  nowAndThen(root, 2600, 21000, poke);
 }

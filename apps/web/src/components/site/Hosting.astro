@@ -1,7 +1,7 @@
 ---
 /**
- * Your server or ours: the three commands beside the Cloud plan, with a character on each. Copy the
- * commands and a copy of them goes into GPT's hood (`lib/landing/gags/hosting.ts`).
+ * Your server or ours: the three commands beside the Cloud plan, with a character on each. They meet at the
+ * gap for a high five (`lib/landing/gags/hosting.ts`).
  */
 import Chibi from '../cast/Chibi.astro';
 
@@ -30,7 +30,7 @@ const COMMANDS = [
 
 <div class="lt-hosting" data-hosting>
   <article data-side="self">
-    <Chibi take="gpt-seat" part="self" class="lt-hosting-cast" />
+    <Chibi take="gpt-idle" part="gpt" class="lt-hosting-cast" />
     <h3>{self.title}</h3>
     <p>{self.body}</p>
     <pre data-reveal><code set:html={COMMANDS.map((line) => `<span>${line.replaceAll('&', '&amp;')}\n</span>`).join('')} /></pre>
@@ -40,7 +40,7 @@ const COMMANDS = [
     </div>
   </article>
   <article data-side="cloud">
-    <Chibi take="claude-stand" part="cloud" class="lt-hosting-cast" />
+    <Chibi take="claude-idle" part="claude" class="lt-hosting-cast" />
     <h3>{cloud.title}</h3>
     <p>{cloud.body}</p>
     <div class="lt-actions">
@@ -63,9 +63,10 @@ const COMMANDS = [
 <style>
   /* The characters are on the top edge of their cards. */
   .lt-hosting {
+    position: relative;
     display: grid;
     gap: var(--lt-space-3);
-    padding-top: 10rem;
+    padding-top: 12rem;
   }
 
   .lt-hosting article {
@@ -80,7 +81,7 @@ const COMMANDS = [
   }
 
   .lt-hosting article + article {
-    margin-top: 9rem;
+    margin-top: 11rem;
   }
 
   @media (min-width: 60rem) {
@@ -98,9 +99,10 @@ const COMMANDS = [
   }
 
   .lt-hosting :global(.lt-hosting-cast) {
-    --stand: 10.5rem;
-    top: 0.2rem;
-    right: clamp(4.5rem, 12%, 7rem);
+    --stand: 9rem;
+    top: 0.1rem;
+    left: 71%;
+    z-index: 5;
   }
 
   .lt-hosting h3 {

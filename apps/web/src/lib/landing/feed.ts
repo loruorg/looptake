@@ -12,11 +12,16 @@ import { onScreen as onCanvas } from './screen';
 import { sound, type Source } from './sound';
 
 const STAY_MS = 6500;
+/** The characters on the cards hear of a swipe this long before it. */
+const WARN_MS = 420;
 
-/** What `lt-feed` tells the characters: how many cards the feed moved, and who moved it. */
+/** What `lt-feed` tells the characters: how many cards the feed moves, and who moves it. */
 export interface FeedMove {
   readonly steps: number;
+  /** The visitor did it. */
   readonly asked: boolean;
+  /** It has not happened yet: it comes in a moment. */
+  readonly soon: boolean;
 }
 
 /** The signed distance from `at` to `index` around a ring of `count`: -3 to 3 for seven cards. */
@@ -50,10 +55,15 @@ export function startFeed(): void {
   const running = () => onScreen && !document.hidden;
   const loud = () => sound.has(cards[at]);
 
+  const tell = (detail: FeedMove) => feed.dispatchEvent(new CustomEvent<FeedMove>('lt-feed', { detail }));
+
   const schedule = () => {
     clearTimeout(timer);
     if (paused || hovered || loud() || !running()) return;
-    timer = window.setTimeout(() => go(at + 1, false), STAY_MS);
+    timer = window.setTimeout(() => {
+      tell({ steps: 1, asked: false, soon: true });
+      timer = window.setTimeout(() => go(at + 1, false), WARN_MS);
+    }, STAY_MS);
   };
 
   const play = (video: HTMLVideoElement) => {
@@ -95,7 +105,7 @@ export function startFeed(): void {
     chrome.dataset.network = cards[at].dataset.network;
     if (heard) sound.hear(sources[at], 0);
     sync();
-    feed.dispatchEvent(new CustomEvent<FeedMove>('lt-feed', { detail: { steps, asked } }));
+    tell({ steps, asked, soon: false });
   };
 
   const setPaused = (on: boolean) => {

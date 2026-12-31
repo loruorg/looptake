@@ -1,7 +1,7 @@
 ---
 /**
  * What the studio does, as six tiles. In each one a character meets the feature: she turns on the
- * sheet, a camera move flies round her, an effect hits her (`lib/landing/gags/studio.ts`).
+ * sheet, a camera move flies round her, two of them fight over the ad (`lib/landing/gags/studio.ts`).
  */
 import Chibi from '../cast/Chibi.astro';
 import ClipTile from './ClipTile.astro';
@@ -86,20 +86,22 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
         <Chibi take="gpt-seat" part="compare" class="lt-studio-gpt" />
       </div>
     </li>
-    <li data-tile="effects">
-      <a class="lt-studio-words" href="/effects"><h3>{fmt(items.effects.title, { apps: counts.apps, effects: counts.effects })}</h3><p>{items.effects.body}</p></a>
-      <div class="lt-studio-effects">
-        <Chibi take="deepseek-stand" part="effects" class="lt-studio-deepseek" />
-        <ClipWall rows={[STUDIO.effects]} label={fmt(items.effects.title, { apps: counts.apps, effects: counts.effects })} speed={46} soundLabel={soundLabel} titles={titles} />
-      </div>
-    </li>
     <li data-tile="ads">
       <a class="lt-studio-words" href="/use-cases/ai-ugc-ads"><h3>{items.ads.title}</h3><p>{items.ads.body}</p></a>
       <div class="lt-studio-ad" data-ad>
         <div data-ad-frame>
           <ClipTile clip={{ ...STUDIO.ad, preview: STUDIO.ad.medium ?? STUDIO.ad.preview }} title="" sound soundLabel={`${soundLabel}: ${nameOf(STUDIO.ad.slug, STUDIO.ad.title)}`} name={nameOf(STUDIO.ad.slug, STUDIO.ad.title)} />
         </div>
-        <Chibi take="gpt-push" part="ad" hidden flip class="lt-studio-pusher" />
+        <Chibi take="deepseek-idle" part="deepseek" class="lt-studio-puller" />
+        <Chibi take="grok-idle" part="grok" class="lt-studio-puller lt-studio-puller-last" />
+        <span class="lt-studio-floor" data-ad-floor></span>
+      </div>
+    </li>
+    <li data-tile="effects">
+      <a class="lt-studio-words" href="/effects"><h3>{fmt(items.effects.title, { apps: counts.apps, effects: counts.effects })}</h3><p>{items.effects.body}</p></a>
+      <div class="lt-studio-effects">
+        <Chibi take="claude-idle" part="effects" class="lt-studio-hit" />
+        <ClipWall rows={[STUDIO.effects]} label={fmt(items.effects.title, { apps: counts.apps, effects: counts.effects })} speed={46} soundLabel={soundLabel} titles={titles} />
       </div>
     </li>
   </ul>
@@ -147,7 +149,8 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
     li[data-tile='cast'],
-    li[data-tile='effects'] {
+    li[data-tile='compare'],
+    li[data-tile='ads'] {
       grid-column: span 2;
     }
   }
@@ -343,14 +346,43 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
     left: 10.5rem;
   }
 
+  /* The ad stands on the bottom of its tile, as tall beside the two as in their scene. Grok falls to the
+     right, so they stand a little to the left. */
   .lt-studio-ad {
+    --stand: 6.5rem;
+    --middle: calc(50% - var(--stand) * 0.2);
     position: absolute;
-    inset: 7rem var(--lt-space-5) var(--lt-space-5);
+    inset: auto var(--lt-space-5) 0;
+    height: calc(var(--stand) * 1.867);
   }
 
   .lt-studio-ad > div {
+    position: absolute;
+    left: calc(var(--middle) - var(--stand) * 0.525);
+    width: calc(var(--stand) * 1.05);
     height: 100%;
-    margin-right: auto;
+  }
+
+  .lt-studio-floor {
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+  }
+
+  @media (min-width: 72rem) {
+    .lt-studio-ad {
+      --stand: 10rem;
+    }
+  }
+
+  /* In one column the images come below the two with the ad: GPT is far enough down there. */
+  @media (max-width: 47.99rem) {
+    .lt-studio > ul > li:is([data-tile='compare'], [data-tile='effects']) {
+      order: 1;
+    }
+    .lt-studio > ul > li[data-tile='ads'] {
+      height: 22rem;
+    }
   }
 
   .lt-studio-ad > div > :global(.lt-tile) {
@@ -358,11 +390,14 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
     aspect-ratio: auto;
   }
 
-  .lt-studio-ad > :global(.lt-studio-pusher) {
-    --stand: 8.5rem;
-    left: 0;
-    bottom: calc(0.1rem + 0.525em);
+  .lt-studio-ad > :global(.lt-studio-puller) {
+    left: calc(var(--middle) - var(--stand) * 0.983);
+    top: 100%;
     z-index: 3;
+  }
+
+  .lt-studio-ad > :global(.lt-studio-puller-last) {
+    left: calc(var(--middle) + var(--stand) * 0.9);
   }
 
   .lt-studio-lines span {
@@ -455,6 +490,20 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
     z-index: 2;
   }
 
+  @media (min-width: 72rem) {
+    .lt-studio-compare {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+    .lt-studio-compare > :global(.lt-studio-gpt) {
+      --stand: 7rem;
+      left: 83.4%;
+    }
+    li[data-tile='compare'] .lt-studio-compare {
+      margin-top: 1.25rem;
+    }
+  }
+
   /* She stands on the row of clips. The clip that passes under her feet hits her with its effect. */
   .lt-studio-effects {
     position: relative;
@@ -462,11 +511,17 @@ const nameOf = (slug: string, fallback: string) => titles[slug]?.title ?? fallba
     margin-inline: calc(-1 * var(--lt-space-5));
   }
 
-  .lt-studio-effects > :global(.lt-studio-deepseek) {
+  .lt-studio-effects > :global(.lt-studio-hit) {
     --stand: 8.75rem;
-    left: 80%;
+    left: 40%;
     top: 0.2rem;
     z-index: 3;
+  }
+
+  @media (max-width: 47.99rem) {
+    .lt-studio-effects > :global(.lt-studio-hit) {
+      left: 82%;
+    }
   }
 
   .lt-studio > ul > li[data-tile='effects'] {
