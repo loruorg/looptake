@@ -42,12 +42,7 @@ export default function VerifyEmail() {
           Checking your link
         </p>
       )}
-      {screen.kind === 'done' && (
-        <p className="lt-dim lt-auth-lede">
-          Thanks. Your address is confirmed. If your agent made the account, you can{' '}
-          <a href="/app/recover">set your own password</a>.
-        </p>
-      )}
+      {screen.kind === 'done' && <p className="lt-dim lt-auth-lede">Thanks. Your address is confirmed.</p>}
       {screen.kind === 'bad' && (
         <p className="lt-auth-error" role="alert">
           This link was used or is not valid. Sign in and send a new one from the banner.
@@ -61,6 +56,11 @@ export default function VerifyEmail() {
       <a className="lt-btn lt-btn-primary lt-auth-submit" href="/app">
         Open Looptake
       </a>
+      {screen.kind === 'done' && (
+        <p className="lt-label lt-faint lt-auth-alt">
+          Did your agent make the account? <a href="/app/recover">Set your own password</a>
+        </p>
+      )}
     </div>
   );
 }
