@@ -21,8 +21,8 @@ npx looptake init           # adds a short skill to .claude/skills and .agents/s
 
 Needs Node.js 22 or later and an [API key](https://looptake.com/developers/docs/authentication). Every
 plan has keys, also Free. `npx looptake signup --email you@example.com` makes the account and the key,
-and you confirm the address with the link in your mail. In CI, set `LOOPTAKE_API_KEY` instead of `login`. For your own server, set `LOOPTAKE_API_BASE`, for example
-`https://studio.example.com/api/v1`.
+and you confirm the address with the link in your mail. In CI, set `LOOPTAKE_API_KEY` instead of
+`login`. For your own server, set `LOOPTAKE_API_BASE`, for example `https://studio.example.com/api/v1`.
 
 Add `--json` for output that a script can read.
 
