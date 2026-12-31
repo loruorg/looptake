@@ -326,7 +326,8 @@ export const INTEGRATIONS: readonly Integration[] = [
     lede: 'Ask your model for a clip and watch it in the chat. The tool is one Python file, and it works with your own Looptake server or Looptake Cloud.',
     blurb: 'A tool that makes clips, images, speech and whole videos from the chat, and plays them there.',
     links: [
-      { href: 'https://github.com/loruorg/looptake-integrations/tree/main/open-webui', label: 'Get the tool on GitHub' },
+      { href: 'https://openwebui.com/posts/looptake_ai_video_images_and_speech_afd54452', label: 'Get the tool from Open WebUI' },
+      { href: 'https://github.com/loruorg/looptake-integrations/tree/main/open-webui', label: 'Source on GitHub' },
     ],
     setup: [
       {
