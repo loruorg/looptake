@@ -411,7 +411,7 @@ export const de: Dict = {
     parallelSeat: 'Jobs gleichzeitig: {n} pro Platz, bis {max}',
     seats: '{min} bis {max} Plätze',
     features: {
-      free: ['Jedes Modell', 'Wasserzeichen auf Exporten', 'MCP mit deiner Anmeldung, keine API-Schlüssel'],
+      free: ['Jedes Modell', 'Wasserzeichen auf Exporten', 'API, MCP und CLI'],
       paid: ['Kommerzielle Nutzung, kein Wasserzeichen', 'API, MCP und CLI', 'Eigene Anbieter-Schlüssel', 'Posten über ViceVox'],
       team: ['Ein gemeinsamer Credit-Pool', 'Rollen und Freigaben', 'White Label'],
       scale: ['Bevorzugte Warteschlange', 'Ungenutzte Credits des ersten Monats werden einmal übertragen'],

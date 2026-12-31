@@ -56,6 +56,11 @@ export default function VerifyEmail() {
       <a className="lt-btn lt-btn-primary lt-auth-submit" href="/app">
         Open Looptake
       </a>
+      {screen.kind === 'done' && (
+        <p className="lt-label lt-faint lt-auth-alt">
+          Did your agent make the account? <a href="/app/recover">Set your own password</a>
+        </p>
+      )}
     </div>
   );
 }

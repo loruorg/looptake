@@ -80,6 +80,7 @@ const WHAT_IT_IS = [
 const DEV_SURFACE = [
   `REST API: ${API_BASE}. Header \`Authorization: Bearer ${API_KEY_PREFIX}...\` (or \`X-API-Key\`). Test keys start lt_test_ and never post.`,
   `CLI: \`npx ${CLI_PACKAGE}\` (binary \`looptake\`), with --json, --wait and stable exit codes.`,
+  `No account yet: \`npx ${CLI_PACKAGE} signup --email you@example.com\` makes the account and its key with no browser. The credits work when the person opens the link in the email.`,
   `MCP, hosted: Streamable HTTP at ${MCP_URL}. Sign in with OAuth, or send \`Authorization: Bearer <API key>\`.`,
   `MCP, local: \`npx -y ${MCP_PACKAGE}\` over stdio with LOOPTAKE_API_KEY in the environment.`,
   `TypeScript SDK: \`npm install ${SDK_PACKAGE}\`.`,

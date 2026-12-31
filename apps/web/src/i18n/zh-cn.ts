@@ -383,7 +383,7 @@ export const zhCn: Dict = {
     parallelSeat: '同时运行任务：每席位 {n}，最多 {max}',
     seats: '{min} 到 {max} 个席位',
     features: {
-      free: ['所有模型', '导出带水印', '登录后可用 MCP，无 API 密钥'],
+      free: ['所有模型', '导出带水印', 'API、MCP 和 CLI'],
       paid: ['可商用，无水印', 'API、MCP 和 CLI', '使用自己的服务商密钥', '通过 ViceVox 发布'],
       team: ['共享积分池', '角色和审批', '白标'],
       scale: ['优先队列', '首月未用积分可结转一次'],

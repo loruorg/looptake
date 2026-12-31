@@ -296,7 +296,7 @@ export const en = {
     parallelSeat: 'Jobs at once: {n} per seat, up to {max}',
     seats: '{min} to {max} seats',
     features: {
-      free: ['Every model', 'Watermark on exports', 'MCP with your sign-in, no API keys'],
+      free: ['Every model', 'Watermark on exports', 'API, MCP and CLI'],
       paid: ['Commercial use, no watermark', 'API, MCP and CLI', 'Your own provider keys', 'Posting through ViceVox'],
       team: ['One shared credit pool', 'Roles and approvals', 'White label'],
       scale: ['Priority queue', 'Unused first-month credits roll over once'],

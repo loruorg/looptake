@@ -38,6 +38,7 @@ looptake posts create \\
   --wait`;
 
 const agents = `npx ${CLI_PACKAGE} instructions
+npx ${CLI_PACKAGE} signup --email you@example.com
 npx ${CLI_PACKAGE} check --json
 npx ${CLI_PACKAGE} init`;
 
@@ -51,7 +52,7 @@ looptake posts cancel 973821cf-5cc7-44f7-8795-e68da31c59ef --dry-run`;
 
 const COMMANDS = [
   { command: 'login | logout | whoami', does: 'Store, remove and check the key.' },
-  { command: 'instructions | check | signup | init', does: 'The guide for coding agents, what the setup still needs, the first account on your own server, and a skill for this project.' },
+  { command: 'instructions | check | signup | init', does: 'The guide for coding agents, what the setup still needs, an account with its key, and a skill for this project.' },
   { command: 'create | remix | edit | clip | bulk', does: 'Make a video from a sentence, a link, new scenes, a long video or a CSV file.' },
   { command: 'productions templates | create | get | run | approve | export | publish', does: 'A video with many shots, stage by stage.' },
   { command: 'series list | create | get | update', does: 'Episodes with the same cast and story.' },
@@ -119,7 +120,8 @@ export LOOPTAKE_API_BASE="${API_BASE}"`;
   <p>
     <code>instructions</code> prints the <a href="/developers/docs/agents">guide for coding agents</a>.{' '}
     <code>check</code> says what the setup still needs and exits 0 when the key can make videos. <code>signup</code>{' '}
-    makes the first account and its key on your own server, with no browser. <code>init</code>{' '}
+    makes an account and its key with no browser, on Looptake Cloud or as the first account of your own server. The
+    person opens the link in the email from Looptake, and then the credits work. <code>init</code>{' '}
     adds a short skill to <code>.claude/skills</code> and <code>.agents/skills</code> of the project.
   </p>
   <Code code={agents} lang="bash" title="Terminal" />

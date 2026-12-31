@@ -1,13 +1,12 @@
 /**
  * The commands for coding agents: `instructions` prints the guide, `check` says what the setup still
- * needs, `signup` makes the first account and key on your own server, and `init` adds a short skill
- * to a project.
+ * needs, `signup` makes an account and its key, and `init` adds a short skill to a project.
  */
 import { randomBytes } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { API_BASE, SCOPES } from './api-spec.gen.mjs';
+import { SCOPES } from './api-spec.gen.mjs';
 import { configDir, configPath, isTestKey, readConfig, redactKey, writeConfig } from './config.mjs';
 import { CliError, EXIT, authError, failure, usageError } from './exit.mjs';
 
@@ -51,7 +50,7 @@ export async function checkCommand(ctx) {
 
   if (!auth.apiKey) {
     steps.push(
-      step('key', false, 'no API key', `Ask the user to make a key at ${developers} (a paid plan or their own server), then: export LOOPTAKE_API_KEY=lt_live_...`),
+      step('key', false, 'no API key', `Run: looptake signup --email THE_USERS_ADDRESS. If the user has an account, ask them for a key from ${developers}, then: export LOOPTAKE_API_KEY=lt_live_...`),
     );
     return done({ make: false, post: false });
   }
@@ -78,6 +77,21 @@ export async function checkCommand(ctx) {
         missing.length === 0,
         missing.length === 0 ? `the key can ${job.name}` : `the key cannot ${job.name}: it has no ${missing.join(', ')}`,
         `A key keeps its scopes. Ask the user for a new key with ${job.scopes.join(', ')} from ${developers}`,
+      ),
+    );
+  }
+
+  // The link in this email is how a person takes over an account that an agent made. A server that
+  // is older than the field says nothing about it.
+  if (typeof me.team?.emailVerified === 'boolean') {
+    const { emailVerified } = me.team;
+    if (!emailVerified) ready.make = false;
+    steps.push(
+      step(
+        'email',
+        emailVerified,
+        emailVerified ? 'the email address is confirmed' : 'the email address is not confirmed, so no job that takes credits can start',
+        `Ask the user to open the link in the email from Looptake. ${app} sends a new one`,
       ),
     );
   }
@@ -133,19 +147,8 @@ const hostOf = (url) => new URL(url).host;
 /** Where the login for the web app goes. The user needs it, and the terminal must not show it. */
 const loginPath = (origin) => join(configDir(), `login-${hostOf(origin).replace(/[^a-z0-9.-]+/gi, '-')}.txt`);
 
-function ownServer(auth) {
-  const { origin } = new URL(auth.apiBase);
-  if (origin === new URL(API_BASE).origin) {
-    throw usageError(
-      'signup is for your own server',
-      'On Looptake Cloud a person makes the account: https://looptake.com/app/sign-up. For your own server set LOOPTAKE_API_BASE, for example http://localhost:8080/api/v1.',
-    );
-  }
-  return origin;
-}
-
 export async function signupDryRun({ auth, values }) {
-  const origin = ownServer(auth);
+  const { origin } = new URL(auth.apiBase);
   const data = {
     dryRun: true,
     wouldRequest: [`POST ${origin}/api/session/sign-up`, `POST ${origin}/api/session/api-keys`],
@@ -156,12 +159,21 @@ export async function signupDryRun({ auth, values }) {
 }
 
 /**
- * The first account of a server is its admin, and sign-up closes after it. The password is made here
- * and goes to a file with the email address, because a person needs both for the web app.
+ * The account, its key and the login file. On Looptake Cloud the person confirms the address before
+ * any credit can be used. On a new server of your own the first account is the admin, and sign-up
+ * closes after it. The password is made here and goes to a file with the email address, because a
+ * person needs both for the web app.
  */
-export async function signupCommand({ auth, values, version }) {
-  const origin = ownServer(auth);
+export async function signupCommand({ auth, values, version, request }) {
+  const { origin } = new URL(auth.apiBase);
   if (!values.email) throw usageError('missing --email', 'It is the address the user signs in with: looptake signup --email you@example.com');
+  // A key is shown once, so the stored one must not be written over.
+  if (auth.apiKey) {
+    throw usageError(
+      `there is a key already, from ${auth.keySource}`,
+      'Run `looptake check` to see what it can do. For another account remove that key first: `looptake logout`, or unset LOOPTAKE_API_KEY.',
+    );
+  }
   const password = randomBytes(18).toString('base64url');
 
   const send = async (path, body, cookie) => {
@@ -181,7 +193,7 @@ export async function signupCommand({ auth, values, version }) {
     const message = answer?.error?.message ?? `HTTP ${response.status}`;
     throw authError(
       `${origin} refused: ${message}`,
-      `The server may have an account already. Sign in at ${origin}/app and make a key in Settings > Developers, then: looptake login`,
+      `If the user has an account, they make a key at ${origin}/app/settings/developers. Then: looptake login`,
     );
   };
 
@@ -195,10 +207,16 @@ export async function signupCommand({ auth, values, version }) {
   const { data } = await send('/api-keys', { password, name: 'Looptake CLI', scopes }, account.cookie);
   await writeConfig({ ...(await readConfig()), apiKey: data.key, apiBase: auth.apiBase, keyId: data.id, savedAt: new Date().toISOString() });
 
+  // The account and the key are stored by now, so a failed read is no failure: `check` asks again.
+  const emailVerified = await request({ method: 'GET', path: '/me', apiKey: data.key }).then(
+    ({ envelope }) => envelope?.data?.team?.emailVerified ?? null,
+    () => null,
+  );
   return {
-    envelope: { success: true, data: { server: origin, email: values.email, key: redactKey(data.key), config: configPath(), login } },
+    envelope: { success: true, data: { server: origin, email: values.email, emailVerified, key: redactKey(data.key), config: configPath(), login } },
     human: [
       `Made the account ${values.email} on ${origin} and stored its key at ${configPath()} (0600).`,
+      ...(emailVerified === false ? [`Ask the user to open the link that Looptake sent to ${values.email}. No job that takes credits starts before that.`] : []),
       `The login for the web app is in ${login} (0600). Tell the user where it is.`,
       'Next: looptake check',
     ].join('\n'),

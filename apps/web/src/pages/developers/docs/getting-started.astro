@@ -37,6 +37,8 @@ const gen = RATE_LIMIT_GROUPS.generations;
 
 const setup = `export LOOPTAKE_API_KEY="${API_KEY_PREFIX}…"`;
 
+const signup = `npx ${CLI_PACKAGE} signup --email you@example.com`;
+
 const check = `curl "${API_BASE}/me" -H "Authorization: Bearer $LOOPTAKE_API_KEY"
 
 # Account ids to post to
@@ -100,6 +102,11 @@ npx ${CLI_PACKAGE} posts create \\
     <code>lt_test_</code> and never post.
   </p>
   <Code code={setup} lang="bash" title="Shell" />
+  <p>
+    With no account yet, the CLI makes one with a key, and no browser. It stores the key for the next commands. Open
+    the link in the email from Looptake before you make a video.
+  </p>
+  <Code code={signup} lang="bash" title="CLI" />
 
   <h2 id="check">Check the key</h2>
   <p>
@@ -124,8 +131,8 @@ npx ${CLI_PACKAGE} posts create \\
 
   <h2 id="agent">Connect an agent</h2>
   <p>
-    A coding agent can use the MCP server or the CLI. The hosted MCP server works on every plan, also Free. Other
-    clients: <a href="/developers/docs/mcp">MCP setup</a>. The text of <code>instructions</code> is the{' '}
+    A coding agent can use the MCP server or the CLI. For other clients, see{' '}
+    <a href="/developers/docs/mcp">MCP setup</a>. The text of <code>instructions</code> is the{' '}
     <a href="/developers/docs/agents">guide for coding agents</a>.
   </p>
   <Code code={agent} lang="bash" title="Terminal" />

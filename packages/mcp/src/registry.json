@@ -5,7 +5,7 @@
   "tools": [
     {
       "name": "looptake_get_me",
-      "description": "Introspect the key.\n\nReturns the key’s team, its plan and this period’s usage, the monthly quotas, default workspace and scopes. Needs no scope, so use it as a health check.\n\nGET /me · scope `any` · 600 requests per 300s.\n- The key secret is never returned.\n- usage is the same summary as GET /usage, without the estimates. With billing off (a self-hosted instance) plan is null and costUsd is what the team's keys spent this month.\n- quotas.metrics has one row per monthly quota. The quotas are the same for every team. limit and remaining are null when the line is unlimited. These counters decide 429 quota_exceeded.",
+      "description": "Introspect the key.\n\nReturns the key’s team, its plan and this period’s usage, the monthly quotas, default workspace and scopes. Needs no scope, so use it as a health check.\n\nGET /me · scope `any` · 600 requests per 300s.\n- The key secret is never returned.\n- team.emailVerified is false until an owner opens the link in the confirmation email. Each call that starts paid work answers 403 email_unverified until then. It is always true on a self-hosted server without billing.\n- usage is the same summary as GET /usage, without the estimates. With billing off (a self-hosted instance) plan is null and costUsd is what the team's keys spent this month.\n- quotas.metrics has one row per monthly quota. The quotas are the same for every team. limit and remaining are null when the line is unlimited. These counters decide 429 quota_exceeded.",
       "inputSchema": {
         "type": "object",
         "properties": {},

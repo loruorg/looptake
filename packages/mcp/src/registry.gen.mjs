@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE — DO NOT EDIT.
  *
- * Source:      apps/web/src/data/api-spec.ts (sha256 2b6a75df71b19f7d…)
+ * Source:      apps/web/src/data/api-spec.ts (sha256 9a5bcc7ec3ecd9ad…)
  * Regenerate:  node scripts/generate-registry.mjs
  * Verify:      node scripts/generate-registry.mjs --check
  *
@@ -10,7 +10,7 @@
  */
 
 /** The sha256 of the registry this file was generated from, so `--check` can be exact. */
-export const SOURCE_SHA256 = "2b6a75df71b19f7d59348e0bc7dff013b1ef06c5f242a16600a6f1f590f342c1";
+export const SOURCE_SHA256 = "9a5bcc7ec3ecd9ad9c9f8fe21d6b3a30db6ebf3e6b2f9a25c22ad9cbf6e8bd87";
 
 /** Base URL of the public REST API. Overridable at runtime by LOOPTAKE_API_BASE. */
 export const API_BASE = "https://looptake.com/api/v1";
@@ -393,7 +393,8 @@ export const ENDPOINTS = [
         "data": {
           "team": {
             "id": "e7293116-fd57-4456-8da0-032f4976145f",
-            "name": "Northwind Labs"
+            "name": "Northwind Labs",
+            "emailVerified": true
           },
           "usage": {
             "billing": "plans",
@@ -468,6 +469,7 @@ export const ENDPOINTS = [
     },
     "notes": [
       "The key secret is never returned.",
+      "team.emailVerified is false until an owner opens the link in the confirmation email. Each call that starts paid work answers 403 email_unverified until then. It is always true on a self-hosted server without billing.",
       "usage is the same summary as GET /usage, without the estimates. With billing off (a self-hosted instance) plan is null and costUsd is what the team's keys spent this month.",
       "quotas.metrics has one row per monthly quota. The quotas are the same for every team. limit and remaining are null when the line is unlimited. These counters decide 429 quota_exceeded."
     ]

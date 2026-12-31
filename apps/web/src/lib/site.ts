@@ -37,7 +37,7 @@ export const SDK_PACKAGE = '@looptake/sdk';
 
 /** Who can use the API and MCP, in one sentence, for every page that says it. */
 export const API_ACCESS =
-  'API keys come with every paid plan and every self-hosted server. The hosted MCP server also takes an OAuth sign-in, on every account.';
+  'API keys come with every plan, also Free, and with every self-hosted server. The hosted MCP server also takes an OAuth sign-in.';
 
 /** Publishing targets, in reading order. */
 export const PLATFORMS = ['TikTok', 'Instagram Reels', 'YouTube Shorts'] as const;

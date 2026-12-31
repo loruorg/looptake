@@ -37,19 +37,14 @@ fn run(model: &str, tier: &str) -> serde_json::Value {
 async fn a_subscription_sets_the_month_and_a_used_up_month_refuses_every_job() {
     let world = World::new();
     let account = world.sign_up_empty("owner@plans.example").await;
-    let refused_key = world
-        .post_session(
+    let key = world
+        .mint_key(
             &account.session,
-            "/api/session/api-keys",
-            json!({ "password": World::PASSWORD, "name": "CI", "scopes": ["usage:read"] }),
+            &["usage:read", "generations:write", "generations:read"],
         )
         .await;
-    assert_eq!(
-        refused_key.status,
-        409,
-        "API keys come with a paid plan: {}",
-        refused_key.body()
-    );
+    let free = world.get(&key, "/api/v1/usage").await;
+    assert_eq!(free.status, 200, "Free has API keys: {}", free.body());
 
     // ── Stripe says the team pays for Plus ────────────────────────────────
     let object = subscription(&world, account.team, "looptake_plus_monthly");
@@ -65,12 +60,6 @@ async fn a_subscription_sets_the_month_and_a_used_up_month_refuses_every_job() {
         .await;
     assert_eq!(delivered.status, 200, "{}", delivered.body());
 
-    let key = world
-        .mint_key(
-            &account.session,
-            &["usage:read", "generations:write", "generations:read"],
-        )
-        .await;
     let usage = world.get(&key, "/api/v1/usage").await;
     assert_eq!(usage.status, 200, "{}", usage.body());
     assert_eq!(usage.data()["plan"]["id"], "plus");

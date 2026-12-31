@@ -64,6 +64,10 @@ const faq: readonly FaqEntry[] = [
     a: `Only if its key has posts:write. Tools that publish, start a paid render or delete also need confirm: true in the call. ${guarded} of ${MCP_TOOL_COUNT} tools are guarded this way.`,
   },
   {
+    q: 'Can an agent make its own account?',
+    a: 'Yes. npx looptake signup --email you@example.com makes the account and an API key, with no browser. You open the link in the email from Looptake, and then the agent can use the credits of the Free plan.',
+  },
+  {
     q: 'Is agent access on every account?',
     a: API_ACCESS,
   },
@@ -102,8 +106,8 @@ const faq: readonly FaqEntry[] = [
       <Code code={local} lang="json" title="Local" />
     </div>
     <p class="lt-dim lt-agents-note">
-      From a terminal: <code>npx looptake instructions</code> prints the guide, and <code>npx looptake check</code>{' '}
-      says what the setup still needs. Read-only key for a safe start: <code>{readOnly.join(', ')}</code>. Full setup per client in{' '}
+      From a terminal: <code>npx looptake instructions</code> prints the guide, <code>npx looptake signup</code> makes an
+      account and its key, and <code>npx looptake check</code> says what the setup still needs. Read-only key for a safe start: <code>{readOnly.join(', ')}</code>. Full setup per client in{' '}
       <a href="/developers/docs/mcp">the MCP docs</a>.
     </p>
   </Section>

@@ -563,7 +563,7 @@ mod tests {
         assert_eq!(allowance.seats(), Some(1));
         assert_eq!(allowance.period().start, at("2026-12-20T08:00:00Z"));
         assert!(allowance.features().watermark);
-        assert!(!allowance.features().api);
+        assert!(allowance.features().api);
     }
 
     #[test]

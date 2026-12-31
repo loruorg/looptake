@@ -184,7 +184,7 @@ pub struct Features {
 
 const FREE_FEATURES: Features = Features {
     watermark: true,
-    api: false,
+    api: true,
     own_keys: false,
     priority_queue: false,
     first_month_rollover: false,
@@ -657,11 +657,11 @@ mod tests {
     }
 
     #[test]
-    fn only_free_has_a_watermark_and_no_api() {
+    fn only_free_has_a_watermark_and_every_plan_has_the_api() {
         for plan in &PLANS {
             let free = plan.id == PlanId::Free;
             assert_eq!(plan.features.watermark, free);
-            assert_eq!(plan.features.api, !free);
+            assert!(plan.features.api);
             assert_eq!(plan.features.own_keys, !free);
         }
         assert!(PlanId::Scale.plan().features.first_month_rollover);

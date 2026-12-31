@@ -568,15 +568,15 @@ export const COMMANDS = Object.freeze([
   },
   {
     words: ['signup'],
-    summary: 'Make the first account and key on your own server.',
+    summary: 'Make an account and its API key.',
     description:
-      'For a self-hosted server with open sign-up, which is every new one. Makes the account, which becomes the admin, and an API key with every scope. Stores the key and the server for the next commands. The password goes to a file at mode 0600 beside the config, for the web app. No browser is needed. On Looptake Cloud a person makes the account.',
+      'Makes an account on Looptake Cloud, on the Free plan, and an API key with every scope. Stores the key for the next commands. The password goes to a file at mode 0600 beside the config, for the web app. No browser is needed. No job that takes credits starts until the person opens the link that Looptake sends to the address. An account accepts the terms at https://looptake.com/terms, so tell the user first. With --base it makes the first account of your own server, which becomes the admin.',
     extraOptions: [
       { flag: 'email', name: 'email', in: 'local', type: 'string', description: 'The address the user signs in with.' },
     ],
     handler: signupCommand,
     dryRun: signupDryRun,
-    examples: ['looptake signup --base http://localhost:8080/api/v1 --email you@example.com'],
+    examples: ['looptake signup --email you@example.com', 'looptake signup --base http://localhost:8080/api/v1 --email you@example.com'],
   },
   {
     words: ['init'],

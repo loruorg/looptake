@@ -348,7 +348,7 @@ export const USE_CASES: readonly FamilyPage[] = [
       },
       {
         q: 'Do I need a paid plan?',
-        a: 'No. The hosted MCP server takes a sign-in on every account, the free plan too. API keys come with paid plans and with your own server.',
+        a: 'No. The free plan works with the hosted MCP server, where you sign in, and with API keys. Your own server has both too.',
       },
       {
         q: 'Can the agent post without asking me?',

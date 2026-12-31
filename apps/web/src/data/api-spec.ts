@@ -741,7 +741,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       response: {
         success: true,
         data: {
-          team: { id: 'e7293116-fd57-4456-8da0-032f4976145f', name: 'Northwind Labs' },
+          team: { id: 'e7293116-fd57-4456-8da0-032f4976145f', name: 'Northwind Labs', emailVerified: true },
           usage: {
             billing: 'plans',
             plan: { id: 'plus', name: 'Plus', interval: 'monthly', seats: 1, status: 'active' },
@@ -777,6 +777,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     },
     notes: [
       'The key secret is never returned.',
+      'team.emailVerified is false until an owner opens the link in the confirmation email. Each call that starts paid work answers 403 email_unverified until then. It is always true on a self-hosted server without billing.',
       'usage is the same summary as GET /usage, without the estimates. With billing off (a self-hosted instance) plan is null and costUsd is what the team\'s keys spent this month.',
       'quotas.metrics has one row per monthly quota. The quotas are the same for every team. limit and remaining are null when the line is unlimited. These counters decide 429 quota_exceeded.',
     ],

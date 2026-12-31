@@ -637,10 +637,19 @@ impl<M: RequiredScope> FromRequestParts<AppState> for Paid<M> {
 
 /// The check behind [`Paid`], for paid work outside `/api/v1` (the session tools).
 pub async fn require_verified_owner(state: &AppState, team: TeamId) -> Result<(), ApiError> {
-    if state.billing.mode() != looptake_core::BillingMode::Plans {
-        return Ok(());
+    if has_verified_owner(state, team).await? {
+        Ok(())
+    } else {
+        Err(ApiError::EmailUnverified)
     }
-    let verified = state
+}
+
+/// Whether paid work may start for `team`: billing is off, or an owner's address is verified.
+pub async fn has_verified_owner(state: &AppState, team: TeamId) -> Result<bool, ApiError> {
+    if state.billing.mode() != looptake_core::BillingMode::Plans {
+        return Ok(true);
+    }
+    Ok(state
         .store
         .members(team)
         .await?
@@ -650,12 +659,7 @@ pub async fn require_verified_owner(state: &AppState, team: TeamId) -> Result<()
                 && user
                     .as_ref()
                     .is_some_and(|user| user.email_verified_at.is_some())
-        });
-    if verified {
-        Ok(())
-    } else {
-        Err(ApiError::EmailUnverified)
-    }
+        }))
 }
 
 /// Declare the marker types. One per scope, named after it.

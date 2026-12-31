@@ -418,7 +418,7 @@ export const ptBr: Dict = {
     parallelSeat: 'Trabalhos ao mesmo tempo: {n} por assento, até {max}',
     seats: 'De {min} a {max} assentos',
     features: {
-      free: ['Todo modelo', 'Marca d’água nas exportações', 'MCP com o seu login, sem chaves de API'],
+      free: ['Todo modelo', 'Marca d’água nas exportações', 'API, MCP e CLI'],
       paid: ['Uso comercial, sem marca d’água', 'API, MCP e CLI', 'Suas próprias chaves de provedor', 'Publicação pelo ViceVox'],
       team: ['Um pool de créditos compartilhado', 'Funções e aprovações', 'White label'],
       scale: ['Fila prioritária', 'Créditos não usados do primeiro mês passam uma vez'],

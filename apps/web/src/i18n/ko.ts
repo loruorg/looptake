@@ -383,7 +383,7 @@ export const ko: Dict = {
     parallelSeat: '동시 작업: 좌석당 {n}, 최대 {max}',
     seats: '{min}~{max}석',
     features: {
-      free: ['모든 모델', '내보내기에 워터마크', '로그인으로 MCP 사용, API 키 없음'],
+      free: ['모든 모델', '내보내기에 워터마크', 'API, MCP, CLI'],
       paid: ['상업적 사용, 워터마크 없음', 'API, MCP, CLI', '자체 공급자 키', 'ViceVox로 게시'],
       team: ['공유 크레딧 풀', '역할과 승인', '화이트 라벨'],
       scale: ['우선 대기열', '첫 달 미사용 크레딧 1회 이월'],
