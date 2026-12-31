@@ -105,7 +105,7 @@ export const GENERATED_PLANS: readonly GeneratedPlan[] = [
     parallelJobs: 1,
     maxParallelJobs: null,
     popular: false,
-    features: {"watermark":true,"api":false,"ownKeys":false,"priorityQueue":false,"firstMonthRollover":false},
+    features: {"watermark":true,"api":true,"ownKeys":false,"priorityQueue":false,"firstMonthRollover":false},
     about: [0,1,25],
   },
   {
