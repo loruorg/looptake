@@ -4,7 +4,7 @@
 use looptake_core::ChatTask;
 use looptake_core::production::cast::ElementKind;
 use looptake_core::production::qa;
-use looptake_core::production::{Brief, Gate, NewProduction, template};
+use looptake_core::production::{Brief, Gate, NewProduction, Output, template};
 use looptake_db::lab::ItemStatus;
 
 use super::*;
@@ -390,63 +390,82 @@ async fn a_failed_frame_fails_the_storyboard_and_names_the_shot() {
     );
 }
 
-/// Run a production up to a finished render that waits, with the render's file to look at.
-async fn rendered(h: &Harness) -> Production {
+/// The bytes of a render that can be read.
+const MP4: &[u8] = b"\0\0\0\x18ftypisom\0\0\x02\0isomiso2mp41";
+
+#[tokio::test]
+async fn a_used_up_month_leaves_the_file_checks_of_the_review() {
+    const RENDER: &str = "https://cdn.looptake.com/render.mp4";
+    let h = Harness::new();
     let mut gates: Vec<(Stage, Gate)> = Stage::ALL
         .iter()
         .map(|stage| (*stage, Gate::Auto))
         .collect();
-    gates.push((Stage::Render, Gate::Approve));
-    seed(h, gates);
-    run_until_settled(h).await;
-    let made = production(h);
-    assert_eq!(made.stages.get(Stage::Render).status, Status::Approval);
-    let render = made.output.as_ref().expect("a render").video_url.clone();
-    h.remote_media.insert(
-        &render,
-        b"\0\0\0\x18ftypisom\0\0\x02\0isomiso2mp41".to_vec(),
-    );
-    made
-}
-
-/// Approve the render, so the review runs.
-async fn reviewed(h: &Harness, mut made: Production) -> Production {
-    made.stages.set_gate(Stage::Render, Gate::Auto);
-    made.stages.approve(Stage::Render).expect("approved");
+    gates.push((Stage::Edit, Gate::Approve));
+    seed(&h, gates);
+    run_until_settled(&h).await;
+    // The render is given: the review is what this test runs.
+    let mut made = production(&h);
+    let timeline = made.timeline.as_ref().expect("a cut");
+    made.output = Some(Output {
+        video_url: RENDER.to_owned(),
+        poster_url: None,
+        duration_ms: timeline.duration_ms(),
+        content_hash: "render".to_owned(),
+        srt_url: None,
+        vtt_url: None,
+        stems: Vec::new(),
+    });
+    h.remote_media.insert(RENDER, MP4.to_vec());
+    made.stages.approve(Stage::Edit).expect("approved");
+    made.stages.complete(Stage::Render);
+    made.stages.run(Stage::Review, None).expect("queued");
     h.store.seed_production(team(), made);
-    run_until_settled(h).await;
-    production(h)
-}
-
-#[tokio::test]
-async fn a_used_up_month_leaves_the_file_checks_of_the_review() {
-    let h = Harness::new();
-    let made = rendered(&h).await;
     h.store.seed_team(team(), h.now());
     use_up(&h);
-    let made = reviewed(&h, made).await;
+    dispatch(&h.context, &look(0)).await.expect("a look");
+
+    let made = production(&h);
     assert_eq!(made.stages.get(Stage::Review).status, Status::Done);
-    let review = made.review.as_ref().expect("a review");
-    assert!(!review.checks.is_empty());
+    assert!(!made.review.as_ref().expect("a review").checks.is_empty());
     assert!(h.chat.call_for(ChatTask::SafetyReview).is_none());
 }
 
 #[tokio::test]
 async fn a_shot_the_look_finds_broken_is_made_again_once() {
     let h = Harness::new();
-    let made = rendered(&h).await;
+    let mut gates: Vec<(Stage, Gate)> = Stage::ALL
+        .iter()
+        .map(|stage| (*stage, Gate::Auto))
+        .collect();
+    gates.push((Stage::Render, Gate::Approve));
+    seed(&h, gates);
+    run_until_settled(&h).await;
+    let mut made = production(&h);
+    assert_eq!(made.stages.get(Stage::Render).status, Status::Approval);
+    let render = made.output.as_ref().expect("a render").video_url.clone();
+    h.remote_media.insert(&render, MP4.to_vec());
     h.chat.push_json(
         ChatTask::SafetyReview,
         json!({ "issues": [{ "frame": 1, "kind": "anatomy", "detail": "Six fingers on her hand." }] }),
     );
-    let made = reviewed(&h, made).await;
-    let looks = h
+    made.stages.set_gate(Stage::Render, Gate::Auto);
+    made.stages.approve(Stage::Render).expect("approved");
+    h.store.seed_production(team(), made);
+    run_until_settled(&h).await;
+
+    // The second render has no file to read here, so only the first look asks the model.
+    let counted: Vec<_> = h
         .store
         .records()
-        .iter()
+        .into_iter()
         .filter(|row| row.1 == "production.review")
-        .count();
-    assert_eq!(looks, 2, "each look at the frames is counted");
+        .collect();
+    assert_eq!(
+        counted,
+        vec![(team(), "production.review".to_owned(), 2_000)]
+    );
+    let made = production(&h);
     let board = made.storyboard.as_ref().expect("a storyboard");
     let first = board.shots[0].id;
     let review = made.review.as_ref().expect("a review");
