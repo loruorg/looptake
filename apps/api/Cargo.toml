@@ -21,7 +21,6 @@ looptake-providers = { workspace = true }
 looptake-agent = { workspace = true }
 
 axum = { workspace = true }
-axum-extra = { workspace = true }
 tower = { workspace = true }
 tower-http = { workspace = true }
 http = "1"
