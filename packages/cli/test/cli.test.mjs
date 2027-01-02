@@ -1353,3 +1353,13 @@ test('a reader that closes the pipe early is no error', async () => {
   assert.equal(code, 0);
   assert.equal(stderr, '');
 });
+
+test('slashes at the end of the API base are dropped, also from a long run', async () => {
+  const { trimSlashes } = await import('../src/config.mjs');
+  assert.equal(trimSlashes('https://looptake.com/api/v1//'), 'https://looptake.com/api/v1');
+
+  const long = `https://looptake.com${'/'.repeat(100_000)}x`;
+  const start = performance.now();
+  assert.equal(trimSlashes(long), long);
+  assert.ok(performance.now() - start < 1000);
+});

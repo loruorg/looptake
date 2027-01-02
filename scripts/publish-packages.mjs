@@ -42,7 +42,7 @@ function isNewer(a, b) {
 
 /** The latest version on npm, or null for a package that is not there. */
 async function published(name) {
-  const response = await fetch(`https://registry.npmjs.org/${name.replace('/', '%2f')}`);
+  const response = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name)}`);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`npm answered ${response.status} for ${name}`);
   return (await response.json())['dist-tags'].latest;

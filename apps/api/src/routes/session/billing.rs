@@ -276,13 +276,16 @@ pub async fn estimate(
     }
     let (_, terms) = common::terms(&state, auth.team).await?;
     let reading = state.store.usage_reading(auth.team, &terms).await?;
-    let mut costs = Vec::with_capacity(body.items.len());
-    for item in &body.items {
-        if !(item.usd.is_finite() && (0.0..=MAX_ESTIMATE_USD).contains(&item.usd)) {
-            return Err(ApiError::Invalid("`usd` must be from 0 to 10000."));
-        }
-        costs.push(looptake_core::micros_for_usd(item.usd));
-    }
+    let costs = body
+        .items
+        .iter()
+        .map(|item| {
+            (0.0..=MAX_ESTIMATE_USD)
+                .contains(&item.usd)
+                .then(|| looptake_core::micros_for_usd(item.usd))
+                .ok_or(ApiError::Invalid("`usd` must be from 0 to 10000."))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
     let estimate = reading
         .meter
         .estimate_all(&costs, looptake_core::Lane::Metered);

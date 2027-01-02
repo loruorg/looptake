@@ -88,6 +88,13 @@ function buildQuery(query) {
   return encoded ? `?${encoded}` : '';
 }
 
+/** `url` without the slashes at its end. A loop, because `/\/+$/` is slow on a long run of slashes. */
+export function trimSlashes(url) {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === '/') end -= 1;
+  return url.slice(0, end);
+}
+
 /**
  * @param {object} options
  * @param {string} options.apiKey
@@ -97,7 +104,7 @@ function buildQuery(query) {
  * @param {string} [options.userAgent]
  */
 export function createClient({ apiKey, baseUrl = API_BASE, timeoutMs = 60_000, fetchImpl = fetch, userAgent = 'looptake-mcp' }) {
-  const base = baseUrl.replace(/\/+$/, '');
+  const base = trimSlashes(baseUrl);
 
   /**
    * @param {object} request

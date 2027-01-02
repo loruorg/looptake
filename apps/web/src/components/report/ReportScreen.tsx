@@ -127,7 +127,7 @@ function readerErrorMessage(error: unknown): string {
  * undecoded. `/report`, `/report/` and `/report.html` give null.
  */
 export function tokenFromPath(pathname: string): string | null {
-  const match = /^\/report\/([^/]+)$/.exec(pathname.replace(/\/+$/, ''));
+  const match = /^\/report\/([^/]+)\/*$/.exec(pathname);
   return match === null ? null : match[1];
 }
 

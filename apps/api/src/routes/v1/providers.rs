@@ -508,7 +508,8 @@ pub async fn set_routes(
         .map(|row| row.record.id)
         .collect();
     let inputs = body.routes.unwrap_or_default();
-    let mut records = Vec::with_capacity(inputs.len());
+    // Each route names another owned connection, so there are never more than these.
+    let mut records = Vec::with_capacity(owned.len());
     for (index, input) in inputs.iter().enumerate() {
         if !owned.contains(&input.connection_id) {
             return Err(ApiError::Invalid(

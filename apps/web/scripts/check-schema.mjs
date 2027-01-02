@@ -11,6 +11,8 @@ import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative, sep } from 'node:path';
 
+import { visibleText } from './lib/rendered-text.mjs';
+
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = join(here, '..', 'dist');
 const ORIGIN = 'https://looptake.com';
@@ -25,25 +27,6 @@ async function htmlFiles(dir) {
     else if (entry.name.endsWith('.html')) out.push(full);
   }
   return out;
-}
-
-function decode(s) {
-  return s
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&nbsp;/g, ' ');
-}
-
-function visibleText(html) {
-  return decode(
-    html
-      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<[^>]+>/g, ' '),
-  ).replace(/\s+/g, ' ');
 }
 
 /** Normalises for comparison: a question rendered with smart quotes still matches its schema. */

@@ -4,6 +4,7 @@
  * Endpoints use the registry shape. Paths are relative to /api/admin and every one needs a key
  * with the `admin` scope.
  */
+import { trimSlashes } from './client.mjs';
 import { buildTools } from './tools.mjs';
 
 const id = (what) => ({ name: 'id', type: 'string', required: true, format: 'id', description: `The ${what} id.` });
@@ -262,6 +263,6 @@ export const ADMIN_TOOLS = buildTools(ADMIN_MCP_TOOLS, adminEndpointById);
 
 /** The admin base for a v1 base: `.../api/v1` becomes `.../api/admin`. */
 export function adminBaseFor(apiBase) {
-  const base = apiBase.replace(/\/+$/, '');
+  const base = trimSlashes(apiBase);
   return /\/v1$/.test(base) ? base.replace(/\/v1$/, '/admin') : `${base}/admin`;
 }

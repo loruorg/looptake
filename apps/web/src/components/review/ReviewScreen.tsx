@@ -117,7 +117,7 @@ function reviewerErrorMessage(error: unknown): string {
  * undecoded. `/review`, `/review/` and `/review.html` give null.
  */
 export function tokenFromPath(pathname: string): string | null {
-  const match = /^\/review\/([^/]+)$/.exec(pathname.replace(/\/+$/, ''));
+  const match = /^\/review\/([^/]+)\/*$/.exec(pathname);
   return match === null ? null : match[1];
 }
 

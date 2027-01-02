@@ -138,7 +138,7 @@ export async function resolveAuth({ key, base } = {}) {
   const apiKey = key ?? process.env.LOOPTAKE_API_KEY ?? config.apiKey ?? null;
   const keySource = key ? '--key' : process.env.LOOPTAKE_API_KEY ? 'LOOPTAKE_API_KEY' : config.apiKey ? configPath() : null;
 
-  const apiBase = stripTrailingSlash(base ?? process.env.LOOPTAKE_API_BASE ?? config.apiBase ?? API_BASE);
+  const apiBase = trimSlashes(base ?? process.env.LOOPTAKE_API_BASE ?? config.apiBase ?? API_BASE);
   const baseSource = base ? '--base' : process.env.LOOPTAKE_API_BASE ? 'LOOPTAKE_API_BASE' : config.apiBase ? configPath() : 'default';
 
   const allowInsecure = !['', '0', 'false', undefined].includes(process.env.LOOPTAKE_ALLOW_INSECURE_HTTP);
@@ -162,7 +162,12 @@ export function requireKey(auth) {
   throw authError('no API key. Run `looptake check` to see how to get one', 'Or run `looptake login`, or set LOOPTAKE_API_KEY.');
 }
 
-const stripTrailingSlash = (url) => url.replace(/\/+$/, '');
+/** `url` without the slashes at its end. A loop, because `/\/+$/` is slow on a long run of slashes. */
+export function trimSlashes(url) {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === '/') end -= 1;
+  return url.slice(0, end);
+}
 
 /** `lt_live_1a2b…` — enough to tell two keys apart, not enough to use one. */
 export function redactKey(value) {

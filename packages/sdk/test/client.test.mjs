@@ -191,6 +191,16 @@ test('no Authorization header without a key', async () => {
   assert.equal(s.calls[0].headers.Authorization, undefined);
 });
 
+test('slashes at the end of the base URL are dropped, also from a long run', async () => {
+  const s = stub([200, ok({ models: [] })]);
+  await client(s.fetch, { baseUrl: `${BASE}//` }).models.list();
+  assert.equal(s.calls[0].url.pathname, '/api/v1/models');
+
+  const start = performance.now();
+  client(s.fetch, { baseUrl: `${BASE}${'/'.repeat(100_000)}x` });
+  assert.ok(performance.now() - start < 1000);
+});
+
 test('waitFor polls until the run is terminal', async () => {
   const s = stub([200, ok(run('running'))], [200, ok(run('succeeded'))]);
   const seen = [];

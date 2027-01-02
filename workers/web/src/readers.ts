@@ -55,17 +55,21 @@ function readIndex(assets: Assets): Promise<PageIndex | undefined> {
 }
 
 /** Kept for a day only: a page with this address can come later. */
-const redirect = (url: URL, to: string): Response =>
+const redirect = (to: URL): Response =>
   new Response(null, {
     status: 301,
-    headers: { location: new URL(to, url).href, 'cache-control': 'public, max-age=86400', vary: 'Accept' },
+    headers: { location: to.href, 'cache-control': 'public, max-age=86400', vary: 'Accept' },
   });
 
-/** The copy of the page that a redirect goes to, for an address that ends in `.md`. */
-const copyOf = (path: string): string => {
-  const page = path.replace(/[?#].*$/, '');
-  return page.includes('.') ? path : copyPath(page);
-};
+/** `path` on this site. Joined, because `//name` resolved against the address is another host. */
+const onSite = (url: URL, path: string): URL => new URL(url.origin + path);
+
+/** `path` without the slashes at its end. A loop, because `/\/+$/` is slow on a long run of slashes. */
+function trimSlashes(path: string): string {
+  let end = path.length;
+  while (end > 0 && path[end - 1] === '/') end -= 1;
+  return path.slice(0, end);
+}
 
 const escape = (text: string): string =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -124,7 +128,7 @@ async function missingPage(request: Request, url: URL, file: Response, assets: A
 
   let address: string;
   try {
-    address = decodeURIComponent(url.pathname).toLowerCase().replace(/\/+$/, '');
+    address = trimSlashes(decodeURIComponent(url.pathname).toLowerCase());
   } catch {
     return page(file.body);
   }
@@ -136,13 +140,13 @@ async function missingPage(request: Request, url: URL, file: Response, assets: A
   // The same address without its ending, its capitals or its last slash can be a page or a rule in `_redirects`.
   const bare = address.replace(/\.(?:html?|mdx?|php)$/, '');
   if (bare && bare !== url.pathname) {
-    const known = await assets.fetch(new Request(new URL(bare, url), { redirect: 'manual' }));
+    const known = await assets.fetch(new Request(onSite(url, bare), { redirect: 'manual' }));
     const location = known.headers.get('location');
-    if (known.ok) return redirect(url, markdown ? copyPath(bare) : bare);
+    if (known.ok) return redirect(onSite(url, markdown ? copyPath(bare) : bare));
     if (known.status >= 300 && known.status < 400 && location) {
       const to = new URL(location, url);
-      const path = to.pathname + to.search + to.hash;
-      return redirect(url, to.origin !== url.origin ? to.href : markdown ? copyOf(path) : path);
+      const copied = markdown && to.origin === url.origin && !to.pathname.includes('.');
+      return redirect(copied ? onSite(url, copyPath(to.pathname)) : to);
     }
   }
   // A program that asks for JSON cannot read a page.
@@ -151,7 +155,7 @@ async function missingPage(request: Request, url: URL, file: Response, assets: A
   const pages = await readIndex(assets);
   if (!pages) return page(file.body);
   const named = namedPath(pages, bare);
-  if (named) return redirect(url, markdown ? copyPath(named) : named);
+  if (named) return redirect(onSite(url, markdown ? copyPath(named) : named));
   const { pages: similar, unknown } = similarPages(pages, bare);
   if (markdown || !accept.includes('text/html') || wantsMarkdown(accept)) {
     return answer('text/markdown', asMarkdown(url.pathname, similar, unknown));

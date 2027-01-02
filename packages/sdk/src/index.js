@@ -89,6 +89,13 @@ function buildUrl(baseUrl, path, query) {
   return url;
 }
 
+/** `url` without the slashes at its end. A loop, because `/\/+$/` is slow on a long run of slashes. */
+function trimSlashes(url) {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === '/') end -= 1;
+  return url.slice(0, end);
+}
+
 const newIdempotencyKey = () => globalThis.crypto?.randomUUID?.();
 
 export class Looptake {
@@ -100,7 +107,7 @@ export class Looptake {
 
   constructor({ apiKey, baseUrl = API_BASE, fetch, timeoutMs = DEFAULT_TIMEOUT_MS, maxRetries = DEFAULT_MAX_RETRIES } = {}) {
     this.#apiKey = apiKey;
-    this.#baseUrl = baseUrl.replace(/\/+$/, '');
+    this.#baseUrl = trimSlashes(baseUrl);
     // Called through globalThis: a browser's `fetch` throws when called with another `this`.
     this.#fetch = fetch ?? ((...args) => globalThis.fetch(...args));
     this.#timeoutMs = timeoutMs;

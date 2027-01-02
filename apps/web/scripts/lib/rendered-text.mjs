@@ -24,24 +24,33 @@ const PROSE_META = /^(?:description|twitter:description|og:description|og:image:
 /** Decodes the handful of entities that appear in a title, a description or body copy. */
 export function decode(s) {
   return s
-    .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
-    .replace(/&nbsp;/g, ' ');
+    .replace(/&nbsp;/g, ' ')
+    // Last, so `&amp;lt;` is the text `&lt;` and not a bracket.
+    .replace(/&amp;/g, '&');
 }
 
-/** Rendered text with script, style and JSON-LD removed. What a reader actually sees. */
+const withoutCode = (html) =>
+  html
+    .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ' ');
+
+const withoutTags = (html) => html.replace(/<[^>]+>/g, ' ');
+
+/** The text between the tags, with script, style and JSON-LD removed. */
+export const visibleText = (html) => decode(withoutTags(withoutCode(html))).replace(/\s+/g, ' ');
+
+/** The visible text and the attributes that a reader sees. */
 export function renderedText(html) {
-  const body = html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ');
+  const body = withoutCode(html);
 
   // Harvested BEFORE the tags are stripped, because stripping is what loses them.
   const fromAttrs = [...body.matchAll(VISIBLE_ATTRS)].map((m) => m[1]).join(' ');
 
-  return decode(`${body.replace(/<[^>]+>/g, ' ')} ${fromAttrs}`).replace(/\s+/g, ' ');
+  return decode(`${withoutTags(body)} ${fromAttrs}`).replace(/\s+/g, ' ');
 }
 
 /**

@@ -79,6 +79,20 @@ test('a last slash is a permanent move', async () => {
   assert.equal(moved.headers.get('location'), '/pricing');
 });
 
+test('an address never leads to another site', async () => {
+  for (const path of ['/%5Cexample.com/Pricing', '/%5C%5Cexample.com/pricing.html', '/%09/example.com/Pricing', '/%2Fexample.com/PRICING.md', '/%5C%5B/Pricing']) {
+    const answer = await get(path, BROWSER);
+    const location = answer.headers.get('location');
+    assert.ok(location === null || new URL(location, 'https://looptake.com').origin === 'https://looptake.com', `${path} goes to ${location}`);
+  }
+});
+
+test('a long run of slashes is answered at once', async () => {
+  const start = performance.now();
+  assert.equal((await get(`/${'%2F'.repeat(100_000)}x`)).status, 404);
+  assert.ok(performance.now() - start < 1000);
+});
+
 test('an address in other words goes to its page, and its .md form to the copy', async () => {
   const cases: [string, string][] = [
     ['/Pricing.html', '/pricing'],

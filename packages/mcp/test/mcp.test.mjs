@@ -700,6 +700,20 @@ test('a base URL that would put the key on the wire in clear text is refused bef
   assert.equal(api.received.length, 0, 'tools/list introspected against an unvetted host');
 });
 
+test('slashes at the end of an API base are dropped, also from a long run', async () => {
+  const { trimSlashes } = await import('../src/client.mjs');
+  const { adminBaseFor } = await import('../src/admin.mjs');
+
+  assert.equal(trimSlashes('https://looptake.com/api/v1//'), 'https://looptake.com/api/v1');
+  assert.equal(trimSlashes('///'), '');
+  assert.equal(adminBaseFor('https://looptake.com/api/v1/'), 'https://looptake.com/api/admin');
+
+  const long = `https://looptake.com${'/'.repeat(100_000)}x`;
+  const start = performance.now();
+  assert.equal(trimSlashes(long), long);
+  assert.ok(performance.now() - start < 1000);
+});
+
 test('the loopback and https bases a real deployment uses are still allowed', async () => {
   const { baseUrlProblem } = await import('../src/client.mjs');
 
