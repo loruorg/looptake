@@ -18,10 +18,10 @@ import { dateLabel, int } from './format';
 const CODE_LENGTH = 6;
 
 /**
- * The longest a recovery code can be: ten alphanumerics with a hyphen in the middle. The server
- * decides validity; this only stops a pasted file.
+ * The longest a recovery code can be: sixteen alphanumerics with a hyphen in the middle. The
+ * server decides validity; this only stops a pasted file.
  */
-const RECOVERY_CODE_MAX = 11;
+const RECOVERY_CODE_MAX = 17;
 
 type Step = 'status' | 'secret' | 'codes' | 'done';
 
@@ -696,11 +696,11 @@ function CodeForm({
           value={code}
           onChange={(event) => onChange(sanitise(event.target.value))}
           // Numeric only when nothing but digits is accepted. A numeric keypad on a field that
-          // takes `abcde-fghij` is a phone that cannot type the thing it is being asked for.
+          // takes `abcdefgh-ijklmnop` is a phone that cannot type the thing it is being asked for.
           inputMode={allowRecovery ? 'text' : 'numeric'}
           autoComplete="one-time-code"
           maxLength={allowRecovery ? RECOVERY_CODE_MAX : CODE_LENGTH}
-          placeholder={allowRecovery ? '000000 or abcde-fghij' : '000000'}
+          placeholder="000000"
           aria-invalid={codeError ? true : undefined}
           aria-describedby={codeError ? 'lt-totp-code-msg' : undefined}
         />

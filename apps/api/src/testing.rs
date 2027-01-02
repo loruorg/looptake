@@ -1145,7 +1145,7 @@ impl Harness {
     }
 
     /// The recovery codes [`Self::enrol_totp`] issues, in the format `mint_recovery_codes` uses.
-    pub const RECOVERY_CODES: [&'static str; 2] = ["abcde-fghij", "klmno-pqrst"];
+    pub const RECOVERY_CODES: [&'static str; 2] = ["abcdefgh-ijklmnop", "qrstuvwx-yz234567"];
 
     /// The fixed TOTP secret the harness enrols.
     #[must_use]

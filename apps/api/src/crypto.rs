@@ -2,7 +2,8 @@
 //!
 //! - Passwords: Argon2id; parameters live in the PHC string.
 //! - Bearer tokens and API keys: 256-bit random values stored as SHA-256 digests (no Argon2:
-//!   there is no dictionary to slow down, and per-request Argon2 would be a `DoS`).
+//!   there is no dictionary to slow down, and per-request Argon2 would be a `DoS`). Recovery codes
+//!   are stored the same way, so they are long enough that no search finds one.
 //! - TOTP: HMAC-SHA-1, 6 digits, 30 s, ±1 step. SHA-1 because some apps ignore `algorithm`.
 //! - Secrets at rest: XChaCha20-Poly1305 with the purpose bound as associated data.
 //!
@@ -161,8 +162,9 @@ pub const TOTP_SECRET_BYTES: usize = 20;
 pub const RECOVERY_CODE_COUNT: usize = 10;
 /// Characters in a recovery code, before the separator is inserted.
 ///
-/// Must be even: the code is shown as two equal groups. `Harness::RECOVERY_CODES` must match.
-const RECOVERY_CODE_LENGTH: usize = 10;
+/// About 80 bits, because the stored form is a plain digest. Must be even: the code is shown as two
+/// equal groups. `Harness::RECOVERY_CODES` and `TotpEnrol.tsx` must match.
+const RECOVERY_CODE_LENGTH: usize = 16;
 
 /// A base32 shared secret, as an authenticator app wants to be given it.
 #[must_use]
@@ -230,7 +232,7 @@ fn totp_at(key: &[u8], counter: i64) -> String {
     format!("{:0width$}", binary % modulus, width = TOTP_DIGITS as usize)
 }
 
-/// Ten single-use recovery codes, formatted in two groups of five so they can be read aloud.
+/// Ten single-use recovery codes, formatted in two groups of eight so they can be read aloud.
 ///
 /// Draws until each code has its full length, because the alphanumeric filter on a base64url
 /// token can drop characters.
@@ -483,7 +485,7 @@ mod tests {
     }
 
     #[test]
-    fn every_recovery_code_is_two_groups_of_five() {
+    fn every_recovery_code_is_two_groups_of_eight() {
         // Assert the shape, not just the separator (which `format!` always writes).
         // 50 draws to catch low-rate length defects; the count is asserted so a loop that does
         // not run fails.
@@ -493,8 +495,8 @@ mod tests {
             for code in mint_recovery_codes(&source) {
                 seen += 1;
                 let (left, right) = code.split_once('-').unwrap_or((&code, ""));
-                assert_eq!(left.len(), 5, "left group of `{code}`");
-                assert_eq!(right.len(), 5, "right group of `{code}`");
+                assert_eq!(left.len(), 8, "left group of `{code}`");
+                assert_eq!(right.len(), 8, "right group of `{code}`");
                 assert!(
                     left.chars()
                         .chain(right.chars())
