@@ -37,7 +37,7 @@ You can do all of this without a browser. Start the server with Docker, then mak
 
 ```sh
 mkdir looptake && cd looptake
-curl -O https://raw.githubusercontent.com/loruorg/looptake/main/docker-compose.yml
+curl -O https://raw.githubusercontent.com/looptake/looptake/main/docker-compose.yml
 docker compose up -d
 export LOOPTAKE_API_BASE=http://localhost:8080/api/v1
 npx looptake signup --email you@example.com

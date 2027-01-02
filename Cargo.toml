@@ -20,7 +20,7 @@ edition = "2024"
 rust-version = "1.100"
 license = "AGPL-3.0-only"
 authors = ["Looptake"]
-repository = "https://github.com/loruorg/looptake"
+repository = "https://github.com/looptake/looptake"
 
 [workspace.dependencies]
 # ---- internal ----

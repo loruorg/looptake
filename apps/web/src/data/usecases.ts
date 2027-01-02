@@ -305,14 +305,14 @@ export const USE_CASES: readonly FamilyPage[] = [
           'Looptake has a hosted MCP server. Your client opens Looptake in the browser, you sign in and approve it. You need no API key.',
           'For Claude Code, this command adds the server and a skill that teaches Claude how to use it:',
         ],
-        code: '/plugin install looptake --marketplace loruorg/looptake',
+        code: '/plugin install looptake --marketplace looptake/looptake',
       },
       {
         title: 'Other clients',
         body: [
           'Codex takes the same address, and so does each client that accepts a remote MCP server. The [MCP docs](/developers/docs/mcp) have the steps for Claude Desktop, Cursor and others. For a chat on your own server, see [Looptake in Open WebUI](/integrations/open-webui).',
         ],
-        code: 'codex mcp add looptake --url https://looptake.com/mcp\ncodex mcp login looptake\n\ngemini extensions install https://github.com/loruorg/looptake',
+        code: 'codex mcp add looptake --url https://looptake.com/mcp\ncodex mcp login looptake\n\ngemini extensions install https://github.com/looptake/looptake',
       },
       {
         title: 'What to ask for',

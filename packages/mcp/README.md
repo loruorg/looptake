@@ -45,4 +45,4 @@ Needs Node.js 22.12 or later and an [API key](https://looptake.com/developers/do
 
 A tool that uses the plan, publishes or deletes refuses to run without `confirm: true`.
 
-[Tools and scopes](https://looptake.com/developers/docs/mcp) · [Source](https://github.com/loruorg/looptake)
+[Tools and scopes](https://looptake.com/developers/docs/mcp) · [Source](https://github.com/looptake/looptake)

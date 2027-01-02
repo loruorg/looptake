@@ -10,7 +10,7 @@
     <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
     <a href="https://hub.docker.com/r/loruorg/looptake"><img alt="Docker pulls" src="https://img.shields.io/docker/pulls/loruorg/looptake"></a>
     <a href="https://hub.docker.com/r/loruorg/looptake/tags"><img alt="Docker version" src="https://img.shields.io/docker/v/loruorg/looptake?sort=semver&label=version"></a>
-    <a href="https://github.com/loruorg/looptake/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/loruorg/looptake?label=stars"></a>
+    <a href="https://github.com/looptake/looptake/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/looptake/looptake?label=stars"></a>
     <a href="https://glama.ai/mcp/connectors/com.looptake/looptake"><img alt="Looptake on Glama" src="https://img.shields.io/badge/MCP-Glama-black"></a>
   </p>
   <p>
@@ -45,7 +45,7 @@ place to post it. Looptake does each step in one app, with every top model.
 
 ```sh
 mkdir looptake && cd looptake
-curl -O https://raw.githubusercontent.com/loruorg/looptake/main/docker-compose.yml
+curl -O https://raw.githubusercontent.com/looptake/looptake/main/docker-compose.yml
 docker compose up -d
 ```
 
@@ -188,7 +188,7 @@ Looptake in the browser, you sign in and approve it. You need no API key.
 **Claude Code**, with the skill:
 
 ```sh
-/plugin install looptake --marketplace loruorg/looptake
+/plugin install looptake --marketplace looptake/looptake
 ```
 
 Or the server only:
@@ -200,7 +200,7 @@ claude mcp add --transport http looptake https://looptake.com/mcp
 **Gemini CLI**
 
 ```sh
-gemini extensions install https://github.com/loruorg/looptake
+gemini extensions install https://github.com/looptake/looptake
 ```
 
 **Codex**
@@ -254,7 +254,7 @@ in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search
 
 ### Looptake on Glama
 
-[Glama](https://glama.ai/mcp/servers/loruorg/looptake) lists this server with its tools and quality
+[Glama](https://glama.ai/mcp/servers/looptake/looptake) lists this server with its tools and quality
 score. You can test it there in the [MCP Inspector](https://glama.ai/mcp/inspector) before you
 install it. The hosted server has [its own page](https://glama.ai/mcp/connectors/com.looptake/looptake).
 
@@ -387,12 +387,12 @@ scripts/          Checks and generators
 
 ## Support and privacy
 
-For help, write to support@looptake.com or open an [issue](https://github.com/loruorg/looptake/issues).
+For help, write to support@looptake.com or open an [issue](https://github.com/looptake/looptake/issues).
 The [privacy policy](https://looptake.com/privacy) says what Looptake Cloud keeps.
 
 ## Contributing
 
-- Report bugs and ask for features in [issues](https://github.com/loruorg/looptake/issues).
+- Report bugs and ask for features in [issues](https://github.com/looptake/looptake/issues).
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before you send code. Your first pull request asks you
   to accept the [Contributor License Agreement](CONTRIBUTOR_LICENSE_AGREEMENT.md).
 - Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -405,19 +405,19 @@ open a public issue. [SECURITY.md](SECURITY.md) says what to include.
 
 ## Star History
 
-<a href="https://gitdebt.com/loruorg/looptake?ref=readme">
+<a href="https://gitdebt.com/looptake/looptake?ref=readme">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.gitdebt.com/api/repos/loruorg/looptake/chart.svg?theme=dark&animate=1" />
-    <img alt="Cumulative GitHub stars for loruorg/looptake over time" src="https://api.gitdebt.com/api/repos/loruorg/looptake/chart.svg?theme=light&animate=1" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.gitdebt.com/api/repos/looptake/looptake/chart.svg?theme=dark&animate=1" />
+    <img alt="Cumulative GitHub stars for looptake/looptake over time" src="https://api.gitdebt.com/api/repos/looptake/looptake/chart.svg?theme=light&animate=1" />
   </picture>
 </a>
 
 ## Contributors
 
-<a href="https://gitdebt.com/loruorg/looptake?ref=readme">
+<a href="https://gitdebt.com/looptake/looptake?ref=readme">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.gitdebt.com/api/repos/loruorg/looptake/stats/contributors.svg?theme=dark&animate=1" />
-    <img alt="Everyone who has landed commits in loruorg/looptake, ranked by commit count" src="https://api.gitdebt.com/api/repos/loruorg/looptake/stats/contributors.svg?theme=light&animate=1" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.gitdebt.com/api/repos/looptake/looptake/stats/contributors.svg?theme=dark&animate=1" />
+    <img alt="Everyone who has landed commits in looptake/looptake, ranked by commit count" src="https://api.gitdebt.com/api/repos/looptake/looptake/stats/contributors.svg?theme=light&animate=1" />
   </picture>
 </a>
 

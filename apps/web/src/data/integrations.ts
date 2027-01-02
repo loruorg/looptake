@@ -51,7 +51,7 @@ export const INTEGRATIONS: readonly Integration[] = [
     blurb: 'Nodes that make clips, images, speech, captions and whole videos, and a trigger for finished files.',
     links: [
       { href: 'https://www.npmjs.com/package/n8n-nodes-looptake', label: 'n8n-nodes-looptake on npm' },
-      { href: 'https://github.com/loruorg/n8n-nodes-looptake', label: 'Source on GitHub' },
+      { href: 'https://github.com/looptake/n8n-nodes-looptake', label: 'Source on GitHub' },
     ],
     setup: [
       {
@@ -132,7 +132,7 @@ export const INTEGRATIONS: readonly Integration[] = [
     blurb: 'Nodes that make images, videos, speech and music, and save your local renders to Looptake.',
     links: [
       { href: 'https://registry.comfy.org/nodes/looptake', label: 'Looptake in the Comfy Registry' },
-      { href: 'https://github.com/loruorg/looptake-comfyui', label: 'Source on GitHub' },
+      { href: 'https://github.com/looptake/looptake-comfyui', label: 'Source on GitHub' },
     ],
     setup: [
       {
@@ -194,7 +194,7 @@ export const INTEGRATIONS: readonly Integration[] = [
     blurb: 'A piece with eight actions for clips, images, speech, apps and whole videos, and a trigger.',
     links: [
       { href: 'https://www.npmjs.com/package/@looptake/piece-looptake', label: '@looptake/piece-looptake on npm' },
-      { href: 'https://github.com/loruorg/looptake-integrations/tree/main/activepieces', label: 'Source on GitHub' },
+      { href: 'https://github.com/looptake/looptake-integrations/tree/main/activepieces', label: 'Source on GitHub' },
     ],
     setup: [
       {
@@ -262,8 +262,8 @@ export const INTEGRATIONS: readonly Integration[] = [
     lede: 'Seven tools for your Dify workflows and agents. They make images, clips, speech and whole videos with your own Looptake server or Looptake Cloud.',
     blurb: 'A plugin with seven tools for workflows and agents: images, clips, speech, apps and whole videos.',
     links: [
-      { href: 'https://github.com/loruorg/looptake-integrations/releases', label: 'Download the plugin' },
-      { href: 'https://github.com/loruorg/looptake-integrations/tree/main/dify', label: 'Source on GitHub' },
+      { href: 'https://github.com/looptake/looptake-integrations/releases', label: 'Download the plugin' },
+      { href: 'https://github.com/looptake/looptake-integrations/tree/main/dify', label: 'Source on GitHub' },
     ],
     setup: [
       {
@@ -327,7 +327,7 @@ export const INTEGRATIONS: readonly Integration[] = [
     blurb: 'A tool that makes clips, images, speech and whole videos from the chat, and plays them there.',
     links: [
       { href: 'https://openwebui.com/posts/looptake_ai_video_images_and_speech_afd54452', label: 'Get the tool from Open WebUI' },
-      { href: 'https://github.com/loruorg/looptake-integrations/tree/main/open-webui', label: 'Source on GitHub' },
+      { href: 'https://github.com/looptake/looptake-integrations/tree/main/open-webui', label: 'Source on GitHub' },
     ],
     setup: [
       {
@@ -346,7 +346,7 @@ export const INTEGRATIONS: readonly Integration[] = [
     code: [
       {
         title: 'URL for the import',
-        code: 'https://raw.githubusercontent.com/loruorg/looptake-integrations/main/open-webui/looptake.py',
+        code: 'https://raw.githubusercontent.com/looptake/looptake-integrations/main/open-webui/looptake.py',
       },
     ],
     tables: [

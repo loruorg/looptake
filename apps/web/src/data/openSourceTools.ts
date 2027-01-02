@@ -28,7 +28,7 @@ export const OPEN_SOURCE_ROUNDUP: Roundup = {
         'Videos with more than one shot. A [production](/productions) goes from one idea to script, cast, storyboard, shots, sound and cut, with the same characters in every shot and every episode.',
       limitation:
         'A web app that you run with Docker, so there is no desktop installer. Cloud models also need an S3 bucket that the internet can reach.',
-      url: repo('loruorg/looptake'),
+      url: repo('looptake/looptake'),
     },
     {
       name: 'ComfyUI',

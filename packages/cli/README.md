@@ -26,4 +26,4 @@ and you confirm the address with the link in your mail. In CI, set `LOOPTAKE_API
 
 Add `--json` for output that a script can read.
 
-[Commands and exit codes](https://looptake.com/developers/docs/cli) · [Source](https://github.com/loruorg/looptake)
+[Commands and exit codes](https://looptake.com/developers/docs/cli) · [Source](https://github.com/looptake/looptake)

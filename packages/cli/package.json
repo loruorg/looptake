@@ -20,7 +20,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/loruorg/looptake.git",
+    "url": "git+https://github.com/looptake/looptake.git",
     "directory": "packages/cli"
   },
   "author": "Looptake",

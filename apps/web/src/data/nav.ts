@@ -22,7 +22,7 @@ export interface NavSection {
 // ── header ──
 
 /** The source code. */
-export const GITHUB_URL = 'https://github.com/loruorg/looptake';
+export const GITHUB_URL = 'https://github.com/looptake/looptake';
 
 export const HEADER_SECTIONS: readonly NavSection[] = [
   {

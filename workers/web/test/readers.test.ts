@@ -30,7 +30,7 @@ const FILES: Record<string, string> = {
   '/pricing.md': '# Pricing',
   '/page-index.json': JSON.stringify(PAGES),
 };
-const MOVED: Record<string, string> = { '/plans': '/pricing', '/open-source': '/developers/docs/webhooks', '/code': 'https://github.com/loruorg/looptake' };
+const MOVED: Record<string, string> = { '/plans': '/pricing', '/open-source': '/developers/docs/webhooks', '/code': 'https://github.com/looptake/looptake' };
 
 const assets: Assets = {
   async fetch(request) {
@@ -110,7 +110,7 @@ test('an address in other words goes to its page, and its .md form to the copy',
     assert.equal(moved.status, 301, from);
     assert.equal(moved.headers.get('location'), `https://looptake.com${to}`, from);
   }
-  assert.equal((await get('/code.md')).headers.get('location'), 'https://github.com/loruorg/looptake');
+  assert.equal((await get('/code.md')).headers.get('location'), 'https://github.com/looptake/looptake');
 });
 
 test('the order around "to" counts', () => {

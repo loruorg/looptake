@@ -53,7 +53,7 @@ function signInFirst(request: Request, url: URL): Response | null {
   });
 }
 
-const REPO = 'https://api.github.com/repos/loruorg/looptake';
+const REPO = 'https://api.github.com/repos/looptake/looptake';
 
 /** The stars of the repository, at most an hour old. Null when GitHub is slow or refuses: the page keeps the number of its build. */
 async function stars(): Promise<number | null> {

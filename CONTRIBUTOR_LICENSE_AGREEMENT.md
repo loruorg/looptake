@@ -1,7 +1,7 @@
 # Contributor License Agreement
 
 This agreement is between you and the owner of the Looptake project at
-https://github.com/loruorg/looptake, with its successors and assigns ("we" or "us"). It applies to
+https://github.com/looptake/looptake, with its successors and assigns ("we" or "us"). It applies to
 each contribution that you submit to the project. It does not transfer your copyright: you keep
 it, and you can use your contribution for any other purpose.
 
@@ -108,7 +108,7 @@ That person can accept Part A instead, if that person has the right to do so.
 ### 5. How to accept
 
 A person who has the authority to bind the entity opens an issue on
-https://github.com/loruorg/looptake with the title "Corporate CLA: <entity name>". The issue gives
+https://github.com/looptake/looptake with the title "Corporate CLA: <entity name>". The issue gives
 the full legal name and address of the entity, the name and title of that person, and the GitHub
 accounts of the designated employees. It states "We agree to the Contributor License Agreement,
 Part B". The entity accepts this agreement when we confirm the issue.

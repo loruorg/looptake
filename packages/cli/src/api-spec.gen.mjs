@@ -7,11 +7,11 @@
 //
 //     node packages/cli/scripts/generate-api-spec.mjs
 //
-// Source sha256: 45a3a0d6aeed90b86a66fbfb4302f3976873ce2760d87cab53254f8b5306c8d3
+// Source sha256: 30df2913fb21b4b240459cf078681c90fdf1d1ba0a53f616384ac1008af5d66e
 // The helpers at the bottom are the registry's own functions with types erased.
 
 /** sha256 over the TypeScript sources this file was generated from. */
-export const SOURCE_DIGEST = "45a3a0d6aeed90b86a66fbfb4302f3976873ce2760d87cab53254f8b5306c8d3";
+export const SOURCE_DIGEST = "30df2913fb21b4b240459cf078681c90fdf1d1ba0a53f616384ac1008af5d66e";
 
 export const API_BASE = "https://looptake.com/api/v1";
 

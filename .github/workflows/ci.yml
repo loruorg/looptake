@@ -116,7 +116,7 @@ jobs:
   # Dokploy deploys the API and the worker from the same push, in 5 to 10 minutes. The site can need
   # the new API, so it waits for every job: `rust` alone takes longer than that.
   deploy:
-    if: github.event_name == 'push' && github.repository == 'loruorg/looptake'
+    if: github.event_name == 'push' && github.repository == 'looptake/looptake'
     needs: [rust, web, packages]
     runs-on: ubuntu-24.04
     timeout-minutes: 15

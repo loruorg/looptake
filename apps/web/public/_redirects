@@ -109,7 +109,7 @@
 /docs/quick-start  /developers/docs/getting-started  301
 /docs/installation  /developers/docs/self-host  301
 /docs/auth  /developers/docs/authentication  301
-/security  https://github.com/loruorg/looptake/blob/main/SECURITY.md  301
+/security  https://github.com/looptake/looptake/blob/main/SECURITY.md  301
 /docs/agents  /agents  301
 /developers/docs  /developers  301
 /developers/docs/quickstart  /developers/docs/getting-started  301
@@ -143,8 +143,8 @@
 /register  /app/sign-up  301
 /get-started  /app/sign-up  301
 /dashboard  /app  301
-/github  https://github.com/loruorg/looptake  301
-/source  https://github.com/loruorg/looptake  301
+/github  https://github.com/looptake/looptake  301
+/source  https://github.com/looptake/looptake  301
 /status  https://status.looptake.com/  301
 /tools  /resources  301
 /free-tools  /resources  301

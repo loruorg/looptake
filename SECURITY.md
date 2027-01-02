@@ -1,8 +1,8 @@
 # Security
 
 Report a vulnerability privately through GitHub: open the
-[Security tab](https://github.com/loruorg/looptake/security) of this repository and select Report
-a vulnerability, or open [the report form](https://github.com/loruorg/looptake/security/advisories/new).
+[Security tab](https://github.com/looptake/looptake/security) of this repository and select Report
+a vulnerability, or open [the report form](https://github.com/looptake/looptake/security/advisories/new).
 Do not open a public issue, pull request or discussion for it.
 
 Include:
