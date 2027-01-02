@@ -8,8 +8,8 @@
   </p>
   <p>
     <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
-    <a href="https://hub.docker.com/r/loruorg/looptake"><img alt="Docker pulls" src="https://img.shields.io/docker/pulls/loruorg/looptake"></a>
-    <a href="https://hub.docker.com/r/loruorg/looptake/tags"><img alt="Docker version" src="https://img.shields.io/docker/v/loruorg/looptake?sort=semver&label=version"></a>
+    <a href="https://hub.docker.com/r/looptake/looptake"><img alt="Docker pulls" src="https://img.shields.io/docker/pulls/looptake/looptake"></a>
+    <a href="https://hub.docker.com/r/looptake/looptake/tags"><img alt="Docker version" src="https://img.shields.io/docker/v/looptake/looptake?sort=semver&label=version"></a>
     <a href="https://github.com/looptake/looptake/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/looptake/looptake?label=stars"></a>
     <a href="https://glama.ai/mcp/connectors/com.looptake/looptake"><img alt="Looptake on Glama" src="https://img.shields.io/badge/MCP-Glama-black"></a>
   </p>
@@ -54,7 +54,7 @@ after it. The admin can open it again in Settings > Sign-up. Then add your model
 model server, in Settings > Providers.
 
 You need Docker with Compose v2, 2 CPU cores and 4 GB of RAM. The image
-[`loruorg/looptake`](https://hub.docker.com/r/loruorg/looptake) is for linux/amd64 and
+[`looptake/looptake`](https://hub.docker.com/r/looptake/looptake) is for linux/amd64 and
 linux/arm64. Each release has the tags `0.3.1` and `0.3`, and `latest` follows `main`.
 
 > [!IMPORTANT]

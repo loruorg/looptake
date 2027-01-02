@@ -58,7 +58,7 @@ export const TWITTER_HANDLE: string | null = null;
 /** Organization sameAs. Only URLs that resolve. */
 export const SOCIAL_PROFILES: readonly string[] = [
   'https://github.com/looptake/looptake',
-  'https://hub.docker.com/r/loruorg/looptake',
+  'https://hub.docker.com/r/looptake/looptake',
   'https://www.npmjs.com/package/looptake',
 ];
 

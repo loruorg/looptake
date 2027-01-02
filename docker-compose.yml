@@ -65,7 +65,7 @@ services:
     restart: "no"
 
   looptake:
-    image: loruorg/looptake:${LOOPTAKE_VERSION:-latest}
+    image: looptake/looptake:${LOOPTAKE_VERSION:-latest}
     restart: unless-stopped
     depends_on:
       db:
