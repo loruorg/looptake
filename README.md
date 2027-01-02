@@ -254,7 +254,7 @@ in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search
 
 ### Looptake on Glama
 
-[Glama](https://glama.ai/mcp/servers/looptake/looptake) lists this server with its tools and quality
+[Glama](https://glama.ai/mcp/servers/loruorg/looptake) lists this server with its tools and quality
 score. You can test it there in the [MCP Inspector](https://glama.ai/mcp/inspector) before you
 install it. The hosted server has [its own page](https://glama.ai/mcp/connectors/com.looptake/looptake).
 
